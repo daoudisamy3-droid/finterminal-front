@@ -1,0 +1,124 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #fff;
+  background: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  background: linear-gradient(
+    180deg,
+    #0a0604 0%,
+    #1a0f06 18%,
+    #3d1f08 40%,
+    #8a3a0a 65%,
+    #d97706 82%,
+    #f5b042 95%,
+    #fde68a 100%
+  );
+  overflow: hidden;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 40% at 50% 95%, rgba(253, 230, 138, 0.35) 0%, transparent 60%);
+}
+
+.app > * {
+  position: relative;
+  z-index: 1;
+}
+
+.greeting {
+  color: #FA8000;
+  font-weight: 700;
+  font-size: clamp(64px, 10vw, 140px);
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 24px rgba(250, 128, 0, 0.25);
+  line-height: 1;
+}
+
+.search-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(280px, 50vw, 560px);
+}
+
+.search-box {
+  width: 100%;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(250, 128, 0, 0.3);
+  transition: border-color 200ms, box-shadow 200ms;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box:focus-within {
+  border-color: rgba(250, 128, 0, 0.8);
+  box-shadow: 0 0 0 4px rgba(250, 128, 0, 0.12);
+}
+
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: none;
+}
+
+.hint {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  opacity: 0;
+  animation: fade-in 300ms forwards;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
