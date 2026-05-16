@@ -1,16 +1,7 @@
-import { useState, useMemo } from 'react';
-import {
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  Area,
-  AreaChart,
-} from 'recharts';
+import { useEffect, useRef, useState, useMemo } from 'react';
+import { createChart, LineStyle } from 'lightweight-charts';
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
-import { formatCurrency } from '../../utils/format';
-import { formatDateShort } from '../../utils/date';
 
 const TIMEFRAMES = ['1S', '1M', '3M', '1A', '5A', 'MAX'];
 
@@ -23,8 +14,20 @@ const TIMEFRAME_DAYS = {
   MAX: Infinity,
 };
 
-export default function PriceChart({ symbol, currency = 'USD' }) {
+const COLORS = {
+  textTertiary: '#5A6478',
+  positive: '#00D395',
+  negative: '#FF3B5C',
+  grid: '#1A1F2A',
+  tooltipBg: '#131820',
+};
+
+export default function PriceChart({ symbol }) {
   const [timeframe, setTimeframe] = useState('1A');
+  const containerRef = useRef(null);
+  const chartRef = useRef(null);
+  const seriesRef = useRef(null);
+
   const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
 
   const filteredData = useMemo(() => {
@@ -35,10 +38,7 @@ export default function PriceChart({ symbol, currency = 'USD' }) {
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - days);
 
-    return ohlcv.filter((row) => {
-      const rowDate = new Date(row.date);
-      return rowDate >= cutoff;
-    });
+    return ohlcv.filter((row) => new Date(row.date) >= cutoff);
   }, [ohlcv, timeframe]);
 
   const isPositive = useMemo(() => {
@@ -48,8 +48,111 @@ export default function PriceChart({ symbol, currency = 'USD' }) {
     return last >= first;
   }, [filteredData]);
 
-  const lineColor = isPositive ? '#00D395' : '#FF3B5C';
-  const gradientId = `gradient-${isPositive ? 'pos' : 'neg'}-${symbol}`;
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const chart = createChart(containerRef.current, {
+      width: containerRef.current.clientWidth,
+      height: containerRef.current.clientHeight,
+      layout: {
+        background: { color: 'transparent' },
+        textColor: COLORS.textTertiary,
+        fontSize: 10,
+        fontFamily: "'JetBrains Mono', monospace",
+      },
+      grid: {
+        vertLines: { color: COLORS.grid, style: LineStyle.Solid, visible: true },
+        horzLines: { color: COLORS.grid, style: LineStyle.Solid, visible: true },
+      },
+      rightPriceScale: {
+        borderColor: 'transparent',
+        textColor: COLORS.textTertiary,
+      },
+      timeScale: {
+        borderColor: 'transparent',
+        timeVisible: false,
+        secondsVisible: false,
+        rightOffset: 5,
+      },
+      crosshair: {
+        vertLine: {
+          color: COLORS.textTertiary,
+          width: 1,
+          style: LineStyle.Dashed,
+          labelBackgroundColor: COLORS.tooltipBg,
+        },
+        horzLine: {
+          color: COLORS.textTertiary,
+          width: 1,
+          style: LineStyle.Dashed,
+          labelBackgroundColor: COLORS.tooltipBg,
+        },
+      },
+      handleScroll: true,
+      handleScale: true,
+    });
+
+    chartRef.current = chart;
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (containerRef.current && chartRef.current) {
+        chartRef.current.applyOptions({
+          width: containerRef.current.clientWidth,
+          height: containerRef.current.clientHeight,
+        });
+      }
+    });
+    resizeObserver.observe(containerRef.current);
+
+    return () => {
+      resizeObserver.disconnect();
+      chart.remove();
+      chartRef.current = null;
+      seriesRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!chartRef.current || filteredData.length === 0) return;
+
+    if (seriesRef.current) {
+      chartRef.current.removeSeries(seriesRef.current);
+      seriesRef.current = null;
+    }
+
+    const lineColor = isPositive ? COLORS.positive : COLORS.negative;
+
+    const lineSeries = chartRef.current.addAreaSeries({
+      lineColor,
+      lineWidth: 2,
+      topColor: lineColor + '40',
+      bottomColor: lineColor + '00',
+      priceLineVisible: false,
+      lastValueVisible: true,
+      priceFormat: {
+        type: 'price',
+        precision: 2,
+        minMove: 0.01,
+      },
+    });
+
+    const seriesData = filteredData
+      .map((row) => {
+        const dateStr =
+          typeof row.date === 'string'
+            ? row.date.slice(0, 10)
+            : new Date(row.date).toISOString().slice(0, 10);
+        return { time: dateStr, value: row.close };
+      })
+      .filter(
+        (p) => p.value !== null && p.value !== undefined && !isNaN(p.value)
+      );
+
+    lineSeries.setData(seriesData);
+    seriesRef.current = lineSeries;
+
+    chartRef.current.timeScale().fitContent();
+  }, [filteredData, isPositive]);
 
   if (isLoading) {
     return (
@@ -69,7 +172,7 @@ export default function PriceChart({ symbol, currency = 'USD' }) {
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex flex-col">
-      <div className="flex justify-end mb-3">
+      <div className="flex justify-end mb-3 shrink-0">
         <TimeframeToggle
           options={TIMEFRAMES}
           value={timeframe}
@@ -77,65 +180,7 @@ export default function PriceChart({ symbol, currency = 'USD' }) {
         />
       </div>
 
-      <div className="flex-1">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart
-            data={filteredData}
-            margin={{ top: 5, right: 10, left: 0, bottom: 0 }}
-          >
-            <defs>
-              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={lineColor} stopOpacity={0.3} />
-                <stop offset="100%" stopColor={lineColor} stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <XAxis
-              dataKey="date"
-              tick={{
-                fill: '#5A6478',
-                fontSize: 10,
-                fontFamily: 'JetBrains Mono',
-              }}
-              tickFormatter={(date) => formatDateShort(date)}
-              axisLine={{ stroke: '#1F2937' }}
-              tickLine={false}
-              minTickGap={50}
-            />
-            <YAxis
-              tick={{
-                fill: '#5A6478',
-                fontSize: 10,
-                fontFamily: 'JetBrains Mono',
-              }}
-              axisLine={false}
-              tickLine={false}
-              orientation="right"
-              domain={['dataMin', 'dataMax']}
-              tickFormatter={(v) => v.toFixed(0)}
-            />
-            <Tooltip
-              contentStyle={{
-                backgroundColor: '#131820',
-                border: '1px solid #1F2937',
-                borderRadius: '6px',
-                fontSize: '12px',
-                fontFamily: 'JetBrains Mono',
-              }}
-              labelStyle={{ color: '#8B95A7' }}
-              itemStyle={{ color: '#E5E9F0' }}
-              labelFormatter={(date) => formatDateShort(date)}
-              formatter={(value) => [formatCurrency(value, currency), 'Cours']}
-            />
-            <Area
-              type="monotone"
-              dataKey="close"
-              stroke={lineColor}
-              strokeWidth={1.5}
-              fill={`url(#${gradientId})`}
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      <div ref={containerRef} className="flex-1 w-full" />
     </div>
   );
 }

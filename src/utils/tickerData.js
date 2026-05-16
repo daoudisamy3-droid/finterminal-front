@@ -56,22 +56,19 @@ export function extractQuote(response) {
 export function extractOHLCV(response) {
   if (!response || !response.data) return [];
   const d = response.data;
+  let rows = [];
 
   if (d.historical && Array.isArray(d.historical)) {
-    return d.historical
-      .map((row) => ({
-        date: row.date,
-        open: row.open,
-        high: row.high,
-        low: row.low,
-        close: row.close,
-        volume: row.volume,
-      }))
-      .reverse();
-  }
-
-  if (Array.isArray(d)) {
-    return d.map((row) => ({
+    rows = d.historical.map((row) => ({
+      date: row.date,
+      open: row.open,
+      high: row.high,
+      low: row.low,
+      close: row.close,
+      volume: row.volume,
+    }));
+  } else if (Array.isArray(d)) {
+    rows = d.map((row) => ({
       date: row.Date || row.date,
       open: row.Open ?? row.open,
       high: row.High ?? row.high,
@@ -81,7 +78,15 @@ export function extractOHLCV(response) {
     }));
   }
 
-  return [];
+  rows.sort((a, b) => {
+    const dateA =
+      typeof a.date === 'string' ? a.date : new Date(a.date).toISOString();
+    const dateB =
+      typeof b.date === 'string' ? b.date : new Date(b.date).toISOString();
+    return dateA.localeCompare(dateB);
+  });
+
+  return rows;
 }
 
 export function extractRatios(response) {
