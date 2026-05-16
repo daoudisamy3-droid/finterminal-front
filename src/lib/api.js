@@ -22,6 +22,7 @@ export const TICKER_FAMILIES = {
   FUNDAMENTALS: 'fundamentals',
   RATIOS: 'ratios',
   ANALYST_ESTIMATES: 'analyst-estimates',
+  PRICE_TARGET: 'price-target',
   EARNINGS_SURPRISES: 'earnings-surprises',
   INSIDERS: 'insiders',
   HOLDERS: 'holders',
