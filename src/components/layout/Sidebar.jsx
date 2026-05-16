@@ -1,0 +1,61 @@
+import { Link, useLocation } from 'react-router-dom';
+import { Search, Briefcase, BarChart3, Calendar, Settings } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { icon: Search, label: 'Recherche', to: '/', enabled: true },
+  { icon: Briefcase, label: 'Portefeuille', to: '#', enabled: false },
+  { icon: BarChart3, label: 'Macro', to: '#', enabled: false },
+  { icon: Calendar, label: 'Calendrier', to: '#', enabled: false },
+];
+
+export default function Sidebar() {
+  const location = useLocation();
+
+  return (
+    <aside className="w-14 bg-bg border-r border-border flex flex-col">
+      <div className="flex-1 flex flex-col items-center pt-4 gap-2">
+        {NAV_ITEMS.map(({ icon: Icon, label, to, enabled }) => {
+          const isActive = enabled && location.pathname === to;
+          const baseClasses =
+            'w-10 h-10 flex items-center justify-center rounded-btn transition-colors';
+          const stateClasses = !enabled
+            ? 'text-text-disabled cursor-not-allowed'
+            : isActive
+            ? 'text-text-primary bg-bg-hover border-l-2 border-semantic-premium'
+            : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover';
+
+          if (!enabled) {
+            return (
+              <div
+                key={label}
+                className={`${baseClasses} ${stateClasses}`}
+                title={`${label} (à venir)`}
+              >
+                <Icon size={18} strokeWidth={1.5} />
+              </div>
+            );
+          }
+          return (
+            <Link
+              key={label}
+              to={to}
+              className={`${baseClasses} ${stateClasses}`}
+              title={label}
+            >
+              <Icon size={18} strokeWidth={1.5} />
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="pb-4 flex justify-center">
+        <div
+          className="w-10 h-10 flex items-center justify-center rounded-btn text-text-disabled cursor-not-allowed"
+          title="Settings (à venir)"
+        >
+          <Settings size={18} strokeWidth={1.5} />
+        </div>
+      </div>
+    </aside>
+  );
+}

@@ -1,16 +1,18 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-export default function App() {
+export default function LandingPage() {
+  const navigate = useNavigate()
   const [ticker, setTicker] = useState('')
-  const [submitted, setSubmitted] = useState('')
 
   const handleChange = (e) => {
     setTicker(e.target.value.toUpperCase())
   }
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && ticker.trim() !== '') {
-      setSubmitted(ticker.trim())
+  const handleKeyDown = (event) => {
+    const value = ticker
+    if (event.key === 'Enter' && value.trim() !== '') {
+      navigate(`/ticker/${value.trim().toUpperCase()}`)
     }
   }
 
@@ -30,11 +32,6 @@ export default function App() {
             autoFocus
           />
         </div>
-        {submitted && (
-          <p className="hint" key={submitted}>
-            Analyse de {submitted} à venir prochainement
-          </p>
-        )}
       </div>
     </div>
   )
