@@ -1,18 +1,30 @@
+import { useMemo } from 'react';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { useTickerRatios } from '../../hooks/useTickerRatios';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
-import { extractRevenueGrowthYoY } from '../../utils/tickerData';
 import { KPICard, LoadingSkeleton } from '../ui';
 import { formatLargeNumber, formatNumber, formatPercent } from '../../utils/format';
 
 export default function OverviewKPIs({ symbol, currency = 'USD' }) {
   const { data: quote, isLoading: quoteLoading } = useTickerQuote(symbol);
   const { data: ratios, isLoading: ratiosLoading } = useTickerRatios(symbol);
-  const { data: fundamentalsRaw, isLoading: fundLoading } =
+  const { data: fundamentals, isLoading: fundLoading } =
     useTickerFundamentals(symbol);
 
   const isLoading = quoteLoading || ratiosLoading || fundLoading;
-  const revenueGrowth = extractRevenueGrowthYoY(fundamentalsRaw);
+
+  const revenueGrowth = useMemo(() => {
+    if (!fundamentals || !fundamentals.income || fundamentals.income.length === 0) return null;
+    const revenueRow = fundamentals.income.find((r) => r.label === "Chiffre d'affaires");
+    if (!revenueRow || !fundamentals.years || fundamentals.years.length < 2) return null;
+    const recentYear = fundamentals.years[0];
+    const previousYear = fundamentals.years[1];
+    const recent = revenueRow.values[recentYear];
+    const previous = revenueRow.values[previousYear];
+    if (!recent || !previous || previous === 0) return null;
+    return (recent - previous) / previous;
+  }, [fundamentals]);
+
   const currencySymbol = currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
 
   const growthColor =

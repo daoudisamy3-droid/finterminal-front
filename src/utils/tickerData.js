@@ -243,3 +243,149 @@ export function extractNews(response, limit = 3) {
     })
     .filter((n) => n.title);
 }
+
+export function normalizeFundamentals(response) {
+  if (!response || !response.data) return null;
+  const d = response.data;
+
+  const isFMP = Array.isArray(d.income);
+  if (isFMP) return normalizeFundamentalsFMP(d);
+  return normalizeFundamentalsYF(d);
+}
+
+function normalizeFundamentalsFMP(d) {
+  const incomeArr = d.income || [];
+  const balanceArr = d.balance_sheet || [];
+  const cashflowArr = d.cashflow || [];
+
+  const years = incomeArr
+    .map((row) => String(row.calendarYear || row.date?.slice(0, 4)))
+    .filter(Boolean)
+    .slice(0, 5);
+
+  const buildRow = (label, key, source) => {
+    const values = {};
+    source.forEach((row) => {
+      const y = String(row.calendarYear || row.date?.slice(0, 4));
+      if (years.includes(y) && row[key] !== null && row[key] !== undefined) {
+        values[y] = row[key];
+      }
+    });
+    return { label, values };
+  };
+
+  const income = [
+    buildRow("Chiffre d'affaires", 'revenue', incomeArr),
+    buildRow('Coût des ventes', 'costOfRevenue', incomeArr),
+    buildRow('Marge brute', 'grossProfit', incomeArr),
+    buildRow("Charges d'exploitation", 'operatingExpenses', incomeArr),
+    buildRow('R&D', 'researchAndDevelopmentExpenses', incomeArr),
+    buildRow('Résultat opérationnel', 'operatingIncome', incomeArr),
+    buildRow('EBITDA', 'ebitda', incomeArr),
+    buildRow('Résultat net', 'netIncome', incomeArr),
+    buildRow('EPS basic', 'eps', incomeArr),
+    buildRow('EPS dilué', 'epsdiluted', incomeArr),
+  ];
+
+  const balance = [
+    buildRow('Total actifs', 'totalAssets', balanceArr),
+    buildRow('Cash & équivalents', 'cashAndCashEquivalents', balanceArr),
+    buildRow('Investissements CT', 'shortTermInvestments', balanceArr),
+    buildRow('Créances clients', 'netReceivables', balanceArr),
+    buildRow('Stocks', 'inventory', balanceArr),
+    buildRow('Total passifs', 'totalLiabilities', balanceArr),
+    buildRow('Dette court terme', 'shortTermDebt', balanceArr),
+    buildRow('Dette long terme', 'longTermDebt', balanceArr),
+    buildRow('Dette totale', 'totalDebt', balanceArr),
+    buildRow('Capitaux propres', 'totalStockholdersEquity', balanceArr),
+  ];
+
+  const cashflow = [
+    buildRow("Flux d'exploitation (OCF)", 'operatingCashFlow', cashflowArr),
+    buildRow('CapEx', 'capitalExpenditure', cashflowArr),
+    buildRow('Free Cash Flow', 'freeCashFlow', cashflowArr),
+    buildRow("Flux d'investissement", 'netCashUsedForInvestingActivites', cashflowArr),
+    buildRow('Dividendes versés', 'dividendsPaid', cashflowArr),
+    buildRow("Rachat d'actions", 'commonStockRepurchased', cashflowArr),
+    buildRow('Flux de financement', 'netCashUsedProvidedByFinancingActivities', cashflowArr),
+  ];
+
+  return {
+    years,
+    income: income.filter((r) => Object.keys(r.values).length > 0),
+    balance: balance.filter((r) => Object.keys(r.values).length > 0),
+    cashflow: cashflow.filter((r) => Object.keys(r.values).length > 0),
+  };
+}
+
+function normalizeFundamentalsYF(d) {
+  const income = d.income || {};
+  const balance = d.balance_sheet || {};
+  const cashflow = d.cashflow || {};
+
+  const allDates = new Set();
+  Object.values(income).forEach((metric) => {
+    if (typeof metric === 'object' && metric !== null) {
+      Object.keys(metric).forEach((date) => allDates.add(date));
+    }
+  });
+  const sortedDates = Array.from(allDates)
+    .sort((a, b) => b.localeCompare(a))
+    .slice(0, 5);
+  const years = sortedDates.map((dt) => dt.slice(0, 4));
+
+  const buildRow = (label, yfKey, source) => {
+    const metric = source[yfKey];
+    if (!metric || typeof metric !== 'object') return { label, values: {} };
+    const values = {};
+    sortedDates.forEach((date, i) => {
+      const year = years[i];
+      const val = metric[date];
+      if (val !== null && val !== undefined) values[year] = val;
+    });
+    return { label, values };
+  };
+
+  const incomeRows = [
+    buildRow("Chiffre d'affaires", 'Total Revenue', income),
+    buildRow('Coût des ventes', 'Cost Of Revenue', income),
+    buildRow('Marge brute', 'Gross Profit', income),
+    buildRow("Charges d'exploitation", 'Operating Expense', income),
+    buildRow('R&D', 'Research And Development', income),
+    buildRow('Résultat opérationnel', 'Operating Income', income),
+    buildRow('EBITDA', 'EBITDA', income),
+    buildRow('Résultat net', 'Net Income', income),
+    buildRow('EPS basic', 'Basic EPS', income),
+    buildRow('EPS dilué', 'Diluted EPS', income),
+  ];
+
+  const balanceRows = [
+    buildRow('Total actifs', 'Total Assets', balance),
+    buildRow('Cash & équivalents', 'Cash And Cash Equivalents', balance),
+    buildRow('Investissements CT', 'Other Short Term Investments', balance),
+    buildRow('Créances clients', 'Accounts Receivable', balance),
+    buildRow('Stocks', 'Inventory', balance),
+    buildRow('Total passifs', 'Total Liabilities Net Minority Interest', balance),
+    buildRow('Dette court terme', 'Current Debt', balance),
+    buildRow('Dette long terme', 'Long Term Debt', balance),
+    buildRow('Dette totale', 'Total Debt', balance),
+    buildRow('Capitaux propres', 'Stockholders Equity', balance),
+  ];
+
+  const cashflowRows = [
+    buildRow("Flux d'exploitation (OCF)", 'Operating Cash Flow', cashflow),
+    buildRow('CapEx', 'Capital Expenditure', cashflow),
+    buildRow('Free Cash Flow', 'Free Cash Flow', cashflow),
+    buildRow("Flux d'investissement", 'Investing Cash Flow', cashflow),
+    buildRow('Dividendes versés', 'Cash Dividends Paid', cashflow),
+    buildRow("Rachat d'actions", 'Repurchase Of Capital Stock', cashflow),
+    buildRow('Flux de financement', 'Financing Cash Flow', cashflow),
+  ];
+
+  return {
+    years,
+    income: incomeRows.filter((r) => Object.keys(r.values).length > 0),
+    balance: balanceRows.filter((r) => Object.keys(r.values).length > 0),
+    cashflow: cashflowRows.filter((r) => Object.keys(r.values).length > 0),
+  };
+}
