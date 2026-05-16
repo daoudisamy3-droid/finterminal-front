@@ -1,0 +1,109 @@
+import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
+import { LoadingSkeleton, DataUnavailable, DataTable } from '../ui';
+import { calculatePeriodPerformance } from '../../utils/technicalIndicators';
+import { formatCurrency, formatPercent } from '../../utils/format';
+
+const PERIODS = [
+  { label: '1 jour', days: 1 },
+  { label: '1 semaine', days: 7 },
+  { label: '1 mois', days: 30 },
+  { label: '3 mois', days: 90 },
+  { label: '6 mois', days: 180 },
+  { label: '1 an', days: 365 },
+  { label: '3 ans', days: 365 * 3 },
+  { label: '5 ans', days: 365 * 5 },
+];
+
+export default function PerformanceTable({ symbol, currency = 'USD' }) {
+  const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+
+  if (isLoading) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-4">
+        <LoadingSkeleton className="h-48" />
+      </div>
+    );
+  }
+
+  if (isError || !ohlcv || ohlcv.length === 0) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-4">
+        <DataUnavailable reason="Performance non calculable" />
+      </div>
+    );
+  }
+
+  const rows = PERIODS.map((period) => {
+    const perf = calculatePeriodPerformance(ohlcv, period.days);
+    return {
+      id: period.label,
+      period: period.label,
+      priceStart: perf?.priceStart,
+      priceEnd: perf?.priceEnd,
+      change: perf?.change,
+      changePercent: perf?.changePercent,
+    };
+  });
+
+  const columns = [
+    { key: 'period', label: 'Période', align: 'left' },
+    {
+      key: 'priceStart',
+      label: 'Prix début',
+      align: 'right',
+      render: (row) => formatCurrency(row.priceStart, currency),
+    },
+    {
+      key: 'priceEnd',
+      label: 'Prix fin',
+      align: 'right',
+      render: (row) => formatCurrency(row.priceEnd, currency),
+    },
+    {
+      key: 'change',
+      label: 'Variation',
+      align: 'right',
+      render: (row) => {
+        if (row.change === null || row.change === undefined) return '—';
+        const color =
+          row.change >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
+        return (
+          <span className={color}>
+            {row.change >= 0 ? '+' : ''}
+            {formatCurrency(row.change, currency)}
+          </span>
+        );
+      },
+    },
+    {
+      key: 'changePercent',
+      label: '%',
+      align: 'right',
+      render: (row) => {
+        if (row.changePercent === null || row.changePercent === undefined)
+          return '—';
+        const color =
+          row.changePercent >= 0
+            ? 'text-semantic-positive'
+            : 'text-semantic-negative';
+        return (
+          <span className={color}>
+            {formatPercent(row.changePercent, {
+              alreadyPercent: false,
+              withSign: true,
+            })}
+          </span>
+        );
+      },
+    },
+  ];
+
+  return (
+    <div className="bg-bg-card border border-border rounded-card p-4">
+      <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
+        Performance par période
+      </div>
+      <DataTable columns={columns} rows={rows} />
+    </div>
+  );
+}

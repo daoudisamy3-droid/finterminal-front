@@ -1,0 +1,127 @@
+export function calculateSMA(data, period) {
+  const result = [];
+  for (let i = 0; i < data.length; i++) {
+    if (i < period - 1) {
+      result.push({ time: data[i].time, value: null });
+      continue;
+    }
+    let sum = 0;
+    for (let j = i - period + 1; j <= i; j++) {
+      sum += data[j].close;
+    }
+    result.push({ time: data[i].time, value: sum / period });
+  }
+  return result.filter((p) => p.value !== null);
+}
+
+export function calculateBollingerBands(data, period = 20, multiplier = 2) {
+  const upper = [];
+  const middle = [];
+  const lower = [];
+  for (let i = 0; i < data.length; i++) {
+    if (i < period - 1) continue;
+    const slice = data.slice(i - period + 1, i + 1);
+    const closes = slice.map((d) => d.close);
+    const mean = closes.reduce((a, b) => a + b, 0) / period;
+    const variance =
+      closes.reduce((acc, val) => acc + (val - mean) ** 2, 0) / period;
+    const std = Math.sqrt(variance);
+    upper.push({ time: data[i].time, value: mean + multiplier * std });
+    middle.push({ time: data[i].time, value: mean });
+    lower.push({ time: data[i].time, value: mean - multiplier * std });
+  }
+  return { upper, middle, lower };
+}
+
+export function calculateRSI(data, period = 14) {
+  if (data.length < period + 1) return [];
+  const result = [];
+  let gains = 0;
+  let losses = 0;
+  for (let i = 1; i <= period; i++) {
+    const change = data[i].close - data[i - 1].close;
+    if (change > 0) gains += change;
+    else losses -= change;
+  }
+  let avgGain = gains / period;
+  let avgLoss = losses / period;
+  for (let i = period + 1; i < data.length; i++) {
+    const change = data[i].close - data[i - 1].close;
+    const gain = change > 0 ? change : 0;
+    const loss = change < 0 ? -change : 0;
+    avgGain = (avgGain * (period - 1) + gain) / period;
+    avgLoss = (avgLoss * (period - 1) + loss) / period;
+    const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
+    const rsi = 100 - 100 / (1 + rs);
+    result.push({ time: data[i].time, value: rsi });
+  }
+  return result;
+}
+
+function calculateEMA(data, period) {
+  const k = 2 / (period + 1);
+  const result = [];
+  let ema = data[0].close;
+  result.push({ time: data[0].time, value: ema });
+  for (let i = 1; i < data.length; i++) {
+    ema = data[i].close * k + ema * (1 - k);
+    result.push({ time: data[i].time, value: ema });
+  }
+  return result;
+}
+
+export function calculateMACD(data, fast = 12, slow = 26, signal = 9) {
+  if (data.length < slow) return { macdLine: [], signalLine: [], histogram: [] };
+  const emaFast = calculateEMA(data, fast);
+  const emaSlow = calculateEMA(data, slow);
+  const macdLine = emaSlow.map((p, i) => ({
+    time: p.time,
+    value: emaFast[i].value - p.value,
+  }));
+  const macdDataForSignal = macdLine.map((p) => ({
+    time: p.time,
+    close: p.value,
+  }));
+  const signalLine = calculateEMA(macdDataForSignal, signal);
+  const histogram = macdLine.map((p, i) => ({
+    time: p.time,
+    value: p.value - signalLine[i].value,
+    color: p.value - signalLine[i].value >= 0 ? '#00D395' : '#FF3B5C',
+  }));
+  return { macdLine, signalLine, histogram };
+}
+
+export function calculateATR(data, period = 14) {
+  if (data.length < period + 1) return null;
+  const trs = [];
+  for (let i = 1; i < data.length; i++) {
+    const high = data[i].high;
+    const low = data[i].low;
+    const prevClose = data[i - 1].close;
+    const tr = Math.max(
+      high - low,
+      Math.abs(high - prevClose),
+      Math.abs(low - prevClose)
+    );
+    trs.push(tr);
+  }
+  let atr = trs.slice(0, period).reduce((a, b) => a + b, 0) / period;
+  for (let i = period; i < trs.length; i++) {
+    atr = (atr * (period - 1) + trs[i]) / period;
+  }
+  return atr;
+}
+
+export function calculatePeriodPerformance(data, days) {
+  if (!data || data.length < 2) return null;
+  const last = data[data.length - 1];
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - days);
+  const startPoint = data.find((p) => new Date(p.date) >= cutoff);
+  if (!startPoint) return null;
+  const priceStart = startPoint.close;
+  const priceEnd = last.close;
+  const change = priceEnd - priceStart;
+  const changePercent = change / priceStart;
+  return { priceStart, priceEnd, change, changePercent };
+}
