@@ -1,0 +1,82 @@
+import { Calendar, Coins } from 'lucide-react';
+import { useTickerEarningsCalendar } from '../../hooks/useTickerEarningsCalendar';
+import { useTickerDividends } from '../../hooks/useTickerDividends';
+import { LoadingSkeleton, DataUnavailable } from '../ui';
+import { formatCurrency } from '../../utils/format';
+import { formatDateLong, formatDateRelative } from '../../utils/date';
+
+export default function UpcomingEventsCard({ symbol, currency = 'USD' }) {
+  const { data: nextEarnings, isLoading: eLoading } =
+    useTickerEarningsCalendar(symbol);
+  const { data: nextDiv, isLoading: dLoading } = useTickerDividends(symbol);
+
+  const isLoading = eLoading || dLoading;
+
+  if (isLoading) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-5">
+        <LoadingSkeleton className="h-32" />
+      </div>
+    );
+  }
+
+  if (!nextEarnings && !nextDiv) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-5 min-h-[180px] flex items-center justify-center">
+        <DataUnavailable reason="Pas d'événements à venir" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-bg-card border border-border rounded-card p-5">
+      <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-4">
+        Prochains événements
+      </div>
+      <div className="space-y-4">
+        {nextEarnings && nextEarnings.date && (
+          <div className="flex items-start gap-3">
+            <Calendar
+              size={16}
+              strokeWidth={1.5}
+              className="text-semantic-premium mt-0.5 shrink-0"
+            />
+            <div>
+              <div className="text-sm font-medium text-text-primary">
+                Résultats trimestriels
+              </div>
+              <div className="text-xs text-text-secondary mt-0.5">
+                {formatDateLong(nextEarnings.date)}
+              </div>
+              <div className="text-xxs text-text-tertiary mt-0.5">
+                {formatDateRelative(nextEarnings.date)}
+              </div>
+            </div>
+          </div>
+        )}
+        {nextDiv && nextDiv.exDate && (
+          <div className="flex items-start gap-3">
+            <Coins
+              size={16}
+              strokeWidth={1.5}
+              className="text-semantic-info mt-0.5 shrink-0"
+            />
+            <div>
+              <div className="text-sm font-medium text-text-primary">
+                Détachement dividende
+              </div>
+              <div className="text-xs text-text-secondary mt-0.5">
+                {formatDateLong(nextDiv.exDate)}
+              </div>
+              {nextDiv.amount && (
+                <div className="text-xxs text-text-tertiary mt-0.5">
+                  {formatCurrency(nextDiv.amount, currency)} par action
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
