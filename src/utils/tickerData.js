@@ -123,29 +123,41 @@ export function extractAnalystEstimates(response) {
 
 export function extractRevenueGrowthYoY(fundamentalsResponse) {
   if (!fundamentalsResponse || !fundamentalsResponse.data) return null;
-  const incomeData =
-    fundamentalsResponse.data.income || fundamentalsResponse.data;
+  const d = fundamentalsResponse.data;
 
-  if (Array.isArray(incomeData) && incomeData.length >= 2) {
-    const recent = incomeData[0]?.revenue;
-    const previous = incomeData[1]?.revenue;
-    if (recent && previous && previous !== 0) {
-      return (recent - previous) / previous;
+  if (d.income && typeof d.income === 'object' && !Array.isArray(d.income)) {
+    const revenueKeys = [
+      'Total Revenue',
+      'Revenue',
+      'Operating Revenue',
+      'TotalRevenue',
+    ];
+    let revenueDict = null;
+    for (const key of revenueKeys) {
+      if (d.income[key]) {
+        revenueDict = d.income[key];
+        break;
+      }
     }
+    if (!revenueDict) return null;
+
+    const entries = Object.entries(revenueDict)
+      .filter(([, value]) => value !== null && value !== undefined)
+      .sort((a, b) => b[0].localeCompare(a[0]));
+
+    if (entries.length < 2) return null;
+    const recent = entries[0][1];
+    const previous = entries[1][1];
+    if (!recent || !previous || previous === 0) return null;
+
+    return (recent - previous) / previous;
   }
 
-  if (typeof incomeData === 'object' && !Array.isArray(incomeData)) {
-    const dates = Object.keys(incomeData).sort().reverse();
-    if (dates.length >= 2) {
-      const recent =
-        incomeData[dates[0]]?.['Total Revenue'] ||
-        incomeData[dates[0]]?.totalRevenue;
-      const previous =
-        incomeData[dates[1]]?.['Total Revenue'] ||
-        incomeData[dates[1]]?.totalRevenue;
-      if (recent && previous && previous !== 0) {
-        return (recent - previous) / previous;
-      }
+  if (Array.isArray(d) && d.length >= 2) {
+    const recent = d[0]?.revenue;
+    const previous = d[1]?.revenue;
+    if (recent && previous && previous !== 0) {
+      return (recent - previous) / previous;
     }
   }
 
@@ -199,20 +211,30 @@ export function extractNextDividend(response) {
 export function extractNews(response, limit = 3) {
   if (!response || !response.data) return [];
   const d = response.data;
+  if (!Array.isArray(d)) return [];
 
-  if (Array.isArray(d)) {
-    return d.slice(0, limit).map((n) => ({
-      title: pick(n, 'title'),
-      source: pick(n, 'site', 'publisher'),
-      publishedDate: pick(
-        n,
-        'publishedDate',
-        'date',
-        'providerPublishTime'
-      ),
-      url: pick(n, 'url', 'link'),
-    }));
-  }
-
-  return [];
+  return d
+    .slice(0, limit)
+    .map((item) => {
+      if (item && item.content) {
+        const c = item.content;
+        return {
+          title: c.title,
+          source: c.provider?.displayName,
+          publishedDate: c.pubDate || c.displayTime,
+          url:
+            c.clickThroughUrl?.url ||
+            c.canonicalUrl?.url ||
+            c.previewUrl ||
+            null,
+        };
+      }
+      return {
+        title: pick(item, 'title'),
+        source: pick(item, 'site', 'publisher'),
+        publishedDate: pick(item, 'publishedDate', 'date'),
+        url: pick(item, 'url', 'link'),
+      };
+    })
+    .filter((n) => n.title);
 }

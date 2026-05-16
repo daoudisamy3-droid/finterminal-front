@@ -12,10 +12,9 @@ import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
 import { formatCurrency } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
-const TIMEFRAMES = ['1J', '1S', '1M', '3M', '1A', '5A', 'MAX'];
+const TIMEFRAMES = ['1S', '1M', '3M', '1A', '5A', 'MAX'];
 
 const TIMEFRAME_DAYS = {
-  '1J': 1,
   '1S': 7,
   '1M': 30,
   '3M': 90,

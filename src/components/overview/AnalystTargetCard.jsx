@@ -1,4 +1,4 @@
-import { useTickerAnalystEstimates } from '../../hooks/useTickerAnalystEstimates';
+import { useTickerPriceTarget } from '../../hooks/useTickerPriceTarget';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import { formatCurrency, formatPercent } from '../../utils/format';
@@ -8,7 +8,7 @@ export default function AnalystTargetCard({ symbol, currency = 'USD' }) {
     data: estimates,
     isLoading: estLoading,
     isError: estError,
-  } = useTickerAnalystEstimates(symbol);
+  } = useTickerPriceTarget(symbol);
   const { data: quote } = useTickerQuote(symbol);
 
   if (estLoading) {
