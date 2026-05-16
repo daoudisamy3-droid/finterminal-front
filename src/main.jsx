@@ -1,10 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
 import LandingPage from './pages/LandingPage';
 import TickerPage from './pages/TickerPage';
+import OverviewTab from './pages/ticker-tabs/OverviewTab';
+import PricesTab from './pages/ticker-tabs/PricesTab';
+import FundamentalsTab from './pages/ticker-tabs/FundamentalsTab';
+import ValuationTab from './pages/ticker-tabs/ValuationTab';
+import SmartMoneyTab from './pages/ticker-tabs/SmartMoneyTab';
+import AnalystsTab from './pages/ticker-tabs/AnalystsTab';
+import CalendarTab from './pages/ticker-tabs/CalendarTab';
+import NewsTab from './pages/ticker-tabs/NewsTab';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -13,7 +21,17 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/ticker/:symbol" element={<TickerPage />} />
+          <Route path="/ticker/:symbol" element={<TickerPage />}>
+            <Route index element={<Navigate to="overview" replace />} />
+            <Route path="overview" element={<OverviewTab />} />
+            <Route path="prices" element={<PricesTab />} />
+            <Route path="fundamentals" element={<FundamentalsTab />} />
+            <Route path="valuation" element={<ValuationTab />} />
+            <Route path="smart-money" element={<SmartMoneyTab />} />
+            <Route path="analysts" element={<AnalystsTab />} />
+            <Route path="calendar" element={<CalendarTab />} />
+            <Route path="news" element={<NewsTab />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
