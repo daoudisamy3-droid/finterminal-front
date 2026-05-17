@@ -799,3 +799,32 @@ export function computeDividendGrowth(dividends, index) {
   if (!previous.amount || previous.amount === 0) return null;
   return (current.amount - previous.amount) / previous.amount;
 }
+
+export function extractNewsFull(response) {
+  if (!response || !response.data) return [];
+  const arr = Array.isArray(response.data) ? response.data : [];
+  return arr
+    .map((item) => {
+      const c = item.content || item;
+      let thumbnailUrl = null;
+      if (c.thumbnail && c.thumbnail.resolutions && c.thumbnail.resolutions.length > 0) {
+        const small = c.thumbnail.resolutions.find((r) => r.tag === '170x128');
+        thumbnailUrl = small ? small.url : c.thumbnail.resolutions[0].url;
+      }
+      const link =
+        (c.clickThroughUrl && c.clickThroughUrl.url) ||
+        (c.canonicalUrl && c.canonicalUrl.url) ||
+        null;
+      return {
+        id: c.id || item.id,
+        title: c.title || '',
+        summary: c.summary || '',
+        pubDate: c.pubDate || c.displayTime || null,
+        provider: c.provider ? c.provider.displayName : null,
+        thumbnailUrl,
+        link,
+      };
+    })
+    .filter((n) => n.title && n.link)
+    .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+}
