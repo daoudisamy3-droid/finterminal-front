@@ -685,3 +685,117 @@ export function computeBeatRate(surprises) {
   const beats = valid.filter((s) => s.epsActual > s.epsEstimated).length;
   return beats / valid.length;
 }
+
+export function extractDividendsList(response) {
+  if (!response || !response.data) return [];
+  const d = response.data;
+  let raw = null;
+
+  if (d.dividends && Array.isArray(d.dividends)) {
+    raw = d.dividends.map((div) => ({
+      date: div.date,
+      amount: parseFloat(div.dividend || div.adjDividend || 0),
+      paymentDate: div.paymentDate || null,
+      recordDate: div.recordDate || null,
+      declarationDate: div.declarationDate || null,
+      frequency: div.frequency || null,
+      yield: div.yield || null,
+    }));
+  } else if (d.dividends && typeof d.dividends === 'object') {
+    raw = Object.entries(d.dividends).map(([date, amount]) => ({
+      date: date.slice(0, 10),
+      amount: parseFloat(amount),
+      paymentDate: null,
+      recordDate: null,
+      declarationDate: null,
+      frequency: null,
+      yield: null,
+    }));
+  }
+
+  if (!raw) return [];
+
+  return raw
+    .filter((d) => d.date && d.amount > 0)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+export function extractSplitsList(response) {
+  if (!response || !response.data) return [];
+  const d = response.data;
+
+  if (d.splits && Array.isArray(d.splits)) {
+    return d.splits
+      .map((s) => ({
+        date: s.date,
+        ratio: `${s.numerator}:${s.denominator}`,
+        numerator: s.numerator,
+        denominator: s.denominator,
+      }))
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
+  }
+
+  if (d.splits && typeof d.splits === 'object' && !Array.isArray(d.splits)) {
+    return Object.entries(d.splits)
+      .map(([date, ratio]) => ({
+        date: date.slice(0, 10),
+        ratio: `${ratio}:1`,
+        numerator: ratio,
+        denominator: 1,
+      }))
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
+  }
+
+  return [];
+}
+
+export function extractNextEarningsV2(response) {
+  if (!response || !response.data) return null;
+  const d = response.data;
+  if (!Array.isArray(d) || d.length === 0) return null;
+
+  const now = new Date();
+  const normalized = d
+    .map((row) => {
+      if (row['Earnings Date'] !== undefined) {
+        return {
+          date: row['Earnings Date'],
+          epsEstimated: row['EPS Estimate'],
+          epsActual: row['Reported EPS'],
+          revenueEstimated: null,
+        };
+      }
+      return {
+        date: row.date,
+        epsEstimated: row.epsEstimated,
+        epsActual: row.epsActual,
+        revenueEstimated: row.revenueEstimated,
+      };
+    })
+    .filter((row) => row.date)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  const next = normalized.find((row) => new Date(row.date) >= now);
+  if (!next) return null;
+
+  const eventDate = new Date(next.date);
+  const daysUntil = Math.ceil((eventDate - now) / (1000 * 60 * 60 * 24));
+
+  return {
+    date: next.date,
+    epsEstimated: next.epsEstimated,
+    revenueEstimated: next.revenueEstimated,
+    daysUntil,
+  };
+}
+
+export function computeDividendGrowth(dividends, index) {
+  if (!dividends || dividends.length === 0 || index < 0 || index >= dividends.length) return null;
+  const current = dividends[index];
+  const stepBack = current.frequency === 'Quarterly' ? 4 : 1;
+  const previousIdx = index + stepBack;
+  if (previousIdx >= dividends.length) return null;
+  const previous = dividends[previousIdx];
+  if (!previous.amount || previous.amount === 0) return null;
+  return (current.amount - previous.amount) / previous.amount;
+}

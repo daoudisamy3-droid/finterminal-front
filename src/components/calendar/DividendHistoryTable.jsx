@@ -1,0 +1,103 @@
+import { useTickerDividendsList } from '../../hooks/useTickerDividendsList';
+import { LoadingSkeleton, DataUnavailable } from '../ui';
+import { computeDividendGrowth } from '../../utils/tickerData';
+import { formatCurrency, formatPercent } from '../../utils/format';
+import { formatDateShort } from '../../utils/date';
+
+export default function DividendHistoryTable({ symbol, currency = 'USD' }) {
+  const { data: dividends, isLoading } = useTickerDividendsList(symbol);
+
+  if (isLoading) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-4">
+        <LoadingSkeleton className="h-64" />
+      </div>
+    );
+  }
+
+  if (!dividends || dividends.length === 0) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-4">
+        <DataUnavailable reason="Aucun historique de dividendes" />
+      </div>
+    );
+  }
+
+  const recent = dividends.slice(0, 15);
+  const hasPaymentDate = recent.some((d) => d.paymentDate);
+
+  return (
+    <div className="bg-bg-card border border-border rounded-card overflow-hidden">
+      <div className="px-4 py-3 border-b border-border">
+        <h3 className="text-sm font-semibold text-text-primary">
+          Historique des dividendes (15 derniers)
+        </h3>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr className="border-b border-border">
+              <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Ex-div
+              </th>
+              {hasPaymentDate && (
+                <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                  Versement
+                </th>
+              )}
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Montant
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Δ vs N-1
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {recent.map((div, idx) => {
+              const realIndex = dividends.indexOf(div);
+              const growth = computeDividendGrowth(dividends, realIndex);
+              const growthColor =
+                growth === null
+                  ? 'text-text-tertiary'
+                  : growth > 0
+                  ? 'text-semantic-positive'
+                  : growth < 0
+                  ? 'text-semantic-negative'
+                  : 'text-text-tertiary';
+              return (
+                <tr
+                  key={`${div.date}-${idx}`}
+                  className="border-b border-border last:border-b-0 hover:bg-bg-hover transition-colors"
+                >
+                  <td className="py-2 px-3 text-sm text-text-primary font-mono whitespace-nowrap">
+                    {formatDateShort(div.date)}
+                  </td>
+                  {hasPaymentDate && (
+                    <td className="py-2 px-3 text-sm text-text-secondary font-mono whitespace-nowrap">
+                      {div.paymentDate ? formatDateShort(div.paymentDate) : '—'}
+                    </td>
+                  )}
+                  <td className="py-2 px-3 text-right font-mono text-[13px] text-text-primary font-tabular whitespace-nowrap">
+                    {formatCurrency(div.amount, currency)}
+                  </td>
+                  <td
+                    className={`py-2 px-3 text-right font-mono text-[13px] font-tabular ${growthColor}`}
+                  >
+                    {growth !== null
+                      ? formatPercent(growth, {
+                          alreadyPercent: false,
+                          withSign: true,
+                          decimals: 1,
+                        })
+                      : '—'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
