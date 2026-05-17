@@ -577,3 +577,111 @@ export function extractHolders(response) {
       : [],
   };
 }
+
+export function extractAnalystEstimatesV2(response) {
+  if (!response || !response.data) return null;
+  const d = response.data;
+  if (!Array.isArray(d) || d.length === 0) return null;
+
+  const first = d[0];
+  const isFMPForward = first.revenueAvg !== undefined || first.epsAvg !== undefined;
+  const isYFRecommendations = first.strongBuy !== undefined || first.period !== undefined;
+
+  if (isFMPForward) {
+    return {
+      type: 'forward',
+      rows: d
+        .map((row) => ({
+          year: row.date ? String(row.date).slice(0, 4) : null,
+          date: row.date,
+          revenueAvg: row.revenueAvg,
+          revenueLow: row.revenueLow,
+          revenueHigh: row.revenueHigh,
+          epsAvg: row.epsAvg,
+          epsLow: row.epsLow,
+          epsHigh: row.epsHigh,
+          ebitdaAvg: row.ebitdaAvg,
+          netIncomeAvg: row.netIncomeAvg,
+          numAnalystsRevenue: row.numAnalystsRevenue,
+          numAnalystsEps: row.numAnalystsEps,
+        }))
+        .filter((r) => r.year)
+        .sort((a, b) => a.year.localeCompare(b.year)),
+    };
+  }
+
+  if (isYFRecommendations) {
+    return {
+      type: 'recommendations',
+      rows: d.map((row) => ({
+        period: row.period,
+        strongBuy: row.strongBuy || 0,
+        buy: row.buy || 0,
+        hold: row.hold || 0,
+        sell: row.sell || 0,
+        strongSell: row.strongSell || 0,
+      })),
+    };
+  }
+
+  return null;
+}
+
+export function extractEarningsSurprises(response, limit = 12) {
+  if (!response || !response.data) return [];
+  const d = response.data;
+  if (!Array.isArray(d) || d.length === 0) return [];
+
+  return d
+    .map((row) => {
+      if (row['Earnings Date'] !== undefined) {
+        const estimate = row['EPS Estimate'];
+        const actual = row['Reported EPS'];
+        const surprise = row['Surprise(%)'];
+        return {
+          date: row['Earnings Date'],
+          epsEstimated: estimate,
+          epsActual: actual,
+          revenueEstimated: null,
+          revenueActual: null,
+          surprisePct:
+            surprise !== null && surprise !== undefined
+              ? surprise / 100
+              : actual && estimate && estimate !== 0
+              ? (actual - estimate) / Math.abs(estimate)
+              : null,
+        };
+      }
+      return {
+        date: row.date,
+        epsEstimated: row.epsEstimated,
+        epsActual: row.epsActual,
+        revenueEstimated: row.revenueEstimated,
+        revenueActual: row.revenueActual,
+        surprisePct:
+          row.epsActual && row.epsEstimated && row.epsEstimated !== 0
+            ? (row.epsActual - row.epsEstimated) / Math.abs(row.epsEstimated)
+            : null,
+      };
+    })
+    .filter(
+      (row) =>
+        row.date && row.epsActual !== null && row.epsActual !== undefined
+    )
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, limit);
+}
+
+export function computeBeatRate(surprises) {
+  if (!surprises || surprises.length === 0) return null;
+  const valid = surprises.filter(
+    (s) =>
+      s.epsActual !== null &&
+      s.epsActual !== undefined &&
+      s.epsEstimated !== null &&
+      s.epsEstimated !== undefined
+  );
+  if (valid.length === 0) return null;
+  const beats = valid.filter((s) => s.epsActual > s.epsEstimated).length;
+  return beats / valid.length;
+}
