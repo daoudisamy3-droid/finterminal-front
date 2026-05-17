@@ -159,19 +159,24 @@ export default function ValuationTab() {
   ];
 
   // CARTE 4 — Dividendes
-  const normalizeYield = (v) => {
-    if (v === null || v === undefined || isNaN(v)) return null;
-    return v > 1 ? v / 100 : v;
-  };
-  const yieldNorm = normalizeYield(ratios.dividendYield);
-
   const dividendMetrics = [
     {
       label: 'Rendement',
-      value: yieldNorm !== null ? pct(yieldNorm) : '—',
+      value:
+        ratios.dividendYield !== null &&
+        ratios.dividendYield !== undefined &&
+        !isNaN(ratios.dividendYield)
+          ? formatPercent(ratios.dividendYield, {
+              alreadyPercent: true,
+              withSign: false,
+              decimals: 2,
+            })
+          : '—',
       color:
-        yieldNorm !== null
-          ? yieldNorm > 0.03
+        ratios.dividendYield !== null &&
+        ratios.dividendYield !== undefined &&
+        !isNaN(ratios.dividendYield)
+          ? ratios.dividendYield > 3
             ? 'text-semantic-positive'
             : undefined
           : undefined,
