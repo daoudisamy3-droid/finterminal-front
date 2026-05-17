@@ -469,3 +469,111 @@ export function computeDividendStats(dividendsResponse) {
     lastAmount: last?.amount,
   };
 }
+
+function getInsiderTransactionType(item) {
+  const text = (item.Text || item.text || '').toLowerCase();
+  if (text.includes('sale')) return 'SELL';
+  if (text.includes('purchase') || text.includes('buy')) return 'BUY';
+  if (text.includes('gift')) return 'GIFT';
+  return 'GRANT';
+}
+
+export function extractInsiderTransactions(response, limit = 30) {
+  if (!response || !response.data) return [];
+  const d = response.data;
+  if (!Array.isArray(d) || d.length === 0) return [];
+
+  return d
+    .map((item) => ({
+      date: item['Start Date'] || item.date || item.startDate,
+      insider: item.Insider || item.insider || item.reportingName,
+      position: item.Position || item.position || item.title || '',
+      type: getInsiderTransactionType(item),
+      shares: item.Shares || item.shares || 0,
+      value: item.Value !== undefined ? item.Value : item.value,
+      ownership: item.Ownership || item.ownership || '',
+      text: item.Text || item.text || '',
+    }))
+    .filter((row) => row.date && row.insider)
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, limit);
+}
+
+export function computeInsiderStats(transactions, days = 180) {
+  if (!transactions || transactions.length === 0) return null;
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - days);
+
+  const recent = transactions.filter((t) => new Date(t.date) >= cutoff);
+  if (recent.length === 0) return null;
+
+  let buyCount = 0;
+  let sellCount = 0;
+  let giftCount = 0;
+  let grantCount = 0;
+  let totalBuyValue = 0;
+  let totalSellValue = 0;
+
+  recent.forEach((t) => {
+    if (t.type === 'BUY') {
+      buyCount++;
+      if (t.value && t.value > 0) totalBuyValue += t.value;
+    } else if (t.type === 'SELL') {
+      sellCount++;
+      if (t.value && t.value > 0) totalSellValue += t.value;
+    } else if (t.type === 'GIFT') {
+      giftCount++;
+    } else {
+      grantCount++;
+    }
+  });
+
+  return {
+    totalCount: recent.length,
+    buyCount,
+    sellCount,
+    giftCount,
+    grantCount,
+    totalBuyValue,
+    totalSellValue,
+    netActivity: totalBuyValue - totalSellValue,
+  };
+}
+
+export function extractHolders(response) {
+  if (!response || !response.data) return null;
+  const d = response.data;
+
+  const major = {};
+  if (Array.isArray(d.major)) {
+    d.major.forEach((item) => {
+      if (item.index && item.Value !== undefined) {
+        major[item.index] = item.Value;
+      }
+    });
+  }
+
+  const normalizeHolder = (item) => ({
+    holder: item.Holder || item.holder || '',
+    pctHeld: item.pctHeld,
+    shares: item.Shares || item.shares,
+    value: item.Value || item.value,
+    pctChange: item.pctChange,
+    dateReported: item['Date Reported'] || item.dateReported,
+  });
+
+  return {
+    major: {
+      insidersPercent: major.insidersPercentHeld,
+      institutionsPercent: major.institutionsPercentHeld,
+      institutionsFloatPercent: major.institutionsFloatPercentHeld,
+      institutionsCount: major.institutionsCount,
+    },
+    institutional: Array.isArray(d.institutional)
+      ? d.institutional.map(normalizeHolder).filter((h) => h.holder)
+      : [],
+    mutualfund: Array.isArray(d.mutualfund)
+      ? d.mutualfund.map(normalizeHolder).filter((h) => h.holder)
+      : [],
+  };
+}
