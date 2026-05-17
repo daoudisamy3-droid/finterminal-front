@@ -93,12 +93,32 @@ export function extractRatios(response) {
   const d = unwrapTickerData(response);
   if (!d) return null;
   return {
-    peTtm: pick(d, 'priceToEarningsRatio', 'peRatio', 'trailingPE', 'pe'),
+    peTtm: pick(d, 'priceEarningsRatio', 'peRatio', 'trailingPE', 'pe'),
+    peForward: pick(d, 'forwardPE'),
     pb: pick(d, 'priceToBookRatio', 'priceToBook', 'pb'),
+    ps: pick(d, 'priceToSalesRatio', 'priceToSalesTrailing12Months', 'ps'),
+    peg: pick(d, 'priceEarningsToGrowthRatio', 'pegRatio'),
+    evEbitda: pick(d, 'enterpriseValueOverEBITDA', 'enterpriseToEbitda'),
+    evRevenue: pick(d, 'enterpriseValueMultiple', 'enterpriseToRevenue'),
+
     roe: pick(d, 'returnOnEquity', 'roe'),
-    netMargin: pick(d, 'netProfitMargin', 'netMargin', 'profitMargins'),
+    roa: pick(d, 'returnOnAssets', 'roa'),
+    roic: pick(d, 'returnOnCapitalEmployed', 'returnOnCapital', 'roic'),
     grossMargin: pick(d, 'grossProfitMargin', 'grossMargins'),
     operatingMargin: pick(d, 'operatingProfitMargin', 'operatingMargins'),
+    netMargin: pick(d, 'netProfitMargin', 'netMargin', 'profitMargins'),
+
+    debtEquity: pick(d, 'debtEquityRatio', 'debtToEquity'),
+    currentRatio: pick(d, 'currentRatio'),
+    quickRatio: pick(d, 'quickRatio'),
+    debtEbitda: pick(d, 'netDebtToEBITDA'),
+    interestCoverage: pick(d, 'interestCoverage'),
+
+    dividendYield: pick(d, 'dividendYield'),
+    payoutRatio: pick(d, 'payoutRatio'),
+    dividendPerShare: pick(d, 'dividendPerShareTTM', 'lastDividend'),
+
+    beta: pick(d, 'beta'),
   };
 }
 
@@ -387,5 +407,65 @@ function normalizeFundamentalsYF(d) {
     income: incomeRows.filter((r) => Object.keys(r.values).length > 0),
     balance: balanceRows.filter((r) => Object.keys(r.values).length > 0),
     cashflow: cashflowRows.filter((r) => Object.keys(r.values).length > 0),
+  };
+}
+
+export function computeDividendStats(dividendsResponse) {
+  if (!dividendsResponse || !dividendsResponse.data) return null;
+  const d = dividendsResponse.data;
+
+  let dividends = [];
+  if (Array.isArray(d)) {
+    dividends = d;
+  } else if (d.dividends && Array.isArray(d.dividends)) {
+    dividends = d.dividends;
+  } else if (typeof d === 'object') {
+    dividends = Object.entries(d).map(([date, amount]) => ({ date, amount }));
+  }
+
+  if (dividends.length === 0) return null;
+
+  const normalized = dividends
+    .map((div) => ({
+      date: div.date || div.exDividendDate || div.recordDate,
+      amount: parseFloat(div.dividend || div.adjDividend || div.amount || 0),
+    }))
+    .filter((d) => d.date && d.amount > 0)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  if (normalized.length === 0) return null;
+
+  const byYear = {};
+  normalized.forEach((d) => {
+    const year = new Date(d.date).getFullYear();
+    if (!byYear[year]) byYear[year] = 0;
+    byYear[year] += d.amount;
+  });
+
+  const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
+
+  const currentYear = new Date().getFullYear();
+  let yearsConsecutive = 0;
+  for (let y = currentYear; y >= years[years.length - 1]; y--) {
+    if (byYear[y] > 0) yearsConsecutive++;
+    else break;
+  }
+
+  let growthRate5Y = null;
+  if (years.length >= 5) {
+    const recent = byYear[years[0]];
+    const oldFive = byYear[years[4]] || byYear[years[years.length - 1]];
+    if (recent && oldFive && oldFive > 0) {
+      growthRate5Y = Math.pow(recent / oldFive, 1 / 5) - 1;
+    }
+  }
+
+  const last = normalized[normalized.length - 1];
+
+  return {
+    yearsConsecutive,
+    growthRate5Y,
+    lastExDate: last?.date,
+    lastAmount: last?.amount,
   };
 }
