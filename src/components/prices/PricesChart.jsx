@@ -143,9 +143,35 @@ export default function PricesChart({ symbol }) {
           labelBackgroundColor: COLORS.tooltipBg,
         },
       },
+      handleScroll: {
+        mouseWheel: true,
+        pressedMouseMove: true,
+        horzTouchDrag: true,
+        vertTouchDrag: false,
+      },
+      handleScale: {
+        mouseWheel: true,
+        pinch: true,
+        axisPressedMouseMove: {
+          time: true,
+          price: false,
+        },
+      },
     });
 
     chartsRef.current.main = chart;
+
+    requestAnimationFrame(() => {
+      const container = mainContainerRef.current;
+      if (container && chartsRef.current.main) {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w > 0) {
+          chartsRef.current.main.resize(w, h);
+          chartsRef.current.main.timeScale().fitContent();
+        }
+      }
+    });
 
     return () => {
       Object.values(chartsRef.current).forEach((c) => c?.remove?.());

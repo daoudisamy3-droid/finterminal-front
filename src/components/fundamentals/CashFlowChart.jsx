@@ -45,7 +45,7 @@ export default function CashFlowChart({ cashflowRows, years, currency = 'USD' })
   return (
     <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex flex-col">
       <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
-        Flux de trésorerie (5 ans)
+        Flux de trésorerie ({years.length} ans)
       </div>
       <div className="flex-1">
         <ResponsiveContainer width="100%" height="100%">
