@@ -167,21 +167,16 @@ export default function PriceChart({ symbol }) {
     chartRef.current.timeScale().fitContent();
   }, [filteredData, isPositive]);
 
-  if (isLoading) {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4 h-[280px]">
-        <LoadingSkeleton className="w-full h-full" />
-      </div>
-    );
-  }
-
-  if (isError || filteredData.length === 0) {
+  if (isError && (!filteredData || filteredData.length === 0)) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex items-center justify-center">
         <DataUnavailable reason="Aucune donnée OHLCV disponible" />
       </div>
     );
   }
+
+  const showSkeleton = isLoading;
+  const showEmpty = !isLoading && filteredData.length === 0;
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex flex-col">
@@ -193,7 +188,19 @@ export default function PriceChart({ symbol }) {
         />
       </div>
 
-      <div ref={containerRef} className="flex-1 w-full" />
+      <div className="flex-1 w-full relative">
+        <div ref={containerRef} className="absolute inset-0" />
+        {showSkeleton && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <LoadingSkeleton className="w-full h-full" />
+          </div>
+        )}
+        {showEmpty && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <DataUnavailable reason="Aucune donnée OHLCV disponible" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
