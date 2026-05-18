@@ -96,13 +96,26 @@ export default function PriceChart({ symbol }) {
 
     const resizeObserver = new ResizeObserver(() => {
       if (containerRef.current && chartRef.current) {
-        chartRef.current.applyOptions({
-          width: containerRef.current.clientWidth,
-          height: containerRef.current.clientHeight,
-        });
+        const w = containerRef.current.clientWidth;
+        const h = containerRef.current.clientHeight;
+        if (w > 0) {
+          chartRef.current.resize(w, h);
+          chartRef.current.timeScale().fitContent();
+        }
       }
     });
     resizeObserver.observe(containerRef.current);
+
+    requestAnimationFrame(() => {
+      if (containerRef.current && chartRef.current) {
+        const w = containerRef.current.clientWidth;
+        const h = containerRef.current.clientHeight;
+        if (w > 0) {
+          chartRef.current.resize(w, h);
+          chartRef.current.timeScale().fitContent();
+        }
+      }
+    });
 
     return () => {
       resizeObserver.disconnect();

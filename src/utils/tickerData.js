@@ -330,12 +330,45 @@ function normalizeFundamentalsFMP(d) {
     buildRow('Flux de financement', 'netCashUsedProvidedByFinancingActivities', cashflowArr),
   ];
 
-  return {
+  const incomeFiltered = income.filter((r) => Object.keys(r.values).length > 0);
+  const balanceFiltered = balance.filter((r) => Object.keys(r.values).length > 0);
+  const cashflowFiltered = cashflow.filter((r) => Object.keys(r.values).length > 0);
+
+  const completeYears = filterCompleteYears(
     years,
-    income: income.filter((r) => Object.keys(r.values).length > 0),
-    balance: balance.filter((r) => Object.keys(r.values).length > 0),
-    cashflow: cashflow.filter((r) => Object.keys(r.values).length > 0),
+    incomeFiltered,
+    balanceFiltered,
+    cashflowFiltered
+  );
+
+  return {
+    years: completeYears,
+    income: incomeFiltered,
+    balance: balanceFiltered,
+    cashflow: cashflowFiltered,
   };
+}
+
+function filterCompleteYears(years, incomeRows, balanceRows, cashflowRows) {
+  const revenueRow = incomeRows.find((r) => r.label === "Chiffre d'affaires");
+  const netIncomeRow = incomeRows.find((r) => r.label === 'Résultat net');
+  const totalAssetsRow = balanceRows.find((r) => r.label === 'Total actifs');
+  const ocfRow = cashflowRows.find(
+    (r) => r.label === "Flux d'exploitation (OCF)"
+  );
+
+  return years.filter((year) => {
+    const hasValue = (row) =>
+      row &&
+      row.values[year] !== null &&
+      row.values[year] !== undefined;
+    return (
+      hasValue(revenueRow) ||
+      hasValue(netIncomeRow) ||
+      hasValue(totalAssetsRow) ||
+      hasValue(ocfRow)
+    );
+  });
 }
 
 function normalizeFundamentalsYF(d) {
@@ -402,11 +435,22 @@ function normalizeFundamentalsYF(d) {
     buildRow('Flux de financement', 'Financing Cash Flow', cashflow),
   ];
 
-  return {
+  const incomeFiltered = incomeRows.filter((r) => Object.keys(r.values).length > 0);
+  const balanceFiltered = balanceRows.filter((r) => Object.keys(r.values).length > 0);
+  const cashflowFiltered = cashflowRows.filter((r) => Object.keys(r.values).length > 0);
+
+  const completeYears = filterCompleteYears(
     years,
-    income: incomeRows.filter((r) => Object.keys(r.values).length > 0),
-    balance: balanceRows.filter((r) => Object.keys(r.values).length > 0),
-    cashflow: cashflowRows.filter((r) => Object.keys(r.values).length > 0),
+    incomeFiltered,
+    balanceFiltered,
+    cashflowFiltered
+  );
+
+  return {
+    years: completeYears,
+    income: incomeFiltered,
+    balance: balanceFiltered,
+    cashflow: cashflowFiltered,
   };
 }
 

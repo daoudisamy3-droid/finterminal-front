@@ -18,7 +18,7 @@ export default function DividendHistoryTable({ symbol, currency = 'USD' }) {
   if (!dividends || dividends.length === 0) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4">
-        <DataUnavailable reason="Aucun historique de dividendes" />
+        <DataUnavailable reason="Cette société ne verse pas de dividende" />
       </div>
     );
   }

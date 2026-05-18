@@ -56,7 +56,7 @@ export default function RevenueMarginsChart({ incomeRows, years, currency = 'USD
   return (
     <div className="bg-bg-card border border-border rounded-card p-4 h-[320px] flex flex-col">
       <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
-        CA & Marges (5 ans)
+        CA & Marges ({years.length} ans)
       </div>
       <div className="flex-1">
         <ResponsiveContainer width="100%" height="100%">

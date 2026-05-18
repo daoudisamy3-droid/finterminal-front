@@ -44,7 +44,7 @@ export default function DebtEquityChart({ balanceRows, years, currency = 'USD' }
   return (
     <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex flex-col">
       <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
-        Dette, Cash & Capitaux propres (5 ans)
+        Dette, Cash & Capitaux propres ({years.length} ans)
       </div>
       <div className="flex-1">
         <ResponsiveContainer width="100%" height="100%">
