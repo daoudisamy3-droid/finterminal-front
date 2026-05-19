@@ -872,3 +872,30 @@ export function extractNewsFull(response) {
     .filter((n) => n.title && n.link)
     .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 }
+
+export function extractAnalystGrades(response) {
+  if (!response || !response.data) return null;
+  const d = response.data;
+  if (!Array.isArray(d) || d.length === 0) return null;
+  const row = d[0];
+  if (!row) return null;
+
+  const strongBuy = row.strongBuy || 0;
+  const buy = row.buy || 0;
+  const hold = row.hold || 0;
+  const sell = row.sell || 0;
+  const strongSell = row.strongSell || 0;
+  const total = strongBuy + buy + hold + sell + strongSell;
+
+  if (total === 0) return null;
+
+  return {
+    strongBuy,
+    buy,
+    hold,
+    sell,
+    strongSell,
+    total,
+    consensus: row.consensus || null,
+  };
+}

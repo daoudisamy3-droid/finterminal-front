@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerAnalystEstimates } from '../../hooks/useTickerAnalystEstimates';
+import { useTickerAnalystGrades } from '../../hooks/useTickerAnalystGrades';
 import { useTickerEarningsSurprises } from '../../hooks/useTickerEarningsSurprises';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import PriceTargetCard from '../../components/analysts/PriceTargetCard';
@@ -16,10 +17,14 @@ export default function AnalystsTab() {
 
   const { data: estimates, isLoading: estimatesLoading } =
     useTickerAnalystEstimates(upperSymbol);
+  const { data: grades, isLoading: gradesLoading } =
+    useTickerAnalystGrades(upperSymbol);
   const { data: surprises, isLoading: surprisesLoading } =
     useTickerEarningsSurprises(upperSymbol);
 
-  if (estimatesLoading || surprisesLoading) {
+  const isLoading = estimatesLoading || gradesLoading || surprisesLoading;
+
+  if (isLoading) {
     return (
       <div className="p-6 space-y-4">
         <div className="grid grid-cols-2 gap-4">
@@ -32,26 +37,12 @@ export default function AnalystsTab() {
   }
 
   const isForward = estimates?.type === 'forward';
-  const isRecommendations = estimates?.type === 'recommendations';
 
   return (
     <div className="p-6 space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <PriceTargetCard symbol={upperSymbol} currency={currency} />
-        {isRecommendations ? (
-          <RecommendationsGauge estimates={estimates} />
-        ) : (
-          <div className="bg-bg-card border border-border rounded-card p-5">
-            <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
-              Recommandations analystes
-            </div>
-            <div className="text-text-tertiary text-sm py-6 text-center">
-              Détail Strong Buy / Buy / Hold / Sell non disponible pour ce ticker.
-              <br />
-              Voir la cible consensus ci-contre.
-            </div>
-          </div>
-        )}
+        <RecommendationsGauge gradesData={grades} estimatesData={estimates} />
       </div>
 
       {isForward ? (
