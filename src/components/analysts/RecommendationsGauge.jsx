@@ -1,49 +1,98 @@
 import { useMemo } from 'react';
 import { formatNumber } from '../../utils/format';
 
-export default function RecommendationsGauge({ estimates }) {
-  const latest = useMemo(() => {
-    if (
-      !estimates ||
-      estimates.type !== 'recommendations' ||
-      !estimates.rows.length
-    )
-      return null;
-    return estimates.rows.find((r) => r.period === '0m') || estimates.rows[0];
-  }, [estimates]);
+export default function RecommendationsGauge({ gradesData, estimatesData }) {
+  const breakdown = useMemo(() => {
+    if (gradesData && gradesData.total > 0) {
+      return {
+        strongBuy: gradesData.strongBuy,
+        buy: gradesData.buy,
+        hold: gradesData.hold,
+        sell: gradesData.sell,
+        strongSell: gradesData.strongSell,
+        total: gradesData.total,
+        consensus: gradesData.consensus,
+        source: 'fmp',
+      };
+    }
 
-  if (!latest) {
+    if (
+      estimatesData &&
+      estimatesData.type === 'recommendations' &&
+      estimatesData.rows.length > 0
+    ) {
+      const latest =
+        estimatesData.rows.find((r) => r.period === '0m') ||
+        estimatesData.rows[0];
+      if (latest) {
+        const total =
+          latest.strongBuy +
+          latest.buy +
+          latest.hold +
+          latest.sell +
+          latest.strongSell;
+        if (total > 0) {
+          return {
+            strongBuy: latest.strongBuy,
+            buy: latest.buy,
+            hold: latest.hold,
+            sell: latest.sell,
+            strongSell: latest.strongSell,
+            total,
+            consensus: null,
+            source: 'yfinance',
+          };
+        }
+      }
+    }
+
+    return null;
+  }, [gradesData, estimatesData]);
+
+  if (!breakdown) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-5">
         <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
           Recommandations analystes
         </div>
         <div className="text-text-tertiary text-sm py-6 text-center">
-          Détail des recommandations indisponible
+          Détail des recommandations non disponible
         </div>
       </div>
     );
   }
 
-  const total =
-    latest.strongBuy +
-    latest.buy +
-    latest.hold +
-    latest.sell +
-    latest.strongSell;
-  const buyPct = total > 0 ? ((latest.strongBuy + latest.buy) / total) * 100 : 0;
-  const holdPct = total > 0 ? (latest.hold / total) * 100 : 0;
+  const buyPct =
+    ((breakdown.strongBuy + breakdown.buy) / breakdown.total) * 100;
+  const holdPct = (breakdown.hold / breakdown.total) * 100;
   const sellPct =
-    total > 0 ? ((latest.sell + latest.strongSell) / total) * 100 : 0;
+    ((breakdown.sell + breakdown.strongSell) / breakdown.total) * 100;
 
-  let verdict = 'HOLD';
-  let verdictColor = 'text-semantic-warning';
-  if (buyPct > 60) {
-    verdict = 'BUY';
-    verdictColor = 'text-semantic-positive';
-  } else if (sellPct > 40) {
-    verdict = 'SELL';
-    verdictColor = 'text-semantic-negative';
+  let verdict;
+  let verdictColor;
+  if (breakdown.consensus) {
+    const c = breakdown.consensus.toLowerCase();
+    if (c.includes('buy')) {
+      verdict = breakdown.consensus.toUpperCase();
+      verdictColor = 'text-semantic-positive';
+    } else if (c.includes('sell')) {
+      verdict = breakdown.consensus.toUpperCase();
+      verdictColor = 'text-semantic-negative';
+    } else {
+      verdict = breakdown.consensus.toUpperCase();
+      verdictColor = 'text-semantic-warning';
+    }
+  } else {
+    if (buyPct > 60) {
+      verdict = 'BUY';
+      verdictColor = 'text-semantic-positive';
+    } else if (sellPct > 40) {
+      verdict = 'SELL';
+      verdictColor = 'text-semantic-negative';
+    } else {
+      verdict = 'HOLD';
+      verdictColor = 'text-semantic-warning';
+    }
   }
 
   return (
@@ -82,25 +131,25 @@ export default function RecommendationsGauge({ estimates }) {
             Strong Buy
           </div>
           <div className="text-semantic-positive font-mono font-tabular text-base">
-            {latest.strongBuy}
+            {breakdown.strongBuy}
           </div>
         </div>
         <div>
           <div className="text-xxs uppercase text-text-tertiary mb-1">Buy</div>
           <div className="text-semantic-positive font-mono font-tabular text-base">
-            {latest.buy}
+            {breakdown.buy}
           </div>
         </div>
         <div>
           <div className="text-xxs uppercase text-text-tertiary mb-1">Hold</div>
           <div className="text-semantic-warning font-mono font-tabular text-base">
-            {latest.hold}
+            {breakdown.hold}
           </div>
         </div>
         <div>
           <div className="text-xxs uppercase text-text-tertiary mb-1">Sell</div>
           <div className="text-semantic-negative font-mono font-tabular text-base">
-            {latest.sell}
+            {breakdown.sell}
           </div>
         </div>
         <div>
@@ -108,7 +157,7 @@ export default function RecommendationsGauge({ estimates }) {
             Strong Sell
           </div>
           <div className="text-semantic-negative font-mono font-tabular text-base">
-            {latest.strongSell}
+            {breakdown.strongSell}
           </div>
         </div>
       </div>
@@ -116,7 +165,7 @@ export default function RecommendationsGauge({ estimates }) {
       <div className="border-t border-border mt-4 pt-3 flex justify-between text-sm">
         <span className="text-text-secondary">Total analystes</span>
         <span className="text-text-primary font-mono font-tabular">
-          {formatNumber(total, 0)}
+          {formatNumber(breakdown.total, 0)}
         </span>
       </div>
     </div>
