@@ -15,6 +15,11 @@ export async function fetchTickerData(symbol, family) {
   return data;
 }
 
+export async function fetchPortfolioSummary() {
+  const { data } = await apiClient.get('/api/v1/portfolio/summary');
+  return data;
+}
+
 export const TICKER_FAMILIES = {
   PROFILE: 'profile',
   QUOTE: 'quote',
