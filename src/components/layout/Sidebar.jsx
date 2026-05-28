@@ -1,9 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Briefcase, BarChart3, Calendar, Settings } from 'lucide-react';
+import { Search, Wallet, BarChart3, Calendar, Settings } from 'lucide-react';
 
 const NAV_ITEMS = [
   { icon: Search, label: 'Recherche', to: '/', enabled: true },
-  { icon: Briefcase, label: 'Portefeuille', to: '#', enabled: false },
+  { icon: Wallet, label: 'Portefeuille', to: '/portfolio', enabled: true },
   { icon: BarChart3, label: 'Macro', to: '#', enabled: false },
   { icon: Calendar, label: 'Calendrier', to: '#', enabled: false },
 ];
