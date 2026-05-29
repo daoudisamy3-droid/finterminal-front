@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
-import LandingPage from './pages/LandingPage';
+import DashboardHome from './pages/DashboardHome';
 import TickerPage from './pages/TickerPage';
 import PortfolioPage from './pages/PortfolioPage';
 import OverviewTab from './pages/ticker-tabs/OverviewTab';
@@ -21,7 +21,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<DashboardHome />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/ticker/:symbol" element={<TickerPage />}>
             <Route index element={<Navigate to="overview" replace />} />
