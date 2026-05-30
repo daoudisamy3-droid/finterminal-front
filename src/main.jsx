@@ -6,6 +6,8 @@ import { queryClient } from './lib/queryClient';
 import DashboardHome from './pages/DashboardHome';
 import TickerPage from './pages/TickerPage';
 import PortfolioPage from './pages/PortfolioPage';
+import MarketsPage from './pages/MarketsPage';
+import MacroPage from './pages/MacroPage';
 import OverviewTab from './pages/ticker-tabs/OverviewTab';
 import PricesTab from './pages/ticker-tabs/PricesTab';
 import FundamentalsTab from './pages/ticker-tabs/FundamentalsTab';
@@ -23,6 +25,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Routes>
           <Route path="/" element={<DashboardHome />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/markets" element={<MarketsPage />} />
+          <Route path="/macro" element={<MacroPage />} />
           <Route path="/ticker/:symbol" element={<TickerPage />}>
             <Route index element={<Navigate to="overview" replace />} />
             <Route path="overview" element={<OverviewTab />} />

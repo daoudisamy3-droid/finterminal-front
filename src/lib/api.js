@@ -20,6 +20,31 @@ export async function fetchPortfolioSummary() {
   return data;
 }
 
+export async function fetchMarketsIndices() {
+  const { data } = await apiClient.get('/api/v1/markets/indices');
+  return data;
+}
+
+export async function fetchMarketsForex() {
+  const { data } = await apiClient.get('/api/v1/markets/forex');
+  return data;
+}
+
+export async function fetchMarketsCommodities() {
+  const { data } = await apiClient.get('/api/v1/markets/commodities');
+  return data;
+}
+
+export async function fetchMacroEu() {
+  const { data } = await apiClient.get('/api/v1/macro/eu/dashboard');
+  return data;
+}
+
+export async function fetchMacroUs() {
+  const { data } = await apiClient.get('/api/v1/macro/us/dashboard');
+  return data;
+}
+
 export const TICKER_FAMILIES = {
   PROFILE: 'profile',
   QUOTE: 'quote',
