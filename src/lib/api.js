@@ -45,6 +45,11 @@ export async function fetchMacroUs() {
   return data;
 }
 
+export async function fetchPortfolioMacroContext() {
+  const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
+  return data;
+}
+
 export const TICKER_FAMILIES = {
   PROFILE: 'profile',
   QUOTE: 'quote',
