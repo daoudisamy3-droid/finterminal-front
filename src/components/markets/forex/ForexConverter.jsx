@@ -2,6 +2,9 @@ import { useState, useMemo } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { formatNumber } from '../../../utils/format';
 import { CURRENCY_KEYS, getRate, decimalsFor } from './forexUtils';
+import { SEMANTIC_COLORS } from '../colors';
+
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function ForexConverter({ data }) {
   const [amount, setAmount] = useState('100');
@@ -19,26 +22,56 @@ export default function ForexConverter({ data }) {
     setTo(from);
   }
 
-  const selectClass =
-    'h-9 bg-bg-card border border-border rounded-btn px-2 text-sm text-text-primary font-mono focus:outline-none focus:border-border-hover';
-  const inputClass =
-    'h-9 w-32 bg-bg-card border border-border rounded-btn px-2 text-sm font-mono text-text-primary font-tabular focus:outline-none focus:border-border-hover';
+  const selectStyle = {
+    height: '34px',
+    backgroundColor: SEMANTIC_COLORS.cardBg,
+    border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+    borderRadius: '6px',
+    padding: '0 8px',
+    fontSize: '13px',
+    color: SEMANTIC_COLORS.textPrimary,
+    fontFamily: SANS,
+  };
 
   return (
-    <div className="bg-bg-card border border-border rounded-card p-4">
-      <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
+    <div
+      style={{
+        backgroundColor: SEMANTIC_COLORS.cardBg,
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderRadius: '10px',
+        padding: '14px 16px',
+        fontFamily: SANS,
+      }}
+    >
+      <div
+        className="text-[10px] uppercase tracking-[0.08em] font-medium mb-3"
+        style={{ color: SEMANTIC_COLORS.textSecondary }}
+      >
         Convertisseur
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-text-secondary text-sm">Je convertis</span>
+        <span className="text-[13px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+          Je convertis
+        </span>
         <input
           type="text"
           inputMode="decimal"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className={inputClass}
+          className="font-mono font-tabular focus:outline-none"
+          style={{
+            ...selectStyle,
+            width: '120px',
+            fontSize: '13px',
+            color: SEMANTIC_COLORS.textPrimary,
+          }}
         />
-        <select value={from} onChange={(e) => setFrom(e.target.value)} className={selectClass}>
+        <select
+          value={from}
+          onChange={(e) => setFrom(e.target.value)}
+          style={selectStyle}
+          className="focus:outline-none"
+        >
           {CURRENCY_KEYS.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -50,16 +83,45 @@ export default function ForexConverter({ data }) {
           type="button"
           onClick={swap}
           title="Échanger les devises"
-          className="h-9 w-9 flex items-center justify-center rounded-btn bg-bg-hover border border-border text-text-secondary hover:text-text-primary hover:border-border-hover transition-colors"
+          className="hover:text-text-primary transition-colors"
+          style={{
+            height: '34px',
+            width: '34px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: '6px',
+            backgroundColor: SEMANTIC_COLORS.cardBgHover,
+            border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+            color: SEMANTIC_COLORS.textSecondary,
+          }}
         >
           <ArrowLeftRight size={14} strokeWidth={1.5} />
         </button>
 
-        <span className="text-text-secondary text-sm">=</span>
-        <span className="h-9 inline-flex items-center px-3 rounded-btn bg-bg-hover border border-border font-mono font-tabular text-text-primary text-sm">
+        <span className="text-[13px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+          =
+        </span>
+        <span
+          className="font-mono font-tabular inline-flex items-center"
+          style={{
+            height: '34px',
+            padding: '0 12px',
+            borderRadius: '6px',
+            backgroundColor: SEMANTIC_COLORS.cardBgHover,
+            border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+            color: SEMANTIC_COLORS.textPrimary,
+            fontSize: '13px',
+          }}
+        >
           {result !== null ? formatNumber(result, decimalsFor(result)) : '—'}
         </span>
-        <select value={to} onChange={(e) => setTo(e.target.value)} className={selectClass}>
+        <select
+          value={to}
+          onChange={(e) => setTo(e.target.value)}
+          style={selectStyle}
+          className="focus:outline-none"
+        >
           {CURRENCY_KEYS.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -67,7 +129,10 @@ export default function ForexConverter({ data }) {
           ))}
         </select>
       </div>
-      <div className="mt-2 text-xxs text-text-tertiary font-mono">
+      <div
+        className="mt-2 text-[10px] font-mono"
+        style={{ color: SEMANTIC_COLORS.textTertiary }}
+      >
         Taux : 1 {from} ={' '}
         {rate !== null ? formatNumber(rate, decimalsFor(rate)) : '—'} {to}
       </div>

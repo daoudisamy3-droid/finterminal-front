@@ -1,9 +1,52 @@
-import { KPICard, TrendBadge } from '../../ui';
-import { formatNumber, formatPercent } from '../../../utils/format';
+import { formatNumber } from '../../../utils/format';
+import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
 
-function pnlColor(value) {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
-  return value >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+
+function pctText(value) {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${formatNumber(value, 2)} %`;
+}
+
+function KpiCard({ label, price, currency, change, borderColor, accent = false }) {
+  return (
+    <div
+      className="rounded-card p-3.5 px-4 flex flex-col gap-1 transition-colors"
+      style={{
+        backgroundColor: accent ? 'rgba(34,197,94,0.08)' : SEMANTIC_COLORS.cardBg,
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderLeft: `3px solid ${borderColor}`,
+      }}
+    >
+      <div
+        className="text-[10px] uppercase tracking-[0.08em] font-medium"
+        style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+      >
+        {label}
+      </div>
+      <div
+        className="text-[20px] font-semibold leading-tight"
+        style={{ color: SEMANTIC_COLORS.textPrimary, fontFamily: SANS }}
+      >
+        {price}
+        {currency && (
+          <span
+            className="text-[12px] font-normal ml-1.5"
+            style={{ color: SEMANTIC_COLORS.textTertiary }}
+          >
+            {currency}
+          </span>
+        )}
+      </div>
+      <div
+        className="text-[12px]"
+        style={{ color: pnlTextHex(change), fontFamily: SANS }}
+      >
+        {pctText(change)}
+      </div>
+    </div>
+  );
 }
 
 export default function CommoditiesKpiBanner({ data }) {
@@ -18,37 +61,62 @@ export default function CommoditiesKpiBanner({ data }) {
   const upCount = entries.filter(([, v]) => v.percent_change >= 0).length;
   const ratio = total > 0 ? upCount / total : 0;
   let sentimentLabel = 'Mitigé';
-  let sentimentClass = 'text-text-secondary';
+  let sentimentColor = SEMANTIC_COLORS.textSecondary;
   if (ratio > 0.6) {
     sentimentLabel = 'Demande forte';
-    sentimentClass = 'text-semantic-positive';
+    sentimentColor = SEMANTIC_COLORS.greenMid;
   } else if (ratio < 0.4) {
     sentimentLabel = 'Demande faible';
-    sentimentClass = 'text-semantic-negative';
+    sentimentColor = SEMANTIC_COLORS.redMid;
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <KPICard
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <KpiCard
         label="Or"
-        value={gold?.price !== undefined ? `$ ${formatNumber(gold.price, 2)}` : '—'}
-        footer={<TrendBadge value={gold?.percent_change} alreadyPercent />}
+        price={gold?.price !== undefined ? formatNumber(gold.price, 2) : '—'}
+        currency="USD"
+        change={gold?.percent_change}
+        borderColor={pnlTextHex(gold?.percent_change)}
       />
-      <KPICard
+      <KpiCard
         label="Pétrole WTI"
-        value={wti?.price !== undefined ? `$ ${formatNumber(wti.price, 2)}` : '—'}
-        footer={<TrendBadge value={wti?.percent_change} alreadyPercent />}
+        price={wti?.price !== undefined ? formatNumber(wti.price, 2) : '—'}
+        currency="USD"
+        change={wti?.percent_change}
+        borderColor={pnlTextHex(wti?.percent_change)}
       />
-      <KPICard
+      <KpiCard
         label="Cuivre"
-        value={copper?.price !== undefined ? `$ ${formatNumber(copper.price, 2)}` : '—'}
-        footer={<TrendBadge value={copper?.percent_change} alreadyPercent />}
+        price={copper?.price !== undefined ? formatNumber(copper.price, 2) : '—'}
+        currency="USD"
+        change={copper?.percent_change}
+        borderColor={pnlTextHex(copper?.percent_change)}
       />
-      <KPICard
-        label="Sentiment"
-        value={<span className={sentimentClass}>{sentimentLabel}</span>}
-        footer={<span>{`${upCount}/${total} en hausse`}</span>}
-      />
+      <div
+        className="rounded-card p-3.5 px-4 flex flex-col gap-1"
+        style={{
+          backgroundColor: SEMANTIC_COLORS.cardBg,
+          border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+          borderLeft: `3px solid ${SEMANTIC_COLORS.amber}`,
+        }}
+      >
+        <div
+          className="text-[10px] uppercase tracking-[0.08em] font-medium"
+          style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+        >
+          Sentiment
+        </div>
+        <div
+          className="text-[20px] font-semibold leading-tight"
+          style={{ color: sentimentColor, fontFamily: SANS }}
+        >
+          {sentimentLabel}
+        </div>
+        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary, fontFamily: SANS }}>
+          {upCount}/{total} en hausse
+        </div>
+      </div>
     </div>
   );
 }

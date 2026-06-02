@@ -1,21 +1,35 @@
-import { SectionHeader, LoadingSkeleton, DataUnavailable } from '../../ui';
+import { LoadingSkeleton, DataUnavailable } from '../../ui';
 import EurUsdHero from './EurUsdHero';
 import ForexMatrix from './ForexMatrix';
 import ForexConverter from './ForexConverter';
 import ForexTable from './ForexTable';
 import PortfolioForexImpact from './PortfolioForexImpact';
 import { useMarketsForex } from '../../../hooks/useMarketsForex';
+import { SEMANTIC_COLORS } from '../colors';
+
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+
+function SectionLabel({ children }) {
+  return (
+    <h2
+      className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2.5"
+      style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+    >
+      {children}
+    </h2>
+  );
+}
 
 export default function ForexTab() {
   const forex = useMarketsForex();
 
   if (forex.isLoading) {
     return (
-      <div className="space-y-8">
-        <LoadingSkeleton className="h-[200px]" />
-        <LoadingSkeleton className="h-[280px]" />
-        <LoadingSkeleton className="h-[120px]" />
-        <LoadingSkeleton className="h-[360px]" />
+      <div className="space-y-6">
+        <LoadingSkeleton className="h-[180px]" />
+        <LoadingSkeleton className="h-[240px]" />
+        <LoadingSkeleton className="h-[100px]" />
+        <LoadingSkeleton className="h-[320px]" />
       </div>
     );
   }
@@ -27,20 +41,24 @@ export default function ForexTab() {
   const data = forex.data.data;
 
   return (
-    <div className="space-y-8">
-      <EurUsdHero data={data} />
+    <div>
+      <div style={{ marginBottom: '28px' }}>
+        <EurUsdHero data={data} />
+      </div>
 
-      <section>
-        <SectionHeader title="Matrice des taux croisés" />
+      <div style={{ marginBottom: '24px' }}>
+        <SectionLabel>Matrice des taux croisés</SectionLabel>
         <ForexMatrix data={data} />
-      </section>
+      </div>
 
-      <ForexConverter data={data} />
+      <div style={{ marginBottom: '24px' }}>
+        <ForexConverter data={data} />
+      </div>
 
-      <section>
-        <SectionHeader title="Toutes les paires" />
+      <div style={{ marginBottom: '28px' }}>
+        <SectionLabel>Toutes les paires</SectionLabel>
         <ForexTable data={data} />
-      </section>
+      </div>
 
       <PortfolioForexImpact />
     </div>

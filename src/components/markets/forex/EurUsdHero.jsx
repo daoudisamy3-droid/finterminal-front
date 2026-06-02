@@ -1,15 +1,10 @@
-import { TrendBadge } from '../../ui';
 import { formatNumber, formatPercent } from '../../../utils/format';
-import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
+import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
 
-function pnlColor(value) {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
-  return value >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
-}
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function EurUsdHero({ data }) {
-  // Try a few likely keys for EUR/USD
   const candidates = ['EURUSD', 'EUR_USD', 'EUR/USD'];
   let pair = null;
   if (data) {
@@ -23,53 +18,144 @@ export default function EurUsdHero({ data }) {
 
   if (!pair) {
     return (
-      <div className="bg-bg-card border border-border rounded-card p-6">
-        <span className="text-text-secondary">Paire EUR/USD indisponible</span>
+      <div
+        style={{
+          backgroundColor: SEMANTIC_COLORS.cardBg,
+          border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+          borderRadius: '12px',
+          padding: '20px 24px',
+          fontFamily: SANS,
+          color: SEMANTIC_COLORS.textSecondary,
+        }}
+      >
+        Paire EUR/USD indisponible
       </div>
     );
   }
 
+  const pctColor = pnlTextHex(pair.percent_change);
+  const changeArrow = pair.percent_change >= 0 ? '▲' : '▼';
+
   return (
-    <div className="bg-bg-card border border-border rounded-card p-6">
-      <div className="text-xxs uppercase tracking-wider text-text-tertiary">
-        Paire de référence (Euro)
+    <div
+      style={{
+        backgroundColor: SEMANTIC_COLORS.cardBg,
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderRadius: '12px',
+        padding: '20px 24px',
+        fontFamily: SANS,
+      }}
+    >
+      <div
+        className="text-[10px] uppercase tracking-[0.08em] font-medium"
+        style={{ color: SEMANTIC_COLORS.textSecondary }}
+      >
+        Paire de référence · Euro
       </div>
-      <div className="mt-1 flex items-baseline justify-between gap-4 flex-wrap">
+
+      <div className="mt-2 flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <div className="text-xl font-semibold text-text-primary">EUR/USD</div>
-          <div className="font-mono text-[32px] font-semibold text-text-primary font-tabular leading-tight mt-1">
+          <div
+            className="text-[18px] font-medium"
+            style={{ color: SEMANTIC_COLORS.textPrimary }}
+          >
+            EUR / USD
+          </div>
+          <div
+            className="font-semibold leading-none mt-2"
+            style={{
+              fontFamily: SANS,
+              fontSize: '38px',
+              letterSpacing: '-0.025em',
+              color: SEMANTIC_COLORS.textPrimary,
+            }}
+          >
             {pair.price !== null && pair.price !== undefined
               ? formatNumber(pair.price, 4)
               : '—'}
           </div>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <span className={`font-mono font-tabular text-base ${pnlColor(pair.change)}`}>
+          <span
+            className="text-[14px] font-medium"
+            style={{ color: pctColor, fontFamily: SANS }}
+          >
             {pair.change > 0 ? '+' : ''}
             {pair.change !== null && pair.change !== undefined
               ? formatNumber(pair.change, 4)
               : '—'}
           </span>
-          <TrendBadge value={pair.percent_change} alreadyPercent />
+          <span
+            className="text-[13px] font-semibold inline-flex items-center gap-1"
+            style={{ color: pctColor, fontFamily: SANS }}
+          >
+            <span className="text-[10px]">{changeArrow}</span>
+            {formatPercent(pair.percent_change, { alreadyPercent: true })}
+          </span>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div
+        className="mt-5 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-5"
+        style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+      >
         <div>
-          <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
+          <div
+            className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2"
+            style={{ color: SEMANTIC_COLORS.textSecondary }}
+          >
             Plage 52 semaines
           </div>
-          <PositionBar positionPct={pair.position_in_52w_pct} width={200} />
-          <div className="mt-2 flex justify-between text-xxs text-text-tertiary font-mono">
-            <span>{pair.low_52w !== undefined ? formatNumber(pair.low_52w, 4) : '—'}</span>
-            <span>{pair.high_52w !== undefined ? formatNumber(pair.high_52w, 4) : '—'}</span>
+          <div
+            className="relative h-1.5 rounded-full overflow-hidden"
+            style={{ backgroundColor: 'rgba(250,250,250,0.06)', width: '100%', maxWidth: '260px' }}
+          >
+            <div
+              className="absolute inset-y-0 left-0"
+              style={{
+                width: `${Math.max(0, Math.min(100, pair.position_in_52w_pct ?? 0))}%`,
+                backgroundColor: SEMANTIC_COLORS.amber,
+              }}
+            />
+            <div
+              className="absolute top-1/2 -translate-y-1/2 w-0.5 h-2.5"
+              style={{
+                backgroundColor: SEMANTIC_COLORS.textPrimary,
+                left: `calc(${Math.max(0, Math.min(100, pair.position_in_52w_pct ?? 0))}% - 1px)`,
+              }}
+            />
+          </div>
+          <div
+            className="mt-2 flex justify-between text-[10px] font-mono"
+            style={{ color: SEMANTIC_COLORS.textTertiary, maxWidth: '260px' }}
+          >
+            <span>
+              {pair.low_52w !== undefined && pair.low_52w !== null
+                ? formatNumber(pair.low_52w, 4)
+                : '—'}
+            </span>
+            <span>
+              {pair.high_52w !== undefined && pair.high_52w !== null
+                ? formatNumber(pair.high_52w, 4)
+                : '—'}
+            </span>
           </div>
         </div>
         <div>
-          <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
-            Tendance 30 jours
+          <div
+            className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2"
+            style={{ color: SEMANTIC_COLORS.textSecondary }}
+          >
+            Position dans la plage
           </div>
-          <Sparkline data={pair.sparkline_30d} width={260} height={48} strokeWidth={1.5} />
+          <div
+            className="text-[14px] font-medium"
+            style={{ color: SEMANTIC_COLORS.textPrimary }}
+          >
+            {pair.position_in_52w_pct !== null && pair.position_in_52w_pct !== undefined
+              ? `${formatNumber(pair.position_in_52w_pct, 0)} % du haut`
+              : '—'}
+          </div>
         </div>
       </div>
     </div>
