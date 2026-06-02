@@ -4,18 +4,16 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import { INDEX_LABELS } from '../labels';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
+import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
 
-function pnlColor(value) {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
-  return value >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
-}
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function pctCell(value) {
   if (value === null || value === undefined || Number.isNaN(value)) {
-    return <span className="text-text-tertiary">—</span>;
+    return <span style={{ color: SEMANTIC_COLORS.textTertiary }}>—</span>;
   }
   return (
-    <span className={`font-mono font-tabular ${pnlColor(value)}`}>
+    <span className="font-mono font-tabular" style={{ color: pnlTextHex(value) }}>
       {formatPercent(value, { alreadyPercent: true })}
     </span>
   );
@@ -43,6 +41,7 @@ export default function IndicesTable({ data }) {
     return Object.entries(data).map(([key, item]) => ({
       key,
       name: INDEX_LABELS[key] || key,
+      yahooSymbol: item?.symbol,
       currency: item?.currency,
       ...item,
     }));
@@ -74,10 +73,16 @@ export default function IndicesTable({ data }) {
   }
 
   return (
-    <div className="bg-bg-card border border-border rounded-card overflow-x-auto">
-      <table className="w-full border-collapse">
+    <div
+      className="rounded-card overflow-x-auto"
+      style={{
+        backgroundColor: SEMANTIC_COLORS.cardBg,
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+      }}
+    >
+      <table className="w-full border-collapse" style={{ fontFamily: SANS }}>
         <thead>
-          <tr className="border-b border-border">
+          <tr style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
             {COLUMNS.map((col) => {
               const align = ALIGN[col.align] || ALIGN.right;
               const isSorted = col.sortKey === sortBy;
@@ -85,9 +90,10 @@ export default function IndicesTable({ data }) {
               return (
                 <th
                   key={col.key}
-                  className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 ${align} ${
-                    sortable ? 'cursor-pointer select-none hover:text-text-secondary' : ''
+                  className={`text-[10px] uppercase tracking-[0.08em] font-medium py-2 px-3 ${align} ${
+                    sortable ? 'cursor-pointer select-none hover:text-text-primary' : ''
                   }`}
+                  style={{ color: SEMANTIC_COLORS.textSecondary }}
                   onClick={() => toggleSort(col.sortKey)}
                 >
                   <span className="inline-flex items-center gap-1">
@@ -106,22 +112,33 @@ export default function IndicesTable({ data }) {
         </thead>
         <tbody>
           {sorted.map((row) => (
-            <tr key={row.key} className="border-b border-border last:border-b-0 hover:bg-bg-hover transition-colors">
+            <tr
+              key={row.key}
+              className="hover:bg-bg-hover transition-colors"
+              style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+            >
               <td className="py-2 px-3 text-left">
                 <div className="flex flex-col">
-                  <span className="text-text-primary font-medium">{row.name}</span>
-                  <span className="text-xxs text-text-tertiary font-mono">{row.currency || '—'}</span>
+                  <span style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 500 }}>
+                    {row.name}
+                  </span>
+                  <span
+                    className="text-[10px] font-mono"
+                    style={{ color: SEMANTIC_COLORS.textTertiary }}
+                  >
+                    {row.yahooSymbol || '—'} · {row.currency || '—'}
+                  </span>
                 </div>
               </td>
-              <td className="py-2 px-3 text-right font-mono font-tabular text-text-primary text-[13px]">
+              <td className="py-2 px-3 text-right font-mono font-tabular text-[12px]" style={{ color: SEMANTIC_COLORS.textPrimary }}>
                 {row.price !== null && row.price !== undefined
                   ? formatNumber(row.price, row.price >= 1000 ? 2 : 4)
                   : '—'}
               </td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.percent_change)}</td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.perf_5d_pct)}</td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.perf_1mo_pct)}</td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.perf_ytd_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.percent_change)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_5d_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_1mo_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_ytd_pct)}</td>
               <td className="py-2 px-3 text-left">
                 <PositionBar positionPct={row.position_in_52w_pct} />
               </td>

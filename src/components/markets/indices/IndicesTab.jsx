@@ -1,10 +1,24 @@
-import { SectionHeader, LoadingSkeleton, DataUnavailable } from '../../ui';
+import { LoadingSkeleton, DataUnavailable } from '../../ui';
 import IndicesKpiBanner from './IndicesKpiBanner';
 import IndicesHeatmap from './IndicesHeatmap';
 import IndicesTable from './IndicesTable';
 import PortfolioConnections from '../shared/PortfolioConnections';
 import { useMarketsIndices } from '../../../hooks/useMarketsIndices';
 import { usePortfolioMacroContext } from '../../../hooks/usePortfolioMacroContext';
+import { SEMANTIC_COLORS } from '../colors';
+
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+
+function SectionLabel({ children }) {
+  return (
+    <h2
+      className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2.5"
+      style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+    >
+      {children}
+    </h2>
+  );
+}
 
 export default function IndicesTab() {
   const indices = useMarketsIndices();
@@ -12,10 +26,10 @@ export default function IndicesTab() {
 
   if (indices.isLoading) {
     return (
-      <div className="space-y-8">
-        <LoadingSkeleton className="h-[120px]" />
-        <LoadingSkeleton className="h-[360px]" />
-        <LoadingSkeleton className="h-[400px]" />
+      <div className="space-y-6">
+        <LoadingSkeleton className="h-[110px]" />
+        <LoadingSkeleton className="h-[320px]" />
+        <LoadingSkeleton className="h-[380px]" />
       </div>
     );
   }
@@ -27,15 +41,19 @@ export default function IndicesTab() {
   const data = indices.data.data;
 
   return (
-    <div className="space-y-8">
-      <IndicesKpiBanner data={data} />
+    <div>
+      <div style={{ marginBottom: '28px' }}>
+        <IndicesKpiBanner data={data} />
+      </div>
 
-      <IndicesHeatmap data={data} />
+      <div style={{ marginBottom: '24px' }}>
+        <IndicesHeatmap data={data} />
+      </div>
 
-      <section>
-        <SectionHeader title="Tableau détaillé" />
+      <div style={{ marginBottom: '28px' }}>
+        <SectionLabel>Tableau détaillé</SectionLabel>
         <IndicesTable data={data} />
-      </section>
+      </div>
 
       {macroCtx.data && (
         <PortfolioConnections

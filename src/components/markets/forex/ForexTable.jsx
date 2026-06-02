@@ -4,18 +4,16 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
 import { decimalsFor } from './forexUtils';
+import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
 
-function pnlColor(value) {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
-  return value >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
-}
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function pctCell(value) {
   if (value === null || value === undefined || Number.isNaN(value)) {
-    return <span className="text-text-tertiary">—</span>;
+    return <span style={{ color: SEMANTIC_COLORS.textTertiary }}>—</span>;
   }
   return (
-    <span className={`font-mono font-tabular ${pnlColor(value)}`}>
+    <span className="font-mono font-tabular" style={{ color: pnlTextHex(value) }}>
       {formatPercent(value, { alreadyPercent: true })}
     </span>
   );
@@ -24,8 +22,8 @@ function pctCell(value) {
 function pairLabel(key, fallbackName) {
   if (fallbackName && fallbackName.includes('/')) return fallbackName;
   const m = key.match(/^([A-Z]{3})([A-Z]{3})$/);
-  if (m) return `${m[1]}/${m[2]}`;
-  return key.replace(/_/g, '/');
+  if (m) return `${m[1]} / ${m[2]}`;
+  return key.replace(/_/g, ' / ');
 }
 
 const COLUMNS = [
@@ -79,10 +77,17 @@ export default function ForexTable({ data }) {
   }
 
   return (
-    <div className="bg-bg-card border border-border rounded-card overflow-x-auto">
-      <table className="w-full border-collapse">
+    <div
+      className="overflow-x-auto"
+      style={{
+        backgroundColor: SEMANTIC_COLORS.cardBg,
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderRadius: '10px',
+      }}
+    >
+      <table className="w-full border-collapse" style={{ fontFamily: SANS }}>
         <thead>
-          <tr className="border-b border-border">
+          <tr style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
             {COLUMNS.map((col) => {
               const align = ALIGN[col.align] || ALIGN.right;
               const isSorted = col.sortKey === sortBy;
@@ -90,9 +95,10 @@ export default function ForexTable({ data }) {
               return (
                 <th
                   key={col.key}
-                  className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 ${align} ${
-                    sortable ? 'cursor-pointer select-none hover:text-text-secondary' : ''
+                  className={`text-[10px] uppercase tracking-[0.08em] font-medium py-2 px-3 ${align} ${
+                    sortable ? 'cursor-pointer select-none hover:text-text-primary' : ''
                   }`}
+                  style={{ color: SEMANTIC_COLORS.textSecondary }}
                   onClick={() => toggleSort(col.sortKey)}
                 >
                   <span className="inline-flex items-center gap-1">
@@ -111,16 +117,25 @@ export default function ForexTable({ data }) {
         </thead>
         <tbody>
           {sorted.map((row) => (
-            <tr key={row.key} className="border-b border-border last:border-b-0 hover:bg-bg-hover transition-colors">
-              <td className="py-2 px-3 text-left text-text-primary font-medium">{row.name}</td>
-              <td className="py-2 px-3 text-right font-mono font-tabular text-text-primary text-[13px]">
+            <tr
+              key={row.key}
+              className="hover:bg-bg-hover transition-colors"
+              style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+            >
+              <td
+                className="py-2 px-3 text-left text-[13px] font-medium"
+                style={{ color: SEMANTIC_COLORS.textPrimary }}
+              >
+                {row.name}
+              </td>
+              <td className="py-2 px-3 text-right font-mono font-tabular text-[12px]" style={{ color: SEMANTIC_COLORS.textPrimary }}>
                 {row.price !== null && row.price !== undefined
                   ? formatNumber(row.price, decimalsFor(row.price))
                   : '—'}
               </td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.percent_change)}</td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.perf_5d_pct)}</td>
-              <td className="py-2 px-3 text-right text-[13px]">{pctCell(row.perf_1mo_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.percent_change)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_5d_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_1mo_pct)}</td>
               <td className="py-2 px-3 text-left">
                 <PositionBar positionPct={row.position_in_52w_pct} />
               </td>

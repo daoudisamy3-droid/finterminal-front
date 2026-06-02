@@ -1,11 +1,8 @@
-import { SectionHeader } from '../../ui';
 import { formatNumber, formatPercent } from '../../../utils/format';
 import { TICKER_INDUSTRY_LABELS } from '../labels';
+import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
 
-function pnlColor(value) {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
-  return value >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
-}
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function formatPriceFR(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
@@ -13,68 +10,139 @@ function formatPriceFR(value) {
   return formatNumber(value, decimals);
 }
 
+function TickerBadge({ ticker }) {
+  return (
+    <span
+      className="inline-block text-[11px] font-semibold tracking-[0.04em]"
+      style={{
+        backgroundColor: SEMANTIC_COLORS.amberSoft,
+        color: SEMANTIC_COLORS.amber,
+        padding: '3px 8px',
+        borderRadius: '4px',
+        fontFamily: SANS,
+      }}
+    >
+      {ticker}
+    </span>
+  );
+}
+
+function Card({ children }) {
+  return (
+    <div
+      className="flex flex-col gap-2.5"
+      style={{
+        backgroundColor: SEMANTIC_COLORS.cardBg,
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderRadius: '10px',
+        padding: '14px 16px',
+        fontFamily: SANS,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function HeaderRow({ ticker, company, currency }) {
+  return (
+    <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2 min-w-0">
+        <TickerBadge ticker={ticker} />
+        <span
+          className="text-[12px] truncate"
+          style={{ color: SEMANTIC_COLORS.textSecondary }}
+        >
+          {company}
+        </span>
+      </div>
+      {currency && (
+        <span
+          className="text-[10px] font-medium uppercase tracking-[0.06em]"
+          style={{ color: SEMANTIC_COLORS.textTertiary }}
+        >
+          {currency}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function IndexCard({ position }) {
   const idx = position.index_ref;
   return (
-    <div className="bg-bg-card border border-border rounded-card p-4 flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono font-semibold text-text-primary">{position.ticker}</span>
-          <span className="text-xs text-text-secondary truncate">{position.company}</span>
+    <Card>
+      <HeaderRow ticker={position.ticker} company={position.company} currency={position.currency} />
+      <div style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, paddingTop: '10px' }}>
+        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          {idx.name}
         </div>
-        <span className="shrink-0 inline-block px-1.5 py-0.5 rounded-badge bg-bg-hover text-text-tertiary text-xxs">
-          {position.currency || '—'}
-        </span>
-      </div>
-      <div className="border-t border-border pt-3">
-        <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-1">
-          Indice de référence
-        </div>
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-text-primary font-medium">{idx.name}</span>
-          <span className="font-mono text-sm font-tabular text-text-primary">
+        <div className="flex items-baseline justify-between gap-3 mt-1">
+          <span
+            className="text-[16px] font-semibold font-mono font-tabular"
+            style={{ color: SEMANTIC_COLORS.textPrimary }}
+          >
             {formatPriceFR(idx.price)}
           </span>
-        </div>
-        <div className={`text-xs font-mono font-tabular mt-1 ${pnlColor(idx.percent_change)}`}>
-          {formatPercent(idx.percent_change, { alreadyPercent: true })}
+          <span
+            className="text-[13px] font-semibold font-mono font-tabular"
+            style={{ color: pnlTextHex(idx.percent_change) }}
+          >
+            {formatPercent(idx.percent_change, { alreadyPercent: true })}
+          </span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
 function CommoditiesCard({ position }) {
   const industry = TICKER_INDUSTRY_LABELS[position.ticker];
   return (
-    <div className="bg-bg-card border border-border rounded-card p-4 flex flex-col gap-3">
+    <Card>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-mono font-semibold text-text-primary">{position.ticker}</span>
-          <span className="text-xs text-text-secondary truncate">{position.company}</span>
+          <TickerBadge ticker={position.ticker} />
+          <span className="text-[12px] truncate" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            {position.company}
+          </span>
         </div>
         {industry && (
-          <span className="shrink-0 inline-block px-1.5 py-0.5 rounded-badge bg-bg-hover text-text-tertiary text-xxs">
+          <span
+            className="text-[10px] font-medium uppercase tracking-[0.06em]"
+            style={{ color: SEMANTIC_COLORS.textTertiary }}
+          >
             {industry}
           </span>
         )}
       </div>
-      <div className="border-t border-border pt-3 space-y-1.5">
+      <div
+        className="space-y-1.5"
+        style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, paddingTop: '10px' }}
+      >
         {position.commodities.map((c) => (
-          <div key={c.symbol} className="flex items-baseline justify-between gap-2">
-            <span className="text-text-secondary text-xs">{c.name}</span>
+          <div key={c.symbol} className="flex items-baseline justify-between gap-3">
+            <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              {c.name}
+            </span>
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-tabular text-text-primary">
+              <span
+                className="text-[12px] font-mono font-tabular font-medium"
+                style={{ color: SEMANTIC_COLORS.textPrimary }}
+              >
                 {formatPriceFR(c.price)}
               </span>
-              <span className={`font-mono text-xs font-tabular ${pnlColor(c.percent_change)}`}>
+              <span
+                className="text-[12px] font-mono font-tabular font-semibold"
+                style={{ color: pnlTextHex(c.percent_change) }}
+              >
                 {formatPercent(c.percent_change, { alreadyPercent: true })}
               </span>
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -89,8 +157,13 @@ export default function PortfolioConnections({ data, linkType, title }) {
 
   return (
     <section>
-      <SectionHeader title={title} />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <h2
+        className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2.5"
+        style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+      >
+        {title}
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         {positions.map((p) =>
           linkType === 'index' ? (
             <IndexCard key={p.ticker} position={p} />

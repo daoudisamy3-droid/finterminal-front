@@ -1,28 +1,22 @@
 import { LoadingSkeleton, DataUnavailable } from '../../ui';
 import CommoditiesKpiBanner from './CommoditiesKpiBanner';
 import CommodityCard from './CommodityCard';
-import AgricultureTable from './AgricultureTable';
 import PortfolioConnections from '../shared/PortfolioConnections';
 import { useMarketsCommodities } from '../../../hooks/useMarketsCommodities';
 import { usePortfolioMacroContext } from '../../../hooks/usePortfolioMacroContext';
 import { COMMODITY_CATEGORIES } from '../labels';
+import { SEMANTIC_COLORS } from '../colors';
 
-function CategorySection({ title, keys, data, columns = 3 }) {
-  const gridClass =
-    columns === 3
-      ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3'
-      : 'grid grid-cols-1 gap-3';
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+
+function SectionLabel({ children }) {
   return (
-    <section>
-      <h3 className="text-xxs uppercase tracking-wider text-text-tertiary font-medium mb-3">
-        {title}
-      </h3>
-      <div className={gridClass}>
-        {keys.map((k) => (
-          <CommodityCard key={k} commodityKey={k} item={data?.[k]} />
-        ))}
-      </div>
-    </section>
+    <h2
+      className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2.5"
+      style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+    >
+      {children}
+    </h2>
   );
 }
 
@@ -32,8 +26,8 @@ export default function CommoditiesTab() {
 
   if (commodities.isLoading) {
     return (
-      <div className="space-y-8">
-        <LoadingSkeleton className="h-[120px]" />
+      <div className="space-y-6">
+        <LoadingSkeleton className="h-[110px]" />
         <LoadingSkeleton className="h-[200px]" />
         <LoadingSkeleton className="h-[200px]" />
         <LoadingSkeleton className="h-[200px]" />
@@ -48,26 +42,37 @@ export default function CommoditiesTab() {
   const data = commodities.data.data;
 
   return (
-    <div className="space-y-8">
-      <CommoditiesKpiBanner data={data} />
+    <div>
+      <div style={{ marginBottom: '28px' }}>
+        <CommoditiesKpiBanner data={data} />
+      </div>
 
-      <CategorySection
-        title="Métaux précieux"
-        keys={COMMODITY_CATEGORIES.precious}
-        data={data}
-      />
-
-      <CategorySection title="Énergie" keys={COMMODITY_CATEGORIES.energy} data={data} />
-
-      <section>
-        <h3 className="text-xxs uppercase tracking-wider text-text-tertiary font-medium mb-3">
-          Métaux industriels & agriculture
-        </h3>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <CommodityCard commodityKey="COPPER" item={data?.COPPER} />
-          <AgricultureTable data={data} />
+      <div style={{ marginBottom: '24px' }}>
+        <SectionLabel>Métaux précieux</SectionLabel>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {COMMODITY_CATEGORIES.precious.map((k) => (
+            <CommodityCard key={k} commodityKey={k} item={data?.[k]} />
+          ))}
         </div>
-      </section>
+      </div>
+
+      <div style={{ marginBottom: '24px' }}>
+        <SectionLabel>Énergie</SectionLabel>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {COMMODITY_CATEGORIES.energy.map((k) => (
+            <CommodityCard key={k} commodityKey={k} item={data?.[k]} />
+          ))}
+        </div>
+      </div>
+
+      <div style={{ marginBottom: '28px' }}>
+        <SectionLabel>Métaux industriels &amp; agriculture</SectionLabel>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <CommodityCard commodityKey="COPPER" item={data?.COPPER} />
+          <CommodityCard commodityKey="WHEAT" item={data?.WHEAT} />
+          <CommodityCard commodityKey="CORN" item={data?.CORN} />
+        </div>
+      </div>
 
       {macroCtx.data && (
         <PortfolioConnections
