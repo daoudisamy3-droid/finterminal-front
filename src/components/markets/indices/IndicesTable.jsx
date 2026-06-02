@@ -39,11 +39,11 @@ export default function IndicesTable({ data }) {
   const rows = useMemo(() => {
     if (!data) return [];
     return Object.entries(data).map(([key, item]) => ({
+      ...item,
       key,
-      name: INDEX_LABELS[key] || key,
+      name: INDEX_LABELS[key] || item?.symbol || key,
       yahooSymbol: item?.symbol,
       currency: item?.currency,
-      ...item,
     }));
   }, [data]);
 
