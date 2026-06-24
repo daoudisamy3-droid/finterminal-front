@@ -1,102 +1,126 @@
-import { useMemo } from 'react';
-import { computeInsiderStats } from '../../utils/tickerData';
-import { formatLargeNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatDateShort } from '../../utils/date';
 
-export default function InsiderStatsCard({ transactions, currency = 'USD' }) {
-  const stats = useMemo(
-    () => computeInsiderStats(transactions, 180),
-    [transactions]
-  );
+const VERDICT_MAP = {
+  ACCUMULATION: { label: 'ACCUMULATION', color: 'text-semantic-positive' },
+  DISTRIBUTION: { label: 'DISTRIBUTION', color: 'text-semantic-negative' },
+  NEUTRE: { label: 'NEUTRE', color: 'text-text-secondary' },
+  NEUTRAL: { label: 'NEUTRE', color: 'text-text-secondary' },
+};
+
+function netClass(value) {
+  if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
+  if (value > 0) return 'text-semantic-positive';
+  if (value < 0) return 'text-semantic-negative';
+  return 'text-text-secondary';
+}
+
+function signedLarge(value, currencySymbol) {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${formatLargeNumber(value, currencySymbol)}`;
+}
+
+function signedNumber(value) {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${formatNumber(value, 0)}`;
+}
+
+export default function InsiderStatsCard({ signal, currency = 'USD' }) {
   const currencySymbol =
     currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
 
-  if (!stats) {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4">
-        <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
-          Activité insiders (6 mois)
-        </div>
-        <div className="text-text-tertiary text-sm py-4 text-center">
-          Aucune activité récente
-        </div>
-      </div>
-    );
+  if (!signal) {
+    return null;
   }
 
-  let verdict = 'NEUTRE';
-  let verdictColor = 'text-text-secondary';
-  if (stats.buyCount > 0 && stats.totalBuyValue > stats.totalSellValue) {
-    verdict = 'ACCUMULATION';
-    verdictColor = 'text-semantic-positive';
-  } else if (stats.totalSellValue > stats.totalBuyValue * 2) {
-    verdict = 'DISTRIBUTION';
-    verdictColor = 'text-semantic-negative';
-  }
+  const verdictKey = (signal.verdict || 'NEUTRE').toUpperCase();
+  const verdict = VERDICT_MAP[verdictKey] || VERDICT_MAP.NEUTRE;
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
       <div className="flex items-center justify-between mb-3">
         <div className="text-xxs uppercase tracking-wider text-text-tertiary">
-          Activité insiders (6 mois)
+          Signal insider
         </div>
-        <div className={`text-xs font-semibold ${verdictColor}`}>{verdict}</div>
+        <div className={`text-xs font-semibold ${verdict.color}`}>{verdict.label}</div>
       </div>
+
+      {signal.verdict_reason && (
+        <div className="text-xs text-text-secondary mb-3">{signal.verdict_reason}</div>
+      )}
+
       <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
         <div className="flex justify-between">
-          <span className="text-text-secondary">Achats</span>
+          <span className="text-text-secondary">Acheteurs</span>
           <span className="text-semantic-positive font-mono font-tabular">
-            {stats.buyCount}
+            {signal.n_buyers ?? 0}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-text-secondary">Ventes</span>
+          <span className="text-text-secondary">Vendeurs</span>
           <span className="text-semantic-negative font-mono font-tabular">
-            {stats.sellCount}
+            {signal.n_sellers ?? 0}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-text-secondary">Grants/RSU</span>
-          <span className="text-text-tertiary font-mono font-tabular">
-            {stats.grantCount}
+          <span className="text-text-secondary">Initiés distincts</span>
+          <span className="text-text-primary font-mono font-tabular">
+            {signal.distinct_insiders ?? 0}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-text-secondary">Donations</span>
+          <span className="text-text-secondary">Dépôts (filings)</span>
           <span className="text-text-tertiary font-mono font-tabular">
-            {stats.giftCount}
+            {signal.filings_count ?? 0}
           </span>
         </div>
       </div>
+
       <div className="border-t border-border mt-3 pt-3 space-y-1.5 text-sm">
         <div className="flex justify-between">
-          <span className="text-text-secondary">Valeur achetée</span>
+          <span className="text-text-secondary">Valeur acquise</span>
           <span className="text-semantic-positive font-mono font-tabular text-[13px]">
-            {stats.totalBuyValue > 0
-              ? formatLargeNumber(stats.totalBuyValue, currencySymbol)
+            {signal.value_acquired !== null && signal.value_acquired !== undefined && signal.value_acquired > 0
+              ? formatLargeNumber(signal.value_acquired, currencySymbol)
               : '—'}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-text-secondary">Valeur vendue</span>
+          <span className="text-text-secondary">Valeur cédée</span>
           <span className="text-semantic-negative font-mono font-tabular text-[13px]">
-            {stats.totalSellValue > 0
-              ? formatLargeNumber(stats.totalSellValue, currencySymbol)
+            {signal.value_disposed !== null && signal.value_disposed !== undefined && signal.value_disposed > 0
+              ? formatLargeNumber(signal.value_disposed, currencySymbol)
               : '—'}
           </span>
         </div>
         <div className="flex justify-between border-t border-border pt-1.5 mt-1.5">
-          <span className="text-text-secondary font-semibold">Net</span>
-          <span
-            className={`font-mono font-tabular text-[13px] font-semibold ${
-              stats.netActivity >= 0
-                ? 'text-semantic-positive'
-                : 'text-semantic-negative'
-            }`}
-          >
-            {stats.netActivity >= 0 ? '+' : ''}
-            {formatLargeNumber(stats.netActivity, currencySymbol)}
+          <span className="text-text-secondary font-semibold">Net (valeur)</span>
+          <span className={`font-mono font-tabular text-[13px] font-semibold ${netClass(signal.net_value)}`}>
+            {signedLarge(signal.net_value, currencySymbol)}
           </span>
         </div>
+        <div className="flex justify-between">
+          <span className="text-text-secondary font-semibold">Net (actions)</span>
+          <span className={`font-mono font-tabular text-[13px] font-semibold ${netClass(signal.net_shares)}`}>
+            {signedNumber(signal.net_shares)}
+          </span>
+        </div>
+      </div>
+
+      <div className="border-t border-border mt-3 pt-3 flex items-center justify-between text-xxs">
+        <span className="text-text-tertiary">
+          Fenêtre :{' '}
+          <span className="font-mono">
+            {signal.window_start ? formatDateShort(signal.window_start) : '—'}
+            {' → '}
+            {signal.window_end ? formatDateShort(signal.window_end) : '—'}
+          </span>
+        </span>
+        {signal.window_truncated && (
+          <span className="text-semantic-warning">Fenêtre tronquée · dépôts très nombreux</span>
+        )}
       </div>
     </div>
   );

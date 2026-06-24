@@ -515,32 +515,40 @@ export function computeDividendStats(dividendsResponse) {
 }
 
 function getInsiderTransactionType(item) {
-  const text = (item.Text || item.text || '').toLowerCase();
-  if (text.includes('sale')) return 'SELL';
+  const raw = item.type ?? item.Text ?? item.text ?? '';
+  const text = String(raw).toLowerCase();
+  if (text.includes('sale') || text === 'sell') return 'SELL';
   if (text.includes('purchase') || text.includes('buy')) return 'BUY';
   if (text.includes('gift')) return 'GIFT';
   return 'GRANT';
 }
 
 export function extractInsiderTransactions(response, limit = 30) {
-  if (!response || !response.data) return [];
-  const d = response.data;
-  if (!Array.isArray(d) || d.length === 0) return [];
+  const empty = { source: null, transactions: [], signal: null };
+  if (!response || !response.data) return empty;
+  const source = response.source ?? null;
+  if (source !== 'edgar' || typeof response.data !== 'object' || Array.isArray(response.data)) {
+    return { source, transactions: [], signal: null };
+  }
+  const txs = Array.isArray(response.data.transactions) ? response.data.transactions : [];
+  const signal = response.data.signal ?? null;
 
-  return d
+  const transactions = txs
     .map((item) => ({
-      date: item['Start Date'] || item.date || item.startDate,
-      insider: item.Insider || item.insider || item.reportingName,
-      position: item.Position || item.position || item.title || '',
+      date: item.date ?? null,
+      insider: item.insider ?? null,
+      position: item.position || item.title || '',
       type: getInsiderTransactionType(item),
-      shares: item.Shares || item.shares || 0,
-      value: item.Value !== undefined ? item.Value : item.value,
-      ownership: item.Ownership || item.ownership || '',
-      text: item.Text || item.text || '',
+      shares: item.shares ?? null,
+      price: item.price ?? null,
+      value: item.value ?? null,
+      security_title: item.security_title || '',
     }))
     .filter((row) => row.date && row.insider)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, limit);
+
+  return { source, transactions, signal };
 }
 
 export function computeInsiderStats(transactions, days = 180) {

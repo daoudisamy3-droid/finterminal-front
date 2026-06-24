@@ -19,7 +19,7 @@ export default function InsiderTransactionsTable({ transactions, currency = 'USD
           Transactions
         </div>
         <div className="text-text-tertiary text-sm py-6 text-center">
-          Aucune transaction
+          Aucune transaction d'initié open-market sur la fenêtre
         </div>
       </div>
     );
@@ -43,13 +43,16 @@ export default function InsiderTransactionsTable({ transactions, currency = 'USD
                 Insider
               </th>
               <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                Fonction
+                Titre
               </th>
               <th className="text-center text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
                 Type
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
                 Actions
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Prix
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
                 Valeur
@@ -71,16 +74,16 @@ export default function InsiderTransactionsTable({ transactions, currency = 'USD
                   className="border-b border-border last:border-b-0 hover:bg-bg-hover transition-colors"
                 >
                   <td className="py-2 px-3 text-sm text-text-secondary font-mono whitespace-nowrap">
-                    {formatDateShort(t.date)}
+                    {t.date ? formatDateShort(t.date) : '—'}
                   </td>
-                  <td className="py-2 px-3 text-sm text-text-primary whitespace-nowrap">
-                    {t.insider}
+                  <td className="py-2 px-3 text-sm text-text-primary whitespace-nowrap max-w-[180px] truncate" title={t.insider}>
+                    {t.insider || '—'}
                   </td>
                   <td
                     className="py-2 px-3 text-xs text-text-tertiary whitespace-nowrap max-w-[180px] truncate"
-                    title={t.position}
+                    title={t.security_title || t.position}
                   >
-                    {t.position}
+                    {t.security_title || t.position || '—'}
                   </td>
                   <td className="py-2 px-3 text-center">
                     <span className={`text-xs font-semibold ${typeInfo.color}`}>
@@ -88,7 +91,14 @@ export default function InsiderTransactionsTable({ transactions, currency = 'USD
                     </span>
                   </td>
                   <td className="py-2 px-3 text-right font-mono text-[13px] text-text-primary font-tabular whitespace-nowrap">
-                    {formatNumber(t.shares, 0)}
+                    {t.shares !== null && t.shares !== undefined
+                      ? formatNumber(t.shares, 0)
+                      : '—'}
+                  </td>
+                  <td className="py-2 px-3 text-right font-mono text-[13px] text-text-secondary font-tabular whitespace-nowrap">
+                    {t.price !== null && t.price !== undefined && t.price > 0
+                      ? `${currencySymbol}${formatNumber(t.price, 2)}`
+                      : '—'}
                   </td>
                   <td
                     className={`py-2 px-3 text-right font-mono text-[13px] font-tabular whitespace-nowrap ${valueColor}`}
