@@ -2,12 +2,15 @@ import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerInsiders } from '../../hooks/useTickerInsiders';
 import { useTickerHolders } from '../../hooks/useTickerHolders';
+import { useTickerOwnershipFilings } from '../../hooks/useTickerOwnershipFilings';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import InsiderStatsCard from '../../components/smart-money/InsiderStatsCard';
 import InsiderTransactionsTable from '../../components/smart-money/InsiderTransactionsTable';
 import HoldersBreadthCard from '../../components/smart-money/HoldersBreadthCard';
 import HoldersAggregateStats from '../../components/smart-money/HoldersAggregateStats';
 import HoldersTable from '../../components/smart-money/HoldersTable';
+import OwnershipBlocksTable from '../../components/smart-money/OwnershipBlocksTable';
+import PlannedSalesTable from '../../components/smart-money/PlannedSalesTable';
 
 function InsidersPane({ result, currency }) {
   const { isLoading, isError, data } = result;
@@ -92,16 +95,49 @@ export default function SmartMoneyTab() {
 
   const insidersResult = useTickerInsiders(upperSymbol);
   const holdersResult = useTickerHolders(upperSymbol);
+  const ownershipResult = useTickerOwnershipFilings(upperSymbol);
 
   return (
-    <div className="p-6 grid grid-cols-2 gap-4">
-      <div className="space-y-4">
-        <InsidersPane result={insidersResult} currency={currency} />
+    <div className="p-6 space-y-4">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-4">
+          <InsidersPane result={insidersResult} currency={currency} />
+        </div>
+
+        <div className="space-y-4">
+          <HoldersPane result={holdersResult} currency={currency} />
+        </div>
       </div>
 
-      <div className="space-y-4">
-        <HoldersPane result={holdersResult} currency={currency} />
-      </div>
+      {/* Rangée pleine largeur : deux tables larges qui ne tiendraient pas
+          dans une colonne de la grille. */}
+      <OwnershipPane result={ownershipResult} currency={currency} />
+    </div>
+  );
+}
+
+function OwnershipPane({ result, currency }) {
+  const { isLoading, isError, data } = result;
+
+  if (isLoading) {
+    return <LoadingSkeleton className="h-64" />;
+  }
+  if (data?.unavailable) {
+    return <DataUnavailable reason={data.detail} />;
+  }
+  if (isError || !data) {
+    return <DataUnavailable reason="Dépôts de propriété indisponibles" />;
+  }
+
+  return (
+    <div className="space-y-4">
+      <OwnershipBlocksTable blocks={data.blocks} counts={data.counts} />
+      <PlannedSalesTable
+        plannedSales={data.plannedSales}
+        counts={data.counts}
+        disclaimer={data.disclaimer}
+        currency={currency}
+      />
     </div>
   );
 }
