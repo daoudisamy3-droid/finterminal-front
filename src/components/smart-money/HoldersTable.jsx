@@ -59,22 +59,12 @@ export default function HoldersTable({ institutional, mutualfund, currency = 'US
                   Valeur
                 </th>
                 <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                  Δ %
-                </th>
-                <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
                   Date
                 </th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((h, idx) => {
-                const pctChangeColor =
-                  h.pctChange === null || h.pctChange === undefined
-                    ? 'text-text-tertiary'
-                    : h.pctChange >= 0
-                    ? 'text-semantic-positive'
-                    : 'text-semantic-negative';
-                return (
+              {rows.map((h, idx) => (
                   <tr
                     key={`${h.holder}-${idx}`}
                     className="border-b border-border last:border-b-0 hover:bg-bg-hover transition-colors"
@@ -86,8 +76,8 @@ export default function HoldersTable({ institutional, mutualfund, currency = 'US
                       {h.holder.trim()}
                     </td>
                     <td className="py-2 px-3 text-right font-mono text-[13px] text-text-primary font-tabular">
-                      {h.pctHeld !== null && h.pctHeld !== undefined
-                        ? formatPercent(h.pctHeld, {
+                      {h.pctOut !== null && h.pctOut !== undefined
+                        ? formatPercent(h.pctOut, {
                             alreadyPercent: false,
                             withSign: false,
                             decimals: 2,
@@ -98,27 +88,18 @@ export default function HoldersTable({ institutional, mutualfund, currency = 'US
                       {h.shares ? formatNumber(h.shares, 0) : '—'}
                     </td>
                     <td className="py-2 px-3 text-right font-mono text-[13px] text-text-primary font-tabular">
-                      {h.value ? formatLargeNumber(h.value, currencySymbol) : '—'}
-                    </td>
-                    <td
-                      className={`py-2 px-3 text-right font-mono text-[13px] font-tabular ${pctChangeColor}`}
-                    >
-                      {h.pctChange !== null && h.pctChange !== undefined
-                        ? formatPercent(h.pctChange, {
-                            alreadyPercent: false,
-                            withSign: true,
-                            decimals: 2,
-                          })
-                        : '—'}
+                      {h.valueUsd ? formatLargeNumber(h.valueUsd, currencySymbol) : '—'}
                     </td>
                     <td className="py-2 px-3 text-right font-mono text-xs text-text-tertiary whitespace-nowrap">
                       {h.dateReported ? formatDateShort(h.dateReported) : '—'}
                     </td>
                   </tr>
-                );
-              })}
+              ))}
             </tbody>
           </table>
+          <div className="px-3 py-2 border-t border-border text-xxs text-text-tertiary">
+            Détenteurs et valorisations : yfinance
+          </div>
         </div>
       )}
     </div>

@@ -10,9 +10,31 @@ export const apiClient = axios.create({
   },
 });
 
+// Le 404 `out_of_coverage` est le contrat back UNIFIÉ des familles adossées à
+// EDGAR/13F (holders, insiders, filings, filings/search, fundamentals/long) :
+// le ticker existe, mais la SEC ne couvre pas les émetteurs non-US. La donnée
+// est absente par nature et le restera — ce n'est pas une panne. On la traduit
+// en valeur pour que le composant rende <DataUnavailable/> avec le message du
+// back, au lieu d'un état d'erreur qui annonce à tort un incident.
+//
+// L'interception est volontairement étroite : SEUL un 404 dont le corps porte
+// `error: "out_of_coverage"`. Tout autre statut, et tout 404 sans ce marqueur
+// (« Ticker introuvable » par exemple), remonte tel quel.
 export async function fetchTickerData(symbol, family) {
-  const { data } = await apiClient.get(`/api/v1/ticker/${symbol}/${family}`);
-  return data;
+  try {
+    const { data } = await apiClient.get(`/api/v1/ticker/${symbol}/${family}`);
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'out_of_coverage') {
+      return {
+        unavailable: true,
+        detail: body.detail ?? null,
+        symbol: body.symbol ?? symbol,
+      };
+    }
+    throw error;
+  }
 }
 
 export async function fetchPortfolioSummary() {
