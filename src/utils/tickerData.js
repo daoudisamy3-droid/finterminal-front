@@ -525,7 +525,13 @@ function getInsiderTransactionType(item) {
 
 export function extractInsiderTransactions(response, limit = 30) {
   const empty = { source: null, transactions: [], signal: null };
-  if (!response || !response.data) return empty;
+  if (!response) return empty;
+  // Hors couverture SEC (non-US) : laisser passer le marqueur pour que le
+  // composant affiche le message du back plutôt qu'une erreur.
+  if (response.unavailable) {
+    return { ...empty, unavailable: true, detail: response.detail ?? null };
+  }
+  if (!response.data) return empty;
   const source = response.source ?? null;
   if (source !== 'edgar' || typeof response.data !== 'object' || Array.isArray(response.data)) {
     return { source, transactions: [], signal: null };
@@ -592,40 +598,49 @@ export function computeInsiderStats(transactions, days = 180) {
   };
 }
 
+// Contrat back holders v2 : breadth institutionnelle 13F pré-calculée
+// (`source: sec_bulk`) + top détenteurs yfinance.
+//
+// `pct_out` est une FRACTION (0,1057 = 10,57 %) alors que
+// `institutional_ownership_pct` est déjà un POURCENTAGE (98,022) : les deux ne
+// se formatent pas pareil, d'où `alreadyPercent` différent côté composants.
 export function extractHolders(response) {
-  if (!response || !response.data) return null;
-  const d = response.data;
-
-  const major = {};
-  if (Array.isArray(d.major)) {
-    d.major.forEach((item) => {
-      if (item.index && item.Value !== undefined) {
-        major[item.index] = item.Value;
-      }
-    });
+  if (!response) return null;
+  if (response.unavailable) {
+    return { unavailable: true, detail: response.detail ?? null };
   }
+  if (!response.data) return null;
+
+  const d = response.data;
+  const aggregate = d.aggregate ?? {};
 
   const normalizeHolder = (item) => ({
-    holder: item.Holder || item.holder || '',
-    pctHeld: item.pctHeld,
-    shares: item.Shares || item.shares,
-    value: item.Value || item.value,
-    pctChange: item.pctChange,
-    dateReported: item['Date Reported'] || item.dateReported,
+    holder: item.holder || '',
+    pctOut: item.pct_out ?? null,
+    shares: item.shares ?? null,
+    valueUsd: item.value_usd ?? null,
+    dateReported: item.date_reported ?? null,
+    source: item.source ?? null,
   });
 
   return {
-    major: {
-      insidersPercent: major.insidersPercentHeld,
-      institutionsPercent: major.institutionsPercentHeld,
-      institutionsFloatPercent: major.institutionsFloatPercentHeld,
-      institutionsCount: major.institutionsCount,
+    source: response.source ?? null,
+    asOfQuarter: d.as_of_quarter ?? null,
+    asOfSourceDataset: d.as_of_source_dataset ?? null,
+    snapshotDate: d.snapshot_date ?? null,
+    signal: d.signal ?? null,
+    aggregate: {
+      institutionalOwnershipPct: aggregate.institutional_ownership_pct ?? null,
+      investorsHolding: aggregate.investors_holding ?? null,
+      previousInvestorsHolding: aggregate.previous_investors_holding ?? null,
+      investorsHoldingChangeQoq: aggregate.investors_holding_change_qoq ?? null,
+      sources: aggregate.sources ?? {},
     },
-    institutional: Array.isArray(d.institutional)
-      ? d.institutional.map(normalizeHolder).filter((h) => h.holder)
+    institutional: Array.isArray(d.top_holders)
+      ? d.top_holders.map(normalizeHolder).filter((h) => h.holder)
       : [],
-    mutualfund: Array.isArray(d.mutualfund)
-      ? d.mutualfund.map(normalizeHolder).filter((h) => h.holder)
+    mutualfund: Array.isArray(d.top_mutual_funds)
+      ? d.top_mutual_funds.map(normalizeHolder).filter((h) => h.holder)
       : [],
   };
 }

@@ -5,7 +5,8 @@ import { useTickerHolders } from '../../hooks/useTickerHolders';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import InsiderStatsCard from '../../components/smart-money/InsiderStatsCard';
 import InsiderTransactionsTable from '../../components/smart-money/InsiderTransactionsTable';
-import HoldersMajorStats from '../../components/smart-money/HoldersMajorStats';
+import HoldersBreadthCard from '../../components/smart-money/HoldersBreadthCard';
+import HoldersAggregateStats from '../../components/smart-money/HoldersAggregateStats';
 import HoldersTable from '../../components/smart-money/HoldersTable';
 
 function InsidersPane({ result, currency }) {
@@ -13,6 +14,11 @@ function InsidersPane({ result, currency }) {
 
   if (isLoading) {
     return <LoadingSkeleton className="h-96" />;
+  }
+  // Hors couverture SEC : le back explique pourquoi, on relaie son message
+  // plutôt qu'une raison générique.
+  if (data?.unavailable) {
+    return <DataUnavailable reason={data.detail} />;
   }
   if (isError) {
     return <DataUnavailable reason="Erreur de chargement" />;
@@ -36,6 +42,48 @@ function InsidersPane({ result, currency }) {
   );
 }
 
+function HoldersPane({ result, currency }) {
+  const { isLoading, isError, data } = result;
+
+  if (isLoading) {
+    return <LoadingSkeleton className="h-96" />;
+  }
+  if (data?.unavailable) {
+    return <DataUnavailable reason={data.detail} />;
+  }
+  if (isError || !data) {
+    return <DataUnavailable reason="Holders institutionnels indisponibles" />;
+  }
+
+  // Deux cas de verdict null, à ne pas confondre :
+  // - aucune ligne de breadth en base (source yfinance) : rien à montrer côté
+  //   signal, mais les tops yfinance restent servis ;
+  // - couverture sous le plancher de matérialité : les comptes existent et
+  //   doivent s'afficher, seul le verdict est refusé. Refuser de conclure
+  //   n'est pas refuser de montrer.
+  const hasBreadth = data.source === 'sec_bulk' && Boolean(data.signal);
+
+  return (
+    <>
+      {hasBreadth ? (
+        <HoldersBreadthCard
+          signal={data.signal}
+          asOfQuarter={data.asOfQuarter}
+          sourceDataset={data.asOfSourceDataset}
+        />
+      ) : (
+        <DataUnavailable reason="Breadth 13F non calculée pour ce ticker" />
+      )}
+      <HoldersAggregateStats aggregate={data.aggregate} />
+      <HoldersTable
+        institutional={data.institutional}
+        mutualfund={data.mutualfund}
+        currency={currency}
+      />
+    </>
+  );
+}
+
 export default function SmartMoneyTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
@@ -43,11 +91,7 @@ export default function SmartMoneyTab() {
   const currency = profile?.currency || 'USD';
 
   const insidersResult = useTickerInsiders(upperSymbol);
-  const {
-    data: holders,
-    isLoading: holdersLoading,
-    isError: holdersError,
-  } = useTickerHolders(upperSymbol);
+  const holdersResult = useTickerHolders(upperSymbol);
 
   return (
     <div className="p-6 grid grid-cols-2 gap-4">
@@ -56,20 +100,7 @@ export default function SmartMoneyTab() {
       </div>
 
       <div className="space-y-4">
-        {holdersLoading ? (
-          <LoadingSkeleton className="h-96" />
-        ) : holdersError || !holders ? (
-          <DataUnavailable reason="Holders institutionnels indisponibles" />
-        ) : (
-          <>
-            <HoldersMajorStats major={holders.major} />
-            <HoldersTable
-              institutional={holders.institutional}
-              mutualfund={holders.mutualfund}
-              currency={currency}
-            />
-          </>
-        )}
+        <HoldersPane result={holdersResult} currency={currency} />
       </div>
     </div>
   );

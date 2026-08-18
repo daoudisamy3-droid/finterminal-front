@@ -1,5 +1,6 @@
 import { formatLargeNumber, formatNumber } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { ABNORMAL_REASON_LABELS, VERDICT_REASON_LABELS } from './labels';
 
 const VERDICT_MAP = {
   ACCUMULATION: { label: 'ACCUMULATION', color: 'text-semantic-positive' },
@@ -38,6 +39,30 @@ export default function InsiderStatsCard({ signal, currency = 'USD' }) {
   const verdictKey = (signal.verdict || 'NEUTRE').toUpperCase();
   const verdict = VERDICT_MAP[verdictKey] || VERDICT_MAP.NEUTRE;
 
+  // Jamais la clé machine à l'écran : sans libellé connu, on n'affiche rien.
+  const reasonLabel = VERDICT_REASON_LABELS[signal.verdict_reason] ?? null;
+
+  const abnormalReasons = Array.isArray(signal.abnormal_selling_reasons)
+    ? signal.abnormal_selling_reasons
+    : [];
+  const isAbnormal = signal.verdict_reason === 'abnormal_selling';
+  const abnormalLabels = abnormalReasons
+    .map((reason) => ABNORMAL_REASON_LABELS[reason])
+    .filter(Boolean);
+
+  const intensity =
+    signal.selling_intensity_bps === null ||
+    signal.selling_intensity_bps === undefined
+      ? null
+      : signal.selling_intensity_bps;
+  const thresholdBps = signal.thresholds?.abnormal_selling_bps ?? null;
+  const thresholdSellers =
+    signal.thresholds?.abnormal_selling_min_sellers ?? null;
+
+  // La fenêtre demandée n'est pas toujours celle couverte : le cap de filings
+  // la rebinde côté back. On annonce l'effective, jamais la demandée.
+  const effectiveDays = signal.window_days_effective ?? null;
+
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
       <div className="flex items-center justify-between mb-3">
@@ -47,8 +72,49 @@ export default function InsiderStatsCard({ signal, currency = 'USD' }) {
         <div className={`text-xs font-semibold ${verdict.color}`}>{verdict.label}</div>
       </div>
 
-      {signal.verdict_reason && (
-        <div className="text-xs text-text-secondary mb-3">{signal.verdict_reason}</div>
+      {reasonLabel && (
+        <div className="text-xs text-text-secondary mb-3">{reasonLabel}</div>
+      )}
+
+      {/* Le verdict DISTRIBUTION est réservé aux ventes anormales : on dit
+          lesquels des deux critères ont mordu, et avec quels chiffres. Sans
+          ça, le seuil serait magique. */}
+      {isAbnormal && (
+        <div className="mb-3 px-2 py-2 rounded-btn bg-semantic-negative-bg space-y-1">
+          {abnormalLabels.length > 0 && (
+            <div className="text-xs text-text-secondary">
+              Critères déclenchés : {abnormalLabels.join(' · ')}
+            </div>
+          )}
+          {intensity !== null && (
+            <div className="flex justify-between text-xs">
+              <span className="text-text-secondary">
+                Ventes / capitalisation
+              </span>
+              <span className="font-mono font-tabular text-text-primary">
+                {formatNumber(intensity, 2)} bps
+                {thresholdBps !== null && (
+                  <span className="text-text-tertiary">
+                    {' '}
+                    (seuil {formatNumber(thresholdBps, 0)})
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
+          {thresholdSellers !== null && (
+            <div className="flex justify-between text-xs">
+              <span className="text-text-secondary">Vendeurs distincts</span>
+              <span className="font-mono font-tabular text-text-primary">
+                {formatNumber(signal.n_sellers ?? 0, 0)}
+                <span className="text-text-tertiary">
+                  {' '}
+                  (seuil {formatNumber(thresholdSellers, 0)})
+                </span>
+              </span>
+            </div>
+          )}
+        </div>
       )}
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
@@ -119,7 +185,11 @@ export default function InsiderStatsCard({ signal, currency = 'USD' }) {
           </span>
         </span>
         {signal.window_truncated && (
-          <span className="text-semantic-warning">Fenêtre tronquée · dépôts très nombreux</span>
+          <span className="text-semantic-warning">
+            Tronquée · {effectiveDays !== null
+              ? `${formatNumber(effectiveDays, 0)} j couverts`
+              : 'dépôts très nombreux'}
+          </span>
         )}
       </div>
     </div>
