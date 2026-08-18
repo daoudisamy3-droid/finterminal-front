@@ -1,0 +1,103 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+import CompensationTable from './CompensationTable';
+import { COMPENSATION_COLUMNS, DIRECTOR_COLUMNS } from './labels';
+
+function Card({ title, count, children, note }) {
+  return (
+    <div className="bg-bg-card border border-border rounded-card overflow-hidden">
+      <div className="px-4 py-3 border-b border-border flex items-baseline justify-between gap-3">
+        <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
+        {count > 0 && (
+          <span className="text-xxs text-text-tertiary">
+            {count} ligne{count > 1 ? 's' : ''}
+          </span>
+        )}
+      </div>
+      {note && (
+        <p className="px-4 py-2 text-xxs text-text-tertiary border-b border-border leading-relaxed">
+          {note}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+}
+
+export default function CompensationSection({
+  executiveCompensation,
+  directorCompensation,
+}) {
+  // Section secondaire, fermée par défaut : jusqu'à 12 administrateurs chez
+  // NVIDIA, et ce n'est pas la donnée qu'on vient chercher en premier.
+  const [directorsOpen, setDirectorsOpen] = useState(false);
+
+  const execRows = executiveCompensation?.rows ?? [];
+  const directorRows = directorCompensation?.rows ?? [];
+
+  const emptyExecRows = execRows.filter((row) =>
+    COMPENSATION_COLUMNS.every(
+      ({ key }) => row[key] === null || row[key] === undefined
+    )
+  ).length;
+
+  if (execRows.length === 0 && directorRows.length === 0) return null;
+
+  return (
+    <div className="space-y-4">
+      {execRows.length > 0 && (
+        <Card
+          title="Rémunération des dirigeants nommés"
+          count={execRows.length}
+          note={
+            // Le cas JPM : des noms sans aucun montant. Le dire vaut mieux que
+            // laisser le lecteur conclure à un bug d'affichage.
+            emptyExecRows > 0
+              ? `${emptyExecRows} ligne${emptyExecRows > 1 ? 's' : ''} sans montant : ` +
+                'le dépôt nomme le dirigeant sans que les colonnes chiffrées aient pu être lues.'
+              : null
+          }
+        >
+          <CompensationTable
+            rows={execRows}
+            columns={COMPENSATION_COLUMNS}
+            withIdentity
+          />
+        </Card>
+      )}
+
+      {directorRows.length > 0 && (
+        <div className="bg-bg-card border border-border rounded-card overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setDirectorsOpen((open) => !open)}
+            aria-expanded={directorsOpen}
+            className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-bg-hover transition-colors"
+          >
+            <span className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+              {directorsOpen ? (
+                <ChevronDown size={14} className="text-text-tertiary" />
+              ) : (
+                <ChevronRight size={14} className="text-text-tertiary" />
+              )}
+              Rémunération des administrateurs
+            </span>
+            <span className="text-xxs text-text-tertiary">
+              {directorRows.length} administrateur
+              {directorRows.length > 1 ? 's' : ''}
+            </span>
+          </button>
+          {directorsOpen && (
+            <div className="border-t border-border">
+              <CompensationTable
+                rows={directorRows}
+                columns={DIRECTOR_COLUMNS}
+                withIdentity={false}
+              />
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

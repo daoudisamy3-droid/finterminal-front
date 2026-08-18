@@ -1075,3 +1075,134 @@ export function extractOwnershipFilings(response) {
     disclaimer: d.disclaimer?.planned_sales ?? null,
   };
 }
+
+/**
+ * Gouvernance (proxy annuel DEF 14A, back PR #26).
+ *
+ * Deux nullités distinctes, à ne pas confondre :
+ * - `unavailable` → 404 out_of_coverage, émetteur non-US ;
+ * - `unavailableReason: "no_proxy_filed"` → 200 avec des BLOCS À NULL. Une
+ *   holding neuve ou une IPO récente n'a pas encore déposé de proxy. Ce n'est
+ *   pas une panne, et `payRatio` / `payVsPerformance` valent littéralement
+ *   `null` — pas des objets vides. Tester la nullité du bloc, jamais
+ *   seulement la vacuité de ses tableaux.
+ */
+export function extractGovernance(response) {
+  if (!response) return null;
+  if (response.unavailable) {
+    return { unavailable: true, detail: response.detail ?? null };
+  }
+  if (!response.data) return null;
+
+  const d = response.data;
+  const proxy = d.proxy ?? null;
+  const payRatio = d.pay_ratio ?? null;
+  const pvp = d.pay_vs_performance ?? null;
+
+  return {
+    proxy: proxy
+      ? {
+          form: proxy.form ?? null,
+          filedDate: proxy.filed_date ?? null,
+          accessionNumber: proxy.accession_number ?? null,
+          entityName: proxy.entity_name ?? null,
+          edgarUrl: proxy.edgar_url ?? null,
+        }
+      : null,
+    payRatio: payRatio
+      ? {
+          ratio: payRatio.ratio ?? null,
+          ceoCompensation: payRatio.ceo_compensation ?? null,
+          medianEmployeeCompensation:
+            payRatio.median_employee_compensation ?? null,
+          // Tri-état volontaire : true, false, ou null quand le back n'a pas
+          // pu recouper. `?? null` et surtout pas `Boolean(...)`.
+          consistent: payRatio.consistent ?? null,
+          degradedReason: payRatio.degraded_reason ?? null,
+        }
+      : null,
+    payVsPerformance: pvp
+      ? {
+          peoName: pvp.peo_name ?? null,
+          companySelectedMeasure: pvp.company_selected_measure ?? null,
+          performanceMeasures: Array.isArray(pvp.performance_measures)
+            ? pvp.performance_measures
+            : [],
+          years: Array.isArray(pvp.years)
+            ? pvp.years.map((y) => ({
+                fiscalYearEnd: y.fiscal_year_end ?? null,
+                peoTotalComp: y.peo_total_comp ?? null,
+                peoActuallyPaidComp: y.peo_actually_paid_comp ?? null,
+                neoAvgTotalComp: y.neo_avg_total_comp ?? null,
+                neoAvgActuallyPaidComp: y.neo_avg_actually_paid_comp ?? null,
+                totalShareholderReturn: y.total_shareholder_return ?? null,
+                peerGroupTsr: y.peer_group_tsr ?? null,
+                netIncome: y.net_income ?? null,
+                companySelectedMeasureValue:
+                  y.company_selected_measure_value ?? null,
+              }))
+            : [],
+        }
+      : null,
+    executiveCompensation: {
+      years: Array.isArray(d.executive_compensation?.years)
+        ? d.executive_compensation.years
+        : [],
+      rows: Array.isArray(d.executive_compensation?.rows)
+        ? d.executive_compensation.rows.map((r) => ({
+            name: r.name ?? null,
+            title: r.title ?? null,
+            year: r.year ?? null,
+            salary: r.salary ?? null,
+            bonus: r.bonus ?? null,
+            stockAwards: r.stock_awards ?? null,
+            optionAwards: r.option_awards ?? null,
+            nonEquityIncentive: r.non_equity_incentive ?? null,
+            pensionChange: r.pension_change ?? null,
+            otherCompensation: r.other_compensation ?? null,
+            total: r.total ?? null,
+          }))
+        : [],
+    },
+    directorCompensation: {
+      rows: Array.isArray(d.director_compensation?.rows)
+        ? d.director_compensation.rows.map((r) => ({
+            name: r.name ?? null,
+            feesEarned: r.fees_earned ?? null,
+            stockAwards: r.stock_awards ?? null,
+            optionAwards: r.option_awards ?? null,
+            nonEquityIncentive: r.non_equity_incentive ?? null,
+            pensionChange: r.pension_change ?? null,
+            otherCompensation: r.other_compensation ?? null,
+            total: r.total ?? null,
+          }))
+        : [],
+    },
+    votingProposals: Array.isArray(d.voting_proposals)
+      ? d.voting_proposals.map((p) => ({
+          number: p.number ?? null,
+          description: p.description ?? null,
+          proposalType: p.proposal_type ?? null,
+          boardRecommendation: p.board_recommendation ?? null,
+        }))
+      : [],
+    coverage: {
+      payRatio: Boolean(d.coverage?.pay_ratio),
+      payVsPerformanceYears: d.coverage?.pay_vs_performance_years ?? 0,
+      executiveCompensationRows: d.coverage?.executive_compensation_rows ?? 0,
+      directorCompensationRows: d.coverage?.director_compensation_rows ?? 0,
+      votingProposals: d.coverage?.voting_proposals ?? 0,
+      proposalsWithRecommendation:
+        d.coverage?.proposals_with_recommendation ?? 0,
+    },
+    counters: {
+      parseFailed: d.counters?.parse_failed ?? 0,
+      rowsWithoutAmounts: d.counters?.rows_without_amounts ?? 0,
+      degradedFields: Array.isArray(d.counters?.degraded_fields)
+        ? d.counters.degraded_fields
+        : [],
+    },
+    unavailableReason: d.unavailable_reason ?? null,
+    disclaimer: d.disclaimer ?? null,
+  };
+}
