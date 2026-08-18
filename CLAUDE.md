@@ -66,7 +66,22 @@ Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `
 
 **Language.** The UI is French. All labels, empty states, error strings, and row labels are French; numbers and dates are formatted with `fr-FR` / `date-fns` `fr` locale via `src/utils/format.js` and `src/utils/date.js`. Code identifiers and comments stay English-ish, but user-facing strings must be French.
 
-**Missing data never throws.** Formatters return `'—'` for null/undefined/NaN. Normalizers return `null` or `[]`, never partial garbage. Components handle three states explicitly: `isLoading` → `<LoadingSkeleton/>`, `isError` or no data → `<DataUnavailable reason="…" />`, else content. `SmartMoneyTab` is the reference implementation.
+**Missing data never throws.** Formatters return `'—'` for null/undefined/NaN. Normalizers return `null` or `[]`, never partial garbage. Components handle **four** states explicitly, in this order:
+
+1. `isLoading` → `<LoadingSkeleton/>`
+2. `data.unavailable` → `<DataUnavailable reason={data.detail}/>` — see the coverage contract below
+3. `isError` or no data → `<DataUnavailable reason="…" />`
+4. content
+
+`SmartMoneyTab` is the reference implementation (both `InsidersPane` and `HoldersPane`). The `unavailable` check must come **before** `isError`: a coverage limit is not a failure, and reporting it as one tells the user to retry something that will never change.
+
+**Out-of-coverage is a value, not an error.** The five back families backed by EDGAR/13F (`holders`, `insiders`, `filings`, `filings/search`, `fundamentals/long`) answer `404` with a flat body `{error: "out_of_coverage", detail, symbol}` when the ticker is outside SEC coverage — a non-US issuer, typically. The ticker exists; the resource does not, and never will.
+
+`fetchTickerData` intercepts exactly that case — a 404 **and** `error === "out_of_coverage"` — and returns `{unavailable: true, detail, symbol}` instead of throwing. Every other status, and any 404 without that marker (`"Ticker X introuvable"`), still throws. `fetchTickerPeers` does the same for its own `data_unavailable` marker.
+
+The marker then has to survive the pipeline: **`extract*` normalizers must pass it through** rather than collapsing it to `null` (`extractHolders` and `extractInsiderTransactions` both do), so the component can render the back's own `detail` rather than a generic reason.
+
+Only `holders` and `insiders` consume an EDGAR family today. `filings` and `fundamentals/long` are declared in `TICKER_FAMILIES` but no hook calls them yet — the Fondamentaux tab uses `fundamentals`, not `fundamentals/long`. They inherit this handling for free when they get wired; the state branch is what needs adding in their component, not the fetch logic.
 
 **Two styling systems coexist, deliberately.** Most of the app uses Tailwind semantic tokens defined in `tailwind.config.js` — `bg-bg-card`, `border-border`, `text-text-secondary`, `text-semantic-positive`, `rounded-card`, `text-xxs`. Use the tokens, not raw hex or default Tailwind grays. The `src/components/markets/**` subtree instead uses inline `style` objects driven by `markets/colors.js` (`SEMANTIC_COLORS`, `pnlTextHex`, `heatmapColors`), which is a saturated palette tuned for heatmaps. Chart components carry their own local `COLORS` constant because charting libs need hex, not classes. Follow whichever system the surrounding subtree uses.
 
@@ -74,7 +89,7 @@ Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `
 
 **Shared primitives** live in `src/components/ui/` and are re-exported from `src/components/ui/index.js` — import from `'../../components/ui'`, and add new primitives to that barrel.
 
-**Display labels are table-driven**, not inline: `markets/labels.js` and `macro/labels.js` map backend keys (`SP500`, `HANG_SENG`, `GOLD`) to French display names and grouping. Backend keys should never reach the screen raw.
+**Display labels are table-driven**, not inline: `markets/labels.js`, `macro/labels.js` and `smart-money/labels.js` map backend keys (`SP500`, `HANG_SENG`, `GOLD`, `routine_selling`, `BREADTH_UP`) to French display names and grouping. Backend keys should never reach the screen raw — an unknown key renders nothing rather than leaking. Verdict vocabularies stay separate on purpose: `ACCUMULATION`/`DISTRIBUTION`/`NEUTRE` is the insider flow, `BREADTH_UP`/`BREADTH_DOWN`/`BREADTH_STABLE` is 13F breadth, and the two must never be mapped onto each other.
 
 **lightweight-charts** requires splitting chart creation and data injection into two separate `useEffect`s — creating and populating in one effect breaks on first load (fixed in `0eda8ac`). Preserve that split in `PricesChart.jsx` / `PriceChart.jsx`.
 
