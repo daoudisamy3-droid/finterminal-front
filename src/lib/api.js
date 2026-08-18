@@ -11,7 +11,8 @@ export const apiClient = axios.create({
 });
 
 // Le 404 `out_of_coverage` est le contrat back UNIFIÉ des familles adossées à
-// EDGAR/13F (holders, insiders, filings, filings/search, fundamentals/long) :
+// EDGAR/13F (holders, insiders, filings, filings/search, fundamentals/long,
+// ownership-filings, governance) :
 // le ticker existe, mais la SEC ne couvre pas les émetteurs non-US. La donnée
 // est absente par nature et le restera — ce n'est pas une panne. On la traduit
 // en valeur pour que le composant rende <DataUnavailable/> avec le message du
@@ -118,5 +119,6 @@ export const TICKER_FAMILIES = {
   FILINGS: 'filings',
   FUNDAMENTALS_LONG: 'fundamentals/long',
   OWNERSHIP_FILINGS: 'ownership-filings',
+  GOVERNANCE: 'governance',
   PEERS: 'peers',
 };
