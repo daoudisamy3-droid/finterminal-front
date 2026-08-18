@@ -9,7 +9,12 @@ const SOURCE_LABELS = {
 // la date d'exécution de l'ingestion. Le second cas doit se voir.
 const COMMIT_SOURCE = 'github_commit';
 
-export default function ScreenerFooter({ source, snapshotDate, snapshotDateSource }) {
+export default function ScreenerFooter({
+  source,
+  snapshotDate,
+  snapshotDateSource,
+  metricsSnapshotDate,
+}) {
   if (!source && !snapshotDate) return null;
 
   const isRunDate = snapshotDateSource && snapshotDateSource !== COMMIT_SOURCE;
@@ -20,6 +25,16 @@ export default function ScreenerFooter({ source, snapshotDate, snapshotDateSourc
       {formatDateShort(snapshotDate)}
       {isRunDate && ' (date d’ingestion, la date du dataset amont n’a pas pu être lue)'}
       . Classification sectorielle approximative, fournie à titre de découverte.
+      {/* Deux dates distinctes, jamais fondues en une : l'univers et les
+          ratios XBRL se rafraîchissent séparément, en manuel. Les confondre
+          masquerait des ratios périmés derrière un univers frais. */}
+      {metricsSnapshotDate && (
+        <>
+          {' '}
+          Ratios financiers calculés depuis les dépôts XBRL de la SEC, arrêtés
+          au {formatDateShort(metricsSnapshotDate)}.
+        </>
+      )}
     </p>
   );
 }
