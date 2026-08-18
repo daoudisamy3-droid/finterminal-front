@@ -907,3 +907,40 @@ export function extractAnalystGrades(response) {
     consensus: row.consensus || null,
   };
 }
+
+export function extractPeers(response) {
+  if (!response) return null;
+
+  // Symbole absent de l'univers : donnée manquante assumée, pas une erreur.
+  if (response.unavailable) {
+    return {
+      unavailable: true,
+      detail: response.detail ?? null,
+      peers: [],
+      source: null,
+      snapshotDate: null,
+      snapshotDateSource: null,
+      reason: null,
+    };
+  }
+
+  const items = Array.isArray(response.data) ? response.data : [];
+  return {
+    unavailable: false,
+    detail: null,
+    peers: items.map((item) => ({
+      symbol: item.symbol ?? null,
+      name: item.name ?? null,
+      sector: item.sector ?? null,
+      industry: item.industry ?? null,
+      marketCap: item.market_cap ?? null,
+      mic: item.mic ?? null,
+    })),
+    source: response.source ?? null,
+    snapshotDate: response.snapshot_date ?? null,
+    snapshotDateSource: response.snapshot_date_source ?? null,
+    // Renseigné par le back quand le symbole existe mais qu'aucun pair n'est
+    // calculable (industrie ou pays absent du dataset).
+    reason: response.reason ?? null,
+  };
+}

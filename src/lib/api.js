@@ -50,6 +50,35 @@ export async function fetchPortfolioMacroContext() {
   return data;
 }
 
+export async function fetchScreener(params = {}) {
+  const { data } = await apiClient.get('/api/v1/screener', { params });
+  return data;
+}
+
+export async function fetchScreenerOptions() {
+  const { data } = await apiClient.get('/api/v1/screener/options');
+  return data;
+}
+
+// L'univers ne couvre pas tous les tickers. Un 404 `data_unavailable` fait
+// partie du contrat de l'endpoint : c'est une donnée absente, pas une panne.
+// On la traduit en valeur pour que le composant rende <DataUnavailable/> au
+// lieu d'un état d'erreur. Toute autre erreur remonte telle quelle.
+export async function fetchTickerPeers(symbol) {
+  try {
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${TICKER_FAMILIES.PEERS}`
+    );
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'data_unavailable') {
+      return { unavailable: true, detail: body.detail ?? null };
+    }
+    throw error;
+  }
+}
+
 export const TICKER_FAMILIES = {
   PROFILE: 'profile',
   QUOTE: 'quote',
@@ -65,4 +94,5 @@ export const TICKER_FAMILIES = {
   EARNINGS_CALENDAR: 'earnings-calendar',
   NEWS: 'news',
   FILINGS: 'filings',
+  PEERS: 'peers',
 };

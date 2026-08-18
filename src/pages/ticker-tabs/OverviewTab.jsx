@@ -5,6 +5,7 @@ import OverviewKPIs from '../../components/overview/OverviewKPIs';
 import AnalystTargetCard from '../../components/overview/AnalystTargetCard';
 import UpcomingEventsCard from '../../components/overview/UpcomingEventsCard';
 import RecentNewsCard from '../../components/overview/RecentNewsCard';
+import PeersCard from '../../components/overview/PeersCard';
 
 export default function OverviewTab() {
   const { symbol } = useParams();
@@ -24,6 +25,8 @@ export default function OverviewTab() {
       </div>
 
       <RecentNewsCard symbol={upperSymbol} />
+
+      <PeersCard symbol={upperSymbol} />
     </div>
   );
 }
