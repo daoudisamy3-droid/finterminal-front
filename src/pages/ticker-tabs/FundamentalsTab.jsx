@@ -1,11 +1,14 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
+import { useTickerFundamentalsLong } from '../../hooks/useTickerFundamentalsLong';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import FundamentalsTable from '../../components/fundamentals/FundamentalsTable';
 import RevenueMarginsChart from '../../components/fundamentals/RevenueMarginsChart';
 import DebtEquityChart from '../../components/fundamentals/DebtEquityChart';
 import CashFlowChart from '../../components/fundamentals/CashFlowChart';
+import LongHistoryChart from '../../components/fundamentals/LongHistoryChart';
+import LongHistoryTable from '../../components/fundamentals/LongHistoryTable';
 
 export default function FundamentalsTab() {
   const { symbol } = useParams();
@@ -17,6 +20,7 @@ export default function FundamentalsTab() {
     isLoading,
     isError,
   } = useTickerFundamentals(upperSymbol);
+  const longResult = useTickerFundamentalsLong(upperSymbol);
 
   if (isLoading) {
     return (
@@ -68,6 +72,31 @@ export default function FundamentalsTab() {
           currency={currency}
         />
       </section>
+
+      <LongHistorySection result={longResult} currency={currency} />
     </div>
+  );
+}
+
+function LongHistorySection({ result, currency }) {
+  const { data, isLoading, isError } = result;
+
+  if (isLoading) {
+    return <LoadingSkeleton className="h-64" />;
+  }
+  // Hors couverture SEC — non-US, ou ADR déposant en IFRS : on relaie le
+  // message du back, qui dit précisément lequel des deux.
+  if (data?.unavailable) {
+    return <DataUnavailable reason={data.detail} />;
+  }
+  if (isError || !data || data.years.length === 0) {
+    return <DataUnavailable reason="Historique long SEC indisponible pour ce ticker" />;
+  }
+
+  return (
+    <section className="space-y-4">
+      <LongHistoryChart data={data} currency={currency} />
+      <LongHistoryTable data={data} currency={currency} />
+    </section>
   );
 }

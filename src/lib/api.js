@@ -116,5 +116,7 @@ export const TICKER_FAMILIES = {
   EARNINGS_CALENDAR: 'earnings-calendar',
   NEWS: 'news',
   FILINGS: 'filings',
+  FUNDAMENTALS_LONG: 'fundamentals/long',
+  OWNERSHIP_FILINGS: 'ownership-filings',
   PEERS: 'peers',
 };

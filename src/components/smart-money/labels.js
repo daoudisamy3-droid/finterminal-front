@@ -46,3 +46,36 @@ export function formatQuarterLabel(quarter) {
   if (!quarter) return null;
   return quarter.replace(/-Q(\d)$/, '-T$1');
 }
+
+// Dépôts de propriété (13D/13G). `intent` porte la distinction de valeur :
+// un 13D signale une prise de participation avec intention active, un 13G une
+// détention passive.
+export const INTENT_MAP = {
+  active: {
+    label: 'Actif',
+    color: 'text-semantic-warning',
+    bg: 'bg-bg-hover',
+    title: 'Schedule 13D — participation déclarée avec intention active',
+  },
+  passive: {
+    label: 'Passif',
+    color: 'text-text-secondary',
+    bg: 'bg-bg-hover',
+    title: 'Schedule 13G — détention passive',
+  },
+};
+
+// Pourquoi une ligne est incomplète. Les dépôts antérieurs à novembre 2024 ne
+// sont pas structurés : le back n'en tire que le nom du déposant, jamais les
+// chiffres — et surtout jamais un 0, qui serait un faux.
+export const DEGRADED_REASON_LABELS = {
+  legacy_unstructured: 'Dépôt antérieur à 2024, non structuré',
+  partial_disclosure: 'Déclaration partielle',
+  parse_failed: 'Dépôt illisible',
+  parse_budget_exhausted: 'Non analysé (budget de traitement atteint)',
+};
+
+export const ERA_LABELS = {
+  structured: 'Structuré',
+  legacy: 'Ancien format',
+};

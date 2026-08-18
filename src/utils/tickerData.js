@@ -959,3 +959,119 @@ export function extractPeers(response) {
     reason: response.reason ?? null,
   };
 }
+
+
+// Historique long SEC : séries annuelles XBRL, ~20 ans.
+//
+// La matrice est CREUSE : les années varient par concept, pas seulement entre
+// tickers. EOG a 20 ans de capitaux propres mais 6 de capex, dans la même
+// enveloppe 2006-2025. On construit donc les colonnes sur l'UNION des années
+// réellement présentes, et chaque cellule absente vaut null — le composant
+// affichera "—". Un concept entièrement absent garde sa ligne, vide.
+export function extractFundamentalsLong(response) {
+  if (!response) return null;
+  if (response.unavailable) {
+    return { unavailable: true, detail: response.detail ?? null };
+  }
+  if (!response.data) return null;
+
+  const d = response.data;
+  const rawConcepts = d.concepts ?? {};
+  const yearSet = new Set();
+
+  const concepts = Object.entries(rawConcepts).map(([key, block]) => {
+    const byYear = {};
+    (block?.series ?? []).forEach((point) => {
+      if (point?.year === null || point?.year === undefined) return;
+      yearSet.add(point.year);
+      byYear[point.year] = {
+        value: point.value ?? null,
+        end: point.end ?? null,
+        filed: point.filed ?? null,
+        form: point.form ?? null,
+        tagUsed: point.tag_used ?? null,
+      };
+    });
+    return {
+      key,
+      unit: block?.unit ?? null,
+      periodType: block?.period_type ?? null,
+      byYear,
+      count: Object.keys(byYear).length,
+    };
+  });
+
+  const coverage = d.coverage ?? {};
+  return {
+    entityName: d.entity_name ?? null,
+    cik: d.cik ?? null,
+    taxonomy: d.taxonomy ?? null,
+    // Du plus récent au plus ancien, comme les tableaux existants.
+    years: [...yearSet].sort((a, b) => b - a),
+    concepts,
+    coverage: {
+      conceptsRequested: coverage.concepts_requested ?? null,
+      conceptsWithData: coverage.concepts_with_data ?? null,
+      missingConcepts: coverage.missing_concepts ?? [],
+      unitMismatched: coverage.unit_mismatched ?? 0,
+      yearsMin: coverage.years_min ?? null,
+      yearsMax: coverage.years_max ?? null,
+    },
+  };
+}
+
+// Dépôts de propriété : blocs >5 % (13D/13G) et préavis de vente (Form 144).
+export function extractOwnershipFilings(response) {
+  if (!response) return null;
+  if (response.unavailable) {
+    return { unavailable: true, detail: response.detail ?? null };
+  }
+  if (!response.data) return null;
+
+  const d = response.data;
+  const counts = d.counts ?? {};
+  return {
+    blocks: Array.isArray(d.blocks)
+      ? d.blocks.map((b) => ({
+          filedDate: b.filed_date ?? null,
+          form: b.form ?? null,
+          schedule: b.schedule ?? null,
+          intent: b.intent ?? null,
+          isAmendment: Boolean(b.is_amendment),
+          era: b.era ?? null,
+          holder: b.holder ?? null,
+          percentOfClass: b.percent_of_class ?? null,
+          aggregateShares: b.aggregate_shares ?? null,
+          edgarUrl: b.edgar_url ?? null,
+          accessionNumber: b.accession_number ?? null,
+          degraded: Boolean(b.degraded),
+          degradedReason: b.degraded_reason ?? null,
+        }))
+      : [],
+    plannedSales: Array.isArray(d.planned_sales)
+      ? d.planned_sales.map((p) => ({
+          noticeDate: p.notice_date ?? null,
+          approxSaleDate: p.approx_sale_date ?? null,
+          seller: p.seller ?? null,
+          relationships: Array.isArray(p.relationships) ? p.relationships : [],
+          sharesToBeSold: p.shares_to_be_sold ?? null,
+          marketValueUsd: p.market_value_usd ?? null,
+          avgPricePerUnit: p.avg_price_per_unit ?? null,
+          broker: p.broker ?? null,
+          is10b51Plan: p.is_10b5_1_plan ?? null,
+          edgarUrl: p.edgar_url ?? null,
+          accessionNumber: p.accession_number ?? null,
+          degraded: Boolean(p.degraded),
+        }))
+      : [],
+    counts: {
+      blocksReturned: counts.blocks_returned ?? 0,
+      blocksAvailable: counts.blocks_available ?? 0,
+      plannedSalesReturned: counts.planned_sales_returned ?? 0,
+      plannedSalesAvailable: counts.planned_sales_available ?? 0,
+      parseFailed: counts.parse_failed ?? 0,
+      parseSkippedBudget: counts.parse_skipped_budget ?? 0,
+    },
+    disclaimer: d.disclaimer?.planned_sales ?? null,
+  };
+}
