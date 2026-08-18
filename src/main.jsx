@@ -7,6 +7,7 @@ import DashboardHome from './pages/DashboardHome';
 import TickerPage from './pages/TickerPage';
 import PortfolioPage from './pages/PortfolioPage';
 import MarketsPage from './pages/MarketsPage';
+import ScreenerPage from './pages/ScreenerPage';
 import MacroPage from './pages/MacroPage';
 import Monde from './pages/Monde';
 import OverviewTab from './pages/ticker-tabs/OverviewTab';
@@ -27,6 +28,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/" element={<DashboardHome />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/markets" element={<MarketsPage />} />
+          <Route path="/screener" element={<ScreenerPage />} />
           <Route path="/macro" element={<MacroPage />} />
           <Route path="/monde" element={<Monde />} />
           <Route path="/ticker/:symbol" element={<TickerPage />}>

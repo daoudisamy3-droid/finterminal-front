@@ -1,8 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Wallet, BarChart3, TrendingUp, Globe, Calendar, Settings } from 'lucide-react';
+import { Search, Wallet, BarChart3, TrendingUp, Globe, Calendar, Settings, Filter } from 'lucide-react';
 
 const NAV_ITEMS = [
   { icon: Search, label: 'Recherche', to: '/', enabled: true },
+  { icon: Filter, label: 'Screener', to: '/screener', enabled: true },
   { icon: Wallet, label: 'Portefeuille', to: '/portfolio', enabled: true },
   { icon: BarChart3, label: 'Marchés', to: '/markets', enabled: true },
   { icon: TrendingUp, label: 'Macro', to: '/macro', enabled: true },
