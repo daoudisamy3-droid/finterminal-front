@@ -56,7 +56,7 @@ Keys are positional arrays: `['ticker', symbol, family]`, `['markets', 'forex']`
 
 ### Routing and page shell
 
-Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout route: `TickerPage` renders `Sidebar + TopBar + TickerHeader + TickerTabs` and an `<Outlet/>`, and the eight tabs under `src/pages/ticker-tabs/` are child routes (`overview`, `prices`, `fundamentals`, `valuation`, `smart-money`, `analysts`, `calendar`, `news`). Adding a tab means: route in `main.jsx`, entry in `TickerTabs`, file in `ticker-tabs/`.
+Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout route: `TickerPage` renders `Sidebar + TopBar + TickerHeader + TickerTabs` and an `<Outlet/>`, and the nine tabs under `src/pages/ticker-tabs/` are child routes (`overview`, `prices`, `fundamentals`, `valuation`, `smart-money`, `governance`, `analysts`, `calendar`, `news`). Adding a tab means exactly three touch points and no others: route in `main.jsx`, entry in the `TABS` array of `TickerTabs.jsx`, file in `ticker-tabs/`.
 
 Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `Monde`) each repeat the shell manually — `<div className="min-h-screen bg-bg text-text-primary flex"><Sidebar/><div className="flex-1 flex flex-col min-w-0"><TopBar/><main .../></div></div>`. There is no shared layout component; match the existing markup when adding a page, and register it in `NAV_ITEMS` in `Sidebar.jsx`.
 
@@ -75,21 +75,43 @@ Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `
 
 `SmartMoneyTab` is the reference implementation (both `InsidersPane` and `HoldersPane`). The `unavailable` check must come **before** `isError`: a coverage limit is not a failure, and reporting it as one tells the user to retry something that will never change.
 
-**Out-of-coverage is a value, not an error.** The five back families backed by EDGAR/13F (`holders`, `insiders`, `filings`, `filings/search`, `fundamentals/long`) answer `404` with a flat body `{error: "out_of_coverage", detail, symbol}` when the ticker is outside SEC coverage — a non-US issuer, typically. The ticker exists; the resource does not, and never will.
+**Out-of-coverage is a value, not an error.** The seven back families backed by EDGAR/13F (`holders`, `insiders`, `filings`, `filings/search`, `fundamentals/long`, `ownership-filings`, `governance`) answer `404` with a flat body `{error: "out_of_coverage", detail, symbol}` when the ticker is outside SEC coverage — a non-US issuer, typically. The ticker exists; the resource does not, and never will.
 
 `fetchTickerData` intercepts exactly that case — a 404 **and** `error === "out_of_coverage"` — and returns `{unavailable: true, detail, symbol}` instead of throwing. Every other status, and any 404 without that marker (`"Ticker X introuvable"`), still throws. `fetchTickerPeers` does the same for its own `data_unavailable` marker.
 
 The marker then has to survive the pipeline: **`extract*` normalizers must pass it through** rather than collapsing it to `null` (`extractHolders` and `extractInsiderTransactions` both do), so the component can render the back's own `detail` rather than a generic reason.
 
-Only `holders` and `insiders` consume an EDGAR family today. `filings` and `fundamentals/long` are declared in `TICKER_FAMILIES` but no hook calls them yet — the Fondamentaux tab uses `fundamentals`, not `fundamentals/long`. They inherit this handling for free when they get wired; the state branch is what needs adding in their component, not the fetch logic.
+Five EDGAR families are wired today: `holders` and `insiders` (`SmartMoneyTab`), `fundamentals/long` (`FundamentalsTab`, additive section with its own four states), `ownership-filings` (`SmartMoneyTab`, full-width pane), and `governance` (its own tab). `filings` and `filings/search` are declared in `TICKER_FAMILIES` but no hook calls them yet — they inherit this handling for free when they get wired; the state branch is what needs adding in their component, not the fetch logic.
 
 **Two styling systems coexist, deliberately.** Most of the app uses Tailwind semantic tokens defined in `tailwind.config.js` — `bg-bg-card`, `border-border`, `text-text-secondary`, `text-semantic-positive`, `rounded-card`, `text-xxs`. Use the tokens, not raw hex or default Tailwind grays. The `src/components/markets/**` subtree instead uses inline `style` objects driven by `markets/colors.js` (`SEMANTIC_COLORS`, `pnlTextHex`, `heatmapColors`), which is a saturated palette tuned for heatmaps. Chart components carry their own local `COLORS` constant because charting libs need hex, not classes. Follow whichever system the surrounding subtree uses.
 
 **Numeric display.** Financial figures use `font-mono font-tabular` (the `font-tabular` utility is defined in `index.css`) so columns align.
 
+**Currency is hardcoded to `$` on families that are US-only by backend gate.** `governance` is the case: the back refuses non-US tickers with `out_of_coverage` before any network call, and SEC proxy filings are denominated in dollars. Threading `profile.currency` through looks like a generalisation but is a potential lie — a profile currency of `EUR` would print « € » next to a figure the SEC published in USD. Thread the profile currency only where the *data itself* carries a currency (`fundamentals`, `quote`), never where the gate already pins it.
+
+**Chart caveat — a secondary axis is a different quantity, and its formatter must say so.** `PayVsPerformanceChart` carries the sharpest instance: `total_shareholder_return` is **not a percentage**. It is the SEC-mandated value of 100 $ invested at the start of the period — AAPL runs 131,69 → 233,88, NVDA up to **1 445,67**. Running it through `formatPercent` would print « +1 445,67 % », wrong by an order of magnitude. It uses `formatNumber` and an axis explicitly labelled « TSR (base 100 $) », and the component carries a comment saying so. **Do not "fix" it towards `formatPercent`.** Same reflex on any future dual-axis chart: name the unit on the axis, and pick the formatter from the unit rather than from the neighbouring series.
+
 **Shared primitives** live in `src/components/ui/` and are re-exported from `src/components/ui/index.js` — import from `'../../components/ui'`, and add new primitives to that barrel.
 
 **Display labels are table-driven**, not inline: `markets/labels.js`, `macro/labels.js` and `smart-money/labels.js` map backend keys (`SP500`, `HANG_SENG`, `GOLD`, `routine_selling`, `BREADTH_UP`) to French display names and grouping. Backend keys should never reach the screen raw — an unknown key renders nothing rather than leaking. Verdict vocabularies stay separate on purpose: `ACCUMULATION`/`DISTRIBUTION`/`NEUTRE` is the insider flow, `BREADTH_UP`/`BREADTH_DOWN`/`BREADTH_STABLE` is 13F breadth, and the two must never be mapped onto each other.
+
+### Governance tab (`/ticker/:symbol/governance`)
+
+First tab built entirely from scratch. Sits between Smart Money and Analystes — it continues the « who owns, who gets paid » thread. Backed by `/governance` (back PR #26): the latest annual proxy (DEF 14A), served as filed, no restatement and no verdict.
+
+**Every block carries its own depth.** The proxy has three distinct time regimes — voting proposals since ~2017, pay ratio since 2019, the `ecd` XBRL taxonomy since 2024 — so `pay_vs_performance` spans 2 to 5 fiscal years depending on the filing (5 on established issuers, 2 on Reddit), `pay_ratio` spans one, and named compensation does not exist on every issuer. Never display a uniform depth.
+
+**Test blocks for NULLITY, not for empty arrays.** On an issuer with no proxy the back returns `pay_ratio: null` and `pay_vs_performance: null` — literal nulls, not empty objects. `executive_compensation` and `director_compensation` stay objects with `rows: []`. Checking `rows.length` alone throws on the null blocks.
+
+**`unavailable_reason: "no_proxy_filed"` is a 200, not an error.** A freshly incorporated holding or a recent IPO simply has not held a meeting yet — the XOM ticker now points at `ExxonMobil Holdings Corp`, created in July 2026 with no proxy. It gets its own message, not `DataUnavailable`, which would announce missing data when the data has no reason to exist. This is a **fifth** state, checked after the usual four.
+
+**The chart carries two bars because the gap is the point.** `peo_total_comp` (granted) and `peo_actually_paid_comp` (actually paid) are two readings of one figure, so they get two shades of one blue; the TSR line is a different quantity on a different axis, so it contrasts. AAPL 2021: 98,7 M$ granted against 311,8 M$ actually paid — that gap is the whole reason the SEC mandates this table.
+
+**Rows with a name and no amounts are served dimmed, never hidden.** JPM names its six executives with every monetary column empty (`rows_without_amounts: 6`). Hiding them would suggest the company publishes nothing; a note above the table says how many are affected. Same treatment as `legacy` filings in the ownership pane.
+
+**Suspect figures arrive already suppressed by the back, with a reason.** `ceo_compensation: null` + `degraded_reason: "ceo_comp_mismatch"` means the filing gave two contradicting amounts for the same figure (NVDA lodges the employee median in the CEO field; CRWD is off by a factor of ten). The front renders `—` plus the French label from `governance/labels.js` — it never reconstructs the figure. `consistent` is a **tri-state**: `?? null`, never `Boolean(...)`, because `null` means the back could not cross-check, which is not an accusation.
+
+**TODO back** — `name` and `title` are not always separated: JPM returns `"James DimonChairman and CEO"` with `title: null`. It is rendered as-is on purpose; splitting it client-side would invent a separation the parser failed to make. The fix belongs in the back's governance parse, not in a front heuristic.
 
 **lightweight-charts** requires splitting chart creation and data injection into two separate `useEffect`s — creating and populating in one effect breaks on first load (fixed in `0eda8ac`). Preserve that split in `PricesChart.jsx` / `PriceChart.jsx`.
 
