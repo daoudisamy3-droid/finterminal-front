@@ -95,6 +95,32 @@ Five EDGAR families are wired today: `holders` and `insiders` (`SmartMoneyTab`),
 
 **Display labels are table-driven**, not inline: `markets/labels.js`, `macro/labels.js` and `smart-money/labels.js` map backend keys (`SP500`, `HANG_SENG`, `GOLD`, `routine_selling`, `BREADTH_UP`) to French display names and grouping. Backend keys should never reach the screen raw — an unknown key renders nothing rather than leaking. Verdict vocabularies stay separate on purpose: `ACCUMULATION`/`DISTRIBUTION`/`NEUTRE` is the insider flow, `BREADTH_UP`/`BREADTH_DOWN`/`BREADTH_STABLE` is 13F breadth, and the two must never be mapped onto each other.
 
+### Short interest block (`SmartMoneyTab`, full-width row)
+
+Backed by `/short-interest` (back PR #28): FINRA Rule 4560 positions, published twice a month. Sits as a **full-width row between the two-column grid and the ownership tables** — it carries a time series a half column would crush, and it belongs with the dated signals rather than with the documentary tables at the bottom.
+
+**The chart axis carries EVERY expected cycle, not only the declared ones.** The back guarantees `series.length + coverage.gaps.length === coverage.expected_points`, so `extractShortInterest` merges both lists and sorts; missing settlement dates enter with `shortInterest: null`, and recharts' default `connectNulls={false}` breaks the curve on its own. Passing only the declared points would space 39 cycles evenly where ABIT has 46 — a spacing lie on top of a straight line drawn across the holes. **Do not "simplify" this by filtering out the null rows.**
+
+**A cycle framed by two holes has no segment to draw and vanishes entirely.** With `dot={false}` it renders nothing at all. Two of ABIT's cycles are in that case, one of them the **208 K series maximum** — the axis reached 220 K while the curve topped out visually at 130 K, which is how the bug was found. The normalizer marks `isIsolated` (both neighbours absent or gaps) and only those points get a dot; a dense series like AAPL's 47 cycles keeps none, since a dot per cycle would drown the line.
+
+**The Y domain is `['auto', 'auto']`, deliberately not pinned to zero.** A line encodes value by **position**, not by area — the zero-baseline rule belongs to bars, where the area carries the meaning. Pinned to 0, EOG's +40 % (12 M → 17 M) read as a flat line and the series this block exists to show became unreadable. `auto` keeps round ticks and still encloses zero where zero is real.
+
+**`0` is a value, `null` is an absence — the null rule runs both ways.** `??` throughout the normalizer, never `||`, and no truthiness test (`!value`, `value ? … : '—'`) on `short_interest` or `days_to_cover`. ABIT reports a **real 0** on 2025-12-31 (position closed, confirmed by `change_percent: -100`) and two cycles at `days_to_cover: 0.0`. Rendering « — » there would be the mirror image of the lie the null rule forbids: hiding a measured fact behind an absence. A helper named `isMissing` does the sorting in both components.
+
+**`days_to_cover` is the back's recomputed quotient, not FINRA's.** FINRA ships a `clamp(SI/ADV, 1, 999.99)` that floors 40 % of listed rows at 1 — AMC shows **0,79 j** where FINRA says 1,00. The discreet « FINRA affiche 1,00 » sits on the **header only**: 38 of ABIT's 39 cycles are clamped, so a marker per point would be noise rather than information. The per-point nuance lives in the chart tooltip, which exploits the full 16-field series shape — including `change_unavailable_reason`, which covers ABIT's six `no_previous_cycle` cycles the header alone cannot show.
+
+**A series break names both issuers.** `GORO` went from « Gold Resource Corporation » to « Goldgroup Mining Inc. » between two cycles; that pair is what tells the reader why the series either side is not comparable, where « changement d'émetteur » alone would leave them guessing. The normalizer pairs the break point's `issue_name` with the **previous** point's, truncates for display and keeps the full string in `title`.
+
+**`ShortInterestPane` handles FIVE states, not four.** After the usual `isLoading` → `unavailable` → `isError`, a fourth branch catches `latest === null` with an empty series: nobody declared a short position on that ticker, the back answers 200, and `<DataUnavailable/>` would announce an incident where there is a fact. It gets its own message and the FINRA attribution. Content is the fifth.
+
+**No verdict, no directional badge.** Short interest is a **third vocabulary**, distinct from the insider flow and from 13F breadth: neither shares traded nor holders counted, but an open position at a date. A `SHORT_SQUEEZE_RISK` would first need a cross-sectional threshold calibrated the way 13F breadth calibrates against its quarterly median — a separate piece of work, not a by-product.
+
+`settlement_date`, `published_date` and `data_age_days` are always visible: the data is 11 to 25 days old by construction, and `data_age_days` comes from the back rather than being recomputed client-side, so the two never diverge by timezone.
+
+**Not served: `percent_of_float`.** FINRA does not provide it and the only substitute source returns 1 009 % on BRK-B. Deferred to back v2 — the field is absent from the payload rather than present and always null, which would promise a figure we do not serve.
+
+**A tooltip on a gap is impossible, not forgotten.** Recharts drops null-valued points from the tooltip payload, so a hole never opens one. A branch was written for it, measured as unreachable, and removed: code that claims to handle a case it never sees is worse than its absence. The hole reads from the broken curve, and the header gives the count.
+
 ### Governance tab (`/ticker/:symbol/governance`)
 
 First tab built entirely from scratch. Sits between Smart Money and Analystes — it continues the « who owns, who gets paid » thread. Backed by `/governance` (back PR #26): the latest annual proxy (DEF 14A), served as filed, no restatement and no verdict.
