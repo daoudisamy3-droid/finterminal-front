@@ -3,6 +3,7 @@ import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerInsiders } from '../../hooks/useTickerInsiders';
 import { useTickerHolders } from '../../hooks/useTickerHolders';
 import { useTickerOwnershipFilings } from '../../hooks/useTickerOwnershipFilings';
+import { useTickerShortInterest } from '../../hooks/useTickerShortInterest';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import InsiderStatsCard from '../../components/smart-money/InsiderStatsCard';
 import InsiderTransactionsTable from '../../components/smart-money/InsiderTransactionsTable';
@@ -11,6 +12,8 @@ import HoldersAggregateStats from '../../components/smart-money/HoldersAggregate
 import HoldersTable from '../../components/smart-money/HoldersTable';
 import OwnershipBlocksTable from '../../components/smart-money/OwnershipBlocksTable';
 import PlannedSalesTable from '../../components/smart-money/PlannedSalesTable';
+import ShortInterestCard from '../../components/smart-money/ShortInterestCard';
+import ShortInterestChart from '../../components/smart-money/ShortInterestChart';
 
 function InsidersPane({ result, currency }) {
   const { isLoading, isError, data } = result;
@@ -96,6 +99,7 @@ export default function SmartMoneyTab() {
   const insidersResult = useTickerInsiders(upperSymbol);
   const holdersResult = useTickerHolders(upperSymbol);
   const ownershipResult = useTickerOwnershipFilings(upperSymbol);
+  const shortInterestResult = useTickerShortInterest(upperSymbol);
 
   return (
     <div className="p-6 space-y-4">
@@ -109,9 +113,63 @@ export default function SmartMoneyTab() {
         </div>
       </div>
 
+      {/* Rangée pleine largeur : le bloc porte une série temporelle, qu'une
+          demi-colonne écraserait. Placé avant les dépôts de propriété parce
+          qu'il est de même nature que la rangée du haut — un signal daté — et
+          non une table documentaire. */}
+      <ShortInterestPane result={shortInterestResult} />
+
       {/* Rangée pleine largeur : deux tables larges qui ne tiendraient pas
           dans une colonne de la grille. */}
       <OwnershipPane result={ownershipResult} currency={currency} />
+    </div>
+  );
+}
+
+
+function ShortInterestPane({ result }) {
+  const { isLoading, isError, data } = result;
+
+  if (isLoading) {
+    return <LoadingSkeleton className="h-96" />;
+  }
+  // Hors couverture AVANT l'erreur : FINRA ne résout pas les tickers à
+  // séparateur (BRK-B y vit sous BRKB) et ne couvre pas les émetteurs
+  // étrangers. Le back explique lequel des deux cas s'applique — on relaie
+  // son message, qui est plus précis que n'importe quelle raison générique.
+  if (data?.unavailable) {
+    return <DataUnavailable reason={data.detail} />;
+  }
+  if (isError || !data) {
+    return <DataUnavailable reason="Short interest indisponible" />;
+  }
+
+  // Aucun cycle déclaré est un ÉTAT LÉGITIME, pas une panne : le back répond
+  // 200 avec `latest: null`. Personne n'a déclaré de position courte sur ce
+  // titre — c'est un fait, et <DataUnavailable/> annoncerait à tort un
+  // incident.
+  if (!data.latest || data.series.length === 0) {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-6 text-center">
+        <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
+          Positions courtes (short interest)
+        </div>
+        <p className="text-sm text-text-secondary">
+          Aucune position courte déclarée ce cycle
+        </p>
+        <p className="text-xs text-text-tertiary mt-3">Source : FINRA</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <ShortInterestCard latest={data.latest} coverage={data.coverage} />
+      <ShortInterestChart axis={data.axis} coverage={data.coverage} />
+      {/* Attribution requise par les conditions d'usage FINRA. */}
+      <div className="text-xxs text-text-tertiary text-right">
+        Source : FINRA — short interest bimensuel (Rule 4560)
+      </div>
     </div>
   );
 }

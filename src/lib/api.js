@@ -120,5 +120,6 @@ export const TICKER_FAMILIES = {
   FUNDAMENTALS_LONG: 'fundamentals/long',
   OWNERSHIP_FILINGS: 'ownership-filings',
   GOVERNANCE: 'governance',
+  SHORT_INTEREST: 'short-interest',
   PEERS: 'peers',
 };
