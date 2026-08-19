@@ -1206,3 +1206,136 @@ export function extractGovernance(response) {
     disclaimer: d.disclaimer ?? null,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Short interest FINRA (back PR #28)
+// ---------------------------------------------------------------------------
+
+// Un point de série, normalisé. Les 16 champs du back sont conservés : le
+// tooltip du graphique en a besoin point par point (un point peut être clampé
+// ou porter une variation neutralisée sans que le dernier point le soit).
+//
+// `?? null` partout, JAMAIS `|| null` : `0` est une valeur légitime et mesurée.
+// ABIT au 2025-12-31 porte `short_interest: 0` — position soldée, confirmée par
+// un `change_percent` de -100 — et deux points portent `days_to_cover: 0.0`.
+// Un `||` les écraserait en `null` et afficherait « — » là où il faut « 0 ».
+function normalizeShortInterestPoint(p) {
+  if (!p) return null;
+  return {
+    settlementDate: p.settlement_date ?? null,
+    shortInterest: p.short_interest ?? null,
+    previousShortInterest: p.previous_short_interest ?? null,
+    changePercent: p.change_percent ?? null,
+    changeShares: p.change_shares ?? null,
+    changeUnavailableReason: p.change_unavailable_reason ?? null,
+    averageDailyVolume: p.average_daily_volume ?? null,
+    daysToCover: p.days_to_cover ?? null,
+    daysToCoverFinra: p.days_to_cover_finra ?? null,
+    daysToCoverIsClamped: Boolean(p.days_to_cover_is_clamped),
+    marketClass: p.market_class ?? null,
+    issueName: p.issue_name ?? null,
+    splitInCycle: Boolean(p.split_in_cycle),
+    previousCycleRevised: Boolean(p.previous_cycle_revised),
+    seriesBreak: Boolean(p.series_break),
+    seriesBreakReasons: Array.isArray(p.series_break_reasons)
+      ? p.series_break_reasons
+      : [],
+  };
+}
+
+// Axe du graphique : TOUS les cycles attendus, pas seulement ceux déclarés.
+//
+// Le back garantit `series.length + coverage.gaps.length === expected_points`
+// (vérifié en phase 0 sur AAPL, AMC, GORO, ABIT, EOG). On fusionne donc les
+// deux et on trie : chaque catégorie de l'axe devient un cycle FINRA réel.
+//
+// Pourquoi c'est nécessaire et pas cosmétique : ne passer que les points
+// déclarés produirait un espacement RÉGULIER là où il manque des cycles.
+// ABIT afficherait 39 pas égaux pour 46 cycles réels — un mensonge
+// d'espacement, en plus d'une droite tirée par-dessus les trous. Les dates
+// manquantes entrent avec `shortInterest: null`, ce que recharts refuse de
+// relier (`connectNulls` est `false` par défaut) : la courbe se brise d'elle-même.
+function buildShortInterestAxis(points, gaps) {
+  const holes = (gaps ?? []).map((date) => ({
+    settlementDate: date,
+    shortInterest: null,
+    isGap: true,
+  }));
+  const axis = [...points.map((p) => ({ ...p, isGap: false })), ...holes].sort((a, b) =>
+    a.settlementDate < b.settlementDate ? -1 : a.settlementDate > b.settlementDate ? 1 : 0
+  );
+
+  // Un point encadré de DEUX trous n'a aucun segment à tracer : sans point
+  // dessiné, il disparaît purement et simplement du graphique. Mesuré sur
+  // ABIT, deux cycles sont dans ce cas — dont le 2026-05-15 à 208 K, qui est
+  // le MAXIMUM de la série. L'axe montait bien à 220 K pendant que la courbe
+  // plafonnait visuellement à 130 K.
+  //
+  // On les marque ici pour que le graphique leur dessine un point. Les autres
+  // n'en portent pas : sur une série dense (47 cycles sur AAPL), un point par
+  // cycle noierait la ligne.
+  return axis.map((point, i) => ({
+    ...point,
+    isIsolated:
+      !point.isGap &&
+      (i === 0 || axis[i - 1].isGap) &&
+      (i === axis.length - 1 || axis[i + 1].isGap),
+  }));
+}
+
+export function extractShortInterest(response) {
+  if (!response) return null;
+  // Hors couverture : le back explique lui-même pourquoi (non-US, ou classe
+  // d'actions non résolue). Le marqueur doit survivre au normalizer pour que
+  // le composant relaie `detail` plutôt qu'une raison générique.
+  if (response.unavailable) {
+    return { unavailable: true, detail: response.detail ?? null };
+  }
+  if (!response.data) return null;
+
+  const d = response.data;
+  const coverage = d.coverage ?? {};
+  const series = Array.isArray(d.series)
+    ? d.series.map(normalizeShortInterestPoint).filter(Boolean)
+    : [];
+
+  // Un émetteur peut changer de nom entre deux cycles. Le point de rupture
+  // porte le nouveau nom ; l'ancien vit sur le point PRÉCÉDENT. On apparie les
+  // deux ici — c'est cette paire qui dit à l'utilisateur pourquoi la série
+  // avant et après n'est pas comparable.
+  const byDate = new Map(series.map((p, i) => [p.settlementDate, i]));
+  const seriesBreaks = Array.isArray(coverage.series_breaks)
+    ? coverage.series_breaks.map((b) => {
+        const index = byDate.get(b.settlement_date);
+        const previous =
+          index !== undefined && index > 0 ? series[index - 1] : null;
+        return {
+          settlementDate: b.settlement_date ?? null,
+          reasons: Array.isArray(b.reasons) ? b.reasons : [],
+          issueName: b.issue_name ?? null,
+          previousIssueName: previous?.issueName ?? null,
+        };
+      })
+    : [];
+
+  return {
+    source: response.source ?? null,
+    latest: d.latest
+      ? {
+          ...normalizeShortInterestPoint(d.latest),
+          publishedDate: d.latest.published_date ?? null,
+          dataAgeDays: d.latest.data_age_days ?? null,
+        }
+      : null,
+    series,
+    axis: buildShortInterestAxis(series, coverage.gaps),
+    coverage: {
+      points: coverage.points ?? 0,
+      expectedPoints: coverage.expected_points ?? 0,
+      range: Array.isArray(coverage.range) ? coverage.range : null,
+      finraSymbol: coverage.finra_symbol ?? null,
+      gaps: Array.isArray(coverage.gaps) ? coverage.gaps : [],
+      seriesBreaks,
+    },
+  };
+}

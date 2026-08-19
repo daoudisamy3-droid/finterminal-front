@@ -79,3 +79,41 @@ export const ERA_LABELS = {
   structured: 'Structuré',
   legacy: 'Ancien format',
 };
+
+// ---------------------------------------------------------------------------
+// Short interest FINRA (Rule 4560)
+// ---------------------------------------------------------------------------
+
+// Pourquoi une variation n'est PAS affichée. Le back neutralise `change_percent`
+// dans trois cas où le chiffre de FINRA existe mais ne mesure pas ce qu'il
+// prétend — on rend « — » plus la raison, jamais le chiffre faux.
+//
+// `no_previous_cycle` est le plus fréquent : FINRA met `changePercent = 100`
+// par convention quand le cycle précédent est absent. Ce n'est pas une hausse
+// de 100 %. Mesuré sur ABIT : 6 points de la série sur 39.
+export const CHANGE_UNAVAILABLE_LABELS = {
+  no_previous_cycle: 'Aucune position au cycle précédent',
+  series_break: "Rupture de série — changement d'émetteur",
+  split_in_cycle: 'Split dans le cycle, variation non comparable',
+};
+
+// Signaux de rupture de série. Les deux peuvent tomber ensemble : c'est ce
+// cumul qui distingue une réattribution de ticker (GORO) d'un simple
+// renommage de fonds.
+export const SERIES_BREAK_REASON_LABELS = {
+  issuer_changed: "Changement d'émetteur",
+  chain_mismatch: 'Chaînage rompu',
+};
+
+// Place de cotation. `NNM` et `SC` sont des compartiments Nasdaq, `OTC` le
+// hors-cote : la distinction compte, le clamp du days to cover y est la norme
+// et non l'exception.
+export const MARKET_CLASS_LABELS = {
+  NYSE: 'NYSE',
+  NNM: 'Nasdaq Global',
+  SC: 'Nasdaq Capital',
+  AMEX: 'NYSE American',
+  ARCA: 'NYSE Arca',
+  BZX: 'Cboe BZX',
+  OTC: 'Hors-cote (OTC)',
+};
