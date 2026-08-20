@@ -1,7 +1,7 @@
 import { useTickerPriceTarget } from '../../hooks/useTickerPriceTarget';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
-import { formatCurrency, formatPercent } from '../../utils/format';
+import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 
 export default function PriceTargetCard({ symbol, currency = 'USD' }) {
   const { data: target, isLoading: targetLoading } =
@@ -72,22 +72,27 @@ export default function PriceTargetCard({ symbol, currency = 'USD' }) {
               : '—'}
           </span>
         </div>
-        {target.priceTargetMedian && (
-          <div className="flex justify-between">
-            <span className="text-text-secondary">Médiane</span>
-            <span className="text-text-primary font-mono font-tabular text-[13px]">
-              {formatCurrency(target.priceTargetMedian, currency)}
-            </span>
-          </div>
-        )}
-        {target.analystCount && (
-          <div className="flex justify-between">
-            <span className="text-text-secondary">Analystes</span>
-            <span className="text-text-primary font-mono font-tabular text-[13px]">
-              {target.analystCount}
-            </span>
-          </div>
-        )}
+        {/* Médiane et nombre d'analystes sont TOUJOURS affichés, à « — » quand
+            ils manquent, au lieu d'être masqués. Les deux sources n'ont pas la
+            même couverture — yfinance ne publie pas de médiane, FMP ne publie
+            pas le nombre d'analystes — et une ligne qui disparaît laisse croire
+            que la donnée n'existe pas plutôt que qu'elle n'est pas fournie ici.
+            `formatNumber` rend « — » sur null et « 0 » sur zéro. */}
+        <div className="flex justify-between">
+          <span className="text-text-secondary">Médiane</span>
+          <span className="text-text-primary font-mono font-tabular text-[13px]">
+            {target.priceTargetMedian === null ||
+            target.priceTargetMedian === undefined
+              ? '—'
+              : formatCurrency(target.priceTargetMedian, currency)}
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-text-secondary">Analystes</span>
+          <span className="text-text-primary font-mono font-tabular text-[13px]">
+            {formatNumber(target.analystCount, 0)}
+          </span>
+        </div>
       </div>
     </div>
   );

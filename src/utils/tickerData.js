@@ -122,29 +122,14 @@ export function extractRatios(response) {
   };
 }
 
-export function extractAnalystEstimates(response) {
-  if (!response || !response.data) return null;
-  const d = response.data;
-
-  if (Array.isArray(d) && d.length > 0) {
-    const recent = d[0];
-    return {
-      priceTargetAvg: pick(recent, 'estimatedRevenueAvg'),
-      analystCount: pick(
-        recent,
-        'numberAnalystEstimatedRevenue',
-        'numberAnalystsEstimatedRevenue'
-      ),
-    };
-  }
-
-  return {
-    priceTargetAvg: pick(d, 'targetMeanPrice'),
-    priceTargetHigh: pick(d, 'targetHighPrice'),
-    priceTargetLow: pick(d, 'targetLowPrice'),
-    analystCount: pick(d, 'numberOfAnalystOpinions'),
-  };
-}
+// `extractAnalystEstimates` (v1) est supprimée — É6 du rapport d'audit.
+// Elle n'était importée nulle part depuis l'arrivée de la V2, et elle portait
+// un piège : `priceTargetAvg: pick(recent, 'estimatedRevenueAvg')`, soit un
+// CHIFFRE D'AFFAIRES mappé sur un OBJECTIF DE COURS. Sur AAPL cela aurait
+// affiché 664 milliards de dollars comme cible. Deux protections accidentelles
+// la rendaient inoffensive — aucun appelant, et `estimatedRevenueAvg` est un
+// nom d'ère FMP `/api/v3` que `/stable/` ne rend plus. Il suffisait qu'un
+// import soit rétabli pour l'amorcer.
 
 export function extractRevenueGrowthYoY(fundamentalsResponse) {
   if (!fundamentalsResponse || !fundamentalsResponse.data) return null;
@@ -645,53 +630,84 @@ export function extractHolders(response) {
   };
 }
 
+// Un seul chemin : `/analyst-estimates` ne sert plus QUE des prévisions FMP
+// (back #38). La branche `isYFRecommendations` a disparu avec la cause qui
+// l'avait rendue nécessaire.
+//
+// Elle existait parce que le back servait, sous une même famille, deux données
+// différentes selon la source : des prévisions de chiffres chez FMP, un
+// comptage d'avis chez yfinance. Ce front devait les distinguer en reniflant
+// la forme des lignes. Le comptage a désormais sa propre famille — voir
+// `extractRecommendations` — et le reniflage n'a plus d'objet.
+//
+// `unavailable` traverse sans être interprété : `fetchTickerAnalystEstimates`
+// le pose sur un 404 `data_unavailable` comme sur un 503, et c'est l'onglet
+// qui décide de l'affichage.
 export function extractAnalystEstimatesV2(response) {
-  if (!response || !response.data) return null;
+  if (!response) return null;
+  if (response.unavailable) return response;
+
   const d = response.data;
   if (!Array.isArray(d) || d.length === 0) return null;
 
-  const first = d[0];
-  const isFMPForward = first.revenueAvg !== undefined || first.epsAvg !== undefined;
-  const isYFRecommendations = first.strongBuy !== undefined || first.period !== undefined;
+  return {
+    type: 'forward',
+    rows: d
+      .map((row) => ({
+        year: row.date ? String(row.date).slice(0, 4) : null,
+        date: row.date,
+        revenueAvg: row.revenueAvg,
+        revenueLow: row.revenueLow,
+        revenueHigh: row.revenueHigh,
+        epsAvg: row.epsAvg,
+        epsLow: row.epsLow,
+        epsHigh: row.epsHigh,
+        ebitdaAvg: row.ebitdaAvg,
+        netIncomeAvg: row.netIncomeAvg,
+        numAnalystsRevenue: row.numAnalystsRevenue,
+        numAnalystsEps: row.numAnalystsEps,
+      }))
+      .filter((r) => r.year)
+      .sort((a, b) => a.year.localeCompare(b.year)),
+  };
+}
 
-  if (isFMPForward) {
-    return {
-      type: 'forward',
-      rows: d
-        .map((row) => ({
-          year: row.date ? String(row.date).slice(0, 4) : null,
-          date: row.date,
-          revenueAvg: row.revenueAvg,
-          revenueLow: row.revenueLow,
-          revenueHigh: row.revenueHigh,
-          epsAvg: row.epsAvg,
-          epsLow: row.epsLow,
-          epsHigh: row.epsHigh,
-          ebitdaAvg: row.ebitdaAvg,
-          netIncomeAvg: row.netIncomeAvg,
-          numAnalystsRevenue: row.numAnalystsRevenue,
-          numAnalystsEps: row.numAnalystsEps,
-        }))
-        .filter((r) => r.year)
-        .sort((a, b) => a.year.localeCompare(b.year)),
-    };
-  }
+// Famille `recommendations` (back #38) : un comptage d'avis par période.
+//
+// La PROFONDEUR dépend de la source et ne se fabrique pas : 4 périodes
+// (`0m`, `-1m`, `-2m`, `-3m`) quand yfinance répond, 1 seule (`0m`) quand FMP
+// prend la main. Le back ne comble pas l'écart, ce front non plus — afficher
+// trois périodes identiques laisserait croire à un consensus stable sur trois
+// mois qui n'a jamais été mesuré.
+//
+// `null ≠ 0` : les comptages sont relayés TELS QUELS. Pas de `|| 0`, qui
+// écraserait une donnée absente en « zéro analyste » — EOG a réellement zéro
+// vendeur sur les quatre périodes, et ce zéro-là est une mesure.
+export function extractRecommendations(response) {
+  if (!response) return null;
+  const d = response.data;
+  if (!Array.isArray(d) || d.length === 0) return null;
 
-  if (isYFRecommendations) {
-    return {
-      type: 'recommendations',
-      rows: d.map((row) => ({
-        period: row.period,
-        strongBuy: row.strongBuy || 0,
-        buy: row.buy || 0,
-        hold: row.hold || 0,
-        sell: row.sell || 0,
-        strongSell: row.strongSell || 0,
-      })),
-    };
-  }
+  const rows = d
+    .filter((row) => row && row.period)
+    .map((row) => ({
+      period: row.period,
+      strongBuy: row.strongBuy ?? null,
+      buy: row.buy ?? null,
+      hold: row.hold ?? null,
+      sell: row.sell ?? null,
+      strongSell: row.strongSell ?? null,
+      consensus: row.consensus ?? null,
+    }));
+  if (rows.length === 0) return null;
 
-  return null;
+  const latest = rows.find((r) => r.period === '0m') || rows[0];
+  return {
+    source: response.source ?? null,
+    rows,
+    latest,
+    hasTrend: rows.length > 1,
+  };
 }
 
 export function extractEarningsSurprises(response, limit = 12) {
