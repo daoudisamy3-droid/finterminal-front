@@ -1,53 +1,42 @@
 import { useMemo } from 'react';
 import { formatNumber } from '../../utils/format';
 
-export default function RecommendationsGauge({ gradesData, estimatesData }) {
+// Le comptage vient désormais de la famille `recommendations` (back #38), qui
+// chaîne yfinance puis FMP côté serveur. Ce composant n'a plus à choisir entre
+// deux sources ni à reconnaître leurs formes : il lit la période courante.
+//
+// `gradesData` reste en second, pour son seul libellé de consensus quand la
+// ligne n'en porte pas — il vient de `/analyst-grades`, endpoint distinct et
+// inchangé. Les comptages, eux, ne sont plus lus là : deux endpoints qui
+// comptent la même chose donneraient deux totaux selon celui qui répond.
+export default function RecommendationsGauge({ recommendations, gradesData }) {
   const breakdown = useMemo(() => {
-    if (gradesData && gradesData.total > 0) {
-      return {
-        strongBuy: gradesData.strongBuy,
-        buy: gradesData.buy,
-        hold: gradesData.hold,
-        sell: gradesData.sell,
-        strongSell: gradesData.strongSell,
-        total: gradesData.total,
-        consensus: gradesData.consensus,
-        source: 'fmp',
-      };
-    }
+    const latest = recommendations?.latest;
+    if (!latest) return null;
 
-    if (
-      estimatesData &&
-      estimatesData.type === 'recommendations' &&
-      estimatesData.rows.length > 0
-    ) {
-      const latest =
-        estimatesData.rows.find((r) => r.period === '0m') ||
-        estimatesData.rows[0];
-      if (latest) {
-        const total =
-          latest.strongBuy +
-          latest.buy +
-          latest.hold +
-          latest.sell +
-          latest.strongSell;
-        if (total > 0) {
-          return {
-            strongBuy: latest.strongBuy,
-            buy: latest.buy,
-            hold: latest.hold,
-            sell: latest.sell,
-            strongSell: latest.strongSell,
-            total,
-            consensus: null,
-            source: 'yfinance',
-          };
-        }
-      }
+    const counts = ['strongBuy', 'buy', 'hold', 'sell', 'strongSell'].map(
+      (key) => latest[key]
+    );
+    // Une jauge est un rapport de proportions : elle ne se trace que si les
+    // cinq comptages sont connus. Traiter un absent comme un zéro déplacerait
+    // les barres sans que rien ne le signale.
+    if (counts.some((value) => value === null || value === undefined)) {
+      return null;
     }
+    const total = counts.reduce((sum, value) => sum + value, 0);
+    if (total <= 0) return null;
 
-    return null;
-  }, [gradesData, estimatesData]);
+    return {
+      strongBuy: latest.strongBuy,
+      buy: latest.buy,
+      hold: latest.hold,
+      sell: latest.sell,
+      strongSell: latest.strongSell,
+      total,
+      consensus: latest.consensus ?? gradesData?.consensus ?? null,
+      source: recommendations.source,
+    };
+  }, [recommendations, gradesData]);
 
   if (!breakdown) {
     return (
@@ -100,6 +89,11 @@ export default function RecommendationsGauge({ gradesData, estimatesData }) {
       <div className="flex items-center justify-between mb-3">
         <div className="text-xxs uppercase tracking-wider text-text-tertiary">
           Recommandations analystes
+          {breakdown.source && (
+            <span className="ml-2 normal-case tracking-normal text-text-tertiary">
+              · {breakdown.source}
+            </span>
+          )}
         </div>
         <div className={`text-xs font-bold ${verdictColor}`}>{verdict}</div>
       </div>

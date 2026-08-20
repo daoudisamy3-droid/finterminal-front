@@ -120,6 +120,47 @@ export async function fetchTickerPeers(symbol) {
   }
 }
 
+// `/analyst-estimates` ne sert plus QUE des prévisions FMP (back #38). Deux
+// réponses signifient « ce titre n'a pas d'estimations », et aucune des deux
+// n'est un incident à peindre en rouge ni à retenter :
+//
+//   404 `data_unavailable` — le contrat annoncé. FMP ne couvre pas le titre,
+//   ou le ticker est non-US (plan de routing vide). Le `detail` du back nomme
+//   /recommendations comme alternative.
+//
+//   503 — MESURÉ en prod sur EOG et RIO, les deux lignes principales du
+//   portefeuille. FMP y échoue en étant saine (découverte de la PR back #33,
+//   cause non élucidée) et lève `SourceUnavailableError`, que le back traduit
+//   en 503 pour ne pas confondre panne et absence de couverture. Vu du front
+//   le résultat est le même à chaque appel depuis des semaines : pas
+//   d'estimations. Laisser remonter l'erreur ferait clignoter un bandeau
+//   d'incident sur EOG et RIO à chaque visite, plus trois retries pour rien.
+//
+// Les deux cas sont traduits en valeur, mais PAS avec le même message :
+// `degraded: true` distingue « la source n'a pas répondu » de « la source ne
+// couvre pas ce titre ». On ne prétend pas savoir laquelle des deux on tient.
+//
+// Interception limitée à CETTE famille — ailleurs, un 503 reste une erreur qui
+// se retente, conformément au commentaire de `fetchPortfolioRisk`.
+export async function fetchTickerAnalystEstimates(symbol) {
+  try {
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${TICKER_FAMILIES.ANALYST_ESTIMATES}`
+    );
+    return data;
+  } catch (error) {
+    const status = error.response?.status;
+    const body = error.response?.data;
+    if (status === 404 && body?.error === 'data_unavailable') {
+      return { unavailable: true, degraded: false, detail: body.detail ?? null };
+    }
+    if (status === 503) {
+      return { unavailable: true, degraded: true, detail: null };
+    }
+    throw error;
+  }
+}
+
 export const TICKER_FAMILIES = {
   PROFILE: 'profile',
   QUOTE: 'quote',
@@ -127,6 +168,7 @@ export const TICKER_FAMILIES = {
   FUNDAMENTALS: 'fundamentals',
   RATIOS: 'ratios',
   ANALYST_ESTIMATES: 'analyst-estimates',
+  RECOMMENDATIONS: 'recommendations',
   PRICE_TARGET: 'price-target',
   EARNINGS_SURPRISES: 'earnings-surprises',
   INSIDERS: 'insiders',
