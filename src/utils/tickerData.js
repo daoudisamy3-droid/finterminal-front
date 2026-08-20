@@ -1339,3 +1339,53 @@ export function extractShortInterest(response) {
     },
   };
 }
+
+// Volatilité GARCH(1,1) du titre, servie dans SA devise de cotation (back
+// PR #31). Le marqueur `unavailable` doit survivre au normalizer : un 404
+// `out_of_coverage` signifie « moins de 1 000 séances », pas « panne », et la
+// carte le rend en « — » plutôt qu'en erreur.
+export function extractVolatility(response) {
+  if (!response) return null;
+  if (response.unavailable) {
+    return { unavailable: true, detail: response.detail ?? null };
+  }
+  const d = response.data;
+  if (!d) return null;
+
+  const garch = d.garch ?? null;
+  const coverage = d.coverage ?? {};
+
+  return {
+    symbol: d.symbol ?? null,
+    asOf: d.as_of ?? null,
+    computedAt: d.computed_at ?? null,
+    currency: d.currency ?? null,
+    exchangeTimezone: d.exchange_timezone ?? null,
+    fxConverted: d.params?.fx_converted ?? null,
+    minSessions: d.params?.min_sessions ?? null,
+    horizon: d.params?.horizon ?? null,
+    coverage: {
+      sessions: coverage.sessions ?? null,
+      returnsUsed: coverage.returns_used ?? null,
+      firstSession: coverage.first_session ?? null,
+      lastSession: coverage.last_session ?? null,
+    },
+    garch: garch
+      ? {
+          annualizedPct: garch.volatility?.annualized_pct ?? null,
+          dailyPct: garch.volatility?.daily_pct ?? null,
+          omega: garch.omega ?? null,
+          alpha: garch.alpha ?? null,
+          beta: garch.beta ?? null,
+          persistence: garch.persistence ?? null,
+          varianceH1: garch.variance_h1 ?? null,
+          lastShockSquared: garch.last_shock_squared ?? null,
+          lastVariance: garch.last_variance ?? null,
+          unconditionalAnnualizedPct: garch.unconditional_annualized_pct ?? null,
+          convergenceFlag: garch.convergence_flag ?? null,
+          sessionsUsed: garch.sessions_used ?? null,
+          degradedReason: garch.degraded_reason ?? null,
+        }
+      : null,
+  };
+}
