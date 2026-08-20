@@ -9,6 +9,7 @@ import {
   DataUnavailable,
   LoadingSkeleton,
 } from '../components/ui';
+import RiskSection from '../components/portfolio/RiskSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 
@@ -239,6 +240,10 @@ function PortfolioContent({ data }) {
           <DataUnavailable reason="Aucune position ouverte" />
         )}
       </div>
+
+      {/* RISQUE — section autonome : son propre hook, ses propres états.
+          Une panne de /risk ne peut pas emporter la page. */}
+      <RiskSection />
 
       {/* POSITIONS CLÔTURÉES */}
       {closed_positions && closed_positions.length > 0 && (

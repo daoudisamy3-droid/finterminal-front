@@ -43,6 +43,24 @@ export async function fetchPortfolioSummary() {
   return data;
 }
 
+// Portefeuille vide => le back rend 404 `out_of_coverage` : il n'y a aucune
+// position à mesurer, et il n'y en aura pas tant qu'aucune transaction n'est
+// saisie. Même interception étroite que `fetchTickerData` — SEUL un 404 dont le
+// corps porte le marqueur. Un 503 (source de prix en panne) reste une erreur et
+// remonte tel quel, parce que celui-là se retente.
+export async function fetchPortfolioRisk() {
+  try {
+    const { data } = await apiClient.get('/api/v1/portfolio/risk');
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'out_of_coverage') {
+      return { unavailable: true, detail: body.detail ?? null };
+    }
+    throw error;
+  }
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;
