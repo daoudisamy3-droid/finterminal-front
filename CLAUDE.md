@@ -37,6 +37,33 @@ Three layers, each with a strict job:
 2. **`src/hooks/useTickerXxx.js`** — one hook per family. Each is a thin `useQuery` wrapper that sets the query key, `enabled: !!symbol`, a `staleTime`, and a `select` normalizer. Hooks contain no rendering and no shape logic.
 3. **`src/utils/tickerData.js`** — all the shape logic. Every `extractXxx` / `normalizeXxx` / `computeXxx` lives here.
 
+### The shared key is in the bundle — it is not a secret
+
+`src/lib/api.js` sends `X-FinTerminal-Key` on every request, read from
+`VITE_API_KEY` at build time. It must match `FINTERMINAL_API_KEY` on the back
+exactly.
+
+**Vite inlines the value into the JavaScript it serves.** Anyone who opens
+devtools can read it. It moves the API from "open to whoever knows the URL" to
+"open to whoever looks" — it stops opportunistic scanning and indexing, and
+nothing more. Never call it authentication, and never put a value here whose
+leak would cost anything. Closing the portfolio for real needs auth on the
+front, which has not been done.
+
+The back measured the starting point on 2026-08-20: `curl` with no header
+served `/api/v1/portfolio/transactions`, the named personal portfolio.
+
+Two consequences worth knowing before debugging something odd:
+
+- **Every request is now preflighted.** A custom header is not CORS-safelisted,
+  so the browser sends `OPTIONS` before each `GET`. The back answers
+  `access-control-max-age: 600`, so that is one preflight per distinct URL per
+  10 minutes — measured at 60-200 ms against calls that run from 70 ms to 10 s.
+- **A CORS error may not be a CORS problem.** The back restricts origins to the
+  production front and `localhost:5173`. Serving the front from any other
+  origin, or mistyping the key once the back enforces it, surfaces as a CORS
+  message in the console rather than as the 401 or 403 it really is.
+
 ### The backend response envelope is the central complexity
 
 Endpoints return `{ source, data }` where `source` identifies the upstream provider (`yfinance`, `fmp`, `edgar`, …) and `data`'s **shape differs per provider for the same family**. Concretely: fundamentals arrive either as FMP arrays-of-year-rows or as yfinance dicts-keyed-by-metric-then-date; earnings come as `epsEstimated` or as `'EPS Estimate'`; news is flat or nested under `content`.

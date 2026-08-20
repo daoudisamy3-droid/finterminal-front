@@ -2,12 +2,39 @@ import axios from 'axios';
 
 const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
+// Clé partagée d'accès à l'API, lue à la compilation par Vite.
+//
+// CE QU'ELLE EST, ET CE QU'ELLE N'EST PAS. Ce front est un SPA statique :
+// tout ce que Vite injecte finit dans le bundle servi au navigateur, donc
+// cette valeur est lisible par quiconque ouvre les devtools. Elle fait passer
+// l'API de « ouverte à qui connaît l'URL » à « ouverte à qui regarde » — elle
+// arrête le balayage opportuniste et l'indexation, pas quelqu'un qui veut
+// entrer. Ne jamais la présenter comme une authentification, et ne jamais
+// mettre ici un secret dont la fuite coûterait quelque chose.
+//
+// Le back mesurait avant ce chantier : un `curl` sans aucun en-tête servait
+// `/api/v1/portfolio/transactions`, c'est-à-dire le portefeuille nominatif.
+const apiKey = import.meta.env.VITE_API_KEY;
+
+// En-tête omis plutôt qu'envoyé vide quand la variable n'est pas posée : un
+// `X-FinTerminal-Key: ""` déclencherait quand même le préflight CORS, pour
+// une valeur que le back compterait de toute façon comme absente.
+//
+// À SAVOIR — un en-tête personnalisé n'est pas dans la liste blanche CORS,
+// donc chaque appel devient préflighté : le navigateur émet un `OPTIONS`
+// avant le `GET`. Le back annonce `access-control-max-age: 600`, donc un
+// préflight par URL distincte et par tranche de 10 minutes. Mesuré à 60-200 ms
+// contre une API dont les appels vont de 70 ms à 10 s. C'est le prix du
+// mécanisme, il est connu et accepté.
+const headers = {
+  'Content-Type': 'application/json',
+  ...(apiKey ? { 'X-FinTerminal-Key': apiKey } : {}),
+};
+
 export const apiClient = axios.create({
   baseURL,
   timeout: 20000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  headers,
 });
 
 // Le 404 `out_of_coverage` est le contrat back UNIFIÉ des familles adossées à
