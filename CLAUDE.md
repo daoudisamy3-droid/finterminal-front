@@ -122,6 +122,22 @@ Five EDGAR families are wired today: `holders` and `insiders` (`SmartMoneyTab`),
 
 **Display labels are table-driven**, not inline: `markets/labels.js`, `macro/labels.js` and `smart-money/labels.js` map backend keys (`SP500`, `HANG_SENG`, `GOLD`, `routine_selling`, `BREADTH_UP`) to French display names and grouping. Backend keys should never reach the screen raw — an unknown key renders nothing rather than leaking. Verdict vocabularies stay separate on purpose: `ACCUMULATION`/`DISTRIBUTION`/`NEUTRE` is the insider flow, `BREADTH_UP`/`BREADTH_DOWN`/`BREADTH_STABLE` is 13F breadth, and the two must never be mapped onto each other.
 
+### Portfolio page — the screen says what it is showing
+
+`components/portfolio/labels.js` is the table-driven label file for this page, alongside `riskLabels.js` (risk vocabulary) and the `markets`/`macro`/`smart-money` ones. Same rule: an unknown backend key renders **nothing**, never a machine identifier.
+
+**A price is displayed with what it is worth: its time and the venue state.** `price_priced_at` and `market_state` were served per line since back PR #32 and read nowhere. In session the price still moves; out of session it is frozen, and a reader comparing to their broker needs to know which one they are looking at.
+
+**A null `price_priced_at` is information, not a hole.** The back deliberately leaves it null on the previous-close fallback: `regularMarketTime` stamps the *running* session, so serving it would name the wrong day. `price_source` then supplies the label (« clôture précédente »). Never render an absent timestamp as missing data on this field.
+
+**The FX rate is never shown alone.** `fx_source` and `fx_as_of` sit next to it. `/summary` prices at the yfinance spot, `/risk` at the ECB fixing — the two differ by design, and naming the source is what makes the gap readable instead of guessable.
+
+**Back sentences are rendered verbatim.** `pricing.note` and `fx.approximation` explain the same trade-off the repo documents; rewriting them on screen would create two diverging descriptions of one compromise. Prefix them at most.
+
+**The risk section states its measurement currency.** The page is denominated in euros, `/portfolio/risk` measures in dollars — measured at 24,46 % against 23,88 % annualised on the real portfolio, a 0,58 point gap. No monetary amount is displayed there (zero `formatCurrency` in the subtree), so nothing was mislabelled; the volatilities themselves are simply a dollar investor's. The note is **provisional** and says so in a comment: when the back serves both accounting currencies, the figure changes rather than the warning accumulating.
+
+**The dividend amount and its yield-on-cost follow the SAME display rule**, deliberately. The back cannot yet distinguish "no dividend received" from "zero", so rendering « 0,00 % » under a « — » would put two neighbouring cells in contradiction. The ambiguity stays in **one** place and lifts at once when the back serves `null`.
+
 ### Short interest block (`SmartMoneyTab`, full-width row)
 
 Backed by `/short-interest` (back PR #28): FINRA Rule 4560 positions, published twice a month. Sits as a **full-width row between the two-column grid and the ownership tables** — it carries a time series a half column would crush, and it belongs with the dated signals rather than with the documentary tables at the bottom.

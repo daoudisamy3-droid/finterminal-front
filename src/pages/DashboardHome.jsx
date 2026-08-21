@@ -167,11 +167,20 @@ function EmptyHero({ hasError }) {
             </p>
           </>
         )}
+        {/* REPOINTÉ, pas supprimé — et l'arbitrage tient à deux mesures.
+            « Importer mes transactions » menait à /portfolio, qui n'a aucun
+            écran d'import : une promesse non tenue, pas un lien mort. Mais
+            `EmptyHero` ne se rend QUE portefeuille vide, donc ce bouton n'est
+            pas affiché aujourd'hui (4 lignes ouvertes, 2 clôturées) —
+            supprimer ce que personne ne voit ne corrige rien de visible. Et
+            il apparaît exactement dans l'état où le bouton de saisie devra se
+            trouver : le retirer maintenant obligerait à le recréer.
+            L'ancre `#nouvelle` est celle que l'écran de saisie ouvrira. */}
         <Link
-          to="/portfolio"
+          to="/portfolio#nouvelle"
           className="mt-2 inline-flex items-center gap-1.5 h-9 px-4 rounded-btn bg-bg-hover border border-border text-sm text-text-primary hover:border-border-hover transition-colors"
         >
-          Importer mes transactions
+          Ajouter une transaction
           <ArrowRight size={14} strokeWidth={1.5} />
         </Link>
       </div>
