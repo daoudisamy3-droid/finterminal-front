@@ -166,6 +166,17 @@ function PortfolioContent({ data }) {
       render: (row) => formatCurrency(row.current_value_eur, 'EUR'),
     },
     {
+      // Le poids vient de `/summary`, PAS de `/risk`. Les deux existent et
+      // diffèrent : `/risk` calcule les siens à la clôture `as_of`, mesuré
+      // jusqu'à 0,90 point d'écart sur AIXA. Afficher celui de `/risk` ici
+      // mélangerait les deux valorisations, et le recalculer côté écran
+      // rouvrirait le défaut que cette PR ferme.
+      key: 'weight',
+      label: 'Poids',
+      align: 'right',
+      render: (row) => formatPercent(row.weight, { withSign: false }),
+    },
+    {
       key: 'capital_pnl_pct',
       label: 'Perf actif',
       align: 'right',
@@ -215,19 +226,36 @@ function PortfolioContent({ data }) {
       },
     },
     {
+      // SERVI par le back depuis la PR #62, plus recalculé ici.
+      //
+      // L'écran assemblait `(capital ?? 0) + (dividendes ?? 0) + (change ?? 0)`
+      // : trois `?? 0` qui traitent un terme MANQUANT comme un terme NUL, sur
+      // la colonne la plus lue de la page. Le résultat n'était pas approximatif,
+      // il était faux d'un montant inconnu. Un total nul se dit « — ».
+      //
+      // Le pourcentage en dessous est `total_pnl_pct_eur`, PAS
+      // `total_return_pct` : ce dernier est en devise native et hors change,
+      // et le poser sous un montant en euros ferait se contredire deux
+      // cellules voisines de 0,6 point. L'identité qui les sépare est
+      //     total_pnl_pct_eur = total_return_pct + fx_effect_eur / invested_eur
+      // et elle est verrouillée par un test côté back.
       key: 'total_pnl_eur',
       label: 'P&L total €',
       align: 'right',
       render: (row) => {
-        const total =
-          (row.capital_pnl_eur ?? 0) +
-          (row.dividends_eur ?? 0) +
-          (row.fx_effect_eur ?? 0);
+        if (row.total_pnl_eur === null || row.total_pnl_eur === undefined) {
+          return <span className="text-text-tertiary">—</span>;
+        }
         return (
-          <span className={pnlColor(total)}>
-            {total > 0 ? '+' : ''}
-            {formatCurrency(total, 'EUR')}
-          </span>
+          <div className="flex flex-col items-end">
+            <span className={pnlColor(row.total_pnl_eur)}>
+              {row.total_pnl_eur > 0 ? '+' : ''}
+              {formatCurrency(row.total_pnl_eur, 'EUR')}
+            </span>
+            <span className="text-xxs text-text-tertiary font-sans normal-case">
+              {formatPercent(row.total_pnl_pct_eur)}
+            </span>
+          </div>
         );
       },
     },
@@ -333,6 +361,19 @@ function PortfolioContent({ data }) {
           </div>
         ) : (
           <DataUnavailable reason="Aucune position ouverte" />
+        )}
+        {/* Le complément honnête de la colonne Poids. Une ligne non valorisée
+            sort du dénominateur : les poids restants somment toujours à 100 %,
+            mais sur un SOUS-ENSEMBLE, donc chacun est surévalué. Sans cette
+            phrase, 100 % sur trois lignes de quatre se lit comme un
+            portefeuille complet. Rien ne s'affiche quand tout est valorisé —
+            un avertissement permanent finit par ne plus être lu. */}
+        {totals?.unpriced_lines > 0 && (
+          <p className="text-xxs text-text-tertiary mt-2 leading-relaxed">
+            {totals.unpriced_lines === 1
+              ? 'Une ligne n’est pas valorisée : les poids ci-dessus se rapportent aux seules lignes valorisées, et sont donc surévalués.'
+              : `${totals.unpriced_lines} lignes ne sont pas valorisées : les poids ci-dessus se rapportent aux seules lignes valorisées, et sont donc surévalués.`}
+          </p>
         )}
       </div>
 
