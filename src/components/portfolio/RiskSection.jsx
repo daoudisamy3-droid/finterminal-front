@@ -2,6 +2,7 @@ import { SectionHeader, DataUnavailable, LoadingSkeleton } from '../ui';
 import { usePortfolioRisk } from '../../hooks/usePortfolioRisk';
 import { formatDateShort } from '../../utils/date';
 import { weightsPricedAtLabel } from './riskLabels';
+import { baseCurrencyLabel } from './labels';
 import RiskVolatilityBanner from './RiskVolatilityBanner';
 import CorrelationMatrix from './CorrelationMatrix';
 import GarchVolatilityTable from './GarchVolatilityTable';
@@ -41,8 +42,9 @@ export default function RiskSection() {
     );
   }
 
-  const { as_of, portfolio, garch, positions, params, fx } = data;
+  const { as_of, portfolio, garch, positions, params, fx, base_currency } = data;
   const pricedAt = weightsPricedAtLabel(params?.weights_priced_at);
+  const baseCurrency = baseCurrencyLabel(base_currency);
 
   return (
     <div>
@@ -71,6 +73,22 @@ export default function RiskSection() {
             quelle. La reformuler ferait diverger deux descriptions du même
             compromis. */}
         <div className="text-xxs text-text-tertiary space-y-1 leading-relaxed">
+          {/* La page est libellée en euros, cette section mesure en dollars.
+              Rien à l'écran ne portait de symbole monétaire, donc rien n'était
+              faux — mais les volatilités sont bien celles d'un investisseur en
+              dollars. Mesuré : 24,46 % en euros contre 23,88 % en dollars sur
+              le portefeuille réel, soit 0,58 point d'écart annualisé.
+
+              La note est PROVISOIRE et le sait : le jour où le back sert les
+              deux devises de compte, c'est le chiffre qui change, pas
+              l'avertissement qui s'ajoute. */}
+          {baseCurrency && (
+            <p>
+              Volatilités et corrélations mesurées en <strong>{baseCurrency}</strong>,
+              alors que le portefeuille au-dessus est valorisé en euros : les
+              lignes en euros y portent aussi la variation de l'EUR/USD.
+            </p>
+          )}
           {pricedAt && (
             <p>
               Poids calculés sur la {pricedAt} ({formatDateShort(as_of)}), pas sur un

@@ -12,10 +12,47 @@ import {
 import RiskSection from '../components/portfolio/RiskSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
+import { formatRelativeTime } from '../utils/date';
+import {
+  fxSourceLabel,
+  marketStateLabel,
+  priceSourceLabel,
+} from '../components/portfolio/labels';
 
 function pnlColor(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return '';
   return value >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
+}
+
+/**
+ * Ce que vaut le prix affiché : son heure, et l'état de la place.
+ *
+ * Trois cas, et le troisième est le seul qui demandait de la réflexion :
+ *
+ * 1. Prix de séance horodaté → l'heure relative suffit, elle dit la fraîcheur.
+ * 2. Prix de repli (clôture précédente) → le back met `price_priced_at` à
+ *    `null` À DESSEIN : `regularMarketTime` horodate la séance en cours, pas
+ *    la précédente, et servir cette heure-là désignerait le mauvais jour.
+ *    L'absence d'heure est donc une information, pas un trou — d'où le
+ *    libellé tiré de `price_source`.
+ * 3. Ni l'un ni l'autre → rien. Une ligne non valorisée porte déjà « — » sur
+ *    son prix ; ajouter un état sous un tiret n'apprendrait rien.
+ */
+function PriceStamp({ row }) {
+  const state = marketStateLabel(row.market_state);
+  const fallback = priceSourceLabel(row.price_source);
+
+  const when = row.price_priced_at
+    ? formatRelativeTime(row.price_priced_at)
+    : fallback;
+
+  if (!when && !state) return null;
+
+  return (
+    <span className="text-xxs text-text-tertiary font-sans normal-case">
+      {[when, state].filter(Boolean).join(' · ')}
+    </span>
+  );
 }
 
 export default function PortfolioPage() {
@@ -54,8 +91,16 @@ function PortfolioSkeleton() {
 }
 
 function PortfolioContent({ data }) {
-  const { base_currency, fx_rate_eurusd, open_positions, closed_positions, totals } =
-    data;
+  const {
+    base_currency,
+    fx_rate_eurusd,
+    fx_source,
+    fx_as_of,
+    pricing,
+    open_positions,
+    closed_positions,
+    totals,
+  } = data;
 
   const positionColumns = [
     {
@@ -94,10 +139,25 @@ function PortfolioContent({ data }) {
       render: (row) => formatCurrency(row.pru_native, row.currency),
     },
     {
+      key: 'invested_eur',
+      label: 'Investi €',
+      align: 'right',
+      render: (row) => formatCurrency(row.invested_eur, 'EUR'),
+    },
+    {
+      // Le prix, ET ce qu'il vaut : son heure et l'état de la place. Servis par
+      // l'API depuis la PR back #32, lus nulle part. En séance le prix bouge
+      // encore ; hors séance il est figé, et un lecteur qui compare à son
+      // courtier doit savoir lequel des deux il regarde.
       key: 'current_price_native',
       label: 'Prix actuel',
       align: 'right',
-      render: (row) => formatCurrency(row.current_price_native, row.currency),
+      render: (row) => (
+        <div className="flex flex-col items-end">
+          <span>{formatCurrency(row.current_price_native, row.currency)}</span>
+          <PriceStamp row={row} />
+        </div>
+      ),
     },
     {
       key: 'current_value_eur',
@@ -134,10 +194,25 @@ function PortfolioContent({ data }) {
       key: 'dividends_native',
       label: 'Dividendes',
       align: 'right',
-      render: (row) =>
-        row.dividends_native && row.dividends_native > 0
-          ? formatCurrency(row.dividends_native, row.currency)
-          : '—',
+      // Le montant ET son rendement sur prix de revient, servi par l'API et
+      // jamais lu. Les deux suivent la MÊME règle d'affichage, à dessein :
+      // aujourd'hui le back ne distingue pas « aucun dividende perçu » de
+      // « zéro », donc afficher « 0,00 % » sous un « — » mettrait deux
+      // cellules voisines en contradiction. L'ambiguïté reste à UN endroit et
+      // se lèvera d'un coup quand le back servira `null` (item 2).
+      render: (row) => {
+        const perçu = row.dividends_native > 0;
+        if (!perçu) return <span className="text-text-tertiary">—</span>;
+        return (
+          <div className="flex flex-col items-end">
+            <span>{formatCurrency(row.dividends_native, row.currency)}</span>
+            <span className="text-xxs text-text-tertiary font-sans normal-case">
+              {formatPercent(row.dividend_yield_on_cost_pct, { withSign: false })} du
+              prix de revient
+            </span>
+          </div>
+        );
+      },
     },
     {
       key: 'total_pnl_eur',
@@ -160,7 +235,10 @@ function PortfolioContent({ data }) {
 
   return (
     <div className="space-y-6">
-      {/* EN-TÊTE */}
+      {/* EN-TÊTE — le taux, sa PROVENANCE et son heure.
+          Le taux était servi seul : un chiffre sans source ni horodatage, que
+          le lecteur ne pouvait ni recouper ni dater. `fx_source` et `fx_as_of`
+          étaient servis par l'API et n'étaient lus nulle part. */}
       <div>
         <h1 className="text-xl font-semibold text-text-primary">Portefeuille</h1>
         <p className="text-xs text-text-secondary mt-1">
@@ -168,7 +246,24 @@ function PortfolioContent({ data }) {
           <span className="font-mono font-tabular">
             {formatNumber(fx_rate_eurusd, 4)}
           </span>
+          {fxSourceLabel(fx_source) && <> ({fxSourceLabel(fx_source)})</>}
+          {fx_as_of && (
+            <>
+              {' '}
+              · relevé {formatRelativeTime(fx_as_of)}
+            </>
+          )}
         </p>
+        {/* La phrase du back est servie TELLE QUELLE. Elle explique pourquoi
+            cette page et /risk affichent deux prix différents pour la même
+            ligne pendant une séance. La reformuler ici ferait diverger deux
+            descriptions du même compromis — même règle que la note
+            d'approximation de change dans RiskSection. */}
+        {pricing?.note && (
+          <p className="text-xxs text-text-tertiary mt-1 max-w-3xl leading-relaxed">
+            {pricing.note}
+          </p>
+        )}
       </div>
 
       {/* BLOC RÉSUMÉ GLOBAL */}
