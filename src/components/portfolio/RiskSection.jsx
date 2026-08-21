@@ -65,7 +65,12 @@ export default function RiskSection() {
             <h4 className="text-xxs uppercase tracking-wider text-text-tertiary">
               Volatilité GARCH(1,1) par ligne · horizon H+1
             </h4>
-            <GarchVolatilityTable garch={garch} positions={positions} />
+            <GarchVolatilityTable
+              garch={garch}
+              positions={positions}
+              portfolio={portfolio}
+              params={params}
+            />
           </div>
         </div>
 
