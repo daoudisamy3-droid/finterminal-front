@@ -10,7 +10,10 @@ import {
   LoadingSkeleton,
 } from '../components/ui';
 import RiskSection from '../components/portfolio/RiskSection';
+import TransactionForm from '../components/portfolio/TransactionForm';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
+import { useState } from 'react';
+import { Plus } from 'lucide-react';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -91,6 +94,13 @@ function PortfolioSkeleton() {
 }
 
 function PortfolioContent({ data }) {
+  // Ouvert d'emblee si l'URL porte l'ancre `#nouvelle` — c'est celle que le
+  // bouton du tableau de bord vise depuis la PR front #38, qui l'avait
+  // preparee sans que rien ne la serve encore.
+  const [creating, setCreating] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#nouvelle'
+  );
+
   const {
     base_currency,
     fx_rate_eurusd,
@@ -291,6 +301,25 @@ function PortfolioContent({ data }) {
           <p className="text-xxs text-text-tertiary mt-1 max-w-3xl leading-relaxed">
             {pricing.note}
           </p>
+        )}
+      </div>
+
+      {/* SAISIE — le premier chemin d'écriture de l'application.
+          Le formulaire n'est pas une page à part : la saisie se fait en
+          regardant le portefeuille qu'elle modifie, et le tableau se
+          rafraîchit sous les yeux (toute mutation invalide `['portfolio']`). */}
+      <div id="nouvelle">
+        {creating ? (
+          <TransactionForm onDone={() => setCreating(false)} />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setCreating(true)}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-btn bg-bg-hover border border-border text-sm text-text-primary hover:border-border-hover transition-colors"
+          >
+            <Plus size={14} strokeWidth={1.5} />
+            Ajouter une transaction
+          </button>
         )}
       </div>
 

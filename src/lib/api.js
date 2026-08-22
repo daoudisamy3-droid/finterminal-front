@@ -211,3 +211,58 @@ export const TICKER_FAMILIES = {
   VOLATILITY: 'volatility',
   PEERS: 'peers',
 };
+
+// --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
+//
+// Jusqu'ici ce dépôt était en lecture seule — zéro `useMutation`, zéro `<form>`,
+// zéro `post`. Les quatre fonctions ci-dessous ouvrent ce chemin.
+//
+// Aucune ne rattrape d'erreur, contrairement aux lecteurs `fetchTickerData` et
+// `fetchPortfolioRisk` qui traduisent un 404 de couverture en valeur. La raison
+// est asymétrique : sur une LECTURE, une donnée absente est un fait à afficher ;
+// sur une ÉCRITURE, un refus doit remonter jusqu'à l'utilisateur, qui est le
+// seul à pouvoir corriger sa saisie. Avaler un 422 afficherait un formulaire
+// qui a l'air d'avoir marché.
+
+export async function fetchTransactions() {
+  const { data } = await apiClient.get('/api/v1/portfolio/transactions');
+  return data;
+}
+
+export async function createTransaction(payload) {
+  const { data } = await apiClient.post('/api/v1/portfolio/transactions', payload);
+  return data;
+}
+
+export async function updateTransaction({ id, ...payload }) {
+  const { data } = await apiClient.put(
+    `/api/v1/portfolio/transactions/${id}`,
+    payload
+  );
+  return data;
+}
+
+export async function deleteTransaction(id) {
+  const { data } = await apiClient.delete(`/api/v1/portfolio/transactions/${id}`);
+  return data;
+}
+
+/**
+ * Recherche de symbole dans l'univers (back #63).
+ *
+ * `q` fait tomber les défauts implicites du screener (`country=United States`
+ * et places US) : sans cela `AIXA` ne rendrait rien, AIXTRON étant allemande.
+ * Rien à passer ici — c'est le back qui les neutralise.
+ *
+ * `limit` bas à dessein : un émetteur multi-coté rend jusqu'à 17 lignes, et
+ * une liste déroulante de dix-sept entrées ne se lit pas. Le classement du
+ * back met la cotation principale en tête.
+ */
+export async function searchUniverse(q, { limit = 8 } = {}) {
+  const term = (q ?? '').trim();
+  if (!term) return { items: [], total: 0 };
+  const { data } = await apiClient.get('/api/v1/screener', {
+    params: { q: term, limit },
+  });
+  return data;
+}
