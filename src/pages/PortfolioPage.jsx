@@ -11,6 +11,7 @@ import {
 } from '../components/ui';
 import RiskSection from '../components/portfolio/RiskSection';
 import TransactionForm from '../components/portfolio/TransactionForm';
+import TransactionsTable from '../components/portfolio/TransactionsTable';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
@@ -409,6 +410,12 @@ function PortfolioContent({ data }) {
       {/* RISQUE — section autonome : son propre hook, ses propres états.
           Une panne de /risk ne peut pas emporter la page. */}
       <RiskSection />
+
+      {/* TRANSACTIONS — la source de vérité, jamais affichée jusqu'ici.
+          Placée APRÈS le risque et AVANT les clôturées : c'est de la donnée
+          brute, on la consulte pour vérifier ou corriger, pas pour lire son
+          portefeuille. */}
+      <TransactionsTable />
 
       {/* POSITIONS CLÔTURÉES */}
       {closed_positions && closed_positions.length > 0 && (

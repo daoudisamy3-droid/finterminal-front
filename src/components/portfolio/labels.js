@@ -72,3 +72,19 @@ export function priceSourceLabel(source) {
   if (!source) return null;
   return PRICE_SOURCES[source] ?? null;
 }
+
+// `transaction_type` : le vocabulaire fermé du back (`TRANSACTION_TYPES`).
+// Une clé inconnue rend `null` — l'écran affiche « — » plutôt qu'un
+// identifiant machine, et un quatrième type ajouté au back sans passer ici se
+// remarque tout de suite.
+export const TRANSACTION_TYPES = {
+  BUY: 'Achat',
+  SELL: 'Vente',
+  DIVIDEND: 'Dividende',
+  DEPOSIT: 'Versement',
+};
+
+export function transactionTypeLabel(type) {
+  if (!type) return null;
+  return TRANSACTION_TYPES[type] ?? null;
+}

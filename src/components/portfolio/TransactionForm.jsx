@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import SymbolAutocomplete from './SymbolAutocomplete';
+import { TRANSACTION_TYPES as TYPE_LABELS } from './labels';
 import { useCreateTransaction, useUpdateTransaction } from '../../hooks/useTransactions';
 
 const INPUT_CLASS =
@@ -9,14 +10,10 @@ const INPUT_CLASS =
   'hover:border-border-hover focus:outline-none focus:border-semantic-info ' +
   'transition-colors';
 
-// Vocabulaire du back (`TRANSACTION_TYPES`). Table-driven comme partout :
-// une clé back ne doit jamais atteindre l'écran brute.
-const TYPES = [
-  { value: 'BUY', label: 'Achat' },
-  { value: 'SELL', label: 'Vente' },
-  { value: 'DIVIDEND', label: 'Dividende' },
-  { value: 'DEPOSIT', label: 'Versement' },
-];
+// Vocabulaire du back (`TRANSACTION_TYPES`), lu dans la table de libellés
+// partagée avec la liste : deux copies finiraient par diverger le jour où un
+// cinquième type arrive.
+const TYPES = Object.entries(TYPE_LABELS).map(([value, label]) => ({ value, label }));
 
 const CURRENCIES = ['EUR', 'USD'];
 
