@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import SymbolAutocomplete from './SymbolAutocomplete';
 import { TRANSACTION_TYPES as TYPE_LABELS } from './labels';
 import { useCreateTransaction, useUpdateTransaction } from '../../hooks/useTransactions';
+import { fieldErrors, globalError, suggestedNet } from '../../utils/transactionForm';
 
 const INPUT_CLASS =
   'w-full bg-bg border border-border rounded-btn px-2.5 py-1.5 text-sm ' +
@@ -44,35 +45,6 @@ function Field({ label, hint, children }) {
 }
 
 /**
- * Traduit un 422 de pydantic en messages par champ.
- *
- * Le back nomme le champ fautif dans `loc` — `["body", "currency"]`, ou
- * `["body", 3, "currency"]` sur un tableau. C'est ce qui permet de souligner
- * la bonne case au lieu d'afficher un bandeau générique, et c'est la raison
- * pour laquelle la validation a été déplacée dans le modèle côté back.
- */
-function fieldErrors(error) {
-  const detail = error?.response?.data?.detail;
-  if (!Array.isArray(detail)) return {};
-  const out = {};
-  for (const item of detail) {
-    const field = item.loc?.[item.loc.length - 1];
-    if (typeof field === 'string') out[field] = item.msg?.replace(/^Value error, /, '');
-  }
-  return out;
-}
-
-function globalError(error) {
-  if (!error) return null;
-  const detail = error.response?.data?.detail;
-  // 503 du change indisponible : le back nomme l'échappatoire dans son message,
-  // on la relaie telle quelle plutôt que d'en inventer une autre.
-  if (typeof detail === 'string') return detail;
-  if (Array.isArray(detail)) return null; // déjà réparti par champ
-  return 'La transaction n’a pas pu être enregistrée.';
-}
-
-/**
  * Saisie d'une transaction — le premier écran d'écriture du dépôt.
  *
  * Les champs affichés dépendent du TYPE, parce que le back les exige ainsi :
@@ -90,6 +62,17 @@ export default function TransactionForm({ initial, onDone }) {
     ),
   }));
 
+  // Le champ a-t-il été saisi à la main ? Tant que non, il suit la formule.
+  //
+  // À l'édition, l'initialisation dépend de ce que la ligne PORTE : un montant
+  // déjà enregistré vient du relevé et ne doit jamais être écrasé par un
+  // calcul, tandis qu'une ligne à `null` — il y en a quatre en base, #16, #18,
+  // #21 et #22 — doit justement recevoir la suggestion. C'est le chemin par
+  // lequel ces quatre lignes se corrigent.
+  const [netEdited, setNetEdited] = useState(
+    () => editing && initial?.net_cash_flow !== null && initial?.net_cash_flow !== undefined
+  );
+
   const create = useCreateTransaction();
   const update = useUpdateTransaction();
   const mutation = editing ? update : create;
@@ -99,6 +82,33 @@ export default function TransactionForm({ initial, onDone }) {
 
   const isDeposit = form.transaction_type === 'DEPOSIT';
   const isTrade = form.transaction_type === 'BUY' || form.transaction_type === 'SELL';
+
+  // Le préremplissage suit la quantité, le prix, les frais et le sens — et il
+  // s'arrête net dès que l'utilisateur touche la case. Une suggestion qui
+  // reviendrait par-dessus une valeur saisie effacerait le seul chiffre qui
+  // vienne du relevé.
+  //
+  // Sur les types SANS ordre, la valeur auto est effacée plutôt que laissée en
+  // place : sans ça, un −25 calculé pour un achat suivrait un basculement vers
+  // « Dividende » et deviendrait un montant de dividende que personne n'a
+  // saisi. Les deux types non-ordres gardent ainsi exactement le comportement
+  // qu'ils avaient.
+  useEffect(() => {
+    if (netEdited) return;
+    setForm((current) => {
+      const trade =
+        current.transaction_type === 'BUY' || current.transaction_type === 'SELL';
+      const next = trade
+        ? suggestedNet(
+            current.transaction_type,
+            current.quantity,
+            current.unit_price,
+            current.fees
+          )
+        : '';
+      return next === current.net_cash_flow ? current : { ...current, net_cash_flow: next };
+    });
+  }, [netEdited, form.transaction_type, form.quantity, form.unit_price, form.fees]);
 
   const set = (key) => (event) =>
     setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -243,17 +253,40 @@ export default function TransactionForm({ initial, onDone }) {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Field
-          label={isDeposit ? 'Montant versé' : 'Flux net'}
-          hint={errors.net_cash_flow ?? (isDeposit ? 'Strictement positif' : null)}
+          label={isTrade ? 'Montant net (relevé)' : isDeposit ? 'Montant versé' : 'Flux net'}
+          hint={
+            errors.net_cash_flow ??
+            (isTrade
+              ? netEdited
+                ? 'Saisi à la main'
+                : 'Calcul indicatif — remplacer par le net du relevé'
+              : isDeposit
+                ? 'Strictement positif'
+                : null)
+          }
         >
-          <input
-            type="number"
-            step="any"
-            inputMode="decimal"
-            className={INPUT_CLASS}
-            value={form.net_cash_flow}
-            onChange={set('net_cash_flow')}
-          />
+          {/* La devise est collée au nombre sur un ORDRE seulement : c'est là
+              que le chiffre est une suggestion calculée depuis trois autres
+              cases, et son unité ne doit pas se déduire. Versement et
+              dividende gardent leur case telle qu'elle était. */}
+          <div className="relative">
+            <input
+              type="number"
+              step="any"
+              inputMode="decimal"
+              className={isTrade ? `${INPUT_CLASS} pr-11` : INPUT_CLASS}
+              value={form.net_cash_flow}
+              onChange={(event) => {
+                setNetEdited(true);
+                setForm((current) => ({ ...current, net_cash_flow: event.target.value }));
+              }}
+            />
+            {isTrade && (
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xxs font-mono text-text-tertiary pointer-events-none">
+                {form.currency}
+              </span>
+            )}
+          </div>
         </Field>
         {!isDeposit && (
           <Field label="Entreprise">
