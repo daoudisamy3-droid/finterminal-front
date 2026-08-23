@@ -88,6 +88,22 @@ export async function fetchPortfolioRisk() {
   }
 }
 
+// `/history` et `/benchmark` n'ont AUCUN marqueur à intercepter, à l'inverse
+// des deux fetchers ci-dessus. Le back y répond `200` avec `points: []` et un
+// `unavailable_reason` quand il n'a rien à tracer — jamais 404, jamais 503.
+// Une absence de courbe est donc une VALEUR que le composant lit dans le
+// payload, pas une exception à traduire ici. Leur envelopper une interception
+// « par symétrie » inventerait un cas que le back ne produit pas.
+export async function fetchPortfolioHistory() {
+  const { data } = await apiClient.get('/api/v1/portfolio/history');
+  return data;
+}
+
+export async function fetchPortfolioBenchmark() {
+  const { data } = await apiClient.get('/api/v1/portfolio/benchmark');
+  return data;
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;

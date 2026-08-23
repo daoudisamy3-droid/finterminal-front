@@ -10,6 +10,9 @@ import {
   LoadingSkeleton,
 } from '../components/ui';
 import RiskSection from '../components/portfolio/RiskSection';
+import PerformanceHeader from '../components/portfolio/PerformanceHeader';
+import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
+import CashLine from '../components/portfolio/CashLine';
 import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
@@ -305,6 +308,15 @@ function PortfolioContent({ data }) {
         )}
       </div>
 
+      {/* PERFORMANCE — les deux taux, leur écart, et les deux courbes.
+          EN TÊTE DE PAGE, avant la saisie et avant les totaux : c'est la
+          question qu'on vient poser à cette page. Les deux blocs sont
+          AUTONOMES — leurs propres hooks, leurs propres états — donc une panne
+          de /history ou de /benchmark ne peut pas emporter le portefeuille
+          lui-même, exactement comme <RiskSection/> plus bas. */}
+      <PerformanceHeader />
+      <PortfolioValueChart />
+
       {/* SAISIE — le premier chemin d'écriture de l'application.
           Le formulaire n'est pas une page à part : la saisie se fait en
           regardant le portefeuille qu'elle modifie, et le tableau se
@@ -381,6 +393,23 @@ function PortfolioContent({ data }) {
           />
         </div>
       </div>
+
+      {/* LIQUIDITÉS — sous les totaux, parce que ce n'est pas un total : la
+          valeur des titres au-dessus n'inclut pas le cash, et le back ne sait
+          pas encore le calculer. Une absence NOMMÉE plutôt qu'un zéro.
+
+          LES TROIS CHAMPS VIVENT DANS `totals`, PAS À LA RACINE. Lus à la
+          racine ils valent `undefined`, `CashLine` prend sa branche « absente »
+          sans raison ni diagnostic, et la ligne affiche « non représentable »
+          tout court — c'est-à-dire une absence qui n'est plus nommée, ce que
+          cette ligne existe précisément pour éviter. Rien ne lève : trois
+          `undefined` traversent en silence. Un cas de `check:series` échoue
+          désormais si on les relit à la racine. */}
+      <CashLine
+        cashEur={totals?.cash_eur}
+        unavailableReason={totals?.cash_unavailable_reason}
+        diagnostics={totals?.cash_diagnostics}
+      />
 
       {/* POSITIONS OUVERTES */}
       <div>
