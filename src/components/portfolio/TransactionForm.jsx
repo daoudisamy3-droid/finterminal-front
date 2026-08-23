@@ -52,6 +52,19 @@ function Field({ label, hint, children }) {
  * un coût de zéro, et un versement n'a ni titre, ni quantité, ni prix. Montrer
  * des cases que le back refusera est le meilleur moyen de faire douter de la
  * validité de la saisie.
+ *
+ * **La réciproque est vraie aussi, et elle avait été manquée : cacher une
+ * case que le back ACCEPTE prive d'un champ sans le dire.** L'ISIN vivait dans
+ * le bloc réservé aux ordres, alors que le modèle du back ne le restreint à
+ * aucun type et que `_resolved_fields` l'écrit tel quel. Un dividende saisi à
+ * l'écran sortait donc à `isin: null`, sans recours autre que la case Notes.
+ * Le seul type qui n'en porte légitimement pas est `DEPOSIT` : son ticker est
+ * la convention `CASH`, qui ne désigne aucun titre.
+ *
+ * L'édition ne perdait rien pour autant — l'état du formulaire est initialisé
+ * depuis la ligne et le corps envoyé porte `isin` pour tout ce qui n'est pas
+ * un versement, si bien qu'un dividende importé conservait le sien en
+ * traversant l'écran. Ce qui manquait, c'était de le VOIR et de le corriger.
  */
 export default function TransactionForm({ initial, onDone }) {
   const editing = Boolean(initial?.id);
@@ -240,14 +253,6 @@ export default function TransactionForm({ initial, onDone }) {
               onChange={set('fees')}
             />
           </Field>
-          <Field label="ISIN" hint={errors.isin ?? 'Facultatif, clé vérifiée'}>
-            <input
-              className={INPUT_CLASS}
-              value={form.isin}
-              onChange={set('isin')}
-              placeholder="US7672041008"
-            />
-          </Field>
         </div>
       )}
 
@@ -288,6 +293,23 @@ export default function TransactionForm({ initial, onDone }) {
             )}
           </div>
         </Field>
+        {/* L'ISIN vit avec l'ENTREPRISE, pas avec la quantité : ce sont les
+            deux champs qui disent QUEL TITRE, là où quantité, prix et frais
+            disent ce que l'ordre a fait. Il était dans le bloc des ordres,
+            donc invisible sur un dividende — mesuré en base, les deux
+            dividendes de l'import (#11 RIO, #15 AIXA) portent leur ISIN
+            quand les deux saisis à l'écran (#19 VOXR, #20 EOG) sortent à
+            `null`. Le back, lui, n'a jamais restreint le champ par type. */}
+        {!isDeposit && (
+          <Field label="ISIN" hint={errors.isin ?? 'Facultatif, clé vérifiée'}>
+            <input
+              className={INPUT_CLASS}
+              value={form.isin}
+              onChange={set('isin')}
+              placeholder="US7672041008"
+            />
+          </Field>
+        )}
         {!isDeposit && (
           <Field label="Entreprise">
             <input className={INPUT_CLASS} value={form.company} onChange={set('company')} />
