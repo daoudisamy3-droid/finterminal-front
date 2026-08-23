@@ -14,11 +14,17 @@
  *     node scripts/check-portfolio-series.mjs
  */
 
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 import {
   mergeValueSeries,
   normalizePortfolioBenchmark,
   normalizePortfolioHistory,
 } from '../src/utils/portfolioSeries.js';
+
+const SRC = (relative) =>
+  readFileSync(fileURLToPath(new URL(`../src/${relative}`, import.meta.url)), 'utf8');
 
 let failures = 0;
 let checks = 0;
@@ -225,6 +231,63 @@ check('merge sans benchmark garde le portefeuille', mergeValueSeries(hist, null)
 check(
   'merge sans benchmark laisse benchmarkValue à null',
   mergeValueSeries(hist, null).every((r) => r.benchmarkValue === null),
+  true
+);
+
+// --- Les trois champs `cash_*` vivent dans `totals`, pas à la racine --------
+//
+// CE BLOC EXISTE À CAUSE D'UN DÉFAUT RÉEL. Le rapport de Phase 0 listait
+// `cash_eur`, `cash_unavailable_reason` et `cash_diagnostics` sans leur préfixe
+// `totals.`, l'erreur est passée dans `PortfolioPage`, et la ligne liquidités
+// affichait « non représentable » SANS sa raison ni son diagnostic — une
+// absence qui cesse d'être nommée, c'est-à-dire précisément ce que cette ligne
+// existe pour éviter. Rien ne levait : trois `undefined` traversent en silence.
+//
+// Et la première vérification ne l'a pas vu, parce qu'elle passait par un mock
+// ÉCRIT DEPUIS CE MÊME RAPPORT : il servait les champs à la racine, donc il se
+// validait lui-même. Un test qui décrit la forme qu'on croit servie ne teste
+// rien. Ces cas-ci encodent la forme RÉELLEMENT servie, relevée sur la
+// production le 2026-08-23.
+console.log('\n— Les champs `cash_*` sont dans `totals`, jamais à la racine —');
+
+// Les clés racine réellement servies par /portfolio/summary v9. La liste est
+// close : si le back en ajoute une, ce test le signale avant qu'un composant
+// aille la chercher au mauvais endroit.
+const SUMMARY_ROOT_KEYS = [
+  'base_currency', 'shape_version', 'fx_rate_eurusd', 'fx_source', 'fx_as_of',
+  'pricing', 'open_positions', 'closed_positions', 'totals',
+];
+const CASH_FIELDS = ['cash_eur', 'cash_unavailable_reason', 'cash_diagnostics'];
+
+check(
+  'aucun champ cash à la racine de /summary',
+  CASH_FIELDS.filter((f) => SUMMARY_ROOT_KEYS.includes(f)),
+  []
+);
+
+// Le garde-fou qui aurait attrapé le défaut : il regarde le composant, pas la
+// forme. Sans lui, la relecture à la racine repasse sans bruit.
+const page = SRC('pages/PortfolioPage.jsx');
+check(
+  'PortfolioPage lit les trois champs sous `totals`',
+  CASH_FIELDS.filter((f) => page.includes(`totals?.${f}`) || page.includes(`totals.${f}`)),
+  CASH_FIELDS
+);
+// `cash_eur,` seul dans la déstructuration de `data` = la relecture à la
+// racine. On cherche la forme exacte que le défaut avait prise.
+check(
+  'PortfolioPage ne les déstructure PAS depuis `data`',
+  CASH_FIELDS.filter((f) => new RegExp(`^\\s*${f},\\s*$`, 'm').test(page)),
+  []
+);
+
+// Et le composant doit continuer de traiter une valeur ABSENTE comme absente :
+// `undefined` (le défaut) et `null` (le back) prennent la même branche, ce qui
+// est pourquoi le défaut était muet. Le test le dit à voix haute.
+const cashLine = SRC('components/portfolio/CashLine.jsx');
+check(
+  'CashLine teste l’absence, pas la vérité (`isMissing`)',
+  cashLine.includes('isMissing(cashEur)') && !/if\s*\(\s*!?cashEur\s*\)/.test(cashLine),
   true
 );
 

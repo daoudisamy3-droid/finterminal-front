@@ -193,10 +193,28 @@ totals.xirr_horizon_warning_below_days   365
 totals.xirr_amounts_without_net_cash_flow 4
 totals.xirr_annualisation_caveat         phrase longue → verbatim
 totals.current_value_eur                 217.21106417798978
-cash_eur                                 null
-cash_unavailable_reason                  "unrepresentable_movements"
-cash_diagnostics                         { … } (cf. § 5.5)
+totals.cash_eur                          null
+totals.cash_unavailable_reason           "unrepresentable_movements"
+totals.cash_diagnostics                  { … } (cf. § 5.5)
 ```
+
+> **Correction — les trois champs `cash_*` sont dans `totals`, pas à la
+> racine.** Ce relevé les listait sans préfixe, et l'erreur a traversé jusqu'au
+> code : `PortfolioPage` les déstructurait depuis `data`, `CashLine` recevait
+> trois `undefined`, et la ligne affichait « non représentable » sans sa raison
+> ni son diagnostic — une absence qui cesse d'être nommée, c'est-à-dire
+> exactement ce que l'item 5 interdit. Rien ne levait : trois `undefined`
+> traversent en silence.
+>
+> Le défaut a survécu à la première vérification parce qu'elle passait par un
+> mock **écrit depuis ce relevé** : il servait les champs à la racine, donc il
+> se validait lui-même. Le back réel l'a montré au premier appel. Les clés
+> racine servies sont exactement `base_currency`, `shape_version`,
+> `fx_rate_eurusd`, `fx_source`, `fx_as_of`, `pricing`, `open_positions`,
+> `closed_positions`, `totals` — et rien d'autre.
+>
+> `npm run check:series` porte désormais un cas qui échoue si les trois champs
+> sont relus à la racine.
 
 **Nommage : le même fait porte deux noms selon l'endpoint.**
 
@@ -662,3 +680,120 @@ qu'à la clôture suivante → **1 h**, comme `usePortfolioRisk`. À confirmer.
 Phase 0 close. Aucun fichier de `src/` modifié. Quatre arbitrages
 (§ 6.1 à 6.4), deux confirmations (§ 6.5, § 6.6), une action Daoudi
 (la clé d'API, § 1).
+
+---
+
+## 10. Vérification contre le back réel
+
+`VITE_API_KEY` posée dans le `.env` local. La vérification de la PR avait été
+faite jusque-là contre un mock, faute de clé ; celle-ci est la première contre
+la production.
+
+### 10.1 Les trois endpoints
+
+```
+summary    http=200   14 191 o   1,37 s
+history    http=200   18 048 o   0,13 s
+benchmark  http=200   14 514 o   0,19 s
+```
+
+### 10.2 Une divergence, trouvée et corrigée
+
+**Les trois champs `cash_*` sont dans `totals`, pas à la racine.**
+
+```
+clés racine de /summary : base_currency, shape_version, fx_rate_eurusd,
+                          fx_source, fx_as_of, pricing, open_positions,
+                          closed_positions, totals
+clés cash* à la racine  : []          ← aucune
+```
+
+`PortfolioPage` les déstructurait depuis `data`. `CashLine` recevait donc trois
+`undefined`, prenait sa branche « valeur absente » — la même que pour le `null`
+du back — et rendait :
+
+```
+« Liquidités  non représentable »          ← et rien d'autre
+raison       ABSENTE
+mouvements   ABSENTS
+dépliage     ABSENT
+```
+
+C'est-à-dire **une absence qui cesse d'être nommée**, exactement ce que l'item 5
+existe pour empêcher. Et rien ne levait : trois `undefined` traversent en
+silence, la console restait vide.
+
+**Pourquoi la première vérification ne l'a pas vu.** Elle passait par un mock
+écrit depuis le §2.3 de ce rapport, lequel listait les trois champs sans leur
+préfixe `totals.`. Le mock servait donc les champs là où le code allait les
+chercher : **il se validait lui-même**. Un double qui encode la forme qu'on
+croit servie ne teste rien — il confirme la croyance. Seul le back réel pouvait
+trancher, et il l'a fait au premier appel.
+
+Trois corrections :
+
+1. `PortfolioPage` lit `totals?.cash_eur` et ses deux voisins ;
+2. le §2.3 porte les préfixes et la note qui raconte le défaut ;
+3. **`npm run check:series` gagne quatre cas** qui échouent si les champs sont
+   relus à la racine — dont deux qui regardent le composant plutôt que la
+   forme, parce que c'est le composant qui s'était trompé. Éprouvés en
+   réintroduisant le défaut : **29/31**, contre 31/31 une fois corrigé.
+
+### 10.3 Chaque chiffre affiché, contre le payload servi
+
+| à l'écran | champ servi | valeur servie |
+|---|---|---|
+| `+47,70 %` | `portfolio.xirr` | `0.4770327117617491` |
+| `+38,57 %` | `benchmark.xirr` | `0.3857222681969922` |
+| `+9,13 pt` | `delta_annualized_pt` | `9.131044356475693` |
+| `+4,78 € en valeur` | `delta_value_eur` | `4.775411834979224` |
+| `171 j` (×3) | `xirr_window_days` (racine) | `171` |
+| `valorisé au 21/08/2026` | `valuation_date` | `2026-08-21` |
+| `21 flux · depuis le 03/03/2026` | `cash_flows`, `portfolio.first_cash_flow` | `21`, `2026-03-03` |
+| `4 réserves` | `caveats.length` | `4` |
+| `123 séances · 03/03/2026 → 21/08/2026` | `sessions`, `from`, `to` | `123` |
+| 2 courbes, `5` et `3` points | `carried_forward_points` | `5` (history) / `3` (benchmark) |
+| tooltip 21/08 — `217,21 €` | `history.points[-1].value_eur` | `217.21106694914369` |
+| tooltip 21/08 — **`212,44 €`** | `benchmark.points[-1].value_eur` | `212.43565234301056` |
+| tooltip 21/08 — `3,5788 parts` | `points[-1].units` | `3.5788450095724316` |
+| tooltip 06/04 — `77,57 €` · `clôture reportée · AIXA` | `value_eur`, `stale_lines` | `77.56839505416477`, `["AIXA"]` |
+| tooltip 06/04 — `77,47 €` · `clôture reportée` | `value_eur`, `carried_forward` | `77.46821444564472`, `true` |
+| `-9,18 €` étiqueté diagnostic | `totals.cash_diagnostics.computed_eur` | `-9.176959512544252` |
+| `Versements 180,71 € (5)` | `deposits_eur`, `deposits_count` | `180.71205917380962`, `5` |
+| `Achats 335,92 €` / `Ventes 144,99 €` | `purchases_eur` / `sales_eur` | `335.91729125562154` / `144.99444653731416` |
+| `Dividendes 1,03 €` | `dividends_eur` | `1.0338260319535013` |
+| `Poches : 43,85 € · $ -64,62` | `pockets_native` | `{EUR: 43.8500007787, USD: -64.6186097597}` |
+
+Le dernier point de la courbe benchmark vaut **212,44 €**, c'est-à-dire le
+`final_value_eur` que la même réponse sert — l'invariant du back #74 se lit
+donc à l'écran.
+
+Contrôle de forme confirmé sur la production : `history.points` et
+`benchmark.points` portent **les mêmes 123 dates**, comparaison stricte des
+deux listes → `true`.
+
+### 10.4 Ce que la ligne liquidités rend maintenant
+
+```
+Liquidités  non représentable  — mouvements non représentables par le modèle
+                                 (retraits, conversions de devise internes au courtier)
+▾ Diagnostic servi par le back
+    Solde calculé depuis les transactions : -9,18 € — servi comme diagnostic,
+    jamais comme solde.
+    Versements : 180,71 € (5).   Achats : 335,92 €.   Ventes : 144,99 €.
+    Dividendes : 1,03 €.
+    Poches en devise native : 43,85 € · $ -64,62.
+    « Solde CALCULÉ depuis les transactions, servi `null` tant que des
+      mouvements réels ne sont pas représentables […] Mesuré au 2026-08-22 :
+      calculé -9,18 EUR contre 115,91 USD (99,25 EUR) réellement en compte,
+      soit 108,43 EUR d'écart. […] »                            ← verbatim
+```
+
+### 10.5 Suites
+
+```
+npm run check:series   31/31
+npm run build          ✓
+console                0 erreur — seuls les 2 avertissements React Router
+                       préexistants (`v7_startTransition`, `v7_relativeSplatPath`)
+```

@@ -114,9 +114,6 @@ function PortfolioContent({ data }) {
     open_positions,
     closed_positions,
     totals,
-    cash_eur,
-    cash_unavailable_reason,
-    cash_diagnostics,
   } = data;
 
   const positionColumns = [
@@ -399,11 +396,19 @@ function PortfolioContent({ data }) {
 
       {/* LIQUIDITÉS — sous les totaux, parce que ce n'est pas un total : la
           valeur des titres au-dessus n'inclut pas le cash, et le back ne sait
-          pas encore le calculer. Une absence NOMMÉE plutôt qu'un zéro. */}
+          pas encore le calculer. Une absence NOMMÉE plutôt qu'un zéro.
+
+          LES TROIS CHAMPS VIVENT DANS `totals`, PAS À LA RACINE. Lus à la
+          racine ils valent `undefined`, `CashLine` prend sa branche « absente »
+          sans raison ni diagnostic, et la ligne affiche « non représentable »
+          tout court — c'est-à-dire une absence qui n'est plus nommée, ce que
+          cette ligne existe précisément pour éviter. Rien ne lève : trois
+          `undefined` traversent en silence. Un cas de `check:series` échoue
+          désormais si on les relit à la racine. */}
       <CashLine
-        cashEur={cash_eur}
-        unavailableReason={cash_unavailable_reason}
-        diagnostics={cash_diagnostics}
+        cashEur={totals?.cash_eur}
+        unavailableReason={totals?.cash_unavailable_reason}
+        diagnostics={totals?.cash_diagnostics}
       />
 
       {/* POSITIONS OUVERTES */}
