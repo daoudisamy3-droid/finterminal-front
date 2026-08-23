@@ -10,6 +10,9 @@ import {
   LoadingSkeleton,
 } from '../components/ui';
 import RiskSection from '../components/portfolio/RiskSection';
+import PerformanceHeader from '../components/portfolio/PerformanceHeader';
+import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
+import CashLine from '../components/portfolio/CashLine';
 import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
@@ -111,6 +114,9 @@ function PortfolioContent({ data }) {
     open_positions,
     closed_positions,
     totals,
+    cash_eur,
+    cash_unavailable_reason,
+    cash_diagnostics,
   } = data;
 
   const positionColumns = [
@@ -305,6 +311,15 @@ function PortfolioContent({ data }) {
         )}
       </div>
 
+      {/* PERFORMANCE — les deux taux, leur écart, et les deux courbes.
+          EN TÊTE DE PAGE, avant la saisie et avant les totaux : c'est la
+          question qu'on vient poser à cette page. Les deux blocs sont
+          AUTONOMES — leurs propres hooks, leurs propres états — donc une panne
+          de /history ou de /benchmark ne peut pas emporter le portefeuille
+          lui-même, exactement comme <RiskSection/> plus bas. */}
+      <PerformanceHeader />
+      <PortfolioValueChart />
+
       {/* SAISIE — le premier chemin d'écriture de l'application.
           Le formulaire n'est pas une page à part : la saisie se fait en
           regardant le portefeuille qu'elle modifie, et le tableau se
@@ -381,6 +396,15 @@ function PortfolioContent({ data }) {
           />
         </div>
       </div>
+
+      {/* LIQUIDITÉS — sous les totaux, parce que ce n'est pas un total : la
+          valeur des titres au-dessus n'inclut pas le cash, et le back ne sait
+          pas encore le calculer. Une absence NOMMÉE plutôt qu'un zéro. */}
+      <CashLine
+        cashEur={cash_eur}
+        unavailableReason={cash_unavailable_reason}
+        diagnostics={cash_diagnostics}
+      />
 
       {/* POSITIONS OUVERTES */}
       <div>

@@ -73,6 +73,106 @@ export function priceSourceLabel(source) {
   return PRICE_SOURCES[source] ?? null;
 }
 
+// `cash_unavailable_reason` de `/portfolio/summary`. Le solde de liquidités est
+// servi `null` — pas 0, pas absent — tant que des mouvements réels ne sont pas
+// représentables. La raison est ce qui fait la différence entre « ce compte est
+// vide » et « ce compte n'est pas calculable » : mesuré, le calcul donne
+// -9,18 € contre 99,25 € réellement détenus.
+export const CASH_UNAVAILABLE_REASONS = {
+  unrepresentable_movements: 'mouvements non représentables par le modèle',
+};
+
+export function cashUnavailableReasonLabel(reason) {
+  if (!reason) return null;
+  return CASH_UNAVAILABLE_REASONS[reason] ?? null;
+}
+
+// `cash_diagnostics.unrepresentable_movements` : les types de mouvement que le
+// back ne sait pas encore représenter, et qui rendent le solde incalculable.
+export const UNREPRESENTABLE_MOVEMENTS = {
+  WITHDRAWAL: 'retraits',
+  CURRENCY_CONVERSION: 'conversions de devise internes au courtier',
+};
+
+export function unrepresentableMovementLabel(kind) {
+  if (!kind) return null;
+  return UNREPRESENTABLE_MOVEMENTS[kind] ?? null;
+}
+
+// `calendar_rule` — servi par `/history` ET par `/benchmark`, qui LIT le
+// calendrier du premier. Les deux valent `union`, et c'est ce qui autorise à
+// superposer les deux courbes sur un même axe.
+export const CALENDAR_RULES = {
+  union: 'calendrier union',
+  intersection: 'calendrier intersection',
+};
+
+export function calendarRuleLabel(rule) {
+  if (!rule) return null;
+  return CALENDAR_RULES[rule] ?? null;
+}
+
+// `stale_price_policy` de `/history`.
+export const STALE_PRICE_POLICIES = {
+  carry_forward: 'report de la dernière clôture connue',
+};
+
+export function stalePricePolicyLabel(policy) {
+  if (!policy) return null;
+  return STALE_PRICE_POLICIES[policy] ?? null;
+}
+
+// `price_series` : les deux endpoints demandent des séries OPPOSÉES au même
+// fournisseur, et ce n'est pas une incohérence. `/history` veut ce que la ligne
+// VALAIT (ajusté des splits seulement), `/benchmark` ce que l'argent a
+// RAPPORTÉ (rendement total). Nommer les deux est ce qui rend l'écart lisible.
+export const PRICE_SERIES = {
+  close_split_adjusted_only: 'clôtures ajustées des splits seulement',
+  close_total_return: 'clôtures en rendement total',
+};
+
+export function priceSeriesLabel(series) {
+  if (!series) return null;
+  return PRICE_SERIES[series] ?? null;
+}
+
+// `fx_rule` : la règle de sélection du taux, servie plutôt que déduite.
+export const FX_RULES = {
+  backward_lookup: 'taux cherché vers l’arrière uniquement',
+};
+
+export function fxRuleLabel(rule) {
+  if (!rule) return null;
+  return FX_RULES[rule] ?? null;
+}
+
+// `method` de `/benchmark`.
+export const BENCHMARK_METHODS = {
+  same_cash_flows_same_dates: 'mêmes montants, mêmes dates',
+};
+
+export function benchmarkMethodLabel(method) {
+  if (!method) return null;
+  return BENCHMARK_METHODS[method] ?? null;
+}
+
+// `unavailable_reason` de `/history` et de `/benchmark`. Le back répond 200
+// avec `points: []` — c'est un FAIT, pas une panne, et le message doit le dire
+// sans inviter à retenter.
+export const SERIES_UNAVAILABLE_REASONS = {
+  no_transaction: 'aucune transaction saisie : il n’y a rien à tracer.',
+  no_price_series: 'aucune série de prix n’a répondu pour les lignes détenues.',
+  no_fx_series: 'aucune série de change n’a répondu sur la période.',
+  no_cash_flow: 'aucun flux à rejouer : il n’y a rien à comparer.',
+  fx_unknown:
+    'un flux n’est pas convertible en euros : la comparaison est refusée entière plutôt qu’amputée.',
+};
+
+export function seriesUnavailableReasonLabel(reason) {
+  if (!reason) return null;
+  return SERIES_UNAVAILABLE_REASONS[reason] ?? null;
+}
+
 // `transaction_type` : le vocabulaire fermé du back (`TRANSACTION_TYPES`).
 // Une clé inconnue rend `null` — l'écran affiche « — » plutôt qu'un
 // identifiant machine, et un quatrième type ajouté au back sans passer ici se
