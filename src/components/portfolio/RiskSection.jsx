@@ -6,6 +6,7 @@ import { baseCurrencyLabel } from './labels';
 import RiskVolatilityBanner from './RiskVolatilityBanner';
 import CorrelationMatrix from './CorrelationMatrix';
 import GarchVolatilityTable from './GarchVolatilityTable';
+import { accountCurrencyBlock } from './riskViews';
 
 /**
  * Section Risque — mesure, jamais allocation.
@@ -42,9 +43,19 @@ export default function RiskSection() {
     );
   }
 
-  const { as_of, portfolio, garch, positions, params, fx, base_currency } = data;
+  const { as_of, garch, positions, params, fx, account_currency, garch_measured_in } =
+    data;
   const pricedAt = weightsPricedAtLabel(params?.weights_priced_at);
-  const baseCurrency = baseCurrencyLabel(base_currency);
+
+  // Le bloc affiché est celui de la DEVISE DE COMPTE. `portfolio` (USD) reste
+  // servi par l'API et n'est plus lu : c'est la vue d'un investisseur en
+  // dollars, pas celle du porteur.
+  const portfolio = accountCurrencyBlock(data);
+  const accountCurrency = baseCurrencyLabel(account_currency);
+  // La devise du GARCH vient du champ servi, plus d'une phrase en dur : le back
+  // déclare lui-même où il mesure, et le jour où il convertira, l'écran suivra
+  // sans qu'on y touche.
+  const garchCurrency = baseCurrencyLabel(garch_measured_in);
 
   return (
     <div>
@@ -68,7 +79,7 @@ export default function RiskSection() {
             <GarchVolatilityTable
               garch={garch}
               positions={positions}
-              portfolio={portfolio}
+              accountCurrency={account_currency}
               params={params}
             />
           </div>
@@ -78,20 +89,29 @@ export default function RiskSection() {
             quelle. La reformuler ferait diverger deux descriptions du même
             compromis. */}
         <div className="text-xxs text-text-tertiary space-y-1 leading-relaxed">
-          {/* La page est libellée en euros, cette section mesure en dollars.
-              Rien à l'écran ne portait de symbole monétaire, donc rien n'était
-              faux — mais les volatilités sont bien celles d'un investisseur en
-              dollars. Mesuré : 24,46 % en euros contre 23,88 % en dollars sur
-              le portefeuille réel, soit 0,58 point d'écart annualisé.
+          {/* L'ancienne note disait « mesuré en dollars alors que le
+              portefeuille est en euros », et son commentaire annonçait sa
+              propre fin : « le jour où le back sert les deux devises de compte,
+              c'est le CHIFFRE qui change, pas l'avertissement qui s'ajoute ».
+              Ce jour est arrivé avec la forme v5. La note n'a donc pas été
+              complétée, elle a été REMPLACÉE — la garder aurait décrit une
+              devise qui n'est plus celle des chiffres au-dessus.
 
-              La note est PROVISOIRE et le sait : le jour où le back sert les
-              deux devises de compte, c'est le chiffre qui change, pas
-              l'avertissement qui s'ajoute. */}
-          {baseCurrency && (
+              Ce qui reste à dire est plus étroit : la GARCH, elle, n'est pas
+              convertie, et c'est le back qui le déclare. */}
+          {accountCurrency && (
             <p>
-              Volatilités et corrélations mesurées en <strong>{baseCurrency}</strong>,
-              alors que le portefeuille au-dessus est valorisé en euros : les
-              lignes en euros y portent aussi la variation de l'EUR/USD.
+              Volatilités et corrélations mesurées en{' '}
+              <strong>{accountCurrency}</strong>, la devise du compte — celle
+              dans laquelle le portefeuille au-dessus est valorisé.
+            </p>
+          )}
+          {garchCurrency && (
+            <p>
+              Le modèle GARCH fait exception : il reste mesuré en{' '}
+              <strong>{garchCurrency}</strong>, comme l'API le déclare. Sur une
+              ligne cotée hors de cette devise, il porte donc aussi la variation
+              du change.
             </p>
           )}
           {pricedAt && (

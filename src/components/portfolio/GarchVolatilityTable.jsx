@@ -1,26 +1,17 @@
 import { ExpandableCalc } from '../ui';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { degradedLabel } from './riskLabels';
+import { lineVolatilityView } from './riskViews';
 
 const PARAM_DECIMALS = 6;
 
-/**
- * Annualise une volatilité quotidienne avec le facteur SERVI par l'API.
- *
- * `portfolio.volatility_daily_pct_by_ticker` n'est servi qu'en quotidien,
- * alors que la GARCH l'est déjà en annualisé : les comparer demande de
- * ramener les deux à la même échelle, et une table qui mêlerait « par séance »
- * et « annualisé » ne se lirait pas.
- *
- * Le facteur vient de `params.annualization_factor`, pas d'un 252 en dur : la
- * convention appartient au back, qui l'expose précisément pour être appliquée.
- * Elle est d'ailleurs déjà montrée à l'écran, dans le calcul dépliable de
- * chaque ligne.
+/*
+ * `annualize()` vivait ici : `portfolio.volatility_daily_pct_by_ticker` n'était
+ * servi qu'en quotidien, et le front le multipliait par √252 pour le comparer à
+ * la GARCH. La forme v5 sert la volatilité empirique DÉJÀ ANNUALISÉE, dans les
+ * deux vues — la fonction n'est donc pas remplacée, elle est supprimée. Ce
+ * chantier RETIRE le seul calcul financier que ce composant faisait.
  */
-function annualize(dailyPct, factor) {
-  if (dailyPct === null || dailyPct === undefined || !factor) return null;
-  return dailyPct * Math.sqrt(factor);
-}
 
 /**
  * Volatilité GARCH(1,1) par ligne, horizon H+1.
@@ -43,8 +34,13 @@ function annualize(dailyPct, factor) {
  *
  * Les afficher côte à côte SANS nommer cette différence inviterait à conclure
  * qu'un des trois est faux. C'est pourquoi la note sous le tableau existe.
+ *
+ * L'empirique est désormais celle de la DEVISE DE COMPTE, et le natif ne
+ * l'accompagne que sur une ligne qui ne cote pas déjà dans cette devise (cf.
+ * `riskViews.lineVolatilityView`). La GARCH, elle, ne bouge pas : elle reste
+ * mesurée en dollars, et la note de section le dit depuis le champ servi.
  */
-function GarchRow({ ticker, block, empiricalAnnualized, factor }) {
+function GarchRow({ ticker, block, view, factor }) {
   const reason = degradedLabel(block?.degraded_reason);
   const annualized = block?.volatility?.annualized_pct ?? null;
   const isNull = annualized === null || annualized === undefined;
@@ -95,11 +91,40 @@ function GarchRow({ ticker, block, empiricalAnnualized, factor }) {
               </span>{' '}
               · empirique{' '}
               <span className="font-mono font-tabular">
-                {formatPercent(empiricalAnnualized, {
+                {formatPercent(view?.account, {
                   alreadyPercent: true,
                   withSign: false,
                 })}
               </span>
+            </span>
+
+            {/* Seconde ligne : la vue native quand elle dit quelque chose, et
+                l'échantillon de l'empirique, PAR LIGNE. Sur une ligne qui cote
+                déjà dans la devise de compte, `showNative` est faux et il ne
+                reste que le compte de séances — un seul chiffre, parce qu'il
+                n'y a qu'une mesure. */}
+            <span className="text-xxs text-text-tertiary font-sans normal-case">
+              {view?.showNative && (
+                <>
+                  natif ({view.nativeCurrency}){' '}
+                  <span className="font-mono font-tabular">
+                    {formatPercent(view.native, {
+                      alreadyPercent: true,
+                      withSign: false,
+                    })}
+                  </span>
+                  {view?.accountSessions != null && ' · '}
+                </>
+              )}
+              {view?.accountSessions != null && (
+                <>
+                  empirique sur{' '}
+                  <span className="font-mono font-tabular">
+                    {formatNumber(view.accountSessions, 0)}
+                  </span>{' '}
+                  séances
+                </>
+              )}
             </span>
           </div>
         )}
@@ -157,28 +182,31 @@ function GarchRow({ ticker, block, empiricalAnnualized, factor }) {
   );
 }
 
-export default function GarchVolatilityTable({ garch, positions, portfolio, params }) {
+export default function GarchVolatilityTable({ garch, positions, accountCurrency, params }) {
   if (!garch) return null;
 
   // L'ordre des lignes suit `positions` : c'est l'ordre du portefeuille, et
-  // `garch` est un objet indexé par ticker, pas une liste ordonnée.
-  const tickers = positions?.length
-    ? positions.map((position) => position.ticker)
-    : Object.keys(garch);
+  // `garch` est un objet indexé par ticker, pas une liste ordonnée. C'est aussi
+  // `positions` qui porte désormais les volatilités empiriques — le bloc
+  // `portfolio` (USD) n'est plus lu nulle part.
+  const rows = positions?.length
+    ? positions.map((position) => ({
+        ticker: position.ticker,
+        view: lineVolatilityView(position, accountCurrency),
+      }))
+    : Object.keys(garch).map((ticker) => ({ ticker, view: null }));
 
-  const empiricalDaily = portfolio?.volatility_daily_pct_by_ticker ?? {};
   const factor = params?.annualization_factor;
-  const intersected = portfolio?.n_sessions ?? null;
 
   return (
     <div className="space-y-2">
       <div className="bg-bg-card border border-border rounded-card divide-y divide-border">
-        {tickers.map((ticker) => (
+        {rows.map(({ ticker, view }) => (
           <GarchRow
             key={ticker}
             ticker={ticker}
             block={garch[ticker]}
-            empiricalAnnualized={annualize(empiricalDaily[ticker], factor)}
+            view={view}
             factor={factor}
           />
         ))}
@@ -187,27 +215,20 @@ export default function GarchVolatilityTable({ garch, positions, portfolio, para
       {/* DEUX choses à dire, et aucune n'est optionnelle.
           1. Pourquoi les trois chiffres diffèrent — sans quoi le lecteur
              conclut qu'un des trois est faux.
-          2. Qu'ils ne portent pas sur le même échantillon : l'empirique vient
-             des séances INTERSECTÉES (toutes lignes présentes le même jour),
-             la GARCH de l'historique propre à chaque ligne. Taire l'écart
-             d'échantillon ferait passer une différence de périmètre pour une
-             différence de méthode. */}
+          2. Qu'ils ne portent pas sur le même échantillon. La phrase a changé
+             avec la forme v5 : l'empirique ne vient plus des séances
+             INTERSECTÉES (un compte global) mais de l'historique propre à
+             chaque ligne, converti — d'où un compte PAR LIGNE, affiché sur
+             chacune. Garder l'ancienne phrase globale aurait décrit un
+             échantillon qui n'est plus celui du chiffre affiché. */}
       <p className="text-xxs text-text-tertiary leading-relaxed">
         H+1 est <strong>conditionnelle au dernier choc</strong> ; l'inconditionnelle
         est le niveau vers lequel elle converge, et l'empirique l'écart-type
         observé sans modèle. Les deux dernières mesurent le même long terme et
-        se ressemblent ; H+1 s'en écarte après une secousse récente.
-        {intersected != null && (
-          <>
-            {' '}
-            L'empirique porte sur les{' '}
-            <span className="font-mono font-tabular">
-              {formatNumber(intersected, 0)}
-            </span>{' '}
-            séances communes à toutes les lignes, la GARCH sur l'historique
-            propre à chacune — d'où des comptes de séances différents.
-          </>
-        )}
+        se ressemblent ; H+1 s'en écarte après une secousse récente. L'empirique
+        porte sur l'historique propre à chaque ligne une fois converti — les
+        séances sans taux de change publié en sortent, d'où un compte par ligne
+        distinct de celui de la GARCH.
       </p>
     </div>
   );
