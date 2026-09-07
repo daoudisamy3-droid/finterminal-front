@@ -3,6 +3,14 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { DataTable, DataUnavailable, LoadingSkeleton, SectionHeader } from '../ui';
 import TransactionForm from './TransactionForm';
 import { useDeleteTransaction, useTransactions } from '../../hooks/useTransactions';
+import {
+  FEE_MEASURED_ZERO,
+  FEE_UNKNOWN,
+  feeCase,
+  feeRatioOfOrder,
+  grossBuysEur,
+  totalFeesEur,
+} from '../../utils/fees';
 import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { transactionTypeLabel } from './labels';
@@ -88,23 +96,19 @@ export default function TransactionsTable() {
     (a, b) => b.date.localeCompare(a.date) || b.id - a.id
   );
 
-  // CONVERTIR AVANT D'ADDITIONNER. Les frais sont stockés en devise NATIVE :
-  // 1,16 $ et 1,00 € ne s'additionnent pas, et le total serait affiché sous un
-  // signe € qu'il ne mérite pas.
+  // Les deux agrégats vivent maintenant dans `utils/fees.js`, DÉPLACÉS
+  // verbatim : aucune formule n'a changé. La raison du déplacement est
+  // vérifiable plutôt qu'esthétique — noyés dans ce composant, ils n'étaient
+  // atteignables par aucun contrôle, et la Phase 0 a mesuré qu'ils tombent au
+  // dernier chiffre sur ce que le back sert sans que rien ne l'exige.
+  // `scripts/check-fees.mjs` l'exige désormais.
   //
-  // Le premier jet le faisait, et le contrôle qui l'a montré est le bon :
-  // l'écran rendait 9,98 € là où la Phase 0 avait mesuré 9,00 € sur les mêmes
-  // 15 lignes (§6.3). L'écart n'est pas un arrondi, c'est un mélange d'unités.
-  //
-  // `fx_rate_to_eur` porte le taux du JOUR de la transaction, pas celui
-  // d'aujourd'hui — c'est ce qu'il faut : on cumule ce qui a réellement été
-  // décaissé, pas ce qu'il vaudrait au change actuel.
-  const toEur = (value, tx) => (value ?? 0) * (tx.fx_rate_to_eur ?? 1);
-
-  const total = rows.reduce((sum, tx) => sum + toEur(tx.fees, tx), 0);
-  const gross = rows
-    .filter((tx) => tx.transaction_type === 'BUY')
-    .reduce((sum, tx) => sum + toEur((tx.quantity ?? 0) * (tx.unit_price ?? 0), tx), 0);
+  // Ils ne sont PAS supprimés au profit de `totals` : l'écart mesuré est nul,
+  // donc c'est une dette et non un défaut, et lire `totals` coupleraient cette
+  // table au résumé — une panne de `/summary` emporterait alors le pied de
+  // page d'une table qui, elle, a bien répondu.
+  const total = totalFeesEur(rows);
+  const gross = grossBuysEur(rows);
 
   const columns = [
     {
@@ -159,15 +163,60 @@ export default function TransactionsTable() {
       align: 'right',
       // Le montant ET son poids sur l'ordre. C'est le rapport qui informe :
       // 1,00 € de frais ne dit rien, 22,22 % d'un ordre de 4,50 € dit tout.
+      //
+      // TROIS CAS, TROIS RENDUS. La garde était `if (!row.fees)`, un test de
+      // VÉRACITÉ là où il fallait un test de nullité : `0` est *falsy* en
+      // JavaScript, donc 14 des 26 lignes réelles rendaient le tiret réservé
+      // aux valeurs inconnues pour un zéro MESURÉ. Une ligne à frais
+      // réellement inconnus aurait rendu le même tiret, et les deux
+      // affirmations ne se valent pas — « cet ordre n'a rien coûté » est une
+      // bonne nouvelle, « je ne sais pas ce qu'a coûté cet ordre » n'en est
+      // pas une.
+      //
+      // C'est la doctrine `null ≠ 0` prise dans les deux sens, et le fichier
+      // savait déjà le faire : les colonnes Qté, Prix et Flux net testent
+      // toutes `=== null`. La colonne Frais était la seule à ne pas le faire.
       render: (row) => {
-        const brut = (row.quantity ?? 0) * (row.unit_price ?? 0);
-        if (!row.fees) return <span className="text-text-tertiary">—</span>;
+        const kind = feeCase(row.fees);
+
+        // ABSENT — le tiret, et lui seul, dit l'inconnu. `title` porte la
+        // raison pour un lecteur qui survole : le tiret seul ne se distingue
+        // pas d'une cellule vide.
+        if (kind === FEE_UNKNOWN) {
+          return (
+            <span className="text-text-tertiary" title="Frais inconnus">
+              —
+            </span>
+          );
+        }
+
+        // ZÉRO MESURÉ — le montant, formaté comme les autres, dans la devise
+        // de la ligne. Il s'affiche donc « 0,00 $ » et non un tiret : c'est un
+        // chiffre, pas un trou. Le libellé sous le montant le dit en toutes
+        // lettres, et la teinte tertiaire le distingue d'un ordre qui a
+        // réellement coûté.
+        if (kind === FEE_MEASURED_ZERO) {
+          return (
+            <div className="flex flex-col items-end text-text-tertiary">
+              <span>{formatCurrency(0, row.currency)}</span>
+              <span className="text-xxs font-sans normal-case">
+                aucun frais
+              </span>
+            </div>
+          );
+        }
+
+        // PRÉLEVÉ — le montant en pleine teinte, et son poids sur l'ordre
+        // quand il est calculable. `feeRatioOfOrder` rend `null` sur un brut
+        // nul ou absent, donc la ligne de pourcentage disparaît d'elle-même
+        // sans division par zéro.
+        const ratio = feeRatioOfOrder(row);
         return (
           <div className="flex flex-col items-end">
             <span>{formatCurrency(row.fees, row.currency)}</span>
-            {brut > 0 && (
+            {ratio !== null && (
               <span className="text-xxs text-text-tertiary font-sans normal-case">
-                {formatPercent(row.fees / brut, { withSign: false })} de l’ordre
+                {formatPercent(ratio, { withSign: false })} de l’ordre
               </span>
             )}
           </div>
