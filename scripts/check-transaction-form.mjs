@@ -15,10 +15,17 @@
  */
 
 import {
+  clientErrors,
   fieldErrors,
   globalError,
+  isCashMovement,
   suggestedNet,
+  transactionPayload,
 } from '../src/utils/transactionForm.js';
+import {
+  TRANSACTION_TYPES,
+  transactionTypeLabel,
+} from '../src/components/portfolio/labels.js';
 
 let failures = 0;
 let checks = 0;
@@ -182,6 +189,218 @@ check(
   'taux EUR/USD indisponible au 2026-08-23. Réessayer, ou fournir `fx_rate_to_eur` pour enregistrer la transaction sans attendre la source.'
 );
 check('pas d’erreur, pas de bandeau', globalError(null), null);
+
+// =============================================================================
+// LE CINQUIÈME TYPE — le retrait
+// =============================================================================
+//
+// Le back (`finterminal-back`, main `efbe1c1`) accepte `WITHDRAWAL` depuis sa
+// PR #84. Contrat : `net_cash_flow` STRICTEMENT POSITIF, le sens sortant porté
+// par le type ; ni `quantity` ni `unit_price` (422 sinon) ; `ticker`
+// facultatif, le back pose `CASH` lui-même ; `currency` EUR ou USD.
+//
+// Le retrait est le MIROIR du versement : mêmes champs, mêmes masquages, même
+// validation. Ce qui est vérifié ici est donc autant la symétrie que le type.
+
+console.log('\nLe cinquième type — présence et libellé');
+
+check('WITHDRAWAL est dans le vocabulaire du front', 'WITHDRAWAL' in TRANSACTION_TYPES, true);
+check('son libellé français est « Retrait »', TRANSACTION_TYPES.WITHDRAWAL, 'Retrait');
+// Le rendu par défaut de la table est `?? '—'` (TransactionsTable.jsx:131) : un
+// type que le front ignore s'affiche en tiret, indiscernable d'une absence.
+// C'est ce tiret que ce contrôle interdit pour le retrait.
+check('la table ne rend PAS le tiret du type inconnu', transactionTypeLabel('WITHDRAWAL'), 'Retrait');
+check('les cinq types du back sont tous mappés', Object.keys(TRANSACTION_TYPES), [
+  'BUY', 'SELL', 'DIVIDEND', 'DEPOSIT', 'WITHDRAWAL',
+]);
+// Non-régression : un sixième type que le back ne sert pas (la conversion de
+// devise, hors périmètre) doit rester INCONNU du front plutôt que d'être
+// deviné. C'est le tiret qui est la bonne réponse là.
+check('un type que le back ne sert pas reste inconnu', transactionTypeLabel('CURRENCY_CONVERSION'), null);
+check('et un type absurde aussi', transactionTypeLabel('RETRAIT'), null);
+
+console.log('\nLes deux mouvements de trésorerie — la symétrie');
+
+check('le versement en est un', isCashMovement('DEPOSIT'), true);
+check('le retrait aussi', isCashMovement('WITHDRAWAL'), true);
+check('un achat non', isCashMovement('BUY'), false);
+check('une vente non', isCashMovement('SELL'), false);
+check('un dividende non', isCashMovement('DIVIDEND'), false);
+
+// --- le corps envoyé -------------------------------------------------------
+//
+// Montants RÉELS : les deux retraits du 2026-07-16 mesurés en base côté back,
+// 18,83 € et 38,65 $. Ce sont ceux que les tests du back rejouent.
+
+console.log('\nLe corps envoyé — les deux retraits réels du 2026-07-16');
+
+const retraitEur = {
+  date: '2026-07-16',
+  transaction_type: 'WITHDRAWAL',
+  ticker: '',
+  company: '',
+  isin: '',
+  quantity: '',
+  unit_price: '',
+  currency: 'EUR',
+  fees: '',
+  net_cash_flow: '18.83',
+  notes: '',
+};
+
+check('le retrait en euros part avec son montant POSITIF', transactionPayload(retraitEur), {
+  date: '2026-07-16',
+  transaction_type: 'WITHDRAWAL',
+  currency: 'EUR',
+  net_cash_flow: 18.83,
+  notes: null,
+});
+
+// Le second retrait du même jour, en dollars. La devise par transaction existe
+// côté back depuis l'origine : elle ne demande aucun champ de plus.
+check(
+  'le retrait en dollars part avec SA devise',
+  transactionPayload({ ...retraitEur, currency: 'USD', net_cash_flow: '38.65' }),
+  {
+    date: '2026-07-16',
+    transaction_type: 'WITHDRAWAL',
+    currency: 'USD',
+    net_cash_flow: 38.65,
+    notes: null,
+  }
+);
+
+// LE POINT DU MIROIR : ni quantity, ni unit_price, ni ticker, ni fees, ni isin,
+// ni company. Le back rend 422 sur quantity/unit_price et pose `CASH` lui-même
+// sur le ticker. Les envoyer vides serait envoyer des `null` là où le back
+// attend une absence de clé.
+const clesRetrait = Object.keys(transactionPayload(retraitEur)).sort();
+check('aucun champ d ordre ne part sur un retrait', clesRetrait, [
+  'currency', 'date', 'net_cash_flow', 'notes', 'transaction_type',
+]);
+check(
+  'et le corps a EXACTEMENT la meme forme que celui d un versement',
+  clesRetrait,
+  Object.keys(transactionPayload({ ...retraitEur, transaction_type: 'DEPOSIT' })).sort()
+);
+
+// Un ordre, lui, garde ses champs : le masquage ne doit pas fuiter.
+const achat = {
+  ...retraitEur,
+  transaction_type: 'BUY',
+  ticker: 'TMDX',
+  quantity: '0.9975679',
+  unit_price: '74.01',
+  fees: '1.15',
+  net_cash_flow: '-74.98',
+};
+check('un achat garde ses champs d ordre', Object.keys(transactionPayload(achat)).sort(), [
+  'company', 'currency', 'date', 'fees', 'isin', 'net_cash_flow', 'notes',
+  'quantity', 'ticker', 'transaction_type', 'unit_price',
+]);
+
+// --- la validation client --------------------------------------------------
+//
+// Elle n'existait PAS : tout refus venait du back, en 422. Le sens porté par le
+// type est précisément la règle qu'un utilisateur ne peut pas deviner — il tape
+// « -18.83 » parce que l'argent sort. Le lui dire avant l'aller-retour est la
+// seule façon de nommer la convention au moment où elle se joue.
+
+console.log('\nValidation client — le signe est porté par le TYPE');
+
+check('un retrait positif passe', clientErrors(retraitEur), {});
+check(
+  'un retrait négatif est bloqué AVANT le back',
+  clientErrors({ ...retraitEur, net_cash_flow: '-18.83' }),
+  { net_cash_flow: 'le sens est porté par le type, saisir le montant retiré en positif' }
+);
+check(
+  'un retrait à zéro aussi — il ne retire rien',
+  clientErrors({ ...retraitEur, net_cash_flow: '0' }),
+  { net_cash_flow: 'le sens est porté par le type, saisir le montant retiré en positif' }
+);
+check(
+  'un retrait sans montant est bloqué, et le message le nomme',
+  clientErrors({ ...retraitEur, net_cash_flow: '' }),
+  { net_cash_flow: 'le montant retiré est obligatoire' }
+);
+check(
+  'la devise est obligatoire',
+  clientErrors({ ...retraitEur, currency: '' }),
+  { currency: 'la devise est obligatoire' }
+);
+
+// Le miroir, dans l'autre sens : le versement hérite de la même garde, avec son
+// propre vocabulaire. Le back la porte déjà à l'identique (`net_cash_flow > 0`),
+// donc c'est un aller-retour économisé, pas une règle inventée.
+check(
+  'le versement hérite de la garde, avec SON vocabulaire',
+  clientErrors({ ...retraitEur, transaction_type: 'DEPOSIT', net_cash_flow: '-18.72' }),
+  { net_cash_flow: 'le sens est porté par le type, saisir le montant versé en positif' }
+);
+
+// Et surtout : la garde ne doit PAS s'appliquer aux ordres. La #22 est une
+// VENTE réelle à net négatif (3 centimes de brut contre 1,15 $ de frais). Une
+// garde de signe posée trop large la rendrait insaisissable.
+check(
+  'la vente #22, à net réellement négatif, reste saisissable',
+  clientErrors({ ...achat, transaction_type: 'SELL', net_cash_flow: '-1.12' }),
+  {}
+);
+check('un achat à net négatif reste saisissable', clientErrors(achat), {});
+check(
+  'et un dividende n est pas contraint non plus',
+  clientErrors({ ...retraitEur, transaction_type: 'DIVIDEND', ticker: 'EOG', net_cash_flow: '-1' }),
+  {}
+);
+
+// --- le refus du back reste lisible ----------------------------------------
+//
+// Corps 422 relevés contre le back de la PR #84 : les gardes vivent dans le
+// `model_validator`, donc `loc: ["body"]`, donc le rattachement se fait par le
+// nom du champ cité dans le message.
+
+console.log('\nRefus 422 du retrait — rattaché à sa case');
+
+const refusRetrait = {
+  response: {
+    data: {
+      detail: [
+        {
+          type: 'value_error',
+          loc: ['body'],
+          msg:
+            'Value error, WITHDRAWAL exige un net_cash_flow strictement positif ; ' +
+            'un versement n est pas un retrait négatif, et le sens est porté par le TYPE',
+        },
+      ],
+    },
+  },
+};
+check(
+  'le refus de signe du back atterrit sous net_cash_flow',
+  Object.keys(fieldErrors(refusRetrait)),
+  ['net_cash_flow']
+);
+check('et ne double pas le bandeau', globalError(refusRetrait), null);
+
+const refusOrdreSurRetrait = {
+  response: {
+    data: {
+      detail: [
+        {
+          loc: ['body'],
+          msg: 'Value error, WITHDRAWAL n a ni quantity ni unit_price : un retrait ne vend rien',
+        },
+      ],
+    },
+  },
+};
+check(
+  'le refus « ni quantity ni unit_price » marque les deux cases',
+  Object.keys(fieldErrors(refusOrdreSurRetrait)).sort(),
+  ['quantity', 'unit_price']
+);
 
 console.log(
   `\n${failures === 0 ? 'OK' : 'ÉCHEC'} — ${checks - failures}/${checks} vérifications passent\n`

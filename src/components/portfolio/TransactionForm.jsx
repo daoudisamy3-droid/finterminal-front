@@ -3,7 +3,15 @@ import { X } from 'lucide-react';
 import SymbolAutocomplete from './SymbolAutocomplete';
 import { TRANSACTION_TYPES as TYPE_LABELS } from './labels';
 import { useCreateTransaction, useUpdateTransaction } from '../../hooks/useTransactions';
-import { fieldErrors, globalError, suggestedNet } from '../../utils/transactionForm';
+import {
+  CASH_MOVEMENTS,
+  clientErrors,
+  fieldErrors,
+  globalError,
+  isCashMovement,
+  suggestedNet,
+  transactionPayload,
+} from '../../utils/transactionForm';
 
 const INPUT_CLASS =
   'w-full bg-bg border border-border rounded-btn px-2.5 py-1.5 text-sm ' +
@@ -58,8 +66,9 @@ function Field({ label, hint, children }) {
  * le bloc réservé aux ordres, alors que le modèle du back ne le restreint à
  * aucun type et que `_resolved_fields` l'écrit tel quel. Un dividende saisi à
  * l'écran sortait donc à `isin: null`, sans recours autre que la case Notes.
- * Le seul type qui n'en porte légitimement pas est `DEPOSIT` : son ticker est
- * la convention `CASH`, qui ne désigne aucun titre.
+ * Les seuls types qui n'en portent légitimement pas sont les deux MOUVEMENTS
+ * DE TRÉSORERIE, `DEPOSIT` et `WITHDRAWAL` : leur ticker est la convention
+ * `CASH`, qui ne désigne aucun titre — et que le back pose lui-même.
  *
  * L'édition ne perdait rien pour autant — l'état du formulaire est initialisé
  * depuis la ligne et le corps envoyé porte `isin` pour tout ce qui n'est pas
@@ -93,8 +102,28 @@ export default function TransactionForm({ initial, onDone }) {
   const errors = fieldErrors(mutation.error);
   const banner = globalError(mutation.error);
 
-  const isDeposit = form.transaction_type === 'DEPOSIT';
+  // Le masquage suit les MOUVEMENTS DE TRÉSORERIE, pas le seul versement.
+  // C'était `=== 'DEPOSIT'`, et c'était juste tant qu'il n'y avait qu'un type
+  // de cash : un retrait aurait autrement affiché titre, ISIN et entreprise,
+  // trois cases que le back ignore et dont deux (quantity, unit_price) le font
+  // répondre 422. Le retrait est le MIROIR du versement — mêmes champs, mêmes
+  // masquages, même garde de signe.
+  const isCash = isCashMovement(form.transaction_type);
+  const movement = CASH_MOVEMENTS[form.transaction_type] ?? null;
   const isTrade = form.transaction_type === 'BUY' || form.transaction_type === 'SELL';
+
+  // Les refus que le front prononce lui-même. Deux régimes d'affichage, et la
+  // distinction est délibérée :
+  //
+  // - le SIGNE se dit tout de suite. C'est la faute qu'un utilisateur commet en
+  //   toute logique — il retire de l'argent, il tape « -18.83 » — et la lui
+  //   dire pendant qu'elle est sous ses doigts vaut mieux qu'un 422 trois
+  //   secondes plus tard.
+  // - « obligatoire » attend la soumission. Le dire sur un formulaire encore
+  //   vierge reprocherait à l'utilisateur de ne pas avoir fini de saisir.
+  const [attempted, setAttempted] = useState(false);
+  const clientIssues = clientErrors(form);
+  const shown = attempted || form.net_cash_flow !== '' ? clientIssues : {};
 
   // Le préremplissage suit la quantité, le prix, les frais et le sens — et il
   // s'arrête net dès que l'utilisateur touche la case. Une suggestion qui
@@ -126,31 +155,20 @@ export default function TransactionForm({ initial, onDone }) {
   const set = (key) => (event) =>
     setForm((current) => ({ ...current, [key]: event.target.value }));
 
-  // Une case vide part en `null`, jamais en `0` ni en `""`. Le back distingue
-  // les deux : `0` est une valeur, `null` une absence — et un `""` sur un champ
-  // numérique sortirait en 422 pour une raison qui n'a rien à voir.
-  const num = (value) => (value === '' || value === null ? null : Number(value));
-  const str = (value) => (value === '' || value === null ? null : value);
-
+  // La construction du corps vit dans `transactionPayload` — sortie d'ici pour
+  // la même raison que la suggestion de net : la faute qu'on ne voit pas en
+  // ouvrant la page est un champ d'ordre qui FUITE sur un mouvement de
+  // trésorerie. `scripts/check-transaction-form.mjs` l'exige désormais, et
+  // exige aussi que le corps d'un retrait ait la même forme que celui d'un
+  // versement.
   function submit(event) {
     event.preventDefault();
-    const payload = {
-      date: form.date,
-      transaction_type: form.transaction_type,
-      currency: form.currency,
-      net_cash_flow: num(form.net_cash_flow),
-      notes: str(form.notes),
-      ...(isDeposit
-        ? {}
-        : {
-            ticker: form.ticker,
-            company: str(form.company),
-            isin: str(form.isin),
-            quantity: num(form.quantity),
-            unit_price: num(form.unit_price),
-            fees: num(form.fees) ?? 0,
-          }),
-    };
+    setAttempted(true);
+    // Un refus client ARRÊTE l'envoi. Laisser partir un montant négatif pour
+    // récupérer le 422 aurait été plus simple, et aurait appris la convention
+    // par un échec au lieu d'une phrase.
+    if (Object.keys(clientIssues).length > 0) return;
+    const payload = transactionPayload(form);
     mutation.mutate(editing ? { id: initial.id, ...payload } : payload, {
       onSuccess: () => onDone?.(),
     });
@@ -194,7 +212,7 @@ export default function TransactionForm({ initial, onDone }) {
           <input type="date" className={INPUT_CLASS} value={form.date} onChange={set('date')} />
         </Field>
 
-        <Field label="Devise">
+        <Field label="Devise" hint={shown.currency ?? errors.currency}>
           <select className={INPUT_CLASS} value={form.currency} onChange={set('currency')}>
             {CURRENCIES.map((c) => (
               <option key={c} value={c}>
@@ -204,7 +222,7 @@ export default function TransactionForm({ initial, onDone }) {
           </select>
         </Field>
 
-        {!isDeposit && (
+        {!isCash && (
           <Field label="Titre" hint={errors.ticker}>
             <SymbolAutocomplete
               value={form.ticker}
@@ -258,15 +276,20 @@ export default function TransactionForm({ initial, onDone }) {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Field
-          label={isTrade ? 'Montant net (relevé)' : isDeposit ? 'Montant versé' : 'Flux net'}
+          label={isTrade ? 'Montant net (relevé)' : (movement?.amountLabel ?? 'Flux net')}
           hint={
+            // Le refus client passe DEVANT celui du back : il décrit ce qui est
+            // dans la case maintenant, là où l'erreur du back décrit le dernier
+            // envoi. Après une correction, un message périmé est pire que pas
+            // de message.
+            shown.net_cash_flow ??
             errors.net_cash_flow ??
             (isTrade
               ? netEdited
                 ? 'Saisi à la main'
                 : 'Calcul indicatif — remplacer par le net du relevé'
-              : isDeposit
-                ? 'Strictement positif'
+              : isCash
+                ? 'Strictement positif — le sens est porté par le type'
                 : null)
           }
         >
@@ -300,7 +323,7 @@ export default function TransactionForm({ initial, onDone }) {
             dividendes de l'import (#11 RIO, #15 AIXA) portent leur ISIN
             quand les deux saisis à l'écran (#19 VOXR, #20 EOG) sortent à
             `null`. Le back, lui, n'a jamais restreint le champ par type. */}
-        {!isDeposit && (
+        {!isCash && (
           <Field label="ISIN" hint={errors.isin ?? 'Facultatif, clé vérifiée'}>
             <input
               className={INPUT_CLASS}
@@ -310,7 +333,7 @@ export default function TransactionForm({ initial, onDone }) {
             />
           </Field>
         )}
-        {!isDeposit && (
+        {!isCash && (
           <Field label="Entreprise">
             <input className={INPUT_CLASS} value={form.company} onChange={set('company')} />
           </Field>
