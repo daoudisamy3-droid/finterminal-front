@@ -44,6 +44,115 @@ export function suggestedNet(type, quantity, unitPrice, fees) {
   return String(Math.round(net * 100) / 100);
 }
 
+/**
+ * Les deux mouvements de TRÉSORERIE, et le vocabulaire de chacun.
+ *
+ * Le back leur impose exactement le même contrat (`CASH_MOVEMENTS` dans
+ * `app/routes/portfolio.py`) : `net_cash_flow` **strictement positif**, ni
+ * `quantity` ni `unit_price`, `ticker` facultatif — il pose `CASH` lui-même.
+ * **C'est le TYPE qui porte le sens, jamais le signe du montant** : 18,83 €
+ * retirés s'écrivent `+18.83`, et `WITHDRAWAL` dit qu'ils sortent.
+ *
+ * Le participe est la seule chose qui les distingue à l'écran, et il sert
+ * autant au libellé de la case qu'au message de refus. Le porter ici plutôt
+ * que dans le composant est ce qui rend les deux vérifiables : un message
+ * rattaché au mauvais champ ne se voit pas en ouvrant la page.
+ */
+export const CASH_MOVEMENTS = {
+  DEPOSIT: { participle: 'versé', amountLabel: 'Montant versé' },
+  WITHDRAWAL: { participle: 'retiré', amountLabel: 'Montant retiré' },
+};
+
+/** Le type est-il un mouvement de trésorerie plutôt qu'un ordre ? */
+export function isCashMovement(type) {
+  return Object.prototype.hasOwnProperty.call(CASH_MOVEMENTS, type);
+}
+
+// Une case vide part en `null`, jamais en `0` ni en `""`. Le back distingue les
+// deux : `0` est une valeur, `null` une absence — et un `""` sur un champ
+// numérique sortirait en 422 pour une raison qui n'a rien à voir.
+const num = (value) =>
+  value === '' || value === null || value === undefined ? null : Number(value);
+const str = (value) =>
+  value === '' || value === null || value === undefined ? null : value;
+
+/**
+ * Le corps envoyé au back, depuis l'état du formulaire.
+ *
+ * Sorti du composant pour qu'il soit vérifiable : la faute qu'on ne voit pas en
+ * ouvrant la page est un champ d'ordre qui FUITE sur un mouvement de
+ * trésorerie. `quantity` ou `unit_price` sur un retrait, c'est un 422 ; un
+ * `ticker: ""` là où le back attend l'absence de la clé pour poser `CASH`, ce
+ * serait un ticker vide enregistré.
+ *
+ * Les cinq clés communes partent toujours. Les six clés d'ordre ne partent que
+ * sur un ordre — et le retrait a donc **exactement la même forme de corps que
+ * le versement**, ce qui est la définition opérationnelle du miroir.
+ */
+export function transactionPayload(form) {
+  const base = {
+    date: form.date,
+    transaction_type: form.transaction_type,
+    currency: form.currency,
+    net_cash_flow: num(form.net_cash_flow),
+    notes: str(form.notes),
+  };
+  if (isCashMovement(form.transaction_type)) return base;
+  return {
+    ...base,
+    ticker: form.ticker,
+    company: str(form.company),
+    isin: str(form.isin),
+    quantity: num(form.quantity),
+    unit_price: num(form.unit_price),
+    fees: num(form.fees) ?? 0,
+  };
+}
+
+/**
+ * Les refus que le front peut prononcer SANS demander au back.
+ *
+ * Il n'y en avait aucun : tout partait, et le 422 revenait. Pour la plupart des
+ * gardes c'est le bon choix — le back est la seule autorité, et dupliquer ses
+ * onze contrôles ici les ferait diverger au premier changement.
+ *
+ * **La règle de signe est l'exception, et pour une raison d'usage, pas de
+ * performance.** Un utilisateur qui retire de l'argent tape « -18.83 » : le
+ * signe est ce qu'il croit devoir saisir. Lui renvoyer un 422 après
+ * l'aller-retour lui apprend la convention par un refus ; la lui dire dans la
+ * case, au moment où il tape, la lui apprend par une phrase. Le message est
+ * donc le même que celui du back, à la personne près.
+ *
+ * **La garde ne vise QUE les mouvements de trésorerie.** La poser sur les
+ * ordres rendrait la transaction #22 insaisissable — une vente réelle à net
+ * négatif, 3 centimes de brut contre 1,15 $ de frais. C'est le même
+ * raisonnement que côté back, où aucune contrainte de signe n'existe sur les
+ * ventes.
+ */
+export function clientErrors(form) {
+  const movement = CASH_MOVEMENTS[form?.transaction_type];
+  if (!movement) return {};
+
+  const out = {};
+  if (!form.currency) out.currency = 'la devise est obligatoire';
+
+  const raw = form.net_cash_flow;
+  if (raw === '' || raw === null || raw === undefined) {
+    out.net_cash_flow = `le montant ${movement.participle} est obligatoire`;
+    return out;
+  }
+
+  const amount = Number(raw);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    // Le zéro est dedans, et volontairement : un mouvement de zéro ne déplace
+    // rien, c'est une ligne sans effet qu'on ira chercher longtemps. Le back
+    // refuse le `<= 0` exactement pareil.
+    out.net_cash_flow =
+      `le sens est porté par le type, saisir le montant ${movement.participle} en positif`;
+  }
+  return out;
+}
+
 // Champs du corps que le back peut nommer dans un message d'erreur. Sert à
 // rattacher à sa case un refus que pydantic situe sur le CORPS ENTIER.
 export const BODY_FIELDS = [

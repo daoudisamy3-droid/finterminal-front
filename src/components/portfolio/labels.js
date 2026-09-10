@@ -175,13 +175,25 @@ export function seriesUnavailableReasonLabel(reason) {
 
 // `transaction_type` : le vocabulaire fermé du back (`TRANSACTION_TYPES`).
 // Une clé inconnue rend `null` — l'écran affiche « — » plutôt qu'un
-// identifiant machine, et un quatrième type ajouté au back sans passer ici se
-// remarque tout de suite.
+// identifiant machine, et un type ajouté au back sans passer ici se remarque
+// tout de suite. C'est exactement ce qui vient de se produire : `WITHDRAWAL`
+// est arrivé côté back (PR #84) et la table rendait le tiret, indiscernable
+// d'une absence de valeur.
+//
+// **L'ORDRE DES CLÉS EST L'ORDRE DU MENU.** `TransactionForm` construit son
+// `<select>` par `Object.entries` de cette table : le retrait se place donc
+// après le versement, à côté du mouvement dont il est le miroir, et non en
+// tête où il serait le premier choix offert.
+//
+// La conversion de devise n'y est PAS, et c'est volontaire : le back ne la
+// sert pas encore. Un type deviné ici offrirait à la saisie une valeur que le
+// back refuserait en 422.
 export const TRANSACTION_TYPES = {
   BUY: 'Achat',
   SELL: 'Vente',
   DIVIDEND: 'Dividende',
   DEPOSIT: 'Versement',
+  WITHDRAWAL: 'Retrait',
 };
 
 export function transactionTypeLabel(type) {
