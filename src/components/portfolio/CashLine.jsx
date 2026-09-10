@@ -9,9 +9,17 @@ const isMissing = (value) =>
  * Les liquidités — une absence NOMMÉE, jamais un zéro.
  *
  * `cash_eur` est servi `null` par le back tant que des mouvements réels ne sont
- * pas représentables : les retraits (le type `DEPOSIT` exige un flux positif)
- * et les conversions de devise internes au courtier. `cash_unavailable_reason`
- * dit lequel.
+ * pas représentables : les retraits et les conversions de devise internes au
+ * courtier. `cash_unavailable_reason` dit lequel.
+ *
+ * La raison du premier a CHANGÉ sans que l'écran bouge, et le commentaire le
+ * disait encore de travers. Le type `WITHDRAWAL` existe désormais (back PR
+ * #84) : un retrait se saisit, et cet écran offre la case. Ce qui manque n'est
+ * plus le type mais la SOUSTRACTION — `compute_cash` enregistre le retrait
+ * sans le consommer, parce que le soustraire éloignerait le solde de la
+ * réalité tant que la conversion de devise manque (mesuré : −9,18 € → −61,71 €
+ * contre +99,25 € réels). `WITHDRAWAL` reste donc dans
+ * `unrepresentable_movements`, et cet écran continue à le nommer.
  *
  * **Afficher « 0,00 € » serait le pire rendu possible.** Le compte n'est pas
  * vide — il contient 115,91 USD, soit 99,25 € mesurés au 2026-08-22 — et le
