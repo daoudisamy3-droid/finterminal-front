@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Plus, Star, Trash2, ArrowDown, ArrowUp } from 'lucide-react';
 import { DataUnavailable, EmptyState, LoadingSkeleton, SectionHeader } from '../ui';
 import SymbolAutocomplete from './SymbolAutocomplete';
+import WatchlistChart from './WatchlistChart';
 import {
   addErrorMessage,
   useAddToWatchlist,
@@ -145,6 +146,12 @@ export default function WatchlistSection() {
   return (
     <div className="space-y-4">
       <SectionHeader title="Watchlist" />
+
+      {/* --- La comparaison, AU-DESSUS de la recherche ---------------------
+          Son hook est INDÉPENDANT de celui du tableau : sa lenteur, son échec
+          et son absence sont confinés à sa carte. Le tableau en dessous ne
+          l'attend jamais. */}
+      <WatchlistChart />
 
       {/* --- Recherche et ajout ------------------------------------------- */}
       <div className="bg-bg-card border border-border rounded-card p-4 space-y-2">
