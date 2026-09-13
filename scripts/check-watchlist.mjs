@@ -298,7 +298,13 @@ check('et ne prétend à aucun plafond', absent.maxSymbols, null);
 
 console.log('\nColonnes et tri déclarés');
 
-check('sept colonnes, dont l’identité', WATCHLIST_COLUMNS.length, 7);
+check('huit colonnes, dont l’identité et le secteur', WATCHLIST_COLUMNS.length, 8);
+// La fixture du 2026-09-13 est une forme **v1** : elle ne portait pas encore le
+// champ `sector`. La ligne le rend donc `null`, et la cellule écrit « non
+// classé » — le rendu est le bon, mais le CAS mesuré d'un `sector: null` servi
+// par une forme v2 vit dans `check:sector`, sur le payload du 2026-09-14.
+check('la forme v1 ne sert aucun secteur', PAYLOAD.items[0].sector, undefined);
+check('la ligne le rend null plutôt qu’absent', bySymbol.EOG.sector, null);
 check(
   'chaque colonne de donnée existe sur la ligne',
   WATCHLIST_COLUMNS.filter((c) => c.key !== 'symbol').every(

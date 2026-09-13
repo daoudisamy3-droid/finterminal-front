@@ -13,6 +13,7 @@ import RiskSection from '../components/portfolio/RiskSection';
 import PerformanceHeader from '../components/portfolio/PerformanceHeader';
 import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
 import CashCard from '../components/portfolio/CashCard';
+import SectorExposureCard from '../components/portfolio/SectorExposureCard';
 import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
 import PortfolioTabs from '../components/portfolio/PortfolioTabs';
@@ -450,6 +451,19 @@ function PortfolioContent({ data }) {
           />
         </div>
       </div>
+
+      {/* EXPOSITION SECTORIELLE — un bloc de `totals`, au rang des totaux.
+
+          `currency_exposure` et `concentration` sont servis par le même
+          `totals` et ne sont affichés NULLE PART sur cette page : il n'existe
+          donc pas de « rang de l'exposition par devise » auquel s'aligner. La
+          carte prend le rang que son payload lui donne — juste après les cartes
+          de totaux et le détail du P&L, avant les lignes qu'elle répartit.
+
+          AUCUN appel réseau : le bloc voyage dans le payload de `/summary` déjà
+          chargé par la page. Rien à attendre, donc rien à retarder — et une
+          forme antérieure à v11 n'y produit qu'une phrase. */}
+      <SectorExposureCard totals={totals} />
 
       {/* POSITIONS OUVERTES */}
       <div>
