@@ -15,9 +15,11 @@ import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
 import CashCard from '../components/portfolio/CashCard';
 import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
+import PortfolioTabs from '../components/portfolio/PortfolioTabs';
+import WatchlistSection from '../components/portfolio/WatchlistSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Star, Wallet } from 'lucide-react';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -62,8 +64,16 @@ function PriceStamp({ row }) {
   );
 }
 
+// Les deux onglets de la page. L'ordre est celui de la lecture : on vient ici
+// pour son portefeuille, la watchlist est ce qu'on consulte ensuite.
+const PORTFOLIO_TABS = [
+  { id: 'portefeuille', label: 'Portefeuille', icon: Wallet },
+  { id: 'watchlist', label: 'Watchlist', icon: Star },
+];
+
 export default function PortfolioPage() {
   const { data, isLoading, isError } = usePortfolioSummary();
+  const [tab, setTab] = useState('portefeuille');
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex">
@@ -71,7 +81,22 @@ export default function PortfolioPage() {
       <div className="flex-1 flex flex-col min-w-0">
         <TopBar />
         <main className="flex-1 overflow-y-auto p-6">
-          {isLoading ? (
+          <div className="mb-4">
+            <PortfolioTabs
+              tabs={PORTFOLIO_TABS}
+              active={tab}
+              onChange={setTab}
+            />
+          </div>
+
+          {/* La watchlist est HORS de la garde de `/summary`, à dessein : elle
+              a son propre hook et son propre endpoint. Une panne de la
+              valorisation ne doit pas emporter une liste qui n'en dépend pas —
+              c'est la même règle que `RiskSection`, qui porte déjà ses propres
+              états. */}
+          {tab === 'watchlist' ? (
+            <WatchlistSection />
+          ) : isLoading ? (
             <PortfolioSkeleton />
           ) : isError || !data ? (
             <DataUnavailable reason="Impossible de charger le portefeuille" />
