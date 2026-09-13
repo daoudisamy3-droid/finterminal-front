@@ -14,6 +14,13 @@ import {
   sortRows,
   truncationNotice,
 } from '../../utils/watchlist';
+import { useWatchlistMetrics } from '../../hooks/useWatchlistMetrics';
+import {
+  PAID_COLUMNS,
+  mergeMetrics,
+  metricsNotice,
+  metricsView,
+} from '../../utils/watchlistMetrics';
 import {
   priceSeriesLabel,
   watchlistUnavailableReasonLabel,
@@ -49,8 +56,40 @@ function Cell({ cell, colorize = false }) {
   );
 }
 
+/**
+ * Une cellule PAYANTE. Trois états, pas deux.
+ *
+ * `pending` n'est pas `missing` : la colonne arrive, elle n'est pas absente.
+ * Le bloc de chargement a une largeur FIXE — sans elle, la colonne se
+ * réduirait au tiret puis s'élargirait à la valeur, et toute la ligne
+ * sauterait sous les yeux du lecteur.
+ */
+function PaidCell({ cell }) {
+  if (cell.state === 'pending') {
+    return (
+      <span
+        className="inline-block w-12 h-3 rounded bg-bg-hover animate-pulse align-middle"
+        title="chargement en cours"
+        aria-label="chargement en cours"
+      />
+    );
+  }
+  if (!cell.available) {
+    return (
+      <span className="text-text-tertiary cursor-help" title={cell.why}>
+        {cell.display}
+      </span>
+    );
+  }
+  return <span>{cell.display}</span>;
+}
+
 export default function WatchlistSection() {
   const { data: view, isLoading, isError } = useWatchlist();
+  // Hook INDÉPENDANT : ni sa lenteur, ni son échec, ni son absence ne peuvent
+  // atteindre le tableau. Il n'est jamais attendu — aucune de ses trois
+  // valeurs de retour n'entre dans une garde de rendu.
+  const paid = useWatchlistMetrics();
   const add = useAddToWatchlist();
   const remove = useRemoveFromWatchlist();
 
@@ -59,10 +98,23 @@ export default function WatchlistSection() {
   const [confirming, setConfirming] = useState(null);
   const [sort, setSort] = useState({ key: 'change1y', direction: 'desc' });
 
-  const rows = useMemo(
-    () => (view ? sortRows(view.rows, sort.key, sort.direction) : []),
-    [view, sort]
+  const metrics = useMemo(
+    () =>
+      metricsView(paid.data, { isLoading: paid.isLoading, isError: paid.isError }),
+    [paid.data, paid.isLoading, paid.isError]
   );
+
+  // FUSION D'ABORD, TRI ENSUITE. L'inverse trierait les lignes gratuites puis
+  // y collerait des métriques : le tri sur une colonne payante n'aurait alors
+  // rien à trier. Et la fusion ne réordonne jamais — c'est `sortRows` qui
+  // ordonne, sur la liste enrichie.
+  const rows = useMemo(() => {
+    if (!view) return [];
+    const merged = mergeMetrics(view.rows, metrics.bySymbol, {
+      loaded: metrics.state === 'ready',
+    });
+    return sortRows(merged, sort.key, sort.direction);
+  }, [view, metrics, sort]);
 
   function submit(symbol) {
     const cleaned = (symbol ?? '').trim().toUpperCase();
@@ -158,7 +210,7 @@ export default function WatchlistSection() {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-border">
-                  {WATCHLIST_COLUMNS.map((col) => (
+                  {[...WATCHLIST_COLUMNS, ...PAID_COLUMNS].map((col) => (
                     <th
                       key={col.key}
                       className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 ${
@@ -243,6 +295,17 @@ export default function WatchlistSection() {
                         <Cell cell={row.position52w} />
                       </td>
 
+                      {/* --- Les trois colonnes PAYANTES, en second temps --- */}
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <PaidCell cell={row.peRatio} />
+                      </td>
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <PaidCell cell={row.dividendYield} />
+                      </td>
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <PaidCell cell={row.volatility} />
+                      </td>
+
                       <td className="py-1.5 px-2 text-right">
                         {confirming === row.symbol ? (
                           <span className="inline-flex items-center gap-1">
@@ -294,9 +357,24 @@ export default function WatchlistSection() {
           {priceSeriesLabel(view.priceSeries)
             ? ` · ${priceSeriesLabel(view.priceSeries)}`
             : ''}
-          . Les variations sont des rendements de prix, hors dividendes. Aucune
-          devise n’est servie : les clôtures sont des nombres nus, à lire avec
-          la place de cotation.
+          . Les variations sont des rendements de prix, hors dividendes.
+        </p>
+      )}
+
+      {/* --- Ce que valent les trois colonnes payantes ------------------- */}
+      {!view.isEmpty && metricsNotice(metrics) && (
+        <p className="text-xxs text-text-tertiary leading-relaxed">
+          {metricsNotice(metrics)}
+        </p>
+      )}
+
+      {/* Un échec des colonnes payantes tient en UNE PHRASE, sous le tableau.
+          Il ne prend ni la place du tableau, ni un état d'erreur de page : les
+          six colonnes gratuites sont là et restent lisibles. */}
+      {!view.isEmpty && metrics.state === 'failed' && (
+        <p className="text-xxs text-text-tertiary">
+          PER, rendement et volatilité n’ont pas pu être chargés. Le reste du
+          tableau est à jour.
         </p>
       )}
     </div>

@@ -12,6 +12,7 @@
     "check:fees": "node scripts/check-fees.mjs",
     "check:cash": "node scripts/check-cash-card.mjs",
     "check:watchlist": "node scripts/check-watchlist.mjs",
+    "check:watchlist-metrics": "node scripts/check-watchlist-metrics.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {
