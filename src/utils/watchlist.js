@@ -119,6 +119,14 @@ export function watchlistRow(item) {
     addedAt: item.added_at ?? null,
     notes: item.notes ?? null,
 
+    // Le SECTEUR, servi par ligne depuis la forme v2 — et jamais agrégé par le
+    // back, exprès (cf. `sector.js`). `null` est un titre NON CLASSÉ, pas un
+    // titre inconnu : `6525.T` est `in_universe: true` et personne ne l'a
+    // classé. Il ne devient donc ni une cellule vide, ni un « — » qu'on
+    // confondrait avec une donnée indisponible — les deux mentiraient sur un
+    // champ dont la valeur n'est pas manquante, c'est le CLASSEMENT qui manque.
+    sector: item.sector ?? null,
+
     // La raison servie par le back, telle quelle — traduite par `labels.js`.
     unavailableReason: item.unavailable_reason ?? null,
     coverage,
@@ -190,6 +198,11 @@ function band(item, why) {
 /** Les colonnes, dans l'ordre. `sortKey` absent = colonne non triable. */
 export const WATCHLIST_COLUMNS = [
   { key: 'symbol', label: 'Titre', align: 'left' },
+  // Le secteur suit l'IDENTITÉ et précède les nombres : il dit quelle ligne est
+  // dans quelle part du graphe de composition, ce qui est une question
+  // d'identité, pas une mesure. Non triable — c'est le décompte au-dessus qui
+  // regroupe, et `sortRows` compare des nombres.
+  { key: 'sector', label: 'Secteur', align: 'left' },
   { key: 'lastClose', label: 'Clôture', align: 'right', sortKey: 'lastClose' },
   { key: 'change1d', label: 'Jour', align: 'right', sortKey: 'change1d' },
   { key: 'change1mo', label: '1 mois', align: 'right', sortKey: 'change1mo' },
@@ -260,6 +273,7 @@ export function watchlistView(payload) {
       hiddenCount: 0,
       maxSymbols: null,
       priceSeries: null,
+      sectorClassification: null,
       note: null,
       lastCloseDate: null,
     };
@@ -280,6 +294,10 @@ export function watchlistView(payload) {
     hiddenCount,
     maxSymbols: payload.max_symbols ?? null,
     priceSeries: payload.price_series ?? null,
+    // Le bloc qui DATE la classification. Il ne porte aucun compte — le back
+    // n'agrège rien ici — juste la taxonomie, la source et l'âge de
+    // l'instantané, les trois choses qu'une ligne ne peut pas dire seule.
+    sectorClassification: payload.sector_classification ?? null,
     note: payload.note ?? null,
     // La clôture la plus récente de l'écran : c'est elle qui date la page.
     lastCloseDate: mostRecentCloseDate(items),

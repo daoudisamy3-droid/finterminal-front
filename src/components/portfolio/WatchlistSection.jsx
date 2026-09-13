@@ -3,6 +3,7 @@ import { Plus, Star, Trash2, ArrowDown, ArrowUp } from 'lucide-react';
 import { DataUnavailable, EmptyState, LoadingSkeleton, SectionHeader } from '../ui';
 import SymbolAutocomplete from './SymbolAutocomplete';
 import WatchlistChart from './WatchlistChart';
+import WatchlistComposition from './WatchlistComposition';
 import {
   addErrorMessage,
   useAddToWatchlist,
@@ -24,6 +25,7 @@ import {
 } from '../../utils/watchlistMetrics';
 import {
   priceSeriesLabel,
+  sectorLabel,
   watchlistUnavailableReasonLabel,
 } from './labels';
 
@@ -153,6 +155,18 @@ export default function WatchlistSection() {
           l'attend jamais. */}
       <WatchlistChart />
 
+      {/* --- La COMPOSITION sectorielle, sous la comparaison ---------------
+          Elle ne fait AUCUN appel : elle compte les lignes de la vue déjà
+          chargée pour le tableau. Ni sa présence ni son absence ne peuvent donc
+          retarder le tableau ou le graphe comparatif, et elle ne lance jamais —
+          une watchlist vide ne rend rien du tout ici, l'`EmptyState` plus bas
+          le dit déjà.
+
+          Les lignes comptées sont celles du PAYLOAD (`view.rows`), avant tri et
+          avant fusion des colonnes payantes : un décompte ne doit dépendre ni de
+          l'ordre d'affichage ni de l'arrivée d'un second endpoint. */}
+      <WatchlistComposition view={view} />
+
       {/* --- Recherche et ajout ------------------------------------------- */}
       <div className="bg-bg-card border border-border rounded-card p-4 space-y-2">
         <div className="flex items-start gap-2">
@@ -272,6 +286,29 @@ export default function WatchlistSection() {
                           <p className="text-xxs text-text-tertiary mt-0.5">
                             {INDISPONIBLE_LABEL} — {reason}
                           </p>
+                        )}
+                      </td>
+
+                      {/* LE SECTEUR — un titre non classé affiche « non
+                          classé », jamais une case vide et jamais « — ». Le
+                          tiret est réservé aux données INDISPONIBLES sur cet
+                          écran, et il porte toujours une raison ; ici la donnée
+                          est parfaitement connue, c'est le CLASSEMENT qui
+                          manque. Teinte tertiaire et italique pour que la
+                          colonne se lise d'un coup d'œil sans confondre les deux
+                          états. */}
+                      <td className="py-1.5 px-3 text-left whitespace-nowrap">
+                        {row.sector ? (
+                          <span className="text-xs text-text-secondary">
+                            {sectorLabel(row.sector)}
+                          </span>
+                        ) : (
+                          <span
+                            className="text-xs text-text-tertiary italic"
+                            title="titre présent dans l’univers, mais qu’aucune classification sectorielle ne couvre"
+                          >
+                            {sectorLabel(null)}
+                          </span>
                         )}
                       </td>
 

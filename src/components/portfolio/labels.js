@@ -242,3 +242,76 @@ export function watchlistUnavailableReasonLabel(reason) {
 // et en ajouter une seconde table ferait deux vérités pour une seule clé. La
 // conséquence — des rendements de PRIX, pas des rendements totaux — est portée
 // par la `note` que le back sert avec le payload, et que l'écran affiche.
+
+// ---------------------------------------------------------------------------
+// LE SECTEUR — les onze valeurs de GICS niveau 1, et la part NON CLASSÉE
+// ---------------------------------------------------------------------------
+//
+// La taxonomie est SERVIE par les deux payloads (`gics_sector_level_1`), jamais
+// devinée, et elle est FERMÉE : onze secteurs, tous mesurés présents dans
+// l'univers du back. Cette table les couvre donc en entier.
+//
+// `null` n'est pas une douzième valeur : c'est un titre NON CLASSÉ. Il porte son
+// propre libellé, en minuscules, pour qu'il ne se lise pas comme un nom de
+// secteur dans une légende.
+export const SECTOR_LABELS = {
+  Energy: 'Énergie',
+  Materials: 'Matériaux',
+  Industrials: 'Industrie',
+  'Consumer Discretionary': 'Consommation discrétionnaire',
+  'Consumer Staples': 'Consommation de base',
+  'Health Care': 'Santé',
+  Financials: 'Finance',
+  'Information Technology': 'Technologies de l’information',
+  'Communication Services': 'Services de communication',
+  Utilities: 'Services aux collectivités',
+  'Real Estate': 'Immobilier',
+};
+
+// Le mot de la part non classée, et il est le MÊME partout : dans la colonne du
+// tableau, dans la légende du portefeuille et dans celle de la watchlist. Deux
+// formulations pour un seul état feraient douter qu'il s'agit du même.
+export const UNCLASSIFIED_LABEL = 'non classé';
+
+/**
+ * Le libellé d'un secteur. `null` rend « non classé » — jamais une chaîne vide,
+ * jamais « — » : un tiret dans une légende se confond avec une donnée
+ * indisponible, alors qu'ici la donnée est parfaitement connue et c'est le
+ * CLASSEMENT qui manque.
+ *
+ * Un nom hors table est rendu TEL QUEL, et c'est la seule table de ce fichier
+ * qui le fait. La règle du dépôt — une clé inconnue n'affiche rien — protège
+ * contre l'affichage d'un identifiant machine (`BREADTH_UP`, `no_price_series`) ;
+ * ici la clé est déjà un nom lisible, et l'escamoter retirerait une tranche d'un
+ * total qui doit sommer à 100 %. Un secteur inattendu doit se VOIR, pas
+ * disparaître.
+ */
+export function sectorLabel(sector) {
+  if (!sector) return UNCLASSIFIED_LABEL;
+  return SECTOR_LABELS[sector] ?? sector;
+}
+
+// Le nom de la taxonomie est servi par les deux payloads. Il ne s'affiche pas
+// brut : `gics_sector_level_1` est un identifiant machine, et c'est exactement
+// ce que ces tables existent pour arrêter. Clé inconnue → `null`, et la phrase
+// de provenance se tait plutôt que de le laisser filer.
+export const SECTOR_TAXONOMIES = {
+  gics_sector_level_1: 'GICS niveau 1',
+};
+
+export function taxonomyLabel(taxonomy) {
+  if (!taxonomy) return null;
+  return SECTOR_TAXONOMIES[taxonomy] ?? null;
+}
+
+// D'où sort le secteur. Même règle : `universe` est le nom d'une table côté
+// back, pas un mot d'écran. Clé inconnue → `null`, et la phrase de provenance
+// nomme alors la taxonomie sans prétendre à une source.
+export const SECTOR_SOURCES = {
+  universe: 'univers',
+};
+
+export function sectorSourceLabel(source) {
+  if (!source) return null;
+  return SECTOR_SOURCES[source] ?? null;
+}

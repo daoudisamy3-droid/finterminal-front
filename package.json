@@ -14,6 +14,7 @@
     "check:watchlist": "node scripts/check-watchlist.mjs",
     "check:watchlist-metrics": "node scripts/check-watchlist-metrics.mjs",
     "check:watchlist-chart": "node scripts/check-watchlist-chart.mjs",
+    "check:sector": "node scripts/check-sector.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {
