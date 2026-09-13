@@ -332,3 +332,19 @@ export async function fetchWatchlistMetrics() {
   const { data } = await apiClient.get('/api/v1/portfolio/watchlist/metrics');
   return data;
 }
+
+// La courbe comparative : les titres suivis et le S&P 500, en base 100 sur un
+// an, forme DENSE — les dates une fois, puis un tableau aligné par série.
+//
+// Troisième appel de la famille, et troisième cadence : les six colonnes sont
+// des clôtures (1 h), les trois colonnes payantes bougent avec le prix (60 s),
+// et cette série d'un an change une fois par séance. Mesuré côté back : 0,13 s
+// pour 13,4 Ko sur trois titres, parce que les séries des titres sont déjà
+// celles du tableau — seul l'indice est un appel propre au graphe.
+//
+// Aucune interception : le back rend 200 avec `series: []` sur une watchlist
+// vide, et ne produit aucun marqueur à traduire.
+export async function fetchWatchlistChart() {
+  const { data } = await apiClient.get('/api/v1/portfolio/watchlist/chart');
+  return data;
+}
