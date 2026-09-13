@@ -12,7 +12,7 @@ import {
 import RiskSection from '../components/portfolio/RiskSection';
 import PerformanceHeader from '../components/portfolio/PerformanceHeader';
 import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
-import CashLine from '../components/portfolio/CashLine';
+import CashCard from '../components/portfolio/CashCard';
 import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
@@ -336,8 +336,15 @@ function PortfolioContent({ data }) {
         )}
       </div>
 
-      {/* BLOC RÉSUMÉ GLOBAL */}
-      <div className="grid grid-cols-4 gap-4">
+      {/* BLOC RÉSUMÉ GLOBAL
+
+          QUATRE cartes KPI sur la première ligne, et « Détail du P&L » sur la
+          seconde. La rangée en portait trois plus le détail ; les liquidités
+          sont un TOTAL au même titre que la valeur ou l'investi, donc elles
+          prennent la quatrième place et le détail descend. C'est lui qui y
+          gagne : quatre `MetricRow` sur un quart de largeur étaient serrés,
+          ils tiennent sur une demie. */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <KPICard
           label="Valeur actuelle"
           value={formatCurrency(totals?.current_value_eur, 'EUR')}
@@ -356,7 +363,32 @@ function PortfolioContent({ data }) {
           }
           footer={<TrendBadge value={totals?.total_pnl_pct} />}
         />
-        <div className="bg-bg-card border border-border rounded-card p-4">
+        {/* LES TROIS CHAMPS CASH VIVENT DANS `totals`, PAS À LA RACINE —
+            `fx_as_of`, lui, EST à la racine. Confondre les deux est un défaut
+            RÉEL, mesuré le 2026-08-23 : lus à la racine, les trois arrivent en
+            `undefined`, la carte prend sa branche « absente » sans raison ni
+            diagnostic, et affiche une absence qui n'est plus nommée — ce que
+            cette carte existe précisément pour éviter. Rien ne lève : trois
+            `undefined` traversent en silence. `check:series` et `check:cash`
+            échouent tous deux si on les relit au mauvais endroit.
+
+            ET LE TAUX APPARAÎT DEUX FOIS SUR CETTE PAGE, sciemment. L'en-tête
+            annonce `1 € = 1,1601 $` avec sa source et son âge : c'est le taux
+            auquel les POSITIONS sont valorisées. La carte annonce
+            `1 $ = 0,8620 €`, qui est `cash_diagnostics.spot_usd_to_eur` : le
+            taux avec lequel le back a converti la poche dollar pour produire
+            CE chiffre-là. Même nombre inversé, deux questions — et sans lui,
+            `cash_eur` n'est pas recoupable. La SOURCE, elle, n'est nommée
+            qu'une fois, en en-tête : la répéter ici serait la redite
+            gratuite. */}
+        <CashCard
+          cashEur={totals?.cash_eur}
+          unavailableReason={totals?.cash_unavailable_reason}
+          diagnostics={totals?.cash_diagnostics}
+          fxAsOf={fx_as_of}
+        />
+
+        <div className="bg-bg-card border border-border rounded-card p-4 md:col-span-2">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
             Détail du P&L
           </div>
@@ -393,23 +425,6 @@ function PortfolioContent({ data }) {
           />
         </div>
       </div>
-
-      {/* LIQUIDITÉS — sous les totaux, parce que ce n'est pas un total : la
-          valeur des titres au-dessus n'inclut pas le cash, et le back ne sait
-          pas encore le calculer. Une absence NOMMÉE plutôt qu'un zéro.
-
-          LES TROIS CHAMPS VIVENT DANS `totals`, PAS À LA RACINE. Lus à la
-          racine ils valent `undefined`, `CashLine` prend sa branche « absente »
-          sans raison ni diagnostic, et la ligne affiche « non représentable »
-          tout court — c'est-à-dire une absence qui n'est plus nommée, ce que
-          cette ligne existe précisément pour éviter. Rien ne lève : trois
-          `undefined` traversent en silence. Un cas de `check:series` échoue
-          désormais si on les relit à la racine. */}
-      <CashLine
-        cashEur={totals?.cash_eur}
-        unavailableReason={totals?.cash_unavailable_reason}
-        diagnostics={totals?.cash_diagnostics}
-      />
 
       {/* POSITIONS OUVERTES */}
       <div>

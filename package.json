@@ -10,6 +10,7 @@
     "check:transaction": "node scripts/check-transaction-form.mjs",
     "check:risk": "node scripts/check-risk-currency.mjs",
     "check:fees": "node scripts/check-fees.mjs",
+    "check:cash": "node scripts/check-cash-card.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {

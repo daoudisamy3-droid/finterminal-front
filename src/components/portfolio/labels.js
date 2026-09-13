@@ -73,13 +73,31 @@ export function priceSourceLabel(source) {
   return PRICE_SOURCES[source] ?? null;
 }
 
-// `cash_unavailable_reason` de `/portfolio/summary`. Le solde de liquidités est
-// servi `null` — pas 0, pas absent — tant que des mouvements réels ne sont pas
-// représentables. La raison est ce qui fait la différence entre « ce compte est
-// vide » et « ce compte n'est pas calculable » : mesuré, le calcul donne
-// -9,18 € contre 99,25 € réellement détenus.
+// `cash_unavailable_reason` de `/portfolio/summary`. La raison est ce qui fait
+// la différence entre « ce compte est vide » et « ce compte n'est pas
+// calculable » — deux phrases que `0,00 €` confondrait.
+//
+// **LA TABLE A CHANGÉ DE CONTENU AVEC LE BACK v10.** Elle ne portait qu'une
+// clé, `unrepresentable_movements`, et le back a SUPPRIMÉ cette raison en même
+// temps que sa garde : tous les mouvements réels sont désormais représentables,
+// et le solde est servi. Les trois raisons qui restent ne DÉCLARENT plus un
+// manque de modèle, elles MESURENT — c'est ce qui les rend traduisibles en une
+// phrase qui dit quoi faire.
+//
+// Une clé inconnue rend `null`, et l'écran n'affiche alors aucune raison : une
+// raison absente se remarque, un identifiant machine affiché tel quel ne se
+// corrige jamais.
 export const CASH_UNAVAILABLE_REASONS = {
-  unrepresentable_movements: 'mouvements non représentables par le modèle',
+  // Une poche en devise est non nulle et le taux du jour manque. Le solde n'est
+  // pas amputé de cette poche : il n'est pas servi du tout.
+  fx_unknown: 'taux de change indisponible',
+  // Aucun versement : rien qui ressemble à un compte alimenté. La raison la
+  // plus ancienne du module, conservée — elle redevient la bonne sur un
+  // portefeuille neuf.
+  no_deposit_recorded: 'aucun versement enregistré',
+  // On ne dépense pas des liquidités qu'on n'a pas : un solde négatif PROUVE
+  // qu'un mouvement manque à la saisie, sans jamais prouver l'inverse.
+  negative_computed_balance: 'solde négatif : un mouvement manque',
 };
 
 export function cashUnavailableReasonLabel(reason) {
@@ -87,17 +105,13 @@ export function cashUnavailableReasonLabel(reason) {
   return CASH_UNAVAILABLE_REASONS[reason] ?? null;
 }
 
-// `cash_diagnostics.unrepresentable_movements` : les types de mouvement que le
-// back ne sait pas encore représenter, et qui rendent le solde incalculable.
-export const UNREPRESENTABLE_MOVEMENTS = {
-  WITHDRAWAL: 'retraits',
-  CURRENCY_CONVERSION: 'conversions de devise internes au courtier',
-};
-
-export function unrepresentableMovementLabel(kind) {
-  if (!kind) return null;
-  return UNREPRESENTABLE_MOVEMENTS[kind] ?? null;
-}
+// `UNREPRESENTABLE_MOVEMENTS` et `unrepresentableMovementLabel` ont été
+// SUPPRIMÉS ici, parce que le champ qu'ils traduisaient a disparu du payload.
+// Le back a retiré `cash_diagnostics.unrepresentable_movements` avec sa garde
+// (PR back #86) : les conversions de devise se font sur le compte personnel du
+// détenteur, hors du compte de courtage, donc une conversion s'y lit comme une
+// paire retrait/versement de types existants. Il n'y avait rien à représenter
+// de plus. Les garder aurait laissé une table qui ne traduit plus rien.
 
 // `calendar_rule` — servi par `/history` ET par `/benchmark`, qui LIT le
 // calendrier du premier. Les deux valent `union`, et c'est ce qui autorise à
