@@ -214,3 +214,31 @@ export function transactionTypeLabel(type) {
   if (!type) return null;
   return TRANSACTION_TYPES[type] ?? null;
 }
+
+// `unavailable_reason` de `/portfolio/watchlist`, servi par LIGNE. Vocabulaire
+// fermé du back (`app/services/watchlist.py`), qui n'en porte qu'une valeur à
+// ce jour.
+//
+// Une ligne qui la porte n'est PAS en erreur : elle est servie, avec ses six
+// colonnes à `null` et cette raison à côté. Le back refuse de la faire
+// disparaître — un favori qu'on ne voit plus est indiscernable d'un favori
+// qu'on a perdu — et mesure que 12 symboles sur 60 tirés de l'univers ne
+// rendent aucune séance. Ce n'est donc pas un cas de bord.
+//
+// Clé inconnue → `null`, comme partout ici : l'écran montre alors ses tirets
+// sans inventer de phrase, et une valeur ajoutée au back sans passer par cette
+// table se remarque au lieu de s'afficher en identifiant machine.
+export const WATCHLIST_UNAVAILABLE_REASONS = {
+  no_price_series: 'aucune série de prix n’est servie pour ce titre.',
+};
+
+export function watchlistUnavailableReasonLabel(reason) {
+  if (!reason) return null;
+  return WATCHLIST_UNAVAILABLE_REASONS[reason] ?? null;
+}
+
+// `price_series` de `/portfolio/watchlist` est le MÊME vocabulaire que celui
+// de `/history` et `/benchmark` : `priceSeriesLabel` plus haut le couvre déjà,
+// et en ajouter une seconde table ferait deux vérités pour une seule clé. La
+// conséquence — des rendements de PRIX, pas des rendements totaux — est portée
+// par la `note` que le back sert avec le payload, et que l'écran affiche.

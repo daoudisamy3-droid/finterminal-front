@@ -282,3 +282,35 @@ export async function searchUniverse(q, { limit = 8 } = {}) {
   });
   return data;
 }
+
+// --- Watchlist ---------------------------------------------------------------
+//
+// Trois appels, et AUCUNE interception d'erreur ici — contrairement à
+// `fetchTickerData` et `fetchPortfolioRisk`. Le back ne produit sur ce chemin
+// aucun 404 `out_of_coverage` à traduire : une watchlist vide rend **200 avec
+// `items: []` et `total: 0`**, parce que c'est l'état du premier jour et non
+// une ressource absente. Envelopper ces fetchers « par symétrie » inventerait
+// un cas que le back ne produit pas.
+//
+// Les deux erreurs qui EXISTENT remontent telles quelles, et le composant les
+// distingue : **409** sur un doublon (le titre est déjà suivi), **404** sur le
+// retrait d'un symbole absent. Ni l'une ni l'autre n'est une panne.
+export async function fetchWatchlist() {
+  const { data } = await apiClient.get('/api/v1/portfolio/watchlist');
+  return data;
+}
+
+export async function addToWatchlist(symbol) {
+  const { data } = await apiClient.post('/api/v1/portfolio/watchlist', { symbol });
+  return data;
+}
+
+// Le symbole part encodé : l'univers porte des points (`AIXA.DE`) et des
+// tirets (`CLAA-WT`), et 87 222 de ses 112 671 lignes ont un point. Un symbole
+// non encodé casserait le chemin sur la première barre oblique venue.
+export async function removeFromWatchlist(symbol) {
+  const { data } = await apiClient.delete(
+    `/api/v1/portfolio/watchlist/${encodeURIComponent(symbol)}`
+  );
+  return data;
+}

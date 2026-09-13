@@ -1,0 +1,304 @@
+import { useMemo, useState } from 'react';
+import { Plus, Star, Trash2, ArrowDown, ArrowUp } from 'lucide-react';
+import { DataUnavailable, EmptyState, LoadingSkeleton, SectionHeader } from '../ui';
+import SymbolAutocomplete from './SymbolAutocomplete';
+import {
+  addErrorMessage,
+  useAddToWatchlist,
+  useRemoveFromWatchlist,
+  useWatchlist,
+} from '../../hooks/useWatchlist';
+import {
+  INDISPONIBLE_LABEL,
+  WATCHLIST_COLUMNS,
+  sortRows,
+  truncationNotice,
+} from '../../utils/watchlist';
+import {
+  priceSeriesLabel,
+  watchlistUnavailableReasonLabel,
+} from './labels';
+
+/** Vert / rouge sur une variation. `0` reste NEUTRE : il n'est ni l'un ni l'autre. */
+function changeColor(cellValue) {
+  if (cellValue === null || cellValue === undefined) return '';
+  if (cellValue > 0) return 'text-semantic-positive';
+  if (cellValue < 0) return 'text-semantic-negative';
+  return '';
+}
+
+/**
+ * Une cellule servie. Le tiret porte TOUJOURS sa raison en infobulle.
+ *
+ * C'est la règle de l'écran : un tiret nu se lit « zéro » ou « bug » selon
+ * l'humeur du lecteur, et les deux sont faux.
+ */
+function Cell({ cell, colorize = false }) {
+  if (!cell.available) {
+    return (
+      <span
+        className="text-text-tertiary cursor-help"
+        title={cell.why || INDISPONIBLE_LABEL}
+      >
+        {cell.display}
+      </span>
+    );
+  }
+  return (
+    <span className={colorize ? changeColor(cell.value) : ''}>{cell.display}</span>
+  );
+}
+
+export default function WatchlistSection() {
+  const { data: view, isLoading, isError } = useWatchlist();
+  const add = useAddToWatchlist();
+  const remove = useRemoveFromWatchlist();
+
+  const [term, setTerm] = useState('');
+  const [feedback, setFeedback] = useState(null);
+  const [confirming, setConfirming] = useState(null);
+  const [sort, setSort] = useState({ key: 'change1y', direction: 'desc' });
+
+  const rows = useMemo(
+    () => (view ? sortRows(view.rows, sort.key, sort.direction) : []),
+    [view, sort]
+  );
+
+  function submit(symbol) {
+    const cleaned = (symbol ?? '').trim().toUpperCase();
+    if (!cleaned) return;
+    setFeedback(null);
+    add.mutate(cleaned, {
+      onSuccess: (created) => {
+        setTerm('');
+        setFeedback({ tone: 'ok', message: `${created.symbol} ajouté aux favoris.` });
+      },
+      onError: (error) => setFeedback(addErrorMessage(error)),
+    });
+  }
+
+  function toggleSort(key) {
+    setSort((current) =>
+      current.key === key
+        ? { key, direction: current.direction === 'desc' ? 'asc' : 'desc' }
+        : { key, direction: 'desc' }
+    );
+  }
+
+  if (isLoading) return <LoadingSkeleton />;
+  if (isError) return <DataUnavailable reason="Impossible de charger la watchlist" />;
+
+  const notice = truncationNotice(view);
+
+  return (
+    <div className="space-y-4">
+      <SectionHeader title="Watchlist" />
+
+      {/* --- Recherche et ajout ------------------------------------------- */}
+      <div className="bg-bg-card border border-border rounded-card p-4 space-y-2">
+        <div className="flex items-start gap-2">
+          <div className="flex-1">
+            <SymbolAutocomplete
+              value={term}
+              onChange={setTerm}
+              onPick={(item) => submit(item.symbol)}
+              disabled={add.isPending}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => submit(term)}
+            disabled={add.isPending || !term.trim()}
+            className="flex items-center gap-1.5 h-[34px] px-3 rounded-btn border border-border text-sm text-text-primary hover:border-border-hover hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            <Plus size={14} strokeWidth={1.5} />
+            {add.isPending ? 'Ajout…' : 'Suivre'}
+          </button>
+        </div>
+
+        {/* Un doublon est une INFORMATION, pas une panne : il se distingue
+            d'une erreur technique par sa teinte et par sa phrase. */}
+        {feedback && (
+          <p
+            className={`text-xxs ${
+              feedback.tone === 'error'
+                ? 'text-semantic-negative'
+                : feedback.tone === 'ok'
+                  ? 'text-semantic-positive'
+                  : 'text-text-secondary'
+            }`}
+          >
+            {feedback.message}
+          </p>
+        )}
+
+        <p className="text-xxs text-text-tertiary">
+          La liste propose, elle n’impose pas : un titre absent de l’univers
+          reste ajoutable.
+        </p>
+      </div>
+
+      {/* --- La troncature, jamais muette --------------------------------- */}
+      {notice && (
+        <p className="text-xxs text-semantic-warning">{notice}</p>
+      )}
+
+      {/* --- Le tableau, ou l'état du premier jour ------------------------ */}
+      {view.isEmpty ? (
+        <div className="bg-bg-card border border-border rounded-card">
+          <EmptyState
+            icon={Star}
+            title="Aucun titre suivi pour l’instant"
+            description="Cherche un titre ci-dessus et clique sur Suivre. La watchlist est indépendante du portefeuille : suivre un titre ne l’achète pas, et en acheter un ne l’ajoute pas ici."
+          />
+        </div>
+      ) : (
+        <div className="bg-bg-card border border-border rounded-card overflow-hidden">
+          <div className="w-full overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b border-border">
+                  {WATCHLIST_COLUMNS.map((col) => (
+                    <th
+                      key={col.key}
+                      className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 ${
+                        col.align === 'left' ? 'text-left' : 'text-right'
+                      }`}
+                    >
+                      {col.sortKey ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleSort(col.sortKey)}
+                          className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-text-primary transition-colors"
+                        >
+                          {col.label}
+                          {sort.key === col.sortKey &&
+                            (sort.direction === 'desc' ? (
+                              <ArrowDown size={11} strokeWidth={1.5} />
+                            ) : (
+                              <ArrowUp size={11} strokeWidth={1.5} />
+                            ))}
+                        </button>
+                      ) : (
+                        col.label
+                      )}
+                    </th>
+                  ))}
+                  <th className="w-10" />
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const reason = watchlistUnavailableReasonLabel(row.unavailableReason);
+                  return (
+                    <tr
+                      key={row.symbol}
+                      className="border-b border-border hover:bg-bg-hover transition-colors"
+                    >
+                      <td className="py-1.5 px-3 text-left">
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-mono text-[13px] text-text-primary font-semibold">
+                            {row.symbol}
+                          </span>
+                          <span className="text-xxs text-text-secondary truncate max-w-[18rem]">
+                            {row.company || '—'}
+                          </span>
+                          <span className="text-xxs text-text-tertiary shrink-0">
+                            {row.mic || '—'}
+                          </span>
+                        </div>
+                        {/* La raison du back, traduite. Une ligne muette reste
+                            affichée et DIT pourquoi elle est vide. */}
+                        {reason && (
+                          <p className="text-xxs text-text-tertiary mt-0.5">
+                            {INDISPONIBLE_LABEL} — {reason}
+                          </p>
+                        )}
+                      </td>
+
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <Cell cell={row.lastClose} />
+                        {/* L'âge de la donnée, toujours visible : ce n'est pas
+                            un prix, c'est une clôture, et elle porte sa date. */}
+                        {row.lastCloseDate && (
+                          <span className="block text-xxs text-text-tertiary font-sans">
+                            {row.lastCloseDate}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <Cell cell={row.change1d} colorize />
+                      </td>
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <Cell cell={row.change1mo} colorize />
+                      </td>
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <Cell cell={row.change1y} colorize />
+                      </td>
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right text-text-secondary">
+                        <Cell cell={row.band52w} />
+                      </td>
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <Cell cell={row.position52w} />
+                      </td>
+
+                      <td className="py-1.5 px-2 text-right">
+                        {confirming === row.symbol ? (
+                          <span className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                remove.mutate(row.symbol, {
+                                  onSettled: () => setConfirming(null),
+                                })
+                              }
+                              className="text-xxs text-semantic-negative hover:underline"
+                            >
+                              Retirer
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirming(null)}
+                              className="text-xxs text-text-tertiary hover:underline"
+                            >
+                              Annuler
+                            </button>
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            title={`Retirer ${row.symbol} des favoris`}
+                            onClick={() => setConfirming(row.symbol)}
+                            className="text-text-tertiary hover:text-semantic-negative transition-colors"
+                          >
+                            <Trash2 size={14} strokeWidth={1.5} />
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* --- Ce que valent les nombres, discrètement ---------------------- */}
+      {!view.isEmpty && (
+        <p className="text-xxs text-text-tertiary leading-relaxed">
+          {view.count} titre{view.count > 1 ? 's' : ''} suivi
+          {view.count > 1 ? 's' : ''}
+          {view.lastCloseDate ? ` · clôtures du ${view.lastCloseDate}` : ''}
+          {priceSeriesLabel(view.priceSeries)
+            ? ` · ${priceSeriesLabel(view.priceSeries)}`
+            : ''}
+          . Les variations sont des rendements de prix, hors dividendes. Aucune
+          devise n’est servie : les clôtures sont des nombres nus, à lire avec
+          la place de cotation.
+        </p>
+      )}
+    </div>
+  );
+}
