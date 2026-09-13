@@ -284,10 +284,18 @@ check(
 // Et le composant doit continuer de traiter une valeur ABSENTE comme absente :
 // `undefined` (le défaut) et `null` (le back) prennent la même branche, ce qui
 // est pourquoi le défaut était muet. Le test le dit à voix haute.
-const cashLine = SRC('components/portfolio/CashLine.jsx');
+//
+// LA GARDE A SUIVI SON COMPOSANT, elle n'a pas disparu. `CashLine` a été
+// remplacée par une carte KPI (`CashCard`), dont la logique vit dans
+// `utils/cashCard.js` — c'est là que le test regarde désormais. Le défaut
+// qu'il attrape est le même : un `!cashEur` au lieu d'un test de nullité
+// ferait prendre à un solde de ZÉRO la branche de l'absence, puisque `0` est
+// falsy en JavaScript. C'est exactement la faute que le back refuse de son
+// côté en servant un zéro mesuré plutôt qu'un `null`.
+const cashCard = SRC('utils/cashCard.js');
 check(
-  'CashLine teste l’absence, pas la vérité (`isMissing`)',
-  cashLine.includes('isMissing(cashEur)') && !/if\s*\(\s*!?cashEur\s*\)/.test(cashLine),
+  'cashCard teste l’absence, pas la vérité (`isMissing`)',
+  cashCard.includes('isMissing(cashEur)') && !/if\s*\(\s*!?cashEur\s*\)/.test(cashCard),
   true
 );
 

@@ -1,0 +1,28 @@
+{
+  "_source": "GET /portfolio/summary en production le 2026-09-13, back à 115ec6f. Extrait : la racine (sans les positions) et le bloc cash de `totals`. Relevé tel quel, aucun chiffre retouché.",
+  "base_currency": "EUR",
+  "shape_version": "v10",
+  "fx_rate_eurusd": 1.1600928,
+  "fx_source": "yfinance",
+  "fx_as_of": "2026-09-11T21:29:58+00:00",
+  "totals": {
+    "cash_eur": 130.00981930218367,
+    "cash_unavailable_reason": null,
+    "cash_diagnostics": {
+      "computed_eur": 131.40814838826654,
+      "deposits_eur": 684.9733195586434,
+      "withdrawals_eur": 270.23788907393134,
+      "purchases_eur": 429.35534666312077,
+      "sales_eur": 144.99444653731416,
+      "dividends_eur": 1.0336180293610595,
+      "deposits_count": 15,
+      "withdrawals_count": 8,
+      "pockets_native": {
+        "EUR": 130.0000007787,
+        "USD": 0.011390398400024537
+      },
+      "spot_usd_to_eur": 0.8620000055168001,
+      "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+    }
+  }
+}
