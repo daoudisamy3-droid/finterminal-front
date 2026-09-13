@@ -314,3 +314,21 @@ export async function removeFromWatchlist(symbol) {
   );
   return data;
 }
+
+// Les trois colonnes PAYANTES, sur leur propre endpoint — PER, rendement,
+// volatilité, et la devise de cotation que `/watchlist` ne sert pas.
+//
+// **Appel SÉPARÉ, et c'est la décision du back** : mesuré, 4,11 s à froid pour
+// 25 titres contre 0,85 s pour les six colonnes gratuites. Les servir ensemble
+// ferait attendre le tableau entier pour trois colonnes. Ici comme là-bas, « le
+// tableau n'attend jamais ces colonnes » est un fait de structure et non une
+// règle : deux requêtes, deux clés, deux `staleTime`.
+//
+// Aucune interception d'erreur, même raison que `fetchWatchlist` : le back rend
+// 200 avec `items: []` sur une watchlist vide, et ne produit aucun marqueur à
+// traduire. Un échec reste un échec — et le composant le confine aux trois
+// colonnes concernées.
+export async function fetchWatchlistMetrics() {
+  const { data } = await apiClient.get('/api/v1/portfolio/watchlist/metrics');
+  return data;
+}
