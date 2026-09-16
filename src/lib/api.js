@@ -48,9 +48,16 @@ export const apiClient = axios.create({
 // L'interception est volontairement étroite : SEUL un 404 dont le corps porte
 // `error: "out_of_coverage"`. Tout autre statut, et tout 404 sans ce marqueur
 // (« Ticker introuvable » par exemple), remonte tel quel.
-export async function fetchTickerData(symbol, family) {
+//
+// `params` est optionnel et ne sert aujourd'hui qu'à `filings/search` (`q`) :
+// la seule famille dont l'URL porte une chaîne de requête. Passé à axios, il
+// est encodé par lui — une recherche contenant `&` ou `#` ne casse pas l'URL.
+export async function fetchTickerData(symbol, family, params) {
   try {
-    const { data } = await apiClient.get(`/api/v1/ticker/${symbol}/${family}`);
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${family}`,
+      params ? { params } : undefined
+    );
     return data;
   } catch (error) {
     const body = error.response?.data;
@@ -116,6 +123,17 @@ export async function fetchMarketsForex() {
 
 export async function fetchMarketsCommodities() {
   const { data } = await apiClient.get('/api/v1/markets/commodities');
+  return data;
+}
+
+// Calendrier des IPO, 30 jours glissants, Finnhub seul.
+//
+// Aucune interception : le back ne lève jamais sur ce chemin. Finnhub muet ou
+// non configuré → `200` avec `source: "none"` et `data: []` ; Finnhub joint
+// sans IPO annoncée → `source: "finnhub"` et `data: []`. Les deux se
+// distinguent par `source`, dans le composant — pas par une exception ici.
+export async function fetchMarketsIpoCalendar() {
+  const { data } = await apiClient.get('/api/v1/markets/ipo-calendar');
   return data;
 }
 
@@ -220,12 +238,18 @@ export const TICKER_FAMILIES = {
   EARNINGS_CALENDAR: 'earnings-calendar',
   NEWS: 'news',
   FILINGS: 'filings',
+  FILINGS_SEARCH: 'filings/search',
   FUNDAMENTALS_LONG: 'fundamentals/long',
   OWNERSHIP_FILINGS: 'ownership-filings',
   GOVERNANCE: 'governance',
   SHORT_INTEREST: 'short-interest',
   VOLATILITY: 'volatility',
   PEERS: 'peers',
+  // Saisie manuelle du product owner, lue en base par le back. Pas une famille
+  // EDGAR : aucun 404 `out_of_coverage` ici, le back rend 200 dans les trois
+  // états (`never_verified`, `verified`, `expired`) et quand sa base ne répond
+  // pas (`unavailable_reason: "store_unreachable"`).
+  HALAL: 'halal',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
@@ -346,5 +370,19 @@ export async function fetchWatchlistMetrics() {
 // vide, et ne produit aucun marqueur à traduire.
 export async function fetchWatchlistChart() {
   const { data } = await apiClient.get('/api/v1/portfolio/watchlist/chart');
+  return data;
+}
+
+// Le panneau calendrier : prochaine publication de chaque titre suivi,
+// RECOUPÉE entre `/earnings-calendar` et `/earnings-surprises`.
+//
+// Quatrième appel de la famille, et le plus lent à froid — mesuré côté back à
+// 1,57-1,90 s pour 3 à 8 titres, 0,16-0,46 s à chaud. C'est pourquoi le
+// panneau ne le lance qu'à l'ouverture (cf. `useWatchlistCalendar`).
+//
+// Aucune interception : 200 avec `items: []` sur une watchlist vide, et une
+// ligne sans date porte son `unavailable_reason` dans le payload.
+export async function fetchWatchlistCalendar() {
+  const { data } = await apiClient.get('/api/v1/portfolio/watchlist/calendar');
   return data;
 }
