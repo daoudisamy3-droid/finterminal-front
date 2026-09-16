@@ -4,6 +4,7 @@ import { DataUnavailable, EmptyState, LoadingSkeleton, SectionHeader } from '../
 import SymbolAutocomplete from './SymbolAutocomplete';
 import WatchlistChart from './WatchlistChart';
 import WatchlistComposition from './WatchlistComposition';
+import WatchlistCalendar from './WatchlistCalendar';
 import {
   addErrorMessage,
   useAddToWatchlist,
@@ -421,6 +422,12 @@ export default function WatchlistSection() {
           tableau est à jour.
         </p>
       )}
+
+      {/* --- Le calendrier des publications, SOUS le tableau --------------
+          Un complément, pas une colonne : son hook est indépendant, replié par
+          défaut, et ne lance sa requête qu'à l'ouverture. Une watchlist vide
+          ne l'affiche pas — l'`EmptyState` plus haut le dit déjà. */}
+      {!view.isEmpty && <WatchlistCalendar />}
     </div>
   );
 }
