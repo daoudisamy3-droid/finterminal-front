@@ -6,6 +6,7 @@ const TABS = [
   { key: 'indices', label: 'Indices' },
   { key: 'forex', label: 'Devises' },
   { key: 'commodities', label: 'Matières premières' },
+  { key: 'ipo', label: 'IPO' },
 ];
 
 export default function SubTabNav({ active, onChange }) {
