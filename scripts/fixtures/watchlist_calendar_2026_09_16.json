@@ -1,0 +1,232 @@
+{
+  "shape_version": "v1",
+  "as_of": "2026-09-16",
+  "max_symbols": 100,
+  "count": 6,
+  "total": 6,
+  "routes": {
+    "earnings_calendar": "/api/v1/ticker/{symbol}/earnings-calendar",
+    "earnings_surprises": "/api/v1/ticker/{symbol}/earnings-surprises"
+  },
+  "statuses": [
+    "confirmed",
+    "estimated",
+    "single_source"
+  ],
+  "items": [
+    {
+      "symbol": "6525.T",
+      "status": "single_source",
+      "dates": [
+        {
+          "date": "2026-11-09",
+          "routes": [
+            "earnings_surprises"
+          ]
+        }
+      ],
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null,
+      "routes": {
+        "earnings_calendar": {
+          "source": "none",
+          "next_date": null,
+          "source_value": null,
+          "unavailable_reason": "source_unavailable",
+          "skipped_sources": {
+            "finnhub": "non_us_listing"
+          }
+        },
+        "earnings_surprises": {
+          "source": "yfinance",
+          "next_date": "2026-11-09",
+          "source_value": "2026-11-09T01:00:00-05:00",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        }
+      }
+    },
+    {
+      "symbol": "RS",
+      "status": "confirmed",
+      "dates": [
+        {
+          "date": "2026-10-21",
+          "routes": [
+            "earnings_calendar",
+            "earnings_surprises"
+          ]
+        }
+      ],
+      "spread_days": null,
+      "single_source_cause": null,
+      "unavailable_reason": null,
+      "routes": {
+        "earnings_calendar": {
+          "source": "finnhub",
+          "next_date": "2026-10-21",
+          "source_value": "2026-10-21",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        },
+        "earnings_surprises": {
+          "source": "yfinance",
+          "next_date": "2026-10-21",
+          "source_value": "2026-10-21T16:00:00-04:00",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        }
+      }
+    },
+    {
+      "symbol": "MPWR",
+      "status": "estimated",
+      "dates": [
+        {
+          "date": "2026-10-28",
+          "routes": [
+            "earnings_calendar"
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "routes": [
+            "earnings_surprises"
+          ]
+        }
+      ],
+      "spread_days": 1,
+      "single_source_cause": null,
+      "unavailable_reason": null,
+      "routes": {
+        "earnings_calendar": {
+          "source": "finnhub",
+          "next_date": "2026-10-28",
+          "source_value": "2026-10-28",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        },
+        "earnings_surprises": {
+          "source": "yfinance",
+          "next_date": "2026-10-29",
+          "source_value": "2026-10-29T16:00:00-04:00",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        }
+      }
+    },
+    {
+      "symbol": "KEX",
+      "status": "estimated",
+      "dates": [
+        {
+          "date": "2026-10-27",
+          "routes": [
+            "earnings_calendar"
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "routes": [
+            "earnings_surprises"
+          ]
+        }
+      ],
+      "spread_days": 2,
+      "single_source_cause": null,
+      "unavailable_reason": null,
+      "routes": {
+        "earnings_calendar": {
+          "source": "finnhub",
+          "next_date": "2026-10-27",
+          "source_value": "2026-10-27",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        },
+        "earnings_surprises": {
+          "source": "yfinance",
+          "next_date": "2026-10-29",
+          "source_value": "2026-10-29T08:00:00-04:00",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        }
+      }
+    },
+    {
+      "symbol": "ARDX",
+      "status": "estimated",
+      "dates": [
+        {
+          "date": "2026-10-28",
+          "routes": [
+            "earnings_calendar"
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "routes": [
+            "earnings_surprises"
+          ]
+        }
+      ],
+      "spread_days": 1,
+      "single_source_cause": null,
+      "unavailable_reason": null,
+      "routes": {
+        "earnings_calendar": {
+          "source": "finnhub",
+          "next_date": "2026-10-28",
+          "source_value": "2026-10-28",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        },
+        "earnings_surprises": {
+          "source": "yfinance",
+          "next_date": "2026-10-29",
+          "source_value": "2026-10-29T16:00:00-04:00",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        }
+      }
+    },
+    {
+      "symbol": "TTAN",
+      "status": "estimated",
+      "dates": [
+        {
+          "date": "2026-12-02",
+          "routes": [
+            "earnings_calendar"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "routes": [
+            "earnings_surprises"
+          ]
+        }
+      ],
+      "spread_days": 1,
+      "single_source_cause": null,
+      "unavailable_reason": null,
+      "routes": {
+        "earnings_calendar": {
+          "source": "finnhub",
+          "next_date": "2026-12-02",
+          "source_value": "2026-12-02",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        },
+        "earnings_surprises": {
+          "source": "yfinance",
+          "next_date": "2026-12-03",
+          "source_value": "2026-12-03T15:00:00-05:00",
+          "unavailable_reason": null,
+          "skipped_sources": {}
+        }
+      }
+    }
+  ],
+  "note": "Chaque titre est interrogé par deux routes. `confirmed` : même date par deux sources distinctes — une concordance, pas une confirmation de l'émetteur. `estimated` : dates différentes, les deux sont servies dans `dates` et aucune n'est la bonne. `single_source` : une seule route a une date, rien n'est recoupé, et `single_source_cause` dit si ça peut changer. Aucune route n'est présentée comme plus fiable que l'autre : `dates` est trié par date, les routes par ordre alphabétique. Sans date, `status` est `null` et `unavailable_reason` vaut `not_published` ou `source_unavailable`. Une date yfinance est lue dans le décalage horaire que la source a écrit, jamais reconvertie."
+}

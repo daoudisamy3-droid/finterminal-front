@@ -1,0 +1,451 @@
+{
+  "source": "edgar",
+  "data": {
+    "took": 402,
+    "timed_out": false,
+    "_shards": {
+      "total": 50,
+      "successful": 50,
+      "skipped": 0,
+      "failed": 0
+    },
+    "hits": {
+      "total": {
+        "value": 130,
+        "relation": "eq"
+      },
+      "max_score": 17.182062,
+      "hits": [
+        {
+          "_index": "edgar_file",
+          "_id": "0001193125-19-112722:d628655ds1a.htm",
+          "_score": 17.182062,
+          "_source": {
+            "ciks": [
+              "0001756262"
+            ],
+            "period_ending": null,
+            "file_num": [
+              "333-230736"
+            ],
+            "display_names": [
+              "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)"
+            ],
+            "xsl": null,
+            "sequence": 1,
+            "root_forms": [
+              "S-1"
+            ],
+            "file_date": "2019-04-22",
+            "biz_states": [
+              "MA"
+            ],
+            "sics": [
+              "3845"
+            ],
+            "form": "S-1/A",
+            "adsh": "0001193125-19-112722",
+            "film_num": [
+              "19758594"
+            ],
+            "biz_locations": [
+              "Andover, MA"
+            ],
+            "file_type": "S-1/A",
+            "file_description": "S-1/A",
+            "inc_states": [
+              "MA"
+            ],
+            "items": []
+          }
+        },
+        {
+          "_index": "edgar_file",
+          "_id": "0000950123-18-010022:filename1.htm",
+          "_score": 17.167221,
+          "_source": {
+            "ciks": [
+              "0001756262"
+            ],
+            "period_ending": null,
+            "file_num": [
+              "377-02328"
+            ],
+            "display_names": [
+              "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)"
+            ],
+            "xsl": null,
+            "sequence": 1,
+            "root_forms": [
+              "DRS"
+            ],
+            "file_date": "2018-10-19",
+            "biz_states": [
+              "MA"
+            ],
+            "sics": [
+              "3845"
+            ],
+            "form": "DRS",
+            "adsh": "0000950123-18-010022",
+            "film_num": [
+              "181130714"
+            ],
+            "biz_locations": [
+              "Andover, MA"
+            ],
+            "file_type": "DRS",
+            "file_description": null,
+            "inc_states": [
+              "MA"
+            ],
+            "items": []
+          }
+        },
+        {
+          "_index": "edgar_file",
+          "_id": "0001193125-20-005936:d863986dex991.htm",
+          "_score": 17.155863,
+          "_source": {
+            "ciks": [
+              "0001756262"
+            ],
+            "period_ending": "2020-01-13",
+            "file_num": [
+              "001-38891"
+            ],
+            "display_names": [
+              "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)"
+            ],
+            "xsl": null,
+            "sequence": 2,
+            "root_forms": [
+              "8-K"
+            ],
+            "file_date": "2020-01-13",
+            "biz_states": [
+              "MA"
+            ],
+            "sics": [
+              "3845"
+            ],
+            "form": "8-K",
+            "adsh": "0001193125-20-005936",
+            "film_num": [
+              "20522824"
+            ],
+            "biz_locations": [
+              "Andover, MA"
+            ],
+            "file_type": "EX-99.1",
+            "file_description": "EX-99.1",
+            "inc_states": [
+              "MA"
+            ],
+            "items": [
+              "7.01",
+              "9.01"
+            ]
+          }
+        },
+        {
+          "_index": "edgar_file",
+          "_id": "0001564590-22-027757:tmdx-10q_20220630.htm",
+          "_score": 17.097162,
+          "_source": {
+            "ciks": [
+              "0001756262"
+            ],
+            "period_ending": "2022-06-30",
+            "file_num": [
+              "001-38891"
+            ],
+            "display_names": [
+              "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)"
+            ],
+            "xsl": null,
+            "sequence": 1,
+            "root_forms": [
+              "10-Q"
+            ],
+            "file_date": "2022-08-03",
+            "biz_states": [
+              "MA"
+            ],
+            "sics": [
+              "3845"
+            ],
+            "form": "10-Q",
+            "adsh": "0001564590-22-027757",
+            "film_num": [
+              "221132579"
+            ],
+            "biz_locations": [
+              "Andover, MA"
+            ],
+            "file_type": "10-Q",
+            "file_description": "10-Q",
+            "inc_states": [
+              "MA"
+            ],
+            "items": []
+          }
+        },
+        {
+          "_index": "edgar_file",
+          "_id": "0001193125-20-150831:d930831dex991.htm",
+          "_score": 17.077671,
+          "_source": {
+            "ciks": [
+              "0001756262"
+            ],
+            "period_ending": "2020-05-26",
+            "file_num": [
+              "001-38891"
+            ],
+            "display_names": [
+              "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)"
+            ],
+            "xsl": null,
+            "sequence": 2,
+            "root_forms": [
+              "8-K"
+            ],
+            "file_date": "2020-05-26",
+            "biz_states": [
+              "MA"
+            ],
+            "sics": [
+              "3845"
+            ],
+            "form": "8-K",
+            "adsh": "0001193125-20-150831",
+            "film_num": [
+              "20908115"
+            ],
+            "biz_locations": [
+              "Andover, MA"
+            ],
+            "file_type": "EX-99.1",
+            "file_description": "EX-99.1",
+            "inc_states": [
+              "MA"
+            ],
+            "items": [
+              "8.01",
+              "9.01"
+            ]
+          }
+        },
+        {
+          "_index": "edgar_file",
+          "_id": "0001564590-21-055805:tmdx-10q_20210930.htm",
+          "_score": 17.053507,
+          "_source": {
+            "ciks": [
+              "0001756262"
+            ],
+            "period_ending": "2021-09-30",
+            "file_num": [
+              "001-38891"
+            ],
+            "display_names": [
+              "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)"
+            ],
+            "xsl": null,
+            "sequence": 1,
+            "root_forms": [
+              "10-Q"
+            ],
+            "file_date": "2021-11-09",
+            "biz_states": [
+              "MA"
+            ],
+            "sics": [
+              "3845"
+            ],
+            "form": "10-Q",
+            "adsh": "0001564590-21-055805",
+            "film_num": [
+              "211393082"
+            ],
+            "biz_locations": [
+              "Andover, MA"
+            ],
+            "file_type": "10-Q",
+            "file_description": "10-Q",
+            "inc_states": [
+              "MA"
+            ],
+            "items": []
+          }
+        }
+      ]
+    },
+    "aggregations": {
+      "entity_filter": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "TransMedics Group, Inc.  (TMDX)  (CIK 0001756262)",
+            "doc_count": 130
+          }
+        ]
+      },
+      "sic_filter": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "3845",
+            "doc_count": 130
+          }
+        ]
+      },
+      "biz_states_filter": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "MA",
+            "doc_count": 130
+          }
+        ]
+      },
+      "form_filter": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "8-K",
+            "doc_count": 63
+          },
+          {
+            "key": "10-Q",
+            "doc_count": 23
+          },
+          {
+            "key": "10-K",
+            "doc_count": 7
+          },
+          {
+            "key": "DEF 14A",
+            "doc_count": 7
+          },
+          {
+            "key": "DRS",
+            "doc_count": 6
+          },
+          {
+            "key": "S-1",
+            "doc_count": 6
+          },
+          {
+            "key": "424B5",
+            "doc_count": 4
+          },
+          {
+            "key": "SD",
+            "doc_count": 3
+          },
+          {
+            "key": "ARS",
+            "doc_count": 2
+          },
+          {
+            "key": "CORRESP",
+            "doc_count": 2
+          },
+          {
+            "key": "UPLOAD",
+            "doc_count": 2
+          },
+          {
+            "key": "424B4",
+            "doc_count": 1
+          },
+          {
+            "key": "DEFA14A",
+            "doc_count": 1
+          },
+          {
+            "key": "DRSLTR",
+            "doc_count": 1
+          },
+          {
+            "key": "S-3",
+            "doc_count": 1
+          },
+          {
+            "key": "S-3ASR",
+            "doc_count": 1
+          }
+        ]
+      }
+    },
+    "query": {
+      "_source": {
+        "exclude": [
+          "doc_text"
+        ]
+      },
+      "query": {
+        "bool": {
+          "must": [
+            {
+              "match_phrase": {
+                "doc_text": "OCS"
+              }
+            }
+          ],
+          "must_not": [],
+          "should": [],
+          "filter": [
+            {
+              "terms": {
+                "ciks": [
+                  "0001756262"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "from": 0,
+      "size": 100,
+      "aggregations": {
+        "form_filter": {
+          "terms": {
+            "field": "root_forms",
+            "size": 30
+          }
+        },
+        "entity_filter": {
+          "terms": {
+            "field": "display_names.raw",
+            "size": 30
+          }
+        },
+        "sic_filter": {
+          "terms": {
+            "field": "sics",
+            "size": 30
+          }
+        },
+        "biz_states_filter": {
+          "terms": {
+            "field": "biz_states",
+            "size": 30
+          }
+        }
+      }
+    }
+  },
+  "symbol": "TMDX",
+  "family": "filings",
+  "_trimmed": {
+    "hits_served": 100,
+    "hits_kept": 6
+  }
+}

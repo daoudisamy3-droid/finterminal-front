@@ -1,0 +1,5 @@
+{
+  "error": "out_of_coverage",
+  "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+  "symbol": "AIXA.DE"
+}

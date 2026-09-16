@@ -1,0 +1,56 @@
+{
+  "source": "finnhub",
+  "data": [
+    {
+      "date": "2026-09-30",
+      "exchange": "NASDAQ Capital",
+      "name": "SIYATA PTT",
+      "numberOfShares": 6112327,
+      "price": null,
+      "status": "expected",
+      "symbol": "PTT",
+      "totalSharesValue": 0
+    },
+    {
+      "date": "2026-09-23",
+      "exchange": "NYSE",
+      "name": "Bamboo Insurance Services, Inc.",
+      "numberOfShares": 35000000,
+      "price": "18.00-20.00",
+      "status": "expected",
+      "symbol": "BMB",
+      "totalSharesValue": 805000000
+    },
+    {
+      "date": "2026-09-18",
+      "exchange": "NASDAQ Global Select",
+      "name": "Electra Therapeutics, Inc.",
+      "numberOfShares": 21666667,
+      "price": "14.00-16.00",
+      "status": "expected",
+      "symbol": "ETRA",
+      "totalSharesValue": 398666672
+    },
+    {
+      "date": "2026-09-18",
+      "exchange": "NASDAQ Global Select",
+      "name": "Orion180 Insurance Group Inc.",
+      "numberOfShares": 20000000,
+      "price": "15.00-17.00",
+      "status": "expected",
+      "symbol": "OIG",
+      "totalSharesValue": 391000000
+    },
+    {
+      "date": "2026-09-18",
+      "exchange": "NASDAQ",
+      "name": "Holtec Nuclear Corp",
+      "numberOfShares": 50000000,
+      "price": "15.00-18.00",
+      "status": "expected",
+      "symbol": "HNUC",
+      "totalSharesValue": 1035000000
+    }
+  ],
+  "cached": false
+}
