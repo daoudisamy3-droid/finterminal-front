@@ -21,7 +21,9 @@ export const US_INDICATORS = {
   gdp: { label: 'Croissance PIB', format: 'percent_signed', unit: '%' },
   unemployment: { label: 'Taux de chômage', format: 'percent', unit: '%' },
   high_yield_spread: { label: 'High Yield Spread', format: 'percent', unit: '%' },
-  dxy: { label: 'Indice du dollar (DXY)', format: 'index', unit: '' },
+  // La clé back s'appelle `dxy`, mais la série servie est DTWEXBGS (indice
+  // dollar large pondéré des échanges, Fed/FRED), pas l'ICE DXY.
+  dxy: { label: 'Dollar large (Fed)', format: 'index', unit: '' },
   retail_sales: { label: 'Ventes de détail', format: 'millions_usd', unit: 'Md$' },
   m2: { label: 'Masse monétaire M2', format: 'billions_usd', unit: 'Md$' },
 };

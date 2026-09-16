@@ -1,0 +1,19 @@
+{
+  "source": "manual_entry",
+  "data": {
+    "symbol": "AIXA",
+    "state": "never_verified",
+    "verdict": null,
+    "verified_source": null,
+    "verified_at": null,
+    "valid_for_days": null,
+    "expires_at": null,
+    "age_days": null,
+    "expired_since_days": null,
+    "isin": null,
+    "company": null,
+    "notes": null
+  },
+  "symbol": "AIXA",
+  "family": "halal_status"
+}

@@ -27,7 +27,7 @@ export default function PolicySection({ euData, usData }) {
           rateLabel="Fed Funds Rate"
           mainRate={usData?.fed_funds_rate}
           satellites={[
-            { key: 'dxy', label: 'Indice du dollar (DXY)', entry: usData?.dxy, format: 'index' },
+            { key: 'dxy', label: 'Dollar large (Fed)', entry: usData?.dxy, format: 'index' },
             { key: 'm2', label: 'Masse monétaire M2', entry: usData?.m2, format: 'billions_usd' },
           ]}
         />
