@@ -16,6 +16,7 @@ import FundamentalsTab from './pages/ticker-tabs/FundamentalsTab';
 import ValuationTab from './pages/ticker-tabs/ValuationTab';
 import SmartMoneyTab from './pages/ticker-tabs/SmartMoneyTab';
 import GovernanceTab from './pages/ticker-tabs/GovernanceTab';
+import HalalTab from './pages/ticker-tabs/HalalTab';
 import AnalystsTab from './pages/ticker-tabs/AnalystsTab';
 import CalendarTab from './pages/ticker-tabs/CalendarTab';
 import NewsTab from './pages/ticker-tabs/NewsTab';
@@ -40,6 +41,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="valuation" element={<ValuationTab />} />
             <Route path="smart-money" element={<SmartMoneyTab />} />
             <Route path="governance" element={<GovernanceTab />} />
+            <Route path="halal" element={<HalalTab />} />
             <Route path="analysts" element={<AnalystsTab />} />
             <Route path="calendar" element={<CalendarTab />} />
             <Route path="news" element={<NewsTab />} />
