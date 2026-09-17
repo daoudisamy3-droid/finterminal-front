@@ -83,7 +83,7 @@ Keys are positional arrays: `['ticker', symbol, family]`, `['markets', 'forex']`
 
 ### Routing and page shell
 
-Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout route: `TickerPage` renders `Sidebar + TopBar + TickerHeader + TickerTabs` and an `<Outlet/>`, and the nine tabs under `src/pages/ticker-tabs/` are child routes (`overview`, `prices`, `fundamentals`, `valuation`, `smart-money`, `governance`, `analysts`, `calendar`, `news`). Adding a tab means exactly three touch points and no others: route in `main.jsx`, entry in the `TABS` array of `TickerTabs.jsx`, file in `ticker-tabs/`.
+Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout route: `TickerPage` renders `Sidebar + TopBar + TickerHeader + TickerTabs` and an `<Outlet/>`, and the twelve tabs under `src/pages/ticker-tabs/` are child routes (`overview`, `prices`, `risk`, `fundamentals`, `quality`, `valuation`, `smart-money`, `governance`, `halal`, `analysts`, `calendar`, `news`). The tab bar has three width regimes (full labels ≥ 1 700 px, short labels ≥ 1 440 px, icons below), measured at twelve tabs — re-measure when a tab is added. Adding a tab means exactly three touch points and no others: route in `main.jsx`, entry in the `TABS` array of `TickerTabs.jsx`, file in `ticker-tabs/`.
 
 Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `Monde`) each repeat the shell manually — `<div className="min-h-screen bg-bg text-text-primary flex"><Sidebar/><div className="flex-1 flex flex-col min-w-0"><TopBar/><main .../></div></div>`. There is no shared layout component; match the existing markup when adding a page, and register it in `NAV_ITEMS` in `Sidebar.jsx`.
 
@@ -181,6 +181,18 @@ First tab built entirely from scratch. Sits between Smart Money and Analystes �
 **Suspect figures arrive already suppressed by the back, with a reason.** `ceo_compensation: null` + `degraded_reason: "ceo_comp_mismatch"` means the filing gave two contradicting amounts for the same figure (NVDA lodges the employee median in the CEO field; CRWD is off by a factor of ten). The front renders `—` plus the French label from `governance/labels.js` — it never reconstructs the figure. `consistent` is a **tri-state**: `?? null`, never `Boolean(...)`, because `null` means the back could not cross-check, which is not an accusation.
 
 **TODO back** — `name` and `title` are not always separated: JPM returns `"James DimonChairman and CEO"` with `title: null`. It is rendered as-is on purpose; splitting it client-side would invent a separation the parser failed to make. The fix belongs in the back's governance parse, not in a front heuristic.
+
+### Risk tab, Quality tab, portfolio Performance card
+
+Backed by back PR #102 (`/ticker/{s}/risk-metrics`, `/portfolio/performance`) and #103 (`/ticker/{s}/quality`). Pure logic in `utils/riskMetrics.js`, `utils/quality.js`, `utils/portfolioPerformance.js`, label tables in `components/risk/labels.js` and `components/quality/labels.js`, verified by `npm run check:risk-quality` on real production fixtures.
+
+- **The front computes no return.** TWR, XIRR, drawdowns, VaR, beta, trailing returns all arrive computed. `/portfolio/history` includes deposits (+314 % against a TWR of +23 %): never derive a performance from it. The only arithmetic is the DuPont product, shown as a check that the served factors recompose the served ROE.
+- **Units differ inside one payload.** `*_pct` are already percentages; `money_weighted.xirr` and every quality ratio are fractions; `excess_return_pt` is in points; beta, correlation and R² are plain numbers. `formatByKind` / `formatQuality` pick the formatter from the unit.
+- **A thresholded measure shows why it is null and when it will exist** (`value`, `unavailable_reason`, `observations`, `observations_required`): « disponible à partir de 756 observations — 134 aujourd'hui ». Pending ratios are displayed, never hidden.
+- **The benchmark and the rule that chose it are always visible** on the Risk tab, with `currency_mismatch` / `close_time_mismatch` spelled out (RIO on NYSE against ^FTSE). The regression intercept is labelled as an intercept on raw returns, never as a Jensen alpha (the portfolio payload does serve a real Jensen alpha).
+- **Quality: read `status` before `value`.** A value is shown only under `computed` or `partial`; otherwise status + translated reason + missing inputs. Piotroski is « score / criteria evaluated », never « / 9 » by default. Banks (`balance_sheet: unclassified`) only get DuPont 3. Thresholds are literature references; no verdict word (a check greps for them). Extreme values (GGBY Z″ −5 000 576,79) are shown in compact notation with the exact value in a tooltip, never clipped. Non-US tickers get the back's `out_of_coverage` sentence.
+- `VolatilityCard` (GARCH) moved from Prices to Risk, next to the VaR; it keeps its own hook.
+- Mono font has no glyph for U+2212: formulas rendered in `font-mono` use an ASCII hyphen.
 
 **lightweight-charts** requires splitting chart creation and data injection into two separate `useEffect`s — creating and populating in one effect breaks on first load (fixed in `0eda8ac`). Preserve that split in `PricesChart.jsx` / `PriceChart.jsx`.
 
