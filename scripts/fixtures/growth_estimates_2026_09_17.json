@@ -1,0 +1,171 @@
+{
+ "AAPL": {
+  "source": "yfinance",
+  "data": {
+   "periods": [
+    {
+     "period": "0q",
+     "source_period_end": "2026-09-30",
+     "stock_trend": 0.0709,
+     "index_trend": 0.4987,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "+1q",
+     "source_period_end": "2026-12-31",
+     "stock_trend": 0.0137,
+     "index_trend": 0.24040002,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "0y",
+     "source_period_end": "2026-09-30",
+     "stock_trend": 0.1831,
+     "index_trend": 0.3193,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "+1y",
+     "source_period_end": "2027-09-30",
+     "stock_trend": 0.0857,
+     "index_trend": 0.15359999,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "LTG",
+     "source_period_end": null,
+     "stock_trend": null,
+     "index_trend": 0.122,
+     "industry_trend": null,
+     "sector_trend": null
+    }
+   ],
+   "index_symbol": "SP5",
+   "comparisons_available": [
+    "index"
+   ]
+  },
+  "symbol": "AAPL",
+  "family": "growth_estimates"
+ },
+ "RIO.L": {
+  "source": "yfinance",
+  "data": {
+   "periods": [
+    {
+     "period": "0q",
+     "source_period_end": null,
+     "stock_trend": null,
+     "index_trend": 0.4987,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "+1q",
+     "source_period_end": null,
+     "stock_trend": null,
+     "index_trend": 0.24040002,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "0y",
+     "source_period_end": "2026-12-31",
+     "stock_trend": 0.26049998,
+     "index_trend": 0.3193,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "+1y",
+     "source_period_end": "2027-12-31",
+     "stock_trend": -0.0186,
+     "index_trend": 0.15359999,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "LTG",
+     "source_period_end": null,
+     "stock_trend": null,
+     "index_trend": 0.122,
+     "industry_trend": null,
+     "sector_trend": null
+    }
+   ],
+   "index_symbol": "SP5",
+   "comparisons_available": [
+    "index"
+   ]
+  },
+  "symbol": "RIO.L",
+  "family": "growth_estimates"
+ },
+ "AIXA.DE": {
+  "source": "yfinance",
+  "data": {
+   "periods": [
+    {
+     "period": "0q",
+     "source_period_end": "2026-09-30",
+     "stock_trend": 1.8358,
+     "index_trend": 0.4987,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "+1q",
+     "source_period_end": "2026-12-31",
+     "stock_trend": 0.059699997,
+     "index_trend": 0.24040002,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "0y",
+     "source_period_end": "2026-12-31",
+     "stock_trend": -0.0322,
+     "index_trend": 0.3193,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "+1y",
+     "source_period_end": "2027-12-31",
+     "stock_trend": 0.84379995,
+     "index_trend": 0.15359999,
+     "industry_trend": null,
+     "sector_trend": null
+    },
+    {
+     "period": "LTG",
+     "source_period_end": null,
+     "stock_trend": null,
+     "index_trend": 0.122,
+     "industry_trend": null,
+     "sector_trend": null
+    }
+   ],
+   "index_symbol": "SP5",
+   "comparisons_available": [
+    "index"
+   ]
+  },
+  "symbol": "AIXA.DE",
+  "family": "growth_estimates"
+ },
+ "AIXA": {
+  "source": "none",
+  "data": {
+   "periods": [],
+   "index_symbol": null,
+   "comparisons_available": []
+  },
+  "symbol": "AIXA",
+  "family": "growth_estimates"
+ }
+}

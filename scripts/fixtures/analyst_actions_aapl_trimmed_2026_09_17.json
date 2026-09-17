@@ -1,0 +1,319 @@
+{
+ "source": "yfinance",
+ "data": {
+  "items": [
+   {
+    "date": "2026-09-10T13:14:37+00:00",
+    "firm": "TD Cowen",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "reiterate",
+    "price_target_action": "Maintains",
+    "price_target": 400,
+    "prior_price_target": 400
+   },
+   {
+    "date": "2026-09-10T11:52:11+00:00",
+    "firm": "Rosenblatt",
+    "to_grade": "Neutral",
+    "from_grade": "Neutral",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 303,
+    "prior_price_target": 303
+   },
+   {
+    "date": "2026-09-10T11:32:27+00:00",
+    "firm": "B of A Securities",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "maintain",
+    "price_target_action": "Lowers",
+    "price_target": 370,
+    "prior_price_target": 380
+   },
+   {
+    "date": "2026-09-08T15:47:34+00:00",
+    "firm": "HSBC",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "reiterate",
+    "price_target_action": "Maintains",
+    "price_target": 366,
+    "prior_price_target": 366
+   },
+   {
+    "date": "2026-09-08T11:12:31+00:00",
+    "firm": "Needham",
+    "to_grade": "Hold",
+    "from_grade": "Hold",
+    "action": "reiterate",
+    "price_target_action": null,
+    "price_target": null,
+    "prior_price_target": null
+   },
+   {
+    "date": "2026-09-02T17:34:35+00:00",
+    "firm": "Morgan Stanley",
+    "to_grade": "Overweight",
+    "from_grade": "Overweight",
+    "action": "reiterate",
+    "price_target_action": "Maintains",
+    "price_target": 360,
+    "prior_price_target": 360
+   },
+   {
+    "date": "2026-09-02T16:01:42+00:00",
+    "firm": "DA Davidson",
+    "to_grade": "Neutral",
+    "from_grade": "Neutral",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 270,
+    "prior_price_target": 270
+   },
+   {
+    "date": "2026-09-01T12:17:07+00:00",
+    "firm": "Rosenblatt",
+    "to_grade": "Neutral",
+    "from_grade": "Neutral",
+    "action": "maintain",
+    "price_target_action": "Raises",
+    "price_target": 303,
+    "prior_price_target": 300
+   },
+   {
+    "date": "2026-08-17T20:20:47+00:00",
+    "firm": "Rothschild & Co",
+    "to_grade": "Buy",
+    "from_grade": "Neutral",
+    "action": "upgrade",
+    "price_target_action": "Raises",
+    "price_target": 400,
+    "prior_price_target": 260
+   },
+   {
+    "date": "2026-08-10T12:38:05+00:00",
+    "firm": "Jefferies",
+    "to_grade": "Underperform",
+    "from_grade": "Hold",
+    "action": "downgrade",
+    "price_target_action": "Lowers",
+    "price_target": 263.66,
+    "prior_price_target": 285.56
+   },
+   {
+    "date": "2026-08-04T12:28:39+00:00",
+    "firm": "China Renaissance",
+    "to_grade": "Hold",
+    "from_grade": "Buy",
+    "action": "downgrade",
+    "price_target_action": "Announces",
+    "price_target": 280,
+    "prior_price_target": null
+   },
+   {
+    "date": "2026-07-31T18:07:40+00:00",
+    "firm": "JP Morgan",
+    "to_grade": "Overweight",
+    "from_grade": "Overweight",
+    "action": "maintain",
+    "price_target_action": "Lowers",
+    "price_target": 340,
+    "prior_price_target": 345
+   },
+   {
+    "date": "2026-07-31T16:03:50+00:00",
+    "firm": "TD Cowen",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "maintain",
+    "price_target_action": "Raises",
+    "price_target": 400,
+    "prior_price_target": 350
+   },
+   {
+    "date": "2026-07-31T15:05:06+00:00",
+    "firm": "DA Davidson",
+    "to_grade": "Neutral",
+    "from_grade": "Neutral",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 270,
+    "prior_price_target": 270
+   },
+   {
+    "date": "2026-07-31T15:01:47+00:00",
+    "firm": "Wells Fargo",
+    "to_grade": "Overweight",
+    "from_grade": "Overweight",
+    "action": "maintain",
+    "price_target_action": "Raises",
+    "price_target": 350,
+    "prior_price_target": 310
+   },
+   {
+    "date": "2026-07-31T12:24:16+00:00",
+    "firm": "Needham",
+    "to_grade": "Hold",
+    "from_grade": "Hold",
+    "action": "reiterate",
+    "price_target_action": null,
+    "price_target": null,
+    "prior_price_target": null
+   },
+   {
+    "date": "2026-07-31T11:34:35+00:00",
+    "firm": "Rosenblatt",
+    "to_grade": "Neutral",
+    "from_grade": "Neutral",
+    "action": "maintain",
+    "price_target_action": "Raises",
+    "price_target": 300,
+    "prior_price_target": 276
+   },
+   {
+    "date": "2026-07-31T10:57:36+00:00",
+    "firm": "Barclays",
+    "to_grade": "Underweight",
+    "from_grade": "Underweight",
+    "action": "maintain",
+    "price_target_action": "Lowers",
+    "price_target": 245,
+    "prior_price_target": 253
+   },
+   {
+    "date": "2026-07-31T10:45:51+00:00",
+    "firm": "Goldman Sachs",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "maintain",
+    "price_target_action": "Lowers",
+    "price_target": 360,
+    "prior_price_target": 370
+   },
+   {
+    "date": "2026-07-31T10:29:52+00:00",
+    "firm": "Morgan Stanley",
+    "to_grade": "Overweight",
+    "from_grade": "Overweight",
+    "action": "maintain",
+    "price_target_action": "Lowers",
+    "price_target": 360,
+    "prior_price_target": 364
+   },
+   {
+    "date": "2026-07-30T19:15:47+00:00",
+    "firm": "Baird",
+    "to_grade": "Outperform",
+    "from_grade": "Outperform",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 330,
+    "prior_price_target": 330
+   },
+   {
+    "date": "2026-07-30T19:07:07+00:00",
+    "firm": "Argus Research",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 375,
+    "prior_price_target": 375
+   },
+   {
+    "date": "2026-07-23T17:45:07+00:00",
+    "firm": "Morgan Stanley",
+    "to_grade": "Overweight",
+    "from_grade": "Overweight",
+    "action": "maintain",
+    "price_target_action": "Raises",
+    "price_target": 364,
+    "prior_price_target": 360
+   },
+   {
+    "date": "2026-07-17T17:00:52+00:00",
+    "firm": "HSBC",
+    "to_grade": "Buy",
+    "from_grade": "Hold",
+    "action": "upgrade",
+    "price_target_action": "Raises",
+    "price_target": 366,
+    "prior_price_target": 260
+   },
+   {
+    "date": "2026-07-15T18:57:25+00:00",
+    "firm": "Bernstein",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 350,
+    "prior_price_target": 350
+   },
+   {
+    "date": "2026-07-14T11:03:11+00:00",
+    "firm": "Keybanc",
+    "to_grade": "Underweight",
+    "from_grade": "Sector Weight",
+    "action": "downgrade",
+    "price_target_action": "Announces",
+    "price_target": 250,
+    "prior_price_target": null
+   },
+   {
+    "date": "2026-07-13T18:01:47+00:00",
+    "firm": "Citigroup",
+    "to_grade": "Buy",
+    "from_grade": "Buy",
+    "action": "maintain",
+    "price_target_action": "Raises",
+    "price_target": 365,
+    "prior_price_target": 315
+   },
+   {
+    "date": "2026-06-25T20:31:17+00:00",
+    "firm": "Wedbush",
+    "to_grade": "Outperform",
+    "from_grade": "Outperform",
+    "action": "maintain",
+    "price_target_action": "Maintains",
+    "price_target": 400,
+    "prior_price_target": 400
+   },
+   {
+    "date": "2026-06-25T17:20:41+00:00",
+    "firm": "Evercore ISI Group",
+    "to_grade": "Outperform",
+    "from_grade": "Outperform",
+    "action": "reiterate",
+    "price_target_action": "Maintains",
+    "price_target": 365,
+    "prior_price_target": 365
+   },
+   {
+    "date": "2026-06-22T14:34:35+00:00",
+    "firm": "KGI Securities",
+    "to_grade": "Hold",
+    "from_grade": "Outperform",
+    "action": "downgrade",
+    "price_target_action": "Announces",
+    "price_target": 315,
+    "prior_price_target": null
+   }
+  ],
+  "window": {
+   "months": 24,
+   "since": "2024-09-17",
+   "limit": 200,
+   "rows_in_window": 249,
+   "rows_served": 200,
+   "truncated": true,
+   "rows_available": 969,
+   "oldest_available": "2012-09-12"
+  }
+ },
+ "symbol": "AAPL",
+ "family": "analyst_actions"
+}
