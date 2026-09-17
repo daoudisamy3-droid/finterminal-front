@@ -1,0 +1,572 @@
+{
+ "latest": {
+  "source": "fred",
+  "data": {
+   "as_of": "2026-09-15",
+   "requested_date": null,
+   "unit": "percent",
+   "reference_tenor": "10Y",
+   "curves": {
+    "as_of": {
+     "date": "2026-09-15",
+     "target_date": "2026-09-15",
+     "nominal": [
+      {
+       "tenor": "1M",
+       "years": 0.08333333333333333,
+       "value": 3.93
+      },
+      {
+       "tenor": "3M",
+       "years": 0.25,
+       "value": 4.11
+      },
+      {
+       "tenor": "6M",
+       "years": 0.5,
+       "value": 4.17
+      },
+      {
+       "tenor": "1Y",
+       "years": 1.0,
+       "value": 4.39
+      },
+      {
+       "tenor": "2Y",
+       "years": 2.0,
+       "value": 4.67
+      },
+      {
+       "tenor": "3Y",
+       "years": 3.0,
+       "value": 4.76
+      },
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 4.83
+      },
+      {
+       "tenor": "7Y",
+       "years": 7.0,
+       "value": 4.91
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 5.0
+      },
+      {
+       "tenor": "20Y",
+       "years": 20.0,
+       "value": 5.4
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 5.36
+      }
+     ],
+     "real": [
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 2.42
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 2.62
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 3.07
+      }
+     ],
+     "missing_tenors": [],
+     "missing_real_tenors": []
+    },
+    "1m_ago": {
+     "date": "2026-08-14",
+     "target_date": "2026-08-15",
+     "nominal": [
+      {
+       "tenor": "1M",
+       "years": 0.08333333333333333,
+       "value": 3.79
+      },
+      {
+       "tenor": "3M",
+       "years": 0.25,
+       "value": 3.86
+      },
+      {
+       "tenor": "6M",
+       "years": 0.5,
+       "value": 3.95
+      },
+      {
+       "tenor": "1Y",
+       "years": 1.0,
+       "value": 3.98
+      },
+      {
+       "tenor": "2Y",
+       "years": 2.0,
+       "value": 4.17
+      },
+      {
+       "tenor": "3Y",
+       "years": 3.0,
+       "value": 4.24
+      },
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 4.36
+      },
+      {
+       "tenor": "7Y",
+       "years": 7.0,
+       "value": 4.51
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 4.68
+      },
+      {
+       "tenor": "20Y",
+       "years": 20.0,
+       "value": 5.25
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 5.25
+      }
+     ],
+     "real": [
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 2.12
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 2.41
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 3.0
+      }
+     ],
+     "missing_tenors": [],
+     "missing_real_tenors": []
+    },
+    "1y_ago": {
+     "date": "2025-09-15",
+     "target_date": "2025-09-15",
+     "nominal": [
+      {
+       "tenor": "1M",
+       "years": 0.08333333333333333,
+       "value": 4.22
+      },
+      {
+       "tenor": "3M",
+       "years": 0.25,
+       "value": 4.06
+      },
+      {
+       "tenor": "6M",
+       "years": 0.5,
+       "value": 3.81
+      },
+      {
+       "tenor": "1Y",
+       "years": 1.0,
+       "value": 3.64
+      },
+      {
+       "tenor": "2Y",
+       "years": 2.0,
+       "value": 3.54
+      },
+      {
+       "tenor": "3Y",
+       "years": 3.0,
+       "value": 3.5
+      },
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 3.61
+      },
+      {
+       "tenor": "7Y",
+       "years": 7.0,
+       "value": 3.79
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 4.05
+      },
+      {
+       "tenor": "20Y",
+       "years": 20.0,
+       "value": 4.63
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 4.66
+      }
+     ],
+     "real": [
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 1.2
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 1.68
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 2.42
+      }
+     ],
+     "missing_tenors": [],
+     "missing_real_tenors": []
+    }
+   },
+   "spreads": {
+    "10Y_2Y": 0.33,
+    "10Y_3M": 0.89
+   },
+   "series": {
+    "nominal": {
+     "1M": "DGS1MO",
+     "3M": "DGS3MO",
+     "6M": "DGS6MO",
+     "1Y": "DGS1",
+     "2Y": "DGS2",
+     "3Y": "DGS3",
+     "5Y": "DGS5",
+     "7Y": "DGS7",
+     "10Y": "DGS10",
+     "20Y": "DGS20",
+     "30Y": "DGS30"
+    },
+    "real": {
+     "5Y": "DFII5",
+     "10Y": "DFII10",
+     "30Y": "DFII30"
+    }
+   }
+  },
+  "cached": true
+ },
+ "date_1995_06_15": {
+  "source": "fred",
+  "data": {
+   "as_of": "1995-06-15",
+   "requested_date": "1995-06-15",
+   "unit": "percent",
+   "reference_tenor": "10Y",
+   "curves": {
+    "as_of": {
+     "date": "1995-06-15",
+     "target_date": "1995-06-15",
+     "nominal": [
+      {
+       "tenor": "1M",
+       "years": 0.08333333333333333,
+       "value": null
+      },
+      {
+       "tenor": "3M",
+       "years": 0.25,
+       "value": 5.65
+      },
+      {
+       "tenor": "6M",
+       "years": 0.5,
+       "value": 5.71
+      },
+      {
+       "tenor": "1Y",
+       "years": 1.0,
+       "value": 5.65
+      },
+      {
+       "tenor": "2Y",
+       "years": 2.0,
+       "value": 5.73
+      },
+      {
+       "tenor": "3Y",
+       "years": 3.0,
+       "value": 5.81
+      },
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 5.93
+      },
+      {
+       "tenor": "7Y",
+       "years": 7.0,
+       "value": 6.07
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 6.18
+      },
+      {
+       "tenor": "20Y",
+       "years": 20.0,
+       "value": 6.64
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 6.61
+      }
+     ],
+     "real": [
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": null
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": null
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": null
+      }
+     ],
+     "missing_tenors": [
+      "1M"
+     ],
+     "missing_real_tenors": [
+      "5Y",
+      "10Y",
+      "30Y"
+     ]
+    },
+    "1m_ago": {
+     "date": "1995-05-15",
+     "target_date": "1995-05-15",
+     "nominal": [
+      {
+       "tenor": "1M",
+       "years": 0.08333333333333333,
+       "value": null
+      },
+      {
+       "tenor": "3M",
+       "years": 0.25,
+       "value": 5.88
+      },
+      {
+       "tenor": "6M",
+       "years": 0.5,
+       "value": 5.95
+      },
+      {
+       "tenor": "1Y",
+       "years": 1.0,
+       "value": 5.99
+      },
+      {
+       "tenor": "2Y",
+       "years": 2.0,
+       "value": 6.16
+      },
+      {
+       "tenor": "3Y",
+       "years": 3.0,
+       "value": 6.26
+      },
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 6.41
+      },
+      {
+       "tenor": "7Y",
+       "years": 7.0,
+       "value": 6.49
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 6.62
+      },
+      {
+       "tenor": "20Y",
+       "years": 20.0,
+       "value": 7.0
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 6.95
+      }
+     ],
+     "real": [
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": null
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": null
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": null
+      }
+     ],
+     "missing_tenors": [
+      "1M"
+     ],
+     "missing_real_tenors": [
+      "5Y",
+      "10Y",
+      "30Y"
+     ]
+    },
+    "1y_ago": {
+     "date": "1994-06-15",
+     "target_date": "1994-06-15",
+     "nominal": [
+      {
+       "tenor": "1M",
+       "years": 0.08333333333333333,
+       "value": null
+      },
+      {
+       "tenor": "3M",
+       "years": 0.25,
+       "value": 4.23
+      },
+      {
+       "tenor": "6M",
+       "years": 0.5,
+       "value": 4.66
+      },
+      {
+       "tenor": "1Y",
+       "years": 1.0,
+       "value": 5.19
+      },
+      {
+       "tenor": "2Y",
+       "years": 2.0,
+       "value": 5.88
+      },
+      {
+       "tenor": "3Y",
+       "years": 3.0,
+       "value": 6.23
+      },
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": 6.67
+      },
+      {
+       "tenor": "7Y",
+       "years": 7.0,
+       "value": 6.88
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": 7.1
+      },
+      {
+       "tenor": "20Y",
+       "years": 20.0,
+       "value": 7.53
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": 7.41
+      }
+     ],
+     "real": [
+      {
+       "tenor": "5Y",
+       "years": 5.0,
+       "value": null
+      },
+      {
+       "tenor": "10Y",
+       "years": 10.0,
+       "value": null
+      },
+      {
+       "tenor": "30Y",
+       "years": 30.0,
+       "value": null
+      }
+     ],
+     "missing_tenors": [
+      "1M"
+     ],
+     "missing_real_tenors": [
+      "5Y",
+      "10Y",
+      "30Y"
+     ]
+    }
+   },
+   "spreads": {
+    "10Y_2Y": 0.45,
+    "10Y_3M": 0.53
+   },
+   "series": {
+    "nominal": {
+     "1M": "DGS1MO",
+     "3M": "DGS3MO",
+     "6M": "DGS6MO",
+     "1Y": "DGS1",
+     "2Y": "DGS2",
+     "3Y": "DGS3",
+     "5Y": "DGS5",
+     "7Y": "DGS7",
+     "10Y": "DGS10",
+     "20Y": "DGS20",
+     "30Y": "DGS30"
+    },
+    "real": {
+     "5Y": "DFII5",
+     "10Y": "DFII10",
+     "30Y": "DFII30"
+    }
+   }
+  },
+  "cached": false
+ }
+}

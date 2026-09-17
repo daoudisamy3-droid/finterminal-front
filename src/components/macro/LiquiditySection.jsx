@@ -1,0 +1,243 @@
+import { useMemo, useState } from 'react';
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+
+import { SEMANTIC_COLORS } from '../markets/colors';
+import { DataUnavailable } from '../ui';
+import { useMacroExtendedGroup, useMacroNetLiquidity } from '../../hooks/useMacroExtended';
+import { formatNumber } from '../../utils/format';
+import { formatDateShort } from '../../utils/date';
+import { groupView, netLiquidityHeadline, netLiquidityView } from '../../utils/macroExtended';
+import { SECTION_INDICATORS } from './extendedLabels';
+import IndicatorTile from './IndicatorTile';
+import SectionShell, { Card, SectionFooter, SectionSkeleton } from './SectionShell';
+
+const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+const LINE = '#60A5FA';
+
+function LongSeriesTooltip({ active, payload }) {
+  if (!active || !payload?.length) return null;
+  const point = payload[0].payload;
+  return (
+    <div
+      style={{
+        backgroundColor: '#12161D',
+        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderRadius: '8px',
+        padding: '8px 10px',
+        fontFamily: SANS,
+        fontSize: '11px',
+        color: SEMANTIC_COLORS.textSecondary,
+      }}
+    >
+      <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 600 }}>{formatDateShort(point.date)}</div>
+      <div>Liquidité nette : {formatNumber(point.trillions, 3)} Bn $</div>
+      {/* Chaque point porte ses trois composantes, TOUTES EN MILLIONS — l'ON
+          RRP y est déjà converti par le back depuis les milliards de
+          `RRPONTSYD`. La soustraction se vérifie sans rien reconvertir. */}
+      <div style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        Bilan {formatNumber(point.balanceSheet / 1000, 0)} Md$ − TGA {formatNumber(point.tga / 1000, 0)} Md$ − ON RRP{' '}
+        {formatNumber(point.rrp / 1000, 2)} Md$
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Section « Liquidité Fed ».
+ *
+ * L'UNITÉ EST LE PIÈGE DE CETTE SECTION, ET IL SE JOUE DEUX FOIS.
+ *
+ * 1. `net_liquidity` est servie en MILLIONS de dollars (5 896 482) et se lit
+ *    en milliers de milliards : 5,90 Bn $. La rendre avec le formateur des
+ *    autres séries `millions_usd` donnerait « 5 896,5 Md$ », juste mais
+ *    illisible pour la grandeur que ce chiffre mesure. Le libellé long
+ *    « milliers de milliards de dollars » accompagne l'abréviation, qui se lit
+ *    « billion » à l'anglaise une fois sur deux.
+ * 2. `rrp_on` est en MILLIARDS quand ses quatre voisins du même groupe sont en
+ *    millions. C'est exactement l'écart qui aurait fait servir 8 125 579 M$ au
+ *    lieu de 5 898 267 M$ au 2023-01-04 côté back. Le formateur lit l'`unit`
+ *    servie par série, jamais celle du groupe.
+ *
+ * `dates_skipped` EST DIT. Un mercredi sans les trois composantes est écarté,
+ * jamais complété par report de la veille — et la liste du groupe couvre tout
+ * l'historique (353 dates au 2026-09-17, presque toutes d'avant la facilité ON
+ * RRP permanente), d'où un compte plus les plus récentes plutôt que la liste
+ * entière.
+ *
+ * LA SÉRIE LONGUE EST À LA DEMANDE. Trois appels FRED de plus pour un
+ * graphique que la section ne montre pas d'emblée : le lecteur l'ouvre, la
+ * requête part à ce moment-là.
+ */
+export default function LiquiditySection({ id, title, visible }) {
+  const query = useMacroExtendedGroup('liquidity', { enabled: visible });
+  const [longOpen, setLongOpen] = useState(false);
+  const longQuery = useMacroNetLiquidity(undefined, { enabled: visible && longOpen });
+
+  const view = useMemo(
+    () => (query.data ? groupView(query.data, 'liquidity', SECTION_INDICATORS[id]) : null),
+    [query.data, id]
+  );
+  const headline = useMemo(
+    () => netLiquidityHeadline(query.data?.data?.liquidity?.indicators?.net_liquidity),
+    [query.data]
+  );
+  const longSeries = useMemo(() => (longQuery.data ? netLiquidityView(longQuery.data) : null), [longQuery.data]);
+
+  return (
+    <SectionShell id={id} title={title} visible={visible} query={query} view={view} skeletonHeight={340}>
+      {view && (
+        <div className="space-y-2.5">
+          {headline && (
+            <Card>
+              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+                <div>
+                  <div
+                    className="text-[10px] uppercase tracking-[0.08em] font-medium"
+                    style={{ color: SEMANTIC_COLORS.textSecondary }}
+                  >
+                    {headline.label}
+                  </div>
+                  <div
+                    className="mt-1 font-mono font-tabular text-[30px] font-semibold leading-none"
+                    style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+                  >
+                    {headline.valueText}
+                  </div>
+                  <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                    {headline.unitText} · mercredi du {headline.dateText}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                    {headline.changes.map((change) => (
+                      <span key={change.key} className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                        {change.label}{' '}
+                        <span className="font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                          {change.text ?? '—'}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="min-w-[200px]">
+                  <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                    Composantes
+                  </div>
+                  {headline.components.map((component) => (
+                    <div key={component.key} className="flex items-baseline justify-between gap-4 py-0.5">
+                      <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                        <span style={{ color: SEMANTIC_COLORS.textMuted }}>{component.sign} </span>
+                        {component.label}
+                      </span>
+                      <span
+                        className="font-mono font-tabular text-[11px]"
+                        style={{ color: SEMANTIC_COLORS.textPrimary }}
+                        title={component.seriesId ? `FRED ${component.seriesId}` : undefined}
+                      >
+                        {component.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {headline.method && (
+                <div
+                  className="mt-3 pt-3 text-[10px] leading-relaxed"
+                  style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, color: SEMANTIC_COLORS.textTertiary }}
+                >
+                  {headline.method}
+                </div>
+              )}
+              {headline.skippedText && (
+                <div className="mt-1.5 text-[10px]" style={{ color: SEMANTIC_COLORS.amber }}>
+                  {headline.skippedText}
+                </div>
+              )}
+
+              <div className="mt-3">
+                <button
+                  type="button"
+                  onClick={() => setLongOpen((open) => !open)}
+                  className="text-[11px] underline underline-offset-2"
+                  style={{ color: SEMANTIC_COLORS.textSecondary }}
+                  aria-expanded={longOpen}
+                >
+                  {longOpen ? 'Masquer la série longue' : 'Voir la série longue (deux ans, un point par mercredi)'}
+                </button>
+              </div>
+
+              {longOpen && (
+                <div className="mt-3">
+                  {longQuery.isLoading ? (
+                    <SectionSkeleton height={220} />
+                  ) : longQuery.isError || !longSeries || longSeries.state !== 'ok' ? (
+                    <DataUnavailable reason="La série longue n’a pas pu être chargée." />
+                  ) : (
+                    <>
+                      <div style={{ height: '220px' }}>
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={longSeries.points} margin={{ top: 6, right: 10, bottom: 0, left: -6 }}>
+                            <CartesianGrid stroke="rgba(250,250,250,0.06)" strokeDasharray="2 4" vertical={false} />
+                            <XAxis
+                              dataKey="date"
+                              tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+                              axisLine={{ stroke: SEMANTIC_COLORS.cardBorder }}
+                              tickLine={false}
+                              minTickGap={48}
+                              tickFormatter={(value) => formatDateShort(value).slice(3)}
+                            />
+                            <YAxis
+                              domain={['auto', 'auto']}
+                              tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+                              axisLine={false}
+                              tickLine={false}
+                              width={56}
+                              tickFormatter={(value) => `${formatNumber(value, 2)} Bn`}
+                            />
+                            <Tooltip content={<LongSeriesTooltip />} />
+                            <Line
+                              type="monotone"
+                              dataKey="trillions"
+                              stroke={LINE}
+                              strokeWidth={1.6}
+                              dot={false}
+                              isAnimationActive={false}
+                              connectNulls={false}
+                            />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
+                      <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                        Axe en milliers de milliards de dollars · {longSeries.count} mercredis du {longSeries.firstText}{' '}
+                        au {longSeries.lastText}
+                        {longSeries.skippedText ? ` · ${longSeries.skippedText}` : ''}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </Card>
+          )}
+
+          {view.status === 'partial' && (
+            <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+              {view.statusLabel}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
+            {view.indicators.map((indicator) => (
+              <IndicatorTile key={indicator.key} indicator={indicator} dense />
+            ))}
+          </div>
+
+          <SectionFooter
+            source={view.source}
+            cached={view.cached}
+            extra="ON RRP est servi en milliards, les autres composantes en millions — chaque tuile lit l’unité de sa propre série"
+          />
+        </div>
+      )}
+    </SectionShell>
+  );
+}

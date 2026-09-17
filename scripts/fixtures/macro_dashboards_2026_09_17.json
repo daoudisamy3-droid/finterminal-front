@@ -1,0 +1,623 @@
+{
+ "us": {
+  "source": "fred",
+  "data": {
+   "fed_funds_rate": {
+    "value": 3.63,
+    "date": "2026-08-01",
+    "value_3mo_ago": 3.63,
+    "change_3mo_abs": 0.0,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 3.64,
+    "change_6mo_abs": -0.010000000000000231,
+    "change_6mo_pct": null,
+    "value_1y_ago": 4.33,
+    "change_1y_abs": -0.7000000000000002,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 3.63
+     },
+     {
+      "date": "2026-07-01",
+      "value": 3.63
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3.63
+     }
+    ],
+    "series_id": "FEDFUNDS",
+    "label": "Taux effectif des fonds fédéraux (moyenne mensuelle)"
+   },
+   "treasury_10y": {
+    "value": 5.0,
+    "date": "2026-09-15",
+    "value_3mo_ago": 4.47,
+    "change_3mo_abs": 0.5300000000000002,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 4.28,
+    "change_6mo_abs": 0.7199999999999998,
+    "change_6mo_pct": null,
+    "value_1y_ago": 4.05,
+    "change_1y_abs": 0.9500000000000002,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-11",
+      "value": 4.96
+     },
+     {
+      "date": "2026-09-14",
+      "value": 4.97
+     },
+     {
+      "date": "2026-09-15",
+      "value": 5.0
+     }
+    ],
+    "series_id": "DGS10",
+    "label": "Rendement du Trésor US à 10 ans"
+   },
+   "treasury_2y": {
+    "value": 4.67,
+    "date": "2026-09-15",
+    "value_3mo_ago": 4.07,
+    "change_3mo_abs": 0.5999999999999996,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 3.73,
+    "change_6mo_abs": 0.94,
+    "change_6mo_pct": null,
+    "value_1y_ago": 3.54,
+    "change_1y_abs": 1.13,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-11",
+      "value": 4.63
+     },
+     {
+      "date": "2026-09-14",
+      "value": 4.65
+     },
+     {
+      "date": "2026-09-15",
+      "value": 4.67
+     }
+    ],
+    "series_id": "DGS2",
+    "label": "Rendement du Trésor US à 2 ans"
+   },
+   "treasury_30y": {
+    "value": 5.36,
+    "date": "2026-09-15",
+    "value_3mo_ago": 4.97,
+    "change_3mo_abs": 0.39000000000000057,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 4.9,
+    "change_6mo_abs": 0.45999999999999996,
+    "change_6mo_pct": null,
+    "value_1y_ago": 4.66,
+    "change_1y_abs": 0.7000000000000002,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-11",
+      "value": 5.35
+     },
+     {
+      "date": "2026-09-14",
+      "value": 5.34
+     },
+     {
+      "date": "2026-09-15",
+      "value": 5.36
+     }
+    ],
+    "series_id": "DGS30",
+    "label": "Rendement du Trésor US à 30 ans"
+   },
+   "spread_10y_2y": {
+    "value": 0.27,
+    "date": "2026-09-16",
+    "value_3mo_ago": 0.38,
+    "change_3mo_abs": -0.10999999999999999,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 0.55,
+    "change_6mo_abs": -0.28,
+    "change_6mo_pct": null,
+    "value_1y_ago": 0.53,
+    "change_1y_abs": -0.26,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-14",
+      "value": 0.32
+     },
+     {
+      "date": "2026-09-15",
+      "value": 0.33
+     },
+     {
+      "date": "2026-09-16",
+      "value": 0.27
+     }
+    ],
+    "series_id": "T10Y2Y",
+    "label": "Écart de rendement Trésor US 10 ans - 2 ans"
+   },
+   "cpi": {
+    "value": 334.131,
+    "date": "2026-08-01",
+    "value_3mo_ago": 333.979,
+    "change_3mo_abs": 0.1519999999999868,
+    "change_3mo_pct": 0.04551184355902222,
+    "value_6mo_ago": 327.46,
+    "change_6mo_abs": 6.670999999999992,
+    "change_6mo_pct": 2.0371953826421527,
+    "value_1y_ago": 323.291,
+    "change_1y_abs": 10.839999999999975,
+    "change_1y_pct": 3.353016322755652,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 332.568
+     },
+     {
+      "date": "2026-07-01",
+      "value": 332.813
+     },
+     {
+      "date": "2026-08-01",
+      "value": 334.131
+     }
+    ],
+    "series_id": "CPIAUCSL",
+    "label": "Indice des prix à la consommation (CPI-U), niveau"
+   },
+   "core_cpi": {
+    "value": 337.765,
+    "date": "2026-08-01",
+    "value_3mo_ago": 336.121,
+    "change_3mo_abs": 1.6440000000000055,
+    "change_3mo_pct": 0.4891095766108055,
+    "value_6mo_ago": 333.512,
+    "change_6mo_abs": 4.252999999999986,
+    "change_6mo_pct": 1.2752164839645908,
+    "value_1y_ago": 329.7,
+    "change_1y_abs": 8.064999999999998,
+    "change_1y_pct": 2.4461631786472546,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 336.065
+     },
+     {
+      "date": "2026-07-01",
+      "value": 336.789
+     },
+     {
+      "date": "2026-08-01",
+      "value": 337.765
+     }
+    ],
+    "series_id": "CPILFESL",
+    "label": "CPI hors alimentation et énergie, niveau"
+   },
+   "pce": {
+    "value": 131.659,
+    "date": "2026-07-01",
+    "value_3mo_ago": 130.946,
+    "change_3mo_abs": 0.7129999999999939,
+    "change_3mo_pct": 0.5444992592366272,
+    "value_6mo_ago": 129.023,
+    "change_6mo_abs": 2.6359999999999957,
+    "change_6mo_pct": 2.0430465885927283,
+    "value_1y_ago": 126.96,
+    "change_1y_abs": 4.698999999999998,
+    "change_1y_pct": 3.7011657214870812,
+    "history_12mo": [
+     {
+      "date": "2026-05-01",
+      "value": 131.576
+     },
+     {
+      "date": "2026-06-01",
+      "value": 131.454
+     },
+     {
+      "date": "2026-07-01",
+      "value": 131.659
+     }
+    ],
+    "series_id": "PCEPI",
+    "label": "Indice des prix PCE, niveau"
+   },
+   "gdp": {
+    "value": 1.5,
+    "date": "2026-04-01",
+    "value_3mo_ago": 2.1,
+    "change_3mo_abs": -0.6000000000000001,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 0.5,
+    "change_6mo_abs": 1.0,
+    "change_6mo_pct": null,
+    "value_1y_ago": 3.8,
+    "change_1y_abs": -2.3,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2025-10-01",
+      "value": 0.5
+     },
+     {
+      "date": "2026-01-01",
+      "value": 2.1
+     },
+     {
+      "date": "2026-04-01",
+      "value": 1.5
+     }
+    ],
+    "series_id": "A191RL1Q225SBEA",
+    "label": "Croissance du PIB réel US, taux trimestriel annualisé"
+   },
+   "unemployment": {
+    "value": 4.1,
+    "date": "2026-08-01",
+    "value_3mo_ago": 4.3,
+    "change_3mo_abs": -0.20000000000000018,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 4.4,
+    "change_6mo_abs": -0.3000000000000007,
+    "change_6mo_pct": null,
+    "value_1y_ago": 4.3,
+    "change_1y_abs": -0.20000000000000018,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 4.2
+     },
+     {
+      "date": "2026-07-01",
+      "value": 4.1
+     },
+     {
+      "date": "2026-08-01",
+      "value": 4.1
+     }
+    ],
+    "series_id": "UNRATE",
+    "label": "Taux de chômage US"
+   },
+   "high_yield_spread": {
+    "value": 2.7,
+    "date": "2026-09-16",
+    "value_3mo_ago": 2.71,
+    "change_3mo_abs": -0.009999999999999787,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 3.27,
+    "change_6mo_abs": -0.5699999999999998,
+    "change_6mo_pct": null,
+    "value_1y_ago": 2.79,
+    "change_1y_abs": -0.08999999999999986,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-14",
+      "value": 2.71
+     },
+     {
+      "date": "2026-09-15",
+      "value": 2.76
+     },
+     {
+      "date": "2026-09-16",
+      "value": 2.7
+     }
+    ],
+    "series_id": "BAMLH0A0HYM2",
+    "label": "Spread ICE BofA US High Yield (OAS)"
+   },
+   "dxy": {
+    "value": 118.2126,
+    "date": "2026-09-11",
+    "value_3mo_ago": 120.1174,
+    "change_3mo_abs": -1.9048000000000087,
+    "change_3mo_pct": -1.58578191003136,
+    "value_6mo_ago": 119.2885,
+    "change_6mo_abs": -1.0759000000000043,
+    "change_6mo_pct": -0.9019310327483406,
+    "value_1y_ago": 119.9534,
+    "change_1y_abs": -1.7408000000000072,
+    "change_1y_pct": -1.4512302277384446,
+    "history_12mo": [
+     {
+      "date": "2026-09-09",
+      "value": 117.8834
+     },
+     {
+      "date": "2026-09-10",
+      "value": 118.0787
+     },
+     {
+      "date": "2026-09-11",
+      "value": 118.2126
+     }
+    ],
+    "series_id": "DTWEXBGS",
+    "label": "Indice dollar large nominal de la Fed (DTWEXBGS, 26 devises) — pas l'ICE DXY"
+   },
+   "retail_sales": {
+    "value": 773947.0,
+    "date": "2026-08-01",
+    "value_3mo_ago": 766192.0,
+    "change_3mo_abs": 7755.0,
+    "change_3mo_pct": 1.0121483910038216,
+    "value_6mo_ago": 741278.0,
+    "change_6mo_abs": 32669.0,
+    "change_6mo_pct": 4.407118516939663,
+    "value_1y_ago": 730037.0,
+    "change_1y_abs": 43910.0,
+    "change_1y_pct": 6.014763635267801,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 768587.0
+     },
+     {
+      "date": "2026-07-01",
+      "value": 764462.0
+     },
+     {
+      "date": "2026-08-01",
+      "value": 773947.0
+     }
+    ],
+    "series_id": "RSAFS",
+    "label": "Ventes de détail US (millions de $)"
+   },
+   "m2": {
+    "value": 23218.0,
+    "date": "2026-07-01",
+    "value_3mo_ago": 22756.7,
+    "change_3mo_abs": 461.2999999999993,
+    "change_3mo_pct": 2.0270953169835666,
+    "value_6mo_ago": 22413.4,
+    "change_6mo_abs": 804.5999999999985,
+    "change_6mo_pct": 3.5898168060178217,
+    "value_1y_ago": 22025.5,
+    "change_1y_abs": 1192.5,
+    "change_1y_pct": 5.414179019772536,
+    "history_12mo": [
+     {
+      "date": "2026-05-01",
+      "value": 23013.9
+     },
+     {
+      "date": "2026-06-01",
+      "value": 23115.2
+     },
+     {
+      "date": "2026-07-01",
+      "value": 23218.0
+     }
+    ],
+    "series_id": "M2SL",
+    "label": "Masse monétaire M2 (milliards de $)"
+   }
+  },
+  "cached": true
+ },
+ "eu": {
+  "source": "ecb",
+  "data": {
+   "ecb_main_rate": {
+    "value": 2.5,
+    "date": "2026-09-17",
+    "value_3mo_ago": 2.25,
+    "change_3mo_abs": 0.25,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 2.0,
+    "change_6mo_abs": 0.5,
+    "change_6mo_pct": null,
+    "value_1y_ago": 2.0,
+    "change_1y_abs": 0.5,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-15",
+      "value": 2.25
+     },
+     {
+      "date": "2026-09-16",
+      "value": 2.5
+     },
+     {
+      "date": "2026-09-17",
+      "value": 2.5
+     }
+    ],
+    "series_id": "FM.D.U2.EUR.4F.KR.DFR.LEV",
+    "label": "Taux directeur BCE : facilité de dépôt (DFR)"
+   },
+   "ecb_mrr": {
+    "value": 2.65,
+    "date": "2026-09-17",
+    "value_3mo_ago": 2.4,
+    "change_3mo_abs": 0.25,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 2.15,
+    "change_6mo_abs": 0.5,
+    "change_6mo_pct": null,
+    "value_1y_ago": 2.15,
+    "change_1y_abs": 0.5,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-15",
+      "value": 2.4
+     },
+     {
+      "date": "2026-09-16",
+      "value": 2.65
+     },
+     {
+      "date": "2026-09-17",
+      "value": 2.65
+     }
+    ],
+    "series_id": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
+    "label": "Taux des opérations principales de refinancement BCE (MRR)"
+   },
+   "hicp": {
+    "value": 3.2,
+    "date": "2026-08-01",
+    "value_3mo_ago": 3.2,
+    "change_3mo_abs": 0.0,
+    "change_3mo_pct": 0.0,
+    "value_6mo_ago": 1.9,
+    "change_6mo_abs": 1.3000000000000003,
+    "change_6mo_pct": 68.42105263157896,
+    "value_1y_ago": 2.0,
+    "change_1y_abs": 1.2000000000000002,
+    "change_1y_pct": 60.00000000000001,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 2.8
+     },
+     {
+      "date": "2026-07-01",
+      "value": 2.9
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3.2
+     }
+    ],
+    "series_id": "HICP.M.U2.N.000000.4D0.ANR",
+    "label": "Inflation zone euro (IPCH), glissement annuel (flux HICP d'Eurostat)"
+   },
+   "gdp_eur": {
+    "value": 0.4889328315877739,
+    "date": "2026-01-01",
+    "value_3mo_ago": 1.0658844596842298,
+    "change_3mo_abs": -0.576951628096456,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 1.1686332885105788,
+    "change_6mo_abs": -0.6797004569228049,
+    "change_6mo_pct": null,
+    "value_1y_ago": 1.587224483354177,
+    "change_1y_abs": -1.0982916517664032,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2025-07-01",
+      "value": 1.1686332885105788
+     },
+     {
+      "date": "2025-10-01",
+      "value": 1.0658844596842298
+     },
+     {
+      "date": "2026-01-01",
+      "value": 0.4889328315877739
+     }
+    ],
+    "series_id": "MNA.Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
+    "label": "Croissance du PIB réel zone euro, glissement annuel"
+   },
+   "unemployment_eur": {
+    "value": 6.4,
+    "date": "2026-07-01",
+    "value_3mo_ago": 6.4,
+    "change_3mo_abs": 0.0,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 6.4,
+    "change_6mo_abs": 0.0,
+    "change_6mo_pct": null,
+    "value_1y_ago": 6.3,
+    "change_1y_abs": 0.10000000000000053,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-05-01",
+      "value": 6.4
+     },
+     {
+      "date": "2026-06-01",
+      "value": 6.4
+     },
+     {
+      "date": "2026-07-01",
+      "value": 6.4
+     }
+    ],
+    "series_id": "LFSI.M.I9.S.UNEHRT.TOTAL0.15_74.T",
+    "label": "Taux de chômage zone euro"
+   },
+   "euribor_3m": {
+    "value": 2.5131429,
+    "date": "2026-08-01",
+    "value_3mo_ago": 2.2261,
+    "change_3mo_abs": 0.2870428999999999,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 2.0113,
+    "change_6mo_abs": 0.5018429000000002,
+    "change_6mo_pct": null,
+    "value_1y_ago": 2.0210952,
+    "change_1y_abs": 0.4920477000000001,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-06-01",
+      "value": 2.339
+     },
+     {
+      "date": "2026-07-01",
+      "value": 2.4253913
+     },
+     {
+      "date": "2026-08-01",
+      "value": 2.5131429
+     }
+    ],
+    "series_id": "FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA",
+    "label": "Euribor 3 mois (moyenne mensuelle)"
+   },
+   "estr": {
+    "value": 2.441,
+    "date": "2026-09-16",
+    "value_3mo_ago": 1.931,
+    "change_3mo_abs": 0.5099999999999998,
+    "change_3mo_pct": null,
+    "value_6mo_ago": 1.932,
+    "change_6mo_abs": 0.5089999999999999,
+    "change_6mo_pct": null,
+    "value_1y_ago": 1.926,
+    "change_1y_abs": 0.5149999999999999,
+    "change_1y_pct": null,
+    "history_12mo": [
+     {
+      "date": "2026-09-14",
+      "value": 2.19
+     },
+     {
+      "date": "2026-09-15",
+      "value": 2.19
+     },
+     {
+      "date": "2026-09-16",
+      "value": 2.441
+     }
+    ],
+    "series_id": "EST.B.EU000A2X2A25.WT",
+    "label": "€STR (taux au jour le jour)"
+   }
+  },
+  "cached": true
+ }
+}

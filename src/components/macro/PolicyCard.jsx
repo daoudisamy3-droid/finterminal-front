@@ -1,4 +1,4 @@
-import { SEMANTIC_COLORS, pnlTextHex } from '../markets/colors';
+import { SEMANTIC_COLORS } from '../markets/colors';
 import { formatMacroValue, formatObservationDate } from './labels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -10,7 +10,7 @@ function SatelliteRow({ label, value, format }) {
         {label}
       </span>
       <span
-        className="text-[13px] font-medium"
+        className="font-mono font-tabular text-[13px] font-medium"
         style={{ color: SEMANTIC_COLORS.textPrimary }}
       >
         {formatMacroValue(value, format)}
@@ -24,18 +24,11 @@ export default function PolicyCard({
   rateLabel,
   mainRate,
   satellites,
+  seriesId,
+  footnote,
 }) {
   const value = mainRate?.value;
   const change1yAbs = mainRate?.change_1y_abs;
-  // For policy rates, a CUT (negative) is loosening = blue-leaning. Color shown is sign-based info.
-  const change1yColor =
-    change1yAbs === null || change1yAbs === undefined
-      ? SEMANTIC_COLORS.textTertiary
-      : change1yAbs > 0
-      ? SEMANTIC_COLORS.redMid
-      : change1yAbs < 0
-      ? SEMANTIC_COLORS.greenMid
-      : SEMANTIC_COLORS.textSecondary;
 
   return (
     <div
@@ -53,6 +46,7 @@ export default function PolicyCard({
       >
         {bankLabel}
       </div>
+      {/* Le libellé vient du back : c'est LUI qui sait quelle série il sert. */}
       <div
         className="text-[14px] font-medium mt-0.5"
         style={{ color: SEMANTIC_COLORS.textPrimary }}
@@ -61,7 +55,7 @@ export default function PolicyCard({
       </div>
 
       <div
-        className="text-[26px] font-semibold leading-tight mt-2"
+        className="font-mono font-tabular text-[26px] font-semibold leading-tight mt-2"
         style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
       >
         {formatMacroValue(value, 'percent')}
@@ -71,9 +65,19 @@ export default function PolicyCard({
         <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
           {formatObservationDate(mainRate?.date)}
         </span>
+        {/* AUCUNE COULEUR sur la variation d'un taux directeur. La version
+            précédente peignait une hausse en rouge et une baisse en vert, ce
+            qui est un avis : un resserrement n'est ni bon ni mauvais en soi, et
+            la convention s'inverse selon qu'on détient des obligations ou des
+            actions. Le signe suffit. */}
         {change1yAbs !== null && change1yAbs !== undefined && (
-          <span className="text-[11px]" style={{ color: change1yColor }}>
+          <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
             {formatMacroValue(change1yAbs, 'percent_pts')} vs 1 an
+          </span>
+        )}
+        {seriesId && (
+          <span className="font-mono text-[10px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+            {seriesId}
           </span>
         )}
       </div>
@@ -91,6 +95,15 @@ export default function PolicyCard({
           />
         ))}
       </div>
+
+      {footnote && (
+        <div
+          className="mt-3 pt-2.5 text-[10px] leading-relaxed"
+          style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, color: SEMANTIC_COLORS.textTertiary }}
+        >
+          {footnote}
+        </div>
+      )}
     </div>
   );
 }
