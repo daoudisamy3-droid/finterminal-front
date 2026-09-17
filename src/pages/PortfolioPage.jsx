@@ -12,6 +12,7 @@ import {
 import RiskSection from '../components/portfolio/RiskSection';
 import PerformanceHeader from '../components/portfolio/PerformanceHeader';
 import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
+import PerformanceCard from '../components/portfolio/PerformanceCard';
 import CashCard from '../components/portfolio/CashCard';
 import SectorExposureCard from '../components/portfolio/SectorExposureCard';
 import TransactionForm from '../components/portfolio/TransactionForm';
@@ -342,6 +343,10 @@ function PortfolioContent({ data }) {
           lui-même, exactement comme <RiskSection/> plus bas. */}
       <PerformanceHeader />
       <PortfolioValueChart />
+      {/* Juste sous la courbe de valeur : c'est elle que la carte dit ne PAS
+          être une performance (versements compris). Autonome, comme les deux
+          blocs au-dessus. */}
+      <PerformanceCard />
 
       {/* SAISIE — le premier chemin d'écriture de l'application.
           Le formulaire n'est pas une page à part : la saisie se fait en
