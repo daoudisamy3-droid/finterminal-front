@@ -747,11 +747,15 @@ check('entrée absente : rien', policyRateView(undefined), null);
 
 console.log('\nStructure de la page — une requête par section, jamais plus');
 
-check('douze sections', MACRO_SECTIONS.length, 12);
+// Le compteur a bougé 12 → 14 avec les deux sections énergie (pétrole et gaz),
+// délibérément : deux rapports EIA, deux routes, deux régimes de fraîcheur, donc
+// deux sections d'une requête chacune. Leur logique propre est vérifiée par
+// `npm run check:energy` ; ici on ne verrouille que la STRUCTURE de la page.
+check('quatorze sections', MACRO_SECTIONS.length, 14);
 check(
-  'cinq sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'sept sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
-  ['politique', 'inflation', 'activite', 'publications', 'positionnement']
+  ['politique', 'inflation', 'activite', 'petrole', 'gaz', 'publications', 'positionnement']
 );
 check(
   'les sept groupes sont demandés par sept sections distinctes',
