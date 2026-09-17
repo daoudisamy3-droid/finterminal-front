@@ -1,0 +1,386 @@
+{
+ "all": {
+  "source": "cftc",
+  "data": {
+   "as_of": "2026-09-17",
+   "reports": {
+    "traders_in_financial_futures_futures_only": {
+     "dataset": "gpe5-46if",
+     "category": "leveraged_funds",
+     "dataset_last_modified": "Fri, 11 Sep 2026 19:30:10 GMT",
+     "available": true,
+     "truncated": false
+    },
+    "disaggregated_futures_only": {
+     "dataset": "72hh-3qpy",
+     "category": "managed_money",
+     "dataset_last_modified": "Fri, 11 Sep 2026 19:30:10 GMT",
+     "available": true,
+     "truncated": false
+    }
+   },
+   "contracts": [
+    {
+     "key": "ES",
+     "label": "E-mini S&P 500 (CME)",
+     "cftc_contract_market_code": "13874A",
+     "yahoo_symbol": "ES=F",
+     "report": "traders_in_financial_futures_futures_only",
+     "category": "leveraged_funds",
+     "status": "ok",
+     "cftc_market_name": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
+     "contract_units": "($50 X S&P 500 INDEX)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 155517,
+     "short": 496621,
+     "net": -341104,
+     "net_change_1w": -23540,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2071836,
+     "net_pct_open_interest": -16.46,
+     "percentile_3y": 49.0,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -515520,
+      "net_max": -188500
+     },
+     "secondary": {
+      "category": "asset_managers",
+      "long": 1153305,
+      "short": 240944,
+      "net": 912361
+     }
+    },
+    {
+     "key": "NQ",
+     "label": "E-mini Nasdaq-100 (CME)",
+     "cftc_contract_market_code": "209742",
+     "yahoo_symbol": "NQ=F",
+     "report": "traders_in_financial_futures_futures_only",
+     "category": "leveraged_funds",
+     "status": "ok",
+     "cftc_market_name": "NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE",
+     "contract_units": "(NASDAQ 100 STOCK INDEX X $20)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 47674,
+     "short": 79546,
+     "net": -31872,
+     "net_change_1w": -17780,
+     "net_change_unavailable_reason": null,
+     "open_interest": 295151,
+     "net_pct_open_interest": -10.8,
+     "percentile_3y": 59.2,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -89125,
+      "net_max": 17619
+     },
+     "secondary": {
+      "category": "asset_managers",
+      "long": 111052,
+      "short": 35526,
+      "net": 75526
+     }
+    },
+    {
+     "key": "ZN",
+     "label": "Note du Trésor US à 10 ans (CBOT)",
+     "cftc_contract_market_code": "043602",
+     "yahoo_symbol": "ZN=F",
+     "report": "traders_in_financial_futures_futures_only",
+     "category": "leveraged_funds",
+     "status": "ok",
+     "cftc_market_name": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+     "contract_units": "(CONTRACTS OF $100,000 FACE VALUE)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 391836,
+     "short": 2330590,
+     "net": -1938754,
+     "net_change_1w": 123748,
+     "net_change_unavailable_reason": null,
+     "open_interest": 5225295,
+     "net_pct_open_interest": -37.1,
+     "percentile_3y": 45.9,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -2534616,
+      "net_max": -1066372
+     },
+     "secondary": {
+      "category": "asset_managers",
+      "long": 3258404,
+      "short": 696723,
+      "net": 2561681
+     }
+    },
+    {
+     "key": "6E",
+     "label": "Euro FX, EUR/USD (CME)",
+     "cftc_contract_market_code": "099741",
+     "yahoo_symbol": "6E=F",
+     "report": "traders_in_financial_futures_futures_only",
+     "category": "leveraged_funds",
+     "status": "ok",
+     "cftc_market_name": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
+     "contract_units": "(CONTRACTS OF EUR 125,000)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 94808,
+     "short": 128093,
+     "net": -33285,
+     "net_change_1w": 4888,
+     "net_change_unavailable_reason": null,
+     "open_interest": 942464,
+     "net_pct_open_interest": -3.53,
+     "percentile_3y": 14.0,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -65198,
+      "net_max": 56107
+     },
+     "secondary": {
+      "category": "asset_managers",
+      "long": 484443,
+      "short": 233765,
+      "net": 250678
+     }
+    },
+    {
+     "key": "CL",
+     "label": "Pétrole WTI (NYMEX)",
+     "cftc_contract_market_code": "067651",
+     "yahoo_symbol": "CL=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+     "contract_units": "(CONTRACTS OF 1,000 BARRELS)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 218960,
+     "short": 107229,
+     "net": 111731,
+     "net_change_1w": 17450,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1939911,
+     "net_pct_open_interest": 5.76,
+     "percentile_3y": 58.0,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -38154,
+      "net_max": 301660
+     }
+    },
+    {
+     "key": "NG",
+     "label": "Gaz naturel Henry Hub (NYMEX)",
+     "cftc_contract_market_code": "023651",
+     "yahoo_symbol": "NG=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE",
+     "contract_units": "(Contracts of 10,000 MMBTU'S)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 262109,
+     "short": 358851,
+     "net": -96742,
+     "net_change_1w": -7261,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1823243,
+     "net_pct_open_interest": -5.31,
+     "percentile_3y": 22.9,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -160729,
+      "net_max": 108350
+     }
+    },
+    {
+     "key": "GC",
+     "label": "Or (COMEX)",
+     "cftc_contract_market_code": "088691",
+     "yahoo_symbol": "GC=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "GOLD - COMMODITY EXCHANGE INC.",
+     "contract_units": "(CONTRACTS OF 100 TROY OUNCES)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 145804,
+     "short": 10832,
+     "net": 134972,
+     "net_change_1w": -1799,
+     "net_change_unavailable_reason": null,
+     "open_interest": 411227,
+     "net_pct_open_interest": 32.82,
+     "percentile_3y": 55.4,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -26767,
+      "net_max": 219029
+     }
+    },
+    {
+     "key": "SI",
+     "label": "Argent (COMEX)",
+     "cftc_contract_market_code": "084691",
+     "yahoo_symbol": "SI=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "SILVER - COMMODITY EXCHANGE INC.",
+     "contract_units": "(CONTRACTS OF 5,000 TROY OUNCES)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 21148,
+     "short": 6762,
+     "net": 14386,
+     "net_change_1w": 1788,
+     "net_change_unavailable_reason": null,
+     "open_interest": 103250,
+     "net_pct_open_interest": 13.93,
+     "percentile_3y": 35.0,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -8983,
+      "net_max": 49488
+     }
+    },
+    {
+     "key": "HG",
+     "label": "Cuivre (COMEX)",
+     "cftc_contract_market_code": "085692",
+     "yahoo_symbol": "HG=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "COPPER- #1 - COMMODITY EXCHANGE INC.",
+     "contract_units": "(CONTRACTS OF 25,000 POUNDS)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 98007,
+     "short": 15853,
+     "net": 82154,
+     "net_change_1w": 9272,
+     "net_change_unavailable_reason": null,
+     "open_interest": 297491,
+     "net_pct_open_interest": 27.62,
+     "percentile_3y": 100.0,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -43928,
+      "net_max": 82154
+     }
+    }
+   ]
+  }
+ },
+ "gc_hg": {
+  "source": "cftc",
+  "data": {
+   "as_of": "2026-09-17",
+   "reports": {
+    "disaggregated_futures_only": {
+     "dataset": "72hh-3qpy",
+     "category": "managed_money",
+     "dataset_last_modified": "Fri, 11 Sep 2026 19:30:10 GMT",
+     "available": true,
+     "truncated": false
+    }
+   },
+   "contracts": [
+    {
+     "key": "GC",
+     "label": "Or (COMEX)",
+     "cftc_contract_market_code": "088691",
+     "yahoo_symbol": "GC=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "GOLD - COMMODITY EXCHANGE INC.",
+     "contract_units": "(CONTRACTS OF 100 TROY OUNCES)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 145804,
+     "short": 10832,
+     "net": 134972,
+     "net_change_1w": -1799,
+     "net_change_unavailable_reason": null,
+     "open_interest": 411227,
+     "net_pct_open_interest": 32.82,
+     "percentile_3y": 55.4,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -26767,
+      "net_max": 219029
+     }
+    },
+    {
+     "key": "HG",
+     "label": "Cuivre (COMEX)",
+     "cftc_contract_market_code": "085692",
+     "yahoo_symbol": "HG=F",
+     "report": "disaggregated_futures_only",
+     "category": "managed_money",
+     "status": "ok",
+     "cftc_market_name": "COPPER- #1 - COMMODITY EXCHANGE INC.",
+     "contract_units": "(CONTRACTS OF 25,000 POUNDS)",
+     "report_date": "2026-09-08",
+     "typical_release_date": "2026-09-11",
+     "data_age_days": 9,
+     "long": 98007,
+     "short": 15853,
+     "net": 82154,
+     "net_change_1w": 9272,
+     "net_change_unavailable_reason": null,
+     "open_interest": 297491,
+     "net_pct_open_interest": 27.62,
+     "percentile_3y": 100.0,
+     "percentile_unavailable_reason": null,
+     "window_3y": {
+      "reports": 157,
+      "start": "2023-09-09",
+      "net_min": -43928,
+      "net_max": 82154
+     }
+    }
+   ]
+  }
+ }
+}
