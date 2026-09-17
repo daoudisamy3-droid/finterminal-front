@@ -94,7 +94,9 @@ export default function SmartMoneyTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
-  const currency = profile?.currency || 'USD';
+  // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
+  // défaut — une devise absente rend un montant nu, pas un montant en $.
+  const currency = profile?.currency ?? null;
 
   const insidersResult = useTickerInsiders(upperSymbol);
   const holdersResult = useTickerHolders(upperSymbol);

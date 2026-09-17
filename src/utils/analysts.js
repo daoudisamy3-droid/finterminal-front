@@ -18,9 +18,10 @@
  * `USD`. Les PRÉVISIONS sont en devise de publication (`reportedCurrency`), les
  * OBJECTIFS DE COURS en devise de cotation. Formater un BPA de RIO.L avec la
  * devise du profil le disait en pence — faux d'une devise et d'un facteur 100.
- * Et `formatCurrency` retombe sur « $ » pour toute devise qu'il ne connaît pas,
- * `GBp` compris : d'où `formatAmount`, qui écrit le code plutôt que d'inventer
- * un symbole.
+ * `formatCurrency` retombait en plus sur « $ » pour toute devise qu'il ne
+ * connaissait pas, `GBp` compris ; cette règle a été REMONTÉE dans `format.js`
+ * (devise servie sans symbole → son code ; devise absente → montant nu), et
+ * `formatAmount` n'est plus qu'un alias qui nomme l'intention.
  *
  * ## `null` ≠ 0
  *
@@ -28,7 +29,7 @@
  * 0, une révision à 0 %, une croissance à 0 sont des mesures.
  */
 
-import { formatCurrency, formatLargeNumber, formatNumber, formatPercent } from './format.js';
+import { currencySymbol, formatCurrency, formatLargeNumber, formatNumber, formatPercent } from './format.js';
 import { formatDateShort } from './date.js';
 import {
   actionLabel,
@@ -46,28 +47,31 @@ export const isMissing = (value) =>
 
 // --- Devises ------------------------------------------------------------------
 
-// Les quatre devises que `formatCurrency` sait écrire. Toute autre passe par
-// son code ISO, écrit en toutes lettres.
-const KNOWN_BY_FORMAT_CURRENCY = new Set(['USD', 'EUR', 'GBP', 'JPY']);
-const LARGE_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', JPY: '¥' };
+// LA RÈGLE A ÉTÉ REMONTÉE DANS `format.js`, ET LA COPIE LOCALE A DISPARU.
+//
+// Ces deux fonctions existaient parce que `formatCurrency` retombait sur « $ »
+// pour toute devise inconnue : elles rattrapaient le défaut pour le seul onglet
+// Analystes, au prix d'un `KNOWN_BY_FORMAT_CURRENCY` et d'un `LARGE_SYMBOLS`
+// qui RECOPIAIENT les branches de `formatCurrency`. Un miroir codé à la main
+// d'une table voisine se périme en silence : une devise ajoutée à `format.js`
+// n'entrait pas dans le `Set`, donc elle continuait de sortir en code ISO alors
+// que son symbole existait.
+//
+// `formatCurrency` et `formatLargeNumber` portent désormais la règle eux-mêmes.
+// Les deux fonctions restent comme ALIAS — elles nomment l'intention (« le
+// montant est dans la devise de la DONNÉE, jamais celle du profil ») et sont
+// appelées en dix endroits de l'onglet — mais elles ne décident plus rien.
 
-/** Montant unitaire dans SA devise. Devise inconnue → nombre nu, jamais « $ ». */
+/** Montant unitaire dans SA devise. Devise inconnue → code ISO ; absente → nombre nu. */
 export function formatAmount(value, currency, decimals = 2) {
   if (isMissing(value)) return '—';
-  if (!currency) return formatNumber(value, decimals);
-  if (KNOWN_BY_FORMAT_CURRENCY.has(currency)) {
-    return formatCurrency(value, currency, decimals);
-  }
-  // `GBp` = pence sterling. Écrit tel quel : « 7 622,90 GBp » se lit, un
-  // « p » isolé se confond avec une unité.
-  return `${formatNumber(value, decimals)} ${currency}`;
+  return formatCurrency(value, currency ?? null, decimals);
 }
 
-/** Grand montant (Md, M…) dans SA devise. Devise inconnue → sans symbole. */
+/** Grand montant (Md, M…) dans SA devise. Devise absente → sans symbole. */
 export function formatLargeAmount(value, currency) {
   if (isMissing(value)) return '—';
-  const symbol = currency ? LARGE_SYMBOLS[currency] ?? currency : '';
-  return formatLargeNumber(value, symbol).trim();
+  return formatLargeNumber(value, currencySymbol(currency));
 }
 
 /** « 2026-09-10T13:14:37+00:00 » → « 10/09/2026 », sans passer par le fuseau. */

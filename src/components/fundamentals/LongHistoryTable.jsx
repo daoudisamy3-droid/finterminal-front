@@ -1,11 +1,10 @@
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { CONCEPT_LABELS, CONCEPT_ORDER } from './longHistoryLabels';
 
-export default function LongHistoryTable({ data, currency = 'USD' }) {
+export default function LongHistoryTable({ data, currency = null }) {
   if (!data || !data.years || data.years.length === 0) return null;
 
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  const currencySymbol = symbolFor(currency);
   const { years, concepts, coverage } = data;
   const byKey = Object.fromEntries(concepts.map((c) => [c.key, c]));
 

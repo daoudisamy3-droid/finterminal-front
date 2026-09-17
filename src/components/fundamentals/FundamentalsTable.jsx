@@ -1,10 +1,9 @@
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 
-export default function FundamentalsTable({ title, rows, years, currency = 'USD' }) {
+export default function FundamentalsTable({ title, rows, years, currency = null }) {
   if (!rows || rows.length === 0 || !years || years.length === 0) return null;
 
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  const currencySymbol = symbolFor(currency);
 
   const formatValue = (value, label) => {
     if (value === null || value === undefined) return '—';

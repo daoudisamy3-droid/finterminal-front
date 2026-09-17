@@ -4,7 +4,7 @@ import { computeDividendGrowth } from '../../utils/tickerData';
 import { formatCurrency, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
-export default function DividendHistoryTable({ symbol, currency = 'USD' }) {
+export default function DividendHistoryTable({ symbol, currency = null }) {
   const { data: dividends, isLoading } = useTickerDividendsList(symbol);
 
   if (isLoading) {

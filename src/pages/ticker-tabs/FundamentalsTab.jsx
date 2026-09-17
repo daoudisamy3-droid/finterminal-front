@@ -14,7 +14,11 @@ export default function FundamentalsTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
-  const currency = profile?.currency || 'USD';
+  // DEVISE DE PUBLICATION, PAS DE COTATION. Cet onglet n'affiche que des
+  // comptes publiés. Sur RIO.L, la devise de cotation est `GBp` et les
+  // comptes sont en `USD` : étiqueter un chiffre publié en dollars avec la
+  // devise de cotation serait faux d'une devise ET d'un facteur cent.
+  const currency = profile?.financialCurrency ?? profile?.currency ?? null;
   const {
     data: fundamentals,
     isLoading,

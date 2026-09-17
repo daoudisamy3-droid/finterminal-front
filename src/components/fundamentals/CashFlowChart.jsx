@@ -9,7 +9,7 @@ import {
   Legend,
   ReferenceLine,
 } from 'recharts';
-import { formatLargeNumber } from '../../utils/format';
+import { formatLargeNumber, currencySymbol as symbolFor } from '../../utils/format';
 
 const COLORS = {
   textTertiary: '#5A6478',
@@ -21,9 +21,8 @@ const COLORS = {
   tooltipBorder: '#1F2937',
 };
 
-export default function CashFlowChart({ cashflowRows, years, currency = 'USD' }) {
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+export default function CashFlowChart({ cashflowRows, years, currency = null }) {
+  const currencySymbol = symbolFor(currency);
 
   const chartData = useMemo(() => {
     if (!cashflowRows || !years || years.length === 0) return [];

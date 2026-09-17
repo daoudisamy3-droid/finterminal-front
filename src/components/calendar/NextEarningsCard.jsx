@@ -1,13 +1,12 @@
 import { Calendar } from 'lucide-react';
 import { useTickerNextEarnings } from '../../hooks/useTickerNextEarnings';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateLong } from '../../utils/date';
 
-export default function NextEarningsCard({ symbol, currency = 'USD' }) {
+export default function NextEarningsCard({ symbol, currency = null }) {
   const { data: nextEarnings, isLoading } = useTickerNextEarnings(symbol);
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  const currencySymbol = symbolFor(currency);
 
   if (isLoading) {
     return (

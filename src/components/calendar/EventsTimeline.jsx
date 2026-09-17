@@ -28,7 +28,7 @@ const EVENT_TYPES = {
   },
 };
 
-export default function EventsTimeline({ symbol, currency = 'USD' }) {
+export default function EventsTimeline({ symbol, currency = null }) {
   const { data: nextEarnings } = useTickerNextEarnings(symbol);
   const { data: dividends } = useTickerDividendsList(symbol);
 

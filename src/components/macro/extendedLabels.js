@@ -37,6 +37,17 @@ export const MACRO_SECTIONS = [
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
   { id: 'stress', label: 'Stress financier', short: 'Stress', group: 'stress' },
   { id: 'matieres', label: 'Matières premières', short: 'Matières', group: 'commodities' },
+  // L'énergie EIA suit les matières premières : le groupe `commodities` sert
+  // les PRIX spot (WTI, Brent, Henry Hub), ces deux sections servent la donnée
+  // PHYSIQUE qui les explique — combien il y a de brut et de gaz en stock.
+  //
+  // DEUX SECTIONS ET PAS UNE, parce que ce sont deux rapports, deux routes,
+  // deux jours de publication (mercredi et jeudi) et deux régimes de fraîcheur :
+  // le gaz écrit sa date de parution et la suivante, le pétrole n'a qu'un
+  // en-tête HTTP. Une section unique émettrait DEUX requêtes à son affichage,
+  // ce qui casse l'invariant « une section, une requête » de cette page.
+  { id: 'petrole', label: 'Pétrole — stocks et offre (EIA)', short: 'Pétrole', group: null },
+  { id: 'gaz', label: 'Gaz naturel — stockage (EIA)', short: 'Gaz', group: null },
   { id: 'publications', label: 'Prochaines publications', short: 'Publications', group: null },
   { id: 'positionnement', label: 'Positionnement', short: 'Positions', group: null },
 ];

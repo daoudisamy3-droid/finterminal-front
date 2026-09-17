@@ -10,12 +10,17 @@ export default function CalendarTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
-  const currency = profile?.currency || 'USD';
+  // DEUX DEVISES SUR CET ONGLET, et elles ne sont pas interchangeables.
+  // Les dividendes sont versés en devise de COTATION ; le chiffre d'affaires
+  // attendu de la prochaine publication est en devise de PUBLICATION. Sur
+  // RIO.L, `GBp` contre `USD`.
+  const currency = profile?.currency ?? null;
+  const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
 
   return (
     <div className="p-6 space-y-4">
       <div className="grid grid-cols-2 gap-4">
-        <NextEarningsCard symbol={upperSymbol} currency={currency} />
+        <NextEarningsCard symbol={upperSymbol} currency={reportingCurrency} />
         <NextDividendCard symbol={upperSymbol} currency={currency} />
       </div>
 

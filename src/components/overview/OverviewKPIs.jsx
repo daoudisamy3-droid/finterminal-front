@@ -3,9 +3,9 @@ import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { useTickerRatios } from '../../hooks/useTickerRatios';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
 import { KPICard, LoadingSkeleton } from '../ui';
-import { formatLargeNumber, formatNumber, formatPercent } from '../../utils/format';
+import { formatLargeNumber, formatNumber, formatPercent, aggregateSymbol as symbolFor } from '../../utils/format';
 
-export default function OverviewKPIs({ symbol, currency = 'USD' }) {
+export default function OverviewKPIs({ symbol, currency = null }) {
   const { data: quote, isLoading: quoteLoading } = useTickerQuote(symbol);
   const { data: ratios, isLoading: ratiosLoading } = useTickerRatios(symbol);
   const { data: fundamentals, isLoading: fundLoading } =
@@ -25,7 +25,9 @@ export default function OverviewKPIs({ symbol, currency = 'USD' }) {
     return (recent - previous) / previous;
   }, [fundamentals]);
 
-  const currencySymbol = currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  // La capitalisation est le seul montant de ce bloc, et son unité n'est pas
+  // celle du prix sur une cotation en sous-unité (mesuré sur RIO.L).
+  const currencySymbol = symbolFor(currency);
 
   const growthColor =
     revenueGrowth !== null && revenueGrowth < 0

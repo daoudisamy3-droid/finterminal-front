@@ -1,4 +1,4 @@
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
 const TYPE_LABELS = {
@@ -8,9 +8,8 @@ const TYPE_LABELS = {
   GRANT: { label: 'RSU/Grant', color: 'text-text-tertiary' },
 };
 
-export default function InsiderTransactionsTable({ transactions, currency = 'USD' }) {
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+export default function InsiderTransactionsTable({ transactions, currency = null }) {
+  const currencySymbol = symbolFor(currency);
 
   if (!transactions || transactions.length === 0) {
     return (

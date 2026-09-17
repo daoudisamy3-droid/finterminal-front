@@ -213,6 +213,30 @@ export async function fetchCftcPositioning(contracts) {
   return data;
 }
 
+// Énergie EIA — DEUX ROUTES, ET ELLES RESTENT DEUX.
+//
+// Le rapport pétrole et le rapport gaz sont deux publications distinctes, à
+// deux jours différents (mercredi et jeudi), avec deux régimes de fraîcheur :
+// le gaz écrit sa propre date de parution et la suivante, le pétrole n'a qu'un
+// en-tête HTTP. Les fusionner derrière un seul fetcher obligerait la page à
+// émettre deux requêtes pour une section, ce qui casse l'invariant « une
+// section, une requête » que le budget FRED a imposé à cette page.
+//
+// Aucune clé n'est requise côté back pour l'essentiel : `ir.eia.gov` répond
+// sans authentification. Seul l'écart à la moyenne 5 ans du PÉTROLE exige
+// `EIA_API_KEY`, et son absence sort en `status: "unavailable"` dans le seul
+// bloc `seasonal` — un 200, jamais une exception, d'où l'absence
+// d'interception ici.
+export async function fetchEnergyPetroleum() {
+  const { data } = await apiClient.get('/api/v1/macro/energy/petroleum');
+  return data;
+}
+
+export async function fetchEnergyGasStorage() {
+  const { data } = await apiClient.get('/api/v1/macro/energy/gas-storage');
+  return data;
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;

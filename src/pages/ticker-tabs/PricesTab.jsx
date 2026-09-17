@@ -8,7 +8,9 @@ export default function PricesTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
-  const currency = profile?.currency || 'USD';
+  // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
+  // défaut — une devise absente rend un montant nu, pas un montant en $.
+  const currency = profile?.currency ?? null;
 
   return (
     <div className="p-6 space-y-4">

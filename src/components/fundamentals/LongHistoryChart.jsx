@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { CHART_CONCEPTS, CONCEPT_LABELS } from './longHistoryLabels';
 
 // Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
@@ -22,9 +22,8 @@ const COLORS = {
   tooltipText: '#E5E9F0',
 };
 
-export default function LongHistoryChart({ data, currency = 'USD' }) {
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+export default function LongHistoryChart({ data, currency = null }) {
+  const currencySymbol = symbolFor(currency);
   const byKey = useMemo(
     () => Object.fromEntries((data?.concepts ?? []).map((c) => [c.key, c])),
     [data]

@@ -4,7 +4,7 @@ import { LoadingSkeleton, DataUnavailable, MetricRow } from '../ui';
 import { calculateATR } from '../../utils/technicalIndicators';
 import { formatCurrency, formatPercent } from '../../utils/format';
 
-export default function TechnicalStats({ symbol, currency = 'USD' }) {
+export default function TechnicalStats({ symbol, currency = null }) {
   const { data: quote, isLoading: quoteLoading } = useTickerQuote(symbol);
   const { data: ohlcv, isLoading: ohlcvLoading } = useTickerOHLCV(symbol);
 

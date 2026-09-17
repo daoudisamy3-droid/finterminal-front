@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts';
-import { formatLargeNumber, formatPercent } from '../../utils/format';
+import { formatLargeNumber, formatPercent, currencySymbol as symbolFor } from '../../utils/format';
 
 const COLORS = {
   textTertiary: '#5A6478',
@@ -22,9 +22,8 @@ const COLORS = {
   tooltipBorder: '#1F2937',
 };
 
-export default function RevenueMarginsChart({ incomeRows, years, currency = 'USD' }) {
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+export default function RevenueMarginsChart({ incomeRows, years, currency = null }) {
+  const currencySymbol = symbolFor(currency);
 
   const chartData = useMemo(() => {
     if (!incomeRows || !years || years.length === 0) return [];

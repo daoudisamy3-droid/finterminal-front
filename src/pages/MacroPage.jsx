@@ -9,6 +9,8 @@ import CurveSection from '../components/macro/CurveSection';
 import ExtendedGroupSection from '../components/macro/ExtendedGroupSection';
 import LiquiditySection from '../components/macro/LiquiditySection';
 import CalendarSection from '../components/macro/CalendarSection';
+import PetroleumSection from '../components/macro/PetroleumSection';
+import GasStorageSection from '../components/macro/GasStorageSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import LazySection from '../components/macro/LazySection';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
@@ -29,8 +31,8 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — DOUZE SECTIONS, ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE EN
- * PAGE.
+ * Page Macro — QUATORZE SECTIONS, ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
  * **63 appels FRED et 28,7 s** d'attente du limiteur (1,5 req/s, rafale 20,
@@ -84,7 +86,7 @@ export default function MacroPage() {
                 Macro Économique
               </h1>
               <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
-                Zone euro (BCE) et États-Unis (FRED, CFTC) · chaque section charge sa propre requête à l’affichage
+                Zone euro (BCE) et États-Unis (FRED, CFTC, EIA) · chaque section charge sa propre requête à l’affichage
               </p>
             </header>
 
@@ -184,6 +186,22 @@ export default function MacroPage() {
                       visible={visible}
                       columns={3}
                     />
+                  )}
+                </LazySection>
+
+                {/* Énergie EIA — DEUX sections, une requête chacune, émises à
+                    l'affichage comme toutes les autres. Elles suivent les
+                    matières premières : le groupe `commodities` sert les PRIX
+                    spot, celles-ci servent la donnée PHYSIQUE qui les explique. */}
+                <LazySection id="petrole">
+                  {(visible) => (
+                    <PetroleumSection id="petrole" title="Pétrole — stocks et offre" visible={visible} />
+                  )}
+                </LazySection>
+
+                <LazySection id="gaz">
+                  {(visible) => (
+                    <GasStorageSection id="gaz" title="Gaz naturel — stockage" visible={visible} />
                   )}
                 </LazySection>
 

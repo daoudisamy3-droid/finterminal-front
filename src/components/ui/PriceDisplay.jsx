@@ -8,7 +8,7 @@ const SIZE_MAP = {
   xl: 'text-[38px]',
 };
 
-export default function PriceDisplay({ price, currency = 'USD', size = 'md' }) {
+export default function PriceDisplay({ price, currency = null, size = 'md' }) {
   const sizeClass = SIZE_MAP[size] || SIZE_MAP.md;
   return (
     <span className={`font-mono font-semibold text-text-primary font-tabular ${sizeClass}`}>

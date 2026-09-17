@@ -1,16 +1,15 @@
 import { ExternalLink } from 'lucide-react';
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
 export default function PlannedSalesTable({
   plannedSales,
   counts,
   disclaimer,
-  currency = 'USD',
+  currency = null,
 }) {
   const rows = plannedSales ?? [];
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  const currencySymbol = symbolFor(currency);
   const truncated =
     counts && counts.plannedSalesAvailable > counts.plannedSalesReturned
       ? `${counts.plannedSalesReturned} sur ${counts.plannedSalesAvailable} affichés`
