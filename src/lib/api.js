@@ -156,6 +156,63 @@ export async function fetchMacroUs() {
   return data;
 }
 
+// LA CONTRAINTE QUI DESSINE CES CINQ FETCHERS EST UN BUDGET, PAS UN GOÛT.
+//
+// Mesuré côté back : demander les SEPT groupes de `/macro/us/extended` à froid
+// coûte 63 appels FRED et 28,7 s d'attente du limiteur (1,5 req/s, rafale 20,
+// dimensionné sur le plafond réel de 120 requêtes par minute). L'instance axios
+// ci-dessus abandonne à 20 s : un appel « tout » à froid ne rend donc RIEN,
+// jamais — pas lentement, pas partiellement.
+//
+// D'où l'unique signature possible : UN groupe par appel. Un groupe coûte 4 à
+// 18 appels et zéro attente ; à chaud, zéro appel. La page enchaîne les
+// sections au défilement, une requête chacune, jamais les sept en parallèle.
+// `fetchMacroExtendedGroup` prend donc un groupe et pas une liste, pour que
+// l'erreur ne soit pas exprimable.
+export async function fetchMacroExtendedGroup(group) {
+  const { data } = await apiClient.get('/api/v1/macro/us/extended', { params: { groups: group } });
+  return data;
+}
+
+// Courbe nominale et réelle à une séance, plus les comparaisons à un mois et à
+// un an. 14 appels à froid, ZÉRO quand le groupe `rates` est déjà chaud — les
+// deux partagent leurs entrées d'observations. Sans `date`, la séance est lue
+// sur le 10 ans (continu depuis 1962).
+export async function fetchMacroCurve(date) {
+  const { data } = await apiClient.get('/api/v1/macro/us/curve', date ? { params: { date } } : undefined);
+  return data;
+}
+
+// Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
+// avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
+// sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.
+export async function fetchMacroNetLiquidity(observationStart) {
+  const { data } = await apiClient.get(
+    '/api/v1/macro/us/net-liquidity',
+    observationStart ? { params: { observation_start: observationStart } } : undefined
+  );
+  return data;
+}
+
+// Prochaines publications des onze releases FRED suivies. `days` : 1 à 90,
+// défaut 30 ; hors bornes → 422 avant tout appel.
+export async function fetchMacroCalendar(days = 30) {
+  const { data } = await apiClient.get('/api/v1/macro/us/calendar', { params: { days } });
+  return data;
+}
+
+// Positionnement COT de la CFTC. Aucune clé, source Socrata, 2 requêtes pour
+// les neuf contrats côté back. Un rapport en panne met ses seuls contrats en
+// `status: "unavailable"` — jamais une exception, d'où l'absence
+// d'interception ici.
+export async function fetchCftcPositioning(contracts) {
+  const { data } = await apiClient.get(
+    '/api/v1/macro/cftc/positioning',
+    contracts ? { params: { contracts } } : undefined
+  );
+  return data;
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;

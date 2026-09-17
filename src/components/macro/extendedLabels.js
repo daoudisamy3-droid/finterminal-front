@@ -1,0 +1,262 @@
+/**
+ * Libellés de la macro étendue — table-driven, comme `markets/labels.js` et
+ * `smart-money/labels.js`.
+ *
+ * UNE NUANCE PAR RAPPORT AUX AUTRES TABLES DE CE DÉPÔT, et elle est voulue :
+ * le back sert lui-même un `label` FRANÇAIS par indicateur depuis la PR #99
+ * (« Les libellés sont SERVIS, pas seulement écrits en commentaire »). La
+ * règle « une clé inconnue ne rend rien » existe pour ne jamais laisser fuir
+ * un identifiant machine à l'écran ; ici le back en fournit la traduction, donc
+ * une clé inconnue peut se rendre SANS fuite en reprenant son `label` servi.
+ *
+ * D'où la cascade, dans cet ordre : libellé court local (pour les tuiles, les
+ * libellés servis faisant jusqu'à 80 caractères) → `label` servi → rien du
+ * tout. Le libellé servi reste affiché en entier en `title` de la tuile : il
+ * dit la mesure exacte là où le libellé court dit seulement de quoi on parle.
+ */
+
+/** Les sept groupes de `/macro/us/extended`, dans l'ordre du back. */
+export const GROUP_IDS = ['rates', 'real_rates', 'credit', 'liquidity', 'cycle', 'stress', 'commodities'];
+
+/**
+ * Navigation interne de la page. L'ordre est celui du rendu, et `groups` dit
+ * quel groupe étendu chaque section demande — UN SEUL, jamais plus.
+ *
+ * Le budget FRED mesuré par le back commande cette colonne : les sept groupes
+ * à froid coûtent 63 appels et 28,7 s d'attente de limiteur, là où le front
+ * abandonne à 20 s. Une section = une requête, déclenchée à son affichage.
+ */
+export const MACRO_SECTIONS = [
+  { id: 'politique', label: 'Politique monétaire', short: 'Politique', group: null },
+  { id: 'courbe', label: 'Courbe des taux', short: 'Courbe', group: 'rates' },
+  { id: 'taux-reels', label: 'Taux réels et points morts', short: 'Taux réels', group: 'real_rates' },
+  { id: 'inflation', label: 'Inflation', short: 'Inflation', group: null },
+  { id: 'credit', label: 'Crédit', short: 'Crédit', group: 'credit' },
+  { id: 'liquidite', label: 'Liquidité Fed', short: 'Liquidité', group: 'liquidity' },
+  { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
+  { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
+  { id: 'stress', label: 'Stress financier', short: 'Stress', group: 'stress' },
+  { id: 'matieres', label: 'Matières premières', short: 'Matières', group: 'commodities' },
+  { id: 'publications', label: 'Prochaines publications', short: 'Publications', group: null },
+  { id: 'positionnement', label: 'Positionnement', short: 'Positions', group: null },
+];
+
+/**
+ * Quels indicateurs chaque section rend en tuiles, dans cet ordre.
+ *
+ * Le groupe `rates` porte les onze maturités du Trésor : elles sont le SUJET
+ * du graphique de courbe, pas des tuiles. La section n'en tuile donc que les
+ * taux directeurs et les deux écarts recalculés.
+ *
+ * `net_liquidity` est absent de `liquidity` : il est servi en tête de section
+ * avec ses composantes et son unité propre, pas dans la grille.
+ */
+export const SECTION_INDICATORS = {
+  courbe: ['effr', 'sofr', 'iorb', 'spread_10y_2y', 'spread_10y_3m'],
+  'taux-reels': ['tips_5y', 'tips_10y', 'tips_30y', 'breakeven_5y', 'breakeven_10y', 'forward_inflation_5y5y'],
+  credit: [
+    'ig_oas',
+    'bbb_oas',
+    'high_yield_spread',
+    'ccc_oas',
+    'em_corp_oas',
+    'euro_hy_oas',
+    'moodys_aaa',
+    'moodys_baa',
+    'aaa_spread_10y',
+    'baa_spread_10y',
+    'sloos_ci_large',
+    'sloos_ci_small',
+  ],
+  liquidite: ['fed_balance_sheet', 'tga_wednesday', 'tga_weekly_avg', 'rrp_on', 'reserves'],
+  cycle: [
+    'sahm_rule',
+    'recession_probability',
+    'nber_recession',
+    'initial_claims',
+    'continuing_claims',
+    'nonfarm_payrolls',
+    'job_openings',
+    'quits_rate',
+    'industrial_production',
+    'capacity_utilization',
+    'core_capex_orders',
+    'consumer_sentiment',
+    'oecd_leading_indicator',
+  ],
+  stress: ['nfci', 'anfci', 'stlfsi', 'vix'],
+  matieres: ['wti_spot', 'brent_spot', 'henry_hub_spot', 'copper_price', 'iron_ore_price'],
+};
+
+/** Libellés courts de tuile. Le libellé servi par le back reste en `title`. */
+export const INDICATOR_SHORT_LABELS = {
+  // rates
+  treasury_1m: '1 mois',
+  treasury_3m: '3 mois',
+  treasury_6m: '6 mois',
+  treasury_1y: '1 an',
+  treasury_2y: '2 ans',
+  treasury_3y: '3 ans',
+  treasury_5y: '5 ans',
+  treasury_7y: '7 ans',
+  treasury_10y: '10 ans',
+  treasury_20y: '20 ans',
+  treasury_30y: '30 ans',
+  spread_10y_2y: 'Écart 10Y − 2Y',
+  spread_10y_3m: 'Écart 10Y − 3M',
+  effr: 'EFFR (fonds fédéraux)',
+  sofr: 'SOFR',
+  iorb: 'IORB (réserves)',
+  fed_target_upper: 'Cible Fed, borne haute',
+  fed_target_lower: 'Cible Fed, borne basse',
+  // real_rates
+  tips_5y: 'Taux réel 5 ans',
+  tips_10y: 'Taux réel 10 ans',
+  tips_30y: 'Taux réel 30 ans',
+  breakeven_5y: 'Point mort 5 ans',
+  breakeven_10y: 'Point mort 10 ans',
+  forward_inflation_5y5y: 'Point mort 5 ans dans 5 ans',
+  // credit
+  ig_oas: 'Investment grade (OAS)',
+  bbb_oas: 'BBB (OAS)',
+  high_yield_spread: 'High yield (OAS)',
+  ccc_oas: 'CCC et moins (OAS)',
+  em_corp_oas: 'Émergents, corporate (OAS)',
+  euro_hy_oas: 'High yield euro (OAS)',
+  moodys_aaa: 'Moody’s Aaa',
+  moodys_baa: 'Moody’s Baa',
+  aaa_spread_10y: 'Aaa − Trésor 10 ans',
+  baa_spread_10y: 'Baa − Trésor 10 ans',
+  sloos_ci_large: 'SLOOS, grandes entreprises',
+  sloos_ci_small: 'SLOOS, petites entreprises',
+  // liquidity
+  fed_balance_sheet: 'Bilan de la Fed',
+  tga_wednesday: 'Compte du Trésor (mercredi)',
+  tga_weekly_avg: 'Compte du Trésor (moyenne)',
+  rrp_on: 'ON RRP',
+  reserves: 'Réserves des banques',
+  net_liquidity: 'Liquidité nette',
+  // cycle
+  sahm_rule: 'Règle de Sahm',
+  recession_probability: 'Probabilité de récession',
+  nber_recession: 'Récession NBER',
+  initial_claims: 'Inscriptions hebdo. au chômage',
+  continuing_claims: 'Inscriptions continues',
+  nonfarm_payrolls: 'Emplois non agricoles',
+  job_openings: 'Offres d’emploi (JOLTS)',
+  quits_rate: 'Taux de démission',
+  industrial_production: 'Production industrielle',
+  capacity_utilization: 'Utilisation des capacités',
+  core_capex_orders: 'Commandes de biens d’équipement',
+  consumer_sentiment: 'Confiance des ménages',
+  oecd_leading_indicator: 'Indicateur avancé OCDE',
+  // stress
+  nfci: 'NFCI (Chicago)',
+  anfci: 'ANFCI (ajusté)',
+  stlfsi: 'STLFSI (Saint-Louis)',
+  vix: 'VIX',
+  // commodities
+  wti_spot: 'Pétrole WTI',
+  brent_spot: 'Pétrole Brent',
+  henry_hub_spot: 'Gaz naturel (Henry Hub)',
+  copper_price: 'Cuivre',
+  iron_ore_price: 'Minerai de fer',
+};
+
+/**
+ * Suffixes d'unité. La clé est l'`unit` servie par le back : le formateur se
+ * choisit sur l'unité, jamais sur la série voisine — c'est la règle que
+ * `PayVsPerformanceChart` a payée au prix d'un facteur mille.
+ */
+export const UNIT_SUFFIXES = {
+  percent: '%',
+  percentage_points: 'pt',
+  millions_usd: 'Md$',
+  billions_usd: 'Md$',
+  persons: 'personnes',
+  thousands_persons: 'milliers de personnes',
+  thousands: 'milliers',
+  index: '',
+  binary: '',
+  usd_per_barrel: '$/bbl',
+  usd_per_mmbtu: '$/MMBtu',
+  usd_per_metric_ton: '$/t',
+};
+
+/** Horizons de comparaison servis par le back, dans l'ordre d'affichage. */
+export const CHANGE_HORIZONS = [
+  { key: '3mo', label: '3 mois' },
+  { key: '6mo', label: '6 mois' },
+  { key: '1y', label: '1 an' },
+];
+
+export const GROUP_STATUS_LABELS = {
+  ok: null,
+  partial: 'Groupe partiel : une série au moins est indisponible chez FRED.',
+  unavailable: 'Groupe indisponible.',
+};
+
+export const UNAVAILABLE_REASONS = {
+  fred_key_missing: 'La clé FRED n’est pas configurée côté back : aucune série n’a été demandée.',
+};
+
+/** Catégories de déclarants CFTC réellement servies. */
+export const COT_CATEGORY_LABELS = {
+  managed_money: 'Gérants de capitaux (managed money)',
+  leveraged_funds: 'Fonds à levier (leveraged funds)',
+  asset_managers: 'Gérants d’actifs (asset managers)',
+};
+
+export const COT_REPORT_LABELS = {
+  traders_in_financial_futures_futures_only: 'Traders in Financial Futures, futures seuls',
+  disaggregated_futures_only: 'Disaggregated, futures seuls',
+};
+
+export const COT_UNAVAILABLE_REASONS = {
+  report_unreachable: 'Rapport CFTC injoignable.',
+  insufficient_history: 'Moins de 150 rapports sur trois ans : le centile n’est pas calculé.',
+  previous_report_missing: 'Rapport précédent absent : la variation hebdomadaire n’est pas calculée.',
+};
+
+/**
+ * Le positionnement COT est un QUATRIÈME vocabulaire de mesure, après le flux
+ * d'initiés, la breadth 13F et le short interest. Aucun verdict, aucune
+ * couleur directionnelle, aucun mot de « signal » : `check:macro-extended`
+ * greppe cette liste dans les libellés ET dans les composants.
+ */
+export const FORBIDDEN_POSITIONING_WORDS = [
+  'signal',
+  'extrême',
+  'extreme',
+  'haussier',
+  'baissier',
+  'surachat',
+  'survente',
+  'squeeze',
+  'opportunité',
+  'alerte',
+];
+
+export function indicatorShortLabel(key) {
+  return INDICATOR_SHORT_LABELS[key] ?? null;
+}
+
+export function cotCategoryLabel(category) {
+  return COT_CATEGORY_LABELS[category] ?? null;
+}
+
+export function cotReportLabel(report) {
+  return COT_REPORT_LABELS[report] ?? null;
+}
+
+export function cotReasonLabel(reason) {
+  return COT_UNAVAILABLE_REASONS[reason] ?? null;
+}
+
+export function groupStatusLabel(status) {
+  return GROUP_STATUS_LABELS[status] ?? null;
+}
+
+export function unavailableReasonLabel(reason) {
+  return UNAVAILABLE_REASONS[reason] ?? null;
+}
