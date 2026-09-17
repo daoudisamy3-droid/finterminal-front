@@ -49,8 +49,8 @@ export const apiClient = axios.create({
 // `error: "out_of_coverage"`. Tout autre statut, et tout 404 sans ce marqueur
 // (« Ticker introuvable » par exemple), remonte tel quel.
 //
-// `params` est optionnel et ne sert aujourd'hui qu'à `filings/search` (`q`) :
-// la seule famille dont l'URL porte une chaîne de requête. Passé à axios, il
+// `params` est optionnel : `filings/search` (`q`), `analyst-actions`,
+// `estimate-revisions` et `quality` (`years`) portent une chaîne de requête. Passé à axios, il
 // est encodé par lui — une recherche contenant `&` ou `#` ne casse pas l'URL.
 export async function fetchTickerData(symbol, family, params) {
   try {
@@ -108,6 +108,15 @@ export async function fetchPortfolioHistory() {
 
 export async function fetchPortfolioBenchmark() {
   const { data } = await apiClient.get('/api/v1/portfolio/benchmark');
+  return data;
+}
+
+// Performance HORS FLUX (TWR) du portefeuille, contre ISDW.L. Toujours un 200 :
+// une absence (`no_valuation`, `incomplete_valuation`…) arrive dans
+// `unavailable_reason`, comme sur `/history` et `/benchmark`. Rien à
+// intercepter ici.
+export async function fetchPortfolioPerformance() {
+  const { data } = await apiClient.get('/api/v1/portfolio/performance');
   return data;
 }
 
@@ -261,6 +270,13 @@ export const TICKER_FAMILIES = {
   ESTIMATE_REVISIONS: 'estimate-revisions',
   ANALYST_ACTIONS: 'analyst-actions',
   GROWTH_ESTIMATES: 'growth-estimates',
+  // Back PR #102. 404 `out_of_coverage` sous deux séances (intercepté par
+  // `fetchTickerData`), 503 si la source de prix tombe, 200 avec la
+  // régression suspendue si seul l'indice est muet.
+  RISK_METRICS: 'risk-metrics',
+  // Back PR #103, adossée à EDGAR : 404 `out_of_coverage` hors US, avant tout
+  // réseau. `years` (1-40) borne les exercices servis.
+  QUALITY: 'quality',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
