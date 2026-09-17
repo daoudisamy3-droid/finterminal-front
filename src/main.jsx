@@ -12,7 +12,9 @@ import MacroPage from './pages/MacroPage';
 import Monde from './pages/Monde';
 import OverviewTab from './pages/ticker-tabs/OverviewTab';
 import PricesTab from './pages/ticker-tabs/PricesTab';
+import RiskTab from './pages/ticker-tabs/RiskTab';
 import FundamentalsTab from './pages/ticker-tabs/FundamentalsTab';
+import QualityTab from './pages/ticker-tabs/QualityTab';
 import ValuationTab from './pages/ticker-tabs/ValuationTab';
 import SmartMoneyTab from './pages/ticker-tabs/SmartMoneyTab';
 import GovernanceTab from './pages/ticker-tabs/GovernanceTab';
@@ -37,7 +39,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route index element={<Navigate to="overview" replace />} />
             <Route path="overview" element={<OverviewTab />} />
             <Route path="prices" element={<PricesTab />} />
+            <Route path="risk" element={<RiskTab />} />
             <Route path="fundamentals" element={<FundamentalsTab />} />
+            <Route path="quality" element={<QualityTab />} />
             <Route path="valuation" element={<ValuationTab />} />
             <Route path="smart-money" element={<SmartMoneyTab />} />
             <Route path="governance" element={<GovernanceTab />} />
