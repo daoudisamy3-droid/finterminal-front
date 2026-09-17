@@ -5,7 +5,7 @@ import { LoadingSkeleton, DataUnavailable } from '../ui';
 import { formatCurrency } from '../../utils/format';
 import { formatDateLong, formatDateRelative } from '../../utils/date';
 
-export default function UpcomingEventsCard({ symbol, currency = 'USD' }) {
+export default function UpcomingEventsCard({ symbol, currency = null }) {
   const { data: nextEarnings, isLoading: eLoading } =
     useTickerEarningsCalendar(symbol);
   const { data: nextDiv, isLoading: dLoading } = useTickerDividends(symbol);

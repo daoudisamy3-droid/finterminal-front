@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { formatLargeNumber, formatPercent, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatPercent, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
-export default function HoldersTable({ institutional, mutualfund, currency = 'USD' }) {
+export default function HoldersTable({ institutional, mutualfund, currency = null }) {
   const [view, setView] = useState('institutional');
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  const currencySymbol = symbolFor(currency);
 
   const rows = view === 'institutional' ? institutional : mutualfund;
 

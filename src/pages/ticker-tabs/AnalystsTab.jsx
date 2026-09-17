@@ -29,6 +29,10 @@ export default function AnalystsTab() {
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
   const quoteCurrency = profile?.currency ?? null;
+  // Le CHIFFRE D'AFFAIRES des surprises de résultats est un montant PUBLIÉ,
+  // donc en devise de publication — pas en devise de cotation. Même règle que
+  // `ForwardEstimatesTable`, qui lit déjà le `reportedCurrency` de sa ligne.
+  const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
 
   const { data: estimates, isLoading: estimatesLoading } =
     useTickerAnalystEstimates(upperSymbol);
@@ -86,7 +90,7 @@ export default function AnalystsTab() {
 
       <AnalystActionsTable symbol={upperSymbol} currency={quoteCurrency} />
 
-      <EarningsSurprisesTable surprises={surprises} currency={quoteCurrency || 'USD'} />
+      <EarningsSurprisesTable surprises={surprises} currency={reportingCurrency} />
     </div>
   );
 }

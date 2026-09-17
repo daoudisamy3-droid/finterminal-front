@@ -3,7 +3,7 @@ import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import { formatCurrency, formatPercent } from '../../utils/format';
 
-export default function AnalystTargetCard({ symbol, currency = 'USD' }) {
+export default function AnalystTargetCard({ symbol, currency = null }) {
   const {
     data: estimates,
     isLoading: estLoading,

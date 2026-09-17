@@ -1,11 +1,10 @@
 import { useMemo } from 'react';
 import { computeBeatRate } from '../../utils/tickerData';
-import { formatNumber, formatPercent, formatLargeNumber } from '../../utils/format';
+import { formatNumber, formatPercent, formatLargeNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
-export default function EarningsSurprisesTable({ surprises, currency = 'USD' }) {
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+export default function EarningsSurprisesTable({ surprises, currency = null }) {
+  const currencySymbol = symbolFor(currency);
   const beatRate = useMemo(() => computeBeatRate(surprises), [surprises]);
 
   if (!surprises || surprises.length === 0) {

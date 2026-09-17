@@ -1,4 +1,4 @@
-import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { ABNORMAL_REASON_LABELS, VERDICT_REASON_LABELS } from './labels';
 
@@ -28,9 +28,8 @@ function signedNumber(value) {
   return `${sign}${formatNumber(value, 0)}`;
 }
 
-export default function InsiderStatsCard({ signal, currency = 'USD' }) {
-  const currencySymbol =
-    currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+export default function InsiderStatsCard({ signal, currency = null }) {
+  const currencySymbol = symbolFor(currency);
 
   if (!signal) {
     return null;

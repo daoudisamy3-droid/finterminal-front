@@ -5,7 +5,7 @@ import { LoadingSkeleton, DataUnavailable } from '../ui';
 import { formatCurrency } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
-export default function NextDividendCard({ symbol, currency = 'USD' }) {
+export default function NextDividendCard({ symbol, currency = null }) {
   const { data: dividends, isLoading } = useTickerDividendsList(symbol);
 
   const nextDiv = useMemo(() => {

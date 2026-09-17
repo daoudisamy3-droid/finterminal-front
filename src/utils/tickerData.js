@@ -23,7 +23,20 @@ export function extractProfile(response) {
     sector: pick(d, 'sector'),
     industry: pick(d, 'industry'),
     country: pick(d, 'country'),
+    // DEUX DEVISES, ET ELLES DIFFÈRENT RÉELLEMENT.
+    //
+    // `currency` est la devise de COTATION, `financialCurrency` celle de
+    // PUBLICATION des comptes. Mesuré le 2026-09-17 : RIO.L cote en `GBp`
+    // (pence) et publie en `USD` ; AIXA.DE a les deux en `EUR` ; AAPL, servi
+    // par FMP, ne porte que `currency: "USD"`.
+    //
+    // `currency` garde son repli sur `financialCurrency` — une source qui ne
+    // sert que celle-ci vaut mieux que rien pour un prix. Mais la devise de
+    // publication est désormais EXPOSÉE à part, parce que l'écraser obligeait
+    // les écrans de comptes à étiqueter un chiffre publié en dollars avec la
+    // devise de cotation : sur RIO.L, du pence sur des dollars.
     currency: pick(d, 'currency', 'financialCurrency'),
+    financialCurrency: pick(d, 'financialCurrency'),
     exchange: pick(d, 'exchange', 'fullExchangeName', 'exchangeFullName'),
     image: pick(d, 'image'),
     ceo: pick(d, 'ceo'),

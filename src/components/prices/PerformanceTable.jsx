@@ -14,7 +14,7 @@ const PERIODS = [
   { label: '5 ans', days: 365 * 5 },
 ];
 
-export default function PerformanceTable({ symbol, currency = 'USD' }) {
+export default function PerformanceTable({ symbol, currency = null }) {
   const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
 
   if (isLoading) {

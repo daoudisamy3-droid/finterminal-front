@@ -1,6 +1,7 @@
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
 import {
+  aggregateSymbol,
   formatCurrency,
   formatPercent,
   formatLargeNumber,
@@ -55,8 +56,33 @@ export default function TickerHeader({ symbol }) {
 
   const isPositive = (quote?.change ?? 0) >= 0;
   const changeColor = isPositive ? 'text-semantic-positive' : 'text-semantic-negative';
-  const currency = profile?.currency || 'USD';
-  const cashSymbol = currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  /**
+   * LA DEVISE SERVIE, TELLE QUELLE — PAS DE DOLLAR PAR DÉFAUT.
+   *
+   * Deux défauts vivaient sur cette ligne, et RIO.L les montrait tous les deux :
+   * elle cote en **GBp** (pence sterling), et l'en-tête affichait
+   * « $ 7 327,00 ». `GBp` n'est pas `GBP` — 7 327 GBp = 73,27 GBP — donc le
+   * symbole était faux ET l'ordre de grandeur avec lui.
+   *
+   * 1. `|| 'USD'` transformait une devise ABSENTE en dollar avant même que le
+   *    formateur la voie. Une devise qu'on n'a pas n'est pas le dollar : sans
+   *    elle, le montant sort nu.
+   * 2. `cashSymbol` était un ternaire qui recopiait, en moins juste, la table de
+   *    `formatCurrency` : il rendait « $ » pour le yen là où `formatCurrency`
+   *    rendait « ¥ ». Le prix et la capitalisation du même en-tête pouvaient
+   *    donc nommer deux devises différentes. Les deux lisent maintenant la même
+   *    table, dans `format.js`.
+   *
+   * Ici la devise du profil est la BONNE pour le PRIX : la variation et les
+   * bornes 52 semaines sont, comme lui, en devise de COTATION. Ce n'est pas vrai
+   * partout — les comptes publiés ont leur propre devise, et la capitalisation
+   * n'a même pas l'unité du prix (cf. `aggregateSymbol` juste en dessous).
+   */
+  const currency = profile?.currency ?? null;
+  // La CAPITALISATION n'a pas la même unité que le prix sur une cotation en
+  // sous-unité : mesuré sur RIO.L, prix en pence et capitalisation en livres.
+  // `aggregateSymbol` sort donc sans unité plutôt que d'en affirmer une.
+  const cashSymbol = aggregateSymbol(currency);
 
   return (
     /**
