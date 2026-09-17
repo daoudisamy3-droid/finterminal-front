@@ -1,0 +1,52 @@
+{
+ "AAPL": {
+  "source": "fmp",
+  "data": [
+   {
+    "symbol": "AAPL",
+    "targetHigh": 400,
+    "targetLow": 245,
+    "targetConsensus": 339.35,
+    "targetMedian": 360
+   }
+  ],
+  "symbol": "AAPL",
+  "family": "price_target"
+ },
+ "RIO.L": {
+  "source": "yfinance",
+  "data": [
+   {
+    "symbol": "RIO.L",
+    "targetHigh": 9350.478,
+    "targetLow": 6059.2373,
+    "targetConsensus": 7622.8955,
+    "targetMedian": 7489.9346,
+    "numberOfAnalystOpinions": 21
+   }
+  ],
+  "symbol": "RIO.L",
+  "family": "price_target"
+ },
+ "AIXA.DE": {
+  "source": "yfinance",
+  "data": [
+   {
+    "symbol": "AIXA.DE",
+    "targetHigh": 74,
+    "targetLow": 40,
+    "targetConsensus": 48.94,
+    "targetMedian": 44,
+    "numberOfAnalystOpinions": 15
+   }
+  ],
+  "symbol": "AIXA.DE",
+  "family": "price_target"
+ },
+ "AIXA": {
+  "http_status": 404,
+  "body": {
+   "detail": "Ticker AIXA introuvable"
+  }
+ }
+}

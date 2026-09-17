@@ -1,9 +1,13 @@
 import { useTickerPriceTarget } from '../../hooks/useTickerPriceTarget';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
-import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
+import { formatNumber, formatPercent } from '../../utils/format';
+import { formatAmount, isMissing, priceTargetSourceLabel } from '../../utils/analysts';
 
-export default function PriceTargetCard({ symbol, currency = 'USD' }) {
+// `currency` est la devise de COTATION du profil : les objectifs de cours s'y
+// expriment (RIO.L : pence, `GBp`). `formatAmount` écrit le code d'une devise
+// que `formatCurrency` ne connaît pas au lieu de retomber sur « $ ».
+export default function PriceTargetCard({ symbol, currency = null }) {
   const { data: target, isLoading: targetLoading } =
     useTickerPriceTarget(symbol);
   const { data: quote } = useTickerQuote(symbol);
@@ -16,7 +20,7 @@ export default function PriceTargetCard({ symbol, currency = 'USD' }) {
     );
   }
 
-  if (!target || !target.priceTargetAvg) {
+  if (!target || isMissing(target.priceTargetAvg)) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-5">
         <DataUnavailable reason="Aucun consensus analystes" />
@@ -25,8 +29,9 @@ export default function PriceTargetCard({ symbol, currency = 'USD' }) {
   }
 
   const currentPrice = quote?.price;
+  const sourceLabel = priceTargetSourceLabel(target);
   const upside =
-    currentPrice && target.priceTargetAvg
+    !isMissing(currentPrice) && currentPrice !== 0
       ? (target.priceTargetAvg - currentPrice) / currentPrice
       : null;
   const upsideColor =
@@ -38,11 +43,16 @@ export default function PriceTargetCard({ symbol, currency = 'USD' }) {
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-5">
-      <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
-        Cible 12 mois (consensus)
+      <div className="flex items-baseline justify-between gap-3 mb-3">
+        <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+          Cible 12 mois (consensus)
+        </div>
+        {sourceLabel && (
+          <div className="text-xxs text-text-tertiary">Source : {sourceLabel}</div>
+        )}
       </div>
       <div className="text-4xl font-mono font-tabular text-text-primary mb-2">
-        {formatCurrency(target.priceTargetAvg, currency)}
+        {formatAmount(target.priceTargetAvg, currency)}
       </div>
       {upside !== null && (
         <div className={`text-sm font-mono ${upsideColor} mb-3`}>
@@ -59,32 +69,26 @@ export default function PriceTargetCard({ symbol, currency = 'USD' }) {
         <div className="flex justify-between">
           <span className="text-text-secondary">Cible basse</span>
           <span className="text-text-primary font-mono font-tabular text-[13px]">
-            {target.priceTargetLow
-              ? formatCurrency(target.priceTargetLow, currency)
-              : '—'}
+            {formatAmount(target.priceTargetLow, currency)}
           </span>
         </div>
         <div className="flex justify-between">
           <span className="text-text-secondary">Cible haute</span>
           <span className="text-text-primary font-mono font-tabular text-[13px]">
-            {target.priceTargetHigh
-              ? formatCurrency(target.priceTargetHigh, currency)
-              : '—'}
+            {formatAmount(target.priceTargetHigh, currency)}
           </span>
         </div>
         {/* Médiane et nombre d'analystes sont TOUJOURS affichés, à « — » quand
-            ils manquent, au lieu d'être masqués. Les deux sources n'ont pas la
-            même couverture — yfinance ne publie pas de médiane, FMP ne publie
-            pas le nombre d'analystes — et une ligne qui disparaît laisse croire
+            ils manquent, au lieu d'être masqués. La médiane est servie par les
+            deux sources depuis le back `feat/analysts-yfinance`. Les deux sources n'ont pas la
+            même couverture — FMP ne publie pas le nombre d'analystes, et la
+            médiane peut manquer — et une ligne qui disparaît laisse croire
             que la donnée n'existe pas plutôt que qu'elle n'est pas fournie ici.
             `formatNumber` rend « — » sur null et « 0 » sur zéro. */}
         <div className="flex justify-between">
           <span className="text-text-secondary">Médiane</span>
           <span className="text-text-primary font-mono font-tabular text-[13px]">
-            {target.priceTargetMedian === null ||
-            target.priceTargetMedian === undefined
-              ? '—'
-              : formatCurrency(target.priceTargetMedian, currency)}
+            {formatAmount(target.priceTargetMedian, currency)}
           </span>
         </div>
         <div className="flex justify-between">

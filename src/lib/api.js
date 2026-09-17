@@ -181,25 +181,29 @@ export async function fetchTickerPeers(symbol) {
   }
 }
 
-// `/analyst-estimates` ne sert plus QUE des prévisions FMP (back #38). Deux
-// réponses signifient « ce titre n'a pas d'estimations », et aucune des deux
+// `/analyst-estimates` sert des prévisions de chiffres en forme FMP, avec DEUX
+// sources depuis le back `feat/analysts-yfinance` : FMP puis yfinance aux
+// États-Unis, yfinance seul ailleurs. La réponse nomme la source qui a servi
+// (`source`), et le chemin yfinance ajoute cinq clés (`periodLabel`,
+// `sourcePeriodEnd`, `yearAgoEps`, `yearAgoRevenue`, `reportedCurrency`).
+//
+// Deux réponses signifient « pas d'estimations à montrer », et aucune des deux
 // n'est un incident à peindre en rouge ni à retenter :
 //
-//   404 `data_unavailable` — le contrat annoncé. FMP ne couvre pas le titre,
-//   ou le ticker est non-US (plan de routing vide). Le `detail` du back nomme
-//   /recommendations comme alternative.
+//   404 `data_unavailable` — AUCUNE des sources du plan ne couvre le titre. Le
+//   `detail` du back nomme les sources essayées et /recommendations comme
+//   alternative.
 //
-//   503 — MESURÉ en prod sur EOG et RIO, les deux lignes principales du
-//   portefeuille. FMP y échoue en étant saine (découverte de la PR back #33,
-//   cause non élucidée) et lève `SourceUnavailableError`, que le back traduit
-//   en 503 pour ne pas confondre panne et absence de couverture. Vu du front
-//   le résultat est le même à chaque appel depuis des semaines : pas
-//   d'estimations. Laisser remonter l'erreur ferait clignoter un bandeau
-//   d'incident sur EOG et RIO à chaque visite, plus trois retries pour rien.
+//   503 — au moins une source est en PANNE (ou refuse : FMP rend 402 sur une
+//   partie du plan souscrit) et aucune n'a répondu. Mesuré le 2026-09-17 sur
+//   `AIXA`, forme portefeuille que yfinance ne connaît pas et que FMP refuse.
+//   Le back le distingue du 404 pour ne pas annoncer une absence définitive.
+//   Laisser remonter l'erreur ferait clignoter un bandeau d'incident à chaque
+//   visite, plus des retries pour rien.
 //
 // Les deux cas sont traduits en valeur, mais PAS avec le même message :
-// `degraded: true` distingue « la source n'a pas répondu » de « la source ne
-// couvre pas ce titre ». On ne prétend pas savoir laquelle des deux on tient.
+// `degraded: true` distingue « une source n'a pas répondu » de « aucune source
+// ne couvre ce titre ». Le `detail` du back est gardé dans les deux cas.
 //
 // Interception limitée à CETTE famille — ailleurs, un 503 reste une erreur qui
 // se retente, conformément au commentaire de `fetchPortfolioRisk`.
@@ -216,7 +220,7 @@ export async function fetchTickerAnalystEstimates(symbol) {
       return { unavailable: true, degraded: false, detail: body.detail ?? null };
     }
     if (status === 503) {
-      return { unavailable: true, degraded: true, detail: null };
+      return { unavailable: true, degraded: true, detail: body?.detail ?? null };
     }
     throw error;
   }
@@ -250,6 +254,13 @@ export const TICKER_FAMILIES = {
   // états (`never_verified`, `verified`, `expired`) et quand sa base ne répond
   // pas (`unavailable_reason: "store_unreachable"`).
   HALAL: 'halal',
+  // Familles analystes du back `feat/analysts-yfinance`. Aucune ne lève sur une
+  // absence : 200 dans tous les cas, `source: "none"` quand personne n'a servi
+  // (`analyst-actions`, `growth-estimates`), `unavailable_reason` dans le
+  // payload pour `estimate-revisions` (lecture de NOTRE base, sans cache).
+  ESTIMATE_REVISIONS: 'estimate-revisions',
+  ANALYST_ACTIONS: 'analyst-actions',
+  GROWTH_ESTIMATES: 'growth-estimates',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------

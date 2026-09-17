@@ -2,12 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchTickerAnalystEstimates } from '../lib/api';
 import { extractAnalystEstimatesV2 } from '../utils/tickerData';
 
-// `/analyst-estimates` ne sert plus que des prévisions FMP (back #38).
+// `/analyst-estimates` sert des prévisions de chiffres, FMP puis yfinance
+// (back `feat/analysts-yfinance`) ; la source qui a répondu est gardée par le
+// normalizer.
 //
-// `retry: false` : les deux réponses qui signifient « pas d'estimations pour
-// ce titre » — 404 `data_unavailable` et 503 — sont stables. Les retenter
-// trois fois retarde l'affichage sans jamais changer le résultat. Mesuré en
-// prod : EOG et RIO tombent dans ce cas à chaque appel.
+// `retry: false` : les deux réponses qui signifient « pas d'estimations à
+// montrer » — 404 `data_unavailable` et 503 — ne changent pas d'un appel à
+// l'autre dans la seconde. Les retenter retarde l'affichage sans changer le
+// résultat ; le `staleTime` décide du prochain essai.
 //
 // `fetchTickerAnalystEstimates` les a déjà traduites en valeur
 // (`{unavailable, degraded}`), donc l'absence arrive ici comme une donnée et

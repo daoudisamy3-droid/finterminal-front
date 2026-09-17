@@ -630,9 +630,11 @@ export function extractHolders(response) {
   };
 }
 
-// Un seul chemin : `/analyst-estimates` ne sert plus QUE des prévisions FMP
-// (back #38). La branche `isYFRecommendations` a disparu avec la cause qui
-// l'avait rendue nécessaire.
+// Un seul chemin : `/analyst-estimates` ne sert que des PRÉVISIONS DE
+// CHIFFRES, en forme FMP quelle que soit la source — FMP puis yfinance aux
+// États-Unis, yfinance seul ailleurs (back `feat/analysts-yfinance`). La
+// branche `isYFRecommendations` a disparu avec la cause qui l'avait rendue
+// nécessaire.
 //
 // Elle existait parce que le back servait, sous une même famille, deux données
 // différentes selon la source : des prévisions de chiffres chez FMP, un
@@ -650,22 +652,33 @@ export function extractAnalystEstimatesV2(response) {
   const d = response.data;
   if (!Array.isArray(d) || d.length === 0) return null;
 
+  // `source` et les clés additives du chemin yfinance (back
+  // `normalize.YF_ESTIMATE_EXTRA_KEYS`) traversent : `reportedCurrency` est la
+  // devise des montants (RIO.L cote en GBp et prévoit en USD), `periodLabel`
+  // dit quel exercice la source considère en cours. Absentes chez FMP, elles
+  // valent `null` — jamais une valeur inventée.
   return {
     type: 'forward',
+    source: response.source ?? null,
     rows: d
       .map((row) => ({
         year: row.date ? String(row.date).slice(0, 4) : null,
         date: row.date,
-        revenueAvg: row.revenueAvg,
-        revenueLow: row.revenueLow,
-        revenueHigh: row.revenueHigh,
-        epsAvg: row.epsAvg,
-        epsLow: row.epsLow,
-        epsHigh: row.epsHigh,
-        ebitdaAvg: row.ebitdaAvg,
-        netIncomeAvg: row.netIncomeAvg,
-        numAnalystsRevenue: row.numAnalystsRevenue,
-        numAnalystsEps: row.numAnalystsEps,
+        revenueAvg: row.revenueAvg ?? null,
+        revenueLow: row.revenueLow ?? null,
+        revenueHigh: row.revenueHigh ?? null,
+        epsAvg: row.epsAvg ?? null,
+        epsLow: row.epsLow ?? null,
+        epsHigh: row.epsHigh ?? null,
+        ebitdaAvg: row.ebitdaAvg ?? null,
+        netIncomeAvg: row.netIncomeAvg ?? null,
+        numAnalystsRevenue: row.numAnalystsRevenue ?? null,
+        numAnalystsEps: row.numAnalystsEps ?? null,
+        periodLabel: row.periodLabel ?? null,
+        sourcePeriodEnd: row.sourcePeriodEnd ?? null,
+        yearAgoEps: row.yearAgoEps ?? null,
+        yearAgoRevenue: row.yearAgoRevenue ?? null,
+        reportedCurrency: row.reportedCurrency ?? null,
       }))
       .filter((r) => r.year)
       .sort((a, b) => a.year.localeCompare(b.year)),

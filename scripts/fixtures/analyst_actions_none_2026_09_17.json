@@ -1,0 +1,56 @@
+{
+ "RIO.L": {
+  "source": "none",
+  "data": {
+   "items": [],
+   "window": {
+    "months": 24,
+    "since": "2024-09-17",
+    "limit": 200,
+    "rows_in_window": 0,
+    "rows_served": 0,
+    "truncated": false,
+    "rows_available": null,
+    "oldest_available": null
+   }
+  },
+  "symbol": "RIO.L",
+  "family": "analyst_actions"
+ },
+ "AIXA.DE": {
+  "source": "none",
+  "data": {
+   "items": [],
+   "window": {
+    "months": 24,
+    "since": "2024-09-17",
+    "limit": 200,
+    "rows_in_window": 0,
+    "rows_served": 0,
+    "truncated": false,
+    "rows_available": null,
+    "oldest_available": null
+   }
+  },
+  "symbol": "AIXA.DE",
+  "family": "analyst_actions"
+ },
+ "AIXA": {
+  "source": "none",
+  "data": {
+   "items": [],
+   "window": {
+    "months": 24,
+    "since": "2024-09-17",
+    "limit": 200,
+    "rows_in_window": 0,
+    "rows_served": 0,
+    "truncated": false,
+    "rows_available": null,
+    "oldest_available": null
+   }
+  },
+  "symbol": "AIXA",
+  "family": "analyst_actions"
+ }
+}

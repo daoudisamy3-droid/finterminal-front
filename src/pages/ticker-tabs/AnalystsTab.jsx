@@ -9,33 +9,26 @@ import PriceTargetCard from '../../components/analysts/PriceTargetCard';
 import RecommendationsGauge from '../../components/analysts/RecommendationsGauge';
 import RecommendationsTrend from '../../components/analysts/RecommendationsTrend';
 import ForwardEstimatesTable from '../../components/analysts/ForwardEstimatesTable';
+import GrowthEstimatesTable from '../../components/analysts/GrowthEstimatesTable';
+import EstimateRevisionsChart from '../../components/analysts/EstimateRevisionsChart';
+import AnalystActionsTable from '../../components/analysts/AnalystActionsTable';
 import EarningsSurprisesTable from '../../components/analysts/EarningsSurprisesTable';
+import { estimatesUnavailableReason } from '../../utils/analysts';
 
-// Le message affiché quand `/analyst-estimates` ne rend rien.
+// Deux devises distinctes circulent dans cet onglet, et aucune ne se déduit
+// de l'autre (RIO.L : cotation en GBp, comptes en USD) :
+// - la devise de COTATION du profil, pour les objectifs de cours ;
+// - la devise de PUBLICATION, que `/analyst-estimates` porte ligne à ligne
+//   (`reportedCurrency`, chemin yfinance). Le profil n'y sert que de repli
+//   quand la source ne la donne pas (FMP, plan US).
 //
-// Deux causes, deux phrases, et jamais un bandeau d'erreur : dans les deux cas
-// il n'y a pas d'estimations à montrer pour ce titre, et l'appelant ne peut
-// rien y faire. Voir `fetchTickerAnalystEstimates` pour le détail des deux
-// réponses interceptées.
-//
-// On ne fusionne pas les deux phrases : « FMP ne couvre pas ce titre » et
-// « FMP n'a pas répondu » ne sont pas la même affirmation, et on ne sait pas
-// laquelle est vraie dans l'autre cas.
-function estimatesUnavailableReason(estimates) {
-  if (estimates?.degraded) {
-    return "FMP n'a pas répondu pour ce titre — les estimations prévisionnelles ne sont pas servies. Les recommandations d'analystes ci-dessus, elles, le sont.";
-  }
-  return (
-    estimates?.detail ??
-    "Pas d'estimations FMP pour ce titre. Les recommandations d'analystes ci-dessus restent disponibles."
-  );
-}
-
+// Les trois blocs ajoutés (croissance, révisions, historique des notes) ont
+// chacun leurs propres états et ne bloquent pas le squelette de l'onglet.
 export default function AnalystsTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
-  const currency = profile?.currency || 'USD';
+  const quoteCurrency = profile?.currency ?? null;
 
   const { data: estimates, isLoading: estimatesLoading } =
     useTickerAnalystEstimates(upperSymbol);
@@ -55,7 +48,7 @@ export default function AnalystsTab() {
   if (isLoading) {
     return (
       <div className="p-6 space-y-4">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <LoadingSkeleton className="h-56" />
           <LoadingSkeleton className="h-56" />
         </div>
@@ -68,9 +61,9 @@ export default function AnalystsTab() {
     estimates?.type === 'forward' && estimates.rows.length > 0;
 
   return (
-    <div className="p-6 space-y-4">
-      <div className="grid grid-cols-2 gap-4">
-        <PriceTargetCard symbol={upperSymbol} currency={currency} />
+    <div className="p-4 sm:p-6 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <PriceTargetCard symbol={upperSymbol} currency={quoteCurrency} />
         <RecommendationsGauge
           recommendations={recommendations}
           gradesData={grades}
@@ -80,14 +73,20 @@ export default function AnalystsTab() {
       <RecommendationsTrend recommendations={recommendations} />
 
       {hasForwardEstimates ? (
-        <ForwardEstimatesTable estimates={estimates} currency={currency} />
+        <ForwardEstimatesTable estimates={estimates} fallbackCurrency={quoteCurrency} />
       ) : (
         <div className="bg-bg-card border border-border rounded-card p-4">
           <DataUnavailable reason={estimatesUnavailableReason(estimates)} />
         </div>
       )}
 
-      <EarningsSurprisesTable surprises={surprises} currency={currency} />
+      <GrowthEstimatesTable symbol={upperSymbol} />
+
+      <EstimateRevisionsChart symbol={upperSymbol} />
+
+      <AnalystActionsTable symbol={upperSymbol} currency={quoteCurrency} />
+
+      <EarningsSurprisesTable surprises={surprises} currency={quoteCurrency || 'USD'} />
     </div>
   );
 }
