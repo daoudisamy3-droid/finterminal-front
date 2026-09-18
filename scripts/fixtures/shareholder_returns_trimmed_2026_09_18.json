@@ -1,0 +1,2832 @@
+{
+ "AAPL": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "Apple Inc.",
+   "cik": "0000320193",
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-09-18",
+   "currency": "USD",
+   "shares_concept": "shares_outstanding_diluted",
+   "shares_concept_reason": null,
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1980-12-12",
+    "history_end": "2026-09-17"
+   },
+   "status": "partial",
+   "years": [
+    {
+     "year": 2025,
+     "period_end": "2025-09-27",
+     "dividends_paid": 15421000000.0,
+     "share_repurchases_gross": 90711000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 90711000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 106132000000.0,
+     "market_value_of_equity": {
+      "value": 3773977098785.7056,
+      "price": 255.4600067138672,
+      "price_close_split_adjusted": 255.4600067138672,
+      "price_date": "2025-09-26",
+      "split_factor_since_filing": 1.0,
+      "shares": 14773260000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2025-10-31",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.028122057241457152,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.00408614032262193,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.02403591691883522,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.1376752075707526,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 6.404707865897153,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 98767000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 15004697000.0,
+      "previous": 15408095000.0,
+      "change_pct": -2.618091334457634,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-09-28",
+     "dividends_paid": 15234000000.0,
+     "share_repurchases_gross": 94949000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 94949000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 110183000000.0,
+     "market_value_of_equity": {
+      "value": 3443452581447.9062,
+      "price": 227.7899932861328,
+      "price_close_split_adjusted": 227.7899932861328,
+      "price_date": "2024-09-27",
+      "split_factor_since_filing": 1.0,
+      "shares": 15116786000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2025-10-31",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.03199782700468323,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.004424048143446306,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.027573778861236926,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.16252026969360758,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 7.1423788893265066,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 108807000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 15408095000.0,
+      "previous": 15812547000.0,
+      "change_pct": -2.5577916068802833,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2023,
+     "period_end": "2023-09-30",
+     "dividends_paid": 15025000000.0,
+     "share_repurchases_gross": 77550000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 77550000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 92575000000.0,
+     "market_value_of_equity": {
+      "value": 2662326048211.0444,
+      "price": 171.2100067138672,
+      "price_close_split_adjusted": 171.2100067138672,
+      "price_date": "2023-09-29",
+      "split_factor_since_filing": 1.0,
+      "shares": 15550061000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2024-11-01",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.03477222486036448,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.005643561204720241,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.02912866365564424,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.1549048920047425,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 6.627886855241265,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 99584000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 15812547000.0,
+      "previous": 16325819000.0,
+      "change_pct": -3.143928032033186,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2022,
+     "period_end": "2022-09-24",
+     "dividends_paid": 14841000000.0,
+     "share_repurchases_gross": 89402000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 89402000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 104243000000.0,
+     "market_value_of_equity": {
+      "value": 2398369305976.8677,
+      "price": 150.42999267578125,
+      "price_close_split_adjusted": 150.42999267578125,
+      "price_date": "2022-09-23",
+      "split_factor_since_filing": 1.0,
+      "shares": 15943425000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2023-11-03",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.04346411528042021,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.006187954441801525,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.03727616083861869,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.14870294480125848,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 7.50913011252611,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 111443000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 16325819000.0,
+      "previous": 16864919000.0,
+      "change_pct": -3.196576277656596,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2021,
+     "period_end": "2021-09-25",
+     "dividends_paid": 14467000000.0,
+     "share_repurchases_gross": 85971000000.0,
+     "share_issuance_proceeds": 1105000000.0,
+     "net_buybacks": {
+      "value": 84866000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 99333000000.0,
+     "market_value_of_equity": {
+      "value": 2413423369041.6562,
+      "price": 146.9199981689453,
+      "price_close_split_adjusted": 146.9199981689453,
+      "price_date": "2021-09-24",
+      "split_factor_since_filing": 1.0,
+      "shares": 16426786000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2022-10-28",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.041158547345733223,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.005994389623294601,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.035164157722438624,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.15279890156316012,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 6.42517453514896,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 92953000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 16864919000.0,
+      "previous": 17528214000.0,
+      "change_pct": -3.7841562180835995,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2020,
+     "period_end": "2020-09-26",
+     "dividends_paid": 14081000000.0,
+     "share_repurchases_gross": 72358000000.0,
+     "share_issuance_proceeds": 880000000.0,
+     "net_buybacks": {
+      "value": 71478000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 85559000000.0,
+     "market_value_of_equity": {
+      "value": 1906150928916.4124,
+      "price": 112.27999877929688,
+      "price_close_split_adjusted": 112.27999877929688,
+      "price_date": "2020-09-25",
+      "split_factor_since_filing": 1.0,
+      "shares": 16976763000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2021-10-29",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.044885742625132855,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.00738713802059977,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.03749860460453309,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.24526658654264863,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 5.210212342873375,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 73365000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 17528214000.0,
+      "previous": 18595651000.0,
+      "change_pct": -5.740250771537926,
+      "direction": "accretion"
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 19,
+    "years_min": 2007,
+    "years_max": 2025,
+    "years_with_shareholder_yield": 13,
+    "inputs_used": [
+     "capex",
+     "dividends_paid",
+     "net_income",
+     "operating_cash_flow",
+     "share_issuance_proceeds",
+     "share_repurchases",
+     "shares_outstanding_diluted",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": []
+   },
+   "definitions": {
+    "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+    "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "AAPL",
+  "family": "shareholder_returns",
+  "_trimmed": "years tronque aux 6 exercices les plus recents ; coverage intact"
+ },
+ "MO": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "Altria Group, Inc.",
+   "cik": "0000764180",
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-09-18",
+   "currency": "USD",
+   "shares_concept": "shares_outstanding_diluted",
+   "shares_concept_reason": null,
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1962-01-02",
+    "history_end": "2026-09-17"
+   },
+   "status": "computed",
+   "years": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "dividends_paid": 6960000000.0,
+     "share_repurchases_gross": 1000000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 1000000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 7960000000.0,
+     "market_value_of_equity": {
+      "value": 96541192749.5393,
+      "price": 57.65999984741211,
+      "price_close_split_adjusted": 57.65999984741211,
+      "price_date": "2025-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 1674318297.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.08245185058621503,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.0720935778995046,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.010358272686710432,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 1.0018713113574205,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.303735632183908,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 9074000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1683000000.0,
+      "previous": 1718000000.0,
+      "change_pct": -2.0372526193247964,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "dividends_paid": 6845000000.0,
+     "share_repurchases_gross": 3400000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 3400000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 10245000000.0,
+     "market_value_of_equity": {
+      "value": 88404187673.26802,
+      "price": 52.290000915527344,
+      "price_close_split_adjusted": 52.290000915527344,
+      "price_date": "2024-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 1690651867.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.11588817531884771,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.07742845876598463,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.03845971655286308,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6076882102272727,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.2579985390796202,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 8611000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1718000000.0,
+      "previous": 1777000000.0,
+      "change_pct": -3.320202588632527,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2023,
+     "period_end": "2023-12-31",
+     "dividends_paid": 6779000000.0,
+     "share_repurchases_gross": 1000000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 1000000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 7779000000.0,
+     "market_value_of_equity": {
+      "value": 71138048272.58292,
+      "price": 40.34000015258789,
+      "price_close_split_adjusted": 40.34000015258789,
+      "price_date": "2023-12-29",
+      "split_factor_since_filing": 1.0,
+      "shares": 1763461775.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.10935076501105076,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.0952935899228581,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.014057175088192667,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.8338253382533826,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.3410532526921375,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 9091000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1777000000.0,
+      "previous": 1804000000.0,
+      "change_pct": -1.4966740576496673,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2022,
+     "period_end": "2022-12-31",
+     "dividends_paid": 6599000000.0,
+     "share_repurchases_gross": 1825000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 1825000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 8424000000.0,
+     "market_value_of_equity": {
+      "value": 81616763081.91469,
+      "price": 45.709999084472656,
+      "price_close_split_adjusted": 45.709999084472656,
+      "price_date": "2022-12-30",
+      "split_factor_since_filing": 1.0,
+      "shares": 1785534122.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.10321409085465996,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.08085348831314115,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.02236060254151881,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 1.1448646773074254,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.2200333383846038,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 8051000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1804000000.0,
+      "previous": 1845000000.0,
+      "change_pct": -2.2222222222222223,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2021,
+     "period_end": "2021-12-31",
+     "dividends_paid": 6446000000.0,
+     "share_repurchases_gross": 1675000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 1675000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 8121000000.0,
+     "market_value_of_equity": {
+      "value": 86400291424.24191,
+      "price": 47.38999938964844,
+      "price_close_split_adjusted": 47.38999938964844,
+      "price_date": "2021-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 1823175618.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2025-02-26",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.09399273852126656,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.07460622983722255,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.019386508684044023,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 2.6044444444444443,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.2776915916847658,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 8236000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1845000000.0,
+      "previous": 1859000000.0,
+      "change_pct": -0.7530930607853685,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2020,
+     "period_end": "2020-12-31",
+     "dividends_paid": 6290000000.0,
+     "share_repurchases_gross": 0.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 0.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 6290000000.0,
+     "market_value_of_equity": {
+      "value": 76195185765.0,
+      "price": 41.0,
+      "price_close_split_adjusted": 41.0,
+      "price_date": "2020-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 1858419165.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2024-02-27",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.08255114725226237,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.08255114725226237,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.0,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 1.4081038728453101,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.2963434022257552,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 8154000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1859000000.0,
+      "previous": 1869000000.0,
+      "change_pct": -0.5350454788657036,
+      "direction": "accretion"
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 19,
+    "years_min": 2007,
+    "years_max": 2025,
+    "years_with_shareholder_yield": 19,
+    "inputs_used": [
+     "capex",
+     "dividends_paid",
+     "net_income",
+     "operating_cash_flow",
+     "share_issuance_proceeds",
+     "share_repurchases",
+     "shares_outstanding_diluted",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": []
+   },
+   "definitions": {
+    "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+    "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "MO",
+  "family": "shareholder_returns",
+  "_trimmed": "years tronque aux 6 exercices les plus recents ; coverage intact"
+ },
+ "HD": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "The Home Depot, Inc.",
+   "cik": "0000354950",
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-09-18",
+   "currency": "USD",
+   "shares_concept": "shares_outstanding_diluted",
+   "shares_concept_reason": null,
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1981-09-22",
+    "history_end": "2026-09-17"
+   },
+   "status": "partial",
+   "years": [
+    {
+     "year": 2026,
+     "period_end": "2026-02-01",
+     "dividends_paid": 9152000000.0,
+     "share_repurchases_gross": 0.0,
+     "share_issuance_proceeds": 314000000.0,
+     "net_buybacks": {
+      "value": -314000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 8838000000.0,
+     "market_value_of_equity": {
+      "value": 373091636352.53906,
+      "price": 374.5899963378906,
+      "price_close_split_adjusted": 374.5899963378906,
+      "price_date": "2026-01-30",
+      "split_factor_since_filing": 1.0,
+      "shares": 996000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-03-18",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.02368855031542133,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.024530166608591992,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": -0.0008416162931706606,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6465103136479231,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.3817744755244756,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 12646000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 995000000.0,
+      "previous": 993000000.0,
+      "change_pct": 0.2014098690835851,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2025,
+     "period_end": "2025-02-02",
+     "dividends_paid": 8929000000.0,
+     "share_repurchases_gross": 649000000.0,
+     "share_issuance_proceeds": 395000000.0,
+     "net_buybacks": {
+      "value": 254000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 9183000000.0,
+     "market_value_of_equity": {
+      "value": 409508130920.41016,
+      "price": 411.9800109863281,
+      "price_close_split_adjusted": 411.9800109863281,
+      "price_date": "2025-01-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 994000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-03-18",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.02242446317087843,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.021804206866249974,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.000620256304628457,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6030663244630555,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.8283122410124315,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 16325000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 993000000.0,
+      "previous": 1002000000.0,
+      "change_pct": -0.8982035928143712,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-01-28",
+     "dividends_paid": 8383000000.0,
+     "share_repurchases_gross": 7951000000.0,
+     "share_issuance_proceeds": 323000000.0,
+     "net_buybacks": {
+      "value": 7628000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 16011000000.0,
+     "market_value_of_equity": {
+      "value": 352457587890.625,
+      "price": 355.29998779296875,
+      "price_close_split_adjusted": 355.29998779296875,
+      "price_date": "2024-01-26",
+      "split_factor_since_filing": 1.0,
+      "shares": 992000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-03-18",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.04542674225237151,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.023784421978741515,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.021642320273629997,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.5535891170838011,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 2.140761064058213,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 17946000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1002000000.0,
+      "previous": 1025000000.0,
+      "change_pct": -2.2439024390243905,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2023,
+     "period_end": "2023-01-29",
+     "dividends_paid": 7789000000.0,
+     "share_repurchases_gross": 6696000000.0,
+     "share_issuance_proceeds": 264000000.0,
+     "net_buybacks": {
+      "value": 6432000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 14221000000.0,
+     "market_value_of_equity": {
+      "value": 321757042480.46875,
+      "price": 316.69000244140625,
+      "price_close_split_adjusted": 316.69000244140625,
+      "price_date": "2023-01-27",
+      "split_factor_since_filing": 1.0,
+      "shares": 1016000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2025-03-21",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.04419794479203432,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.02420770634872058,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.019990238443313744,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.45536392867582576,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.4759275901912954,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 11496000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1025000000.0,
+      "previous": 1058000000.0,
+      "change_pct": -3.119092627599244,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2022,
+     "period_end": "2022-01-30",
+     "dividends_paid": 6985000000.0,
+     "share_repurchases_gross": 14809000000.0,
+     "share_issuance_proceeds": 337000000.0,
+     "net_buybacks": {
+      "value": 14472000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 21457000000.0,
+     "market_value_of_equity": {
+      "value": 379368908843.99414,
+      "price": 366.5400085449219,
+      "price_close_split_adjusted": 366.5400085449219,
+      "price_date": "2022-01-28",
+      "split_factor_since_filing": 1.0,
+      "shares": 1035000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2024-03-13",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.056559721948178016,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.018412157235774964,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.03814756471240305,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.42505933183228867,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 2.0050107372942017,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 14005000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1058000000.0,
+      "previous": 1078000000.0,
+      "change_pct": -1.8552875695732838,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2021,
+     "period_end": "2021-01-31",
+     "dividends_paid": 6451000000.0,
+     "share_repurchases_gross": 791000000.0,
+     "share_issuance_proceeds": 326000000.0,
+     "net_buybacks": {
+      "value": 465000000.0,
+      "basis": "repurchases_minus_issuance_proceeds"
+     },
+     "cash_returned_to_shareholders": 6916000000.0,
+     "market_value_of_equity": {
+      "value": 291673147888.1836,
+      "price": 270.82000732421875,
+      "price_close_split_adjusted": 270.82000732421875,
+      "price_date": "2021-01-29",
+      "split_factor_since_filing": 1.0,
+      "shares": 1077000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2023-03-15",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.02371147309950977,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.022117222811587265,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.0015942502879225048,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.5013990362194932,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 2.5385211595101533,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 16376000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1078000000.0,
+      "previous": 1097000000.0,
+      "change_pct": -1.731996353691887,
+      "direction": "accretion"
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 19,
+    "years_min": 2008,
+    "years_max": 2026,
+    "years_with_shareholder_yield": 18,
+    "inputs_used": [
+     "capex",
+     "dividends_paid",
+     "net_income",
+     "operating_cash_flow",
+     "share_issuance_proceeds",
+     "share_repurchases",
+     "shares_outstanding_diluted",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": []
+   },
+   "definitions": {
+    "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+    "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "HD",
+  "family": "shareholder_returns",
+  "_trimmed": "years tronque aux 6 exercices les plus recents ; coverage intact"
+ },
+ "RIO": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "RIO TINTO PLC",
+   "cik": "0000863064",
+   "taxonomy": "ifrs-full",
+   "computed_at": "2026-09-18",
+   "currency": "USD",
+   "shares_concept": "shares_outstanding_diluted",
+   "shares_concept_reason": null,
+   "market_value_share_basis": "shares_outstanding_diluted",
+   "market_value_share_basis_reason": "no_period_end_share_count",
+   "price_basis": {
+    "usable": false,
+    "reason": "foreign_private_issuer_adr_ratio_unknown",
+    "presentation_currency": "USD",
+    "quote_currency": null,
+    "annual_report_form": "20-F",
+    "price_source": "yfinance",
+    "price_series": null
+   },
+   "market_data": {
+    "status": "not_requested",
+    "reason": "foreign_private_issuer_adr_ratio_unknown",
+    "source": "yfinance"
+   },
+   "status": "undefined",
+   "years": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "dividends_paid": 6410000000.0,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": null,
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2025]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2025]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6431868352398153,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 0.7015600624024961,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 4497000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1638000000.0,
+      "previous": 1633400000.0,
+      "change_pct": 0.28162115832006857,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "dividends_paid": 7553000000.0,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": null,
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2024]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2024]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6538261772853186,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 0.7914735866543096,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 5978000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1633400000.0,
+      "previous": 1631500000.0,
+      "change_pct": 0.11645724793135152,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2023,
+     "period_end": "2023-12-31",
+     "dividends_paid": 6928000000.0,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": null,
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2023]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2023]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6888049313978922,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.1654157043879907,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 8074000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1631500000.0,
+      "previous": 1629600000.0,
+      "change_pct": 0.11659302896416299,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2022,
+     "period_end": "2022-12-31",
+     "dividends_paid": 12137000000.0,
+     "share_repurchases_gross": 0.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 0.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 12137000000.0,
+     "market_value_of_equity": null,
+     "shareholder_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.9794222078760491,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 0.7731729422427288,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 9384000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1629600000.0,
+      "previous": 1628900000.0,
+      "change_pct": 0.042973785990545764,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2021,
+     "period_end": "2021-12-31",
+     "dividends_paid": 16475000000.0,
+     "share_repurchases_gross": 0.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 0.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 16475000000.0,
+     "market_value_of_equity": null,
+     "shareholder_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.780251006393559,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.0901972685887709,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 17961000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1628900000.0,
+      "previous": 1628600000.0,
+      "change_pct": 0.018420729460886652,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2020,
+     "period_end": "2020-12-31",
+     "dividends_paid": 6821000000.0,
+     "share_repurchases_gross": 208000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 208000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 7029000000.0,
+     "market_value_of_equity": null,
+     "shareholder_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.6982290920257959,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": 1.4200263890925084,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": 9686000000.0
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 1628600000.0,
+      "previous": 1642100000.0,
+      "change_pct": -0.8221180196090372,
+      "direction": "accretion"
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 11,
+    "years_min": 2015,
+    "years_max": 2025,
+    "years_with_shareholder_yield": 0,
+    "inputs_used": [
+     "capex",
+     "dividends_paid",
+     "net_income",
+     "operating_cash_flow",
+     "share_issuance_proceeds",
+     "share_repurchases",
+     "shares_outstanding_diluted"
+    ],
+    "inputs_missing": [
+     "share_issuance_proceeds"
+    ]
+   },
+   "definitions": {
+    "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+    "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "shareholder_returns",
+  "_trimmed": "years tronque aux 6 exercices les plus recents ; coverage intact"
+ },
+ "JPM": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "JPMORGAN CHASE & CO",
+   "cik": "0000019617",
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-09-18",
+   "currency": "USD",
+   "shares_concept": "shares_outstanding_diluted",
+   "shares_concept_reason": null,
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1980-03-17",
+    "history_end": "2026-09-17"
+   },
+   "status": "partial",
+   "years": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "dividends_paid": 16625000000.0,
+     "share_repurchases_gross": 31591000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 31591000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 48216000000.0,
+     "market_value_of_equity": {
+      "value": 868769567291.2596,
+      "price": 322.2200012207031,
+      "price_close_split_adjusted": 322.2200012207031,
+      "price_date": "2025-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 2696200000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-13",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.055499181618818526,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.019136259631924217,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.03636292198689431,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.2914212592904221,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2025]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 2781500000.0,
+      "previous": 2879000000.0,
+      "change_pct": -3.386592566863494,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "dividends_paid": 14783000000.0,
+     "share_repurchases_gross": 18830000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 18830000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 33613000000.0,
+     "market_value_of_equity": {
+      "value": 670612714782.7148,
+      "price": 239.7100067138672,
+      "price_close_split_adjusted": 239.7100067138672,
+      "price_date": "2024-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 2797600000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-13",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.05012281941431866,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.022044019855468798,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.02807879955884986,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.25282618734073303,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2024]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 2879000000.0,
+      "previous": 2943100000.0,
+      "change_pct": -2.1779756039550136,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2023,
+     "period_end": "2023-12-31",
+     "dividends_paid": 13463000000.0,
+     "share_repurchases_gross": 9824000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 9824000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 23287000000.0,
+     "market_value_of_equity": {
+      "value": 489309677557.37305,
+      "price": 170.10000610351562,
+      "price_close_split_adjusted": 170.10000610351562,
+      "price_date": "2023-12-29",
+      "split_factor_since_filing": 1.0,
+      "shares": 2876600000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-13",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.04759153776857301,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.027514272898110464,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.020077264870462543,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.27169438165967064,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2023]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 2943100000.0,
+      "previous": 2970000000.0,
+      "change_pct": -0.9057239057239057,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2022,
+     "period_end": "2022-12-31",
+     "dividends_paid": 13562000000.0,
+     "share_repurchases_gross": 3162000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 3162000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 16724000000.0,
+     "market_value_of_equity": {
+      "value": 393476237908.93555,
+      "price": 134.10000610351562,
+      "price_close_split_adjusted": 134.10000610351562,
+      "price_date": "2022-12-30",
+      "split_factor_since_filing": 1.0,
+      "shares": 2934200000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2025-02-14",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.04250320194397744,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.03446713852931249,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.008036063414664953,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.35996390274976114,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2022]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 2970000000.0,
+      "previous": 3026600000.0,
+      "change_pct": -1.8700852441683737,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2021,
+     "period_end": "2021-12-31",
+     "dividends_paid": 12858000000.0,
+     "share_repurchases_gross": 18408000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 18408000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 31266000000.0,
+     "market_value_of_equity": {
+      "value": 466198252969.36035,
+      "price": 158.35000610351562,
+      "price_close_split_adjusted": 158.35000610351562,
+      "price_date": "2021-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 2944100000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2024-02-16",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.06706588838730564,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.02758054093532834,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.0394853474519773,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.26602391691149085,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2021]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 3026600000.0,
+      "previous": 3087400000.0,
+      "change_pct": -1.969294552050269,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2020,
+     "period_end": "2020-12-31",
+     "dividends_paid": 12690000000.0,
+     "share_repurchases_gross": 6517000000.0,
+     "share_issuance_proceeds": null,
+     "net_buybacks": {
+      "value": 6517000000.0,
+      "basis": "gross_repurchases_only"
+     },
+     "cash_returned_to_shareholders": 19207000000.0,
+     "market_value_of_equity": {
+      "value": 387487257069.397,
+      "price": 127.06999969482422,
+      "price_close_split_adjusted": 127.06999969482422,
+      "price_date": "2020-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 3049400000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2023-02-21",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": 0.04956808165838631,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": 0.032749464062316984,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": 0.01681861759606933,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": 0.43561841337406887,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2020]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 3087400000.0,
+      "previous": 3230400000.0,
+      "change_pct": -4.426696384348688,
+      "direction": "accretion"
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 19,
+    "years_min": 2007,
+    "years_max": 2025,
+    "years_with_shareholder_yield": 14,
+    "inputs_used": [
+     "capex",
+     "dividends_paid",
+     "net_income",
+     "operating_cash_flow",
+     "share_issuance_proceeds",
+     "share_repurchases",
+     "shares_outstanding_diluted",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": [
+     "capex"
+    ]
+   },
+   "definitions": {
+    "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+    "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "JPM",
+  "family": "shareholder_returns",
+  "_trimmed": "years tronque aux 6 exercices les plus recents ; coverage intact"
+ },
+ "QMCO": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "QUANTUM CORP /DE/",
+   "cik": "0000709283",
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-09-18",
+   "currency": "USD",
+   "shares_concept": "shares_outstanding_diluted",
+   "shares_concept_reason": null,
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1999-08-02",
+    "history_end": "2026-09-17"
+   },
+   "status": "missing_inputs",
+   "years": [
+    {
+     "year": 2026,
+     "period_end": "2026-03-31",
+     "dividends_paid": null,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": 80000.0,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": {
+      "value": 69530500.0,
+      "price": 4.75,
+      "price_close_split_adjusted": 4.75,
+      "price_date": "2026-03-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 14638000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-06-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2026]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2026]"
+      ],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2026]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2026]",
+       "share_repurchases[2026]"
+      ],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2026]",
+       "share_repurchases[2026]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 12674000.0,
+      "previous": 5150000.0,
+      "change_pct": 146.09708737864077,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2025,
+     "period_end": "2025-03-31",
+     "dividends_paid": null,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": 0.0,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": {
+      "value": 100113560.79673767,
+      "price": 14.380000114440918,
+      "price_close_split_adjusted": 14.380000114440918,
+      "price_date": "2025-03-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 6962000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-06-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2025]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2025]"
+      ],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2025]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2025]",
+       "share_repurchases[2025]"
+      ],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2025]",
+       "share_repurchases[2025]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 5150000.0,
+      "previous": 4754000.0,
+      "change_pct": 8.329827513672697,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-08-25",
+     "dividends_paid": null,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": 0.0,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": {
+      "value": 402779981.7085266,
+      "price": 4.199999809265137,
+      "price_close_split_adjusted": 4.199999809265137,
+      "price_date": "2024-08-23",
+      "split_factor_since_filing": 1.0,
+      "shares": 95900000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-06-25",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2024]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2024]"
+      ],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2024]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2024]",
+       "share_repurchases[2024]"
+      ],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2024]",
+       "share_repurchases[2024]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 4754000.0,
+      "previous": 91188000.0,
+      "change_pct": -94.78659472737641,
+      "direction": "accretion"
+     }
+    },
+    {
+     "year": 2023,
+     "period_end": "2023-03-31",
+     "dividends_paid": null,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": 67146000.0,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": {
+      "value": 107610100.0,
+      "price": 1.15,
+      "price_close_split_adjusted": 23.0,
+      "price_date": "2023-03-31",
+      "split_factor_since_filing": 0.05,
+      "shares": 93574000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2024-06-28",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2023]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2023]"
+      ],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2023]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2023]",
+       "share_repurchases[2023]"
+      ],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2023]",
+       "share_repurchases[2023]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 91188000.0,
+      "previous": 66017000.0,
+      "change_pct": 38.128057924474,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2022,
+     "period_end": "2022-03-31",
+     "dividends_paid": null,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": 1762000.0,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": {
+      "value": 137182914.610672,
+      "price": 2.2700000762939454,
+      "price_close_split_adjusted": 45.400001525878906,
+      "price_date": "2022-03-31",
+      "split_factor_since_filing": 0.05,
+      "shares": 60433000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2024-06-28",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2022]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2022]"
+      ],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2022]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2022]",
+       "share_repurchases[2022]"
+      ],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2022]",
+       "share_repurchases[2022]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 66017000.0,
+      "previous": 42852000.0,
+      "change_pct": 54.05815364510408,
+      "direction": "dilution"
+     }
+    },
+    {
+     "year": 2021,
+     "period_end": "2021-03-31",
+     "dividends_paid": null,
+     "share_repurchases_gross": null,
+     "share_issuance_proceeds": 1335000.0,
+     "net_buybacks": {
+      "value": null,
+      "basis": null
+     },
+     "cash_returned_to_shareholders": null,
+     "market_value_of_equity": {
+      "value": 474101967.3690796,
+      "price": 8.330000305175782,
+      "price_close_split_adjusted": 166.60000610351562,
+      "price_date": "2021-03-31",
+      "split_factor_since_filing": 0.05,
+      "shares": 56915000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2022-06-08",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "shareholder_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "cash_returned[2021]"
+      ],
+      "definition": "(dividendes versés + rachats nets) / capitalisation"
+     },
+     "dividend_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2021]"
+      ],
+      "definition": "dividendes versés / capitalisation"
+     },
+     "buyback_yield": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "net_buybacks[2021]"
+      ],
+      "definition": "rachats nets / capitalisation"
+     },
+     "payout_ratio": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2021]",
+       "share_repurchases[2021]"
+      ],
+      "definition": "dividendes versés / résultat net"
+     },
+     "fcf_dividend_coverage": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "dividends_paid[2021]",
+       "share_repurchases[2021]"
+      ],
+      "definition": "(flux d'exploitation − capex) / dividendes versés",
+      "free_cash_flow": null
+     },
+     "shares": {
+      "concept": "shares_outstanding_diluted",
+      "value": 42852000.0,
+      "previous": 37593000.0,
+      "change_pct": 13.98930651983082,
+      "direction": "dilution"
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 17,
+    "years_min": 2010,
+    "years_max": 2026,
+    "years_with_shareholder_yield": 0,
+    "inputs_used": [
+     "capex",
+     "dividends_paid",
+     "net_income",
+     "operating_cash_flow",
+     "share_issuance_proceeds",
+     "share_repurchases",
+     "shares_outstanding_diluted",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": [
+     "dividends_paid",
+     "share_repurchases"
+    ]
+   },
+   "definitions": {
+    "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+    "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "QMCO",
+  "family": "shareholder_returns",
+  "_trimmed": "years tronque aux 6 exercices les plus recents ; coverage intact"
+ },
+ "AIXA.DE": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Rendement pour l'actionnaire — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+   "symbol": "AIXA.DE"
+  }
+ }
+}

@@ -1,0 +1,1406 @@
+{
+ "AAPL_horizon_5": {
+  "source": "edgar",
+  "data": {
+   "symbol": "AAPL",
+   "entity_name": "Apple Inc.",
+   "cik": "0000320193",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "balance_sheet": "classified",
+   "fiscal_year": 2025,
+   "fiscal_period_end": "2025-09-27",
+   "shape_version": "v1",
+   "notice": "Modèle sous hypothèses SERVIES. Le DCF inversé n'affirme aucune valeur : il dit quelle croissance le cours actuel suppose, aux hypothèses affichées. Le DCF direct affiche trois jeux d'hypothèses et ce qu'ils donnent. Lire `sensitivity` avant toute lecture du résultat : un chiffre qui change de sens à ±1 point de prime de risque dépend de l'hypothèse, pas de la société. Aucune conclusion d'investissement n'en est tirée ici.",
+   "definitions_doc": "docs/reverse-dcf-wacc.md",
+   "status": "computed",
+   "reason": null,
+   "params": {
+    "horizon_years": 5,
+    "horizons_allowed": [
+     5,
+     10
+    ],
+    "growth_pattern": "constant_over_explicit_period",
+    "terminal_growth": {
+     "value": 0.02,
+     "status": "assumption",
+     "reason": null,
+     "source": "default",
+     "requested": 0.02,
+     "default": 0.02,
+     "capped_by_risk_free": false,
+     "risk_free_cap": 0.0501,
+     "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+    },
+    "flow": "free_cash_flow_to_firm",
+    "discount_rate": "wacc"
+   },
+   "cost_of_capital": {
+    "symbol": "AAPL",
+    "entity_name": "Apple Inc.",
+    "cik": "0000320193",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "balance_sheet": "classified",
+    "fiscal_year": 2025,
+    "fiscal_period_end": "2025-09-27",
+    "shape_version": "v1",
+    "notice": "Modèle sous hypothèses SERVIES. Le DCF inversé n'affirme aucune valeur : il dit quelle croissance le cours actuel suppose, aux hypothèses affichées. Le DCF direct affiche trois jeux d'hypothèses et ce qu'ils donnent. Lire `sensitivity` avant toute lecture du résultat : un chiffre qui change de sens à ±1 point de prime de risque dépend de l'hypothèse, pas de la société. Aucune conclusion d'investissement n'en est tirée ici.",
+    "definitions_doc": "docs/reverse-dcf-wacc.md",
+    "status": "computed",
+    "reason": null,
+    "risk_free_rate": {
+     "value": 0.0501,
+     "status": "computed",
+     "reason": null,
+     "observation_date": "2026-09-16",
+     "value_percent": 5.01,
+     "currency": "USD",
+     "series_id": "DGS10",
+     "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+     "source": "fred",
+     "frequency": "daily",
+     "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand (la zone euro n'a pas d'émetteur unique)"
+    },
+    "equity_risk_premium": {
+     "value": 0.0409,
+     "status": "assumption",
+     "reason": null,
+     "source": "damodaran",
+     "overridden": false,
+     "as_of": "2026-09-01",
+     "author": "Aswath Damodaran (NYU Stern)",
+     "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+     "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+     "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+     "measured_on": "2026-09-18",
+     "update_procedure": "python -m scripts.measure_equity_risk_premium",
+     "context": {
+      "sp500_level": 7686.0,
+      "us_treasury_10y": 0.0475
+     },
+     "age_days": 17,
+     "stale": false,
+     "stale_after_days": 45
+    },
+    "beta": {
+     "value": 1.1219604263369165,
+     "status": "computed",
+     "reason": null,
+     "observations": 1254,
+     "raw": 1.1820304870700244,
+     "blume": 1.1219604263369165,
+     "standard_error": 0.032375911519909,
+     "r_squared": 0.5156576487273651,
+     "weekly": 1.144446182781367,
+     "source": "finterminal:ticker/risk-metrics",
+     "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+     "retained": "blume",
+     "benchmark": {
+      "symbol": "^GSPC",
+      "name": "S&P 500",
+      "selection": "market_rule",
+      "rule_key": "us_market",
+      "currency": "USD",
+      "currency_mismatch": false,
+      "close_time_mismatch": false,
+      "unavailable_reason": null
+     },
+     "observations_required": 378
+    },
+    "cost_of_equity": {
+     "value": 0.09598818143717988,
+     "status": "computed",
+     "reason": null,
+     "missing_inputs": [],
+     "formula": "capm: risk_free_rate + beta * equity_risk_premium"
+    },
+    "cost_of_debt": {
+     "value": 0.03655374320368047,
+     "status": "computed",
+     "reason": null,
+     "source": "computed_from_xbrl",
+     "retained": "effective_interest_rate",
+     "effective": {
+      "value": 0.03655374320368047,
+      "status": "computed",
+      "reason": null,
+      "interest_expense": 3933000000.0,
+      "debt_end": 105103000000.0,
+      "debt_begin": 110087000000.0,
+      "debt_end_detail": {
+       "long_term_debt": 95281000000.0,
+       "current_debt": 9822000000.0,
+       "current_debt_basis": "long_term_debt_current_only",
+       "current_debt_reason": null
+      },
+      "average_debt": 107595000000.0,
+      "debt_basis": "average_of_two_year_ends",
+      "formula": "interest_expense / average(total_debt[t-1], total_debt[t])",
+      "fiscal_year_used": 2023,
+      "years_before_reference": 2,
+      "lookback_limit_years": 3,
+      "note": "Charge d'intérêts non taguée à l'exercice 2025 : taux mesuré sur l'exercice 2023, le plus récent qui en porte une. L'âge est servi, jamais masqué.",
+      "position_vs_reference": "below_aaa_reference_yield"
+     },
+     "market_reference": {
+      "note": "Rendements d'indices d'obligations NOTÉES, pas le coût de la dette de cet émetteur. Servis pour recoupement : un taux effectif très loin de la fourchette Aaa-Baa signale en général une dette non publiée, une charge d'intérêts capitalisée, ou un exercice à dette très mobile.",
+      "source": "fred",
+      "moodys_baa": {
+       "value": 0.0644,
+       "series_id": "DBAA",
+       "label": "Rendement des obligations Moody's Baa (investment grade bas)",
+       "observation_date": "2026-09-16"
+      },
+      "moodys_aaa": {
+       "value": 0.06,
+       "series_id": "DAAA",
+       "label": "Rendement des obligations Moody's Aaa (meilleure signature)",
+       "observation_date": "2026-09-16"
+      }
+     },
+     "note": "Taux RETENU : charges d'intérêts / dette moyenne, mesuré dans les comptes. Les rendements Moody's sont servis pour recoupement et ne le remplacent JAMAIS — une référence de signature n'est pas le coût de cette dette. Sans charge d'intérêts publiée, `null` et la raison."
+    },
+    "tax_rate": {
+     "value": 0.15610002335586043,
+     "status": "computed",
+     "reason": null,
+     "effective": 0.15610002335586043,
+     "applied": 0.15610002335586043,
+     "bounded": false,
+     "bounds": [
+      0.0,
+      0.5
+     ]
+    },
+    "capital_structure": {
+     "market_value_of_equity": {
+      "value": 5056582889000.0,
+      "status": "computed",
+      "reason": null,
+      "price": 337.0,
+      "price_date": "2026-09-17",
+      "price_source": "yfinance",
+      "quote_currency": "USD",
+      "presentation_currency": "USD",
+      "shares": {
+       "value": 15004697000.0,
+       "status": "computed",
+       "reason": null,
+       "basis": "diluted_weighted_average",
+       "shares_as_filed": 15004697000.0,
+       "filed": "2025-10-31",
+       "form": "10-K",
+       "split_factor_since_filing": 1.0
+      }
+     },
+     "book_value_of_debt": {
+      "value": 90678000000.0,
+      "status": "computed",
+      "reason": null,
+      "basis": "book_value",
+      "long_term_debt": 78328000000.0,
+      "current_debt": 12350000000.0,
+      "current_debt_basis": "long_term_debt_current_only",
+      "current_debt_reason": null
+     },
+     "cash_and_equivalents": {
+      "value": 35934000000.0,
+      "status": "computed",
+      "reason": null
+     },
+     "net_debt": {
+      "value": 54744000000.0,
+      "status": "computed",
+      "reason": null,
+      "formula": "total_debt - cash_and_equivalents"
+     },
+     "enterprise_capital": 5147260889000.0,
+     "weights_rule": "fonds propres à la VALEUR DE MARCHÉ (cours × actions diluées), dette à la VALEUR COMPTABLE — aucun prix d'obligation disponible ici",
+     "interest_expense": 3933000000.0
+    },
+    "wacc": {
+     "value": 0.09484061801891605,
+     "status": "computed",
+     "reason": null,
+     "missing_inputs": [],
+     "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+     "weight_equity": 0.9823832516059592,
+     "weight_debt": 0.017616748394040843,
+     "sensitivity": {
+      "equity_risk_premium_minus_1pp": 0.083819,
+      "equity_risk_premium_plus_1pp": 0.105863
+     }
+    },
+    "computed_at": "2026-09-18T09:34:15Z",
+    "as_of_session": "2026-09-17"
+   },
+   "free_cash_flow": {
+    "value": 111263891892.50276,
+    "status": "computed",
+    "reason": null,
+    "missing_inputs": [],
+    "components": {
+     "operating_income": 133050000000.0,
+     "tax_rate_applied": 0.15610002335586043,
+     "nopat": 112280891892.50276,
+     "depreciation_amortization": 11698000000.0,
+     "capex": 12715000000.0,
+     "working_capital_change": null,
+     "working_capital_status": "not_applicable",
+     "working_capital_reason": "accounts_payable_not_in_concepts"
+    },
+    "capex_coherence": {
+     "ratio": 1.0869379381090785,
+     "position": "capex_at_or_above_depreciation",
+     "capex": 12715000000.0,
+     "depreciation_amortization": 11698000000.0,
+     "note": "Indicateur de COHÉRENCE, jamais une correction : un capex durablement inférieur à la dotation aux amortissements n'est pas soutenable pour une entreprise en activité, et signale le plus souvent que le tag de capex ne porte pas tout l'investissement de l'émetteur. Mesuré sur EOG au 2026-09-18 : la chaîne `capex` retient `PaymentsToAcquireOilAndGasProperty` (269 M$ en 2025, soit 1,2 % du chiffre d'affaires) alors que l'émetteur tague son investissement de développement sous `PaymentsToAcquireOilAndGasPropertyAndEquipment` (6 115 M$, 27,0 %), absent de la chaîne — pendant que ses amortissements valent 4 461 M$. Le flux libre servi est donc trop élevé chez cet émetteur, et la valeur par action du DCF direct avec lui. Rien n'est corrigé ici : une chaîne de concepts se change dans `xbrl_facts`, avec la mesure sur le bulk et le bump de cache que ça impose (cf. `docs/phase0/reverse-dcf-wacc.md` §7)."
+    },
+    "note": "Variation du besoin en fonds de roulement NON calculée : `accounts_payable` n'est pas dans les 35 concepts d'`xbrl_facts`, et un ΔBFR bâti sur les seules créances et les seuls stocks serait à sens unique — il compterait l'emploi de trésorerie sans la ressource qui le finance. Conséquence sur le sens du biais : pour une société en croissance dont le BFR augmente, exclure le ΔBFR SURESTIME le flux libre, donc surestime la valeur du DCF direct et SOUS-ESTIME la croissance implicite du DCF inversé ; pour une société financée par son poste fournisseurs, le biais est inverse.",
+    "fiscal_year": 2025,
+    "formula": "operating_income*(1-t) + depreciation_amortization - capex",
+    "history": {
+     "reference_year": 2025,
+     "years_available": 19,
+     "revenue_cagr": {
+      "3y": 0.018125,
+      "5y": 0.086774,
+      "10y": 0.059394
+     },
+     "free_cash_flow_cagr": {
+      "3y": 0.032144,
+      "5y": 0.132646,
+      "10y": 0.067197
+     },
+     "revenues": {
+      "2025": 416161000000.0,
+      "2024": 391035000000.0,
+      "2023": 383285000000.0,
+      "2022": 394328000000.0,
+      "2021": 365817000000.0,
+      "2020": 274515000000.0,
+      "2019": 260174000000.0,
+      "2018": 265595000000.0,
+      "2017": 229234000000.0,
+      "2016": 215639000000.0,
+      "2015": 233715000000.0,
+      "2014": 182795000000.0,
+      "2013": 170910000000.0,
+      "2012": 156508000000.0,
+      "2011": 108249000000.0,
+      "2010": 65225000000.0,
+      "2009": 42905000000.0,
+      "2008": 37491000000.0,
+      "2007": 24578000000.0
+     },
+     "free_cash_flow": {
+      "2025": 111263891892.50276,
+      "2024": 105979979522.1843,
+      "2023": 97018611230.4018,
+      "2022": 101188881510.44609,
+      "2021": 92141058555.40236,
+      "2020": 59687441651.78672,
+      "2019": 56002525506.85984,
+      "2018": 57420820544.11621,
+      "2017": 49474200167.258095,
+      "2016": 48425252198.08783,
+      "2015": 58063995336.36206,
+      "2014": 42682280473.74725,
+      "2013": 39942254955.58619,
+      "2012": 41599878609.79891,
+      "2011": 26069380210.805473,
+      "2010": 14537101070.602505,
+      "2009": 9497385725.802198,
+      "2008": 6432155105.51575,
+      "2007": 3311067197.070723
+     },
+     "tax_rate_applied_to_history": 0.15610002335586043,
+     "note": "CAGR sur les exercices publiés ; `null` quand la base ou l'arrivée est négative ou nulle — une croissance composée n'y est pas définie."
+    }
+   },
+   "reverse_dcf": {
+    "question": "Quelle croissance annuelle du flux de trésorerie disponible sur 5 ans le cours actuel suppose-t-il, aux hypothèses servies ?",
+    "market_enterprise_value": {
+     "value": 5111326889000.0,
+     "status": "computed",
+     "reason": null,
+     "formula": "market_value_of_equity + book_value_of_debt - cash_and_equivalents",
+     "market_value_of_equity": 5056582889000.0,
+     "book_value_of_debt": 90678000000.0,
+     "cash_and_equivalents": 35934000000.0
+    },
+    "base_free_cash_flow": 111263891892.50276,
+    "implied_growth": {
+     "value": 0.33360711694695055,
+     "status": "computed",
+     "reason": null,
+     "method": "bissection sur la valeur actuelle, bornes [-50 % ; +100 %]",
+     "search_bracket": [
+      -0.5,
+      1.0
+     ],
+     "growth_pattern": "constant_over_explicit_period"
+    },
+    "history_comparison": {
+     "reference_year": 2025,
+     "years_available": 19,
+     "revenue_cagr": {
+      "3y": 0.018125,
+      "5y": 0.086774,
+      "10y": 0.059394
+     },
+     "free_cash_flow_cagr": {
+      "3y": 0.032144,
+      "5y": 0.132646,
+      "10y": 0.067197
+     },
+     "revenues": {
+      "2025": 416161000000.0,
+      "2024": 391035000000.0,
+      "2023": 383285000000.0,
+      "2022": 394328000000.0,
+      "2021": 365817000000.0,
+      "2020": 274515000000.0,
+      "2019": 260174000000.0,
+      "2018": 265595000000.0,
+      "2017": 229234000000.0,
+      "2016": 215639000000.0,
+      "2015": 233715000000.0,
+      "2014": 182795000000.0,
+      "2013": 170910000000.0,
+      "2012": 156508000000.0,
+      "2011": 108249000000.0,
+      "2010": 65225000000.0,
+      "2009": 42905000000.0,
+      "2008": 37491000000.0,
+      "2007": 24578000000.0
+     },
+     "free_cash_flow": {
+      "2025": 111263891892.50276,
+      "2024": 105979979522.1843,
+      "2023": 97018611230.4018,
+      "2022": 101188881510.44609,
+      "2021": 92141058555.40236,
+      "2020": 59687441651.78672,
+      "2019": 56002525506.85984,
+      "2018": 57420820544.11621,
+      "2017": 49474200167.258095,
+      "2016": 48425252198.08783,
+      "2015": 58063995336.36206,
+      "2014": 42682280473.74725,
+      "2013": 39942254955.58619,
+      "2012": 41599878609.79891,
+      "2011": 26069380210.805473,
+      "2010": 14537101070.602505,
+      "2009": 9497385725.802198,
+      "2008": 6432155105.51575,
+      "2007": 3311067197.070723
+     },
+     "tax_rate_applied_to_history": 0.15610002335586043,
+     "note": "CAGR sur les exercices publiés ; `null` quand la base ou l'arrivée est négative ou nulle — une croissance composée n'y est pas définie.",
+     "gaps_in_points": {
+      "implied_minus_revenue_cagr_3y": 0.315482,
+      "implied_minus_revenue_cagr_5y": 0.246833,
+      "implied_minus_revenue_cagr_10y": 0.274213,
+      "implied_minus_free_cash_flow_cagr_3y": 0.301463,
+      "implied_minus_free_cash_flow_cagr_5y": 0.200961,
+      "implied_minus_free_cash_flow_cagr_10y": 0.26641
+     },
+     "reading": "La croissance implicite se lit CONTRE l'histoire de la société, jamais seule. Un écart positif dit que le cours suppose mieux que ce qui a été fait ; il ne dit pas si ce sera fait."
+    },
+    "sensitivity": {
+     "step_pp": 1.0,
+     "axes": [
+      "equity_risk_premium",
+      "terminal_growth"
+     ],
+     "scenario": "central",
+     "note": "Chaque cellule est le modèle complet refait avec la prime et la croissance perpétuelle de la cellule. Une conclusion qui change de sens d'une cellule à l'autre dépend de l'hypothèse.",
+     "cells": [
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.0309,
+       "terminal_growth": 0.01,
+       "wacc": 0.083819,
+       "implied_growth": 0.319305,
+       "value_per_share": 137.8391
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.0309,
+       "terminal_growth": 0.02,
+       "wacc": 0.083819,
+       "implied_growth": 0.28451,
+       "value_per_share": 155.2879
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.0309,
+       "terminal_growth": 0.03,
+       "wacc": 0.083819,
+       "implied_growth": 0.244619,
+       "value_per_share": 179.2209
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.0409,
+       "terminal_growth": 0.01,
+       "wacc": 0.094841,
+       "implied_growth": 0.364425,
+       "value_per_share": 118.7777
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.0409,
+       "terminal_growth": 0.02,
+       "wacc": 0.094841,
+       "implied_growth": 0.333607,
+       "value_per_share": 131.2102
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.0409,
+       "terminal_growth": 0.03,
+       "wacc": 0.094841,
+       "implied_growth": 0.298953,
+       "value_per_share": 147.4775
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.0509,
+       "terminal_growth": 0.01,
+       "wacc": 0.105863,
+       "implied_growth": 0.406387,
+       "value_per_share": 104.1232
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.0509,
+       "terminal_growth": 0.02,
+       "wacc": 0.105863,
+       "implied_growth": 0.37865,
+       "value_per_share": 113.3371
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.0509,
+       "terminal_growth": 0.03,
+       "wacc": 0.105863,
+       "implied_growth": 0.347906,
+       "value_per_share": 124.9802
+      }
+     ]
+    }
+   },
+   "dcf_fcff": {
+    "scenarios": {
+     "low": {
+      "value": 103.59985117727825,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "enterprise_value": 1609228376160.1536,
+      "equity_value": 1554484376160.1536,
+      "value_per_share": 103.59985117727825,
+      "price": 337.0,
+      "margin_of_safety_pct": -69.25820439843375,
+      "base_free_cash_flow": 101077432591.06369,
+      "assumptions": {
+       "revenue_growth": 0.05677354924090741,
+       "operating_margin": 0.2997079976259188,
+       "capex_pct_of_revenue": 0.038152287546971086,
+       "da_pct_of_revenue": 0.028109313462818475,
+       "terminal_growth": 0.02,
+       "base_revenue": 416161000000.0,
+       "base_fiscal_year": 2025,
+       "overridden_by_caller": [],
+       "margin_after_tax": 0.2529235721965747,
+       "tax_rate_applied": 0.15610002335586043
+      }
+     },
+     "central": {
+      "value": 131.21019574514574,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "enterprise_value": 2023513230466.601,
+      "equity_value": 1968769230466.601,
+      "value_per_share": 131.21019574514574,
+      "price": 337.0,
+      "margin_of_safety_pct": -61.06522381449682,
+      "base_free_cash_flow": 112263007754.66774,
+      "assumptions": {
+       "revenue_growth": 0.08677354924090741,
+       "operating_margin": 0.31970799762591884,
+       "capex_pct_of_revenue": 0.028152287546971085,
+       "da_pct_of_revenue": 0.028109313462818475,
+       "terminal_growth": 0.02,
+       "base_revenue": 416161000000.0,
+       "base_fiscal_year": 2025,
+       "overridden_by_caller": [],
+       "margin_after_tax": 0.2698015717294575,
+       "tax_rate_applied": 0.15610002335586043
+      }
+     },
+     "high": {
+      "value": 163.84805841970345,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "enterprise_value": 2513234470625.949,
+      "equity_value": 2458490470625.949,
+      "value_per_share": 163.84805841970345,
+      "price": 337.0,
+      "margin_of_safety_pct": -51.38039809504349,
+      "base_free_cash_flow": 123448582918.27179,
+      "assumptions": {
+       "revenue_growth": 0.11677354924090741,
+       "operating_margin": 0.33970799762591886,
+       "capex_pct_of_revenue": 0.018152287546971083,
+       "da_pct_of_revenue": 0.028109313462818475,
+       "terminal_growth": 0.02,
+       "base_revenue": 416161000000.0,
+       "base_fiscal_year": 2025,
+       "overridden_by_caller": [],
+       "margin_after_tax": 0.28667957126234034,
+       "tax_rate_applied": 0.15610002335586043
+      }
+     }
+    },
+    "capex_coherence": {
+     "ratio": 1.0869379381090785,
+     "position": "capex_at_or_above_depreciation",
+     "capex": 12715000000.0,
+     "depreciation_amortization": 11698000000.0,
+     "note": "Indicateur de COHÉRENCE, jamais une correction : un capex durablement inférieur à la dotation aux amortissements n'est pas soutenable pour une entreprise en activité, et signale le plus souvent que le tag de capex ne porte pas tout l'investissement de l'émetteur. Mesuré sur EOG au 2026-09-18 : la chaîne `capex` retient `PaymentsToAcquireOilAndGasProperty` (269 M$ en 2025, soit 1,2 % du chiffre d'affaires) alors que l'émetteur tague son investissement de développement sous `PaymentsToAcquireOilAndGasPropertyAndEquipment` (6 115 M$, 27,0 %), absent de la chaîne — pendant que ses amortissements valent 4 461 M$. Le flux libre servi est donc trop élevé chez cet émetteur, et la valeur par action du DCF direct avec lui. Rien n'est corrigé ici : une chaîne de concepts se change dans `xbrl_facts`, avec la mesure sur le bulk et le bump de cache que ça impose (cf. `docs/phase0/reverse-dcf-wacc.md` §7)."
+    },
+    "assumption_rules": {
+     "revenue_growth": "CAGR du chiffre d'affaires sur 5 exercices (ou la plus longue période disponible) ; bas −3 pt, haut +3 pt",
+     "operating_margin": "marge opérationnelle de l'exercice de référence ; bas −2 pt, haut +2 pt",
+     "capex_pct_of_revenue": "moyenne capex / chiffre d'affaires sur 5 exercices ; bas +1 pt (capex plus lourd), haut −1 pt, plancher à 0 (un capex négatif serait un encaissement)",
+     "da_pct_of_revenue": "D&A / chiffre d'affaires de l'exercice de référence, identique dans les trois scénarios",
+     "working_capital_change": "Variation du besoin en fonds de roulement NON calculée : `accounts_payable` n'est pas dans les 35 concepts d'`xbrl_facts`, et un ΔBFR bâti sur les seules créances et les seuls stocks serait à sens unique — il compterait l'emploi de trésorerie sans la ressource qui le finance. Conséquence sur le sens du biais : pour une société en croissance dont le BFR augmente, exclure le ΔBFR SURESTIME le flux libre, donc surestime la valeur du DCF direct et SOUS-ESTIME la croissance implicite du DCF inversé ; pour une société financée par son poste fournisseurs, le biais est inverse.",
+     "overridable": [
+      "revenue_growth",
+      "operating_margin",
+      "capex_pct_of_revenue",
+      "terminal_growth",
+      "equity_risk_premium",
+      "cost_of_debt"
+     ]
+    },
+    "sensitivity": {
+     "step_pp": 1.0,
+     "axes": [
+      "equity_risk_premium",
+      "terminal_growth"
+     ],
+     "scenario": "central",
+     "note": "Chaque cellule est le modèle complet refait avec la prime et la croissance perpétuelle de la cellule. Une conclusion qui change de sens d'une cellule à l'autre dépend de l'hypothèse.",
+     "cells": [
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.0309,
+       "terminal_growth": 0.01,
+       "wacc": 0.083819,
+       "implied_growth": 0.319305,
+       "value_per_share": 137.8391
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.0309,
+       "terminal_growth": 0.02,
+       "wacc": 0.083819,
+       "implied_growth": 0.28451,
+       "value_per_share": 155.2879
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.0309,
+       "terminal_growth": 0.03,
+       "wacc": 0.083819,
+       "implied_growth": 0.244619,
+       "value_per_share": 179.2209
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.0409,
+       "terminal_growth": 0.01,
+       "wacc": 0.094841,
+       "implied_growth": 0.364425,
+       "value_per_share": 118.7777
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.0409,
+       "terminal_growth": 0.02,
+       "wacc": 0.094841,
+       "implied_growth": 0.333607,
+       "value_per_share": 131.2102
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.0409,
+       "terminal_growth": 0.03,
+       "wacc": 0.094841,
+       "implied_growth": 0.298953,
+       "value_per_share": 147.4775
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.0509,
+       "terminal_growth": 0.01,
+       "wacc": 0.105863,
+       "implied_growth": 0.406387,
+       "value_per_share": 104.1232
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.0509,
+       "terminal_growth": 0.02,
+       "wacc": 0.105863,
+       "implied_growth": 0.37865,
+       "value_per_share": 113.3371
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.0509,
+       "terminal_growth": 0.03,
+       "wacc": 0.105863,
+       "implied_growth": 0.347906,
+       "value_per_share": 124.9802
+      }
+     ]
+    }
+   },
+   "computed_at": "2026-09-18T09:34:15Z",
+   "as_of_session": "2026-09-17"
+  },
+  "symbol": "AAPL",
+  "family": "dcf"
+ },
+ "AAPL_erp_0055_tg_0025": {
+  "source": "edgar",
+  "data": {
+   "symbol": "AAPL",
+   "entity_name": "Apple Inc.",
+   "cik": "0000320193",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "balance_sheet": "classified",
+   "fiscal_year": 2025,
+   "fiscal_period_end": "2025-09-27",
+   "shape_version": "v1",
+   "notice": "Modèle sous hypothèses SERVIES. Le DCF inversé n'affirme aucune valeur : il dit quelle croissance le cours actuel suppose, aux hypothèses affichées. Le DCF direct affiche trois jeux d'hypothèses et ce qu'ils donnent. Lire `sensitivity` avant toute lecture du résultat : un chiffre qui change de sens à ±1 point de prime de risque dépend de l'hypothèse, pas de la société. Aucune conclusion d'investissement n'en est tirée ici.",
+   "definitions_doc": "docs/reverse-dcf-wacc.md",
+   "status": "computed",
+   "reason": null,
+   "params": {
+    "horizon_years": 10,
+    "horizons_allowed": [
+     5,
+     10
+    ],
+    "growth_pattern": "constant_over_explicit_period",
+    "terminal_growth": {
+     "value": 0.025,
+     "status": "assumption",
+     "reason": null,
+     "source": "caller",
+     "requested": 0.025,
+     "default": 0.02,
+     "capped_by_risk_free": false,
+     "risk_free_cap": 0.0501,
+     "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+    },
+    "flow": "free_cash_flow_to_firm",
+    "discount_rate": "wacc"
+   },
+   "cost_of_capital": {
+    "symbol": "AAPL",
+    "entity_name": "Apple Inc.",
+    "cik": "0000320193",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "balance_sheet": "classified",
+    "fiscal_year": 2025,
+    "fiscal_period_end": "2025-09-27",
+    "shape_version": "v1",
+    "notice": "Modèle sous hypothèses SERVIES. Le DCF inversé n'affirme aucune valeur : il dit quelle croissance le cours actuel suppose, aux hypothèses affichées. Le DCF direct affiche trois jeux d'hypothèses et ce qu'ils donnent. Lire `sensitivity` avant toute lecture du résultat : un chiffre qui change de sens à ±1 point de prime de risque dépend de l'hypothèse, pas de la société. Aucune conclusion d'investissement n'en est tirée ici.",
+    "definitions_doc": "docs/reverse-dcf-wacc.md",
+    "status": "computed",
+    "reason": null,
+    "risk_free_rate": {
+     "value": 0.0501,
+     "status": "computed",
+     "reason": null,
+     "observation_date": "2026-09-16",
+     "value_percent": 5.01,
+     "currency": "USD",
+     "series_id": "DGS10",
+     "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+     "source": "fred",
+     "frequency": "daily",
+     "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand (la zone euro n'a pas d'émetteur unique)"
+    },
+    "equity_risk_premium": {
+     "value": 0.055,
+     "status": "assumption",
+     "reason": null,
+     "source": "caller",
+     "overridden": true,
+     "default_assumption": {
+      "value": 0.0409,
+      "as_of": "2026-09-01",
+      "author": "Aswath Damodaran (NYU Stern)",
+      "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+      "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+      "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "measured_on": "2026-09-18",
+      "update_procedure": "python -m scripts.measure_equity_risk_premium",
+      "context": {
+       "sp500_level": 7686.0,
+       "us_treasury_10y": 0.0475
+      },
+      "age_days": 17,
+      "stale": false,
+      "stale_after_days": 45
+     },
+     "note": "Prime imposée par l'appelant ; la source par défaut est conservée ci-dessous."
+    },
+    "beta": {
+     "value": 1.1219604263369165,
+     "status": "computed",
+     "reason": null,
+     "observations": 1254,
+     "raw": 1.1820304870700244,
+     "blume": 1.1219604263369165,
+     "standard_error": 0.032375911519909,
+     "r_squared": 0.5156576487273651,
+     "weekly": 1.144446182781367,
+     "source": "finterminal:ticker/risk-metrics",
+     "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+     "retained": "blume",
+     "benchmark": {
+      "symbol": "^GSPC",
+      "name": "S&P 500",
+      "selection": "market_rule",
+      "rule_key": "us_market",
+      "currency": "USD",
+      "currency_mismatch": false,
+      "close_time_mismatch": false,
+      "unavailable_reason": null
+     },
+     "observations_required": 378
+    },
+    "cost_of_equity": {
+     "value": 0.11180782344853041,
+     "status": "computed",
+     "reason": null,
+     "missing_inputs": [],
+     "formula": "capm: risk_free_rate + beta * equity_risk_premium"
+    },
+    "cost_of_debt": {
+     "value": 0.03655374320368047,
+     "status": "computed",
+     "reason": null,
+     "source": "computed_from_xbrl",
+     "retained": "effective_interest_rate",
+     "effective": {
+      "value": 0.03655374320368047,
+      "status": "computed",
+      "reason": null,
+      "interest_expense": 3933000000.0,
+      "debt_end": 105103000000.0,
+      "debt_begin": 110087000000.0,
+      "debt_end_detail": {
+       "long_term_debt": 95281000000.0,
+       "current_debt": 9822000000.0,
+       "current_debt_basis": "long_term_debt_current_only",
+       "current_debt_reason": null
+      },
+      "average_debt": 107595000000.0,
+      "debt_basis": "average_of_two_year_ends",
+      "formula": "interest_expense / average(total_debt[t-1], total_debt[t])",
+      "fiscal_year_used": 2023,
+      "years_before_reference": 2,
+      "lookback_limit_years": 3,
+      "note": "Charge d'intérêts non taguée à l'exercice 2025 : taux mesuré sur l'exercice 2023, le plus récent qui en porte une. L'âge est servi, jamais masqué.",
+      "position_vs_reference": "below_aaa_reference_yield"
+     },
+     "market_reference": {
+      "note": "Rendements d'indices d'obligations NOTÉES, pas le coût de la dette de cet émetteur. Servis pour recoupement : un taux effectif très loin de la fourchette Aaa-Baa signale en général une dette non publiée, une charge d'intérêts capitalisée, ou un exercice à dette très mobile.",
+      "source": "fred",
+      "moodys_baa": {
+       "value": 0.0644,
+       "series_id": "DBAA",
+       "label": "Rendement des obligations Moody's Baa (investment grade bas)",
+       "observation_date": "2026-09-16"
+      },
+      "moodys_aaa": {
+       "value": 0.06,
+       "series_id": "DAAA",
+       "label": "Rendement des obligations Moody's Aaa (meilleure signature)",
+       "observation_date": "2026-09-16"
+      }
+     },
+     "note": "Taux RETENU : charges d'intérêts / dette moyenne, mesuré dans les comptes. Les rendements Moody's sont servis pour recoupement et ne le remplacent JAMAIS — une référence de signature n'est pas le coût de cette dette. Sans charge d'intérêts publiée, `null` et la raison."
+    },
+    "tax_rate": {
+     "value": 0.15610002335586043,
+     "status": "computed",
+     "reason": null,
+     "effective": 0.15610002335586043,
+     "applied": 0.15610002335586043,
+     "bounded": false,
+     "bounds": [
+      0.0,
+      0.5
+     ]
+    },
+    "capital_structure": {
+     "market_value_of_equity": {
+      "value": 5056582889000.0,
+      "status": "computed",
+      "reason": null,
+      "price": 337.0,
+      "price_date": "2026-09-17",
+      "price_source": "yfinance",
+      "quote_currency": "USD",
+      "presentation_currency": "USD",
+      "shares": {
+       "value": 15004697000.0,
+       "status": "computed",
+       "reason": null,
+       "basis": "diluted_weighted_average",
+       "shares_as_filed": 15004697000.0,
+       "filed": "2025-10-31",
+       "form": "10-K",
+       "split_factor_since_filing": 1.0
+      }
+     },
+     "book_value_of_debt": {
+      "value": 90678000000.0,
+      "status": "computed",
+      "reason": null,
+      "basis": "book_value",
+      "long_term_debt": 78328000000.0,
+      "current_debt": 12350000000.0,
+      "current_debt_basis": "long_term_debt_current_only",
+      "current_debt_reason": null
+     },
+     "cash_and_equivalents": {
+      "value": 35934000000.0,
+      "status": "computed",
+      "reason": null
+     },
+     "net_debt": {
+      "value": 54744000000.0,
+      "status": "computed",
+      "reason": null,
+      "formula": "total_debt - cash_and_equivalents"
+     },
+     "enterprise_capital": 5147260889000.0,
+     "weights_rule": "fonds propres à la VALEUR DE MARCHÉ (cours × actions diluées), dette à la VALEUR COMPTABLE — aucun prix d'obligation disponible ici",
+     "interest_expense": 3933000000.0
+    },
+    "wacc": {
+     "value": 0.11038156937726883,
+     "status": "computed",
+     "reason": null,
+     "missing_inputs": [],
+     "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+     "weight_equity": 0.9823832516059592,
+     "weight_debt": 0.017616748394040843,
+     "sensitivity": {
+      "equity_risk_premium_minus_1pp": 0.09936,
+      "equity_risk_premium_plus_1pp": 0.121404
+     }
+    },
+    "computed_at": "2026-09-18T09:34:15Z",
+    "as_of_session": "2026-09-17"
+   },
+   "free_cash_flow": {
+    "value": 111263891892.50276,
+    "status": "computed",
+    "reason": null,
+    "missing_inputs": [],
+    "components": {
+     "operating_income": 133050000000.0,
+     "tax_rate_applied": 0.15610002335586043,
+     "nopat": 112280891892.50276,
+     "depreciation_amortization": 11698000000.0,
+     "capex": 12715000000.0,
+     "working_capital_change": null,
+     "working_capital_status": "not_applicable",
+     "working_capital_reason": "accounts_payable_not_in_concepts"
+    },
+    "capex_coherence": {
+     "ratio": 1.0869379381090785,
+     "position": "capex_at_or_above_depreciation",
+     "capex": 12715000000.0,
+     "depreciation_amortization": 11698000000.0,
+     "note": "Indicateur de COHÉRENCE, jamais une correction : un capex durablement inférieur à la dotation aux amortissements n'est pas soutenable pour une entreprise en activité, et signale le plus souvent que le tag de capex ne porte pas tout l'investissement de l'émetteur. Mesuré sur EOG au 2026-09-18 : la chaîne `capex` retient `PaymentsToAcquireOilAndGasProperty` (269 M$ en 2025, soit 1,2 % du chiffre d'affaires) alors que l'émetteur tague son investissement de développement sous `PaymentsToAcquireOilAndGasPropertyAndEquipment` (6 115 M$, 27,0 %), absent de la chaîne — pendant que ses amortissements valent 4 461 M$. Le flux libre servi est donc trop élevé chez cet émetteur, et la valeur par action du DCF direct avec lui. Rien n'est corrigé ici : une chaîne de concepts se change dans `xbrl_facts`, avec la mesure sur le bulk et le bump de cache que ça impose (cf. `docs/phase0/reverse-dcf-wacc.md` §7)."
+    },
+    "note": "Variation du besoin en fonds de roulement NON calculée : `accounts_payable` n'est pas dans les 35 concepts d'`xbrl_facts`, et un ΔBFR bâti sur les seules créances et les seuls stocks serait à sens unique — il compterait l'emploi de trésorerie sans la ressource qui le finance. Conséquence sur le sens du biais : pour une société en croissance dont le BFR augmente, exclure le ΔBFR SURESTIME le flux libre, donc surestime la valeur du DCF direct et SOUS-ESTIME la croissance implicite du DCF inversé ; pour une société financée par son poste fournisseurs, le biais est inverse.",
+    "fiscal_year": 2025,
+    "formula": "operating_income*(1-t) + depreciation_amortization - capex",
+    "history": {
+     "reference_year": 2025,
+     "years_available": 19,
+     "revenue_cagr": {
+      "3y": 0.018125,
+      "5y": 0.086774,
+      "10y": 0.059394
+     },
+     "free_cash_flow_cagr": {
+      "3y": 0.032144,
+      "5y": 0.132646,
+      "10y": 0.067197
+     },
+     "revenues": {
+      "2025": 416161000000.0,
+      "2024": 391035000000.0,
+      "2023": 383285000000.0,
+      "2022": 394328000000.0,
+      "2021": 365817000000.0,
+      "2020": 274515000000.0,
+      "2019": 260174000000.0,
+      "2018": 265595000000.0,
+      "2017": 229234000000.0,
+      "2016": 215639000000.0,
+      "2015": 233715000000.0,
+      "2014": 182795000000.0,
+      "2013": 170910000000.0,
+      "2012": 156508000000.0,
+      "2011": 108249000000.0,
+      "2010": 65225000000.0,
+      "2009": 42905000000.0,
+      "2008": 37491000000.0,
+      "2007": 24578000000.0
+     },
+     "free_cash_flow": {
+      "2025": 111263891892.50276,
+      "2024": 105979979522.1843,
+      "2023": 97018611230.4018,
+      "2022": 101188881510.44609,
+      "2021": 92141058555.40236,
+      "2020": 59687441651.78672,
+      "2019": 56002525506.85984,
+      "2018": 57420820544.11621,
+      "2017": 49474200167.258095,
+      "2016": 48425252198.08783,
+      "2015": 58063995336.36206,
+      "2014": 42682280473.74725,
+      "2013": 39942254955.58619,
+      "2012": 41599878609.79891,
+      "2011": 26069380210.805473,
+      "2010": 14537101070.602505,
+      "2009": 9497385725.802198,
+      "2008": 6432155105.51575,
+      "2007": 3311067197.070723
+     },
+     "tax_rate_applied_to_history": 0.15610002335586043,
+     "note": "CAGR sur les exercices publiés ; `null` quand la base ou l'arrivée est négative ou nulle — une croissance composée n'y est pas définie."
+    }
+   },
+   "reverse_dcf": {
+    "question": "Quelle croissance annuelle du flux de trésorerie disponible sur 10 ans le cours actuel suppose-t-il, aux hypothèses servies ?",
+    "market_enterprise_value": {
+     "value": 5111326889000.0,
+     "status": "computed",
+     "reason": null,
+     "formula": "market_value_of_equity + book_value_of_debt - cash_and_equivalents",
+     "market_value_of_equity": 5056582889000.0,
+     "book_value_of_debt": 90678000000.0,
+     "cash_and_equivalents": 35934000000.0
+    },
+    "base_free_cash_flow": 111263891892.50276,
+    "implied_growth": {
+     "value": 0.21328354869910982,
+     "status": "computed",
+     "reason": null,
+     "method": "bissection sur la valeur actuelle, bornes [-50 % ; +100 %]",
+     "search_bracket": [
+      -0.5,
+      1.0
+     ],
+     "growth_pattern": "constant_over_explicit_period"
+    },
+    "history_comparison": {
+     "reference_year": 2025,
+     "years_available": 19,
+     "revenue_cagr": {
+      "3y": 0.018125,
+      "5y": 0.086774,
+      "10y": 0.059394
+     },
+     "free_cash_flow_cagr": {
+      "3y": 0.032144,
+      "5y": 0.132646,
+      "10y": 0.067197
+     },
+     "revenues": {
+      "2025": 416161000000.0,
+      "2024": 391035000000.0,
+      "2023": 383285000000.0,
+      "2022": 394328000000.0,
+      "2021": 365817000000.0,
+      "2020": 274515000000.0,
+      "2019": 260174000000.0,
+      "2018": 265595000000.0,
+      "2017": 229234000000.0,
+      "2016": 215639000000.0,
+      "2015": 233715000000.0,
+      "2014": 182795000000.0,
+      "2013": 170910000000.0,
+      "2012": 156508000000.0,
+      "2011": 108249000000.0,
+      "2010": 65225000000.0,
+      "2009": 42905000000.0,
+      "2008": 37491000000.0,
+      "2007": 24578000000.0
+     },
+     "free_cash_flow": {
+      "2025": 111263891892.50276,
+      "2024": 105979979522.1843,
+      "2023": 97018611230.4018,
+      "2022": 101188881510.44609,
+      "2021": 92141058555.40236,
+      "2020": 59687441651.78672,
+      "2019": 56002525506.85984,
+      "2018": 57420820544.11621,
+      "2017": 49474200167.258095,
+      "2016": 48425252198.08783,
+      "2015": 58063995336.36206,
+      "2014": 42682280473.74725,
+      "2013": 39942254955.58619,
+      "2012": 41599878609.79891,
+      "2011": 26069380210.805473,
+      "2010": 14537101070.602505,
+      "2009": 9497385725.802198,
+      "2008": 6432155105.51575,
+      "2007": 3311067197.070723
+     },
+     "tax_rate_applied_to_history": 0.15610002335586043,
+     "note": "CAGR sur les exercices publiés ; `null` quand la base ou l'arrivée est négative ou nulle — une croissance composée n'y est pas définie.",
+     "gaps_in_points": {
+      "implied_minus_revenue_cagr_3y": 0.195159,
+      "implied_minus_revenue_cagr_5y": 0.12651,
+      "implied_minus_revenue_cagr_10y": 0.15389,
+      "implied_minus_free_cash_flow_cagr_3y": 0.18114,
+      "implied_minus_free_cash_flow_cagr_5y": 0.080638,
+      "implied_minus_free_cash_flow_cagr_10y": 0.146087
+     },
+     "reading": "La croissance implicite se lit CONTRE l'histoire de la société, jamais seule. Un écart positif dit que le cours suppose mieux que ce qui a été fait ; il ne dit pas si ce sera fait."
+    },
+    "sensitivity": {
+     "step_pp": 1.0,
+     "axes": [
+      "equity_risk_premium",
+      "terminal_growth"
+     ],
+     "scenario": "central",
+     "note": "Chaque cellule est le modèle complet refait avec la prime et la croissance perpétuelle de la cellule. Une conclusion qui change de sens d'une cellule à l'autre dépend de l'hypothèse.",
+     "cells": [
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.045,
+       "terminal_growth": 0.015,
+       "wacc": 0.09936,
+       "implied_growth": 0.201042,
+       "value_per_share": 146.8466
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.045,
+       "terminal_growth": 0.025,
+       "wacc": 0.09936,
+       "implied_growth": 0.18891,
+       "value_per_share": 158.5327
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.045,
+       "terminal_growth": 0.035,
+       "wacc": 0.09936,
+       "implied_growth": 0.174918,
+       "value_per_share": 173.8503
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.055,
+       "terminal_growth": 0.015,
+       "wacc": 0.110382,
+       "implied_growth": 0.223949,
+       "value_per_share": 127.1774
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.055,
+       "terminal_growth": 0.025,
+       "wacc": 0.110382,
+       "implied_growth": 0.213284,
+       "value_per_share": 135.4059
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.055,
+       "terminal_growth": 0.035,
+       "wacc": 0.110382,
+       "implied_growth": 0.201188,
+       "value_per_share": 145.8176
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.065,
+       "terminal_growth": 0.015,
+       "wacc": 0.121404,
+       "implied_growth": 0.245689,
+       "value_per_share": 111.7246
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.065,
+       "terminal_growth": 0.025,
+       "wacc": 0.121404,
+       "implied_growth": 0.236174,
+       "value_per_share": 117.7017
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.065,
+       "terminal_growth": 0.035,
+       "wacc": 0.121404,
+       "implied_growth": 0.225524,
+       "value_per_share": 125.0624
+      }
+     ]
+    }
+   },
+   "dcf_fcff": {
+    "scenarios": {
+     "low": {
+      "value": 97.48888420099871,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "enterprise_value": 1517535168304.0728,
+      "equity_value": 1462791168304.0728,
+      "value_per_share": 97.48888420099871,
+      "price": 337.0,
+      "margin_of_safety_pct": -71.07154771483718,
+      "base_free_cash_flow": 101077432591.06369,
+      "assumptions": {
+       "revenue_growth": 0.05677354924090741,
+       "operating_margin": 0.2997079976259188,
+       "capex_pct_of_revenue": 0.038152287546971086,
+       "da_pct_of_revenue": 0.028109313462818475,
+       "terminal_growth": 0.025,
+       "base_revenue": 416161000000.0,
+       "base_fiscal_year": 2025,
+       "overridden_by_caller": [],
+       "margin_after_tax": 0.2529235721965747,
+       "tax_rate_applied": 0.15610002335586043
+      }
+     },
+     "central": {
+      "value": 135.40592690977053,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "enterprise_value": 2086468905285.253,
+      "equity_value": 2031724905285.253,
+      "value_per_share": 135.40592690977053,
+      "price": 337.0,
+      "margin_of_safety_pct": -59.820199730038425,
+      "base_free_cash_flow": 112263007754.66774,
+      "assumptions": {
+       "revenue_growth": 0.08677354924090741,
+       "operating_margin": 0.31970799762591884,
+       "capex_pct_of_revenue": 0.028152287546971085,
+       "da_pct_of_revenue": 0.028109313462818475,
+       "terminal_growth": 0.025,
+       "base_revenue": 416161000000.0,
+       "base_fiscal_year": 2025,
+       "overridden_by_caller": [],
+       "margin_after_tax": 0.2698015717294575,
+       "tax_rate_applied": 0.15610002335586043
+      }
+     },
+     "high": {
+      "value": 185.87897934691173,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "enterprise_value": 2843801763769.6685,
+      "equity_value": 2789057763769.6685,
+      "value_per_share": 185.87897934691173,
+      "price": 337.0,
+      "margin_of_safety_pct": -44.84303283474429,
+      "base_free_cash_flow": 123448582918.27179,
+      "assumptions": {
+       "revenue_growth": 0.11677354924090741,
+       "operating_margin": 0.33970799762591886,
+       "capex_pct_of_revenue": 0.018152287546971083,
+       "da_pct_of_revenue": 0.028109313462818475,
+       "terminal_growth": 0.025,
+       "base_revenue": 416161000000.0,
+       "base_fiscal_year": 2025,
+       "overridden_by_caller": [],
+       "margin_after_tax": 0.28667957126234034,
+       "tax_rate_applied": 0.15610002335586043
+      }
+     }
+    },
+    "capex_coherence": {
+     "ratio": 1.0869379381090785,
+     "position": "capex_at_or_above_depreciation",
+     "capex": 12715000000.0,
+     "depreciation_amortization": 11698000000.0,
+     "note": "Indicateur de COHÉRENCE, jamais une correction : un capex durablement inférieur à la dotation aux amortissements n'est pas soutenable pour une entreprise en activité, et signale le plus souvent que le tag de capex ne porte pas tout l'investissement de l'émetteur. Mesuré sur EOG au 2026-09-18 : la chaîne `capex` retient `PaymentsToAcquireOilAndGasProperty` (269 M$ en 2025, soit 1,2 % du chiffre d'affaires) alors que l'émetteur tague son investissement de développement sous `PaymentsToAcquireOilAndGasPropertyAndEquipment` (6 115 M$, 27,0 %), absent de la chaîne — pendant que ses amortissements valent 4 461 M$. Le flux libre servi est donc trop élevé chez cet émetteur, et la valeur par action du DCF direct avec lui. Rien n'est corrigé ici : une chaîne de concepts se change dans `xbrl_facts`, avec la mesure sur le bulk et le bump de cache que ça impose (cf. `docs/phase0/reverse-dcf-wacc.md` §7)."
+    },
+    "assumption_rules": {
+     "revenue_growth": "CAGR du chiffre d'affaires sur 5 exercices (ou la plus longue période disponible) ; bas −3 pt, haut +3 pt",
+     "operating_margin": "marge opérationnelle de l'exercice de référence ; bas −2 pt, haut +2 pt",
+     "capex_pct_of_revenue": "moyenne capex / chiffre d'affaires sur 5 exercices ; bas +1 pt (capex plus lourd), haut −1 pt, plancher à 0 (un capex négatif serait un encaissement)",
+     "da_pct_of_revenue": "D&A / chiffre d'affaires de l'exercice de référence, identique dans les trois scénarios",
+     "working_capital_change": "Variation du besoin en fonds de roulement NON calculée : `accounts_payable` n'est pas dans les 35 concepts d'`xbrl_facts`, et un ΔBFR bâti sur les seules créances et les seuls stocks serait à sens unique — il compterait l'emploi de trésorerie sans la ressource qui le finance. Conséquence sur le sens du biais : pour une société en croissance dont le BFR augmente, exclure le ΔBFR SURESTIME le flux libre, donc surestime la valeur du DCF direct et SOUS-ESTIME la croissance implicite du DCF inversé ; pour une société financée par son poste fournisseurs, le biais est inverse.",
+     "overridable": [
+      "revenue_growth",
+      "operating_margin",
+      "capex_pct_of_revenue",
+      "terminal_growth",
+      "equity_risk_premium",
+      "cost_of_debt"
+     ]
+    },
+    "sensitivity": {
+     "step_pp": 1.0,
+     "axes": [
+      "equity_risk_premium",
+      "terminal_growth"
+     ],
+     "scenario": "central",
+     "note": "Chaque cellule est le modèle complet refait avec la prime et la croissance perpétuelle de la cellule. Une conclusion qui change de sens d'une cellule à l'autre dépend de l'hypothèse.",
+     "cells": [
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.045,
+       "terminal_growth": 0.015,
+       "wacc": 0.09936,
+       "implied_growth": 0.201042,
+       "value_per_share": 146.8466
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.045,
+       "terminal_growth": 0.025,
+       "wacc": 0.09936,
+       "implied_growth": 0.18891,
+       "value_per_share": 158.5327
+      },
+      {
+       "equity_risk_premium_delta_pp": -1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.045,
+       "terminal_growth": 0.035,
+       "wacc": 0.09936,
+       "implied_growth": 0.174918,
+       "value_per_share": 173.8503
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.055,
+       "terminal_growth": 0.015,
+       "wacc": 0.110382,
+       "implied_growth": 0.223949,
+       "value_per_share": 127.1774
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.055,
+       "terminal_growth": 0.025,
+       "wacc": 0.110382,
+       "implied_growth": 0.213284,
+       "value_per_share": 135.4059
+      },
+      {
+       "equity_risk_premium_delta_pp": 0.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.055,
+       "terminal_growth": 0.035,
+       "wacc": 0.110382,
+       "implied_growth": 0.201188,
+       "value_per_share": 145.8176
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": -1.0,
+       "equity_risk_premium": 0.065,
+       "terminal_growth": 0.015,
+       "wacc": 0.121404,
+       "implied_growth": 0.245689,
+       "value_per_share": 111.7246
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 0.0,
+       "equity_risk_premium": 0.065,
+       "terminal_growth": 0.025,
+       "wacc": 0.121404,
+       "implied_growth": 0.236174,
+       "value_per_share": 117.7017
+      },
+      {
+       "equity_risk_premium_delta_pp": 1.0,
+       "terminal_growth_delta_pp": 1.0,
+       "equity_risk_premium": 0.065,
+       "terminal_growth": 0.035,
+       "wacc": 0.121404,
+       "implied_growth": 0.225524,
+       "value_per_share": 125.0624
+      }
+     ]
+    }
+   },
+   "computed_at": "2026-09-18T09:34:15Z",
+   "as_of_session": "2026-09-17"
+  },
+  "symbol": "AAPL",
+  "family": "dcf"
+ }
+}
