@@ -1,0 +1,1151 @@
+/**
+ * Onglet Valorisation — vues PURES de cinq routes du back :
+ *
+ *   GET /ticker/{s}/dcf?horizon_years=&terminal_growth=&equity_risk_premium=
+ *   GET /ticker/{s}/valuation-bands?years=
+ *   GET /ticker/{s}/relative-valuation
+ *   GET /ticker/{s}/shareholder-returns?years=
+ *
+ * Décisions : `finterminal-back/docs/reverse-dcf-wacc.md` et
+ * `docs/relative-valuation.md`. Aucun composant ne lit un champ brut : tout
+ * passe par ces fonctions, que `scripts/check-valuation.mjs` rejoue sur les
+ * payloads réels relevés en production.
+ *
+ * ## `status` AVANT `value`, partout
+ *
+ * SIX statuts ici, un de plus que sur `/quality` : `computed`, `partial`,
+ * `missing_inputs`, `undefined`, `not_applicable`, et **`assumption`**. Le
+ * dernier est réservé aux valeurs POSÉES — la prime de risque, la croissance
+ * perpétuelle. Il s'affiche, comme `computed`, mais il est nommé autrement :
+ * ranger une hypothèse sous « calculé » la ferait passer pour une mesure, et
+ * c'est exactement la confusion que le back interdit.
+ *
+ * ## Le DCF inversé passe devant le DCF direct
+ *
+ * `reverseBeforeDirect` le vérifie sur le payload lui-même (`reverse_dcf` est
+ * avant `dcf_fcff` dans l'objet servi) et l'écran suit le même ordre. Le DCF
+ * inversé n'affirme aucune valeur : il dit quelle croissance le cours suppose.
+ *
+ * ## Aucune valeur sans sa sensibilité
+ *
+ * `sensitivityGrid` rend une grille 3×3 (±1 pt de prime × ±1 pt de croissance
+ * perpétuelle) avec ses bornes. `grid.complete` dit si les neuf cellules
+ * portent une valeur par action, et `direct.valueWithoutGrid` est le drapeau
+ * que le script de vérification exige FAUX partout : mesuré sur HD, la valeur
+ * centrale sort à 288,49 $ contre un cours de 302,51 $ quand la grille va de
+ * 224,03 $ à 406,40 $ — la valeur seule se lirait comme une conclusion.
+ *
+ * ## LES UNITÉS DIFFÈRENT À L'INTÉRIEUR D'UN MÊME PAYLOAD
+ *
+ * Fractions : taux, croissances, poids, rendements, taux de distribution.
+ * Déjà en pourcentage : `current_percentile`, `premium_pct`, `percentile`,
+ * `shares.change_pct`, `margin_of_safety_pct`. Multiples : P/E, P/FCF, P/B,
+ * EV/EBITDA, couverture du dividende, cohérence de l'investissement.
+ *
+ * Et le piège : **`gaps_in_points` est une FRACTION** malgré son nom. Mesuré
+ * sur AAPL, `implied_minus_free_cash_flow_cagr_5y` vaut `0.052393` pour un
+ * écart de 5,24 points entre 18,50 % et 13,26 %. Le passer à un formateur de
+ * pourcentage rendrait « 5,24 % » là où il faut lire « +5,24 pt » ; le passer
+ * tel quel rendrait « 0,05 ». `formatValuation(v, 'points')` tranche.
+ */
+
+import { formatLargeAmount } from './analysts.js';
+import { currencySymbol, formatCurrency, formatNumber, formatPercent } from './format.js';
+import {
+  capexCoherenceLabel,
+  currentDebtBasisLabel,
+  debtBasisLabel,
+  debtPositionLabel,
+  marketDataReasonLabel,
+  MULTIPLE_LABELS,
+  MULTIPLE_ORDER,
+  netBuybackBasisLabel,
+  priceSeriesLabel,
+  SECTOR_METRIC_LABELS,
+  SECTOR_METRIC_ORDER,
+  SECTOR_METRIC_UNITS,
+  shareBasisLabel,
+  sharesDirectionLabel,
+  statusLabel,
+  taxonomyLabel,
+  valuationReasonLabel,
+} from '../components/valuation/labels.js';
+
+export const isMissing = (value) =>
+  value === null || value === undefined || (typeof value === 'number' && Number.isNaN(value));
+
+// --- Formatage --------------------------------------------------------------
+//
+// `unit` et rien d'autre décide du formateur. Jamais la série voisine.
+export function formatValuation(value, unit = 'number', currency = null) {
+  if (isMissing(value)) return '—';
+  switch (unit) {
+    // Fraction → pourcentage, sans signe (un taux n'a pas de sens directionnel).
+    case 'rate':
+      return formatPercent(value, { alreadyPercent: false, withSign: false, decimals: 2 });
+    // Fraction → pourcentage AVEC signe (une croissance, un écart).
+    case 'growth':
+      return formatPercent(value, { alreadyPercent: false, withSign: true, decimals: 2 });
+    // Déjà un pourcentage, signé.
+    case 'percent':
+      return formatPercent(value, { alreadyPercent: true, withSign: true, decimals: 2 });
+    // Déjà un pourcentage, non signé (un percentile).
+    case 'percentile':
+      return formatPercent(value, { alreadyPercent: true, withSign: false, decimals: 1 });
+    // Une FRACTION qui exprime des POINTS. Cf. l'en-tête : `gaps_in_points`.
+    case 'points':
+      return `${value > 0 ? '+' : ''}${formatNumber(value * 100, 2)} pt`;
+    case 'multiple':
+      return `${formatNumber(value, 2)}×`;
+    case 'ratio':
+      return formatNumber(value, 3);
+    case 'amount':
+      return formatLargeAmount(value, currency);
+    case 'price':
+      return formatCurrency(value, currency);
+    case 'shares':
+      return formatLargeAmount(value, null);
+    case 'count':
+      return formatNumber(value, 0);
+    case 'months':
+      return `${formatNumber(value, 1)} mois`;
+    default:
+      return formatNumber(value, 2);
+  }
+}
+
+/**
+ * Lecture unique d'un bloc `{value, status, reason, missing_inputs}`.
+ *
+ * `shown` : la valeur est affichable. `assumption` en fait partie — une
+ * hypothèse SE MONTRE, avec sa provenance. Un statut inconnu n'affiche rien :
+ * le contrat du back n'en connaît que six.
+ */
+export const SHOWN_STATUSES = new Set(['computed', 'partial', 'assumption']);
+
+export function valueView(block, unit = 'number', currency = null) {
+  if (!block) {
+    return {
+      status: null,
+      shown: false,
+      value: null,
+      text: '—',
+      statusText: null,
+      reason: null,
+      missing: null,
+      isAssumption: false,
+    };
+  }
+  const status = block.status ?? null;
+  const shown = SHOWN_STATUSES.has(status) && !isMissing(block.value);
+  return {
+    status,
+    shown,
+    value: shown ? block.value : null,
+    text: shown ? formatValuation(block.value, unit, currency) : '—',
+    statusText: statusLabel(status),
+    reason: valuationReasonLabel(block.reason),
+    missing: missingInputsText(block.missing_inputs),
+    isAssumption: status === 'assumption',
+  };
+}
+
+/** « capex[2025] » → « capex (2025) » : lisible, sans rien inventer. */
+export function missingInputsText(list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  return list.map((s) => String(s).replace(/\[(.+)\]$/, ' ($1)')).join(', ');
+}
+
+/**
+ * Traduction d'un 404 `out_of_coverage` déjà converti en valeur par
+ * `fetchTickerData`. Une non-couverture n'est pas une panne.
+ */
+function unavailableView(payload) {
+  if (!payload?.unavailable) return null;
+  return {
+    state: 'unavailable',
+    reason:
+      'Cet émetteur est hors de la couverture SEC : la ressource n’existe pas, et n’existera pas. Ce n’est pas une panne.',
+    detail: payload.detail ?? null,
+    symbol: payload.symbol ?? null,
+  };
+}
+
+/** En-tête commun aux cinq payloads : identité, taxonomie, devise. */
+function identity(d) {
+  return {
+    symbol: d.symbol ?? null,
+    entityName: d.entity_name ?? null,
+    cik: d.cik ?? null,
+    taxonomy: taxonomyLabel(d.taxonomy),
+    taxonomyCode: d.taxonomy ?? null,
+    // DEVISE SERVIE, telle quelle. Les montants de ces écrans sont dans la
+    // devise de PRÉSENTATION des comptes, et rien n'est jamais converti.
+    currency: d.currency ?? null,
+    currencySymbol: currencySymbol(d.currency ?? null),
+    computedAt: d.computed_at ?? null,
+  };
+}
+
+function priceBasisView(pb) {
+  if (!pb) return null;
+  return {
+    usable: pb.usable === true,
+    reasonCode: pb.reason ?? null,
+    reason: valuationReasonLabel(pb.reason),
+    presentationCurrency: pb.presentation_currency ?? null,
+    quoteCurrency: pb.quote_currency ?? null,
+    annualReportForm: pb.annual_report_form ?? null,
+    priceSource: pb.price_source ?? null,
+    priceSeries: priceSeriesLabel(pb.price_series),
+  };
+}
+
+/**
+ * DEUX FORMES POUR UNE MÊME CAPITALISATION, et il faut les reconnaître.
+ *
+ * `/dcf` imbrique le nombre d'actions dans un bloc à statut
+ * (`shares: {value, basis, filed, form, split_factor_since_filing}`), parce
+ * qu'il peut refuser ce terme seul ; `/valuation-bands` et
+ * `/shareholder-returns` l'aplatissent (`shares`, `shares_basis`,
+ * `shares_filed`) parce que chez eux la capitalisation tombe en entier ou pas
+ * du tout. Lire une seule des deux formes rendrait « — » sur la base d'actions
+ * de l'autre — mesuré : la base disparaissait du coût du capital.
+ */
+function marketValueView(mv, currency) {
+  if (!mv) return null;
+  const nested = mv.shares !== null && typeof mv.shares === 'object';
+  const sharesValue = nested ? mv.shares.value ?? null : mv.shares ?? null;
+  const sharesBasis = nested ? mv.shares.basis ?? null : mv.shares_basis ?? null;
+  const sharesFiled = nested ? mv.shares.filed ?? null : mv.shares_filed ?? null;
+  const splitFactor = nested
+    ? mv.shares.split_factor_since_filing ?? null
+    : mv.split_factor_since_filing ?? null;
+  return {
+    value: mv.value ?? null,
+    text: formatValuation(mv.value, 'amount', currency),
+    price: mv.price ?? null,
+    priceText: formatValuation(mv.price, 'price', mv.quote_currency ?? currency),
+    priceDate: mv.price_date ?? null,
+    priceSource: mv.price_source ?? null,
+    priceSeries: priceSeriesLabel(mv.price_series),
+    splitFactor,
+    shares: sharesValue,
+    sharesText: formatValuation(sharesValue, 'shares'),
+    sharesBasis: shareBasisLabel(sharesBasis),
+    sharesBasisCode: sharesBasis,
+    sharesFiled,
+    sharesForm: nested ? mv.shares.form ?? null : null,
+  };
+}
+
+// =============================================================================
+// 1. /dcf — le WACC, le DCF inversé, le DCF direct
+// =============================================================================
+
+/**
+ * La grille 3×3 de sensibilité : ±1 point de prime de risque × ±1 point de
+ * croissance perpétuelle.
+ *
+ * Elle est RANGÉE, pas recalculée : chaque cellule est le modèle complet refait
+ * par le back. Les lignes sont les primes (de la plus basse à la plus haute),
+ * les colonnes les croissances perpétuelles.
+ *
+ * `range` est la lecture qui compte — les deux bornes de la valeur par action.
+ * `complete` dit si les neuf cellules en portent une : une grille trouée ne
+ * peut pas encadrer la valeur, et l'écran doit alors le dire au lieu de servir
+ * un chiffre nu.
+ *
+ * ## LA CELLULE CENTRALE AFFICHE LA VALEUR SERVIE, PAS SA VERSION ARRONDIE
+ *
+ * Le back arrondit les cellules à QUATRE décimales et sert les scénarios en
+ * flottant complet. Mesuré sur AAPL le 2026-09-18 : la cellule centrale vaut
+ * 162,905 et le scénario central 162,90495131373393 — deux écritures du même
+ * nombre, qui donnent « 162,91 $ » et « 162,90 $ » une fois formatées au
+ * centime. Un centime d'écart entre la grille et la carte qu'elle encadre se
+ * lirait comme DEUX modèles, ce qui est exactement ce que la grille existe
+ * pour éviter. La cellule centrale reprend donc les valeurs servies quand
+ * l'écart reste dans l'arrondi, et `centralAgreesWithServed` porte le
+ * constat : `false` signalerait une vraie divergence, pas un arrondi.
+ */
+export const CENTRAL_CELL_TOLERANCE = 1e-3;
+
+export function sensitivityGrid(block, served = null) {
+  if (!block || !Array.isArray(block.cells) || block.cells.length === 0) {
+    return {
+      present: false,
+      complete: false,
+      rows: [],
+      cells: [],
+      range: null,
+      impliedRange: null,
+      centralAgreesWithServed: null,
+    };
+  }
+  const cells = block.cells.map((c) => ({
+    erpDeltaPp: c.equity_risk_premium_delta_pp ?? null,
+    tgDeltaPp: c.terminal_growth_delta_pp ?? null,
+    equityRiskPremium: c.equity_risk_premium ?? null,
+    terminalGrowth: c.terminal_growth ?? null,
+    wacc: c.wacc ?? null,
+    impliedGrowth: c.implied_growth ?? null,
+    valuePerShare: c.value_per_share ?? null,
+    isCentral: c.equity_risk_premium_delta_pp === 0 && c.terminal_growth_delta_pp === 0,
+  }));
+
+  const erpDeltas = [...new Set(cells.map((c) => c.erpDeltaPp))].sort((a, b) => a - b);
+  const tgDeltas = [...new Set(cells.map((c) => c.tgDeltaPp))].sort((a, b) => a - b);
+  const rows = erpDeltas.map((erpDeltaPp) => {
+    const row = cells.filter((c) => c.erpDeltaPp === erpDeltaPp).sort((a, b) => a.tgDeltaPp - b.tgDeltaPp);
+    return {
+      erpDeltaPp,
+      equityRiskPremium: row[0]?.equityRiskPremium ?? null,
+      wacc: row[0]?.wacc ?? null,
+      cells: row,
+    };
+  });
+
+  const values = cells.map((c) => c.valuePerShare).filter((v) => !isMissing(v));
+  const implied = cells.map((c) => c.impliedGrowth).filter((v) => !isMissing(v));
+  const complete = values.length === cells.length && cells.length === erpDeltas.length * tgDeltas.length;
+
+  const central = cells.find((c) => c.isCentral) ?? null;
+  let centralAgreesWithServed = null;
+  if (central && served) {
+    const near = (a, b) => !isMissing(a) && !isMissing(b) && Math.abs(a - b) < CENTRAL_CELL_TOLERANCE;
+    const valueOk = isMissing(served.valuePerShare) ? null : near(central.valuePerShare, served.valuePerShare);
+    const growthOk = isMissing(served.impliedGrowth) ? null : near(central.impliedGrowth, served.impliedGrowth);
+    const both = [valueOk, growthOk].filter((x) => x !== null);
+    centralAgreesWithServed = both.length === 0 ? null : both.every(Boolean);
+    if (valueOk) central.valuePerShare = served.valuePerShare;
+    if (growthOk) central.impliedGrowth = served.impliedGrowth;
+  }
+
+  return {
+    present: true,
+    complete,
+    centralAgreesWithServed,
+    stepPp: block.step_pp ?? null,
+    axes: block.axes ?? [],
+    scenario: block.scenario ?? null,
+    // Phrase du back rendue telle quelle.
+    note: block.note ?? null,
+    columns: tgDeltas,
+    rows,
+    cells,
+    central,
+    range:
+      values.length > 0 ? { min: Math.min(...values), max: Math.max(...values), n: values.length } : null,
+    impliedRange:
+      implied.length > 0
+        ? { min: Math.min(...implied), max: Math.max(...implied), n: implied.length }
+        : null,
+  };
+}
+
+function assumptionBlock(block, unit = 'rate') {
+  if (!block) return null;
+  const view = valueView(block, unit);
+  return {
+    ...view,
+    source: block.source ?? null,
+    overridden: block.overridden === true,
+    requested: block.requested ?? null,
+    default: block.default ?? null,
+    defaultText: formatValuation(block.default, unit),
+    cappedByRiskFree: block.capped_by_risk_free === true,
+    riskFreeCap: block.risk_free_cap ?? null,
+    riskFreeCapText: formatValuation(block.risk_free_cap, unit),
+    // Phrases du back, verbatim.
+    rule: block.rule ?? null,
+    note: block.note ?? null,
+  };
+}
+
+/**
+ * La prime de risque n'est JAMAIS affichée nue : sa valeur, sa date, son
+ * auteur, sa méthode ET son âge. Une prime périmée se voit (`stale`,
+ * `age_days`, `stale_after_days`) ; c'est ce qui rend le risque de la constante
+ * visible dans la réponse.
+ */
+function equityRiskPremiumView(block) {
+  if (!block) return null;
+  const view = valueView(block, 'rate');
+  const fallback = block.default_assumption ?? null;
+  const provenance = fallback ?? block;
+  return {
+    ...view,
+    source: block.source ?? null,
+    overridden: block.overridden === true,
+    note: block.note ?? null,
+    // Quand l'appelant surcharge, la provenance affichée reste celle de la
+    // constante servie : une réponse doit rester relisible par quelqu'un qui
+    // ne connaît pas l'appel qui l'a produite.
+    defaultValue: fallback?.value ?? (block.overridden ? null : block.value ?? null),
+    defaultText: formatValuation(fallback?.value ?? (block.overridden ? null : block.value), 'rate'),
+    asOf: provenance.as_of ?? null,
+    author: provenance.author ?? null,
+    method: provenance.method ?? null,
+    referenceUrl: provenance.reference_url ?? null,
+    referencePage: provenance.reference_page ?? null,
+    measuredOn: provenance.measured_on ?? null,
+    updateProcedure: provenance.update_procedure ?? null,
+    ageDays: provenance.age_days ?? null,
+    stale: provenance.stale === true,
+    staleAfterDays: provenance.stale_after_days ?? null,
+    context: provenance.context ?? null,
+  };
+}
+
+function costOfCapitalView(coc) {
+  if (!coc) return null;
+  const currency = coc.currency ?? null;
+  const rf = coc.risk_free_rate ?? null;
+  const beta = coc.beta ?? null;
+  const kd = coc.cost_of_debt ?? null;
+  const eff = kd?.effective ?? null;
+  const mref = kd?.market_reference ?? null;
+  const tax = coc.tax_rate ?? null;
+  const cs = coc.capital_structure ?? null;
+  const wacc = coc.wacc ?? null;
+
+  return {
+    status: coc.status ?? null,
+    statusText: statusLabel(coc.status),
+    reason: valuationReasonLabel(coc.reason),
+    reasonCode: coc.reason ?? null,
+    // Phrase du back rendue telle quelle.
+    applicabilityNote: coc.applicability_note ?? null,
+    balanceSheet: coc.balance_sheet ?? null,
+    unclassified: coc.balance_sheet === 'unclassified',
+    fiscalYear: coc.fiscal_year ?? null,
+    fiscalPeriodEnd: coc.fiscal_period_end ?? null,
+    asOfSession: coc.as_of_session ?? null,
+
+    riskFree: rf && {
+      ...valueView(rf, 'rate'),
+      seriesId: rf.series_id ?? null,
+      label: rf.label ?? null,
+      source: rf.source ?? null,
+      frequency: rf.frequency ?? null,
+      observationDate: rf.observation_date ?? null,
+      rule: rf.rule ?? null,
+      currency: rf.currency ?? null,
+    },
+
+    equityRiskPremium: equityRiskPremiumView(coc.equity_risk_premium),
+
+    beta: beta && {
+      ...valueView(beta, 'ratio'),
+      raw: beta.raw ?? null,
+      rawText: formatValuation(beta.raw, 'ratio'),
+      blume: beta.blume ?? null,
+      weekly: beta.weekly ?? null,
+      weeklyText: formatValuation(beta.weekly, 'ratio'),
+      retained: beta.retained ?? null,
+      rSquared: beta.r_squared ?? null,
+      rSquaredText: formatValuation(beta.r_squared, 'ratio'),
+      standardError: beta.standard_error ?? null,
+      standardErrorText: formatValuation(beta.standard_error, 'ratio'),
+      observations: beta.observations ?? null,
+      observationsRequired: beta.observations_required ?? null,
+      method: beta.method ?? null,
+      // AUCUN bêta n'est recalculé ici : il vient de /risk-metrics, module
+      // unique. Deux régressions du même titre divergeraient un jour sans
+      // qu'aucun test ne casse.
+      source: beta.source ?? null,
+      benchmark: beta.benchmark
+        ? {
+            symbol: beta.benchmark.symbol ?? null,
+            name: beta.benchmark.name ?? null,
+            selection: beta.benchmark.selection ?? null,
+            currency: beta.benchmark.currency ?? null,
+            currencyMismatch: beta.benchmark.currency_mismatch === true,
+            closeTimeMismatch: beta.benchmark.close_time_mismatch === true,
+          }
+        : null,
+    },
+
+    costOfEquity: coc.cost_of_equity && {
+      ...valueView(coc.cost_of_equity, 'rate'),
+      formula: coc.cost_of_equity.formula ?? null,
+    },
+
+    costOfDebt: kd && {
+      ...valueView(kd, 'rate'),
+      source: kd.source ?? null,
+      retained: kd.retained ?? null,
+      note: kd.note ?? null,
+      effective: eff && {
+        ...valueView(eff, 'rate'),
+        interestExpense: eff.interest_expense ?? null,
+        interestExpenseText: formatValuation(eff.interest_expense, 'amount', currency),
+        averageDebt: eff.average_debt ?? null,
+        averageDebtText: formatValuation(eff.average_debt, 'amount', currency),
+        debtBasis: debtBasisLabel(eff.debt_basis),
+        currentDebtBasis: currentDebtBasisLabel(eff.debt_end_detail?.current_debt_basis),
+        formula: eff.formula ?? null,
+        // L'ÂGE DU TAUX EST SERVI, jamais masqué : AAPL a cessé de taguer sa
+        // charge d'intérêts après 2023 alors que sa dette dépasse 85 Md$.
+        fiscalYearUsed: eff.fiscal_year_used ?? null,
+        yearsBeforeReference: eff.years_before_reference ?? null,
+        lookbackLimitYears: eff.lookback_limit_years ?? null,
+        note: eff.note ?? null,
+        position: debtPositionLabel(eff.position_vs_reference),
+      },
+      marketReference: mref && {
+        note: mref.note ?? null,
+        source: mref.source ?? null,
+        baa: mref.moodys_baa
+          ? {
+              value: mref.moodys_baa.value ?? null,
+              text: formatValuation(mref.moodys_baa.value, 'rate'),
+              label: mref.moodys_baa.label ?? null,
+              seriesId: mref.moodys_baa.series_id ?? null,
+              observationDate: mref.moodys_baa.observation_date ?? null,
+            }
+          : null,
+        aaa: mref.moodys_aaa
+          ? {
+              value: mref.moodys_aaa.value ?? null,
+              text: formatValuation(mref.moodys_aaa.value, 'rate'),
+              label: mref.moodys_aaa.label ?? null,
+              seriesId: mref.moodys_aaa.series_id ?? null,
+              observationDate: mref.moodys_aaa.observation_date ?? null,
+            }
+          : null,
+      },
+    },
+
+    taxRate: tax && {
+      ...valueView(tax, 'rate'),
+      effective: tax.effective ?? null,
+      effectiveText: formatValuation(tax.effective, 'rate'),
+      applied: tax.applied ?? null,
+      appliedText: formatValuation(tax.applied, 'rate'),
+      // Tri-état : `null` = le back n'a pas tranché, ce n'est pas « non borné ».
+      bounded: tax.bounded ?? null,
+      bounds: tax.bounds ?? null,
+      boundsText: Array.isArray(tax.bounds)
+        ? `[${formatValuation(tax.bounds[0], 'rate')} ; ${formatValuation(tax.bounds[1], 'rate')}]`
+        : null,
+    },
+
+    capital: cs && {
+      marketValueOfEquity: {
+        ...valueView(cs.market_value_of_equity, 'amount', currency),
+        detail: marketValueView(cs.market_value_of_equity, currency),
+      },
+      bookValueOfDebt: {
+        ...valueView(cs.book_value_of_debt, 'amount', currency),
+        basis: debtBasisLabel(cs.book_value_of_debt?.basis),
+        longTermDebt: cs.book_value_of_debt?.long_term_debt ?? null,
+        longTermDebtText: formatValuation(cs.book_value_of_debt?.long_term_debt, 'amount', currency),
+        currentDebt: cs.book_value_of_debt?.current_debt ?? null,
+        currentDebtText: formatValuation(cs.book_value_of_debt?.current_debt, 'amount', currency),
+        currentDebtBasis: currentDebtBasisLabel(cs.book_value_of_debt?.current_debt_basis),
+        currentDebtReason: valuationReasonLabel(cs.book_value_of_debt?.current_debt_reason),
+      },
+      cash: valueView(cs.cash_and_equivalents, 'amount', currency),
+      netDebt: {
+        ...valueView(cs.net_debt, 'amount', currency),
+        formula: cs.net_debt?.formula ?? null,
+      },
+      enterpriseCapital: cs.enterprise_capital ?? null,
+      enterpriseCapitalText: formatValuation(cs.enterprise_capital, 'amount', currency),
+      weightsRule: cs.weights_rule ?? null,
+      interestExpense: cs.interest_expense ?? null,
+    },
+
+    wacc: wacc && {
+      ...valueView(wacc, 'rate'),
+      formula: wacc.formula ?? null,
+      weightEquity: wacc.weight_equity ?? null,
+      weightEquityText: formatValuation(wacc.weight_equity, 'rate'),
+      weightDebt: wacc.weight_debt ?? null,
+      weightDebtText: formatValuation(wacc.weight_debt, 'rate'),
+      // Le WACC servi seul porte ses DEUX bornes de prime : un taux
+      // d'actualisation sans son intervalle se lirait comme une mesure.
+      sensitivity: wacc.sensitivity
+        ? {
+            minus1pp: wacc.sensitivity.equity_risk_premium_minus_1pp ?? null,
+            minus1ppText: formatValuation(wacc.sensitivity.equity_risk_premium_minus_1pp, 'rate'),
+            plus1pp: wacc.sensitivity.equity_risk_premium_plus_1pp ?? null,
+            plus1ppText: formatValuation(wacc.sensitivity.equity_risk_premium_plus_1pp, 'rate'),
+          }
+        : null,
+    },
+  };
+}
+
+const CAGR_HORIZONS = [
+  { key: '3y', label: '3 ans' },
+  { key: '5y', label: '5 ans' },
+  { key: '10y', label: '10 ans' },
+];
+
+/**
+ * `history_comparison` est la MOITIÉ UTILE du DCF inversé : une croissance
+ * implicite de 18,50 % ne dit rien seule ; à côté des 13,26 % de croissance
+ * réelle du flux libre sur cinq ans, elle dit quelque chose.
+ */
+function historyComparisonView(hc) {
+  if (!hc) return null;
+  const gaps = hc.gaps_in_points ?? {};
+  const row = (key, label) => ({
+    key,
+    label,
+    revenue: hc.revenue_cagr?.[key] ?? null,
+    revenueText: formatValuation(hc.revenue_cagr?.[key], 'growth'),
+    // ATTENTION : `gaps_in_points` est une FRACTION qui exprime des POINTS.
+    revenueGap: gaps[`implied_minus_revenue_cagr_${key}`] ?? null,
+    revenueGapText: formatValuation(gaps[`implied_minus_revenue_cagr_${key}`], 'points'),
+    freeCashFlow: hc.free_cash_flow_cagr?.[key] ?? null,
+    freeCashFlowText: formatValuation(hc.free_cash_flow_cagr?.[key], 'growth'),
+    freeCashFlowGap: gaps[`implied_minus_free_cash_flow_cagr_${key}`] ?? null,
+    freeCashFlowGapText: formatValuation(gaps[`implied_minus_free_cash_flow_cagr_${key}`], 'points'),
+  });
+  return {
+    referenceYear: hc.reference_year ?? null,
+    yearsAvailable: hc.years_available ?? null,
+    rows: CAGR_HORIZONS.map((h) => row(h.key, h.label)),
+    taxRateApplied: hc.tax_rate_applied_to_history ?? null,
+    taxRateAppliedText: formatValuation(hc.tax_rate_applied_to_history, 'rate'),
+    // Phrases du back, verbatim.
+    note: hc.note ?? null,
+    reading: hc.reading ?? null,
+    revenues: hc.revenues ?? null,
+    freeCashFlow: hc.free_cash_flow ?? null,
+  };
+}
+
+const SCENARIOS = [
+  { key: 'low', label: 'Bas' },
+  { key: 'central', label: 'Central' },
+  { key: 'high', label: 'Haut' },
+];
+
+const ASSUMPTION_ROWS = [
+  { key: 'revenue_growth', label: 'Croissance du chiffre d’affaires', unit: 'growth' },
+  { key: 'operating_margin', label: 'Marge opérationnelle', unit: 'rate' },
+  { key: 'capex_pct_of_revenue', label: 'Investissement / chiffre d’affaires', unit: 'rate' },
+  { key: 'da_pct_of_revenue', label: 'Amortissements / chiffre d’affaires', unit: 'rate' },
+  { key: 'terminal_growth', label: 'Croissance perpétuelle', unit: 'growth' },
+];
+
+function scenarioView(block, key, label, currency) {
+  const view = valueView(block, 'price', currency);
+  const a = block?.assumptions ?? null;
+  return {
+    key,
+    label,
+    ...view,
+    valuePerShare: block?.value_per_share ?? null,
+    enterpriseValue: block?.enterprise_value ?? null,
+    enterpriseValueText: formatValuation(block?.enterprise_value, 'amount', currency),
+    equityValue: block?.equity_value ?? null,
+    equityValueText: formatValuation(block?.equity_value, 'amount', currency),
+    price: block?.price ?? null,
+    priceText: formatValuation(block?.price, 'price', currency),
+    // ÉCART ARITHMÉTIQUE entre la valeur du modèle et le cours. Rien d'autre :
+    // le back le dit en toutes lettres, et cet écran ne lui ajoute rien.
+    gapToPricePct: block?.margin_of_safety_pct ?? null,
+    gapToPriceText: formatValuation(block?.margin_of_safety_pct, 'percent'),
+    baseFreeCashFlow: block?.base_free_cash_flow ?? null,
+    baseFreeCashFlowText: formatValuation(block?.base_free_cash_flow, 'amount', currency),
+    assumptions: a
+      ? ASSUMPTION_ROWS.map((r) => ({
+          ...r,
+          value: a[r.key] ?? null,
+          text: formatValuation(a[r.key], r.unit),
+          overridden: Array.isArray(a.overridden_by_caller) && a.overridden_by_caller.includes(r.key),
+        }))
+      : [],
+    baseRevenue: a?.base_revenue ?? null,
+    baseRevenueText: formatValuation(a?.base_revenue, 'amount', currency),
+    baseFiscalYear: a?.base_fiscal_year ?? null,
+    taxRateApplied: a?.tax_rate_applied ?? null,
+    taxRateAppliedText: formatValuation(a?.tax_rate_applied, 'rate'),
+    overriddenByCaller: a?.overridden_by_caller ?? [],
+  };
+}
+
+function capexCoherenceView(cc, currency) {
+  if (!cc) return null;
+  return {
+    ratio: cc.ratio ?? null,
+    ratioText: formatValuation(cc.ratio, 'multiple'),
+    position: capexCoherenceLabel(cc.position),
+    positionCode: cc.position ?? null,
+    flagged: cc.position === 'capex_below_depreciation',
+    capex: cc.capex ?? null,
+    capexText: formatValuation(cc.capex, 'amount', currency),
+    depreciation: cc.depreciation_amortization ?? null,
+    depreciationText: formatValuation(cc.depreciation_amortization, 'amount', currency),
+    // Phrase du back rendue telle quelle : elle nomme le cas mesuré.
+    note: cc.note ?? null,
+  };
+}
+
+/**
+ * Vue complète de `/dcf`. `reverse` avant `direct`, ici comme à l'écran.
+ */
+export function dcfView(payload) {
+  const unavailable = unavailableView(payload);
+  if (unavailable) return unavailable;
+  const d = payload?.data;
+  if (!d) return { state: 'error' };
+
+  const currency = d.currency ?? null;
+  const coc = costOfCapitalView(d.cost_of_capital);
+  const rd = d.reverse_dcf ?? null;
+  const dd = d.dcf_fcff ?? null;
+  const fcf = d.free_cash_flow ?? null;
+
+  const scenarios = SCENARIOS.map((s) => scenarioView(dd?.scenarios?.[s.key], s.key, s.label, currency));
+  // Les valeurs SERVIES, passées aux deux grilles pour que la cellule centrale
+  // ne diverge jamais d'un centime de la carte qu'elle encadre.
+  const served = {
+    valuePerShare: scenarios.find((s) => s.key === 'central')?.valuePerShare ?? null,
+    impliedGrowth: rd?.implied_growth?.value ?? null,
+  };
+  const reverseGrid = sensitivityGrid(rd?.sensitivity, served);
+  const directGrid = sensitivityGrid(dd?.sensitivity, served);
+
+  return {
+    state: 'content',
+    ...identity(d),
+    // ORDRE DES BLOCS, vérifié sur le payload lui-même : le back garantit
+    // `reverse_dcf` avant `dcf_fcff`, et l'écran suit.
+    blockOrder: Object.keys(d).filter((k) => k === 'reverse_dcf' || k === 'dcf_fcff'),
+    reverseBeforeDirect:
+      Object.keys(d).indexOf('reverse_dcf') >= 0 &&
+      Object.keys(d).indexOf('reverse_dcf') < Object.keys(d).indexOf('dcf_fcff'),
+
+    status: d.status ?? null,
+    statusText: statusLabel(d.status),
+    reason: valuationReasonLabel(d.reason),
+    reasonCode: d.reason ?? null,
+    notApplicable: d.status === 'not_applicable',
+    applicabilityNote: d.applicability_note ?? null,
+    // Phrase du back rendue telle quelle.
+    notice: d.notice ?? null,
+    balanceSheet: d.balance_sheet ?? null,
+    unclassified: d.balance_sheet === 'unclassified',
+    fiscalYear: d.fiscal_year ?? null,
+    fiscalPeriodEnd: d.fiscal_period_end ?? null,
+    asOfSession: d.as_of_session ?? null,
+
+    params: {
+      horizonYears: d.params?.horizon_years ?? null,
+      horizonsAllowed: d.params?.horizons_allowed ?? [],
+      growthPattern: d.params?.growth_pattern ?? null,
+      terminalGrowth: assumptionBlock(d.params?.terminal_growth, 'growth'),
+      flow: d.params?.flow ?? null,
+      discountRate: d.params?.discount_rate ?? null,
+    },
+
+    costOfCapital: coc,
+
+    freeCashFlow: fcf && {
+      ...valueView(fcf, 'amount', currency),
+      formula: fcf.formula ?? null,
+      fiscalYear: fcf.fiscal_year ?? null,
+      note: fcf.note ?? null,
+      components: fcf.components
+        ? {
+            operatingIncome: formatValuation(fcf.components.operating_income, 'amount', currency),
+            nopat: formatValuation(fcf.components.nopat, 'amount', currency),
+            depreciation: formatValuation(fcf.components.depreciation_amortization, 'amount', currency),
+            capex: formatValuation(fcf.components.capex, 'amount', currency),
+            taxRateApplied: formatValuation(fcf.components.tax_rate_applied, 'rate'),
+            // Le ΔBFR n'est ni calculé ni approximé, et le SENS DU BIAIS est
+            // servi : l'exclure surestime le flux libre d'une société en
+            // croissance, donc surestime le DCF direct et sous-estime la
+            // croissance implicite du DCF inversé.
+            workingCapitalStatus: fcf.components.working_capital_status ?? null,
+            workingCapitalStatusText: statusLabel(fcf.components.working_capital_status),
+            workingCapitalReason: valuationReasonLabel(fcf.components.working_capital_reason),
+          }
+        : null,
+      capexCoherence: capexCoherenceView(fcf.capex_coherence, currency),
+    },
+
+    reverse: rd && {
+      question: rd.question ?? null,
+      marketEnterpriseValue: {
+        ...valueView(rd.market_enterprise_value, 'amount', currency),
+        formula: rd.market_enterprise_value?.formula ?? null,
+        marketValueOfEquity: formatValuation(
+          rd.market_enterprise_value?.market_value_of_equity,
+          'amount',
+          currency
+        ),
+        bookValueOfDebt: formatValuation(
+          rd.market_enterprise_value?.book_value_of_debt,
+          'amount',
+          currency
+        ),
+        cash: formatValuation(rd.market_enterprise_value?.cash_and_equivalents, 'amount', currency),
+      },
+      baseFreeCashFlow: rd.base_free_cash_flow ?? null,
+      baseFreeCashFlowText: formatValuation(rd.base_free_cash_flow, 'amount', currency),
+      impliedGrowth: {
+        ...valueView(rd.implied_growth, 'growth'),
+        method: rd.implied_growth?.method ?? null,
+        searchBracket: rd.implied_growth?.search_bracket ?? null,
+        growthPattern: rd.implied_growth?.growth_pattern ?? null,
+      },
+      history: historyComparisonView(rd.history_comparison),
+      grid: reverseGrid,
+    },
+
+    direct: dd && {
+      scenarios,
+      central: scenarios.find((s) => s.key === 'central') ?? null,
+      grid: directGrid,
+      // LE DRAPEAU DE LA RÈGLE 4 : une valeur par action affichée sans sa
+      // grille complète. Doit être FAUX partout — le script le vérifie.
+      valueWithoutGrid: scenarios.some((s) => s.shown) && !directGrid.complete,
+      assumptionRules: dd.assumption_rules ?? null,
+      overridable: dd.assumption_rules?.overridable ?? [],
+      capexCoherence: capexCoherenceView(dd.capex_coherence, currency),
+    },
+  };
+}
+
+// =============================================================================
+// 2. /valuation-bands — les bandes historiques et le percentile courant
+// =============================================================================
+
+function distributionView(dist) {
+  if (!dist) return null;
+  const f = (v) => formatValuation(v, 'multiple');
+  return {
+    n: dist.n ?? 0,
+    longHistory: dist.long_history === true,
+    min: dist.min ?? null,
+    minText: f(dist.min),
+    q1: dist.q1 ?? null,
+    q1Text: f(dist.q1),
+    median: dist.median ?? null,
+    medianText: f(dist.median),
+    q3: dist.q3 ?? null,
+    q3Text: f(dist.q3),
+    max: dist.max ?? null,
+    maxText: f(dist.max),
+    // Déjà un POURCENTAGE, non signé.
+    currentPercentile: dist.current_percentile ?? null,
+    currentPercentileText: formatValuation(dist.current_percentile, 'percentile'),
+  };
+}
+
+export function valuationBandsView(payload) {
+  const unavailable = unavailableView(payload);
+  if (unavailable) return unavailable;
+  const d = payload?.data;
+  if (!d) return { state: 'error' };
+
+  const currentMultiples = d.current?.multiples ?? {};
+
+  const bands = MULTIPLE_ORDER.map((key) => {
+    const b = d.bands?.[key] ?? null;
+    const cur = currentMultiples[key] ?? null;
+    const curView = valueView(cur, 'multiple');
+    return {
+      key,
+      label: MULTIPLE_LABELS[key],
+      definition: b?.definition ?? cur?.definition ?? null,
+      current: b?.current ?? null,
+      currentText: curView.text,
+      // `status` AVANT `value` : le point courant se lit dans `current`, pas
+      // dans `bands`, parce que c'est lui qui porte le statut et la raison.
+      status: curView.status,
+      statusText: curView.statusText,
+      reason: curView.reason,
+      missing: curView.missing,
+      shown: curView.shown,
+      distribution: distributionView(b?.distribution),
+      // L'absence de capitalisation et la base négative sont DEUX refus
+      // distincts, et le second ne doit jamais masquer le premier.
+      enterpriseValue: cur?.enterprise_value ?? null,
+      ebitda: cur?.ebitda ?? null,
+      currentDebtBasis: currentDebtBasisLabel(cur?.current_debt_basis),
+      currentDebtReason: valuationReasonLabel(cur?.current_debt_reason),
+    };
+  });
+
+  const history = (d.history ?? []).map((h) => ({
+    year: h.year ?? null,
+    periodEnd: h.period_end ?? null,
+    marketValue: marketValueView(h.market_value_of_equity, d.currency ?? null),
+    marketValueReason: valuationReasonLabel(h.market_value_reason),
+    multiples: Object.fromEntries(
+      MULTIPLE_ORDER.map((key) => [key, valueView(h.multiples?.[key], 'multiple')])
+    ),
+  }));
+
+  // Série pour le graphique : un point par exercice, du plus ANCIEN au plus
+  // récent (le back sert l'inverse). `null` reste `null` — un multiple non
+  // défini n'est pas un zéro, et recharts coupe la courbe tout seul.
+  const chart = [...history]
+    .reverse()
+    .map((h) => ({
+      year: h.year,
+      ...Object.fromEntries(MULTIPLE_ORDER.map((key) => [key, h.multiples[key].shown ? h.multiples[key].value : null])),
+    }));
+
+  return {
+    state: 'content',
+    ...identity(d),
+    status: d.status ?? null,
+    statusText: statusLabel(d.status),
+    asOf: d.as_of ?? null,
+    priceBasis: priceBasisView(d.price_basis),
+    marketValueShareBasis: shareBasisLabel(d.market_value_share_basis),
+    marketValueShareBasisReason: valuationReasonLabel(d.market_value_share_basis_reason),
+    marketData: {
+      loaded: d.market_data?.status === 'loaded',
+      reason: marketDataReasonLabel(d.market_data?.reason),
+      source: d.market_data?.source ?? null,
+      series: priceSeriesLabel(d.market_data?.price_series),
+      quoteCurrency: d.market_data?.quote_currency ?? null,
+      historyStart: d.market_data?.history_start ?? null,
+      historyEnd: d.market_data?.history_end ?? null,
+    },
+    currentYear: d.current?.year ?? null,
+    currentMarketValue: marketValueView(d.current?.market_value_of_equity, d.currency ?? null),
+    currentReason: valuationReasonLabel(d.current?.reason),
+    bands,
+    history,
+    chart,
+    coverage: d.coverage ?? null,
+    definitions: d.definitions ?? null,
+    hasAnyBand: bands.some((b) => (b.distribution?.n ?? 0) > 0),
+  };
+}
+
+// =============================================================================
+// 3. /relative-valuation — pairs et percentiles sectoriels
+// =============================================================================
+
+export function relativeValuationView(payload) {
+  const unavailable = unavailableView(payload);
+  if (unavailable) return unavailable;
+  const d = payload?.data;
+  if (!d) return { state: 'error' };
+
+  const p = d.peers ?? null;
+  const s = d.sector ?? null;
+
+  const peerMultiples = MULTIPLE_ORDER.map((key) => {
+    const m = p?.multiples?.[key] ?? null;
+    return {
+      key,
+      label: MULTIPLE_LABELS[key],
+      definition: m?.definition ?? null,
+      target: m?.target ?? null,
+      targetText: formatValuation(m?.target, 'multiple'),
+      peerMedian: m?.peer_median ?? null,
+      peerMedianText: formatValuation(m?.peer_median, 'multiple'),
+      peerQ1: m?.peer_q1 ?? null,
+      peerQ1Text: formatValuation(m?.peer_q1, 'multiple'),
+      peerQ3: m?.peer_q3 ?? null,
+      peerQ3Text: formatValuation(m?.peer_q3, 'multiple'),
+      // `peers_used` SE LIT AVANT la prime. Sur AAPL, `/peers` est une
+      // découverte par industrie et par pays, jamais une sélection par
+      // taille : la liste retombe sur des micro-capitalisations, d'où un P/B
+      // servi à +3 816 %. Le chiffre n'est pas faux, il est illisible sans
+      // savoir sur quoi il porte.
+      peersUsed: m?.peers_used ?? [],
+      peersUsedCount: (m?.peers_used ?? []).length,
+      // Déjà un POURCENTAGE, signé : positif = prime, négatif = décote.
+      premiumPct: m?.premium_pct ?? null,
+      premiumText: formatValuation(m?.premium_pct, 'percent'),
+      reasonCode: m?.reason ?? null,
+      reason: valuationReasonLabel(m?.reason),
+      shown: !isMissing(m?.premium_pct),
+    };
+  });
+
+  const sectorMetrics = SECTOR_METRIC_ORDER.map((key) => {
+    const m = s?.metrics?.[key] ?? null;
+    const unit = SECTOR_METRIC_UNITS[key];
+    return {
+      key,
+      label: SECTOR_METRIC_LABELS[key],
+      unit,
+      definition: m?.definition ?? null,
+      value: m?.value ?? null,
+      valueText: formatValuation(m?.value, unit),
+      // `n` SE LIT AVANT le percentile : un cadre annuel se remplit pendant
+      // un an, et la profondeur n'est pas la même d'une métrique à l'autre.
+      n: m?.n ?? null,
+      nText: formatValuation(m?.n, 'count'),
+      q1: m?.q1 ?? null,
+      q1Text: formatValuation(m?.q1, unit),
+      median: m?.median ?? null,
+      medianText: formatValuation(m?.median, unit),
+      q3: m?.q3 ?? null,
+      q3Text: formatValuation(m?.q3, unit),
+      percentile: m?.percentile ?? null,
+      percentileText: formatValuation(m?.percentile, 'percentile'),
+      reason: valuationReasonLabel(m?.reason),
+      shown: !isMissing(m?.percentile),
+    };
+  }).filter((m) => s?.metrics && Object.keys(s.metrics).length > 0);
+
+  return {
+    state: 'content',
+    ...identity(d),
+    priceBasis: priceBasisView(d.price_basis),
+    peers: {
+      status: p?.status ?? null,
+      statusText: statusLabel(p?.status),
+      requested: p?.peers_requested ?? [],
+      comparable: p?.peers_comparable ?? [],
+      multiples: peerMultiples,
+      anyShown: peerMultiples.some((m) => m.shown),
+    },
+    sector: {
+      status: s?.status ?? null,
+      statusText: statusLabel(s?.status),
+      name: s?.sector ?? null,
+      reasonCode: s?.reason ?? null,
+      reason: valuationReasonLabel(s?.reason),
+      taxonomy: taxonomyLabel(s?.taxonomy),
+      year: s?.year ?? null,
+      periodAnnual: s?.period_annual ?? null,
+      periodInstant: s?.period_instant ?? null,
+      framesRequested: s?.frames_requested ?? null,
+      issuersInFrames: s?.issuers_in_frames ?? null,
+      issuersWithSector: s?.issuers_with_sector ?? null,
+      metrics: sectorMetrics,
+      anyShown: sectorMetrics.some((m) => m.shown),
+    },
+    definitions: d.definitions ?? null,
+  };
+}
+
+// =============================================================================
+// 4. /shareholder-returns — dividendes, rachats nets, dilution
+// =============================================================================
+
+export function shareholderReturnsView(payload) {
+  const unavailable = unavailableView(payload);
+  if (unavailable) return unavailable;
+  const d = payload?.data;
+  if (!d) return { state: 'error' };
+
+  const currency = d.currency ?? null;
+
+  const years = (d.years ?? []).map((y) => {
+    const nb = y.net_buybacks ?? null;
+    const sh = y.shares ?? null;
+    return {
+      year: y.year ?? null,
+      periodEnd: y.period_end ?? null,
+      dividendsPaid: y.dividends_paid ?? null,
+      dividendsPaidText: formatValuation(y.dividends_paid, 'amount', currency),
+      repurchasesGross: y.share_repurchases_gross ?? null,
+      repurchasesGrossText: formatValuation(y.share_repurchases_gross, 'amount', currency),
+      issuanceProceeds: y.share_issuance_proceeds ?? null,
+      issuanceProceedsText: formatValuation(y.share_issuance_proceeds, 'amount', currency),
+      netBuybacks: {
+        value: nb?.value ?? null,
+        text: formatValuation(nb?.value, 'amount', currency),
+        basisCode: nb?.basis ?? null,
+        basis: netBuybackBasisLabel(nb?.basis),
+        // LA nuance du bloc : quand le tag d'émission manque, le « net » vaut
+        // le brut et le rendement est une borne haute.
+        grossOnly: nb?.basis === 'gross_repurchases_only',
+      },
+      cashReturned: y.cash_returned_to_shareholders ?? null,
+      cashReturnedText: formatValuation(y.cash_returned_to_shareholders, 'amount', currency),
+      marketValue: marketValueView(y.market_value_of_equity, currency),
+      shareholderYield: valueView(y.shareholder_yield, 'rate'),
+      dividendYield: valueView(y.dividend_yield, 'rate'),
+      buybackYield: valueView(y.buyback_yield, 'rate'),
+      payoutRatio: valueView(y.payout_ratio, 'rate'),
+      fcfCoverage: {
+        ...valueView(y.fcf_dividend_coverage, 'multiple'),
+        // Le flux libre reste servi même quand le quotient ne l'est pas : il
+        // est connu. C'est le dividende nul qui rend le quotient inexistant.
+        freeCashFlow: y.fcf_dividend_coverage?.free_cash_flow ?? null,
+        freeCashFlowText: formatValuation(y.fcf_dividend_coverage?.free_cash_flow, 'amount', currency),
+      },
+      shares: sh && {
+        concept: shareBasisLabel(sh.concept),
+        value: sh.value ?? null,
+        valueText: formatValuation(sh.value, 'shares'),
+        previous: sh.previous ?? null,
+        previousText: formatValuation(sh.previous, 'shares'),
+        // Déjà un POURCENTAGE, signé.
+        changePct: sh.change_pct ?? null,
+        changeText: formatValuation(sh.change_pct, 'percent'),
+        direction: sh.direction ?? null,
+        directionText: sharesDirectionLabel(sh.direction),
+      },
+    };
+  });
+
+  const grossOnlyYears = years.filter((y) => y.netBuybacks.grossOnly).length;
+  const yearsWithBuybacks = years.filter((y) => !isMissing(y.netBuybacks.value)).length;
+  const coverage = d.coverage ?? null;
+
+  return {
+    state: 'content',
+    ...identity(d),
+    status: d.status ?? null,
+    statusText: statusLabel(d.status),
+    sharesConcept: shareBasisLabel(d.shares_concept),
+    sharesConceptCode: d.shares_concept ?? null,
+    sharesConceptReason: valuationReasonLabel(d.shares_concept_reason),
+    marketValueShareBasis: shareBasisLabel(d.market_value_share_basis),
+    marketValueShareBasisReason: valuationReasonLabel(d.market_value_share_basis_reason),
+    priceBasis: priceBasisView(d.price_basis),
+    years,
+    // Combien d'exercices servent un rachat « net » qui vaut le brut. Zéro
+    // exercice concerné = aucune phrase à afficher.
+    grossOnlyYears,
+    yearsWithBuybacks,
+    coverage,
+    coverageLine: coverageLine(coverage),
+    definitions: d.definitions ?? null,
+    empty: years.length === 0,
+  };
+}
+
+/**
+ * DEUX COMPTEURS QUI NE PARLENT PAS DE LA MÊME CHOSE, et les fondre donnait
+ * une phrase contradictoire.
+ *
+ * `years_served` suit le paramètre `years` — c'est le nombre d'exercices
+ * AFFICHÉS. `years_min`, `years_max` et `years_with_shareholder_yield`
+ * décrivent l'HISTORIQUE COMPLET et ne bougent pas avec lui : mesuré sur HD le
+ * 2026-09-18, `years=10` rend `years_served: 10` à côté de
+ * `years_with_shareholder_yield: 18` sur 2008-2026. « 10 exercices servis,
+ * dont 18 avec un rendement calculable » se lisait comme une erreur de calcul
+ * là où ce sont deux mesures différentes.
+ */
+export function coverageLine(coverage) {
+  if (!coverage) return null;
+  const served = coverage.years_served ?? null;
+  const min = coverage.years_min ?? null;
+  const max = coverage.years_max ?? null;
+  const withYield = coverage.years_with_shareholder_yield ?? null;
+  const missing = Array.isArray(coverage.inputs_missing) ? coverage.inputs_missing : [];
+  const parts = [];
+  if (!isMissing(served)) parts.push(`${formatNumber(served, 0)} exercice(s) affiché(s)`);
+  // Une ANNÉE n'est pas un nombre à grouper : `formatNumber(2008)` rend
+  // « 2 008 » en fr-FR. Les millésimes sortent donc bruts, ici comme partout
+  // ailleurs sur ces écrans.
+  if (!isMissing(min) && !isMissing(max)) parts.push(`historique complet ${min}-${max}`);
+  if (!isMissing(withYield)) {
+    parts.push(
+      `${formatNumber(withYield, 0)} exercice(s) y portent un rendement actionnaire calculable`
+    );
+  }
+  if (missing.length > 0) parts.push(`postes absents du dépôt : ${missing.join(', ')}`);
+  return parts.length > 0 ? `${parts.join(' · ')}.` : null;
+}

@@ -6,6 +6,7 @@ import AnalystTargetCard from '../../components/overview/AnalystTargetCard';
 import UpcomingEventsCard from '../../components/overview/UpcomingEventsCard';
 import RecentNewsCard from '../../components/overview/RecentNewsCard';
 import PeersCard from '../../components/overview/PeersCard';
+import FilingAlertsBanner from '../../components/overview/FilingAlertsBanner';
 
 export default function OverviewTab() {
   const { symbol } = useParams();
@@ -17,6 +18,14 @@ export default function OverviewTab() {
 
   return (
     <div className="p-6 space-y-4">
+      {/* Faits datés tirés de l'index des dépôts SEC. Il est monté ici parce
+          que l'appel ne coûte AUCUNE requête SEC de plus côté serveur :
+          l'index `submissions` est déjà téléchargé et caché par la famille
+          `filings`, et le jeu d'alertes est caché 6 h par-dessus. Hors
+          couverture SEC, le bandeau ne rend rien du tout — le message du
+          serveur vit dans News & Filings, à côté du détail. */}
+      <FilingAlertsBanner symbol={upperSymbol} />
+
       <PriceChart symbol={upperSymbol} currency={currency} />
 
       <OverviewKPIs symbol={upperSymbol} currency={currency} />

@@ -11,7 +11,7 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **fourteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **fifteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -201,6 +201,88 @@ Backed by back PR #102 (`/ticker/{s}/risk-metrics`, `/portfolio/performance`) an
 - **Quality: read `status` before `value`.** A value is shown only under `computed` or `partial`; otherwise status + translated reason + missing inputs. Piotroski is « score / criteria evaluated », never « / 9 » by default. Banks (`balance_sheet: unclassified`) only get DuPont 3. Thresholds are literature references; no verdict word (a check greps for them). Extreme values (GGBY Z″ −5 000 576,79) are shown in compact notation with the exact value in a tooltip, never clipped. Non-US tickers get the back's `out_of_coverage` sentence.
 - `VolatilityCard` (GARCH) moved from Prices to Risk, next to the VaR; it keeps its own hook.
 - Mono font has no glyph for U+2212: formulas rendered in `font-mono` use an ASCII hyphen.
+
+### Valuation tab — two new blocks, and the reading order is a decision
+
+Backed by the back's `feat/reverse-dcf-and-wacc` and `feat/relative-valuation`
+(`docs/reverse-dcf-wacc.md`, `docs/relative-valuation.md`). Pure logic in
+`utils/valuation.js`, label table in `components/valuation/labels.js`, verified
+by `npm run check:valuation` (286 assertions on production payloads frozen on
+2026-09-18 for AAPL, MO, HD, RIO, JPM, QMCO and AIXA.DE).
+
+- **`status` before `value`, with a SIXTH status.** The four `/quality` ones
+  plus **`assumption`**, reserved for values that are POSED — the equity risk
+  premium, the terminal growth. It is displayed like `computed` but named
+  differently: filing an assumption under "calculé" would pass it off as a
+  measurement.
+- **The reverse DCF comes before the direct DCF**, on screen and in the payload
+  (the back guarantees the key order and `dcfView` re-checks it). It asserts no
+  value: it says what growth the current price assumes, read against the
+  company's own revenue and free-cash-flow CAGRs.
+- **No DCF value without its sensitivity.** The served 3×3 grid (±1 pt of
+  premium × ±1 pt of terminal growth) sits next to the value, never behind a
+  disclosure. HD is the case that forced it: 288,49 $ against a 302,51 $ price,
+  for a grid running 224,03 $ to 406,40 $. `direct.valueWithoutGrid` must be
+  false everywhere and the check pins it.
+- **The central grid cell reuses the SERVED values.** The back rounds cells to
+  four decimals and serves scenarios in full precision — 162,905 against
+  162,90495131373393 on AAPL, which formats to « 162,91 $ » and « 162,90 $ ».
+  One cent between the grid and the card it frames would read as two models.
+  `centralAgreesWithServed` stays `false` when the gap exceeds the rounding, so
+  a real divergence is still caught.
+- **The equity risk premium is never shown bare**: value, date, author, method,
+  `age_days` and `stale_after_days`. When the selector overrides it, the served
+  constant and its provenance stay on screen, labelled as the default's.
+- **Units differ inside one payload**, and `formatValuation(v, unit)` picks the
+  formatter from the unit. The trap is **`gaps_in_points`, a FRACTION despite
+  its name**: `0.052393` is +5,24 pt, not 5,24 % and not 0,05.
+- **Two shapes for one market capitalisation.** `/dcf` nests the share count in
+  a status block, `/valuation-bands` and `/shareholder-returns` flatten it.
+  `marketValueView` sniffs both; reading only one dropped the share basis from
+  the cost-of-capital block.
+- **One chart per multiple, not one shared chart.** AAPL's P/B at 66,83 against
+  an EV/EBITDA at 34,42 would flatten the second on a shared axis. The
+  interquartile band is an area, the median a line, and `n` is served per
+  multiple — AAPL has 18 points on P/E and 14 on EV/EBITDA.
+- **`years` bounds the displayed history and never the distribution**: the back
+  computes quartiles and the current percentile on the full history and cuts on
+  the way out. `coverageLine` keeps the two counters apart for the same reason —
+  measured on HD, `years=10` serves 10 fiscal years next to 18 with a
+  computable shareholder yield.
+- **`peers_used` reads before the premium.** `/peers` is a discovery by industry
+  and country, never a selection by size: on AAPL it falls back on
+  micro-capitalisations and serves a P/B premium of +3 816 %.
+- **Shareholder returns live on this tab, not on Fundamentals**, because five of
+  its columns are a ratio to the price. `net_buybacks.basis` is the load-bearing
+  nuance: where the issuer tags no share-issuance proceeds the "net" buyback
+  equals the gross one and the yield is an upper bound — a banner counts the
+  affected fiscal years.
+- **No verdict and no recommendation word**, and `check:valuation` greps for
+  them **by word boundary** over the label tables and the components. The reason
+  is measurable: the served premium method says « rachats » d'actions, and a
+  substring search would see « achat » in it.
+
+### Filing alerts (`/filing-alerts`)
+
+Banner in Vue d'ensemble, detail as a third view of News & Filings. The call
+costs **no extra SEC request** on the back — the `submissions` index is already
+cached by the `filings` family — which is what lets it mount at fiche opening.
+Pure logic in `utils/filingAlerts.js`, labels in `components/filings/alertLabels.js`.
+
+- **The order comes from the back's `definitions`**, a reading order over event
+  *types* fixed in advance and identical for every issuer. The front reproduces
+  it and grades nothing: the back deliberately serves no severity score, because
+  two issuers at the same number would read as comparable.
+- **Types at zero are kept.** A closed perimeter that does not say what it
+  closes reads as an absence of events.
+- **The depth actually examined is ALWAYS shown**, not only on truncation. On
+  JPM, `recent` is a sliding window: 26 149 filings covering 12,0 months against
+  a 24-month request, with 70 pages and 140 952 filings never read.
+- **The two truncations never merge.** `window.truncated` is the display cap and
+  lifts by raising the limit; `coverage.window_fully_covered: false` is the index
+  itself and does not lift at all. They render as two entries with two `kind`s.
+- **An empty window is content, not missing data**, and it says so with the
+  back's `disclaimer` verbatim.
 
 ### Macro page — fourteen sections, and the network drew the layout
 

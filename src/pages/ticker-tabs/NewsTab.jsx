@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import NewsFeed from '../../components/news/NewsFeed';
 import SecFilingsPane from '../../components/filings/SecFilingsPane';
+import FilingAlertsPane from '../../components/filings/FilingAlertsPane';
 
 // Deux vues sous un même onglet, basculées par un état local — pas deux routes.
 //
@@ -9,8 +10,17 @@ import SecFilingsPane from '../../components/filings/SecFilingsPane';
 // mesuré le 2026-09-16). Le monter à côté du fil d'actualités ferait payer ce
 // téléchargement à chaque lecture des news. Ici il ne part qu'au clic sur
 // « Dépôts SEC », et reste ensuite en cache 24 h.
+//
+// « Alertes de dépôt » est une TROISIÈME vue et pas une section du panneau des
+// dépôts, pour la même raison de volume : les deux routes lisent le même
+// fichier `submissions` côté serveur, mais la famille `filings` en redescend
+// l'intégralité quand la famille `filing-alerts` sert un payload de 4 à 10 Ko.
+// Les monter ensemble ferait payer le gros fichier à qui ne vient lire que les
+// alertes. Le bandeau de la Vue d'ensemble a en général déjà réchauffé cette
+// vue-ci.
 const VIEWS = [
   { id: 'news', label: 'Actualités' },
+  { id: 'alerts', label: 'Alertes de dépôt' },
   { id: 'filings', label: 'Dépôts SEC' },
 ];
 
@@ -47,11 +57,9 @@ export default function NewsTab() {
         })}
       </div>
 
-      {view === 'news' ? (
-        <NewsFeed symbol={upperSymbol} />
-      ) : (
-        <SecFilingsPane symbol={upperSymbol} />
-      )}
+      {view === 'news' && <NewsFeed symbol={upperSymbol} />}
+      {view === 'alerts' && <FilingAlertsPane symbol={upperSymbol} />}
+      {view === 'filings' && <SecFilingsPane symbol={upperSymbol} />}
     </div>
   );
 }

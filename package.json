@@ -20,6 +20,7 @@
     "check:risk-quality": "node scripts/check-risk-quality.mjs",
     "check:macro-extended": "node scripts/check-macro-extended.mjs",
     "check:energy": "node scripts/check-energy.mjs",
+    "check:valuation": "node scripts/check-valuation.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {

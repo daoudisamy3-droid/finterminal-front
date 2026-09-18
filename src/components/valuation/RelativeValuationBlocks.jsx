@@ -1,0 +1,477 @@
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ReferenceArea,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { RiskCard } from '../risk/RiskCard';
+import { formatDateShort } from '../../utils/date';
+import { formatNumber } from '../../utils/format';
+import { StatusNote } from './IntrinsicValueBlocks';
+
+const SOURCE = 'SEC EDGAR (XBRL) et yfinance — calcul FinTerminal';
+
+// Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
+// l'exception documentée dans CLAUDE.md.
+const COLORS = {
+  line: '#2D7FF9',
+  band: '#1B4F91',
+  median: '#FFB800',
+  axis: '#5A6478',
+  grid: '#1F2937',
+  tooltipBg: '#131820',
+  tooltipBorder: '#1F2937',
+  tooltipText: '#E5E9F0',
+};
+
+/**
+ * UN GRAPHIQUE PAR MULTIPLE, et pas un graphique commun.
+ *
+ * Mesuré sur AAPL le 2026-09-18 : P/B courant à 66,83 contre un EV/EBITDA à
+ * 34,42 et un P/E à 43,99. Sur un axe partagé, la bande de l'EV/EBITDA — entre
+ * 10,15 et 21,51 sur ses quartiles — serait écrasée sur trois pixels par la
+ * seule échelle du P/B. Quatre axes, quatre échelles, et chaque bande reste
+ * lisible.
+ *
+ * La bande interquartile est une ZONE et la médiane une ligne, parce que ce
+ * sont deux natures différentes : un intervalle et un point. Aucune n'est
+ * colorée selon la position du point courant — une coordonnée n'est ni
+ * favorable ni défavorable.
+ */
+function BandChart({ band, history }) {
+  const d = band.distribution;
+  if (!d || d.n === 0) return null;
+  const points = history
+    .filter((h) => h.value !== null)
+    .map((h) => ({ year: h.year, value: h.value }));
+  if (points.length === 0) return null;
+
+  return (
+    <div className="h-36">
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={points} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+          <CartesianGrid stroke={COLORS.grid} strokeDasharray="3 3" vertical={false} />
+          {d.q1 !== null && d.q3 !== null && (
+            <ReferenceArea
+              y1={d.q1}
+              y2={d.q3}
+              fill={COLORS.band}
+              fillOpacity={0.22}
+              stroke="none"
+              ifOverflow="extendDomain"
+            />
+          )}
+          {d.median !== null && (
+            <ReferenceLine
+              y={d.median}
+              stroke={COLORS.median}
+              strokeDasharray="4 3"
+              ifOverflow="extendDomain"
+            />
+          )}
+          {band.shown && band.current !== null && (
+            <ReferenceLine y={band.current} stroke={COLORS.line} ifOverflow="extendDomain" />
+          )}
+          <XAxis
+            dataKey="year"
+            tick={{ fill: COLORS.axis, fontSize: 10 }}
+            axisLine={{ stroke: COLORS.grid }}
+            tickLine={false}
+          />
+          <YAxis
+            tick={{ fill: COLORS.axis, fontSize: 10 }}
+            axisLine={false}
+            tickLine={false}
+            width={44}
+            tickFormatter={(v) => formatNumber(v, 0)}
+            domain={['auto', 'auto']}
+          />
+          <Tooltip
+            contentStyle={{
+              background: COLORS.tooltipBg,
+              border: `1px solid ${COLORS.tooltipBorder}`,
+              borderRadius: 6,
+              fontSize: 11,
+            }}
+            labelStyle={{ color: COLORS.tooltipText }}
+            formatter={(v) => [`${formatNumber(v, 2)}×`, band.label]}
+          />
+          <Line
+            type="monotone"
+            dataKey="value"
+            stroke={COLORS.line}
+            strokeWidth={1.6}
+            dot={{ r: 1.8 }}
+            connectNulls={false}
+            isAnimationActive={false}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+function BandStats({ band }) {
+  const d = band.distribution;
+  if (!d || d.n === 0) {
+    return (
+      <p className="text-xxs text-text-tertiary">
+        Aucun exercice ne porte ce multiple : la distribution n’existe pas.
+      </p>
+    );
+  }
+  return (
+    <div className="space-y-1">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-xxs text-text-tertiary">
+          Distribution sur {formatNumber(d.n, 0)} clôture(s) d’exercice
+          {d.longHistory ? '' : ' — moins de dix, à lire comme telle'}
+        </span>
+      </div>
+      <div className="grid grid-cols-5 gap-1 text-center">
+        {[
+          ['min', d.minText],
+          ['Q1', d.q1Text],
+          ['médiane', d.medianText],
+          ['Q3', d.q3Text],
+          ['max', d.maxText],
+        ].map(([label, text]) => (
+          <div key={label} className="border border-border rounded-card py-1">
+            <div className="text-xxs text-text-tertiary">{label}</div>
+            <div className="font-mono font-tabular text-xxs text-text-secondary">{text}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Les quatre bandes. La PROFONDEUR N'EST PAS LA MÊME d'un multiple à l'autre —
+ * mesuré sur AAPL, P/E et P/B portent 18 points, EV/EBITDA seulement 14, faute
+ * de résultat opérationnel ou d'amortissements tagués sur les premières
+ * années. `n` est donc servi sur chaque bande : un quartile de 14 points ne se
+ * lit pas comme un quartile de 20.
+ */
+export function ValuationBandsBlock({ view }) {
+  return (
+    <RiskCard
+      title="Bandes historiques de multiples"
+      subtitle="Un point par exercice, à la clôture boursière la plus proche de la fin d’exercice"
+      source={SOURCE}
+      footer={
+        <>
+          {view.definitions?.current_percentile && (
+            <p>Percentile courant : {view.definitions.current_percentile}.</p>
+          )}
+          <p>
+            La distribution n’inclut PAS le point courant : il est calculé au dernier cours connu,
+            elle est faite de clôtures d’exercice. Le sélecteur d’exercices borne l’historique
+            affiché et jamais la distribution.
+          </p>
+          {view.marketValueShareBasis && (
+            <p>Base d’actions de la capitalisation : {view.marketValueShareBasis}.</p>
+          )}
+        </>
+      }
+    >
+      {!view.priceBasis?.usable && (
+        <div className="border border-border rounded-card bg-bg-hover px-3 py-2 mb-4 space-y-1">
+          <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+            Aucun multiple servi
+          </div>
+          <p className="text-xs text-text-secondary leading-relaxed">{view.priceBasis?.reason}</p>
+          <p className="text-xxs text-text-tertiary">
+            Rapport annuel déposé en {view.priceBasis?.annualReportForm ?? '—'} · comptes en{' '}
+            {view.priceBasis?.presentationCurrency ?? '—'} · cotation en{' '}
+            {view.priceBasis?.quoteCurrency ?? 'devise non servie'}.
+          </p>
+        </div>
+      )}
+
+      <div className="text-xxs text-text-tertiary mb-3">
+        Dernier cours retenu : {view.currentMarketValue?.priceText ?? '—'}
+        {view.currentMarketValue?.priceDate
+          ? ` au ${formatDateShort(view.currentMarketValue.priceDate)}`
+          : ''}
+        {view.asOf ? ` · arrêté au ${formatDateShort(view.asOf)}` : ''} · montants en{' '}
+        {view.currency ?? '—'}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {view.bands.map((band) => (
+          <div key={band.key} className="border border-border rounded-card p-3 space-y-2 min-w-0">
+            <div className="flex items-baseline justify-between gap-3 flex-wrap">
+              <div className="min-w-0">
+                <span className="text-sm font-semibold text-text-primary">{band.label}</span>
+                {band.definition && (
+                  <span className="block text-xxs text-text-tertiary">{band.definition}</span>
+                )}
+              </div>
+              <div className="text-right">
+                <div
+                  className={`font-mono font-tabular text-lg ${
+                    band.shown ? 'text-text-primary' : 'text-text-tertiary'
+                  }`}
+                >
+                  {band.currentText}
+                </div>
+                <div className="text-xxs text-text-tertiary">
+                  {band.distribution?.currentPercentile !== null &&
+                  band.distribution?.currentPercentile !== undefined
+                    ? `${band.distribution.currentPercentileText} de son propre historique`
+                    : 'percentile non défini'}
+                </div>
+              </div>
+            </div>
+
+            {!band.shown && <StatusNote view={band} />}
+
+            <BandStats band={band} />
+            <BandChart
+              band={band}
+              history={view.chart.map((row) => ({ year: row.year, value: row[band.key] ?? null }))}
+            />
+            {band.currentDebtReason && (
+              <p className="text-xxs text-text-tertiary leading-relaxed">{band.currentDebtReason}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </RiskCard>
+  );
+}
+
+/**
+ * Les pairs. `peers_used` SE LIT AVANT la prime ou la décote : la sélection
+ * des pairs est une découverte par industrie et par pays, JAMAIS une sélection
+ * par taille. Mesuré sur AAPL le 2026-09-18, aucun pair de sa taille n'existe
+ * dans son industrie et la liste retombe sur des micro-capitalisations
+ * (AMOT, ATER, BCHT, BKSY…), d'où un P/B servi à +3 816 %. Le chiffre n'est pas
+ * faux ; il est illisible sans savoir sur quoi il porte.
+ */
+export function PeersBlock({ view }) {
+  const p = view.peers;
+  return (
+    <RiskCard
+      title="Comparaison aux pairs"
+      subtitle="Médiane des pairs seuls — l’émetteur n’entre pas dans sa propre référence"
+      source={SOURCE}
+      footer={
+        <>
+          {/* La définition servie par le serveur dit la même arithmétique que
+              la phrase ci-dessous, au mot près sauf un : elle nomme la société
+              comparée par un terme que le vocabulaire de cet écran écarte, et
+              qui se lirait comme un objectif de cours. Rendre les deux ferait
+              deux descriptions d'un même calcul ; on n'en garde qu'une. */}
+          <p>
+            Écart à la médiane : (multiple de l’émetteur / médiane des pairs − 1) × 100. Positif, il
+            se lit comme une prime ; négatif, comme une décote. C’est une soustraction, rien de plus.
+          </p>
+          <p>
+            La liste de pairs vient d’une découverte par industrie et par pays, et ne tient AUCUN
+            compte de la taille des sociétés. Lire la liste effectivement retenue avant l’écart : sur
+            un très grand émetteur, elle peut ne contenir que de petites capitalisations, et l’écart
+            porte alors sur des sociétés sans commune mesure.
+          </p>
+          <p>Un multiple dont moins de trois pairs sont calculables n’est pas servi.</p>
+        </>
+      }
+    >
+      <div className="text-xxs text-text-tertiary mb-3">
+        {p.requested.length} pair(s) interrogé(s), {p.comparable.length} comparable(s) :{' '}
+        <span className="font-mono">{p.comparable.join(', ') || '—'}</span>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse min-w-[560px]">
+          <thead>
+            <tr className="border-b border-border">
+              <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pr-3">
+                Multiple
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Émetteur
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Q1 pairs
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Médiane pairs
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                Q3 pairs
+              </th>
+              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pl-3">
+                Écart à la médiane
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.multiples.map((m) => (
+              <tr key={m.key} className="border-b border-border last:border-b-0 align-top">
+                <td className="py-2 pr-3">
+                  <div className="text-xs text-text-primary">{m.label}</div>
+                  <div className="text-xxs text-text-tertiary">
+                    {m.peersUsedCount > 0 ? (
+                      <>
+                        {m.peersUsedCount} pair(s) retenu(s) :{' '}
+                        <span className="font-mono">{m.peersUsed.join(', ')}</span>
+                      </>
+                    ) : (
+                      'aucun pair retenu'
+                    )}
+                  </div>
+                </td>
+                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
+                  {m.targetText}
+                </td>
+                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
+                  {m.peerQ1Text}
+                </td>
+                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
+                  {m.peerMedianText}
+                </td>
+                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
+                  {m.peerQ3Text}
+                </td>
+                <td className="py-2 pl-3 text-right">
+                  <span
+                    className={`text-xs font-mono font-tabular ${
+                      m.shown ? 'text-text-primary' : 'text-text-tertiary'
+                    }`}
+                  >
+                    {m.premiumText}
+                  </span>
+                  {m.reason && (
+                    <span className="block text-xxs text-text-tertiary font-sans leading-snug">
+                      {m.reason}
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </RiskCard>
+  );
+}
+
+/**
+ * Le secteur. TROIS MÉTRIQUES SANS PRIX, et c'est l'index SEC qui l'impose :
+ * `frames` ne porte aucun cours, donc un percentile sectoriel de P/E
+ * demanderait une capitalisation pour ~6 000 sociétés. `n` se lit avant le
+ * percentile — un cadre annuel se remplit pendant un an.
+ */
+export function SectorBlock({ view }) {
+  const s = view.sector;
+  return (
+    <RiskCard
+      title={`Percentiles sectoriels${s.name ? ` — ${s.name}` : ''}`}
+      subtitle="Trois métriques sans cours, tirées de l’index `frames` de la SEC"
+      source="SEC EDGAR `frames` — calcul FinTerminal"
+      footer={
+        <>
+          {view.definitions?.percentile && <p>Percentile : {view.definitions.percentile}.</p>}
+          <p>
+            L’index `frames` ne porte aucun cours : aucun percentile sectoriel de multiple n’est donc
+            servi. Il ne porte pas non plus de code sectoriel ; le rattachement passe par l’univers,
+            et une partie des sociétés reste sans secteur.
+          </p>
+          {s.issuersInFrames !== null && (
+            <p>
+              Cadre {s.periodAnnual ?? '—'} / {s.periodInstant ?? '—'} :{' '}
+              {formatNumber(s.issuersInFrames, 0)} sociétés dans l’index,{' '}
+              {formatNumber(s.issuersWithSector, 0)} rattachées à un secteur.
+            </p>
+          )}
+        </>
+      }
+    >
+      {s.metrics.length === 0 ? (
+        <div className="space-y-1">
+          <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+            {s.statusText ?? '—'}
+          </div>
+          <p className="text-xs text-text-secondary leading-relaxed">
+            {s.reason ?? 'Aucun percentile sectoriel servi pour cet émetteur.'}
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse min-w-[520px]">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pr-3">
+                  Métrique
+                </th>
+                <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                  Émetteur
+                </th>
+                <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                  Q1
+                </th>
+                <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                  Médiane
+                </th>
+                <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+                  Q3
+                </th>
+                <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pl-3">
+                  Percentile (n)
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.metrics.map((m) => (
+                <tr key={m.key} className="border-b border-border last:border-b-0 align-top">
+                  <td className="py-2 pr-3">
+                    <div className="text-xs text-text-primary">{m.label}</div>
+                    {m.definition && (
+                      <div className="text-xxs text-text-tertiary">{m.definition}</div>
+                    )}
+                  </td>
+                  <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
+                    {m.valueText}
+                  </td>
+                  <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
+                    {m.q1Text}
+                  </td>
+                  <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
+                    {m.medianText}
+                  </td>
+                  <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
+                    {m.q3Text}
+                  </td>
+                  <td className="py-2 pl-3 text-right">
+                    <span
+                      className={`text-xs font-mono font-tabular ${
+                        m.shown ? 'text-text-primary' : 'text-text-tertiary'
+                      }`}
+                    >
+                      {m.percentileText}
+                    </span>
+                    <span className="block text-xxs text-text-tertiary font-mono font-tabular">
+                      n = {m.nText}
+                    </span>
+                    {m.reason && (
+                      <span className="block text-xxs text-text-tertiary font-sans leading-snug">
+                        {m.reason}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </RiskCard>
+  );
+}

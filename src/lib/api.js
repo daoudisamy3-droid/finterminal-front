@@ -39,7 +39,9 @@ export const apiClient = axios.create({
 
 // Le 404 `out_of_coverage` est le contrat back UNIFIÉ des familles adossées à
 // EDGAR/13F (holders, insiders, filings, filings/search, fundamentals/long,
-// ownership-filings, governance) :
+// ownership-filings, governance, quality, short-interest, filing-alerts,
+// shareholder-returns, valuation-bands, relative-valuation, cost-of-capital,
+// dcf) :
 // le ticker existe, mais la SEC ne couvre pas les émetteurs non-US. La donnée
 // est absente par nature et le restera — ce n'est pas une panne. On la traduit
 // en valeur pour que le composant rende <DataUnavailable/> avec le message du
@@ -358,6 +360,33 @@ export const TICKER_FAMILIES = {
   // Back PR #103, adossée à EDGAR : 404 `out_of_coverage` hors US, avant tout
   // réseau. `years` (1-40) borne les exercices servis.
   QUALITY: 'quality',
+  // Alertes de dépôt SEC (`docs/filing-alerts.md`). Dixième famille derrière
+  // `_require_us_coverage` : 404 `out_of_coverage` hors US, avant tout réseau.
+  // `months` (1-120) et `limit` (1-400) sont refusés en 422 hors bornes, et
+  // n'entrent PAS dans la clé de cache du back — élargir la fenêtre ne relit
+  // rien.
+  FILING_ALERTS: 'filing-alerts',
+  // Les trois familles de `docs/relative-valuation.md`. Même gate que
+  // `fundamentals/long`, dont elles lisent le payload sans rien recalculer.
+  // `years` coupe l'historique à la sortie et ne touche JAMAIS la
+  // distribution : un percentile qui changerait avec un paramètre d'affichage
+  // ne voudrait plus rien dire.
+  SHAREHOLDER_RETURNS: 'shareholder-returns',
+  VALUATION_BANDS: 'valuation-bands',
+  RELATIVE_VALUATION: 'relative-valuation',
+  // `docs/reverse-dcf-wacc.md`. DEUX routes côté back, UNE seule appelée ici.
+  //
+  // `/dcf` embarque le payload COMPLET de `/cost-of-capital` sous
+  // `data.cost_of_capital` — vérifié champ par champ en production le
+  // 2026-09-18 sur les six émetteurs du jeu d'essai. Appeler les deux ferait
+  // donc deux requêtes pour un seul contenu, et pire : les deux réponses
+  // portent leur propre `price_date`, donc deux appels à cheval sur la
+  // frontière du TTL de 15 minutes afficheraient un WACC calculé sur un cours
+  // et une valeur par action calculée sur un autre, sans rien pour le dire.
+  // `COST_OF_CAPITAL` est déclarée parce qu'elle est servie, pas parce qu'un
+  // hook l'appelle.
+  COST_OF_CAPITAL: 'cost-of-capital',
+  DCF: 'dcf',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------

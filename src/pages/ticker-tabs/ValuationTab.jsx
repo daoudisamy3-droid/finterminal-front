@@ -1,11 +1,36 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { TrendingUp, Award, Shield, Coins } from 'lucide-react';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerRatios } from '../../hooks/useTickerRatios';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { useTickerDividendStats } from '../../hooks/useTickerDividendStats';
+import { useTickerDcf } from '../../hooks/useTickerDcf';
+import { useTickerValuationBands } from '../../hooks/useTickerValuationBands';
+import { useTickerRelativeValuation } from '../../hooks/useTickerRelativeValuation';
+import { useTickerShareholderReturns } from '../../hooks/useTickerShareholderReturns';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
+import LazySection from '../../components/macro/LazySection';
 import ValuationCard from '../../components/valuation/ValuationCard';
+import {
+  DcfDirectBlock,
+  FreeCashFlowBlock,
+  NotApplicableBlock,
+  ReverseDcfBlock,
+  WaccBlock,
+} from '../../components/valuation/IntrinsicValueBlocks';
+import {
+  PeersBlock,
+  SectorBlock,
+  ValuationBandsBlock,
+} from '../../components/valuation/RelativeValuationBlocks';
+import ShareholderReturnsBlock from '../../components/valuation/ShareholderReturnsBlock';
+import { ModelSelectors, YearsSelector } from '../../components/valuation/ValuationSelectors';
+import {
+  DEFAULT_HORIZON,
+  DEFAULT_TERMINAL_GROWTH,
+  VALUATION_DEFAULT_YEARS,
+} from '../../components/valuation/labels';
 import { formatNumber, formatPercent, formatCurrency } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
@@ -22,13 +47,76 @@ const pct = (v, opts = {}) =>
       })
     : '—';
 
+/**
+ * Coquille commune aux quatre blocs additifs : chargement, non-couverture,
+ * erreur, contenu. La non-couverture passe AVANT l'erreur — un émetteur hors
+ * du champ de la SEC n'est pas une panne, et l'annoncer comme telle enverrait
+ * retenter quelque chose qui ne changera jamais.
+ */
+function Section({ query, title, skeletonClass = 'h-72', children }) {
+  const { data: view, isLoading, isError } = query;
+  if (isLoading) return <LoadingSkeleton className={skeletonClass} />;
+  if (view?.state === 'unavailable') {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
+        <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
+        <DataUnavailable reason={view.reason} />
+        {view.detail && (
+          <p className="text-xxs text-text-tertiary">Réponse du serveur : « {view.detail} »</p>
+        )}
+      </div>
+    );
+  }
+  if (isError || !view || view.state === 'error') {
+    return (
+      <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
+        <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
+        <DataUnavailable reason="Bloc non chargé (SEC ou serveur injoignable). Réessaie plus tard." />
+      </div>
+    );
+  }
+  return children(view);
+}
+
+/**
+ * Onglet Valorisation.
+ *
+ * ## CE QUI PART, ET QUAND
+ *
+ * Quatre requêtes s'ajoutent aux trois cartes historiques, et AUCUNE ne part
+ * avant que l'onglet soit ouvert : chaque onglet est une route, donc ce
+ * composant n'est monté qu'ici. À l'intérieur, les trois blocs lourds sont
+ * montés au défilement (`LazySection`), comme les sections de la page Macro,
+ * pour ne pas payer quatre requêtes d'un coup à l'ouverture de l'onglet. Le
+ * DCF part tout de suite, parce que c'est lui qu'on vient lire.
+ *
+ * ## L'ORDRE DES BLOCS EST UNE DÉCISION, PAS UNE MISE EN PAGE
+ *
+ * DCF inversé, puis coût du capital, puis DCF direct. Le DCF inversé n'affirme
+ * aucune valeur : il dit quelle croissance le cours suppose, et c'est la
+ * lecture par défaut. Le mettre après le DCF direct ferait du second la
+ * réponse et du premier une nuance.
+ *
+ * ## POURQUOI LE RENDEMENT POUR L'ACTIONNAIRE EST ICI
+ *
+ * Cinq de ses colonnes sont un rapport au cours. Ce sont des grandeurs de
+ * valorisation, pas des grandeurs comptables — l'onglet Fondamentaux sert des
+ * séries publiées, sans prix. Et la carte « Dividendes » ci-dessus sert déjà un
+ * taux de distribution TTM venu d'une autre source : les mettre sur le même
+ * écran est ce qui les rend comparables plutôt que concurrentes.
+ */
 export default function ValuationTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
-  // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
+  // Devise de COTATION : ces cartes portent des prix. Plus de dollar par
   // défaut — une devise absente rend un montant nu, pas un montant en $.
   const currency = profile?.currency ?? null;
+
+  const [horizonYears, setHorizonYears] = useState(DEFAULT_HORIZON);
+  const [terminalGrowth, setTerminalGrowth] = useState(DEFAULT_TERMINAL_GROWTH);
+  const [equityRiskPremium, setEquityRiskPremium] = useState(null);
+  const [years, setYears] = useState(VALUATION_DEFAULT_YEARS);
 
   const {
     data: ratios,
@@ -38,213 +126,322 @@ export default function ValuationTab() {
   const { data: quote } = useTickerQuote(upperSymbol);
   const { data: divStats } = useTickerDividendStats(upperSymbol);
 
+  const dcfQuery = useTickerDcf(upperSymbol, { horizonYears, terminalGrowth, equityRiskPremium });
+
   if (ratiosLoading) {
     return (
-      <div className="p-6 grid grid-cols-2 gap-4">
+      <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
         <LoadingSkeleton className="h-72" />
         <LoadingSkeleton className="h-72" />
         <LoadingSkeleton className="h-72" />
         <LoadingSkeleton className="h-72" />
-      </div>
-    );
-  }
-
-  if (ratiosError || !ratios) {
-    return (
-      <div className="p-6">
-        <DataUnavailable reason="Aucun ratio disponible" />
       </div>
     );
   }
 
   // CARTE 1 — Valorisation
-  const valuationMetrics = [
-    { label: 'P/E TTM', value: num(ratios.peTtm) },
-    { label: 'P/E Forward', value: num(ratios.peForward) },
-    { label: 'P/B', value: num(ratios.pb) },
-    { label: 'P/S', value: num(ratios.ps) },
-    {
-      label: 'PEG',
-      value: num(ratios.peg, 2),
-      color:
-        ratios.peg !== null && !isNaN(ratios.peg)
-          ? ratios.peg < 1
-            ? 'text-semantic-positive'
-            : ratios.peg > 2
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-    { label: 'EV/EBITDA', value: num(ratios.evEbitda) },
-    { label: 'EV/Revenue', value: num(ratios.evRevenue) },
-    { label: 'Beta (5A)', value: num(quote?.beta || ratios.beta, 2) },
-  ];
+  const valuationMetrics = ratios
+    ? [
+        { label: 'P/E TTM', value: num(ratios.peTtm) },
+        { label: 'P/E Forward', value: num(ratios.peForward) },
+        { label: 'P/B', value: num(ratios.pb) },
+        { label: 'P/S', value: num(ratios.ps) },
+        {
+          label: 'PEG',
+          value: num(ratios.peg, 2),
+          color:
+            ratios.peg !== null && !isNaN(ratios.peg)
+              ? ratios.peg < 1
+                ? 'text-semantic-positive'
+                : ratios.peg > 2
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+        { label: 'EV/EBITDA', value: num(ratios.evEbitda) },
+        { label: 'EV/Revenue', value: num(ratios.evRevenue) },
+        { label: 'Beta (5A)', value: num(quote?.beta || ratios.beta, 2) },
+      ]
+    : [];
 
   // CARTE 2 — Rentabilité
-  const profitabilityMetrics = [
-    {
-      label: 'ROE',
-      value: pct(ratios.roe),
-      color:
-        ratios.roe !== null && !isNaN(ratios.roe)
-          ? ratios.roe > 0.15
-            ? 'text-semantic-positive'
-            : ratios.roe < 0
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-    { label: 'ROA', value: pct(ratios.roa) },
-    { label: 'ROIC', value: pct(ratios.roic) },
-    { label: 'Marge brute', value: pct(ratios.grossMargin) },
-    { label: 'Marge opérationnelle', value: pct(ratios.operatingMargin) },
-    {
-      label: 'Marge nette',
-      value: pct(ratios.netMargin),
-      color:
-        ratios.netMargin !== null && !isNaN(ratios.netMargin)
-          ? ratios.netMargin > 0.1
-            ? 'text-semantic-positive'
-            : ratios.netMargin < 0
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-  ];
+  const profitabilityMetrics = ratios
+    ? [
+        {
+          label: 'ROE',
+          value: pct(ratios.roe),
+          color:
+            ratios.roe !== null && !isNaN(ratios.roe)
+              ? ratios.roe > 0.15
+                ? 'text-semantic-positive'
+                : ratios.roe < 0
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+        { label: 'ROA', value: pct(ratios.roa) },
+        { label: 'ROIC', value: pct(ratios.roic) },
+        { label: 'Marge brute', value: pct(ratios.grossMargin) },
+        { label: 'Marge opérationnelle', value: pct(ratios.operatingMargin) },
+        {
+          label: 'Marge nette',
+          value: pct(ratios.netMargin),
+          color:
+            ratios.netMargin !== null && !isNaN(ratios.netMargin)
+              ? ratios.netMargin > 0.1
+                ? 'text-semantic-positive'
+                : ratios.netMargin < 0
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+      ]
+    : [];
 
   // CARTE 3 — Solidité
   const normalizeDebtEquity = (v) => {
     if (v === null || v === undefined || isNaN(v)) return null;
     return v > 5 ? v / 100 : v;
   };
-  const debtEquityNorm = normalizeDebtEquity(ratios.debtEquity);
+  const debtEquityNorm = normalizeDebtEquity(ratios?.debtEquity);
 
-  const solidityMetrics = [
-    {
-      label: 'Debt/Equity',
-      value: num(debtEquityNorm, 2),
-      color:
-        debtEquityNorm !== null
-          ? debtEquityNorm < 0.5
-            ? 'text-semantic-positive'
-            : debtEquityNorm > 2
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-    {
-      label: 'Current Ratio',
-      value: num(ratios.currentRatio, 2),
-      color:
-        ratios.currentRatio !== null && !isNaN(ratios.currentRatio)
-          ? ratios.currentRatio > 1.5
-            ? 'text-semantic-positive'
-            : ratios.currentRatio < 1
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-    { label: 'Quick Ratio', value: num(ratios.quickRatio, 2) },
-    {
-      label: 'Dette / EBITDA',
-      value: num(ratios.debtEbitda, 2),
-      color:
-        ratios.debtEbitda !== null && !isNaN(ratios.debtEbitda)
-          ? ratios.debtEbitda < 2
-            ? 'text-semantic-positive'
-            : ratios.debtEbitda > 4
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-    { label: 'Couverture intérêts', value: num(ratios.interestCoverage, 1) },
-  ];
+  const solidityMetrics = ratios
+    ? [
+        {
+          label: 'Debt/Equity',
+          value: num(debtEquityNorm, 2),
+          color:
+            debtEquityNorm !== null
+              ? debtEquityNorm < 0.5
+                ? 'text-semantic-positive'
+                : debtEquityNorm > 2
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+        {
+          label: 'Current Ratio',
+          value: num(ratios.currentRatio, 2),
+          color:
+            ratios.currentRatio !== null && !isNaN(ratios.currentRatio)
+              ? ratios.currentRatio > 1.5
+                ? 'text-semantic-positive'
+                : ratios.currentRatio < 1
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+        { label: 'Quick Ratio', value: num(ratios.quickRatio, 2) },
+        {
+          label: 'Dette / EBITDA',
+          value: num(ratios.debtEbitda, 2),
+          color:
+            ratios.debtEbitda !== null && !isNaN(ratios.debtEbitda)
+              ? ratios.debtEbitda < 2
+                ? 'text-semantic-positive'
+                : ratios.debtEbitda > 4
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+        { label: 'Couverture intérêts', value: num(ratios.interestCoverage, 1) },
+      ]
+    : [];
 
   // CARTE 4 — Dividendes
-  const dividendMetrics = [
-    {
-      label: 'Rendement',
-      value:
-        ratios.dividendYield !== null &&
-        ratios.dividendYield !== undefined &&
-        !isNaN(ratios.dividendYield)
-          ? formatPercent(ratios.dividendYield, {
-              alreadyPercent: true,
-              withSign: false,
-              decimals: 2,
-            })
-          : '—',
-      color:
-        ratios.dividendYield !== null &&
-        ratios.dividendYield !== undefined &&
-        !isNaN(ratios.dividendYield)
-          ? ratios.dividendYield > 3
-            ? 'text-semantic-positive'
-            : undefined
-          : undefined,
-    },
-    { label: 'Payout Ratio', value: pct(ratios.payoutRatio) },
-    {
-      label: 'Croissance 5A',
-      value:
-        divStats?.growthRate5Y !== null &&
-        divStats?.growthRate5Y !== undefined
-          ? formatPercent(divStats.growthRate5Y, {
-              alreadyPercent: false,
-              withSign: true,
-              decimals: 1,
-            }) + '/an'
-          : '—',
-      color:
-        divStats?.growthRate5Y !== null &&
-        divStats?.growthRate5Y !== undefined
-          ? divStats.growthRate5Y > 0.05
-            ? 'text-semantic-positive'
-            : divStats.growthRate5Y < 0
-            ? 'text-semantic-negative'
-            : undefined
-          : undefined,
-    },
-    {
-      label: 'Années consécutives',
-      value: divStats?.yearsConsecutive
-        ? `${divStats.yearsConsecutive} ans`
-        : '—',
-    },
-    {
-      label: 'Dernier dividende',
-      value: divStats?.lastAmount
-        ? formatCurrency(divStats.lastAmount, currency)
-        : '—',
-    },
-    {
-      label: 'Date ex-div',
-      value: divStats?.lastExDate ? formatDateShort(divStats.lastExDate) : '—',
-    },
-  ];
+  const dividendMetrics = ratios
+    ? [
+        {
+          label: 'Rendement',
+          value:
+            ratios.dividendYield !== null &&
+            ratios.dividendYield !== undefined &&
+            !isNaN(ratios.dividendYield)
+              ? formatPercent(ratios.dividendYield, {
+                  alreadyPercent: true,
+                  withSign: false,
+                  decimals: 2,
+                })
+              : '—',
+          color:
+            ratios.dividendYield !== null &&
+            ratios.dividendYield !== undefined &&
+            !isNaN(ratios.dividendYield)
+              ? ratios.dividendYield > 3
+                ? 'text-semantic-positive'
+                : undefined
+              : undefined,
+        },
+        { label: 'Payout Ratio', value: pct(ratios.payoutRatio) },
+        {
+          label: 'Croissance 5A',
+          value:
+            divStats?.growthRate5Y !== null && divStats?.growthRate5Y !== undefined
+              ? formatPercent(divStats.growthRate5Y, {
+                  alreadyPercent: false,
+                  withSign: true,
+                  decimals: 1,
+                }) + '/an'
+              : '—',
+          color:
+            divStats?.growthRate5Y !== null && divStats?.growthRate5Y !== undefined
+              ? divStats.growthRate5Y > 0.05
+                ? 'text-semantic-positive'
+                : divStats.growthRate5Y < 0
+                ? 'text-semantic-negative'
+                : undefined
+              : undefined,
+        },
+        {
+          label: 'Années consécutives',
+          value: divStats?.yearsConsecutive ? `${divStats.yearsConsecutive} ans` : '—',
+        },
+        {
+          label: 'Dernier dividende',
+          value: divStats?.lastAmount ? formatCurrency(divStats.lastAmount, currency) : '—',
+        },
+        {
+          label: 'Date ex-div',
+          value: divStats?.lastExDate ? formatDateShort(divStats.lastExDate) : '—',
+        },
+      ]
+    : [];
 
   return (
-    <div className="p-6 grid grid-cols-2 gap-4">
-      <ValuationCard
-        title="Valorisation"
-        icon={TrendingUp}
-        metrics={valuationMetrics}
+    <div className="p-4 sm:p-6 space-y-4">
+      {ratiosError || !ratios ? (
+        <DataUnavailable reason="Aucun ratio disponible pour les quatre cartes de synthèse" />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <ValuationCard title="Valorisation" icon={TrendingUp} metrics={valuationMetrics} />
+          <ValuationCard title="Rentabilité" icon={Award} metrics={profitabilityMetrics} />
+          <ValuationCard title="Solidité financière" icon={Shield} metrics={solidityMetrics} />
+          <ValuationCard title="Dividendes" icon={Coins} metrics={dividendMetrics} />
+        </div>
+      )}
+
+      {/* ===================== VALEUR INTRINSÈQUE ===================== */}
+      <h2 className="text-xxs uppercase tracking-wider text-text-tertiary pt-2">
+        Valeur intrinsèque — modèle sous hypothèses servies
+      </h2>
+
+      <ModelSelectors
+        horizonYears={horizonYears}
+        onHorizonYears={setHorizonYears}
+        terminalGrowth={terminalGrowth}
+        onTerminalGrowth={setTerminalGrowth}
+        equityRiskPremium={equityRiskPremium}
+        onEquityRiskPremium={setEquityRiskPremium}
+        dimmed={dcfQuery.isPlaceholderData}
       />
-      <ValuationCard
-        title="Rentabilité"
-        icon={Award}
-        metrics={profitabilityMetrics}
-      />
-      <ValuationCard
-        title="Solidité financière"
-        icon={Shield}
-        metrics={solidityMetrics}
-      />
-      <ValuationCard
-        title="Dividendes"
-        icon={Coins}
-        metrics={dividendMetrics}
-      />
+
+      <Section query={dcfQuery} title="Valeur intrinsèque" skeletonClass="h-96">
+        {(view) => (
+          <div className={`space-y-4 ${dcfQuery.isPlaceholderData ? 'opacity-60' : ''}`}>
+            {/* Phrase du serveur rendue telle quelle. */}
+            {view.notice && (
+              <p className="text-xs text-text-secondary leading-relaxed border border-border rounded-card bg-bg-hover px-3 py-2">
+                {view.notice}
+              </p>
+            )}
+
+            {view.notApplicable ? (
+              <NotApplicableBlock view={view} />
+            ) : (
+              <>
+                {/* Le DCF inversé PASSE DEVANT. */}
+                <ReverseDcfBlock view={view} />
+                <WaccBlock view={view} />
+                <FreeCashFlowBlock view={view} />
+                <DcfDirectBlock view={view} />
+              </>
+            )}
+
+            <p className="text-xxs text-text-tertiary">
+              Exercice de référence {view.fiscalYear ?? '—'}, clos le{' '}
+              {formatDateShort(view.fiscalPeriodEnd)} · séance de référence{' '}
+              {formatDateShort(view.asOfSession)} · comptes {view.taxonomy ?? '—'} en{' '}
+              {view.currency ?? '—'}
+              {view.cik ? ` · CIK ${view.cik}` : ''}
+            </p>
+          </div>
+        )}
+      </Section>
+
+      {/* ===================== VALORISATION RELATIVE ===================== */}
+      <div className="flex items-center justify-between gap-3 flex-wrap pt-2">
+        <h2 className="text-xxs uppercase tracking-wider text-text-tertiary">
+          Valorisation relative — coordonnées, sans hypothèse
+        </h2>
+        <YearsSelector years={years} onYears={setYears} />
+      </div>
+
+      <LazySection id="valuation-bands">
+        {(visible) => (
+          <BandsSection symbol={upperSymbol} years={years} visible={visible} />
+        )}
+      </LazySection>
+
+      <LazySection id="valuation-relative">
+        {(visible) => <RelativeSection symbol={upperSymbol} visible={visible} />}
+      </LazySection>
+
+      {/* ===================== RENDEMENT ACTIONNAIRE ===================== */}
+      <h2 className="text-xxs uppercase tracking-wider text-text-tertiary pt-2">
+        Rendement pour l’actionnaire
+      </h2>
+
+      <LazySection id="valuation-shareholder-returns">
+        {(visible) => (
+          <ShareholderReturnsSection symbol={upperSymbol} years={years} visible={visible} />
+        )}
+      </LazySection>
     </div>
+  );
+}
+
+// Les trois sections lourdes, chacune avec son hook, monté seulement quand la
+// section entre à l'écran. Écrites hors du composant principal pour que le
+// hook ne soit pas appelé conditionnellement.
+function BandsSection({ symbol, years, visible }) {
+  const query = useTickerValuationBands(symbol, years, visible);
+  if (!visible) return <LoadingSkeleton className="h-96" />;
+  return (
+    <Section query={query} title="Bandes historiques de multiples" skeletonClass="h-96">
+      {(view) => (
+        <div className={query.isPlaceholderData ? 'opacity-60' : ''}>
+          <ValuationBandsBlock view={view} />
+        </div>
+      )}
+    </Section>
+  );
+}
+
+function RelativeSection({ symbol, visible }) {
+  const query = useTickerRelativeValuation(symbol, visible);
+  if (!visible) return <LoadingSkeleton className="h-64" />;
+  return (
+    <Section query={query} title="Comparaison aux pairs" skeletonClass="h-64">
+      {(view) => (
+        <div className="space-y-4">
+          <PeersBlock view={view} />
+          <SectorBlock view={view} />
+        </div>
+      )}
+    </Section>
+  );
+}
+
+function ShareholderReturnsSection({ symbol, years, visible }) {
+  const query = useTickerShareholderReturns(symbol, years, visible);
+  if (!visible) return <LoadingSkeleton className="h-64" />;
+  return (
+    <Section query={query} title="Rendement pour l’actionnaire" skeletonClass="h-64">
+      {(view) => (
+        <div className={query.isPlaceholderData ? 'opacity-60' : ''}>
+          <ShareholderReturnsBlock view={view} />
+        </div>
+      )}
+    </Section>
   );
 }
