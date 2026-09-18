@@ -1,0 +1,158 @@
+{
+ "source": "yahoo",
+ "source_kind": "unofficial_yahoo_internal_api",
+ "universe": "us_listings",
+ "disclaimer": "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans engagement de disponibilite : la forme peut changer sans preavis. Univers couvert : cotations AMERICAINES uniquement (verifie â€” 550 societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une ponderation servie ici est celle du marche actions US, pas du monde.",
+ "data": {
+  "sectors": [
+   {
+    "key": "technology",
+    "name": "Technology",
+    "yahoo_index_symbol": "^YH311",
+    "overview": {
+     "description": "Companies engaged in the design, development, and support of computer operating systems and applications. This sector also includes companies that make computer equipment, data storage products, networking products, semiconductors, and components. Companies in this sector include Apple, Microsoft, and IBM.",
+     "companies_count": 861,
+     "industries_count": 12,
+     "employee_count": 7950863,
+     "market_cap_usd": 28221405921280.0,
+     "market_weight": 0.32454687
+    }
+   },
+   {
+    "key": "financial-services",
+    "name": "Financial Services",
+    "yahoo_index_symbol": "^YH103",
+    "overview": {
+     "description": "Companies that provide financial services include banks, savings and loans, asset management companies, credit services, investment brokerage firms, and insurance companies. Companies in this sector include Allianz, JPMorgan Chase, and Legg Mason.",
+     "companies_count": 1520,
+     "industries_count": 15,
+     "employee_count": 5370287,
+     "market_cap_usd": 11765625651200.0,
+     "market_weight": 0.13530499
+    }
+   },
+   {
+    "key": "industrials",
+    "name": "Industrials",
+    "yahoo_index_symbol": "^YH310",
+    "overview": {
+     "description": "Companies that manufacture machinery, hand-held tools, and industrial products. This sector also includes aerospace and defense firms as well as companies engaged in transportation services. Companies in this sector include 3M, Boeing, and Siemens.",
+     "companies_count": 799,
+     "industries_count": 25,
+     "employee_count": 7796878,
+     "market_cap_usd": 9097077325824.0,
+     "market_weight": 0.10461661
+    }
+   },
+   {
+    "key": "healthcare",
+    "name": "Healthcare",
+    "yahoo_index_symbol": "^YH206",
+    "overview": {
+     "description": "This sector includes biotechnology, pharmaceuticals, research services, home healthcare, hospitals, long-term-care facilities, and medical equipment and supplies. Also include pharmaceutical retailers and companies which provide health information services. Companies in this sector include AstraZeneca, Pfizer, and Roche Holding, Walgreens Boots Alliance, and Cerner Corp.",
+     "companies_count": 1128,
+     "industries_count": 11,
+     "employee_count": 4888732,
+     "market_cap_usd": 8158025089024.0,
+     "market_weight": 0.09381749
+    }
+   },
+   {
+    "key": "communication-services",
+    "name": "Communication Services",
+    "yahoo_index_symbol": "^YH308",
+    "overview": {
+     "description": "Companies that provide communication services using fixed-line networks or those that provide wireless access and services. Also includes companies that provide advertising & marketing services, entertainment content and services, as well as interactive media and content provider over internet or through software. Companies in this sector include AT&T, Verizon Communications, Walt Disney, Netflix, Omnicom Group, Alphabet and Facebook.",
+     "companies_count": 249,
+     "industries_count": 7,
+     "employee_count": 2233749,
+     "market_cap_usd": 8115819380736.0,
+     "market_weight": 0.09333212
+    }
+   },
+   {
+    "key": "consumer-cyclical",
+    "name": "Consumer Cyclical",
+    "yahoo_index_symbol": "^YH102",
+    "overview": {
+     "description": "This sector includes retail stores, auto and auto-parts manufacturers, restaurants, lodging facilities, restaurants, and entertainment companies. Companies in this sector include Ford Motor Co., McDonaldâ€™s, and News Corp.",
+     "companies_count": 573,
+     "industries_count": 23,
+     "employee_count": 11879207,
+     "market_cap_usd": 7864375050240.0,
+     "market_weight": 0.090440504
+    }
+   },
+   {
+    "key": "energy",
+    "name": "Energy",
+    "yahoo_index_symbol": "^YH309",
+    "overview": {
+     "description": "Companies that produce or refine oil and gas, oilfield-services and equipment companies, and pipeline operators. This sector also includes companies that mine thermal coal and uranium. Companies in this sector include BP, ExxonMobil, Royal Dutch Shell, and China Shenhua Energy.",
+     "companies_count": 249,
+     "industries_count": 8,
+     "employee_count": 1023601,
+     "market_cap_usd": 4338127470592.0,
+     "market_weight": 0.049888574
+    }
+   },
+   {
+    "key": "consumer-defensive",
+    "name": "Consumer Defensive",
+    "yahoo_index_symbol": "^YH205",
+    "overview": {
+     "description": "Companies that manufacture food, beverages, household and personal products, packaging, or tobacco. Also includes companies that provide services such as education and training services. Companies in this sector include Philip Morris International, Procter & Gamble, and Walmart.",
+     "companies_count": 260,
+     "industries_count": 12,
+     "employee_count": 6949476,
+     "market_cap_usd": 3750300221440.0,
+     "market_weight": 0.043128546
+    }
+   },
+   {
+    "key": "basic-materials",
+    "name": "Basic Materials",
+    "yahoo_index_symbol": "^YH101",
+    "overview": {
+     "description": "Companies that manufacture chemicals, building materials, and paper products. This sector also includes companies engaged in commodities exploration and processing. Companies in this sector include ArcelorMittal, BHP Billiton, and Rio Tinto.",
+     "companies_count": 291,
+     "industries_count": 14,
+     "employee_count": 1359834,
+     "market_cap_usd": 2304000655360.0,
+     "market_weight": 0.026496064
+    }
+   },
+   {
+    "key": "real-estate",
+    "name": "Real Estate",
+    "yahoo_index_symbol": "^YH104",
+    "overview": {
+     "description": "This sector includes companies that develop, acquire, manage, and operate real estate properties. Companies in this sector include Kimco Realty, Vornado Realty Trust, and Westfield Group.",
+     "companies_count": 257,
+     "industries_count": 12,
+     "employee_count": 646644,
+     "market_cap_usd": 1732042293248.0,
+     "market_weight": 0.01991853
+    }
+   },
+   {
+    "key": "utilities",
+    "name": "Utilities",
+    "yahoo_index_symbol": "^YH207",
+    "overview": {
+     "description": "Electric, gas, and water utilities. Companies in this sector include ElectricitÃ© de France, Exelon and NextEra Energy Inc.",
+     "companies_count": 109,
+     "industries_count": 6,
+     "employee_count": 1131956,
+     "market_cap_usd": 1609534668800.0,
+     "market_weight": 0.018509688
+    }
+   }
+  ],
+  "n": 11,
+  "weights_sum": 0.999999986,
+  "weight_basis": "share_of_covered_us_equity_market_cap",
+  "missing_sectors": []
+ },
+ "cached": true
+}

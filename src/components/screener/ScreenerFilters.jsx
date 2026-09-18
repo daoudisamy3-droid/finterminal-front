@@ -33,7 +33,6 @@ export default function ScreenerFilters({
   const sectors = options?.sector ?? [];
   const industries = options?.industry ?? [];
   const countries = options?.country ?? [];
-  const marketCaps = options?.market_cap ?? [];
   const mics = options?.mic ?? [];
 
   // Les places sont triées sur le libellé affiché, pas sur le code : un
@@ -46,7 +45,12 @@ export default function ScreenerFilters({
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+      {/* La CATÉGORIE de capitalisation n'est plus ici : elle a rejoint le
+          montant, dans le panneau de découverte, parce que les deux répondent
+          à la même question et que leur différence ne se comprend qu'en les
+          voyant côte à côte. Elle n'a pas été SUPPRIMÉE — elle couvre des
+          lignes que le montant ne couvrira jamais. */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Field label="Secteur" value={filters.sector} onChange={set('sector')}>
           <option value="">Tous les secteurs</option>
           {sectors.map((item) => (
@@ -89,19 +93,6 @@ export default function ScreenerFilters({
           {sortedMics.map((item) => (
             <option key={item} value={item}>
               {micLabel(item)}
-            </option>
-          ))}
-        </Field>
-
-        <Field
-          label="Capitalisation"
-          value={filters.market_cap}
-          onChange={set('market_cap')}
-        >
-          <option value="">Toutes les tailles</option>
-          {marketCaps.map((item) => (
-            <option key={item} value={item}>
-              {item}
             </option>
           ))}
         </Field>

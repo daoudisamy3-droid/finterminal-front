@@ -1,0 +1,450 @@
+{
+ "source": "sec_frames",
+ "data": {
+  "year": 2025,
+  "taxonomy": "us-gaap",
+  "metrics": {
+   "payout_ratio": {
+    "metric": "payout_ratio",
+    "definition": "dividendes versÃ©s / rÃ©sultat net",
+    "year": 2025,
+    "taxonomy": "us-gaap",
+    "period_annual": "CY2025",
+    "period_instant": "CY2025Q4I",
+    "frames_requested": 13,
+    "sectors": [
+     {
+      "n": 132,
+      "min": -4.684684684684685,
+      "max": 1056686.4622470003,
+      "median": 1.218940934041741,
+      "q1": 0.8517298039321759,
+      "q3": 2.001219314662628,
+      "iqr": 1.149489510730452,
+      "reason": null,
+      "sector": "Real Estate"
+     },
+     {
+      "n": 68,
+      "min": 0.0,
+      "max": 2491.0071391365627,
+      "median": 0.599605251381544,
+      "q1": 0.27776380771750125,
+      "q3": 0.8821933479905921,
+      "iqr": 0.6044295402730908,
+      "reason": null,
+      "sector": "Consumer Staples"
+     },
+     {
+      "n": 61,
+      "min": 0.0,
+      "max": 582336.4485981308,
+      "median": 0.5959261013737566,
+      "q1": 0.5256673511293635,
+      "q3": 0.6847110460863204,
+      "iqr": 0.15904369495695692,
+      "reason": null,
+      "sector": "Utilities"
+     },
+     {
+      "n": 54,
+      "min": 0.0,
+      "max": 86.00720812758954,
+      "median": 0.378052301600396,
+      "q1": 0.24236833640159033,
+      "q3": 0.5720888484468079,
+      "iqr": 0.3297205120452175,
+      "reason": null,
+      "sector": "Materials"
+     },
+     {
+      "n": 157,
+      "min": -0.4111204717775906,
+      "max": 70422.5352112676,
+      "median": 0.3772893772893773,
+      "q1": 0.23004994155775157,
+      "q3": 0.6580310880829016,
+      "iqr": 0.42798114652514996,
+      "reason": null,
+      "sector": "Consumer Discretionary"
+     },
+     {
+      "n": 76,
+      "min": 0.0,
+      "max": 407.40680076000785,
+      "median": 0.3715344348145936,
+      "q1": 0.18506366221523854,
+      "q3": 0.8669145737561563,
+      "iqr": 0.6818509115409178,
+      "reason": null,
+      "sector": "Energy"
+     },
+     {
+      "n": 33,
+      "min": -28.712757685936598,
+      "max": 4.3310706572655375,
+      "median": 0.352537284872054,
+      "q1": 0.15677966101694915,
+      "q3": 0.6520331667423899,
+      "iqr": 0.4952535057254407,
+      "reason": null,
+      "sector": "Communication Services"
+     },
+     {
+      "n": 452,
+      "min": 0.0,
+      "max": 370.28227147356273,
+      "median": 0.3346143865358723,
+      "q1": 0.22288204259109212,
+      "q3": 0.5485539082182845,
+      "iqr": 0.3256718656271924,
+      "reason": null,
+      "sector": "Financials"
+     },
+     {
+      "n": 116,
+      "min": 0.0,
+      "max": 253.8262910798122,
+      "median": 0.32012986463509163,
+      "q1": 0.19361525780749153,
+      "q3": 0.6125551251129409,
+      "iqr": 0.4189398673054493,
+      "reason": null,
+      "sector": "Information Technology"
+     },
+     {
+      "n": 60,
+      "min": 0.0,
+      "max": 757967.0901895439,
+      "median": 0.315155646127388,
+      "q1": 0.12517098163815685,
+      "q3": 0.6373265960567422,
+      "iqr": 0.5121556144185854,
+      "reason": null,
+      "sector": "Health Care"
+     },
+     {
+      "n": 252,
+      "min": 0.0,
+      "max": 350188.679245283,
+      "median": 0.29105216293869135,
+      "q1": 0.14803963746916768,
+      "q3": 0.4721417201844772,
+      "iqr": 0.3241020827153095,
+      "reason": null,
+      "sector": "Industrials"
+     }
+    ],
+    "n_sectors": 11,
+    "n_sectors_with_median": 11,
+    "frame_completeness": {
+     "issuers_in_frames": 6564,
+     "issuers_with_sector": 4083,
+     "issuers_in_this_metric": 1461,
+     "previous_year_issuers_in_frames": 6884,
+     "ratio_vs_previous_year": 0.9535,
+     "note": "Un cadre annuel se remplit pendant un an : l'exercice le plus recent est toujours incomplet, et les emetteurs manquants sont ceux qui deposent tard, pas un echantillon au hasard."
+    },
+    "limitations": {
+     "taxonomy": "us-gaap uniquement : `frames` ne contient pas `ifrs-full`",
+     "prices": "aucun cours dans `frames` : aucune metrique de valorisation",
+     "sector_source": "secteur lu dans `universe` par CIK -> ticker, pas dans la SEC"
+    }
+   },
+   "fcf_dividend_coverage": {
+    "metric": "fcf_dividend_coverage",
+    "definition": "(flux d'exploitation âˆ’ capex) / dividendes versÃ©s",
+    "year": 2025,
+    "taxonomy": "us-gaap",
+    "period_annual": "CY2025",
+    "period_instant": "CY2025Q4I",
+    "frames_requested": 13,
+    "sectors": [
+     {
+      "n": 253,
+      "min": -20.414333706606943,
+      "max": 915.1126279863481,
+      "median": 3.699266342527269,
+      "q1": 1.7394957983193278,
+      "q3": 7.099255583126551,
+      "iqr": 5.359759784807223,
+      "reason": null,
+      "sector": "Industrials"
+     },
+     {
+      "n": 356,
+      "min": -297.8953771289538,
+      "max": 967.1,
+      "median": 3.4671948317773635,
+      "q1": 2.0826494951850454,
+      "q3": 5.589437361128884,
+      "iqr": 3.506787865943839,
+      "reason": null,
+      "sector": "Financials"
+     },
+     {
+      "n": 120,
+      "min": -718.56605375,
+      "max": 291.96564885496184,
+      "median": 3.4060055984607063,
+      "q1": 1.9209586547629367,
+      "q3": 6.589432064589802,
+      "iqr": 4.668473409826865,
+      "reason": null,
+      "sector": "Information Technology"
+     },
+     {
+      "n": 61,
+      "min": -363.22364432468845,
+      "max": 148.13310285220396,
+      "median": 3.3356697819314642,
+      "q1": 1.5909861885146594,
+      "q3": 6.143404931882658,
+      "iqr": 4.552418743367998,
+      "reason": null,
+      "sector": "Health Care"
+     },
+     {
+      "n": 48,
+      "min": -117.04624787857527,
+      "max": 371.0,
+      "median": 2.950980137726688,
+      "q1": 0.571642050983536,
+      "q3": 5.487579345032836,
+      "iqr": 4.9159372940493,
+      "reason": null,
+      "sector": "Communication Services"
+     },
+     {
+      "n": 66,
+      "min": -22.207053469852106,
+      "max": 34.829787234042556,
+      "median": 2.7028630031088428,
+      "q1": 1.2970626266868963,
+      "q3": 6.487230389805234,
+      "iqr": 5.190167763118337,
+      "reason": null,
+      "sector": "Energy"
+     },
+     {
+      "n": 168,
+      "min": -1571.857142857143,
+      "max": 71.78666666666666,
+      "median": 2.5039272292413974,
+      "q1": 1.1012961119436966,
+      "q3": 4.339501180487375,
+      "iqr": 3.238205068543678,
+      "reason": null,
+      "sector": "Consumer Discretionary"
+     },
+     {
+      "n": 76,
+      "min": -5.363247863247863,
+      "max": 20.872180451127818,
+      "median": 1.8616270939857622,
+      "q1": 1.2283359689804607,
+      "q3": 3.2289141461895063,
+      "iqr": 2.0005781772090456,
+      "reason": null,
+      "sector": "Consumer Staples"
+     },
+     {
+      "n": 74,
+      "min": -31.333333333333332,
+      "max": 102.17059639389737,
+      "median": 1.6908342524032052,
+      "q1": 0.32535997879882367,
+      "q3": 4.328994448989738,
+      "iqr": 4.003634470190914,
+      "reason": null,
+      "sector": "Materials"
+     },
+     {
+      "n": 34,
+      "min": -12.32927447995941,
+      "max": 1173.0222222222221,
+      "median": 0.9371180483304198,
+      "q1": 0.20248458986946777,
+      "q3": 2.7020571014450003,
+      "iqr": 2.4995725115755327,
+      "reason": null,
+      "sector": "Real Estate"
+     },
+     {
+      "n": 49,
+      "min": -355.4703341013825,
+      "max": 4.30718954248366,
+      "median": -1.183452439078521,
+      "q1": -2.558162697745411,
+      "q3": -0.0949931688499558,
+      "iqr": 2.463169528895455,
+      "reason": null,
+      "sector": "Utilities"
+     }
+    ],
+    "n_sectors": 11,
+    "n_sectors_with_median": 11,
+    "frame_completeness": {
+     "issuers_in_frames": 6564,
+     "issuers_with_sector": 4083,
+     "issuers_in_this_metric": 1305,
+     "previous_year_issuers_in_frames": 6884,
+     "ratio_vs_previous_year": 0.9535,
+     "note": "Un cadre annuel se remplit pendant un an : l'exercice le plus recent est toujours incomplet, et les emetteurs manquants sont ceux qui deposent tard, pas un echantillon au hasard."
+    },
+    "limitations": {
+     "taxonomy": "us-gaap uniquement : `frames` ne contient pas `ifrs-full`",
+     "prices": "aucun cours dans `frames` : aucune metrique de valorisation",
+     "sector_source": "secteur lu dans `universe` par CIK -> ticker, pas dans la SEC"
+    }
+   },
+   "shares_change_pct": {
+    "metric": "shares_change_pct",
+    "definition": "variation du nombre d'actions d'un exercice Ã  l'autre, en %",
+    "year": 2025,
+    "taxonomy": "us-gaap",
+    "period_annual": "CY2025",
+    "period_instant": "CY2025Q4I",
+    "frames_requested": 13,
+    "sectors": [
+     {
+      "n": 874,
+      "min": -99.36678046317498,
+      "max": 58348953.0,
+      "median": 8.260617119338843,
+      "q1": 0.7188468287701291,
+      "q3": 53.167515365643354,
+      "iqr": 52.44866853687323,
+      "reason": null,
+      "sector": "Health Care"
+     },
+     {
+      "n": 527,
+      "min": -100.0,
+      "max": 375539600.0,
+      "median": 1.3549418120140788,
+      "q1": -1.0379432839040157,
+      "q3": 14.7547424965856,
+      "iqr": 15.792685780489615,
+      "reason": null,
+      "sector": "Information Technology"
+     },
+     {
+      "n": 64,
+      "min": -100.0,
+      "max": 2776.882766286871,
+      "median": 1.0855285316386813,
+      "q1": 0.17038623180963586,
+      "q3": 4.173105933645022,
+      "iqr": 4.002719701835386,
+      "reason": null,
+      "sector": "Utilities"
+     },
+     {
+      "n": 117,
+      "min": -99.77329308405909,
+      "max": 48197.096887452826,
+      "median": 1.0594947025264874,
+      "q1": 0.0,
+      "q3": 4.847200305151618,
+      "iqr": 4.847200305151618,
+      "reason": null,
+      "sector": "Communication Services"
+     },
+     {
+      "n": 159,
+      "min": -100.0,
+      "max": 57420.24320457797,
+      "median": 0.9690162637083395,
+      "q1": -0.11921369367189007,
+      "q3": 21.315401609180594,
+      "iqr": 21.434615302852485,
+      "reason": null,
+      "sector": "Materials"
+     },
+     {
+      "n": 142,
+      "min": -92.78860176216818,
+      "max": 11322.45353072701,
+      "median": 0.6853962879801223,
+      "q1": 0.0,
+      "q3": 5.1497149436169725,
+      "iqr": 5.1497149436169725,
+      "reason": null,
+      "sector": "Consumer Staples"
+     },
+     {
+      "n": 209,
+      "min": -94.20888927023897,
+      "max": 101955.62668393551,
+      "median": 0.3682427112155084,
+      "q1": -0.21766208786052377,
+      "q3": 5.058110539555189,
+      "iqr": 5.275772627415713,
+      "reason": null,
+      "sector": "Real Estate"
+     },
+     {
+      "n": 450,
+      "min": -99.46888457683808,
+      "max": 58409723.0,
+      "median": 0.2694422223966947,
+      "q1": -1.4685361657187634,
+      "q3": 4.176641224224592,
+      "iqr": 5.645177389943355,
+      "reason": null,
+      "sector": "Industrials"
+     },
+     {
+      "n": 125,
+      "min": -98.68854968010794,
+      "max": 311.4388312215558,
+      "median": 0.2240003263679236,
+      "q1": -1.5620129660737159,
+      "q3": 5.924115477768666,
+      "iqr": 7.486128443842382,
+      "reason": null,
+      "sector": "Energy"
+     },
+     {
+      "n": 589,
+      "min": -100.0,
+      "max": 424616.6105170646,
+      "median": 0.05330339437278582,
+      "q1": -1.8867924528301887,
+      "q3": 6.4506359781950335,
+      "iqr": 8.337428431025222,
+      "reason": null,
+      "sector": "Financials"
+     },
+     {
+      "n": 312,
+      "min": -99.00487477024497,
+      "max": 168000.0,
+      "median": 0.02774694783573807,
+      "q1": -2.961530664026517,
+      "q3": 2.4167360617761386,
+      "iqr": 5.378266725802655,
+      "reason": null,
+      "sector": "Consumer Discretionary"
+     }
+    ],
+    "n_sectors": 11,
+    "n_sectors_with_median": 11,
+    "frame_completeness": {
+     "issuers_in_frames": 6564,
+     "issuers_with_sector": 4083,
+     "issuers_in_this_metric": 3568,
+     "previous_year_issuers_in_frames": 6884,
+     "ratio_vs_previous_year": 0.9535,
+     "note": "Un cadre annuel se remplit pendant un an : l'exercice le plus recent est toujours incomplet, et les emetteurs manquants sont ceux qui deposent tard, pas un echantillon au hasard."
+    },
+    "limitations": {
+     "taxonomy": "us-gaap uniquement : `frames` ne contient pas `ifrs-full`",
+     "prices": "aucun cours dans `frames` : aucune metrique de valorisation",
+     "sector_source": "secteur lu dans `universe` par CIK -> ticker, pas dans la SEC"
+    }
+   }
+  }
+ }
+}

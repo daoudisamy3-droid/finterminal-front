@@ -1,0 +1,392 @@
+{
+ "source": "yahoo",
+ "source_kind": "unofficial_yahoo_internal_api",
+ "universe": "us_listings",
+ "disclaimer": "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans engagement de disponibilite : la forme peut changer sans preavis. Univers couvert : cotations AMERICAINES uniquement (verifie â€” 550 societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une ponderation servie ici est celle du marche actions US, pas du monde.",
+ "data": {
+  "key": "semiconductors",
+  "name": "Semiconductors",
+  "sector_key": "technology",
+  "sector_name": "Technology",
+  "yahoo_index_symbol": "^YH31130020",
+  "overview": {
+   "description": "Semiconductor companies that design, manufacture, and market integrated circuits, microprocessors, logic devices, chipsets, and memory chips for a wide variety of users. Includes companies that design, manufacture, and market general-application integrated circuits and memory and memory-intensive products.",
+   "companies_count": 60,
+   "industries_count": null,
+   "employee_count": 1296358,
+   "market_cap_usd": 10569416441856.0,
+   "market_weight": 0.3740411
+  },
+  "top_companies": {
+   "companies": [
+    {
+     "symbol": "NVDA",
+     "name": "NVIDIA Corporation",
+     "weight_in_sector": 0.4341084,
+     "weight_in_market": 0.16237438345524
+    },
+    {
+     "symbol": "AVGO",
+     "name": "Broadcom Inc.",
+     "weight_in_sector": 0.13906893,
+     "weight_in_market": 0.052017495553023006
+    },
+    {
+     "symbol": "SKHY",
+     "name": "SK hynix Inc.",
+     "weight_in_sector": 0.10708387,
+     "weight_in_market": 0.040053768527057
+    },
+    {
+     "symbol": "MU",
+     "name": "Micron Technology, Inc.",
+     "weight_in_sector": 0.091707595,
+     "weight_in_market": 0.0343024097121545
+    },
+    {
+     "symbol": "AMD",
+     "name": "Advanced Micro Devices, Inc.",
+     "weight_in_sector": 0.07276349,
+     "weight_in_market": 0.027216535839439
+    },
+    {
+     "symbol": "INTC",
+     "name": "Intel Corporation",
+     "weight_in_sector": 0.046410374,
+     "weight_in_market": 0.0173593873423714
+    },
+    {
+     "symbol": "TXN",
+     "name": "Texas Instruments Incorporated",
+     "weight_in_sector": 0.019656846,
+     "weight_in_market": 0.0073524683003706
+    },
+    {
+     "symbol": "MRVL",
+     "name": "Marvell Technology, Inc.",
+     "weight_in_sector": 0.017448472,
+     "weight_in_market": 0.0065264456601992005
+    },
+    {
+     "symbol": "QCOM",
+     "name": "QUALCOMM Incorporated",
+     "weight_in_sector": 0.015528225,
+     "weight_in_market": 0.0058081943600475005
+    },
+    {
+     "symbol": "ADI",
+     "name": "Analog Devices, Inc.",
+     "weight_in_sector": 0.014669684,
+     "weight_in_market": 0.0054870647400124
+    },
+    {
+     "symbol": "MPWR",
+     "name": "Monolithic Power Systems, Inc.",
+     "weight_in_sector": 0.0048269513,
+     "weight_in_market": 0.00180547817389843
+    },
+    {
+     "symbol": "NXPI",
+     "name": "NXP Semiconductors N.V.",
+     "weight_in_sector": 0.004652267,
+     "weight_in_market": 0.0017401390661737001
+    },
+    {
+     "symbol": "ALAB",
+     "name": "Astera Labs, Inc.",
+     "weight_in_sector": 0.0042574434,
+     "weight_in_market": 0.00159245881252374
+    },
+    {
+     "symbol": "CBRS",
+     "name": "Cerebras Systems Inc.",
+     "weight_in_sector": 0.003871471,
+     "weight_in_market": 0.0014480892714581
+    },
+    {
+     "symbol": "MCHP",
+     "name": "Microchip Technology Incorporated",
+     "weight_in_sector": 0.0031941705,
+     "weight_in_market": 0.00119475104740755
+    },
+    {
+     "symbol": "CRDO",
+     "name": "Credo Technology Group Holding Ltd",
+     "weight_in_sector": 0.00266242,
+     "weight_in_market": 0.000995854505462
+    },
+    {
+     "symbol": "ON",
+     "name": "ON Semiconductor Corporation",
+     "weight_in_sector": 0.0021959923,
+     "weight_in_market": 0.00082139137548353
+    },
+    {
+     "symbol": "GFS",
+     "name": "GLOBALFOUNDRIES Inc.",
+     "weight_in_sector": 0.0021353273,
+     "weight_in_market": 0.00079870017215203
+    },
+    {
+     "symbol": "MTSI",
+     "name": "MACOM Technology Solutions Holdings, Inc.",
+     "weight_in_sector": 0.0017192637,
+     "weight_in_market": 0.00064307528553807
+    },
+    {
+     "symbol": "SITM",
+     "name": "SiTime Corporation",
+     "weight_in_sector": 0.0014854165,
+     "weight_in_market": 0.00055560682161815
+    },
+    {
+     "symbol": "SMTC",
+     "name": "Semtech Corporation",
+     "weight_in_sector": 0.00140104,
+     "weight_in_market": 0.000524046542744
+    },
+    {
+     "symbol": "LSCC",
+     "name": "Lattice Semiconductor Corporation",
+     "weight_in_sector": 0.0012820163,
+     "weight_in_market": 0.00047952678706993004
+    },
+    {
+     "symbol": "SWKS",
+     "name": "Skyworks Solutions, Inc.",
+     "weight_in_sector": 0.0010876129,
+     "weight_in_market": 0.00040681192549019005
+    },
+    {
+     "symbol": "QRVO",
+     "name": "Qorvo, Inc.",
+     "weight_in_sector": 0.00084428955,
+     "weight_in_market": 0.000315798992000505
+    },
+    {
+     "symbol": "RMBS",
+     "name": "Rambus Inc.",
+     "weight_in_sector": 0.0007644029,
+     "weight_in_market": 0.00028591810155919
+    },
+    {
+     "symbol": "MXL",
+     "name": "MaxLinear, Inc.",
+     "weight_in_sector": 0.00060298154,
+     "weight_in_market": 0.00022553987850129398
+    },
+    {
+     "symbol": "SLAB",
+     "name": "Silicon Laboratories Inc.",
+     "weight_in_sector": 0.0006018139,
+     "weight_in_market": 0.00022510313315129
+    },
+    {
+     "symbol": "ALGM",
+     "name": "Allegro MicroSystems, Inc.",
+     "weight_in_sector": 0.000514177,
+     "weight_in_market": 0.0001923233306747
+    },
+    {
+     "symbol": "CRUS",
+     "name": "Cirrus Logic, Inc.",
+     "weight_in_sector": 0.00048891205,
+     "weight_in_market": 0.000182873200985255
+    },
+    {
+     "symbol": "PI",
+     "name": "Impinj, Inc.",
+     "weight_in_sector": 0.00045659125,
+     "weight_in_market": 0.000170783893400375
+    },
+    {
+     "symbol": "VSH",
+     "name": "Vishay Intertechnology, Inc.",
+     "weight_in_sector": 0.0004040431,
+     "weight_in_market": 0.00015112872557141002
+    },
+    {
+     "symbol": "DIOD",
+     "name": "Diodes Incorporated",
+     "weight_in_sector": 0.00034169143,
+     "weight_in_market": 0.000127806638337773
+    },
+    {
+     "symbol": "SYNA",
+     "name": "Synaptics Incorporated",
+     "weight_in_sector": 0.00029798763,
+     "weight_in_market": 0.000111459620911593
+    },
+    {
+     "symbol": "NVTS",
+     "name": "Navitas Semiconductor Corporation",
+     "weight_in_sector": 0.00023739481,
+     "weight_in_market": 8.8795415866691e-05
+    },
+    {
+     "symbol": "POWI",
+     "name": "Power Integrations, Inc.",
+     "weight_in_sector": 0.00022678822,
+     "weight_in_market": 8.482811527584201e-05
+    },
+    {
+     "symbol": "LASR",
+     "name": "nLIGHT, Inc.",
+     "weight_in_sector": 0.00018572768,
+     "weight_in_market": 6.9469785727648e-05
+    },
+    {
+     "symbol": "SKYT",
+     "name": "SkyWater Technology Inc",
+     "weight_in_sector": 0.00013088869,
+     "weight_in_market": 4.8957749585159e-05
+    },
+    {
+     "symbol": "AMBQ",
+     "name": null,
+     "weight_in_sector": 0.00012573285,
+     "weight_in_market": 4.7029253520135e-05
+    },
+    {
+     "symbol": "WOLF",
+     "name": "Wolfspeed, Inc.",
+     "weight_in_sector": 0.00010841955,
+     "weight_in_market": 4.0553367743505e-05
+    },
+    {
+     "symbol": "POET",
+     "name": "POET Technologies Inc.",
+     "weight_in_sector": 0.00010714557,
+     "weight_in_market": 4.0076846862927e-05
+    },
+    {
+     "symbol": "AIP",
+     "name": "Arteris, Inc.",
+     "weight_in_sector": 8.8978624e-05,
+     "weight_in_market": 3.3281662397446405e-05
+    },
+    {
+     "symbol": "CEVA",
+     "name": "CEVA, Inc.",
+     "weight_in_sector": 6.843216e-05,
+     "weight_in_market": 2.5596440401775998e-05
+    },
+    {
+     "symbol": "AOSL",
+     "name": "Alpha and Omega Semiconductor Limited",
+     "weight_in_sector": 6.2514235e-05,
+     "weight_in_market": 2.33828932250585e-05
+    },
+    {
+     "symbol": "NVEC",
+     "name": "NVE Corporation",
+     "weight_in_sector": 3.9244078e-05,
+     "weight_in_market": 1.46788981036058e-05
+    },
+    {
+     "symbol": "MRAM",
+     "name": "Everspin Technologies, Inc.",
+     "weight_in_sector": 2.9972083e-05,
+     "weight_in_market": 1.12107908946113e-05
+    },
+    {
+     "symbol": "ALMU",
+     "name": "Aeluma, Inc.",
+     "weight_in_sector": 1.8890554e-05,
+     "weight_in_market": 7.0658435977694e-06
+    },
+    {
+     "symbol": "GSIT",
+     "name": "GSI Technology, Inc.",
+     "weight_in_sector": 1.6487857e-05,
+     "weight_in_market": 6.167136168922701e-06
+    },
+    {
+     "symbol": "QUIK",
+     "name": "QuickLogic Corporation",
+     "weight_in_sector": 1.584043e-05,
+     "weight_in_market": 5.924971861673e-06
+    },
+    {
+     "symbol": "PXLW",
+     "name": "Pixelworks, Inc.",
+     "weight_in_sector": 3.3909062e-06,
+     "weight_in_market": 1.26833828504482e-06
+    }
+   ],
+   "n": 49,
+   "weights_sum": 1.000000017,
+   "weight_basis": "share_of_sector_market_cap",
+   "weight_in_market_basis": "weight_in_sector x sector market_weight (calcule, non publie)"
+  },
+  "top_performing_companies": [
+   {
+    "symbol": "MXL",
+    "name": "MaxLinear, Inc.",
+    "ytd_return_ratio": 3.6455,
+    "last_price": 80.9706,
+    "analyst_target_price": 94.5454
+   },
+   {
+    "symbol": "MU",
+    "name": "Micron Technology, Inc.",
+    "ytd_return_ratio": 2.4714,
+    "last_price": 990.785,
+    "analyst_target_price": 1513.11
+   },
+   {
+    "symbol": "INTC",
+    "name": "Intel Corporation",
+    "ytd_return_ratio": 1.9034,
+    "last_price": 107.135,
+    "analyst_target_price": 116.372
+   },
+   {
+    "symbol": "MRVL",
+    "name": "Marvell Technology, Inc.",
+    "ytd_return_ratio": 1.7879,
+    "last_price": 236.915,
+    "analyst_target_price": 289.041
+   },
+   {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices, Inc.",
+    "ytd_return_ratio": 1.5391,
+    "last_price": 543.78,
+    "analyst_target_price": 616.508
+   }
+  ],
+  "top_growth_companies": [
+   {
+    "symbol": "MU",
+    "name": "Micron Technology, Inc.",
+    "ytd_return_ratio": 2.4714,
+    "growth_estimate_ratio": 5.846153846153847
+   },
+   {
+    "symbol": "SMTC",
+    "name": "Semtech Corporation",
+    "ytd_return_ratio": 1.486,
+    "growth_estimate_ratio": 3.857142857142857
+   },
+   {
+    "symbol": "SITM",
+    "name": "SiTime Corporation",
+    "ytd_return_ratio": 0.7132,
+    "growth_estimate_ratio": 3.833333333333333
+   },
+   {
+    "symbol": "CRDO",
+    "name": "Credo Technology Group Holding Ltd",
+    "ytd_return_ratio": 0.2005,
+    "growth_estimate_ratio": 3.0000000000000004
+   },
+   {
+    "symbol": "CEVA",
+    "name": "CEVA, Inc.",
+    "ytd_return_ratio": 0.3783,
+    "growth_estimate_ratio": 2.6
+   }
+  ]
+ }
+}
