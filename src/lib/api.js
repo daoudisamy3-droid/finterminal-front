@@ -254,6 +254,96 @@ export async function fetchScreenerOptions() {
   return data;
 }
 
+// --- Découverte -------------------------------------------------------------
+//
+// Six routes neuves, et AUCUNE interception d'erreur ici — délibérément.
+// `fetchTickerData` traduit un 404 `out_of_coverage` en valeur parce que le
+// back en produit un ; ces routes-ci n'en produisent aucun. Elles rendent
+// TOUJOURS 200 : une source muette sort en `source: "none"` avec un
+// `unavailable_reason` machine-lisible, parce qu'un 503 pousserait React Query
+// à retenter trois fois une API interne déjà en train de refuser. Les seuls
+// codes non-200 sont des 422 émis AVANT tout appel sortant, sur une clé ou une
+// borne invalide — une faute de frappe ne doit pas se lire « source
+// indisponible ».
+//
+// Envelopper ces fetchers « par symétrie » inventerait donc un cas que le back
+// ne produit pas. C'est `envelope()` dans `utils/marketDiscovery.js` qui lit
+// le statut, et les composants branchent dessus avant de toucher à `data`.
+
+export async function fetchInsiderClusterBuys(params = {}) {
+  const { data } = await apiClient.get('/api/v1/screener/insider-cluster-buys', {
+    params,
+  });
+  return data;
+}
+
+export async function fetchSectors() {
+  const { data } = await apiClient.get('/api/v1/markets/sectors');
+  return data;
+}
+
+export async function fetchSector(key) {
+  const { data } = await apiClient.get(`/api/v1/markets/sectors/${key}`);
+  return data;
+}
+
+export async function fetchIndustry(key) {
+  const { data } = await apiClient.get(`/api/v1/markets/industries/${key}`);
+  return data;
+}
+
+/**
+ * Quatre séries mensuelles depuis 1871 — 551 Ko et 4,3 s à froid, mesurés.
+ *
+ * `start_year` est donc un paramètre de PAGE, pas une commodité : la courbe
+ * affichée n'a pas besoin des 1 868 points pour être lisible, et le back
+ * calcule de toute façon sa distribution et son percentile sur l'histoire
+ * COMPLÈTE avant de couper à la sortie. Réduire la fenêtre ne déplace donc
+ * aucun percentile — c'est ce qui rend la coupe sans conséquence.
+ */
+export async function fetchMarketValuationHistory({ startYear = null } = {}) {
+  const params = {};
+  if (startYear) params.start_year = startYear;
+  const { data } = await apiClient.get('/api/v1/markets/valuation-history', { params });
+  return data;
+}
+
+/**
+ * Recherche par NOM, chez la source qui connaît les cotations hors univers.
+ *
+ * `/screener?q=` lit `universe`, qui est un inventaire et non une autorité
+ * d'existence : `AIXA` en est absent alors qu'AIXTRON cote bel et bien. Cette
+ * route trouve `AIXA.DE` au premier rang. Les deux voies coexistent — celle-ci
+ * pour découvrir une société, `/screener?q=` pour retrouver une ligne dont on
+ * sait déjà qu'elle est dans l'univers.
+ */
+export async function fetchSymbolSearch(q, { limit = 10, includeLookup = false } = {}) {
+  const term = (q ?? '').trim();
+  if (!term) return null;
+  const { data } = await apiClient.get('/api/v1/search', {
+    params: { q: term, limit, include_lookup: includeLookup },
+  });
+  return data;
+}
+
+/**
+ * LA ROUTE LA PLUS CHÈRE À FROID du chantier : jusqu'à douze cadres SEC pour
+ * l'année demandée ET la précédente. Mesurée à 7,8 s le 2026-09-18.
+ *
+ * Le back les cache 7 jours et les partage avec `/relative-valuation`, mais le
+ * premier appelant après expiration paie tout. D'où le chargement au
+ * défilement côté écran et une seule requête à la fois : `metric` n'entre pas
+ * dans la requête, on charge les trois indicateurs d'un coup et on choisit
+ * côté client — un sélecteur qui rappellerait la route paierait trois fois le
+ * même cadre.
+ */
+export async function fetchSectorFundamentals({ year = null } = {}) {
+  const params = {};
+  if (year) params.year = year;
+  const { data } = await apiClient.get('/api/v1/markets/sector-fundamentals', { params });
+  return data;
+}
+
 // L'univers ne couvre pas tous les tickers. Un 404 `data_unavailable` fait
 // partie du contrat de l'endpoint : c'est une donnée absente, pas une panne.
 // On la traduit en valeur pour que le composant rende <DataUnavailable/> au
