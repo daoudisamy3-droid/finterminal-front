@@ -1,0 +1,197 @@
+{
+ "source": "yahoo",
+ "source_kind": "unofficial_yahoo_internal_api",
+ "disclaimer": "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans engagement de disponibilite : la forme peut changer sans preavis. Univers couvert : cotations AMERICAINES uniquement (verifie â€” 550 societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une ponderation servie ici est celle du marche actions US, pas du monde.",
+ "isin_policy": "Aucun ISIN n'est servi : `yfinance.Ticker.isin` scrape businessinsider.com et rend un ISIN d'une AUTRE societe hors US (mesure : ASML.AS -> ISIN argentin, MC.PA -> ISIN canadien), qui passe pourtant la validation par cle de controle.",
+ "data": {
+  "query": "AIXTRON",
+  "by_name": {
+   "matches": [
+    {
+     "name": "AIXTRON SE",
+     "sector": "Technology",
+     "industry": "Semiconductor Equipment & Materials",
+     "quote_type": "EQUITY",
+     "listings": [
+      {
+       "symbol": "AIXA.DE",
+       "name": "AIXTRON SE",
+       "exchange_code": "XTER",
+       "exchange": "XTER",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "AIXXF",
+       "name": "AIXTRON SE",
+       "exchange_code": "OTCM",
+       "exchange": "OTCM",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "AIIXY",
+       "name": "AIXTRON SE",
+       "exchange_code": "OTCM",
+       "exchange": "OTCM",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "1AIXA.MI",
+       "name": "AIXTRON SE",
+       "exchange_code": "MIL",
+       "exchange": "Milan",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "0NP9.IL",
+       "name": "AIXTRON SE",
+       "exchange_code": "LTS",
+       "exchange": "LTS",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "AIX2.SG",
+       "name": "Aixtron SE",
+       "exchange_code": "STU",
+       "exchange": "Stuttgart",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "AIXA.F",
+       "name": "AIXTRON SE",
+       "exchange_code": "FRA",
+       "exchange": "Frankfurt",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      }
+     ]
+    }
+   ],
+   "n_matches": 1,
+   "n_listings": 7,
+   "grouping": "name_sector_industry_heuristic"
+  },
+  "by_symbol": [
+   {
+    "symbol": "AIXA.DE",
+    "name": "AIXTRON SE                    N",
+    "exchange_code": "GER",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXXF",
+    "name": "Aixtron SE",
+    "exchange_code": "PNK",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIIXY",
+    "name": "Aixtron SE",
+    "exchange_code": "PNK",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXA.F",
+    "name": "AIXTRON SE                    N",
+    "exchange_code": "FRA",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXA.DU",
+    "name": "AIXTRON SE                    N",
+    "exchange_code": "DUS",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXAD.XD",
+    "name": "AIXTRON SE",
+    "exchange_code": "DXE",
+    "quote_type": "equity",
+    "sector_name": null,
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXA.SW",
+    "name": "AIXTRON SE",
+    "exchange_code": "EBS",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXT.VI",
+    "name": "AIXTRON SE",
+    "exchange_code": "VIE",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXA.MU",
+    "name": "AIXTRON SE                    N",
+    "exchange_code": "MUN",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "AIXA.HM",
+    "name": "AIXTRON SE                    N",
+    "exchange_code": "HAM",
+    "quote_type": "equity",
+    "sector_name": "Technology",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   }
+  ],
+  "n_by_symbol": 10
+ }
+}

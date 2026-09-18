@@ -11,7 +11,7 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **fifteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **sixteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -87,7 +87,7 @@ Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout rout
 
 Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `Monde`) each repeat the shell manually — `<div className="min-h-screen bg-bg text-text-primary flex"><Sidebar/><div className="flex-1 flex flex-col min-w-0"><TopBar/><main .../></div></div>`. There is no shared layout component; match the existing markup when adding a page, and register it in `NAV_ITEMS` in `Sidebar.jsx`.
 
-`MarketsPage` uses local `useState` sub-tabs (not routes) for indices/forex/commodities. `Monde` is just an iframe onto an external WorldMonitor app, configured in `src/config/worldMonitor.js`.
+`MarketsPage` uses local `useState` sub-tabs (not routes) for indices/**sectors**/**valuation**/forex/commodities/ipo — six now, the two middle ones from the discovery work. `ScreenerPage` has the same pattern with two views (`filters`, `insiders`). `Monde` is just an iframe onto an external WorldMonitor app, configured in `src/config/worldMonitor.js`.
 
 ## Conventions
 
@@ -283,6 +283,103 @@ Pure logic in `utils/filingAlerts.js`, labels in `components/filings/alertLabels
   itself and does not lift at all. They render as two entries with two `kind`s.
 - **An empty window is content, not missing data**, and it says so with the
   back's `disclaimer` verbatim.
+
+### Discovery — the screener stops describing the portfolio and starts searching
+
+Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`
+(`docs/screener-discovery.md`, `docs/sectors-discovery.md`). Pure logic in
+`utils/discovery.js` (screener + insider clusters) and `utils/marketDiscovery.js`
+(sectors, market valuation, symbol search, SEC frame distributions); label
+tables in `components/screener/discoveryLabels.js`; verified by
+`npm run check:discovery` (260 assertions on payloads frozen on 2026-09-18).
+
+Seven surfaces: the Screener's **discovery filter panel**, its **insider
+cluster-buys view**, **Marchés › Secteurs** (list → sector → industry, plus the
+SEC frame distributions), **Marchés › Valorisation**, and the **top-bar name
+search**.
+
+- **The screen input unit is not the API unit, and the gap fails silently.**
+  `max_debt_to_market_cap` is a quotient — `0.3` means 30 % — so sending `30`
+  is a valid request that filters *nothing* and reads as an unfiltered total.
+  Capitalisation likewise types in **billions**. `SCREEN_TO_PARAM` +
+  `toParamValue` apply the factor at send time, and the check pins all four.
+  An empty field sends **no parameter**: `min_market_cap=0` is an *active*
+  filter that would drop the 3 081 issuers with no computable market cap.
+- **A discovery filter restricts TWICE** — by its criterion and by its
+  coverage — and the panel says so, naming every active filter's issuer count
+  from `/screener/options` (market cap 3 904, Piotroski 4 898, debt/cap 2 184,
+  **ROIC 890**) and which one binds. No denominator: `total` is the count
+  *after* filtering and the base universe size is not served, so an absolute
+  count is exact where a ratio would be invented.
+- **The textual capitalisation category stays, next to the amount.** It covers
+  rows the amount never will (no XBRL filing, no share count). They sit side by
+  side with one sentence on the difference; 81 % only of "Mid Cap" rows with a
+  known amount are really between 2 and 10 Md$.
+- **Sort keys are checked against the served `/options` metric keys**, which
+  the back builds from its two sort dictionaries. An unknown key is a 422:
+  `sort=symbol` and `sort=market_cap` do not exist, `sort=market_cap_usd` does.
+- **Six snapshot dates, never merged.** The two old ones (universe, XBRL
+  ratios) plus one per discovery ingestion step. Merging them would make a
+  quarter-old insider set look as fresh as today's close — measured 31 days
+  apart on 2026-09-18.
+- **The insider window is the first thing on screen**, because the SEC set runs
+  a quarter behind (`2026q1`, 2026-01-02 → 2026-03-31 on 2026-09-18).
+  "Recently" means that window, and not saying so would be wrong by five
+  months. The back's `notice` is rendered verbatim; no verdict word, no
+  directional colour. **`market_cap_status` is declared by that route's model
+  but absent from its `select`** — always null, so it is not rendered there,
+  and the check pins the reason.
+- **More distinct insiders than transactions is a verifiable contradiction
+  between two served fields**, the only kind this repo flags — 9 of the 10
+  leading rows, LYEL at 14 buyers for 2 transactions. It marks a *collective
+  filing*, typically a recently-IPO'd issuer where the "buy" is one leg of a
+  placement. Named on the row and counted in a notice; **never turned into a
+  filter**. SSP (20 buyers, 45 transactions) is the counter-example that proves
+  the flag discriminates.
+- **Three sector warnings are rendered, not summarised**: the universe is **US
+  listings** (32,45 % for technology is the US market's weight, not the
+  world's); the three homonymous "weights" have different denominators, so
+  `weights_sum` is shown as an integrity control — `complete` when it must be 1
+  and is, `partial_by_design` for the 50 top companies of an 861-company sector
+  (76,02 % measured on Industrials, and completing it mentally would overstate
+  concentration); and the source is an **unofficial internal API**,
+  `source_kind` being a served field.
+- **`ytd_return_ratio` and `growth_estimate_ratio` are RATIOS.** Micron serves
+  `5.846` = **+584,6 %**. `formatRatioAsPercent` is the single conversion site.
+  The analyst target is relayed beside the last price and never turned into a
+  "potential", which would be a verdict manufactured here.
+- **Market valuation: one chart per series, estimates on their own line.** The
+  CAPE tops at 44,19 and the dividend yield near 14 %, so a shared axis would
+  flatten the second. An `is_estimate` point leaves `value` and enters
+  `estimate` — invisible otherwise. `n_full_series` and `n_served` stay apart:
+  the percentile is computed on the **full** history and cut on the way out, so
+  narrowing the window (551 → 273 → 132 Ko measured) moves no percentile. A
+  percentile is a coordinate; the judgement word is absent and the check greps
+  for it.
+- **Name search replaces the universe autocomplete**, which returned nothing
+  for AIXTRON. Results are **grouped by company with `is_us_listing` per row**,
+  because 7 of 20 measured queries put the US ADR first (`RIO` before `RIO.L`,
+  `SAN` before `SAN.MC`) — the user picks the venue by *seeing* the options.
+  The grouping is a named heuristic (no issuer id in the source); Santander's
+  three entities stay separate. **No ISIN is displayed because none is served**
+  — the only available source returns another company's ISIN, which passes its
+  own checksum. Do not fill that hole from another source without measuring.
+- **`/markets/sector-fundamentals` is the most expensive route cold** (up to
+  twelve SEC frames, 7,8 s measured), so it sits behind `LazySection` and the
+  metric selector does **not** re-call it: the three metrics arrive in one
+  payload. `retry: 0`, because a retry would pay the SEC rate budget twice for
+  the same question. Its four served limitations are rendered, including that a
+  *running* fiscal year is not comparable to a closed one (95,4 % of the
+  previous year's issuer count).
+- **SIC division labels come from the front table, deliberately.**
+  `/screener/options` serves them **double-encoded** in production
+  (« Agriculture, sylviculture et pÃªche »); the letter and the count are read
+  from the back, the label from `SIC_DIVISIONS`, and the check pins both sides
+  of the discrepancy so nobody "simplifies" the table away.
+- Measured on first paint: **Screener 2 requests** (`/screener`,
+  `/screener/options`), insider view **+1**, **Marchés 2** (unchanged),
+  Secteurs **+1** with the SEC frames firing only on scroll, Valorisation
+  **+1**, and the search box costs **0** until the second keystroke.
 
 ### Macro page — fourteen sections, and the network drew the layout
 

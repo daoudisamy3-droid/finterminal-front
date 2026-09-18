@@ -21,6 +21,7 @@
     "check:macro-extended": "node scripts/check-macro-extended.mjs",
     "check:energy": "node scripts/check-energy.mjs",
     "check:valuation": "node scripts/check-valuation.mjs",
+    "check:discovery": "node scripts/check-discovery.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {

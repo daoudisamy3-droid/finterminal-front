@@ -1,0 +1,177 @@
+{
+ "source": "yahoo",
+ "source_kind": "unofficial_yahoo_internal_api",
+ "disclaimer": "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans engagement de disponibilite : la forme peut changer sans preavis. Univers couvert : cotations AMERICAINES uniquement (verifie â€” 550 societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une ponderation servie ici est celle du marche actions US, pas du monde.",
+ "isin_policy": "Aucun ISIN n'est servi : `yfinance.Ticker.isin` scrape businessinsider.com et rend un ISIN d'une AUTRE societe hors US (mesure : ASML.AS -> ISIN argentin, MC.PA -> ISIN canadien), qui passe pourtant la validation par cle de controle.",
+ "data": {
+  "query": "Rio Tinto",
+  "by_name": {
+   "matches": [
+    {
+     "name": "Rio Tinto Group",
+     "sector": "Basic Materials",
+     "industry": "Other Industrial Metals & Mining",
+     "quote_type": "EQUITY",
+     "listings": [
+      {
+       "symbol": "RIO",
+       "name": "Rio Tinto Group",
+       "exchange_code": "NYQ",
+       "exchange": "NYSE",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "RIO.L",
+       "name": "Rio Tinto Group",
+       "exchange_code": "LSE",
+       "exchange": "London",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "RIO.AX",
+       "name": "Rio Tinto Group",
+       "exchange_code": "ASX",
+       "exchange": "Australian",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "RTNTF",
+       "name": "Rio Tinto Group",
+       "exchange_code": "PNK",
+       "exchange": "OTC Markets",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "RIO1.DE",
+       "name": "Rio Tinto Group",
+       "exchange_code": "GER",
+       "exchange": "XETRA",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      }
+     ]
+    }
+   ],
+   "n_matches": 1,
+   "n_listings": 5,
+   "grouping": "name_sector_industry_heuristic"
+  },
+  "by_symbol": [
+   {
+    "symbol": "RIO",
+    "name": "Rio Tinto Plc",
+    "exchange_code": "NYQ",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RIO.L",
+    "name": "RIO TINTO PLC ORD 10P",
+    "exchange_code": "LSE",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RIO.AX",
+    "name": "RIO TINTO FPO [RIO]",
+    "exchange_code": "ASX",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RTNTF",
+    "name": "Rio Tinto Ltd.",
+    "exchange_code": "PNK",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RIO1.DE",
+    "name": "RIO TINTO PLC                 R",
+    "exchange_code": "GER",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RTPPF",
+    "name": "Rio Tinto plc",
+    "exchange_code": "PNK",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RIO1.F",
+    "name": "RIO TINTO PLC                 R",
+    "exchange_code": "FRA",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "0ZR8.Z",
+    "name": "iSTX.Single Stock on Rio TintoI",
+    "exchange_code": "ZRH",
+    "quote_type": "index",
+    "sector_name": null,
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RIO.XA",
+    "name": "RIO TINTO FPO [RIO]",
+    "exchange_code": "CXA",
+    "quote_type": "equity",
+    "sector_name": null,
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "RIO1.MU",
+    "name": "RIO TINTO PLC                 R",
+    "exchange_code": "MUN",
+    "quote_type": "equity",
+    "sector_name": "Basic Materials",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   }
+  ],
+  "n_by_symbol": 10
+ }
+}

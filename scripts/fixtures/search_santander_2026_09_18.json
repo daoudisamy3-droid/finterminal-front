@@ -1,0 +1,193 @@
+{
+ "source": "yahoo",
+ "source_kind": "unofficial_yahoo_internal_api",
+ "disclaimer": "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans engagement de disponibilite : la forme peut changer sans preavis. Univers couvert : cotations AMERICAINES uniquement (verifie â€” 550 societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une ponderation servie ici est celle du marche actions US, pas du monde.",
+ "isin_policy": "Aucun ISIN n'est servi : `yfinance.Ticker.isin` scrape businessinsider.com et rend un ISIN d'une AUTRE societe hors US (mesure : ASML.AS -> ISIN argentin, MC.PA -> ISIN canadien), qui passe pourtant la validation par cle de controle.",
+ "data": {
+  "query": "Santander",
+  "by_name": {
+   "matches": [
+    {
+     "name": "Banco Santander, S.A.",
+     "sector": "Financial Services",
+     "industry": "Banksâ€”Diversified",
+     "quote_type": "EQUITY",
+     "listings": [
+      {
+       "symbol": "SAN",
+       "name": "Banco Santander, S.A.",
+       "exchange_code": "NYQ",
+       "exchange": "NYSE",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "SAN.MC",
+       "name": "Banco Santander, S.A.",
+       "exchange_code": "MCE",
+       "exchange": "Madrid Stock Exchange CATS",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      },
+      {
+       "symbol": "BNC.L",
+       "name": "Banco Santander, S.A.",
+       "exchange_code": "LSE",
+       "exchange": "London",
+       "quote_type": "EQUITY",
+       "is_us_listing": false,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      }
+     ]
+    },
+    {
+     "name": "Banco Santander (Brasil) S.A.",
+     "sector": "Financial Services",
+     "industry": "Banksâ€”Regional",
+     "quote_type": "EQUITY",
+     "listings": [
+      {
+       "symbol": "BSBR",
+       "name": "Banco Santander (Brasil) S.A.",
+       "exchange_code": "NYQ",
+       "exchange": "NYSE",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      }
+     ]
+    },
+    {
+     "name": "Banco Santander-Chile",
+     "sector": "Financial Services",
+     "industry": "Banksâ€”Regional",
+     "quote_type": "EQUITY",
+     "listings": [
+      {
+       "symbol": "BSAC",
+       "name": "Banco Santander-Chile",
+       "exchange_code": "NYQ",
+       "exchange": "NYSE",
+       "quote_type": "EQUITY",
+       "is_us_listing": true,
+       "isin": null,
+       "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+      }
+     ]
+    }
+   ],
+   "n_matches": 3,
+   "n_listings": 5,
+   "grouping": "name_sector_industry_heuristic"
+  },
+  "by_symbol": [
+   {
+    "symbol": "SAN",
+    "name": "Banco Santander, S.A. Sponsored",
+    "exchange_code": "NYQ",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "SAN.MC",
+    "name": "BANCO SANTANDER S.A.",
+    "exchange_code": "MCE",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "BSBR",
+    "name": "Banco Santander Brasil SA",
+    "exchange_code": "NYQ",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "BNC.L",
+    "name": "BANCO SANTANDER S.A. ORD EUR0.5",
+    "exchange_code": "LSE",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "BSAC",
+    "name": "Banco Santander - Chile",
+    "exchange_code": "NYQ",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "BSANTANDER.SN",
+    "name": "BANCO SANTANDER-CHILE",
+    "exchange_code": "SGO",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "SNUS-PI",
+    "name": "Santander Holdings USA, Inc. De",
+    "exchange_code": "NYQ",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "SANB11.SA",
+    "name": "SANTANDER BRUNT",
+    "exchange_code": "SAO",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "SANB.L",
+    "name": "SANTANDER UK PLC 8 5/8% NON-CUM",
+    "exchange_code": "LSE",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": false,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   },
+   {
+    "symbol": "SNUS-PH",
+    "name": "Santander Holdings USA, Inc. De",
+    "exchange_code": "NYQ",
+    "quote_type": "equity",
+    "sector_name": "Financial Services",
+    "is_us_listing": true,
+    "isin": null,
+    "isin_unavailable_reason": "yfinance_isin_is_unreliable"
+   }
+  ],
+  "n_by_symbol": 10
+ }
+}

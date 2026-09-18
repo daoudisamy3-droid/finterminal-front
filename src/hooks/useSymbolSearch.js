@@ -38,7 +38,7 @@ export const SEARCH_MIN_LENGTH = 2;
  * chaque frappe programmerait sa propre mise à jour et les sept partiraient
  * quand même, décalées de 300 ms.
  */
-function useDebounced(value, delay) {
+export function useDebounced(value, delay) {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(value), delay);
