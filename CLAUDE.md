@@ -273,8 +273,10 @@ payloads frozen 2026-09-19 for ASML.AS, AIXA.DE, RIO.L, 7203.T, NPN.JO, TSCO.L,
 Backed by the back's `feat/reverse-dcf-and-wacc` and `feat/relative-valuation`
 (`docs/reverse-dcf-wacc.md`, `docs/relative-valuation.md`). Pure logic in
 `utils/valuation.js`, label table in `components/valuation/labels.js`, verified
-by `npm run check:valuation` (286 assertions on production payloads frozen on
-2026-09-18 for AAPL, MO, HD, RIO, JPM, QMCO and AIXA.DE).
+by `npm run check:valuation` (287 assertions on production payloads frozen on
+2026-09-18 for AAPL, MO, HD, RIO, JPM, QMCO and AIXA.DE — the fixture is
+deliberately dated BEFORE back #123, so its 287 assertions pin how that older
+payload shape reads; peer selection is covered separately by `check:peers`).
 
 - **`status` before `value`, with a SIXTH status.** The four `/quality` ones
   plus **`assumption`**, reserved for values that are POSED — the equity risk
