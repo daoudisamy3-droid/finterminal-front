@@ -248,12 +248,30 @@ export function ValuationBandsBlock({ view }) {
 }
 
 /**
- * Les pairs. `peers_used` SE LIT AVANT la prime ou la décote : la sélection
- * des pairs est une découverte par industrie et par pays, JAMAIS une sélection
- * par taille. Mesuré sur AAPL le 2026-09-18, aucun pair de sa taille n'existe
- * dans son industrie et la liste retombe sur des micro-capitalisations
- * (AMOT, ATER, BCHT, BKSY…), d'où un P/B servi à +3 816 %. Le chiffre n'est pas
- * faux ; il est illisible sans savoir sur quoi il porte.
+ * Les pairs — et la RÈGLE de sélection, qui se lit AVANT tout le reste.
+ *
+ * TROIS niveaux, dans cet ordre à l'écran comme dans le payload :
+ * `selection` (la règle et ce qu'elle a écarté), puis `peers_used` par multiple,
+ * puis l'écart à la médiane. Les confondre est la faute que la PR back #123 a
+ * rendue évitable.
+ *
+ * Avant elle, la liste était une découverte par industrie et par pays sans égard
+ * à la taille : sur AAPL elle retombait sur des micro-capitalisations (AMOT,
+ * ATER, BCHT, BKSY…) et servait un P/B à +3 816 %, réel et illisible. Elle est
+ * maintenant bornée à un ordre de grandeur, et le prix de cette borne est une
+ * liste VIDE sur 3,5 % des émetteurs.
+ *
+ * Mesuré en production le 2026-09-19 :
+ *
+ *   AAPL   0 pair servi, 0 dans la bande sur 109 candidats examinés, 40 écartés
+ *          faute de capitalisation connue ; le plus proche pèse 5,3 %. Les quatre
+ *          primes sont `null`, et ce bloc dit POURQUOI — un `null` muet est
+ *          exactement ce que ce dépôt combat.
+ *   KO     3 pairs, soit toute la bande. À ne pas présenter comme tronquée.
+ *   EOG    10 servis sur 28 dans la bande : celle-là est bien plafonnée.
+ *   RIO    capitalisation de l'émetteur inconnue, repli sur l'ordre historique,
+ *          NOMMÉ par le back. Ne jamais laisser croire à un classement par
+ *          taille : ce serait un classement inventé.
  */
 export function PeersBlock({ view }) {
   const p = view.peers;
@@ -274,15 +292,46 @@ export function PeersBlock({ view }) {
             se lit comme une prime ; négatif, comme une décote. C’est une soustraction, rien de plus.
           </p>
           <p>
-            La liste de pairs vient d’une découverte par industrie et par pays, et ne tient AUCUN
-            compte de la taille des sociétés. Lire la liste effectivement retenue avant l’écart : sur
-            un très grand émetteur, elle peut ne contenir que de petites capitalisations, et l’écart
-            porte alors sur des sociétés sans commune mesure.
+            La liste vient d’une découverte par industrie et par pays, puis les candidats sont classés
+            par proximité de capitalisation et bornés à un ordre de grandeur. Deux conséquences se
+            lisent dans le bloc du haut : une liste courte peut être la bande ENTIÈRE et non une liste
+            tronquée, et une liste vide signifie qu’aucun comparable n’est à un ordre de grandeur de
+            cet émetteur — un fait de marché, pas une donnée manquante.
+          </p>
+          <p>
+            Les candidats dont la capitalisation en montant est inconnue sont écartés et COMPTÉS. Un
+            comparable dont on ignore la taille n’est pas un comparable écarté à tort, mais le nombre
+            de ceux que la règle a mis de côté fait partie de la lecture.
+          </p>
+          <p>
+            Quand la capitalisation de l’émetteur lui-même n’est pas connue, aucun classement par
+            taille n’est possible : le serveur retombe sur l’ordre historique et le nomme. L’écran
+            reprend ce nom et retire la colonne de taille relative, plutôt que de laisser croire à un
+            classement qui n’a pas eu lieu.
           </p>
           <p>Un multiple dont moins de trois pairs sont calculables n’est pas servi.</p>
         </>
       }
     >
+      {/* LA RÈGLE D'ABORD. Aucune couleur directionnelle : une capitalisation
+          rapportée à une autre est une coordonnée, et une bande vide n'est ni
+          bonne ni mauvaise nouvelle. */}
+      {p.selection.shown && (
+        <div className="mb-3 rounded-btn border border-border bg-bg-hover px-3 py-2 space-y-1">
+          <p className="text-xs text-text-primary leading-relaxed">{p.selection.headline}</p>
+          {p.selection.criterionText && (
+            <p className="text-xxs text-text-tertiary leading-relaxed">
+              Règle appliquée : {p.selection.criterionText}.
+            </p>
+          )}
+          {p.selection.lines.map((line) => (
+            <p key={line} className="text-xxs text-text-tertiary leading-relaxed">
+              {line}
+            </p>
+          ))}
+        </div>
+      )}
+
       <div className="text-xxs text-text-tertiary mb-3">
         {p.requested.length} pair(s) interrogé(s), {p.comparable.length} comparable(s) :{' '}
         <span className="font-mono">{p.comparable.join(', ') || '—'}</span>

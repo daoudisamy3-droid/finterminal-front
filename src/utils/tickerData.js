@@ -4,6 +4,7 @@ import {
   provenanceView,
   refusalView,
 } from './nonUsCoverage.js';
+import { peerSizeView, peersSelectionView } from './peersSelection.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -972,6 +973,20 @@ export function extractAnalystGrades(response) {
   };
 }
 
+/**
+ * `/peers` — la liste, et la RÈGLE qui l'a produite.
+ *
+ * `data` reste une LISTE depuis la PR back #123 : le bloc `selection` vit au
+ * niveau de l'ENVELOPPE, à côté de `data`, et non dedans. Mesuré le 2026-09-19,
+ * l'enveloppe porte `data, family, reason, selection, snapshot_date,
+ * snapshot_date_source, source, symbol`. Ne pas aller chercher la sélection
+ * dans les lignes : elle n'y est pas.
+ *
+ * Trois champs de plus par ligne — `market_cap_usd`, `market_cap_ratio` et
+ * `market_cap_status`, servis `null` jusqu'ici faute de jointure — lus par le
+ * même module que `/relative-valuation` (`utils/peersSelection.js`), pour qu'une
+ * seule sélection ne soit pas racontée de deux façons.
+ */
 export function extractPeers(response) {
   if (!response) return null;
 
@@ -985,6 +1000,7 @@ export function extractPeers(response) {
       snapshotDate: null,
       snapshotDateSource: null,
       reason: null,
+      selection: peersSelectionView(null),
     };
   }
 
@@ -997,8 +1013,12 @@ export function extractPeers(response) {
       name: item.name ?? null,
       sector: item.sector ?? null,
       industry: item.industry ?? null,
+      // La catégorie TEXTUELLE de capitalisation (six mots) reste servie à côté
+      // du MONTANT : elle couvre des lignes que le montant ne couvre pas, et
+      // c'est pourquoi le back ne l'a pas retirée. Elle ne tranche plus l'ordre.
       marketCap: item.market_cap ?? null,
       mic: item.mic ?? null,
+      ...peerSizeView(item),
     })),
     source: response.source ?? null,
     snapshotDate: response.snapshot_date ?? null,
@@ -1006,6 +1026,9 @@ export function extractPeers(response) {
     // Renseigné par le back quand le symbole existe mais qu'aucun pair n'est
     // calculable (industrie ou pays absent du dataset).
     reason: response.reason ?? null,
+    // La règle appliquée, servie par l'enveloppe. `null` seulement quand aucun
+    // candidat n'a été examiné — le `reason` ci-dessus couvre déjà ce cas.
+    selection: peersSelectionView(response.selection),
   };
 }
 

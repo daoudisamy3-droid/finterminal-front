@@ -52,6 +52,7 @@
 import { formatLargeAmount } from './analysts.js';
 import { currencySymbol, formatCurrency, formatNumber, formatPercent } from './format.js';
 import { refusalView } from './nonUsCoverage.js';
+import { peersSelectionView } from './peersSelection.js';
 import {
   capexCoherenceLabel,
   currentDebtBasisLabel,
@@ -961,11 +962,23 @@ export function relativeValuationView(payload) {
       peerQ1Text: formatValuation(m?.peer_q1, 'multiple'),
       peerQ3: m?.peer_q3 ?? null,
       peerQ3Text: formatValuation(m?.peer_q3, 'multiple'),
-      // `peers_used` SE LIT AVANT la prime. Sur AAPL, `/peers` est une
-      // découverte par industrie et par pays, jamais une sélection par
-      // taille : la liste retombe sur des micro-capitalisations, d'où un P/B
-      // servi à +3 816 %. Le chiffre n'est pas faux, il est illisible sans
-      // savoir sur quoi il porte.
+      // `peers_used` SE LIT APRÈS la sélection et AVANT la prime — trois
+      // niveaux, et les confondre est exactement ce que la PR back #123 a
+      // rendu évitable :
+      //
+      //   `selection`   la RÈGLE (proximité de capitalisation bornée à un ordre
+      //                 de grandeur, ou repli nommé) et les effectifs qu'elle a
+      //                 écartés ;
+      //   `peers_used`  ceux dont CE multiple-ci est calculable ;
+      //   `premium_pct` l'écart à leur médiane.
+      //
+      // Jusqu'à la PR #123 la liste était une découverte par industrie et par
+      // pays, sans aucun égard à la taille : sur AAPL elle retombait sur des
+      // micro-capitalisations et servait un P/B à +3 816 %, chiffre réel et
+      // illisible. Elle est désormais bornée, et le prix en est une liste VIDE
+      // sur 3,5 % des émetteurs — mesuré le 2026-09-19 : AAPL sert 0 pair et
+      // des primes `null`. C'est `selection` qui dit pourquoi, et un `null` muet
+      // à la place serait le défaut que ce dépôt combat.
       peersUsed: m?.peers_used ?? [],
       peersUsedCount: (m?.peers_used ?? []).length,
       // Déjà un POURCENTAGE, signé : positif = prime, négatif = décote.
@@ -1013,6 +1026,11 @@ export function relativeValuationView(payload) {
       statusText: statusLabel(p?.status),
       requested: p?.peers_requested ?? [],
       comparable: p?.peers_comparable ?? [],
+      // Le MÊME bloc que celui de l'enveloppe de `/peers`, recopié par le back
+      // et jamais recalculé — donc lu par le MÊME module ici
+      // (`utils/peersSelection.js`). Deux lecteurs diraient deux choses d'une
+      // seule sélection sans qu'aucune vérification ne casse.
+      selection: peersSelectionView(p?.selection),
       multiples: peerMultiples,
       anyShown: peerMultiples.some((m) => m.shown),
     },

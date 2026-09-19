@@ -29,6 +29,15 @@
  *   AAPL  DCF complet, percentile 100 sur les quatre multiples, pairs qui
  *         retombent sur des micro-capitalisations, repli d'exercice du coût de
  *         la dette (2023 pour une référence 2025)
+ *
+ * ATTENTION — `relative_valuation_2026_09_18.json` est ANTÉRIEURE à la PR back
+ * #123, qui a remplacé l'ordre alphabétique des pairs par un classement en
+ * proximité de capitalisation borné à un ordre de grandeur. Les attendus de la
+ * section 8 décrivent donc l'état d'AVANT, et c'est ce qui leur donne leur
+ * valeur : ils verrouillent le fait que `relativeValuationView` lit ce payload
+ * sans broncher. La sélection servie AUJOURD'HUI est mesurée et vérifiée
+ * séparément par `scripts/check-peers-selection.mjs`, sur des payloads relevés
+ * le 2026-09-19.
  *   MO    dividende, P/B non défini sur fonds propres négatifs, décote sur les
  *         pairs, dette non publiée
  *   HD    LA grille qui contredit la valeur seule : 288,49 $ contre un cours de
@@ -641,11 +650,15 @@ check('AIXA.DE : hors couverture', aixaBands.state, 'unavailable');
 // 8. /relative-valuation
 // =============================================================================
 
-console.log('\n/relative-valuation — AAPL (les pairs ignorent la taille)');
+// Payload du 2026-09-18, donc AVANT la PR back #123 : à cette date les pairs
+// ignoraient la taille. Le régime servi aujourd'hui est vérifié par
+// `check-peers-selection.mjs` — ne pas « corriger » ces attendus, ils datent.
+console.log('\n/relative-valuation — AAPL (payload pré-#123 : les pairs ignoraient la taille)');
 const aaplRel = relativeValuationView(RELATIVE.AAPL);
 check('pairs : statut partiel', aaplRel.peers.statusText, 'partiel');
 check('10 pairs interrogés, 7 comparables', [aaplRel.peers.requested.length, aaplRel.peers.comparable.length], [10, 7]);
-// `peers_used` SE LIT AVANT LA PRIME : la sélection ignore la taille.
+// `peers_used` SE LIT AVANT LA PRIME. À cette date la sélection ignorait la
+// taille ; depuis la PR #123 elle la borne, et AAPL ne sert plus aucun pair.
 check('P/B : 7 pairs retenus, tous de très petite taille', aaplRel.peers.multiples.find((m) => m.key === 'pb').peersUsed, [
   'APH',
   'ARW',
