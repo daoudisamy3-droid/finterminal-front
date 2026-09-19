@@ -157,11 +157,30 @@ export function minorUnitName(code) {
 // bornes FINANCIÈRES non, et sans le dire un zéro se lisait comme un verdict.
 export const SCREENER_UNIVERSES = {
   sec_xbrl_filers_us: 'déposants XBRL à la SEC (émetteurs américains)',
+  cvm_dfp_filers_br: 'déposants DFP à la CVM (émetteurs brésiliens)',
 };
 
-export function screenerUniverseLabel(code) {
-  if (!code) return null;
-  return SCREENER_UNIVERSES[code] ?? null;
+/**
+ * Le libellé de l'univers réellement couvert par les bornes financières.
+ *
+ * **On lit la LISTE `universes`, pas le code composé.** Le back sert les deux :
+ * `universe` vaut `sec_xbrl_filers_us_and_cvm_dfp_filers_br` et `universes` vaut
+ * `['sec_xbrl_filers_us', 'cvm_dfp_filers_br']`. Épingler le code composé
+ * obligerait à ajouter une clé à CHAQUE source ajoutée, et le nombre de
+ * combinaisons croît plus vite que le nombre de sources : au troisième pays,
+ * l'écran réafficherait un code brut. La liste, elle, se compose toute seule.
+ *
+ * Un code inconnu n'est pas masqué : il est rendu tel quel. Un code machine est
+ * moins lisible qu'une phrase, mais il n'est pas FAUX — c'est la règle
+ * `ECB_MAIN_RATE` du dépôt, où une donnée juste sous une étiquette brute vaut
+ * mieux qu'une étiquette confortable sur la mauvaise donnée.
+ */
+export function screenerUniverseLabel(code, codes = null) {
+  const list = Array.isArray(codes) && codes.length > 0 ? codes : code ? [code] : [];
+  if (list.length === 0) return null;
+  const parts = list.map((c) => SCREENER_UNIVERSES[c] ?? c);
+  if (parts.length === 1) return parts[0];
+  return `${parts.slice(0, -1).join(', ')} et ${parts[parts.length - 1]}`;
 }
 
 // --- Mots interdits ---------------------------------------------------------------
