@@ -11,7 +11,7 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **seventeen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **eighteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -315,9 +315,60 @@ by `npm run check:valuation` (286 assertions on production payloads frozen on
   the way out. `coverageLine` keeps the two counters apart for the same reason —
   measured on HD, `years=10` serves 10 fiscal years next to 18 with a
   computable shareholder yield.
-- **`peers_used` reads before the premium.** `/peers` is a discovery by industry
-  and country, never a selection by size: on AAPL it falls back on
-  micro-capitalisations and serves a P/B premium of +3 816 %.
+- **`selection` reads before `peers_used`, which reads before the premium.**
+  Three levels, and back PR #123 is what makes confusing them avoidable: the
+  RULE, then the peers computable for that multiple, then the gap to their
+  median. `/peers` now ranks candidates by capitalisation proximity and bounds
+  them to one order of magnitude (`band_factor` 10) instead of serving them
+  alphabetically, so the list is no longer size-blind — and the price of the
+  bound is an **empty list on 3,5 % of issuers** (AAPL, AMZN, TSLA, LIN, CP).
+  Before it, AAPL fell back on micro-capitalisations and served a P/B premium of
+  **+3 816 %**: real, and unreadable. Pure logic in `utils/peersSelection.js`,
+  label table in `components/peers/labels.js`, verified by `npm run check:peers`
+  (150 assertions on payloads frozen on 2026-09-19 for AAPL, KO, EOG, RIO,
+  AIXA.DE and TSCO.L).
+- **`selection` sits on the ENVELOPE of `/peers`, not inside `data`** — `data`
+  stays a LIST, and measuring the payload is how that was established rather
+  than assumed. `/relative-valuation` carries the same block, **copied** by the
+  back into `data.peers.selection`, so the front reads it through **one** module:
+  two readers would end up telling two stories about one selection with nothing
+  breaking. The check pins the two readings as identical on all four US issuers.
+- **Four reading regimes, and they do not say the same thing.** Derived from two
+  served integers (`served` against `candidates_within_band`) plus the criterion:
+  `empty_band` (AAPL — 0 of 0, nearest candidate **SNDK at 5,3 %** of its
+  capitalisation, 40 of 109 candidates set aside for unknown capitalisation; the
+  four premiums are `null` and the card says why *with the figure*, **never a
+  bare dash**), `band_exhausted` (KO — **3 of 3**: short because the market is
+  concentrated, *not* truncated), `capped` (EOG — 10 of 28: that one really is
+  capped), `historical_order` (RIO and every non-US quotation — the subject's
+  capitalisation is unknown, the back falls back on the historical order and
+  NAMES it). On that last path the relative-size column is **removed**: a column
+  of dashes would read as missing data where the rule simply does not rank by
+  size, and presenting the list as size-ranked would be an invented ranking.
+- **`candidates_within_band` is `0` on AAPL and `null` on RIO**, the sharpest
+  `null ≠ 0` case in the module: on AAPL a band was computed and is empty, on RIO
+  no band was ever computed. Writing « 0 » on RIO would be wrong twice over. `??`
+  throughout, never `||`, and the check greps the reader for `|| 0`.
+- **The count set aside for unknown capitalisation is information** — 40 on AAPL,
+  53 on EOG, 9 on KO, 11 on TSCO.L. A comparable whose size is unknown is not a
+  comparable wrongly dropped, but the reader must know how many the rule put
+  aside. `market_cap_status` names the cause per row where the back serves it
+  (`share_count_unavailable`, `share_basis_unverified`,
+  `secondary_ticker_of_the_same_cik`) and is **absent outside the US**, where the
+  block-level criterion carries the explanation instead.
+- **The textual capitalisation category stays beside the amount**, same reason as
+  the screener: it covers rows the amount never will. Measured: PEP is « Mega
+  Cap » where the smaller KDP is « Large Cap » — which is exactly why the
+  category no longer decides the order.
+- **`market_cap_ratio` is a FRACTION and has one rendering.** 0,0535 is 5,3 %,
+  1,4406 is 144,1 % — a percentage above 100 reads without ambiguity, where
+  mixing « 5,3 % » in a sentence with « 1,44× » in the neighbouring column would
+  be two readings of one number. Unsigned: a size ratio has no direction.
+  `subject_market_cap_usd` and `market_cap_usd` are pinned to the dollar **by
+  the field name**, never by a profile currency.
+- **The back's `selection.notice` is rendered verbatim.** The card used to carry
+  its own sentence, which said nothing about size and therefore contradicted the
+  rule the back now serves. One description of one rule.
 - **Shareholder returns live on this tab, not on Fundamentals**, because five of
   its columns are a ratio to the price. `net_buybacks.basis` is the load-bearing
   nuance: where the issuer tags no share-issuance proceeds the "net" buyback
