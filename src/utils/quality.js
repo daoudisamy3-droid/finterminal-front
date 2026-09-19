@@ -27,6 +27,12 @@ import { formatLargeAmount } from './analysts.js';
 import { formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
 import {
+  currencyBasisView,
+  depthView,
+  provenanceView,
+  refusalView,
+} from './nonUsCoverage.js';
+import {
   balanceSheetLabel,
   BENEISH_ORDER,
   BENEISH_VARIABLES,
@@ -36,6 +42,7 @@ import {
   positionLabel,
   qualityPriceSeriesLabel,
   qualityReasonLabel,
+  shareBasisLabel,
   statusLabel,
   taxonomyLabel,
 } from '../components/quality/labels.js';
@@ -394,23 +401,34 @@ export function historyTable(years) {
 
 // --- Vue d'ensemble ---------------------------------------------------------------
 
+/** La mention d'origine des cartes de score, lue dans le payload. */
+export const SEC_SOURCE_LINE = 'SEC EDGAR (XBRL), calcul FinTerminal';
+
+export function sourceLine(response) {
+  const provenance = provenanceView(response);
+  if (!provenance?.shown) return SEC_SOURCE_LINE;
+  // « Yahoo Finance, états annuels normalisés — calcul FinTerminal ». Le calcul
+  // reste le nôtre : ce sont les MÊMES neuf scores, le même code, les mêmes
+  // gardes de signe. Seule la série d'entrée change de main.
+  return `${provenance.line ?? 'source non précisée'} — calcul FinTerminal`;
+}
+
 /**
  * États :
- * - `unavailable` : 404 `out_of_coverage` (émetteur non US, gate du back avant
- *   tout réseau ; ou émetteur sans XBRL exploitable). Le `detail` est rendu
- *   tel quel, précédé de ce que la couverture veut dire ;
+ * - `unavailable` : 404 `out_of_coverage`. **La phrase maison est partie.**
+ *   Elle affirmait « les scores sont calculés depuis les comptes XBRL déposés à
+ *   la SEC : seuls les émetteurs américains sont couverts », ce qui est faux
+ *   depuis que le back sert cette famille hors US : le refus qui reste sur ce
+ *   chemin est un symbole que la SOURCE ne connaît pas, pas une frontière. Le
+ *   `detail` du serveur est donc la raison, et `refusalView` est l'unique site
+ *   de cette traduction ;
  * - `empty` : 200 sans exercice servi ;
  * - `content`.
  */
 export function qualityView(response) {
   if (!response) return null;
   if (response.unavailable) {
-    return {
-      state: 'unavailable',
-      reason:
-        'Les scores de qualité sont calculés depuis les comptes XBRL déposés à la SEC : seuls les émetteurs américains (ou déposant à la SEC sous un symbole américain) sont couverts. Ce n’est pas une panne, la donnée n’existe pas pour ce titre.',
-      detail: response.detail ?? null,
-    };
+    return refusalView(response);
   }
   const d = response.data;
   if (!d) return null;
@@ -418,6 +436,20 @@ export function qualityView(response) {
   const md = d.market_data ?? {};
   const base = {
     source: response.source ?? null,
+    // Provenance, profondeur et relation de devise — muettes sur le chemin SEC.
+    // `fundamentals_coverage` porte ici ce que `coverage` porte sur
+    // `/fundamentals/long` : `depthView` lit donc une enveloppe reconstruite,
+    // parce que `coverage` de `/quality` compte des EXERCICES DE SCORE et non
+    // des concepts. Confondre les deux afficherait « 37 concepts » sous un
+    // payload qui n'en sert aucun.
+    provenance: provenanceView(response),
+    depth: depthView({ source: response.source, data: { ...d, coverage: d.fundamentals_coverage } }),
+    currencyBasis: currencyBasisView(response),
+    // LA MENTION D'ORIGINE DES SEPT CARTES, MESURÉE ET NON ÉCRITE EN DUR.
+    // Elle valait « SEC EDGAR (XBRL), calcul FinTerminal » sur les sept, donc
+    // aussi sur ASML.AS, dont aucun chiffre ne vient de la SEC. Sur le chemin
+    // SEC la chaîne est celle d'avant, octet pour octet.
+    sourceLine: sourceLine(response),
     entityName: d.entity_name ?? null,
     cik: d.cik ?? null,
     taxonomy: taxonomyLabel(d.taxonomy),
@@ -438,6 +470,9 @@ export function qualityView(response) {
       series: qualityPriceSeriesLabel(md.price_series),
       historyStart: md.history_start ?? null,
       historyEnd: md.history_end ?? null,
+      // Base du nombre d'actions, DÉCLARÉE par le back — absente du chemin
+      // XBRL, où elle reste donc `null` et n'est pas rendue.
+      shareBasis: shareBasisLabel(md.share_basis),
     },
     coverage: {
       available: d.coverage?.years_available ?? null,

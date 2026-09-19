@@ -14,6 +14,7 @@ import {
   SloanBlock,
 } from '../../components/quality/QualityBlocks';
 import { QUALITY_DEFAULT_YEARS, QUALITY_YEAR_OPTIONS } from '../../components/quality/labels';
+import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import { yearDetail } from '../../utils/quality';
 import { formatDateShort } from '../../utils/date';
 
@@ -23,14 +24,29 @@ const SELECT_CLASS =
 const YEAR_LABELS = QUALITY_YEAR_OPTIONS.map((o) => o.label);
 
 /**
- * Onglet Qualité — `/quality` (back PR #103).
+ * Onglet Qualité — `/quality` (back PR #103, puis #117).
  *
- * Placé juste après « Fondamentaux » : les scores sont calculés depuis les
- * mêmes séries XBRL que `fundamentals/long`, avec la même gate US.
+ * Placé juste après « Fondamentaux » : les scores sont calculés depuis les mêmes
+ * séries que `fundamentals/long`, et les deux familles suivent exactement la
+ * même couverture.
  *
- * Cinq états : chargement → `unavailable` (404 `out_of_coverage`, émetteur
- * non US : ce n'est pas une panne) → erreur → `empty` (200 sans exercice) →
- * contenu. Le sélecteur `years` garde l'écran précédent pendant la bascule.
+ * ## IL N'Y A PLUS DE GATE US SUR CETTE FAMILLE
+ *
+ * La PR #117 du back l'a ouverte hors SEC : `/quality` répond **200** sur toute
+ * cotation que la source normalisée couvre. Mesuré en production le 2026-09-19
+ * sur ASML.AS, AIXA.DE, RIO.L, 7203.T et NPN.JO — 4 exercices de score chacune,
+ * 8 familles de scores sur 9. Le 404 qui reste sur ce chemin est donc un symbole
+ * que la SOURCE ne connaît pas, PAS une frontière géographique, et c'est
+ * pourquoi le refus rend le `detail` du serveur au lieu d'une phrase maison sur
+ * la couverture SEC (cf. `refusalView` dans `utils/nonUsCoverage.js`).
+ *
+ * Ce qui change hors US, et que l'écran doit dire : 4 à 5 exercices au lieu de
+ * 20, aucune date de dépôt ni forme (donc un retraitement est invisible), et une
+ * devise de cotation qui n'est pas toujours celle des comptes.
+ *
+ * Cinq états : chargement → `unavailable` (404 `out_of_coverage` : ce n'est pas
+ * un incident) → erreur → `empty` (200 sans exercice) → contenu. Le sélecteur
+ * `years` garde l'écran précédent pendant la bascule.
  */
 export default function QualityTab() {
   const { symbol } = useParams();
@@ -55,16 +71,13 @@ export default function QualityTab() {
     );
   }
 
+  // Le refus dit SA raison. Le cadre maison qui invoquait la couverture SEC est
+  // parti : cette famille répond désormais hors US, et le refus qui reste sur ce
+  // chemin est un symbole inconnu de la source, pas une frontière.
   if (view?.state === 'unavailable') {
     return (
       <div className="p-4 sm:p-6">
-        <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
-          <h3 className="text-sm font-semibold text-text-primary">Qualité fondamentale</h3>
-          <DataUnavailable reason={view.reason} />
-          {view.detail && (
-            <p className="text-xxs text-text-tertiary">Réponse du serveur : « {view.detail} »</p>
-          )}
-        </div>
+        <CoverageRefusal view={view} title="Qualité fondamentale" />
       </div>
     );
   }
@@ -72,15 +85,53 @@ export default function QualityTab() {
   if (isError || !view) {
     return (
       <div className="p-4 sm:p-6">
-        <DataUnavailable reason="Les scores de qualité n’ont pas pu être chargés (SEC ou serveur injoignable). Réessaie plus tard." />
+        {/* « SEC » ne se nomme plus ici : la source dépend du titre, et deux
+            chemins la servent. */}
+        <DataUnavailable reason="Les scores de qualité n’ont pas pu être chargés (source ou serveur injoignable). Réessaie plus tard." />
       </div>
     );
   }
+
+  // LE SÉLECTEUR PEUT DEMANDER PLUS QUE CE QUI EXISTE.
+  // « 10 ans » sur un payload de 4 exercices ne rend pas dix exercices, et rien
+  // ne le disait : le libellé promettait une profondeur que la source ne sert
+  // pas. Le plafond réel est dit à côté du sélecteur, et seulement quand il mord.
+  //
+  // LE PLAFOND EST CELUI DES EXERCICES DE SCORE, PAS CELUI DES ÉTATS.
+  // Ces deux compteurs DIVERGENT, et une première version affichait le mauvais :
+  // mesuré le 2026-09-19, RIO.L sert 5 exercices d'états
+  // (`fundamentals_coverage.depth`, 2021-2025) mais seulement 4 exercices de
+  // score (`coverage.years_available`) — plusieurs critères de Piotroski et de
+  // Beneish exigent l'exercice précédent, donc le premier état ne produit aucun
+  // score. Annoncer « la source n'en sert que 5 » sous un tableau qui en montre
+  // 4 aurait fabriqué le tiret manquant qu'on s'interdit. Vérifié sur
+  // `years=5` comme sur `years=20` : les deux rendent 4.
+  const servedScoreYears = view.depth?.shown ? view.coverage?.available ?? null : null;
+  const selectorIsCapped = servedScoreYears !== null && years > servedScoreYears;
+  const scoreYearsText =
+    servedScoreYears === null
+      ? null
+      : `${servedScoreYears} exercice${servedScoreYears > 1 ? 's' : ''} de score`;
 
   const toolbar = (
     <div className={`flex items-center gap-3 flex-wrap ${isPlaceholderData ? 'opacity-60' : ''}`}>
       <span className="text-xs text-text-secondary">Exercices servis</span>
       <TimeframeToggle options={YEAR_LABELS} value={yearsLabel} onChange={setYearsLabel} />
+      {selectorIsCapped && (
+        <span className="text-xxs text-text-tertiary">
+          la source n’en sert que{' '}
+          <span className="font-mono font-tabular">{scoreYearsText}</span>
+          {view.depth.depthText && (
+            <>
+              {' '}
+              (pour{' '}
+              <span className="font-mono font-tabular">{view.depth.depthText}</span> d’états : le
+              premier exercice n’a pas d’exercice précédent à comparer)
+            </>
+          )}{' '}
+          : au-delà, le choix ne change rien
+        </span>
+      )}
     </div>
   );
 
@@ -89,10 +140,17 @@ export default function QualityTab() {
       <div className="p-4 sm:p-6 space-y-4">
         <QualityHeader view={view} symbol={upperSymbol} />
         {toolbar}
+        {/* La cause dépend du chemin : un dépôt annuel côté SEC, des états
+            annuels côté source normalisée. Nommer le premier sur le second
+            annoncerait un dépôt qui n'existe pas. */}
         <EmptyState
           icon={FileSearch}
           title="Aucun exercice annuel exploitable"
-          description="Le dépôt XBRL de cet émetteur ne contient aucun rapport annuel dont le résultat net soit publié."
+          description={
+            view.provenance?.shown
+              ? 'Les états annuels servis pour cet émetteur ne portent aucun exercice dont le résultat net soit publié.'
+              : 'Le dépôt XBRL de cet émetteur ne contient aucun rapport annuel dont le résultat net soit publié.'
+          }
         />
       </div>
     );
@@ -134,15 +192,17 @@ export default function QualityTab() {
         {view.currency ?? '—'}
       </h2>
 
-      <DupontBlock detail={detail} />
+      {/* `view.sourceLine` est lue dans le payload : « SEC EDGAR (XBRL), calcul
+          FinTerminal » sur le chemin SEC, la source réelle ailleurs. */}
+      <DupontBlock detail={detail} source={view.sourceLine} />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-        <RoicBlock detail={detail} currency={view.currency} />
-        <PiotroskiBlock detail={detail} />
+        <RoicBlock detail={detail} currency={view.currency} source={view.sourceLine} />
+        <PiotroskiBlock detail={detail} source={view.sourceLine} />
       </div>
-      <AltmanBlock detail={detail} />
+      <AltmanBlock detail={detail} source={view.sourceLine} />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-        <BeneishBlock detail={detail} />
-        <SloanBlock detail={detail} />
+        <BeneishBlock detail={detail} source={view.sourceLine} />
+        <SloanBlock detail={detail} source={view.sourceLine} />
       </div>
     </div>
   );

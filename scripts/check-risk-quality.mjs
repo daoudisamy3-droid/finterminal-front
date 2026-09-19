@@ -434,10 +434,30 @@ check('Beneish manquant, variables partielles gardées', [
 check('ROIC : emprunts CT seuls', r25.roic.debtBasis, 'emprunts à court terme seuls — borne basse');
 check('RIO 2022 : Z″ poste manquant (status avant value)', yearDetail(qr, 2022).altman.z2.statusText, 'poste manquant');
 
-console.log('\n/quality — hors US');
+// CES DEUX PAYLOADS SONT DÉSORMAIS HISTORIQUES, ET ILS RESTENT.
+//
+// Figés le 2026-09-17, ils portent le 404 que `/quality` rendait alors sur
+// RIO.L et AIXA.DE. Depuis `feat/non-us-coverage` la même route répond **200**
+// sur ces deux cotations (vérifié en production le 2026-09-19 : RIO.L sert
+// 4 exercices et 8 familles de scores sur 9). On ne les supprime pas — ils
+// vérifient toujours ce que le front fait d'un refus, et le refus existe encore
+// sur toute cotation que la source ne connaît pas.
+//
+// Deux assertions RÉÉCRITES, pas retirées : le contrat a changé de place. La
+// phrase « ce n'est pas un incident » est passée de `reason` à `frame`, et
+// `reason` porte maintenant le `detail` du serveur — parce qu'une phrase maison
+// invoquant la couverture SEC contredisait, sur les cinq familles de
+// profondeur, le `detail` affiché juste en dessous. Cf. `refusalView` dans
+// `src/utils/nonUsCoverage.js`.
+console.log('\n/quality — un refus, et SA raison');
 for (const sym of ['RIO.L', 'AIXA.DE']) {
   const v = qualityView(asFetched(QUALITY[sym]));
-  check(`${sym} : non-couverture, pas une panne`, [v.state, v.reason.includes('Ce n’est pas une panne')], ['unavailable', true]);
+  check(
+    `${sym} : le cadre dit que ce n’est pas un incident, et ne nomme AUCUNE cause`,
+    [v.state, v.frame.includes('Ce n’est pas un incident'), /SEC|couverture/.test(v.frame)],
+    ['unavailable', true, false]
+  );
+  check(`${sym} : la raison affichée EST le detail du serveur`, v.reason === v.detail, true);
   check(`${sym} : detail du back cité`, v.detail.includes('couverture SEC limitée aux émetteurs US'), true);
 }
 

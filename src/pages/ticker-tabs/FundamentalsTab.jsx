@@ -9,6 +9,8 @@ import DebtEquityChart from '../../components/fundamentals/DebtEquityChart';
 import CashFlowChart from '../../components/fundamentals/CashFlowChart';
 import LongHistoryChart from '../../components/fundamentals/LongHistoryChart';
 import LongHistoryTable from '../../components/fundamentals/LongHistoryTable';
+import ProvenanceBanner from '../../components/coverage/ProvenanceBanner';
+import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 
 export default function FundamentalsTab() {
   const { symbol } = useParams();
@@ -88,19 +90,29 @@ function LongHistorySection({ result, currency }) {
   if (isLoading) {
     return <LoadingSkeleton className="h-64" />;
   }
-  // Hors couverture SEC — non-US, ou ADR déposant en IFRS : on relaie le
-  // message du back, qui dit précisément lequel des deux.
+  // Hors couverture — et le refus dit SA raison, qui n'est plus la même selon
+  // la famille depuis que le back a ouvert celle-ci hors US.
   if (data?.unavailable) {
-    return <DataUnavailable reason={data.detail} />;
+    return <CoverageRefusal view={data.refusal} title="Historique long" />;
   }
   if (isError || !data || data.years.length === 0) {
-    return <DataUnavailable reason="Historique long SEC indisponible pour ce ticker" />;
+    return <DataUnavailable reason="Historique long indisponible pour ce ticker" />;
   }
+
+  // LA DEVISE VIENT DU PAYLOAD QUAND IL LA PORTE. `/fundamentals/long` sert sa
+  // devise de publication ; la déduire du profil marchait, mais faisait
+  // dépendre l'étiquette d'un chiffre publié d'une AUTRE réponse.
+  const amountCurrency = data.currency ?? currency;
 
   return (
     <section className="space-y-4">
-      <LongHistoryChart data={data} currency={currency} />
-      <LongHistoryTable data={data} currency={currency} />
+      <ProvenanceBanner
+        provenance={data.provenance}
+        depth={data.depth}
+        currencyBasis={data.currencyBasis}
+      />
+      <LongHistoryChart data={data} currency={amountCurrency} />
+      <LongHistoryTable data={data} currency={amountCurrency} />
     </section>
   );
 }

@@ -6,6 +6,8 @@ export default function LongHistoryTable({ data, currency = null }) {
 
   const currencySymbol = symbolFor(currency);
   const { years, concepts, coverage } = data;
+  const provenance = data.provenance ?? null;
+  const normalised = Boolean(provenance?.shown);
   const byKey = Object.fromEntries(concepts.map((c) => [c.key, c]));
 
   // Ordre d'affichage figé, indépendant de l'ordre du back. Un concept
@@ -28,7 +30,12 @@ export default function LongHistoryTable({ data, currency = null }) {
   const cellTitle = (point) => {
     if (!point) return undefined;
     const parts = [];
-    if (point.tagUsed) parts.push(`Tag XBRL : ${point.tagUsed}`);
+    // `tag_used` porte un TAG XBRL sur le chemin SEC et un NOM DE LIGNE Yahoo
+    // sur l'autre — « Total Revenue », qui n'est pas un tag. Étiqueter le second
+    // « Tag XBRL » promettrait une auditabilité que la source n'offre pas.
+    if (point.tagUsed) {
+      parts.push(`${normalised ? 'Ligne servie' : 'Tag XBRL'} : ${point.tagUsed}`);
+    }
     if (point.form) parts.push(`Formulaire : ${point.form}`);
     if (point.filed) parts.push(`Déposé le : ${point.filed}`);
     if (point.end) parts.push(`Clôture : ${point.end}`);
@@ -37,12 +44,19 @@ export default function LongHistoryTable({ data, currency = null }) {
 
   return (
     <div className="bg-bg-card border border-border rounded-card overflow-hidden">
+      {/* LE TITRE NOMME LA SOURCE QUI A RÉPONDU, PAS CELLE QU'ON ATTENDAIT.
+          « Historique long (SEC) » était faux sur ASML.AS dès que le back a
+          ouvert cette famille hors US : la série vient de Yahoo, ne porte aucun
+          tag XBRL et aucune date de dépôt. `provenance` est muette sur le
+          chemin SEC, donc le titre et la mention de survol d'un titre
+          américain sont inchangés au caractère près. */}
       <div className="px-4 py-3 border-b border-border flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-semibold text-text-primary">
-          Historique long (SEC)
+          {normalised ? 'Historique long' : 'Historique long (SEC)'}
         </h3>
         <span className="text-xxs text-text-tertiary">
-          {years.length} exercices · survolez une valeur pour son tag XBRL
+          {years.length} exercices
+          {normalised ? '' : ' · survolez une valeur pour son tag XBRL'}
         </span>
       </div>
 
@@ -101,9 +115,29 @@ export default function LongHistoryTable({ data, currency = null }) {
       </div>
 
       <div className="px-4 py-2 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-1 text-xxs text-text-tertiary">
+        {/* LA MENTION D'ORIGINE, MESURÉE PLUTÔT QUE SUPPOSÉE.
+            Elle affichait « Source : SEC EDGAR, companyfacts XBRL
+            (yfinance-normalised) » sur ASML.AS — une phrase qui se contredit
+            elle-même, et qui attribue à la SEC une série qu'elle n'a pas
+            publiée. Sur le chemin SEC, la chaîne est celle d'avant, octet pour
+            octet. */}
         <span>
-          Source : SEC EDGAR, companyfacts XBRL
-          {data.taxonomy ? ` (${data.taxonomy})` : ''}
+          {normalised ? (
+            /* Séparateur et non parenthèses : `taxonomyText` en porte déjà —
+               « états normalisés (hors taxonomie XBRL) » — et l'imbriquer
+               donnait « … normalisés (états normalisés (hors taxonomie XBRL)) »,
+               vu à l'écran sur ASML.AS le 2026-09-19. La branche SEC garde ses
+               parenthèses : `us-gaap` n'en contient aucune. */
+            <>
+              Source : {provenance.line ?? 'non précisée'}
+              {provenance.taxonomyText ? ` · ${provenance.taxonomyText}` : ''}
+            </>
+          ) : (
+            <>
+              Source : SEC EDGAR, companyfacts XBRL
+              {data.taxonomy ? ` (${data.taxonomy})` : ''}
+            </>
+          )}
         </span>
         {coverage.yearsMin && coverage.yearsMax && (
           <span className="font-mono">

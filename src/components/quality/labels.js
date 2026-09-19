@@ -100,15 +100,15 @@ export function positionLabel(position) {
   return POSITION_LABELS[position] ?? null;
 }
 
-export const TAXONOMY_LABELS = {
-  'us-gaap': 'US GAAP',
-  'ifrs-full': 'IFRS',
-};
-
-export function taxonomyLabel(code) {
-  if (!code) return null;
-  return TAXONOMY_LABELS[code] ?? null;
-}
+// UNE SEULE TABLE DE TAXONOMIES, IMPORTÉE, JAMAIS RECOPIÉE.
+//
+// Elle existait ici en deux entrées et le back en sert trois depuis qu'il
+// répond hors US : `yfinance-normalised` y rendait `null`, et l'en-tête de
+// l'onglet affichait « Comptes — · devise de présentation EUR » sur ASML.AS.
+// La leçon est celle de `CURRENCY_SYMBOLS` — une seconde table divergerait au
+// premier ajout — d'où le réexport plutôt qu'une copie.
+export { TAXONOMY_LABELS } from '../coverage/labels.js';
+export { coverageTaxonomyLabel as taxonomyLabel } from '../coverage/labels.js';
 
 export const BALANCE_SHEET_LABELS = {
   classified: 'Bilan classé (actif et passif courants publiés)',
@@ -129,11 +129,44 @@ export const MARKET_DATA_REASONS = {
   price_source_unavailable:
     'source de prix indisponible : seuls le Z d’origine et le critère d’émission d’actions en dépendent',
   no_price_history: 'aucun historique de cours servi par la source',
+  // AJOUTÉ PAR L'OUVERTURE HORS US, et c'est une ÉCONOMIE, pas un manque.
+  // Le seul score de cette famille qui lise un cours est l'Altman Z d'ORIGINE,
+  // dont la population d'estimation de 1968 est définie par un code SIC — une
+  // classification de la SEC, qu'un émetteur sans dépôt n'a pas. Le Z échoue
+  // donc avant de demander un prix, et `/quality` hors US ne fait aucun appel
+  // de cours. Sans ce libellé, l'en-tête écrivait « non chargés » tout court :
+  // le fait était juste, la raison absente.
+  altman_z_requires_a_sec_sic_code:
+    'non demandés : le seul score qui lise un cours est l’Altman Z d’origine, et sa population d’estimation de 1968 est définie par un code SIC — une classification de la SEC qu’un émetteur sans dépôt n’a pas. Le Z″ (1995), qui ne lit aucun prix, reste calculé',
 };
 
 export function marketDataReasonLabel(reason) {
   if (!reason) return null;
   return MARKET_DATA_REASONS[reason] ?? null;
+}
+
+/**
+ * `market_data.share_basis` — la base du nombre d'actions, DÉCLARÉE par le
+ * back au lieu d'être devinée.
+ *
+ * Les deux chemins sont exactement inverses, et c'est mesuré : le XBRL sert un
+ * nombre d'actions dans la base de SON DÉPÔT (le prix doit être remultiplié par
+ * les splits postérieurs), Yahoo le RETRAITE dans la base du jour — 24 640 M
+ * d'actions servies pour l'exercice NVDA clos le 2024-01-31 quand le 10-K en
+ * déclarait 2 464 M. Ce que la déclaration répare : le critère « n'a pas émis
+ * d'actions » de Piotroski sortait refusé au motif
+ * `foreign_private_issuer_share_basis_unknown`, une justification FAUSSE pour
+ * ASML.AS — la cotation d'Amsterdam d'un émetteur néerlandais, pas un
+ * certificat américain. La clé est absente du chemin XBRL, qui est inchangé.
+ */
+export const SHARE_BASIS_LABELS = {
+  current_split_base:
+    'nombres d’actions retraités dans la base de splits du jour, tel que la source les sert',
+};
+
+export function shareBasisLabel(code) {
+  if (!code) return null;
+  return SHARE_BASIS_LABELS[code] ?? null;
 }
 
 export const PRICE_SERIES_LABELS = {

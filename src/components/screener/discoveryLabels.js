@@ -184,6 +184,17 @@ export const DISCOVERY_PARAM_TO_METRIC = Object.fromEntries(
 );
 
 /**
+ * `min_piotroski` → « Piotroski min ». Même rôle que `METRIC_PARAM_LABELS` :
+ * `financial_filters.applied` du back nomme ses bornes par leur paramètre, et
+ * ces huit-là en font partie autant que les onze bornes financières.
+ */
+export const DISCOVERY_PARAM_LABELS = Object.fromEntries(
+  DISCOVERY_FILTER_GROUPS.flatMap((group) =>
+    group.fields.map((field) => [field.param, field.label])
+  )
+);
+
+/**
  * Colonnes de découverte affichées par défaut dans le tableau.
  *
  * La capitalisation en MONTANT est la seule ajoutée d'office : c'est elle qui

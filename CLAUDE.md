@@ -11,7 +11,7 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **sixteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **seventeen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -102,7 +102,11 @@ Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `
 
 `SmartMoneyTab` is the reference implementation (both `InsidersPane` and `HoldersPane`). The `unavailable` check must come **before** `isError`: a coverage limit is not a failure, and reporting it as one tells the user to retry something that will never change.
 
-**Out-of-coverage is a value, not an error.** The seven back families backed by EDGAR/13F (`holders`, `insiders`, `filings`, `filings/search`, `fundamentals/long`, `ownership-filings`, `governance`) answer `404` with a flat body `{error: "out_of_coverage", detail, symbol}` when the ticker is outside SEC coverage — a non-US issuer, typically. The ticker exists; the resource does not, and never will.
+**Out-of-coverage is a value, not an error.** Back families answer `404` with a flat body `{error: "out_of_coverage", detail, symbol}` when the resource does not exist for that ticker. The ticker exists; the resource does not, and never will.
+
+**The refusal carries its own reason, and they are no longer the same reason.** Back PR #117 opened `fundamentals/long` and `quality` to non-US quotations, read from normalised annual statements instead of the SEC — measured 2026-09-19, both answer `200` on ASML.AS, AIXA.DE, RIO.L, 7203.T and NPN.JO. One `out_of_coverage` code now covers **three distinct justifications**: `governance`, `holders`, `insiders`, `filings` and `filing-alerts` still say « couverture SEC limitée aux émetteurs US » (true — they read SEC documents); the four depth families (`dcf`, `valuation-bands`, `cost-of-capital`, `shareholder-returns`) say they need ten fiscal years and a dated share count; `relative-valuation` says the SEC `frames` API only knows `us-gaap`.
+
+So **never wrap a refusal in a house sentence naming a cause.** The one that used to sit above these blocks — « Cet émetteur est hors de la couverture SEC » — contradicted, two lines below it, the server `detail` saying `/fundamentals/long` answers. `refusalView` in `utils/nonUsCoverage.js` is the single translation site: it states only that this is not an incident, then renders the server's `detail`. A back test asserts « couverture SEC limitée » is absent from those five refusals; do not reintroduce it in the front.
 
 `fetchTickerData` intercepts exactly that case — a 404 **and** `error === "out_of_coverage"` — and returns `{unavailable: true, detail, symbol}` instead of throwing. Every other status, and any 404 without that marker (`"Ticker X introuvable"`), still throws. `fetchTickerPeers` does the same for its own `data_unavailable` marker.
 
@@ -201,6 +205,68 @@ Backed by back PR #102 (`/ticker/{s}/risk-metrics`, `/portfolio/performance`) an
 - **Quality: read `status` before `value`.** A value is shown only under `computed` or `partial`; otherwise status + translated reason + missing inputs. Piotroski is « score / criteria evaluated », never « / 9 » by default. Banks (`balance_sheet: unclassified`) only get DuPont 3. Thresholds are literature references; no verdict word (a check greps for them). Extreme values (GGBY Z″ −5 000 576,79) are shown in compact notation with the exact value in a tooltip, never clipped. Non-US tickers get the back's `out_of_coverage` sentence.
 - `VolatilityCard` (GARCH) moved from Prices to Risk, next to the VaR; it keeps its own hook.
 - Mono font has no glyph for U+2212: formulas rendered in `font-mono` use an ASCII hyphen.
+
+### Non-US coverage — two paths, two depths, and `source_kind` separates them
+
+Backed by back PR #117. Pure logic in `utils/nonUsCoverage.js`, label table in
+`components/coverage/labels.js`, shared components `ProvenanceBanner` and
+`CoverageRefusal`, verified by `npm run check:non-us` (153 assertions on
+payloads frozen 2026-09-19 for ASML.AS, AIXA.DE, RIO.L, 7203.T, NPN.JO, TSCO.L,
+8306.T and the two US controls AAPL and EOG).
+
+- **`source_kind` is the ONLY discriminant, and the front never guesses it.**
+  Measured: a SEC payload carries none of `source_kind`, `coverage.depth`,
+  `coverage.notes`, `currency_basis`, `shape_version`. `hasNormalisedStatements`
+  reads it, and every view in the module returns `null` or `shown: false` on the
+  SEC path — which is the testable form of "a US ticker does not change by one
+  pixel". `check:non-us` pins that for AAPL *and* EOG.
+- **Two depth counters, and they diverge.** `fundamentals_coverage.depth` counts
+  annual STATEMENTS; `coverage.years_available` counts SCORE fiscal years. RIO.L
+  serves **5 statements for 4 scores** (several Piotroski and Beneish criteria
+  need the prior year, so the oldest statement yields no score). The Quality
+  year selector caps on the *score* counter — capping on depth announced « 5 »
+  above a 4-row table. The header labels its figure « états annuels » for the
+  same reason. Never merge the two.
+- **Four to five fiscal years is not twenty, and the screen says so.** The back
+  serves `coverage.notes` spelling out the consequence — enough for a ratio or a
+  growth rate, not for a percentile or a multiple band — and those sentences are
+  rendered **verbatim**. `MIN_YEARS_FOR_DISTRIBUTION` (10) is the back's own
+  threshold, and it is why five valuation families stay closed.
+- **No filing date and no form outside the US**, so a restatement leaves no
+  trace. Measured on ASML.AS: 136 series entries, **zero** `filed`, and
+  `tag_used` holds a Yahoo row name (« Total Revenue ») rather than an XBRL tag
+  — so the tooltip says « Ligne servie », never « Tag XBRL », and the table drops
+  « (SEC) » from its title on that path.
+- **The currency is SERVED, never inferred from the suffix.** `.L` gives USD on
+  RIO.L and GBP on TSCO.L; `.JO` gives USD on NPN.JO. `currency_basis.relation`
+  has four values and **nothing is ever converted**: `same` (not displayed —
+  identity teaches nothing), `minor_unit` (the factor-100 trap: GBp/GBP,
+  ZAc/ZAR — same currency, another unit, factor shown), `fx_needed` (the missing
+  pair is NAMED, not applied), `unknown`. **NPN.JO quotes in South African cents
+  but reports in USD, so it is `fx_needed`, not `minor_unit`** — the inverse trap
+  of TSCO.L, and confusing them would apply a factor of 100 where a rate is
+  needed.
+- **« 8 score families out of 9 » is a property of the TITLE, not of the path.**
+  `altman_z` is 0 on all six non-US quotations — and on **EOG**, a SEC filer. The
+  original Altman Z needs inputs neither publishes. That is exactly why a second
+  US control exists: with AAPL alone (which serves all nine), the gap would have
+  read as a mark of the non-US path. Never present it as a coverage limit.
+- **Screener: a zero under a financial bound is not a verdict.** `/screener`
+  serves `financial_filters` on every response, and its `note` only when a bound
+  is active. Measured: `country=all&mic=all` → 102 268 rows, `+min_roe=15` →
+  1 064 (all US), `country=Japan&min_piotroski=7` → **0**, against 38 for
+  `country=Japan` alone. That zero read as « no Japanese company clears the
+  threshold »; it means the bound's universe is SEC filers only. The notice
+  renders **before** the results, and the back's sentence verbatim.
+- **31 venue labels were added** (`venues.js`): `/screener/options` serves 71
+  MICs and the table named only 40, leaving « XJSE » and « XTAE » raw in an
+  otherwise French dropdown. The `?? code` fallback stays — the universe is
+  regenerated by hand on the back — and `unmappedMics` counts the gap rather
+  than forbidding it.
+- **The header currency chip only lights on a real ambiguity** — a minor unit, or
+  accounts published in a different currency from the quote. Rendering it
+  whenever a currency existed put « · USD » on AAPL, under a price already in
+  dollars. It shows on RIO.L, NPN.JO and TSCO.L, and on nothing else.
 
 ### Valuation tab — two new blocks, and the reading order is a decision
 

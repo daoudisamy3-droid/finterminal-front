@@ -499,12 +499,25 @@ check('croissance perpétuelle imposée : la source le dit', [
 ], ['+2,50 %', 'caller', 0.02]);
 check('une prime plus haute fait monter le WACC', over.costOfCapital.wacc.value > aapl.costOfCapital.wacc.value, true);
 
-console.log('\n/dcf — hors couverture');
+// ASSERTION RÉÉCRITE, pas retirée : le contrat a changé de place.
+//
+// La phrase « ce n'est pas un incident » est passée de `reason` à `frame`, et
+// `reason` porte maintenant le `detail` du serveur. La raison est mesurable :
+// depuis `feat/non-us-coverage`, `/dcf` ne dit plus « couverture SEC limitée »
+// hors US mais « ces blocs exigent dix exercices au moins… `/fundamentals/long`
+// et `/quality`, eux, répondent sur cette cotation ». Le cadre maison qui
+// invoquait la couverture SEC contredisait donc ce `detail` sur le même écran.
+// Ce payload-ci est HISTORIQUE (figé le 2026-09-18, ancien message) et il reste :
+// il vérifie ce que le front fait d'un refus, quel qu'en soit le texte.
+// `check:non-us` rejoue les cinq refus dans leur formulation d'aujourd'hui.
+console.log('\n/dcf — un refus, et SA raison');
 const aixaDcf = dcfView(asFetched(DCF['AIXA.DE']));
-check('404 : non-couverture, pas une panne', [aixaDcf.state, aixaDcf.reason.includes('Ce n’est pas une panne')], [
-  'unavailable',
-  true,
-]);
+check(
+  '404 : le cadre dit que ce n’est pas un incident, et ne nomme AUCUNE cause',
+  [aixaDcf.state, aixaDcf.frame.includes('Ce n’est pas un incident'), /SEC|couverture/.test(aixaDcf.frame)],
+  ['unavailable', true, false]
+);
+check('la raison affichée EST le detail du serveur', aixaDcf.reason === aixaDcf.detail, true);
 check('detail du serveur cité', aixaDcf.detail.includes('couverture SEC limitée aux émetteurs US'), true);
 
 console.log('\nGrille : cas dégénérés');

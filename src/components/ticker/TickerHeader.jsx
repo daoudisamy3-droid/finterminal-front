@@ -8,6 +8,7 @@ import {
   formatNumber,
 } from '../../utils/format';
 import { formatDateRelative } from '../../utils/date';
+import { minorUnitName } from '../coverage/labels';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 
 const FLAGS = {
@@ -83,6 +84,40 @@ export default function TickerHeader({ symbol }) {
   // sous-unité : mesuré sur RIO.L, prix en pence et capitalisation en livres.
   // `aggregateSymbol` sort donc sans unité plutôt que d'en affirmer une.
   const cashSymbol = aggregateSymbol(currency);
+  // Le nom de la sous-unité, quand la cotation en est une : « 7 327 GBp » ne se
+  // lit pas sans savoir que ce sont des pence.
+  const unitName = minorUnitName(currency);
+  // LA PASTILLE NE S'AFFICHE QUE LORSQU'ELLE LÈVE UNE AMBIGUÏTÉ.
+  //
+  // Une première version la rendait dès qu'une devise était servie, donc AUSSI
+  // sur AAPL — « · USD » sous un cours déjà libellé en dollars. C'était un
+  // changement d'écran sur un titre américain, que ce chantier s'est engagé à
+  // ne pas toucher, et du bruit : le cours lui-même porte déjà sa devise via
+  // `formatCurrency`.
+  //
+  // La condition reprend celle du back sur `currency_basis.relation` — « affiche
+  // ce qui n'est pas l'identité » : une SOUS-UNITÉ (le facteur cent de `GBp`),
+  // ou des comptes publiés dans une AUTRE devise que le cours. Mesuré le
+  // 2026-09-19 : RIO.L `GBp`/`USD` et NPN.JO `ZAc`/`USD` la rendent, TSCO.L
+  // `GBp`/`GBP` la rend pour la sous-unité, ASML.AS `EUR`/`EUR` et 7203.T
+  // `JPY`/`JPY` ne la rendent pas — rien à lever —, et AAPL (`USD`, comptes non
+  // servis) non plus, donc son en-tête est inchangé au pixel près.
+  const accountsDiffer = Boolean(
+    profile?.financialCurrency && profile.financialCurrency !== currency
+  );
+  const showCurrencyChip = Boolean(currency) && (Boolean(unitName) || accountsDiffer);
+  // La devise des COMPTES n'est pas celle du cours sur 25 des 46 cotations
+  // mesurées par le back. L'infobulle la nomme sans encombrer la ligne — le
+  // détail complet, avec la relation servie et son facteur, vit sur les onglets
+  // Fondamentaux et Qualité, où les montants publiés s'affichent.
+  const venueTitle = [
+    profile?.exchange ? `Place de cotation : ${profile.exchange}` : null,
+    currency ? `Cours en ${currency}${unitName ? ` (${unitName})` : ''}` : null,
+    profile?.financialCurrency ? `Comptes publiés en ${profile.financialCurrency}` : null,
+    'Un même émetteur porte souvent plusieurs lignes (RIO et RIO.L), qui ne servent pas les mêmes familles.',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   return (
     /**
@@ -132,6 +167,15 @@ export default function TickerHeader({ symbol }) {
             <div className="text-base font-semibold text-text-primary truncate">
               {profile?.companyName || symbol}
             </div>
+            {/* PLACE ET DEVISE, PARCE QU'UN ÉMETTEUR A PLUSIEURS LIGNES.
+                `RIO` et `RIO.L` sont le même émetteur et deux lignes : NYSE en
+                USD contre Londres en GBp, et les deux ne servent pas les mêmes
+                familles — mesuré, `/fundamentals/long` répond sur les deux mais
+                `/dcf` seulement sur la première. La place était déjà là ; la
+                DEVISE manquait, et c'est elle qui distingue deux lignes dont le
+                symbole ne diffère que d'un suffixe. Le code est écrit tel que
+                servi — `GBp` n'est pas `GBP` — avec le nom de la sous-unité
+                quand il y en a une, puisque c'est là le facteur cent. */}
             <div className="text-xs text-text-secondary truncate">
               <span className="font-mono font-medium">{symbol}</span>
               {profile?.exchange && <> · {profile.exchange}</>}
@@ -139,6 +183,20 @@ export default function TickerHeader({ symbol }) {
                 <>
                   {' '}· <CountryFlag country={profile.country} /> {profile.country}
                 </>
+              )}
+              {showCurrencyChip && (
+                <span title={venueTitle}>
+                  {' '}·{' '}
+                  <span className="font-mono">{currency}</span>
+                  {unitName ? ` (${unitName})` : ''}
+                  {accountsDiffer && (
+                    <>
+                      {' '}
+                      · comptes en{' '}
+                      <span className="font-mono">{profile.financialCurrency}</span>
+                    </>
+                  )}
+                </span>
               )}
             </div>
             <div className="text-xxs text-text-tertiary truncate">

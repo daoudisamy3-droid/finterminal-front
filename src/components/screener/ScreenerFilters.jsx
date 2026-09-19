@@ -1,5 +1,6 @@
 import { RotateCcw } from 'lucide-react';
 import { micLabel } from './venues';
+import { formatNumber } from '../../utils/format';
 
 const SELECT_CLASS =
   'w-full bg-bg-card border border-border rounded-btn px-2.5 py-1.5 text-sm ' +
@@ -97,6 +98,37 @@ export default function ScreenerFilters({
           ))}
         </Field>
       </div>
+
+      {/* CE QUE CES DEUX LISTES COUVRENT, EN CHIFFRES SERVIS.
+          Les deux filtres étaient déjà là, avec « Tous les pays » et « Toutes
+          les places » ; ce qui manquait était leur TAILLE. Une liste déroulante
+          ne dit pas d'elle-même qu'elle ouvre sur le monde, et l'univers est à
+          73 % non américain. Les deux compteurs viennent de `/screener/options`
+          et non d'une constante : le jour où l'univers est régénéré, ils
+          suivent. `country` est le pays du SIÈGE, pas celui de la place — c'est
+          le piège que le back nomme et n'a pas corrigé, et le taire ferait lire
+          « japonaise » à une société japonaise cotée à New York. */}
+      {(countries.length > 0 || mics.length > 0) && (
+        <p className="text-xxs text-text-tertiary leading-relaxed mt-3">
+          {countries.length > 0 && (
+            <>
+              <span className="font-mono font-tabular">
+                {formatNumber(countries.length, 0)}
+              </span>{' '}
+              pays
+            </>
+          )}
+          {countries.length > 0 && mics.length > 0 && ' et '}
+          {mics.length > 0 && (
+            <>
+              <span className="font-mono font-tabular">{formatNumber(mics.length, 0)}</span>{' '}
+              places de cotation
+            </>
+          )}{' '}
+          sont atteignables. Le pays est celui du SIÈGE et non celui de la place : une société
+          japonaise cotée à New York sort sous « Japan ».
+        </p>
+      )}
 
       {hasActiveFilters && (
         <div className="flex justify-end mt-3">

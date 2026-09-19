@@ -2,9 +2,17 @@ import { Check, Minus, X } from 'lucide-react';
 import { RiskCard } from '../risk/RiskCard';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
-import { historyTable, priceProvenanceText } from '../../utils/quality';
+import { SEC_SOURCE_LINE, historyTable, priceProvenanceText } from '../../utils/quality';
+import { CurrencyBasisNote } from '../coverage/ProvenanceBanner';
 
-const SOURCE = 'SEC EDGAR (XBRL), calcul FinTerminal';
+// LA MENTION D'ORIGINE N'EST PLUS UNE CONSTANTE.
+//
+// Elle valait « SEC EDGAR (XBRL), calcul FinTerminal » sur les sept cartes, sur
+// tout titre. Mesuré le 2026-09-19, l'onglet Qualité d'ASML.AS l'affichait sept
+// fois alors qu'aucun de ses chiffres ne vient de la SEC : le back sert cette
+// famille depuis Yahoo hors US. Elle arrive maintenant par `view.sourceLine`
+// (`utils/quality.js`), qui la lit dans le payload ; le repli est la chaîne
+// d'avant, pour qu'un appel sans prop reste juste sur le chemin SEC.
 const TH = 'text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3';
 
 /**
@@ -76,6 +84,29 @@ export function QualityHeader({ view, symbol }) {
         <div className="text-xs text-text-secondary">
           Comptes {view.taxonomy ?? '—'} · devise de présentation{' '}
           <span className="text-text-primary font-semibold">{view.currency ?? '—'}</span>
+          {/* La profondeur n'était nulle part sur cet en-tête. Quatre exercices
+              et vingt exercices ne portent pas la même lecture, et le sélecteur
+              « 5 / 10 / 20 / Tout » laissait croire que « 10 ans » en servait
+              dix. Muette sur le chemin SEC, où le compteur d'exercices vit déjà
+              dans le sous-titre de l'historique. */}
+          {/* « états annuels », et pas « profondeur » tout court : le tableau
+              d'historique compte des EXERCICES DE SCORE, qui sont moins nombreux
+              (RIO.L : 5 états pour 4 scores). Deux nombres sans étiquette sur un
+              même écran se lisent comme une contradiction. */}
+          {view.depth?.shown && view.depth.depthText && (
+            <>
+              {' '}· états annuels{' '}
+              <span className="text-text-primary font-semibold font-mono font-tabular">
+                {view.depth.depthText}
+              </span>
+              {view.depth.rangeText && (
+                <>
+                  {' '}
+                  (<span className="font-mono font-tabular">{view.depth.rangeText}</span>)
+                </>
+              )}
+            </>
+          )}
         </div>
         {view.sicDescription && (
           <div className="text-xs text-text-secondary">
@@ -92,7 +123,30 @@ export function QualityHeader({ view, symbol }) {
             }, cotation en ${md.quoteCurrency ?? '—'}`
           : md.reason ?? 'non chargés'}
         .
+        {/* La base du nombre d'actions, servie seulement sur le chemin
+            normalisé. C'est elle qui a fait passer le critère « pas d'émission
+            d'actions » de Piotroski d'un refus à un calcul sur ASML.AS. */}
+        {md.shareBasis && <> Nombre d’actions : {md.shareBasis}.</>}
       </div>
+
+      {/* PROFONDEUR ET DEVISES, LÀ OÙ LES SCORES SE LISENT.
+          Le bandeau de l'onglet Fondamentaux ne suit pas le lecteur ici, et
+          c'est sur cet onglet que la profondeur mord le plus : un percentile de
+          score sur quatre points serait exactement ce que le back refuse aux
+          cinq familles de valorisation. Muet sur le chemin SEC. */}
+      {view.depth?.shown && view.depth.allowsDistribution === false && view.depth.regimeSentence && (
+        <p className="text-xs text-text-secondary leading-relaxed border border-border rounded-card bg-bg-hover px-3 py-2">
+          {view.depth.regimeSentence}
+        </p>
+      )}
+      <CurrencyBasisNote basis={view.currencyBasis} />
+      {view.provenance?.shown && (
+        <p className="text-xxs text-text-tertiary leading-relaxed">
+          Séries servies par {view.provenance.line ?? 'une source non précisée'}
+          {view.provenance.taxonomyText ? ` · ${view.provenance.taxonomyText}` : ''} — les neuf
+          scores, leurs cinq statuts et leurs gardes de signe sont les mêmes que sur le chemin SEC.
+        </p>
+      )}
       {view.unclassified && (
         <p className="text-xs text-text-secondary leading-relaxed border border-border rounded-card bg-bg-hover px-3 py-2">
           Bilan non classé : cet émetteur (typiquement une banque ou un assureur) ne sépare pas l’actif et
@@ -154,12 +208,12 @@ function DupontEquation({ dupont, title }) {
   );
 }
 
-export function DupontBlock({ detail }) {
+export function DupontBlock({ detail, source = SEC_SOURCE_LINE }) {
   return (
     <RiskCard
       title="Décomposition DuPont du ROE"
       subtitle="Soldes de clôture, comme le ROE du screener"
-      source={SOURCE}
+      source={source}
       footer={
         <p>
           NI = résultat net part du groupe ; EBT = résultat avant impôt consolidé ; EBIT = résultat
@@ -188,13 +242,13 @@ function Line({ label, children, hint }) {
   );
 }
 
-export function RoicBlock({ detail, currency }) {
+export function RoicBlock({ detail, currency, source = SEC_SOURCE_LINE }) {
   const r = detail.roic;
   return (
     <RiskCard
       title="ROIC"
       subtitle="EBIT × (1 − taux effectif borné) / (fonds propres + dette LT + dette courante − trésorerie)"
-      source={SOURCE}
+      source={source}
       footer={<p>Ni WACC ni écart ROIC − WACC : la prime de risque serait une hypothèse. Montants en {currency ?? '—'}.</p>}
     >
       <ScoreValue score={r} />
@@ -224,13 +278,13 @@ function PassIcon({ passed }) {
   return <Minus size={14} className="text-text-disabled" aria-label="critère non évalué" />;
 }
 
-export function PiotroskiBlock({ detail }) {
+export function PiotroskiBlock({ detail, source = SEC_SOURCE_LINE }) {
   const p = detail.piotroski;
   return (
     <RiskCard
       title="Piotroski F-score"
       subtitle="Somme des critères ÉVALUÉS — un critère non calculable n’est jamais compté zéro"
-      source={SOURCE}
+      source={source}
       footer={<p>Piotroski (2000), Journal of Accounting Research 38. Émission d’actions : nombre d’actions à la clôture, ramené dans la même base par le plan de splits.</p>}
     >
       <div className="flex items-baseline gap-3 flex-wrap">
@@ -301,10 +355,10 @@ function Variables({ list }) {
   );
 }
 
-export function AltmanBlock({ detail }) {
+export function AltmanBlock({ detail, source = SEC_SOURCE_LINE }) {
   const { z, z2 } = detail.altman;
   return (
-    <RiskCard title="Altman Z et Z″" source={SOURCE}>
+    <RiskCard title="Altman Z et Z″" source={source}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2 min-w-0">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary">Z d’origine (1968)</div>
@@ -340,13 +394,13 @@ export function AltmanBlock({ detail }) {
 
 // --- Beneish et Sloan --------------------------------------------------------------
 
-export function BeneishBlock({ detail }) {
+export function BeneishBlock({ detail, source = SEC_SOURCE_LINE }) {
   const b = detail.beneish;
   return (
     <RiskCard
       title="Beneish M-score (8 variables)"
       subtitle="Servi seulement si les huit variables le sont ; les variables calculables restent affichées"
-      source={SOURCE}
+      source={source}
       footer={b.formula ? <p>{b.formula}</p> : null}
     >
       <ScoreValue score={b} />
@@ -374,13 +428,13 @@ export function BeneishBlock({ detail }) {
   );
 }
 
-export function SloanBlock({ detail }) {
+export function SloanBlock({ detail, source = SEC_SOURCE_LINE }) {
   const s = detail.sloan;
   return (
     <RiskCard
       title="Accruals de Sloan"
       subtitle="En fraction de l’actif moyen de l’exercice"
-      source={SOURCE}
+      source={source}
       footer={<p>Sloan (1996), The Accounting Review 71(3). Les valeurs extrêmes sont servies telles quelles, sans écrêtage.</p>}
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -416,7 +470,7 @@ export function HistoryBlock({ view, selectedYear, onSelectYear }) {
         view.coverage.available,
         0
       )} disponibles · du plus récent au plus ancien · clique un exercice pour le détailler`}
-      source={SOURCE}
+      source={view.sourceLine ?? SEC_SOURCE_LINE}
       footer={<p>Piotroski : score / nombre de critères évalués. Ratios en % ; Altman et Beneish sans unité.</p>}
     >
       <div className="overflow-x-auto">
