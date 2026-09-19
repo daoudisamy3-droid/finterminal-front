@@ -51,6 +51,7 @@
 
 import { formatLargeAmount } from './analysts.js';
 import { currencySymbol, formatCurrency, formatNumber, formatPercent } from './format.js';
+import { refusalView } from './nonUsCoverage.js';
 import {
   capexCoherenceLabel,
   currentDebtBasisLabel,
@@ -158,17 +159,25 @@ export function missingInputsText(list) {
 
 /**
  * Traduction d'un 404 `out_of_coverage` déjà converti en valeur par
- * `fetchTickerData`. Une non-couverture n'est pas une panne.
+ * `fetchTickerData`.
+ *
+ * ## LE REFUS DIT SA PROPRE RAISON, ET ELLE A CHANGÉ
+ *
+ * Ces cinq familles sont restées fermées hors US, mais **plus pour la même
+ * raison** : depuis `feat/non-us-coverage`, elles passent un `reason` explicite
+ * à la gate du back, et `/fundamentals/long` comme `/quality` RÉPONDENT sur la
+ * même cotation. Le `detail` d'ASML.AS le dit noir sur blanc — « ces blocs
+ * exigent dix exercices au moins… `/fundamentals/long` et `/quality`, eux,
+ * répondent sur cette cotation ».
+ *
+ * La phrase maison qui coiffait ce refus — « Cet émetteur est hors de la
+ * couverture SEC : la ressource n'existe pas » — **contredisait donc le `detail`
+ * affiché deux lignes plus bas**, sur le même écran, mesuré le 2026-09-19 sur
+ * l'onglet Valorisation d'ASML.AS. Elle est remplacée par `refusalView`, qui ne
+ * nomme aucune cause et rend celle du serveur.
  */
 function unavailableView(payload) {
-  if (!payload?.unavailable) return null;
-  return {
-    state: 'unavailable',
-    reason:
-      'Cet émetteur est hors de la couverture SEC : la ressource n’existe pas, et n’existera pas. Ce n’est pas une panne.',
-    detail: payload.detail ?? null,
-    symbol: payload.symbol ?? null,
-  };
+  return refusalView(payload);
 }
 
 /** En-tête commun aux cinq payloads : identité, taxonomie, devise. */

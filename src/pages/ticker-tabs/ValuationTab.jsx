@@ -26,6 +26,7 @@ import {
 } from '../../components/valuation/RelativeValuationBlocks';
 import ShareholderReturnsBlock from '../../components/valuation/ShareholderReturnsBlock';
 import { ModelSelectors, YearsSelector } from '../../components/valuation/ValuationSelectors';
+import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import {
   DEFAULT_HORIZON,
   DEFAULT_TERMINAL_GROWTH,
@@ -56,22 +57,20 @@ const pct = (v, opts = {}) =>
 function Section({ query, title, skeletonClass = 'h-72', children }) {
   const { data: view, isLoading, isError } = query;
   if (isLoading) return <LoadingSkeleton className={skeletonClass} />;
+  // LE REFUS DIT SA RAISON, ET ELLE DIFFÈRE D'UNE FAMILLE À L'AUTRE.
+  // Ces cinq blocs partagent le code `out_of_coverage` avec les huit familles
+  // réellement adossées à la SEC, mais plus la justification : hors US, quatre
+  // d'entre eux invoquent la PROFONDEUR et `/relative-valuation` la taxonomie
+  // de l'API `frames`. Un cadre maison parlant de couverture SEC contredirait le
+  // `detail` rendu juste en dessous.
   if (view?.state === 'unavailable') {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
-        <DataUnavailable reason={view.reason} />
-        {view.detail && (
-          <p className="text-xxs text-text-tertiary">Réponse du serveur : « {view.detail} »</p>
-        )}
-      </div>
-    );
+    return <CoverageRefusal view={view} title={title} />;
   }
   if (isError || !view || view.state === 'error') {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
         <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
-        <DataUnavailable reason="Bloc non chargé (SEC ou serveur injoignable). Réessaie plus tard." />
+        <DataUnavailable reason="Bloc non chargé (source ou serveur injoignable). Réessaie plus tard." />
       </div>
     );
   }

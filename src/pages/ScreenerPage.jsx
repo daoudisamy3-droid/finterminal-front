@@ -8,6 +8,7 @@ import ScreenerDiscoveryFilters from '../components/screener/ScreenerDiscoveryFi
 import ScreenerTable from '../components/screener/ScreenerTable';
 import ScreenerPagination from '../components/screener/ScreenerPagination';
 import ScreenerFooter from '../components/screener/ScreenerFooter';
+import FinancialUniverseNotice from '../components/screener/FinancialUniverseNotice';
 import InsiderClusterView from '../components/screener/InsiderClusterView';
 import { DataUnavailable, EmptyState, LoadingSkeleton } from '../components/ui';
 import { useScreener } from '../hooks/useScreener';
@@ -16,12 +17,14 @@ import { formatNumber } from '../utils/format';
 import {
   DEFAULT_METRIC_COLUMNS,
   METRIC_FILTER_PARAMS,
+  METRIC_PARAM_LABELS,
   PARAM_TO_METRIC,
   METRICS,
 } from '../components/screener/metricLabels';
 import {
   DEFAULT_DISCOVERY_COLUMNS,
   DISCOVERY_FILTER_PARAMS,
+  DISCOVERY_PARAM_LABELS,
   DISCOVERY_PARAM_TO_METRIC,
 } from '../components/screener/discoveryLabels';
 import {
@@ -29,6 +32,12 @@ import {
   coverageReport,
   toParamValue,
 } from '../utils/discovery';
+import { financialFiltersView } from '../utils/nonUsCoverage';
+
+// Les bornes du back, nommées par leur libellé de saisie. Les deux panneaux
+// partagent un seul espace de paramètres côté API : `financial_filters.applied`
+// peut donc nommer l'un comme l'autre, et une seule table doit les couvrir tous.
+const FILTER_PARAM_LABELS = { ...METRIC_PARAM_LABELS, ...DISCOVERY_PARAM_LABELS };
 
 const EMPTY_FILTERS = {
   sector: '',
@@ -232,6 +241,12 @@ export default function ScreenerPage() {
     [options, activeDiscoveryParams.join('|')]
   );
 
+  // L'UNIVERS DES BORNES FINANCIÈRES, dit par le back sur chaque réponse — et
+  // rendu SEULEMENT quand une borne est active, ce qui est exactement la
+  // condition sous laquelle le back écrit sa note. Sans borne, la jointure ne
+  // retire rien.
+  const financialFilters = useMemo(() => financialFiltersView(data), [data]);
+
   const items = data?.items ?? [];
   // La taille de page est celle que le serveur a réellement appliquée.
   const limit = data?.limit ?? 50;
@@ -351,6 +366,14 @@ export default function ScreenerPage() {
                   onReset={handleMetricReset}
                   activeCount={activeMetricParams.length}
                   coverage={weakestCoverage}
+                />
+
+                {/* Avant les résultats, jamais après : un « 0 résultat » lu
+                    sans son univers se lit comme un verdict sur les sociétés
+                    filtrées, alors qu'il porte sur la couverture de la borne. */}
+                <FinancialUniverseNotice
+                  view={financialFilters}
+                  filterLabels={FILTER_PARAM_LABELS}
                 />
 
                 {isLoading ? (

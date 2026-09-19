@@ -1,0 +1,58 @@
+{
+ "dcf": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "DCF — ces blocs exigent dix exercices au moins et un nombre d'actions daté de son dépôt. La source hors SEC en sert 4 à 5 et ne date aucune publication : quatre points ne font pas une distribution. `/fundamentals/long` et `/quality`, eux, répondent sur cette cotation.",
+   "symbol": "ASML.AS"
+  }
+ },
+ "valuation-bands": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Bandes historiques de multiples — ces blocs exigent dix exercices au moins et un nombre d'actions daté de son dépôt. La source hors SEC en sert 4 à 5 et ne date aucune publication : quatre points ne font pas une distribution. `/fundamentals/long` et `/quality`, eux, répondent sur cette cotation.",
+   "symbol": "ASML.AS"
+  }
+ },
+ "relative-valuation": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Comparaison aux pairs et au secteur — les percentiles sectoriels viennent de l'API SEC `frames`, qui ne connaît que la taxonomie `us-gaap`, et les multiples exigent dix exercices que la source hors SEC ne sert pas.",
+   "symbol": "ASML.AS"
+  }
+ },
+ "cost-of-capital": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Coût du capital — ces blocs exigent dix exercices au moins et un nombre d'actions daté de son dépôt. La source hors SEC en sert 4 à 5 et ne date aucune publication : quatre points ne font pas une distribution. `/fundamentals/long` et `/quality`, eux, répondent sur cette cotation.",
+   "symbol": "ASML.AS"
+  }
+ },
+ "shareholder-returns": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Rendement pour l'actionnaire — ces blocs exigent dix exercices au moins et un nombre d'actions daté de son dépôt. La source hors SEC en sert 4 à 5 et ne date aucune publication : quatre points ne font pas une distribution. `/fundamentals/long` et `/quality`, eux, répondent sur cette cotation.",
+   "symbol": "ASML.AS"
+  }
+ },
+ "governance": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Gouvernance (proxy annuel DEF 14A) — couverture SEC limitée aux émetteurs US. ASML.AS n'est pas un ticker US.",
+   "symbol": "ASML.AS"
+  }
+ },
+ "holders": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Signal holders (13F) — couverture SEC limitée aux émetteurs US. ASML.AS n'est pas un ticker US.",
+   "symbol": "ASML.AS"
+  }
+ }
+}

@@ -2,7 +2,9 @@
 // Aucune clé machine ne doit atteindre l'écran : une métrique inconnue rend
 // `null` et n'est simplement pas affichée.
 
-import { formatNumber, formatPercent } from '../../utils/format';
+// Extension explicite : Vite la déduit, Node non, et ce module est désormais
+// chargé par `scripts/check-non-us.mjs` (qui lit `METRIC_PARAM_LABELS`).
+import { formatNumber, formatPercent } from '../../utils/format.js';
 
 /**
  * Unités — vérifiées contre la prod, pas supposées.
@@ -155,6 +157,18 @@ export const METRIC_FILTER_PARAMS = METRIC_FILTER_GROUPS.flatMap((group) =>
 export const PARAM_TO_METRIC = Object.fromEntries(
   METRIC_FILTER_GROUPS.flatMap((group) =>
     group.fields.map((field) => [field.param, field.metric])
+  )
+);
+
+/**
+ * `min_roe` → « ROE min ». Le back nomme ses bornes actives par leur paramètre
+ * dans `financial_filters.applied` ; un code machine ne doit pas atteindre
+ * l'écran, et ce libellé est déjà celui du champ de saisie — le lecteur
+ * reconnaît donc la borne qu'il vient de remplir.
+ */
+export const METRIC_PARAM_LABELS = Object.fromEntries(
+  METRIC_FILTER_GROUPS.flatMap((group) =>
+    group.fields.map((field) => [field.param, field.label])
   )
 );
 

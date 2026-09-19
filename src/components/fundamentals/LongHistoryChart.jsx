@@ -24,6 +24,7 @@ const COLORS = {
 
 export default function LongHistoryChart({ data, currency = null }) {
   const currencySymbol = symbolFor(currency);
+  const depth = data?.depth ?? null;
   const byKey = useMemo(
     () => Object.fromEntries((data?.concepts ?? []).map((c) => [c.key, c])),
     [data]
@@ -60,6 +61,20 @@ export default function LongHistoryChart({ data, currency = null }) {
             ? `${chartData.length} exercices`
             : 'aucune donnée'}
         </div>
+        {/* QUATRE BARRES ET VINGT BARRES SE DESSINENT PAREIL.
+            Le graphique d'ASML.AS était visuellement indiscernable de celui
+            d'AAPL : même style, même axe, quatre points au lieu de vingt. Le
+            régime de profondeur est donc nommé À CÔTÉ du titre, là où le regard
+            se pose, et pas seulement dans le bandeau de provenance. Muet sur le
+            chemin SEC et sur une profondeur longue. */}
+        {depth?.shown && depth.allowsDistribution === false && depth.regimeText && (
+          <span
+            className="text-xxs text-text-secondary border border-border rounded-badge px-2 py-0.5 whitespace-nowrap"
+            title={depth.regimeSentence ?? undefined}
+          >
+            {depth.regimeText}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-1 mb-3">

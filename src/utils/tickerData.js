@@ -1,3 +1,10 @@
+import {
+  currencyBasisView,
+  depthView,
+  provenanceView,
+  refusalView,
+} from './nonUsCoverage.js';
+
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
   const d = response.data;
@@ -1013,7 +1020,13 @@ export function extractPeers(response) {
 export function extractFundamentalsLong(response) {
   if (!response) return null;
   if (response.unavailable) {
-    return { unavailable: true, detail: response.detail ?? null };
+    return {
+      unavailable: true,
+      detail: response.detail ?? null,
+      // Le refus porte SA raison, et elle n'est plus la même pour toutes les
+      // familles : cf. `refusalView` dans `utils/nonUsCoverage.js`.
+      refusal: refusalView(response),
+    };
   }
   if (!response.data) return null;
 
@@ -1048,9 +1061,19 @@ export function extractFundamentalsLong(response) {
     entityName: d.entity_name ?? null,
     cik: d.cik ?? null,
     taxonomy: d.taxonomy ?? null,
+    // La devise est celle du PAYLOAD, pas celle déduite du profil. Les deux
+    // concordent sur les cas mesurés (ASML.AS EUR, RIO.L USD, AAPL USD), et
+    // c'est précisément pour cela qu'il faut lire la source qui la porte : une
+    // divergence future serait un chiffre publié étiqueté d'une autre devise.
+    currency: d.currency ?? null,
     // Du plus récent au plus ancien, comme les tableaux existants.
     years: [...yearSet].sort((a, b) => b - a),
     concepts,
+    // Provenance, profondeur et relation de devise — trois vues nulles ou
+    // muettes sur le chemin SEC, donc l'écran d'un titre US est inchangé.
+    provenance: provenanceView(response),
+    depth: depthView(response),
+    currencyBasis: currencyBasisView(response),
     coverage: {
       conceptsRequested: coverage.concepts_requested ?? null,
       conceptsWithData: coverage.concepts_with_data ?? null,

@@ -57,9 +57,61 @@ export const MIC_LABELS = {
   XASX: 'Australie (ASX)',
   XTAI: 'Taïwan',
   XSES: 'Singapour',
+  // LES TRENTE-UNE PLACES QUI RESTAIENT EN CODE BRUT.
+  //
+  // Mesuré le 2026-09-19 : `/screener/options` sert **71** MIC, la table n'en
+  // nommait que **40**, et le repli `?? code` mettait « XJSE » ou « XTAE » dans
+  // une liste déroulante par ailleurs en français. Ce n'était pas gênant tant
+  // que le screener décrivait le portefeuille ; c'est un obstacle direct dès
+  // que la découverte hors US est l'objet — la table d'univers porte
+  // 117 pays et 84 places, et une place qu'on ne sait pas lire n'est pas une
+  // place qu'on explore. Les trente et une manquantes, dans l'ordre de leur
+  // code, avec le pays quand le nom seul ne le donne pas.
+  AQXE: 'Aquis Europe',
+  ASEX: 'Athènes',
+  BVCA: 'Caracas',
+  DSMD: 'Doha',
+  MISX: 'Moscou (MOEX)',
+  NEOE: 'NEO (Canada)',
+  ROCO: 'Taipei Exchange (TPEx)',
+  XBKK: 'Bangkok',
+  XBUD: 'Budapest',
+  XBUE: 'Buenos Aires',
+  XCAI: 'Le Caire',
+  XCNQ: 'Canadian Securities Exchange',
+  XCOL: 'Colombie (BVC)',
+  XDUB: 'Dublin (Euronext)',
+  XFKA: 'Fukuoka',
+  XICE: 'Reykjavik (Nasdaq Islande)',
+  XIDX: 'Jakarta',
+  XIST: 'Istanbul',
+  XJSE: 'Johannesburg',
+  XKLS: 'Kuala Lumpur (Bursa Malaysia)',
+  XKOS: 'KOSDAQ (Corée)',
+  XLIS: 'Lisbonne (Euronext)',
+  XLIT: 'Vilnius (Nasdaq Lituanie)',
+  XNZE: 'Nouvelle-Zélande (NZX)',
+  XPRA: 'Prague',
+  XRIS: 'Riga (Nasdaq Lettonie)',
+  XSAP: 'Sapporo',
+  XSAU: 'Riyad (Tadawul)',
+  XSGO: 'Santiago du Chili',
+  XTAE: 'Tel-Aviv',
+  XTAL: 'Tallinn (Nasdaq Estonie)',
 };
 
 export function micLabel(code) {
   if (!code) return '—';
   return MIC_LABELS[code] ?? code;
+}
+
+/**
+ * Le repli reste, et il reste NÉCESSAIRE : l'univers est régénéré à la main
+ * côté back, et une place ajoutée ne doit pas devenir introuvable parce que
+ * cette table n'a pas suivi. `check:non-us` compare la table aux MIC réellement
+ * servis et nomme ceux qui manqueraient — un compteur, pas une interdiction.
+ */
+export function unmappedMics(served) {
+  if (!Array.isArray(served)) return [];
+  return served.filter((code) => !MIC_LABELS[code]);
 }
