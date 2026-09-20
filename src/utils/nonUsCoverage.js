@@ -269,7 +269,11 @@ export function financialFiltersView(payload) {
     applied,
     appliedCount: applied.length,
     universe: block.universe ?? null,
-    universeText: screenerUniverseLabel(block.universe),
+    // `universes` est la liste servie depuis que la CVM brésilienne a rejoint
+    // la SEC ; `universe` reste le code composé. On lit la liste quand elle est
+    // là, sinon le code seul — un back plus ancien ne casse pas l'écran.
+    universes: Array.isArray(block.universes) ? block.universes : null,
+    universeText: screenerUniverseLabel(block.universe, block.universes),
     note: block.note ?? null,
     segments: detailSegments(block.note),
     // Le cas qui a motivé le champ : un zéro sous une borne financière ne dit

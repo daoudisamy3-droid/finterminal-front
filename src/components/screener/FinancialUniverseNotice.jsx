@@ -47,11 +47,22 @@ export default function FinancialUniverseNotice({ view, filterLabels = {} }) {
           {/* LE ZÉRO QUI SE LISAIT COMME UN VERDICT. Il n'est nommé que
               lorsqu'il se produit — l'annoncer sur un total non nul serait du
               bruit, et le taire sur un zéro laisserait la mauvaise lecture. */}
+          {/* La phrase ci-dessous nomme l'univers SERVI, elle ne le récite
+              plus. Elle disait « ne contient que des déposants SEC » : c'était
+              vrai jusqu'à ce que la CVM brésilienne rejoigne la SEC, et une
+              phrase en dur devient fausse sans que rien ne la contredise. */}
           {view.emptyUnderBound && (
             <div className="text-text-primary">
               {formatNumber(0, 0)} résultat : ce zéro ne dit pas qu’aucune société ne franchit le
-              seuil — il dit que l’univers de cette borne ne contient que des déposants SEC. Retirer
-              la borne rend l’univers catégoriel complet.
+              seuil — il dit que l’univers de cette borne{' '}
+              {view.universeText ? (
+                <>
+                  se limite à : <span className="font-medium">{view.universeText}</span>
+                </>
+              ) : (
+                'ne couvre pas ces lignes'
+              )}
+              . Retirer la borne rend l’univers catégoriel complet.
             </div>
           )}
         </div>
