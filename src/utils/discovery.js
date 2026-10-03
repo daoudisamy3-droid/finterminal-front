@@ -288,7 +288,7 @@ export function snapshotSteps(payload) {
 //
 // `snapshot_date_source` (app/models/universe.py) a déjà grossi une fois : du
 // binaire `github_commit` / `ingestion_run` à quatre valeurs, avec une
-// cinquième en chantier (`b3_get_detail_run`, `feat/b3-market-cap`). Seule
+// cinquième en chantier (`b3_get_detail_run`, back `feat/b3-universe`). Seule
 // `ingestion_run` est un échec RÉEL de lecture (repli sur la date
 // d'exécution) ; les autres sont des faits de provenance.
 export const SNAPSHOT_SOURCE_RUN_FAILURE = 'ingestion_run';
