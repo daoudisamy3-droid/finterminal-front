@@ -283,6 +283,44 @@ export function snapshotSteps(payload) {
 }
 
 // ---------------------------------------------------------------------------
+// Origine de `snapshot_date` — une taxonomie OUVERTE, et une seule panne
+// ---------------------------------------------------------------------------
+//
+// `snapshot_date_source` (app/models/universe.py) a déjà grossi une fois : du
+// binaire `github_commit` / `ingestion_run` à quatre valeurs, avec une
+// cinquième en chantier (`b3_get_detail_run`, `feat/b3-market-cap`). Seule
+// `ingestion_run` est un échec RÉEL de lecture (repli sur la date
+// d'exécution) ; les autres sont des faits de provenance.
+export const SNAPSHOT_SOURCE_RUN_FAILURE = 'ingestion_run';
+
+// Libellé par valeur CONNUE et non-échec. `github_commit` (chemin heureux) et
+// toute valeur future non cataloguée n'ont PAS d'entrée ici, et c'est
+// volontaire : `snapshotSourceNote` ne rend alors AUCUN texte — jamais le
+// message de panne par défaut.
+export const SNAPSHOT_SOURCE_NOTES = {
+  github_commit_never_updated:
+    ' (date du dernier commit amont — ce fichier n’a plus été mis à jour depuis sa création)',
+  b3_get_detail_run:
+    ' (la source B3 ne date pas son annuaire par nature ; date d’ingestion)',
+};
+
+/**
+ * Le texte à apposer après la date du screener, selon `snapshot_date_source`.
+ *
+ * On teste l'ÉGALITÉ à la valeur d'échec, jamais l'inégalité au chemin
+ * heureux : `!== 'github_commit'` qualifierait de panne TOUTE valeur future,
+ * y compris une lecture plus fine qui n'en est pas une — la faute corrigée en
+ * front #64 sur un autre écran (un code d'univers inconnu pris pour une
+ * erreur). Ne JAMAIS inverser ce test vers une inégalité.
+ */
+export function snapshotSourceNote(snapshotDateSource) {
+  if (snapshotDateSource === SNAPSHOT_SOURCE_RUN_FAILURE) {
+    return ' (date d’ingestion, la date du dataset amont n’a pas pu être lue)';
+  }
+  return SNAPSHOT_SOURCE_NOTES[snapshotDateSource] ?? '';
+}
+
+// ---------------------------------------------------------------------------
 // Achats groupés d'initiés
 // ---------------------------------------------------------------------------
 

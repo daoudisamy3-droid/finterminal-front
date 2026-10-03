@@ -59,6 +59,8 @@ import {
   piotroskiIsPartial,
   piotroskiLabel,
   snapshotSteps,
+  snapshotSourceNote,
+  SNAPSHOT_SOURCE_RUN_FAILURE,
   toParamValue,
   valuePerBuyer,
 } from '../src/utils/discovery.js';
@@ -356,6 +358,41 @@ section('6. Les QUATRE dates de snapshot — jamais fondues en une');
   // étape sans date se lirait comme une panne d'ingestion.
   check('étape absente → ligne absente', snapshotSteps({ market_snapshot_date: '2026-09-18' }).length, 1);
   check('payload absent → aucune étape', snapshotSteps(null), []);
+}
+
+// ===========================================================================
+section('6bis. snapshot_date_source — une seule valeur est une panne');
+// ===========================================================================
+//
+// `SNAPSHOT_SOURCE_RUN_FAILURE` ('ingestion_run') est la SEULE valeur qui
+// déclenche le message de panne. Le défaut corrigé testait l'INÉGALITÉ au
+// chemin heureux ('github_commit') : toute valeur future — connue ou non —
+// aurait alors été lue comme un échec de lecture, y compris une valeur qui
+// raconte un fait de provenance plus fin, jamais une panne.
+{
+  check('la valeur d’échec est bien ingestion_run', SNAPSHOT_SOURCE_RUN_FAILURE, 'ingestion_run');
+  check('chemin heureux → aucune mention', snapshotSourceNote('github_commit'), '');
+  check(
+    'échec réel → le message de panne, et lui seul',
+    snapshotSourceNote('ingestion_run'),
+    ' (date d’ingestion, la date du dataset amont n’a pas pu être lue)',
+  );
+  check(
+    'amont jamais mis à jour → un fait, pas une panne',
+    snapshotSourceNote('github_commit_never_updated'),
+    ' (date du dernier commit amont — ce fichier n’a plus été mis à jour depuis sa création)',
+  );
+  check(
+    'B3 (chantier en cours) → un fait, pas une panne',
+    snapshotSourceNote('b3_get_detail_run'),
+    ' (la source B3 ne date pas son annuaire par nature ; date d’ingestion)',
+  );
+  // LE CAS QUI PROUVE LE CORRECTIF : une valeur INCONNUE du back, jamais
+  // cataloguée ici, ne doit JAMAIS retomber sur le message de panne. Avant le
+  // correctif, `!== 'github_commit'` l'aurait fait.
+  check('valeur totalement inconnue → aucun message de panne', snapshotSourceNote('une_valeur_future_jamais_vue'), '');
+  check('valeur absente (null) → aucun message de panne', snapshotSourceNote(null), '');
+  check('valeur absente (undefined) → aucun message de panne', snapshotSourceNote(undefined), '');
 }
 
 // ===========================================================================
