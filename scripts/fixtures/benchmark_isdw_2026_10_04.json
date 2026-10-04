@@ -1,0 +1,955 @@
+{
+ "composition": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "benchmark_currency": "USD",
+  "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": null,
+  "fund_overview": {
+   "family": "BlackRock Asset Management Ireland - ETF",
+   "legal_type": "Exchange Traded Fund",
+   "category_name": null,
+   "description": null
+  },
+  "top_holdings": {
+   "holdings": [
+    {
+     "symbol": "MSFT",
+     "name": "Microsoft Corp",
+     "weight": 0.1376309,
+     "weight_pct": 13.76309
+    },
+    {
+     "symbol": "MU",
+     "name": "Micron Technology Inc",
+     "weight": 0.0399684,
+     "weight_pct": 3.99684
+    },
+    {
+     "symbol": "TSLA",
+     "name": "Tesla Inc",
+     "weight": 0.0372889,
+     "weight_pct": 3.72889
+    },
+    {
+     "symbol": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "weight": 0.0288628,
+     "weight_pct": 2.88628
+    },
+    {
+     "symbol": "ASML.AS",
+     "name": "ASML Holding NV",
+     "weight": 0.025572801,
+     "weight_pct": 2.5572801
+    },
+    {
+     "symbol": "XOM",
+     "name": "ExxonMobil Holdings Corp",
+     "weight": 0.024723101,
+     "weight_pct": 2.4723101
+    },
+    {
+     "symbol": "JNJ",
+     "name": "Johnson & Johnson",
+     "weight": 0.0245087,
+     "weight_pct": 2.45087
+    },
+    {
+     "symbol": "CSCO",
+     "name": "Cisco Systems Inc",
+     "weight": 0.0164967,
+     "weight_pct": 1.64967
+    },
+    {
+     "symbol": "INTC",
+     "name": "Intel Corp",
+     "weight": 0.014928499,
+     "weight_pct": 1.4928499
+    },
+    {
+     "symbol": "LRCX",
+     "name": "Lam Research Corp",
+     "weight": 0.014339,
+     "weight_pct": 1.4339
+    }
+   ],
+   "count": 10,
+   "weight_covered": 0.364319801,
+   "weight_not_covered": 0.6356801990000001,
+   "is_complete_portfolio": false,
+   "note": "Les 10 PREMIÈRES lignes du fonds, pas sa composition. `weight_covered` dit quelle part du fonds elles représentent ; ces poids ne se normalisent jamais à 100 %."
+  },
+  "sector_weightings": {
+   "taxonomy": "yahoo_fund_sector",
+   "weights": {
+    "realestate": 0.0029,
+    "consumer_cyclical": 0.0588,
+    "basic_materials": 0.095,
+    "consumer_defensive": 0.0325,
+    "technology": 0.4351,
+    "communication_services": 0.0022,
+    "financial_services": 0.0,
+    "utilities": 0.0082,
+    "industrials": 0.1302,
+    "energy": 0.1125,
+    "healthcare": 0.122600004
+   },
+   "count": 11,
+   "sum": 1.000000004,
+   "sums_to_one": true,
+   "sum_tolerance": 1e-06,
+   "zero_weight_sectors": [
+    "financial_services"
+   ],
+   "note": "Référentiel Yahoo (clés snake_case anglaises), DISTINCT du `gics_sector_level_1` du portefeuille. La correspondance des deux est une table explicite, servie par `/portfolio/benchmark/sector-gaps`."
+  },
+  "fees": {
+   "expense_ratio": 0.006,
+   "expense_ratio_pct": 0.6,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Report Expense Ratio",
+   "note": "FRACTION : 0,006 = 0,60 %. Le second témoin mesuré (`.info.netExpenseRatio` = 0.6) est un POURCENTAGE du même chiffre. Les deux ne s'additionnent jamais."
+  },
+  "asset_classes": {
+   "weights": {
+    "cash_position": 0.0032,
+    "stock_position": 0.9968,
+    "bond_position": 0.0,
+    "preferred_position": 0.0,
+    "convertible_position": 0.0,
+    "other_position": 0.0
+   },
+   "sum": 1.0
+  },
+  "holdings_turnover": 0.32950002,
+  "refused_fields": {
+   "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
+   "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
+   "price_book": "equity_holdings rend 0.25421, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.25421 = 3.93 serait plausible.",
+   "price_sales": "equity_holdings rend 0.35337, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.35337 = 2.83 serait plausible.",
+   "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
+   "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+  },
+  "caveats": [
+   "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
+   "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
+   "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
+   "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
+  ],
+  "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
+ },
+ "composition_not_a_fund": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "benchmark_currency": "USD",
+  "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "not_a_fund",
+  "fund_overview": {
+   "family": null,
+   "legal_type": null,
+   "category_name": null,
+   "description": null
+  },
+  "top_holdings": {
+   "holdings": [],
+   "count": 0,
+   "weight_covered": null,
+   "weight_not_covered": null,
+   "is_complete_portfolio": false,
+   "note": "Les 10 PREMIÈRES lignes du fonds, pas sa composition. `weight_covered` dit quelle part du fonds elles représentent ; ces poids ne se normalisent jamais à 100 %."
+  },
+  "sector_weightings": {
+   "taxonomy": "yahoo_fund_sector",
+   "weights": {},
+   "count": 0,
+   "sum": null,
+   "sums_to_one": null,
+   "sum_tolerance": 1e-06,
+   "zero_weight_sectors": [],
+   "note": "Référentiel Yahoo (clés snake_case anglaises), DISTINCT du `gics_sector_level_1` du portefeuille. La correspondance des deux est une table explicite, servie par `/portfolio/benchmark/sector-gaps`."
+  },
+  "fees": {
+   "expense_ratio": null,
+   "expense_ratio_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Report Expense Ratio",
+   "note": "FRACTION : 0,006 = 0,60 %. Le second témoin mesuré (`.info.netExpenseRatio` = 0.6) est un POURCENTAGE du même chiffre. Les deux ne s'additionnent jamais."
+  },
+  "asset_classes": {
+   "weights": {},
+   "sum": null
+  },
+  "holdings_turnover": null,
+  "refused_fields": {
+   "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
+   "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
+   "price_book": "equity_holdings rend 0.25421, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.25421 = 3.93 serait plausible.",
+   "price_sales": "equity_holdings rend 0.35337, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.35337 = 2.83 serait plausible.",
+   "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
+   "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+  },
+  "caveats": [
+   "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
+   "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
+   "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
+   "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
+  ],
+  "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
+ },
+ "composition_symbol_not_found": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "benchmark_currency": "USD",
+  "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "symbol_not_found",
+  "fund_overview": {
+   "family": null,
+   "legal_type": null,
+   "category_name": null,
+   "description": null
+  },
+  "top_holdings": {
+   "holdings": [],
+   "count": 0,
+   "weight_covered": null,
+   "weight_not_covered": null,
+   "is_complete_portfolio": false,
+   "note": "Les 10 PREMIÈRES lignes du fonds, pas sa composition. `weight_covered` dit quelle part du fonds elles représentent ; ces poids ne se normalisent jamais à 100 %."
+  },
+  "sector_weightings": {
+   "taxonomy": "yahoo_fund_sector",
+   "weights": {},
+   "count": 0,
+   "sum": null,
+   "sums_to_one": null,
+   "sum_tolerance": 1e-06,
+   "zero_weight_sectors": [],
+   "note": "Référentiel Yahoo (clés snake_case anglaises), DISTINCT du `gics_sector_level_1` du portefeuille. La correspondance des deux est une table explicite, servie par `/portfolio/benchmark/sector-gaps`."
+  },
+  "fees": {
+   "expense_ratio": null,
+   "expense_ratio_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Report Expense Ratio",
+   "note": "FRACTION : 0,006 = 0,60 %. Le second témoin mesuré (`.info.netExpenseRatio` = 0.6) est un POURCENTAGE du même chiffre. Les deux ne s'additionnent jamais."
+  },
+  "asset_classes": {
+   "weights": {},
+   "sum": null
+  },
+  "holdings_turnover": null,
+  "refused_fields": {
+   "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
+   "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
+   "price_book": "equity_holdings rend 0.25421, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.25421 = 3.93 serait plausible.",
+   "price_sales": "equity_holdings rend 0.35337, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.35337 = 2.83 serait plausible.",
+   "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
+   "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+  },
+  "caveats": [
+   "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
+   "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
+   "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
+   "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
+  ],
+  "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
+ },
+ "composition_source_unavailable": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "benchmark_currency": "USD",
+  "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "source_unavailable",
+  "fund_overview": {
+   "family": null,
+   "legal_type": null,
+   "category_name": null,
+   "description": null
+  },
+  "top_holdings": {
+   "holdings": [],
+   "count": 0,
+   "weight_covered": null,
+   "weight_not_covered": null,
+   "is_complete_portfolio": false,
+   "note": "Les 10 PREMIÈRES lignes du fonds, pas sa composition. `weight_covered` dit quelle part du fonds elles représentent ; ces poids ne se normalisent jamais à 100 %."
+  },
+  "sector_weightings": {
+   "taxonomy": "yahoo_fund_sector",
+   "weights": {},
+   "count": 0,
+   "sum": null,
+   "sums_to_one": null,
+   "sum_tolerance": 1e-06,
+   "zero_weight_sectors": [],
+   "note": "Référentiel Yahoo (clés snake_case anglaises), DISTINCT du `gics_sector_level_1` du portefeuille. La correspondance des deux est une table explicite, servie par `/portfolio/benchmark/sector-gaps`."
+  },
+  "fees": {
+   "expense_ratio": null,
+   "expense_ratio_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Report Expense Ratio",
+   "note": "FRACTION : 0,006 = 0,60 %. Le second témoin mesuré (`.info.netExpenseRatio` = 0.6) est un POURCENTAGE du même chiffre. Les deux ne s'additionnent jamais."
+  },
+  "asset_classes": {
+   "weights": {},
+   "sum": null
+  },
+  "holdings_turnover": null,
+  "refused_fields": {
+   "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
+   "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
+   "price_book": "equity_holdings rend 0.25421, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.25421 = 3.93 serait plausible.",
+   "price_sales": "equity_holdings rend 0.35337, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.35337 = 2.83 serait plausible.",
+   "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
+   "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+  },
+  "caveats": [
+   "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
+   "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
+   "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
+   "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
+  ],
+  "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
+ },
+ "composition_no_benchmark_sector_weightings": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "benchmark_currency": "USD",
+  "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "no_benchmark_sector_weightings",
+  "fund_overview": {
+   "family": null,
+   "legal_type": null,
+   "category_name": null,
+   "description": null
+  },
+  "top_holdings": {
+   "holdings": [],
+   "count": 0,
+   "weight_covered": null,
+   "weight_not_covered": null,
+   "is_complete_portfolio": false,
+   "note": "Les 10 PREMIÈRES lignes du fonds, pas sa composition. `weight_covered` dit quelle part du fonds elles représentent ; ces poids ne se normalisent jamais à 100 %."
+  },
+  "sector_weightings": {
+   "taxonomy": "yahoo_fund_sector",
+   "weights": {},
+   "count": 0,
+   "sum": null,
+   "sums_to_one": null,
+   "sum_tolerance": 1e-06,
+   "zero_weight_sectors": [],
+   "note": "Référentiel Yahoo (clés snake_case anglaises), DISTINCT du `gics_sector_level_1` du portefeuille. La correspondance des deux est une table explicite, servie par `/portfolio/benchmark/sector-gaps`."
+  },
+  "fees": {
+   "expense_ratio": null,
+   "expense_ratio_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Report Expense Ratio",
+   "note": "FRACTION : 0,006 = 0,60 %. Le second témoin mesuré (`.info.netExpenseRatio` = 0.6) est un POURCENTAGE du même chiffre. Les deux ne s'additionnent jamais."
+  },
+  "asset_classes": {
+   "weights": {},
+   "sum": null
+  },
+  "holdings_turnover": null,
+  "refused_fields": {
+   "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
+   "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
+   "price_book": "equity_holdings rend 0.25421, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.25421 = 3.93 serait plausible.",
+   "price_sales": "equity_holdings rend 0.35337, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.35337 = 2.83 serait plausible.",
+   "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
+   "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+  },
+  "caveats": [
+   "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
+   "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
+   "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
+   "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
+  ],
+  "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
+ },
+ "sector_gaps": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "basis": "current_value_eur",
+  "portfolio_taxonomy": "gics_sector_level_1",
+  "benchmark_taxonomy": "yahoo_fund_sector",
+  "sector_mapping_rule": "explicit_table_yahoo_fund_sector_to_gics_sector_level_1",
+  "valuation_date": "2026-10-02",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": null,
+  "gaps": [
+   {
+    "sector": "Communication Services",
+    "benchmark_sector_key": "communication_services",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0022,
+    "gap_pct": -0.0022,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "benchmark_sector_key": "consumer_cyclical",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0588,
+    "gap_pct": -0.0588,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Consumer Staples",
+    "benchmark_sector_key": "consumer_defensive",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0325,
+    "gap_pct": -0.0325,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Energy",
+    "benchmark_sector_key": "energy",
+    "portfolio_pct": 0.16322707115343835,
+    "benchmark_pct": 0.1125,
+    "gap_pct": 0.050727071153438344,
+    "portfolio_value_eur": 48.17789880769696,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Financials",
+    "benchmark_sector_key": "financial_services",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0,
+    "gap_pct": 0.0,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Health Care",
+    "benchmark_sector_key": "healthcare",
+    "portfolio_pct": 0.2395865420477364,
+    "benchmark_pct": 0.122600004,
+    "gap_pct": 0.11698653804773641,
+    "portfolio_value_eur": 70.7160650307284,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Industrials",
+    "benchmark_sector_key": "industrials",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.1302,
+    "gap_pct": -0.1302,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Information Technology",
+    "benchmark_sector_key": "technology",
+    "portfolio_pct": 0.4389425043065038,
+    "benchmark_pct": 0.4351,
+    "gap_pct": 0.003842504306503791,
+    "portfolio_value_eur": 129.55772229103286,
+    "portfolio_lines": 3
+   },
+   {
+    "sector": "Materials",
+    "benchmark_sector_key": "basic_materials",
+    "portfolio_pct": 0.15824388249232138,
+    "benchmark_pct": 0.095,
+    "gap_pct": 0.06324388249232138,
+    "portfolio_value_eur": 46.70706705559578,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Real Estate",
+    "benchmark_sector_key": "realestate",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0029,
+    "gap_pct": -0.0029,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Utilities",
+    "benchmark_sector_key": "utilities",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0082,
+    "gap_pct": -0.0082,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   }
+  ],
+  "portfolio_unknown_sector": {
+   "value_eur": 0.0,
+   "pct": 0.0,
+   "lines": 0,
+   "tickers": [],
+   "benchmark_counterpart": null
+  },
+  "unmapped": {
+   "benchmark_sector_keys": [],
+   "benchmark_weight_unmapped": 0,
+   "portfolio_sectors": [],
+   "portfolio_weight_unmapped": 0
+  },
+  "totals": {
+   "portfolio_mapped_pct": 0.9999999999999999,
+   "portfolio_unknown_pct": 0.0,
+   "benchmark_pct": 1.000000004,
+   "gap_sum_pct": -4.000000082462346e-09,
+   "gap_sum_closes": true,
+   "tolerance": 1e-06
+  },
+  "note": "Écart de poids sectoriel, en parts de 1. Positif = le portefeuille pèse PLUS que le fonds sur ce secteur, négatif = moins. Les onze secteurs sont énumérés, y compris ceux dont l'un des deux côtés vaut zéro. Base `current_value_eur`, la même que `weight` et `concentration` : les axes devise, ligne et secteur découpent le MÊME euro et ne s'additionnent pas.",
+  "caveats": [
+   "L'écart rapproche deux CLASSIFICATIONS, pas deux listes de constituants. La table de correspondance relie des LIBELLÉS (11 clés Yahoo ↔ 11 secteurs GICS niveau 1) ; Yahoo et GICS ne classent pas chaque société identiquement, et aucune mesure du dépôt ne quantifie ce désaccord — `top_holdings` n'expose que 10 constituants, soit 36,43 % du fonds.",
+   "La classification du portefeuille vient de `universe.sector` (FinanceDatabase), approximée par la communauté et datée par son instantané. Elle n'alimente aucun signal ni aucun calcul de risque.",
+   "Les sept secteurs que le portefeuille ne détient pas sont servis à 0,0 : le dénominateur est connu et aucun euro n'y est placé. C'est une mesure, pas une absence de mesure.",
+   "La part du portefeuille SANS secteur connu est servie à part, dans `portfolio_unknown_sector`. Elle n'est jamais répartie au prorata et jamais retirée du total : c'est pourquoi la somme des écarts ne ferme pas à zéro dès qu'elle est non nulle.",
+   "La somme des écarts vaut `portfolio_mapped_pct − benchmark_pct`, et le benchmark somme à 1,000000004. `gap_sum_closes` dit si l'identité tient dans la tolérance ; les trois termes sont servis pour être revérifiés."
+  ]
+ },
+ "sector_gaps_unknown": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "basis": "current_value_eur",
+  "portfolio_taxonomy": "gics_sector_level_1",
+  "benchmark_taxonomy": "yahoo_fund_sector",
+  "sector_mapping_rule": "explicit_table_yahoo_fund_sector_to_gics_sector_level_1",
+  "valuation_date": "2026-10-02",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": null,
+  "gaps": [
+   {
+    "sector": "Communication Services",
+    "benchmark_sector_key": "communication_services",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0022,
+    "gap_pct": -0.0022,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "benchmark_sector_key": "consumer_cyclical",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0588,
+    "gap_pct": -0.0588,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Consumer Staples",
+    "benchmark_sector_key": "consumer_defensive",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0325,
+    "gap_pct": -0.0325,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Energy",
+    "benchmark_sector_key": "energy",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.1125,
+    "gap_pct": -0.1125,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Financials",
+    "benchmark_sector_key": "financial_services",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0,
+    "gap_pct": 0.0,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Health Care",
+    "benchmark_sector_key": "healthcare",
+    "portfolio_pct": 0.2395865420477364,
+    "benchmark_pct": 0.122600004,
+    "gap_pct": 0.11698653804773641,
+    "portfolio_value_eur": 70.7160650307284,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Industrials",
+    "benchmark_sector_key": "industrials",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.1302,
+    "gap_pct": -0.1302,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Information Technology",
+    "benchmark_sector_key": "technology",
+    "portfolio_pct": 0.4389425043065038,
+    "benchmark_pct": 0.4351,
+    "gap_pct": 0.003842504306503791,
+    "portfolio_value_eur": 129.55772229103286,
+    "portfolio_lines": 3
+   },
+   {
+    "sector": "Materials",
+    "benchmark_sector_key": "basic_materials",
+    "portfolio_pct": 0.15824388249232138,
+    "benchmark_pct": 0.095,
+    "gap_pct": 0.06324388249232138,
+    "portfolio_value_eur": 46.70706705559578,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Real Estate",
+    "benchmark_sector_key": "realestate",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0029,
+    "gap_pct": -0.0029,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Utilities",
+    "benchmark_sector_key": "utilities",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0082,
+    "gap_pct": -0.0082,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   }
+  ],
+  "portfolio_unknown_sector": {
+   "value_eur": 48.17789880769696,
+   "pct": 0.16322707115343835,
+   "lines": 1,
+   "tickers": [
+    "EOG"
+   ],
+   "benchmark_counterpart": null
+  },
+  "unmapped": {
+   "benchmark_sector_keys": [],
+   "benchmark_weight_unmapped": 0,
+   "portfolio_sectors": [],
+   "portfolio_weight_unmapped": 0
+  },
+  "totals": {
+   "portfolio_mapped_pct": 0.8367729288465615,
+   "portfolio_unknown_pct": 0.16322707115343835,
+   "benchmark_pct": 1.000000004,
+   "gap_sum_pct": -0.16322707515343843,
+   "gap_sum_closes": false,
+   "tolerance": 1e-06
+  },
+  "note": "Écart de poids sectoriel, en parts de 1. Positif = le portefeuille pèse PLUS que le fonds sur ce secteur, négatif = moins. Les onze secteurs sont énumérés, y compris ceux dont l'un des deux côtés vaut zéro. Base `current_value_eur`, la même que `weight` et `concentration` : les axes devise, ligne et secteur découpent le MÊME euro et ne s'additionnent pas.",
+  "caveats": [
+   "L'écart rapproche deux CLASSIFICATIONS, pas deux listes de constituants. La table de correspondance relie des LIBELLÉS (11 clés Yahoo ↔ 11 secteurs GICS niveau 1) ; Yahoo et GICS ne classent pas chaque société identiquement, et aucune mesure du dépôt ne quantifie ce désaccord — `top_holdings` n'expose que 10 constituants, soit 36,43 % du fonds.",
+   "La classification du portefeuille vient de `universe.sector` (FinanceDatabase), approximée par la communauté et datée par son instantané. Elle n'alimente aucun signal ni aucun calcul de risque.",
+   "Les sept secteurs que le portefeuille ne détient pas sont servis à 0,0 : le dénominateur est connu et aucun euro n'y est placé. C'est une mesure, pas une absence de mesure.",
+   "La part du portefeuille SANS secteur connu est servie à part, dans `portfolio_unknown_sector`. Elle n'est jamais répartie au prorata et jamais retirée du total : c'est pourquoi la somme des écarts ne ferme pas à zéro dès qu'elle est non nulle.",
+   "La somme des écarts vaut `portfolio_mapped_pct − benchmark_pct`, et le benchmark somme à 1,000000004. `gap_sum_closes` dit si l'identité tient dans la tolérance ; les trois termes sont servis pour être revérifiés."
+  ]
+ },
+ "sector_gaps_unmapped": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "basis": "current_value_eur",
+  "portfolio_taxonomy": "gics_sector_level_1",
+  "benchmark_taxonomy": "yahoo_fund_sector",
+  "sector_mapping_rule": "explicit_table_yahoo_fund_sector_to_gics_sector_level_1",
+  "valuation_date": "2026-10-02",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": null,
+  "gaps": [
+   {
+    "sector": "Communication Services",
+    "benchmark_sector_key": "communication_services",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0022,
+    "gap_pct": -0.0022,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "benchmark_sector_key": "consumer_cyclical",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0588,
+    "gap_pct": -0.0588,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Consumer Staples",
+    "benchmark_sector_key": "consumer_defensive",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0325,
+    "gap_pct": -0.0325,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Energy",
+    "benchmark_sector_key": "energy",
+    "portfolio_pct": 0.16322707115343835,
+    "benchmark_pct": 0.1125,
+    "gap_pct": 0.050727071153438344,
+    "portfolio_value_eur": 48.17789880769696,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Financials",
+    "benchmark_sector_key": "financial_services",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0,
+    "gap_pct": 0.0,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Health Care",
+    "benchmark_sector_key": "healthcare",
+    "portfolio_pct": 0.2395865420477364,
+    "benchmark_pct": 0.122600004,
+    "gap_pct": 0.11698653804773641,
+    "portfolio_value_eur": 70.7160650307284,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Industrials",
+    "benchmark_sector_key": "industrials",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.1302,
+    "gap_pct": -0.1302,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Information Technology",
+    "benchmark_sector_key": "technology",
+    "portfolio_pct": 0.4389425043065038,
+    "benchmark_pct": 0.4351,
+    "gap_pct": 0.003842504306503791,
+    "portfolio_value_eur": 129.55772229103286,
+    "portfolio_lines": 3
+   },
+   {
+    "sector": "Materials",
+    "benchmark_sector_key": "basic_materials",
+    "portfolio_pct": 0.15824388249232138,
+    "benchmark_pct": 0.095,
+    "gap_pct": 0.06324388249232138,
+    "portfolio_value_eur": 46.70706705559578,
+    "portfolio_lines": 1
+   },
+   {
+    "sector": "Real Estate",
+    "benchmark_sector_key": "realestate",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": 0.0029,
+    "gap_pct": -0.0029,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   },
+   {
+    "sector": "Utilities",
+    "benchmark_sector_key": "utilities",
+    "portfolio_pct": 0.0,
+    "benchmark_pct": null,
+    "gap_pct": null,
+    "portfolio_value_eur": 0.0,
+    "portfolio_lines": 0
+   }
+  ],
+  "portfolio_unknown_sector": {
+   "value_eur": 0.0,
+   "pct": 0.0,
+   "lines": 0,
+   "tickers": [],
+   "benchmark_counterpart": null
+  },
+  "unmapped": {
+   "benchmark_sector_keys": [
+    "crypto_assets"
+   ],
+   "benchmark_weight_unmapped": 0.0082,
+   "portfolio_sectors": [],
+   "portfolio_weight_unmapped": 0
+  },
+  "totals": {
+   "portfolio_mapped_pct": 0.9999999999999999,
+   "portfolio_unknown_pct": 0.0,
+   "benchmark_pct": 1.000000004,
+   "gap_sum_pct": 0.008199995999999918,
+   "gap_sum_closes": false,
+   "tolerance": 1e-06
+  },
+  "note": "Écart de poids sectoriel, en parts de 1. Positif = le portefeuille pèse PLUS que le fonds sur ce secteur, négatif = moins. Les onze secteurs sont énumérés, y compris ceux dont l'un des deux côtés vaut zéro. Base `current_value_eur`, la même que `weight` et `concentration` : les axes devise, ligne et secteur découpent le MÊME euro et ne s'additionnent pas.",
+  "caveats": [
+   "L'écart rapproche deux CLASSIFICATIONS, pas deux listes de constituants. La table de correspondance relie des LIBELLÉS (11 clés Yahoo ↔ 11 secteurs GICS niveau 1) ; Yahoo et GICS ne classent pas chaque société identiquement, et aucune mesure du dépôt ne quantifie ce désaccord — `top_holdings` n'expose que 10 constituants, soit 36,43 % du fonds.",
+   "La classification du portefeuille vient de `universe.sector` (FinanceDatabase), approximée par la communauté et datée par son instantané. Elle n'alimente aucun signal ni aucun calcul de risque.",
+   "Les sept secteurs que le portefeuille ne détient pas sont servis à 0,0 : le dénominateur est connu et aucun euro n'y est placé. C'est une mesure, pas une absence de mesure.",
+   "La part du portefeuille SANS secteur connu est servie à part, dans `portfolio_unknown_sector`. Elle n'est jamais répartie au prorata et jamais retirée du total : c'est pourquoi la somme des écarts ne ferme pas à zéro dès qu'elle est non nulle.",
+   "La somme des écarts vaut `portfolio_mapped_pct − benchmark_pct`, et le benchmark somme à 1,000000004. `gap_sum_closes` dit si l'identité tient dans la tolérance ; les trois termes sont servis pour être revérifiés."
+  ]
+ },
+ "sector_gaps_no_exposure": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "basis": "current_value_eur",
+  "portfolio_taxonomy": "gics_sector_level_1",
+  "benchmark_taxonomy": "yahoo_fund_sector",
+  "sector_mapping_rule": "explicit_table_yahoo_fund_sector_to_gics_sector_level_1",
+  "valuation_date": "2026-10-02",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "no_portfolio_sector_exposure",
+  "gaps": [],
+  "portfolio_unknown_sector": {
+   "value_eur": 0.0,
+   "pct": null,
+   "lines": 0,
+   "tickers": [],
+   "benchmark_counterpart": null
+  },
+  "unmapped": {
+   "benchmark_sector_keys": [],
+   "benchmark_weight_unmapped": 0,
+   "portfolio_sectors": [],
+   "portfolio_weight_unmapped": 0
+  },
+  "totals": {
+   "portfolio_mapped_pct": null,
+   "portfolio_unknown_pct": null,
+   "benchmark_pct": null,
+   "gap_sum_pct": null,
+   "gap_sum_closes": null,
+   "tolerance": 1e-06
+  },
+  "note": "Écart de poids sectoriel, en parts de 1. Positif = le portefeuille pèse PLUS que le fonds sur ce secteur, négatif = moins. Les onze secteurs sont énumérés, y compris ceux dont l'un des deux côtés vaut zéro. Base `current_value_eur`, la même que `weight` et `concentration` : les axes devise, ligne et secteur découpent le MÊME euro et ne s'additionnent pas.",
+  "caveats": [
+   "L'écart rapproche deux CLASSIFICATIONS, pas deux listes de constituants. La table de correspondance relie des LIBELLÉS (11 clés Yahoo ↔ 11 secteurs GICS niveau 1) ; Yahoo et GICS ne classent pas chaque société identiquement, et aucune mesure du dépôt ne quantifie ce désaccord — `top_holdings` n'expose que 10 constituants, soit 36,43 % du fonds.",
+   "La classification du portefeuille vient de `universe.sector` (FinanceDatabase), approximée par la communauté et datée par son instantané. Elle n'alimente aucun signal ni aucun calcul de risque.",
+   "Les sept secteurs que le portefeuille ne détient pas sont servis à 0,0 : le dénominateur est connu et aucun euro n'y est placé. C'est une mesure, pas une absence de mesure.",
+   "La part du portefeuille SANS secteur connu est servie à part, dans `portfolio_unknown_sector`. Elle n'est jamais répartie au prorata et jamais retirée du total : c'est pourquoi la somme des écarts ne ferme pas à zéro dès qu'elle est non nulle.",
+   "La somme des écarts vaut `portfolio_mapped_pct − benchmark_pct`, et le benchmark somme à 1,000000004. `gap_sum_closes` dit si l'identité tient dans la tolérance ; les trois termes sont servis pour être revérifiés."
+  ]
+ },
+ "sector_gaps_no_weightings": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "basis": "current_value_eur",
+  "portfolio_taxonomy": "gics_sector_level_1",
+  "benchmark_taxonomy": "yahoo_fund_sector",
+  "sector_mapping_rule": "explicit_table_yahoo_fund_sector_to_gics_sector_level_1",
+  "valuation_date": "2026-10-02",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "no_benchmark_sector_weightings",
+  "gaps": [],
+  "portfolio_unknown_sector": {
+   "value_eur": 0.0,
+   "pct": 0.0,
+   "lines": 0,
+   "tickers": [],
+   "benchmark_counterpart": null
+  },
+  "unmapped": {
+   "benchmark_sector_keys": [],
+   "benchmark_weight_unmapped": 0.0,
+   "portfolio_sectors": [],
+   "portfolio_weight_unmapped": 0.0
+  },
+  "totals": {
+   "portfolio_mapped_pct": null,
+   "portfolio_unknown_pct": 0.0,
+   "benchmark_pct": null,
+   "gap_sum_pct": null,
+   "gap_sum_closes": null,
+   "tolerance": 1e-06
+  },
+  "note": "Écart de poids sectoriel, en parts de 1. Positif = le portefeuille pèse PLUS que le fonds sur ce secteur, négatif = moins. Les onze secteurs sont énumérés, y compris ceux dont l'un des deux côtés vaut zéro. Base `current_value_eur`, la même que `weight` et `concentration` : les axes devise, ligne et secteur découpent le MÊME euro et ne s'additionnent pas.",
+  "caveats": [
+   "L'écart rapproche deux CLASSIFICATIONS, pas deux listes de constituants. La table de correspondance relie des LIBELLÉS (11 clés Yahoo ↔ 11 secteurs GICS niveau 1) ; Yahoo et GICS ne classent pas chaque société identiquement, et aucune mesure du dépôt ne quantifie ce désaccord — `top_holdings` n'expose que 10 constituants, soit 36,43 % du fonds.",
+   "La classification du portefeuille vient de `universe.sector` (FinanceDatabase), approximée par la communauté et datée par son instantané. Elle n'alimente aucun signal ni aucun calcul de risque.",
+   "Les sept secteurs que le portefeuille ne détient pas sont servis à 0,0 : le dénominateur est connu et aucun euro n'y est placé. C'est une mesure, pas une absence de mesure.",
+   "La part du portefeuille SANS secteur connu est servie à part, dans `portfolio_unknown_sector`. Elle n'est jamais répartie au prorata et jamais retirée du total : c'est pourquoi la somme des écarts ne ferme pas à zéro dès qu'elle est non nulle.",
+   "La somme des écarts vaut `portfolio_mapped_pct − benchmark_pct`, et le benchmark somme à 1,000000004. `gap_sum_closes` dit si l'identité tient dans la tolérance ; les trois termes sont servis pour être revérifiés."
+  ]
+ },
+ "sector_gaps_source_unavailable": {
+  "shape_version": "v1",
+  "source": "yfinance",
+  "benchmark_symbol": "ISDW.L",
+  "basis": "current_value_eur",
+  "portfolio_taxonomy": "gics_sector_level_1",
+  "benchmark_taxonomy": "yahoo_fund_sector",
+  "sector_mapping_rule": "explicit_table_yahoo_fund_sector_to_gics_sector_level_1",
+  "valuation_date": "2026-10-02",
+  "as_of": "2026-10-04T12:00:00+00:00",
+  "unavailable_reason": "source_unavailable",
+  "gaps": [],
+  "portfolio_unknown_sector": {
+   "value_eur": 0.0,
+   "pct": 0.0,
+   "lines": 0,
+   "tickers": [],
+   "benchmark_counterpart": null
+  },
+  "unmapped": {
+   "benchmark_sector_keys": [],
+   "benchmark_weight_unmapped": 0.0,
+   "portfolio_sectors": [],
+   "portfolio_weight_unmapped": 0.0
+  },
+  "totals": {
+   "portfolio_mapped_pct": null,
+   "portfolio_unknown_pct": 0.0,
+   "benchmark_pct": null,
+   "gap_sum_pct": null,
+   "gap_sum_closes": null,
+   "tolerance": 1e-06
+  },
+  "note": "Écart de poids sectoriel, en parts de 1. Positif = le portefeuille pèse PLUS que le fonds sur ce secteur, négatif = moins. Les onze secteurs sont énumérés, y compris ceux dont l'un des deux côtés vaut zéro. Base `current_value_eur`, la même que `weight` et `concentration` : les axes devise, ligne et secteur découpent le MÊME euro et ne s'additionnent pas.",
+  "caveats": [
+   "L'écart rapproche deux CLASSIFICATIONS, pas deux listes de constituants. La table de correspondance relie des LIBELLÉS (11 clés Yahoo ↔ 11 secteurs GICS niveau 1) ; Yahoo et GICS ne classent pas chaque société identiquement, et aucune mesure du dépôt ne quantifie ce désaccord — `top_holdings` n'expose que 10 constituants, soit 36,43 % du fonds.",
+   "La classification du portefeuille vient de `universe.sector` (FinanceDatabase), approximée par la communauté et datée par son instantané. Elle n'alimente aucun signal ni aucun calcul de risque.",
+   "Les sept secteurs que le portefeuille ne détient pas sont servis à 0,0 : le dénominateur est connu et aucun euro n'y est placé. C'est une mesure, pas une absence de mesure.",
+   "La part du portefeuille SANS secteur connu est servie à part, dans `portfolio_unknown_sector`. Elle n'est jamais répartie au prorata et jamais retirée du total : c'est pourquoi la somme des écarts ne ferme pas à zéro dès qu'elle est non nulle.",
+   "La somme des écarts vaut `portfolio_mapped_pct − benchmark_pct`, et le benchmark somme à 1,000000004. `gap_sum_closes` dit si l'identité tient dans la tolérance ; les trois termes sont servis pour être revérifiés."
+  ]
+ }
+}

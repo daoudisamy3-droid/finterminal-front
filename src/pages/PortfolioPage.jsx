@@ -19,9 +19,10 @@ import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
 import PortfolioTabs from '../components/portfolio/PortfolioTabs';
 import WatchlistSection from '../components/portfolio/WatchlistSection';
+import BenchmarkSection from '../components/portfolio/BenchmarkSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
-import { Plus, Star, Wallet } from 'lucide-react';
+import { GitCompare, Plus, Star, Wallet } from 'lucide-react';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -66,10 +67,17 @@ function PriceStamp({ row }) {
   );
 }
 
-// Les deux onglets de la page. L'ordre est celui de la lecture : on vient ici
-// pour son portefeuille, la watchlist est ce qu'on consulte ensuite.
+// Les TROIS onglets de la page. L'ordre est celui de la lecture : on vient ici
+// pour son portefeuille, le benchmark est ce contre quoi on le lit, la
+// watchlist est ce qu'on consulte ensuite.
+//
+// « Benchmark » se place donc en DEUXIÈME et pas en dernier : ses deux
+// panneaux décrivent le fonds contre lequel les cartes de performance de
+// l'onglet Portefeuille se mesurent déjà (`PerformanceHeader`,
+// `PortfolioValueChart`). La watchlist, elle, ne parle pas du portefeuille.
 const PORTFOLIO_TABS = [
   { id: 'portefeuille', label: 'Portefeuille', icon: Wallet },
+  { id: 'benchmark', label: 'Benchmark', icon: GitCompare },
   { id: 'watchlist', label: 'Watchlist', icon: Star },
 ];
 
@@ -95,8 +103,16 @@ export default function PortfolioPage() {
               a son propre hook et son propre endpoint. Une panne de la
               valorisation ne doit pas emporter une liste qui n'en dépend pas —
               c'est la même règle que `RiskSection`, qui porte déjà ses propres
-              états. */}
-          {tab === 'watchlist' ? (
+              états.
+
+              Le benchmark est hors de cette garde pour la MÊME raison, et une
+              de plus : `/benchmark/composition` ne touche pas la base côté
+              back, donc il décrit le fonds même quand `/summary` est muet.
+              `active` câble le `enabled` de ses deux hooks : ouvrir la page
+              Portefeuille ne coûte aucun des deux appels. */}
+          {tab === 'benchmark' ? (
+            <BenchmarkSection active={tab === 'benchmark'} />
+          ) : tab === 'watchlist' ? (
             <WatchlistSection />
           ) : isLoading ? (
             <PortfolioSkeleton />

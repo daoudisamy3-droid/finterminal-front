@@ -113,6 +113,34 @@ export async function fetchPortfolioBenchmark() {
   return data;
 }
 
+// LES DEUX PANNEAUX DU SOUS-ONGLET BENCHMARK. Rien à intercepter ici non
+// plus, et pour une raison écrite dans le contrat du back
+// (`docs/benchmark-isdw-composition.md` §1) : les deux rendent TOUJOURS 200,
+// jamais 404 ni 503, précisément pour que le front n'ait qu'UN chemin à gérer
+// — lire `unavailable_reason`, dont les six valeurs sont disjointes.
+//
+// Les enveloppant « par symétrie » avec l'interception `out_of_coverage`
+// inventerait un cas que ces routes ne produisent pas.
+//
+// `/composition` ne touche pas la base : elle ne décrit que le FONDS, donc
+// elle répond même `DATABASE_URL` absente. `/sector-gaps` lit `/summary`.
+//
+// **Objet métier NU** : pas d'enveloppe `{source, data}`. C'est la forme des
+// endpoints *ticker*, et tous les `/portfolio/*` servent à plat.
+export async function fetchBenchmarkComposition() {
+  const { data } = await apiClient.get(
+    '/api/v1/portfolio/benchmark/composition'
+  );
+  return data;
+}
+
+export async function fetchBenchmarkSectorGaps() {
+  const { data } = await apiClient.get(
+    '/api/v1/portfolio/benchmark/sector-gaps'
+  );
+  return data;
+}
+
 // Performance HORS FLUX (TWR) du portefeuille, contre ISDW.L. Toujours un 200 :
 // une absence (`no_valuation`, `incomplete_valuation`…) arrive dans
 // `unavailable_reason`, comme sur `/history` et `/benchmark`. Rien à

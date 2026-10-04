@@ -11,7 +11,7 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **eighteen `npm run check:*` scripts** (pure-logic assertions replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **nineteen `npm run check:*` scripts** (**2 580 assertions**, counted 2026-10-04 by running all nineteen — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -87,7 +87,7 @@ Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout rout
 
 Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `Monde`) each repeat the shell manually — `<div className="min-h-screen bg-bg text-text-primary flex"><Sidebar/><div className="flex-1 flex flex-col min-w-0"><TopBar/><main .../></div></div>`. There is no shared layout component; match the existing markup when adding a page, and register it in `NAV_ITEMS` in `Sidebar.jsx`.
 
-`MarketsPage` uses local `useState` sub-tabs (not routes) for indices/**sectors**/**valuation**/forex/commodities/ipo — six now, the two middle ones from the discovery work. `ScreenerPage` has the same pattern with two views (`filters`, `insiders`). `Monde` is just an iframe onto an external WorldMonitor app, configured in `src/config/worldMonitor.js`.
+`MarketsPage` uses local `useState` sub-tabs (not routes) for indices/**sectors**/**valuation**/forex/commodities/ipo — six now, the two middle ones from the discovery work. `PortfolioPage` has the same pattern with **three** sub-tabs (`portefeuille`, `benchmark`, `watchlist`) declared in `PORTFOLIO_TABS`; the third one is what opened the switch-to-routes question `PortfolioTabs.jsx` documents, and the bar now carries `overflow-x-auto` + `shrink-0` as the same last-resort net `TickerTabs` already has. `ScreenerPage` has the same pattern with two views (`filters`, `insiders`). `Monde` is just an iframe onto an external WorldMonitor app, configured in `src/config/worldMonitor.js`.
 
 ## Conventions
 
@@ -149,6 +149,116 @@ Five EDGAR families are wired today: `holders` and `insiders` (`SmartMoneyTab`),
 **The risk section states its measurement currency.** The page is denominated in euros, `/portfolio/risk` measures in dollars — measured at 24,46 % against 23,88 % annualised on the real portfolio, a 0,58 point gap. No monetary amount is displayed there (zero `formatCurrency` in the subtree), so nothing was mislabelled; the volatilities themselves are simply a dollar investor's. The note is **provisional** and says so in a comment: when the back serves both accounting currencies, the figure changes rather than the warning accumulating.
 
 **The dividend amount and its yield-on-cost follow the SAME display rule**, deliberately. The back cannot yet distinguish "no dividend received" from "zero", so rendering « 0,00 % » under a « — » would put two neighbouring cells in contradiction. The ambiguity stays in **one** place and lifts at once when the back serves `null`.
+
+### Portfolio › Benchmark sub-tab — two panels over two routes that always answer 200
+
+Backed by the back's `feat/isdw-composition`
+(`docs/benchmark-isdw-composition.md` §1 is the front's contract,
+`docs/phase0/benchmark-isdw-composition.md` the measurements, both dated
+2026-10-04). Pure logic in `utils/benchmarkComposition.js`, label table in
+`components/portfolio/benchmarkLabels.js`, rendering in
+`components/portfolio/BenchmarkSection.jsx`, verified by
+`npm run check:benchmark` (356 assertions).
+
+**The fixture was PRODUCED by the back's own functions.**
+`scripts/fixtures/benchmark_isdw_2026_10_04.json` carries eleven payloads built
+by calling `build_composition` / `build_sector_gaps` on the measured
+`funds_data` readings and on the real `totals.sector_exposure` of
+`summary_v11_2026_09_14.json`. So the shape is the back's to the character,
+float sums included — it was not written by hand from the documentation.
+
+- **The payload is a BARE business object** — no `{source, data}` envelope. That
+  is the *ticker* routes' shape; every `/portfolio/*` serves flat, and a back
+  test pins it. Nothing to unwrap, and `api.js` intercepts nothing.
+- **Both routes always answer 200**, so there is ONE path: read
+  `unavailable_reason`, six disjoint values. **`unavailabilityView` switches on
+  the failure VALUE** and only `source_unavailable` gets `retryable: true` —
+  `not_a_fund` is a configuration defect, and dressing it as an outage would
+  retry a frozen answer three times. A seventh, unknown value gets no label and
+  no retry: this is the mirror of the PR #65 defect, where
+  `snapshotDateSource !== 'github_commit'` announced a failure on a *finer*
+  value. Never test "different from the happy path".
+- **`top_holdings` is 36,43 % of the fund and the screen says so three times
+  over.** The title reads « principales positions » and never « composition »;
+  a full-width **coverage bar** sits directly under it, its unserved 63,57 %
+  hatched from `currentColor` (same grammar as the dashed unclassified slice of
+  the sector pie — a hatch is an absence, not a datum); and the served sentence
+  names both parts. The table carries **no total row**: a « 100 % » in a column
+  footer is exactly the falsehood `weight_covered` exists to prevent.
+- **Fees exist in TWO units and the screen does no arithmetic.**
+  `expense_ratio` = `0.006`, `expense_ratio_pct` = `0.6`, `unit` says which one
+  the payload carries. The card reads `expense_ratio_pct` through
+  `formatPercent({alreadyPercent: true})` → « 0,60 % », and the check pins the
+  displayed value as the served field bit for bit. Same class of defect as the
+  GBp ×100 quote and the unitless market cap. **`expense_ratio: null` is never
+  `0,00 %`** — an unpublished ratio is not a free fund.
+- **`holdings_turnover` is served with NO declared unit**, unlike the fees, so
+  it renders as a bare number (`0,3295`), not « 32,95 % ». Same rule as
+  `aggregateSymbol`: an aggregate whose unit is not served does not borrow its
+  neighbour's. Reopen when the back serves a unit for it.
+- **The sector weights sum to `1.000000004`, not 1.** No exact equality is
+  written anywhere, the tolerance is **SERVED** (`sum_tolerance`, never typed in
+  the front — a check greps for `1e-6`), and the sum displays « 100,00 % »,
+  never « 100,0000004 % ». `sums_to_one` is what decides, not a front
+  comparison.
+- **A measured zero renders as a zero**, and `isMeasuredZero` is read from
+  `zero_weight_sectors` rather than from a `pct === 0` test: only the back can
+  tell a measured zero from a hole. **Measured: ONE fund sector is at `0.0`
+  (`financial_services`, consistent with the fund's AAOIFI filter), not seven**
+  — the seven zeros are on the PORTFOLIO side of the sector gap, seven of the
+  eleven GICS sectors the portfolio does not hold. Two measurements, two
+  columns; the check pins both counts so they cannot be conflated again.
+- **`gaps` enumerates the ELEVEN sectors in the served order**, never re-sorted,
+  so a reader finds the same row at the same rank. `portfolio_pct` is **never
+  null** (a `0.0` there is measured: the denominator is known and no euro sits
+  in that sector); `gap_pct: null` means **one of the two terms is missing** and
+  the cell says so next to the measured zero in the neighbouring column. The
+  two are never the same thing.
+- **The gap is in POINTS from a FRACTION** — `formatPoints` reproduces
+  `formatValuation(v, 'points')` of the Valuation tab: `0.040078` is « +4,01 pt
+  », not « 4,01 % » and not « 0,04 ».
+- **The part of the portfolio with no known sector is always on screen**,
+  outside the eleven, never a twelfth sector, never prorated and never removed
+  from the total. `benchmark_counterpart: null` renders as a SENTENCE, not a
+  dash: no fund weight answers that line because « no known sector » is not a
+  Yahoo sector. Measured at 0 € today — a measured zero, and displaying it is
+  what will make it noticed the day it stops being one.
+- **The gap sum does not always close, and `closureView` derives the cause from
+  served fields.** Three causes, which can accumulate: an unmapped upstream key,
+  a portfolio label outside the taxonomy, an unknown part above the served
+  tolerance. **Measured on the real portfolio the sum DOES close**
+  (`gap_sum_closes: true`, the unknown part being 0 €), so the "does not close"
+  path is exercised on two derived payloads rather than asserted. The screen
+  never apologises for it: a sum that closed anyway would have dropped a line in
+  silence.
+- **The front carries NO sector mapping table.** `YAHOO_TO_GICS` lives in the
+  back and arrives per row as `benchmark_sector_key`; a check greps the front
+  code for it. `benchmarkLabels.js` only TRANSLATES the eleven Yahoo keys, and
+  deliberately not with the GICS words — « Technologie » against « Technologies
+  de l'information », « Services financiers » against « Finance ». Measured: six
+  of the eleven French labels do coincide (the French has no `realestate` /
+  `real estate` hyphenation problem), five stay distinct including the two
+  consumer false friends, and the check pins both lists rather than renaming
+  anything to force a difference.
+- **Eight refused fields are named with their measure, and none is displayed.**
+  No net assets (two witnesses off by a factor 7 345, one of them an artefact
+  its own `Category Average` column proves), no `equity_holdings` multiple (a
+  « P/E » of 0,039). The reasons are rendered **verbatim** behind a collapsed
+  note; only the field label is translated. A check asserts every reason quotes
+  a number.
+- **No verdict, no arrow, no directional colour.** The gap bars carry ONE
+  non-semantic hue (`semantic-premium`) and extend either side of a centre axis,
+  position carrying the sign. `check:benchmark` greps 21 judgement words by
+  **word boundary** over the four files, with comments stripped so the headers
+  can name what they forbid while the string literals — what reaches the screen
+  — stay covered. `semantic-positive` / `semantic-negative`, `TrendBadge`,
+  `TrendingUp`/`Down` and every literal colour are banned from the subtree.
+- **Two hooks, not one**, and both `enabled` by the sub-tab being open — opening
+  the Portfolio page costs zero of the two calls. `/composition` does not touch
+  the database back-side, so it describes the fund even when `/summary` is mute;
+  one hook would have taken it down with the valuation. `staleTime` is 6 h
+  against the back's 24 h `fund_composition` TTL, which is itself pinned to how
+  fast the data CHANGES (monthly rebalancing, a yearly fee ratio).
 
 ### Short interest block (`SmartMoneyTab`, full-width row)
 
