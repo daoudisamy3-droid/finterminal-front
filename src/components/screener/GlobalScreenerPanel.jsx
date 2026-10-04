@@ -382,7 +382,13 @@ export default function GlobalScreenerPanel() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {options.criteria.map((criterion) => (
                 <label key={criterion.criterion} className="block space-y-1">
-                  <span className="text-xxs text-text-secondary block truncate">
+                  {/* Le libellé ENROULE plutôt que de se faire couper : mesuré
+                      à 352 px de conteneur, « rentabilité du capital total ·
+                      plancher · % » dépasse de 105 px, et un `truncate` le
+                      clipperait juste après le mot « capital » — l'unité, qui
+                      est l'information la plus facile à se tromper, serait la
+                      première perdue. */}
+                  <span className="text-xxs text-text-secondary block leading-snug">
                     {criterion.label}{' '}
                     <span className="text-text-tertiary">
                       · {criterion.operatorLabel}
