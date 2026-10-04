@@ -25,6 +25,7 @@
     "check:non-us": "node scripts/check-non-us.mjs",
     "check:peers": "node scripts/check-peers-selection.mjs",
     "check:benchmark": "node scripts/check-benchmark.mjs",
+    "check:news": "node scripts/check-news.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {
