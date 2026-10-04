@@ -10,6 +10,7 @@ import ScreenerPagination from '../components/screener/ScreenerPagination';
 import ScreenerFooter from '../components/screener/ScreenerFooter';
 import FinancialUniverseNotice from '../components/screener/FinancialUniverseNotice';
 import InsiderClusterView from '../components/screener/InsiderClusterView';
+import GlobalScreenerPanel from '../components/screener/GlobalScreenerPanel';
 import { DataUnavailable, EmptyState, LoadingSkeleton } from '../components/ui';
 import { useScreener } from '../hooks/useScreener';
 import { useScreenerOptions } from '../hooks/useScreenerOptions';
@@ -72,9 +73,20 @@ const COLUMN_TOGGLES = [
   { key: 'debt_to_market_cap', label: 'Dette / capi.' },
 ];
 
+// LA TROISIÈME VUE EST UNE VUE À PART, ET DEUX RÉFÉRENTIELS EN SONT LA RAISON.
+//
+// « Filtres » part de notre table `universe` et range une ligne par PAYS DU
+// SIÈGE, avec les neuf ratios que le back calcule. « Présélection mondiale »
+// interroge une source externe au runtime et range une ligne par RÉGION DE
+// COTATION, avec ses propres noms de champs. Les deux ne comptent pas la même
+// chose — mesuré côté back : notre base met 4 474 lignes sous « Germany » quand
+// la source en met 72 587 sous `region=de` — et leurs totaux ne s'additionnent
+// jamais. En faire un filtre de plus du premier panneau aurait fondu les deux
+// listes sous un seul nom, ce que `metrics_source` existe pour empêcher.
 const VIEWS = [
   { key: 'filters', label: 'Filtres' },
   { key: 'insiders', label: 'Achats groupés d’initiés' },
+  { key: 'global', label: 'Présélection mondiale' },
 ];
 
 export default function ScreenerPage() {
@@ -311,6 +323,8 @@ export default function ScreenerPage() {
 
             {view === 'insiders' ? (
               <InsiderClusterView />
+            ) : view === 'global' ? (
+              <GlobalScreenerPanel />
             ) : (
               <>
                 {isDefaultScope && (

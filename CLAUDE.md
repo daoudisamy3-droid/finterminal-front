@@ -11,9 +11,9 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-two `npm run check:*` scripts** (**3 071 assertions**, counted 2026-10-04 by running all twenty-two — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-three `npm run check:*` scripts** (**3 424 assertions**, counted 2026-10-04 by running all twenty-three and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
-**Read the EXIT CODE, never grep for a success phrase.** The twenty-two scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+**Read the EXIT CODE, never grep for a success phrase.** The twenty-three scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -89,7 +89,7 @@ Routes are declared inline in `src/main.jsx`. `/ticker/:symbol` is a layout rout
 
 Top-level pages (`DashboardHome`, `PortfolioPage`, `MarketsPage`, `MacroPage`, `Monde`) each repeat the shell manually — `<div className="min-h-screen bg-bg text-text-primary flex"><Sidebar/><div className="flex-1 flex flex-col min-w-0"><TopBar/><main .../></div></div>`. There is no shared layout component; match the existing markup when adding a page, and register it in `NAV_ITEMS` in `Sidebar.jsx`.
 
-`MarketsPage` uses local `useState` sub-tabs (not routes) for indices/**sectors**/**valuation**/forex/commodities/ipo — six now, the two middle ones from the discovery work. `PortfolioPage` has the same pattern with **three** sub-tabs (`portefeuille`, `benchmark`, `watchlist`) declared in `PORTFOLIO_TABS`; the third one is what opened the switch-to-routes question `PortfolioTabs.jsx` documents, and the bar now carries `overflow-x-auto` + `shrink-0` as the same last-resort net `TickerTabs` already has. `ScreenerPage` has the same pattern with two views (`filters`, `insiders`). `Monde` is just an iframe onto an external WorldMonitor app, configured in `src/config/worldMonitor.js`.
+`MarketsPage` uses local `useState` sub-tabs (not routes) for indices/**sectors**/**valuation**/forex/commodities/ipo — six now, the two middle ones from the discovery work. `PortfolioPage` has the same pattern with **three** sub-tabs (`portefeuille`, `benchmark`, `watchlist`) declared in `PORTFOLIO_TABS`; the third one is what opened the switch-to-routes question `PortfolioTabs.jsx` documents, and the bar now carries `overflow-x-auto` + `shrink-0` as the same last-resort net `TickerTabs` already has. `ScreenerPage` has the same pattern with **three** views (`filters`, `insiders`, `global`) — the third one is the world pre-selection below, and it is a view rather than one more filter because the two read **two different referentials**. `Monde` is just an iframe onto an external WorldMonitor app, configured in `src/config/worldMonitor.js`.
 
 ## Conventions
 
@@ -815,6 +815,145 @@ search**.
   `/screener/options`), insider view **+1**, **Marchés 2** (unchanged),
   Secteurs **+1** with the SEC frames firing only on scroll, Valorisation
   **+1**, and the search box costs **0** until the second keystroke.
+
+### Screener › Présélection mondiale — the criteria are FILTERS, never columns
+
+Third view of `ScreenerPage`, backed by the back's `feat/global-screener`
+(PR #149 — `docs/global-screener.md` is the front's contract,
+`docs/phase0/global-screener.md` the measurements, both dated 2026-10-04). Pure
+logic in `utils/globalScreener.js`, label table in
+`components/screener/globalScreenerLabels.js`, rendering in
+`GlobalScreenerPanel.jsx` + `GlobalScreenerTable.jsx`, two hooks in
+`useGlobalScreener.js`, verified by `npm run check:screener-global`
+(**353 assertions**).
+
+**Why it exists:** our own `universe` can only put a financial bound on **1 183
+non-US rows out of 57 091**; this source serves **40 305** rows carrying a net
+debt / EBITDA. It is the tool for « decide on markets I have not invested in
+yet ».
+
+**The fixture is the back's own HTTP output.**
+`scripts/fixtures/screener_global_2026_10_04.json` holds **nineteen** bodies,
+each captured by running the branch's route in process over a replayer of its
+sixteen **real** frozen upstream responses — same bytes the front will get in
+production, status code included. Three provenances are spelled out in the
+check's header, including the **one** combination that is assembled (no network
+capture produces `aucune_ligne_du_perimetre_ne_porte_le_critere`; its three
+numbers each come from a real response).
+
+- **NO CRITERION COLUMN, EVER.** `criterion_values_served` is `false` on every
+  response and always will be: the POST body's `fields` key is ignored by the
+  source (3 fields asked, 1 present, and that 1 is `symbol`). A « net debt /
+  EBITDA » column would be empty or zero — a falsehood. The criteria are FILTER
+  controls; what comes back on screen is **`filters_applied`** — « here is what
+  I asked », never « here is what it is worth ». The sentence saying so is built
+  from `criterion_values_reason`, never hardcoded, so the screen would change by
+  itself if the source ever served values. The check proves the absence
+  **data-driven**: it takes the 27 criteria and 22 upstream field names served
+  by `/options` and asserts none is a column key, a row key, a camelCase row
+  key, or a `row.<x>` access in the JSX.
+- **Two of the eight sort fields have no column and cannot have one**
+  (`net_debt_to_ebitda`, `roe`). The order comes from the source, the value does
+  not — and the screen says that rather than leaving a column apparently
+  missing.
+- **TWO UNITS PER ROW, plus a third currency that is the unit of nothing.**
+  `price_unit` can be a **minor unit** (`GBp`, `ZAc`, `ILA`, and **`KWF`**, a
+  **thousandth**, discovered by that lot and absent from this repo's table);
+  `market_cap_unit` is the **major** unit of the same currency;
+  `reporting_currency` is the accounting currency. SHEL.L: **3 596,50 GBp**,
+  **204,92 Md GBP**, publishes in **USD** — three codes on one row.
+  **`aggregateSymbol` is NOT used here**, and that is the point: it returns an
+  empty string beside a minor-unit quote because the rest of the repo has no
+  unit for the aggregate. **This route serves it**, so this screen prints it —
+  the twin open point stays open everywhere else.
+- **`market_cap_unit_rule: devise_de_cotation` is the NORMAL case, not an edge
+  one** — every non-minor-unit quote is in it, EUR and JPY included. It means
+  the major unit was **not measured** for that currency, the screen says
+  « unité non mesurée » beside the amount, and the footer counts both
+  populations per page. Measured on LSE: 9 rows in a minor unit with a measured
+  major unit, 1 row (TYT.L, a Japanese line on the London venue) reusing the
+  quote currency.
+- **A `null` is never a `0`, and a dash never comes alone.** Every absence
+  carries the back's own `unavailable_reasons{field: reason}` in the cell's
+  tooltip, and `dashWithoutReason` flags the day the back stops naming one.
+  **This is the defect sitting right next door** — `ValuationTab.jsx` prints
+  three bare `'—'` because `MetricRow` has no `reason` prop. That file is
+  another box and was not touched; this one does not repeat it, and a check
+  pins that `MetricRow` is absent from the subtree.
+- **An empty list is not a verdict — the lesson back #132 paid.** The seven
+  `zero_reason` codes get **seven distinct French labels** and seven distinct
+  levers, and a check asserts no two share either. The sharp one is
+  `aucune_ligne_du_perimetre_ne_porte_le_critere`: « the question could not be
+  asked », explicitly *not* « nothing matches ».
+  **MEASURED, CONTRARY TO THE BRIEF: three of the seven cannot reach the front
+  at all.** `validate_scope` answers **422** on a declared-but-mute region,
+  venue or industry *before* calling the source, so
+  `region_sans_ligne_chez_yahoo`, `place_sans_ligne_chez_yahoo` and
+  `industrie_sans_ligne_chez_yahoo` arrive as a **refusal detail**, never as a
+  `zero_reason`. All seven are labelled anyway — the code exists in the served
+  model, and a missing label the day that guard moves would leave a machine
+  identifier on screen.
+- **A 422 is a VALUE, not an outage**, and it is the only interception in
+  `api.js` for this route (mirror of the `out_of_coverage` one, equally narrow).
+  **`detail` has TWO measured shapes**: a **string** when the route refuses (a
+  monetary bound, a dead venue, an unknown sort, a missing scope) and a **list**
+  of pydantic errors when FastAPI validates (`limit=251`). Reading only the
+  first leaves the screen mute on the one a user triggers by typing a number.
+- **`criteria_coverage` is ALWAYS on screen, not only at zero.** Measured on
+  `JPX`: **3 433 of 3 834** rows carry the net debt / EBITDA, so **401** leave
+  the list **without any of their values being wrong**. The served part is a
+  full bar, the missing part is **hatched from `currentColor`** (same grammar as
+  the Benchmark coverage bar — a hatch is an absence, not a datum).
+  **The banks are shown to be among them, not asserted to be:** `8306.T`
+  (Mitsubishi UFJ) is the **first** row of the same `JPX` scope with no bound —
+  the largest capitalisation on the venue, every served field present — and it
+  is **absent** from the leverage-filtered page. A one-click « same scope,
+  no bound » lever puts it back. One measured sentence names the case
+  (`BANK_COVERAGE_MEASURE`), and it is **the only hardcoded number of the whole
+  lot**: each of its seven figures is literally in `docs/phase0/global-screener.md`
+  §5.4, and the check pins them.
+- **The dropdowns come from `/options`, and the dead values are SHOWN as dead** —
+  in a disabled `<optgroup>`, never hidden: a region the library declares and
+  which returns zero in silence must be distinguishable from one that does not
+  exist. That is what the three `*_declared_but_empty` fields are for (9 regions,
+  8 venues, 56 industry labels).
+- **No fifty-row region table is copied into the front.** `Intl.DisplayNames`
+  with `fallback: 'none'` names them, and an unassigned code prints raw.
+  **Measured surprise: `ZZ` is NOT an unknown code** — CLDR reserves it and
+  translates it (« région inconnue »), so a fallback test written on `zz`
+  validates the opposite of what it thinks; use `qq`. And exactly **one** of the
+  nine dead regions is not even an ISO code: `sw`.
+  The eleven **sectors** get an eleven-entry French table keyed by the exact
+  string the back accepts; the **89 industries are not translated**, because no
+  translation is measured and the value sent must be the source's own string.
+- **No verdict, no composite score, no arrow, no semantic colour.**
+  `check:screener-global` greps 21 judgement words by word boundary over the
+  five files with comments stripped, plus every hex, `rgb()`, CSS colour name,
+  `semantic-positive/negative`, `TrendBadge` and trend arrows.
+  **Measured exception, and it is the back's:** its served `note` contains the
+  word « recommande » — inside « Cette route ne classe rien et ne recommande
+  rien », i.e. in its **negation**, and that note is rendered verbatim. The
+  check therefore allows that word **only** as that negation rather than
+  dropping it from the list.
+- **Responsive, and the harness limit is stated.** `resize_window` could not go
+  under 1 280 px in this environment (`innerWidth` stayed 1 280, `outerWidth`
+  0), so the 400 px case was measured by **forcing the content container to
+  352 px** (400 − 2 × 24 px of `main` padding) **with the `sm:`/`lg:` media
+  queries still active** — i.e. the four-column grid, stricter than the single
+  column a real 400 px gives: **0 px of overflow, 0 elements out of frame**.
+  The sixteen-column table lives in its own `overflow-x-auto` (2 346 px
+  measured inside a 351 px box), so it never pushes the page body. No
+  `grid-cols-12 gap-6` anywhere — that one cost 69 px once already.
+- **Two hooks, and neither fires on an empty form.** `/screener/global` is
+  `enabled` only once a region or a venue is picked (the scope is mandatory
+  upstream, and firing without one would turn a blank form into a refusal
+  message). `staleTime` 1 h matches the back's `yahoo_global_screener` TTL;
+  `/options` costs the back **zero outgoing calls**, so it loads at once with a
+  24 h `staleTime`.
+- Known consequence of the repo's single format site: a JPY price prints with
+  **no decimals** (`2 856,5 JPY` → « ¥ 2 857 »), because `formatCurrency` has
+  applied that yen rule everywhere since before this lot. Changing it here would
+  create a second yen convention; it is named rather than forked.
 
 ### Macro page — fourteen sections, and the network drew the layout
 

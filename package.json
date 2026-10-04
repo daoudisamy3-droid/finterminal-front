@@ -28,6 +28,7 @@
     "check:news": "node scripts/check-news.mjs",
     "check:spread": "node scripts/check-roic-wacc-spread.mjs",
     "check:ttm": "node scripts/check-ttm.mjs",
+    "check:screener-global": "node scripts/check-screener-global.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {
