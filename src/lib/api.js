@@ -282,6 +282,45 @@ export async function fetchScreenerOptions() {
   return data;
 }
 
+// --- Présélection MONDIALE (`/api/v1/screener/global`) -----------------------
+//
+// DEUX ROUTES, DEUX RÉFÉRENTIELS, ET ELLES NE SE FONDENT PAS. `/screener`
+// est servi à 100 % depuis le Postgres du back et range une ligne par PAYS DU
+// SIÈGE ; celle-ci interroge la source au runtime et range une ligne par
+// RÉGION DE COTATION. Mesuré côté back : notre base met 4 474 lignes sous
+// « Germany » quand la source en met 72 587 sous `region=de`, parce qu'elle y
+// range Francfort, Stuttgart, Munich et Xetra, cross-cotations américaines
+// comprises. D'où un fetcher à part, et un `referential` servi sur chaque
+// réponse pour que les deux totaux ne soient jamais additionnés.
+//
+// LE 422 EST UNE VALEUR, PAS UNE PANNE — et c'est la seule interception de ce
+// chantier. Cette route refuse par NOM : une borne monétaire, une place
+// déclarée-mais-muette, un paramètre inconnu, une taille de page au-delà du
+// plafond. Le refus porte sa raison, et la laisser remonter en exception
+// afficherait « le screener n'a pas pu être chargé » à la place de la phrase
+// qui dit exactement quoi corriger. Même forme que l'interception
+// `out_of_coverage` : étroite, sur le SEUL statut 422.
+//
+// `detail` arrive sous DEUX formes mesurées — une chaîne quand c'est la route
+// qui refuse, une liste d'erreurs pydantic quand c'est la validation de
+// FastAPI (`limit=251`) — et `refusalView` lit les deux.
+export async function fetchGlobalScreener(params = {}) {
+  try {
+    const { data } = await apiClient.get('/api/v1/screener/global', { params });
+    return data;
+  } catch (error) {
+    if (error.response?.status === 422) {
+      return { refused: true, refusedDetail: error.response.data?.detail ?? null };
+    }
+    throw error;
+  }
+}
+
+export async function fetchGlobalScreenerOptions() {
+  const { data } = await apiClient.get('/api/v1/screener/global/options');
+  return data;
+}
+
 // --- Découverte -------------------------------------------------------------
 //
 // Six routes neuves, et AUCUNE interception d'erreur ici — délibérément.
