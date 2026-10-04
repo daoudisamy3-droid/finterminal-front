@@ -1,11 +1,11 @@
 {
  "composition": {
-  "shape_version": "v1",
+  "shape_version": "v2",
   "source": "yfinance",
   "benchmark_symbol": "ISDW.L",
   "benchmark_currency": "USD",
   "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
-  "as_of": "2026-10-04T12:00:00+00:00",
+  "as_of": "2026-10-04T14:40:36.605631+00:00",
   "unavailable_reason": null,
   "fund_overview": {
    "family": "BlackRock Asset Management Ireland - ETF",
@@ -124,7 +124,13 @@
    },
    "sum": 1.0
   },
-  "holdings_turnover": 0.32950002,
+  "holdings_turnover": {
+   "turnover": 0.32950002,
+   "turnover_pct": 32.950002,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Holdings Turnover",
+   "note": "FRACTION : 0,3295 = 32,95 % du portefeuille du fonds renouvelé sur l'exercice. L'unité est MESURÉE sur la même ligne chez d'autres fonds, pas déduite : elle y sert des valeurs SUPÉRIEURES à 1 (6,35 sur BIL, 4,35 sur BOND, 2,51 sur KMLM, et jusqu'à 1,6444 en moyenne de catégorie), donc la grandeur n'est pas une part de 1 et AUCUN invariant ne peut exiger `<= 1`. À l'autre bout, un indiciel large reste à 0,02 (VOO) — 2 % par an, ce que publie son émetteur ; la lecture en pourcentage y mettrait 0,02 %, soit un portefeuille gardé 5 000 ans. Contrairement aux frais, cette ligne n'a AUCUN jumeau en pourcentage : `.info.annualHoldingsTurnover` est absent des 15 ETF mesurés, et sur les 9 fonds communs il sert la MÊME échelle (4,97 sur PTTRX)."
+  },
   "refused_fields": {
    "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
    "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
@@ -133,11 +139,12 @@
    "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
    "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
    "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
-   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées SUR CE FONDS, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Remesuré le 2026-10-04 : ce vide vient de ce fonds-ci, qui n'a AUCUNE catégorie chez Yahoo, et non de la colonne — elle est renseignée sur la ligne Annual Holdings Turnover de 12 des 15 ETF relevés (0,9461 en Large Blend). Elle reste non servie : sur ISDW.L il n'y a rien à servir, et la seule valeur qu'elle y rend est l'artefact de Total Net Assets."
   },
   "caveats": [
    "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
    "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "Le taux de rotation est servi en FRACTION (0,3295 = 32,95 %), et cette fraction n'est PAS bornée par 1 : la même ligne amont rend 6,35 sur BIL. `holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux frais.",
    "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
    "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
    "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
@@ -145,7 +152,7 @@
   "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
  },
  "composition_not_a_fund": {
-  "shape_version": "v1",
+  "shape_version": "v2",
   "source": "yfinance",
   "benchmark_symbol": "ISDW.L",
   "benchmark_currency": "USD",
@@ -187,7 +194,13 @@
    "weights": {},
    "sum": null
   },
-  "holdings_turnover": null,
+  "holdings_turnover": {
+   "turnover": null,
+   "turnover_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Holdings Turnover",
+   "note": "FRACTION : 0,3295 = 32,95 % du portefeuille du fonds renouvelé sur l'exercice. L'unité est MESURÉE sur la même ligne chez d'autres fonds, pas déduite : elle y sert des valeurs SUPÉRIEURES à 1 (6,35 sur BIL, 4,35 sur BOND, 2,51 sur KMLM, et jusqu'à 1,6444 en moyenne de catégorie), donc la grandeur n'est pas une part de 1 et AUCUN invariant ne peut exiger `<= 1`. À l'autre bout, un indiciel large reste à 0,02 (VOO) — 2 % par an, ce que publie son émetteur ; la lecture en pourcentage y mettrait 0,02 %, soit un portefeuille gardé 5 000 ans. Contrairement aux frais, cette ligne n'a AUCUN jumeau en pourcentage : `.info.annualHoldingsTurnover` est absent des 15 ETF mesurés, et sur les 9 fonds communs il sert la MÊME échelle (4,97 sur PTTRX)."
+  },
   "refused_fields": {
    "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
    "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
@@ -196,11 +209,12 @@
    "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
    "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
    "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
-   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées SUR CE FONDS, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Remesuré le 2026-10-04 : ce vide vient de ce fonds-ci, qui n'a AUCUNE catégorie chez Yahoo, et non de la colonne — elle est renseignée sur la ligne Annual Holdings Turnover de 12 des 15 ETF relevés (0,9461 en Large Blend). Elle reste non servie : sur ISDW.L il n'y a rien à servir, et la seule valeur qu'elle y rend est l'artefact de Total Net Assets."
   },
   "caveats": [
    "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
    "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "Le taux de rotation est servi en FRACTION (0,3295 = 32,95 %), et cette fraction n'est PAS bornée par 1 : la même ligne amont rend 6,35 sur BIL. `holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux frais.",
    "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
    "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
    "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
@@ -208,7 +222,7 @@
   "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
  },
  "composition_symbol_not_found": {
-  "shape_version": "v1",
+  "shape_version": "v2",
   "source": "yfinance",
   "benchmark_symbol": "ISDW.L",
   "benchmark_currency": "USD",
@@ -250,7 +264,13 @@
    "weights": {},
    "sum": null
   },
-  "holdings_turnover": null,
+  "holdings_turnover": {
+   "turnover": null,
+   "turnover_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Holdings Turnover",
+   "note": "FRACTION : 0,3295 = 32,95 % du portefeuille du fonds renouvelé sur l'exercice. L'unité est MESURÉE sur la même ligne chez d'autres fonds, pas déduite : elle y sert des valeurs SUPÉRIEURES à 1 (6,35 sur BIL, 4,35 sur BOND, 2,51 sur KMLM, et jusqu'à 1,6444 en moyenne de catégorie), donc la grandeur n'est pas une part de 1 et AUCUN invariant ne peut exiger `<= 1`. À l'autre bout, un indiciel large reste à 0,02 (VOO) — 2 % par an, ce que publie son émetteur ; la lecture en pourcentage y mettrait 0,02 %, soit un portefeuille gardé 5 000 ans. Contrairement aux frais, cette ligne n'a AUCUN jumeau en pourcentage : `.info.annualHoldingsTurnover` est absent des 15 ETF mesurés, et sur les 9 fonds communs il sert la MÊME échelle (4,97 sur PTTRX)."
+  },
   "refused_fields": {
    "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
    "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
@@ -259,11 +279,12 @@
    "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
    "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
    "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
-   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées SUR CE FONDS, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Remesuré le 2026-10-04 : ce vide vient de ce fonds-ci, qui n'a AUCUNE catégorie chez Yahoo, et non de la colonne — elle est renseignée sur la ligne Annual Holdings Turnover de 12 des 15 ETF relevés (0,9461 en Large Blend). Elle reste non servie : sur ISDW.L il n'y a rien à servir, et la seule valeur qu'elle y rend est l'artefact de Total Net Assets."
   },
   "caveats": [
    "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
    "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "Le taux de rotation est servi en FRACTION (0,3295 = 32,95 %), et cette fraction n'est PAS bornée par 1 : la même ligne amont rend 6,35 sur BIL. `holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux frais.",
    "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
    "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
    "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
@@ -271,7 +292,7 @@
   "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
  },
  "composition_source_unavailable": {
-  "shape_version": "v1",
+  "shape_version": "v2",
   "source": "yfinance",
   "benchmark_symbol": "ISDW.L",
   "benchmark_currency": "USD",
@@ -313,7 +334,13 @@
    "weights": {},
    "sum": null
   },
-  "holdings_turnover": null,
+  "holdings_turnover": {
+   "turnover": null,
+   "turnover_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Holdings Turnover",
+   "note": "FRACTION : 0,3295 = 32,95 % du portefeuille du fonds renouvelé sur l'exercice. L'unité est MESURÉE sur la même ligne chez d'autres fonds, pas déduite : elle y sert des valeurs SUPÉRIEURES à 1 (6,35 sur BIL, 4,35 sur BOND, 2,51 sur KMLM, et jusqu'à 1,6444 en moyenne de catégorie), donc la grandeur n'est pas une part de 1 et AUCUN invariant ne peut exiger `<= 1`. À l'autre bout, un indiciel large reste à 0,02 (VOO) — 2 % par an, ce que publie son émetteur ; la lecture en pourcentage y mettrait 0,02 %, soit un portefeuille gardé 5 000 ans. Contrairement aux frais, cette ligne n'a AUCUN jumeau en pourcentage : `.info.annualHoldingsTurnover` est absent des 15 ETF mesurés, et sur les 9 fonds communs il sert la MÊME échelle (4,97 sur PTTRX)."
+  },
   "refused_fields": {
    "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
    "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
@@ -322,11 +349,12 @@
    "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
    "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
    "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
-   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées SUR CE FONDS, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Remesuré le 2026-10-04 : ce vide vient de ce fonds-ci, qui n'a AUCUNE catégorie chez Yahoo, et non de la colonne — elle est renseignée sur la ligne Annual Holdings Turnover de 12 des 15 ETF relevés (0,9461 en Large Blend). Elle reste non servie : sur ISDW.L il n'y a rien à servir, et la seule valeur qu'elle y rend est l'artefact de Total Net Assets."
   },
   "caveats": [
    "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
    "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "Le taux de rotation est servi en FRACTION (0,3295 = 32,95 %), et cette fraction n'est PAS bornée par 1 : la même ligne amont rend 6,35 sur BIL. `holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux frais.",
    "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
    "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
    "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."
@@ -334,7 +362,7 @@
   "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit."
  },
  "composition_no_benchmark_sector_weightings": {
-  "shape_version": "v1",
+  "shape_version": "v2",
   "source": "yfinance",
   "benchmark_symbol": "ISDW.L",
   "benchmark_currency": "USD",
@@ -376,7 +404,13 @@
    "weights": {},
    "sum": null
   },
-  "holdings_turnover": null,
+  "holdings_turnover": {
+   "turnover": null,
+   "turnover_pct": null,
+   "unit": "fraction",
+   "source": "yfinance.funds_data.fund_operations:Annual Holdings Turnover",
+   "note": "FRACTION : 0,3295 = 32,95 % du portefeuille du fonds renouvelé sur l'exercice. L'unité est MESURÉE sur la même ligne chez d'autres fonds, pas déduite : elle y sert des valeurs SUPÉRIEURES à 1 (6,35 sur BIL, 4,35 sur BOND, 2,51 sur KMLM, et jusqu'à 1,6444 en moyenne de catégorie), donc la grandeur n'est pas une part de 1 et AUCUN invariant ne peut exiger `<= 1`. À l'autre bout, un indiciel large reste à 0,02 (VOO) — 2 % par an, ce que publie son émetteur ; la lecture en pourcentage y mettrait 0,02 %, soit un portefeuille gardé 5 000 ans. Contrairement aux frais, cette ligne n'a AUCUN jumeau en pourcentage : `.info.annualHoldingsTurnover` est absent des 15 ETF mesurés, et sur les 9 fonds communs il sert la MÊME échelle (4,97 sur PTTRX)."
+  },
   "refused_fields": {
    "net_assets": "Deux témoins irréconciliables : fund_operations rend 220805.7 et sa colonne Category Average RÉPÈTE cette valeur à l'identique (elle est null sur les 2 autres lignes), ce qui en fait un artefact ; .info rend 1621580930.0 pour la même grandeur, soit un facteur 7345 qui n'est ni 1000 ni un change, et se contredit lui-même puisque totalAssets y vaut 1621580928, 2 unités de moins. Aucun encours n'est donc servi.",
    "price_earnings": "equity_holdings rend 0.03911, ce qui n'existe pas pour un fonds actions. 1/0.03911 = 25.6 serait plausible, donc la valeur est vraisemblablement inversée ou mal mise à l'échelle en amont — vraisemblablement, sans mesure qui le démontre. La servir inversée serait inventer ; la servir sous ce nom serait servir un faux.",
@@ -385,11 +419,12 @@
    "price_cashflow": "equity_holdings rend 0.06201, même forme inexploitable que le Price/Earnings à 0.03911 ; 1/0.06201 = 16.1 serait plausible.",
    "median_market_cap": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
    "earnings_growth_3y": "equity_holdings rend null sur les 2 colonnes (fonds ET Category Average). Mesuré le 2026-10-04, aucune valeur à servir.",
-   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce n'est pas une moyenne de catégorie exploitable."
+   "category_average": "La colonne Category Average de fund_operations et d'equity_holdings est null sur 9 des 10 lignes mesurées SUR CE FONDS, et répète exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Remesuré le 2026-10-04 : ce vide vient de ce fonds-ci, qui n'a AUCUNE catégorie chez Yahoo, et non de la colonne — elle est renseignée sur la ligne Annual Holdings Turnover de 12 des 15 ETF relevés (0,9461 en Large Blend). Elle reste non servie : sur ISDW.L il n'y a rien à servir, et la seule valeur qu'elle y rend est l'artefact de Total Net Assets."
   },
   "caveats": [
    "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce n'est pas sa composition : 63,57 % du portefeuille du fonds n'est pas servi, et ces 10 poids ne se normalisent JAMAIS à 100 %.",
    "Les frais sont servis en FRACTION (0,006 = 0,60 %). Le second témoin mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux disent la même chose et ne s'additionnent jamais ; `fees.unit` dit laquelle des deux unités ce payload porte.",
+   "Le taux de rotation est servi en FRACTION (0,3295 = 32,95 %), et cette fraction n'est PAS bornée par 1 : la même ligne amont rend 6,35 sur BIL. `holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux frais.",
    "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre AAOIFI du fonds, et non un trou de donnée.",
    "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut 0,122600004 en amont, signature d'un float32 élargi. L'écart de 4e-9 est servi tel quel plutôt qu'arrondi en silence.",
    "Aucun encours et aucun multiple de valorisation ne sont servis. `refused_fields` nomme chaque refus avec la mesure qui le justifie."

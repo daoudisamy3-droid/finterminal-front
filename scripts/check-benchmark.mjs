@@ -68,6 +68,7 @@ import {
   sumLine,
   taxonomyNotice,
   topHoldingsView,
+  turnoverView,
   unavailabilityView,
   unknownSectorView,
 } from '../src/utils/benchmarkComposition.js';
@@ -87,6 +88,12 @@ import { SECTOR_LABELS } from '../src/components/portfolio/labels.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const F = JSON.parse(
   readFileSync(join(HERE, 'fixtures', 'benchmark_isdw_2026_10_04.json'), 'utf-8')
+);
+
+// Les quatre payloads d'INDISPONIBILITE de la composition, nommes une fois :
+// le back sert ses blocs de STRUCTURE meme vides, et c'est ce qu'on verifie.
+const INDISPOS = Object.fromEntries(
+  Object.entries(F).filter(([k]) => k.startsWith('composition_'))
 );
 const SRC = (name) =>
   readFileSync(join(HERE, '..', 'src', name), 'utf-8');
@@ -152,8 +159,13 @@ console.log('\nLa forme servie — objet NU, sans enveloppe {source, data}');
 const C = F.composition;
 const G = F.sector_gaps;
 
-check('la composition est en v1', C.shape_version, 'v1');
-check('l’écart sectoriel aussi', G.shape_version, 'v1');
+// La composition passe en v2 : `holdings_turnover` était un NOMBRE NU et
+// devient un bloc sur le modèle de `fees` (back #146). Un scalaire et un objet
+// ne se lisent pas de la même façon, d'où le bump — et `sector_gaps`, que ce
+// lot ne touche pas, reste en v1. Les deux versions sont INDÉPENDANTES, et
+// c'est ce que ces deux lignes épinglent côte à côte.
+check('la composition est en v2', C.shape_version, 'v2');
+check('l’écart sectoriel, lui, reste en v1', G.shape_version, 'v1');
 check(
   'PAS d’enveloppe `data` : ce n’est pas la forme des routes ticker',
   'data' in C || 'data' in G,
@@ -385,15 +397,51 @@ check('il s’affiche « — », jamais « 0,00 % »', sansFrais.pctDisplay, '�
 check('et surtout pas 0', sansFrais.pct, null);
 check('`unit` et `source` restent remplis : ils décrivent le CHAMP', [sansFrais.unit, typeof sansFrais.source], ['fraction', 'string']);
 
-// LA ROTATION EST SERVIE SANS UNITÉ DÉCLARÉE, à la différence des frais.
-console.log('\nLa rotation est servie SANS unité déclarée — elle sort nue');
+// LA ROTATION PORTE DÉSORMAIS SON UNITÉ — back #146, mesurée sur 24 fonds.
+//
+// CE BLOC EST L'INVERSE EXACT DE CE QU'IL VÉRIFIAIT. Il exigeait que la
+// rotation sorte NUE et INTERDISAIT le « % », parce que le back servait un
+// nombre sans unité : afficher un pourcentage aurait affirmé une échelle que
+// personne n'avait mesurée. L'échelle est maintenant mesurée — et c'est
+// l'inter-fonds qui l'a établie, pas l'intra-fonds : aucun fonds ne porte les
+// deux lectures à la fois, donc rien ne se confronte sur un même symbole, mais
+// la MÊME ligne rend 6,35 sur BIL, impossible en pourcentage pour un fonds de
+// bons du Trésor à 1-3 mois. Donc le « % » devient EXIGÉ.
+// Mesure : `docs/phase0/benchmark-turnover-unit.md` du back.
+console.log('\nLa rotation porte son unité — le « % » est désormais EXIGÉ');
 
 const comp = compositionView(C);
-check('la valeur est servie', comp.holdingsTurnover, 0.32950002);
-check('`fees` porte un champ `unit`', Object.hasOwn(C.fees, 'unit'), true);
-check('la rotation, elle, n’est pas dans un bloc qui en porte un', typeof C.holdings_turnover, 'number');
-check('elle est donc rendue NUE, sans pourcentage affirmé', comp.holdingsTurnoverDisplay, '0,3295');
-check('pas « 32,95 % », qui affirmerait une unité non servie', comp.holdingsTurnoverDisplay.includes('%'), false);
+const tv = comp.holdingsTurnover;
+
+check('le back sert un BLOC, plus un nombre nu', typeof C.holdings_turnover, 'object');
+check('et il déclare son unité, comme `fees`', C.holdings_turnover.unit, 'fraction');
+check('la fraction est servie', tv.fraction, 0.32950002);
+check('le pourcentage est servi par le BACK, jamais dérivé ici', tv.pct, 32.950002);
+check('l’affichage porte le « % »', tv.pctDisplay, '32,95 %');
+check('la mention « sans unité déclarée » a disparu', tv.unit, 'fraction');
+check('la ligne source est nommée', tv.source, 'yfinance.funds_data.fund_operations:Annual Holdings Turnover');
+
+// AUCUN PLAFOND, et c'est une garde et non une préférence : la même ligne
+// amont rend 6,35 sur BIL (635 %). Un `Math.min(x, 1)` ou une barre de
+// progression bornée afficherait 100 % là où la donnée dit 635 %.
+const rapide = turnoverView({ ...C.holdings_turnover, turnover: 6.35, turnover_pct: 635 });
+check('une valeur SUPÉRIEURE à 1 passe telle quelle', rapide.fraction, 6.35);
+check('et s’affiche 635 %, jamais plafonnée à 100 %', rapide.pctDisplay, '635,00 %');
+check('aucun invariant `<= 1` n’est posé', rapide.available, true);
+
+// `turnover: null` n'est JAMAIS 0 %. Même règle que les frais.
+const sansRotation = turnoverView({ ...C.holdings_turnover, turnover: null, turnover_pct: null });
+check('une rotation non publiée est indisponible', sansRotation.available, false);
+check('elle s’affiche « — », jamais « 0,00 % »', sansRotation.pctDisplay, '—');
+check('et surtout pas 0', sansRotation.pct, null);
+check('`unit` et `source` restent remplis : ils décrivent le CHAMP', [sansRotation.unit, typeof sansRotation.source], ['fraction', 'string']);
+
+// Le bloc existe dans TOUS les payloads, y compris les indisponibles : le
+// front n'a donc pas à tester sa présence avant sa valeur (pas de `?? 0`).
+for (const [nom, payload] of Object.entries(INDISPOS)) {
+  const v = compositionView(payload).holdingsTurnover;
+  check(`${nom} : le bloc est là malgré l’indisponibilité`, [v.available, v.unit], [false, 'fraction']);
+}
 
 // =============================================================================
 // 5. LES POIDS SECTORIELS — 1,000000004, ET UN ZÉRO MESURÉ
@@ -564,7 +612,8 @@ check('et le type juridique', comp.overview.legalType, 'Exchange Traded Fund');
 check('le nom vient de la configuration du back', comp.name, 'iShares MSCI World Islamic UCITS ETF USD');
 check('la raison du choix est servie', typeof comp.rationale, 'string');
 check('la devise aussi', comp.currency, 'USD');
-check('cinq réserves servies sur la composition', comp.caveats.length, 5);
+// SIX depuis back #146 : la reserve sur l'unite de la rotation s'y ajoute.
+check('six réserves servies sur la composition', comp.caveats.length, 6);
 check(
   'et les accents graves du Markdown sautent, rien d’autre',
   plainNote(comp.caveats[0]),
@@ -1144,6 +1193,35 @@ check(
   'l’erreur de transport est lue avant l’indisponibilité servie — les deux routes font 200, donc `isError` est un vrai incident',
   JSX.indexOf('isError') < JSX.indexOf('!data.available'),
   true
+);
+// LA ROTATION À L'ÉCRAN — et surtout ce qui ne doit JAMAIS y être écrit.
+check(
+  'le composant lit le pourcentage servi',
+  JSX.includes('holdingsTurnover.pctDisplay'),
+  true
+);
+check(
+  'les anciens champs du nombre nu ont disparu des deux fichiers',
+  /holdingsTurnoverDisplay|holdingsTurnover !== null/.test(LOGIC + JSX),
+  false
+);
+check(
+  'la mention « sans unité déclarée » a disparu de l’écran',
+  /sans unité déclarée/.test(JSX),
+  false
+);
+// AUCUN PLAFOND. La fraction n'est pas bornée par 1 (6,35 mesuré sur BIL), donc
+// ni `Math.min`, ni `clamp`, ni une largeur de jauge en pourcentage ne peuvent
+// toucher ce champ : les trois afficheraient 100 % là où la donnée dit 635 %.
+check(
+  'aucun plafonnement n’est écrit dans le lecteur ni dans l’écran',
+  /Math\.min|clamp\(/.test(LOGIC + JSX),
+  false
+);
+check(
+  'aucun invariant `<= 1` sur la rotation',
+  /turnover[^\n]*<=\s*1|<=\s*1[^\n]*turnover/i.test(LOGIC),
+  false
 );
 check('aucun `catch` silencieux', /catch\s*\(\s*\)\s*\{\s*\}/.test(LOGIC + JSX), false);
 check('aucune donnée de repli inventée', /mock|fakeData|placeholderValue|DEFAULT_WEIGHT/i.test(LOGIC + JSX), false);

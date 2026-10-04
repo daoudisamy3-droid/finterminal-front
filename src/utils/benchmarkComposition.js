@@ -409,6 +409,46 @@ export function feesView(block) {
 }
 
 /**
+ * LA ROTATION ANNUELLE DES POSITIONS — une FRACTION, et elle le DIT désormais.
+ *
+ * Même forme que `feesView`, et c'est voulu : le back sert les deux blocs sur
+ * le même modèle (`turnover` / `turnover_pct` contre `expense_ratio` /
+ * `expense_ratio_pct`), avec le même mot d'unité. Deux lecteurs différents pour
+ * deux blocs identiques auraient fini par en lire un comme l'autre.
+ *
+ * CE CHAMP SORTAIT EN NOMBRE NU, et c'était juste à l'époque : le back servait
+ * `0.32950002` sans rien dire de son échelle, donc afficher « 32,95 % »
+ * affirmait une unité que personne n'avait mesurée. Elle l'est maintenant —
+ * back #146, 24 fonds — et par l'INTER-fonds, pas l'intra : aucun fonds ne
+ * porte les deux lectures à la fois, donc rien ne se confronte sur un même
+ * symbole. Ce qui tranche est que la MÊME ligne amont rend 6,35 sur BIL, ce qui
+ * est impossible en pourcentage pour un fonds de bons du Trésor à 1-3 mois.
+ *
+ * DONC : aucun plafond, et aucun invariant `<= 1`. La fraction n'est pas bornée.
+ * `turnover: null` n'est JAMAIS `0 %` — une rotation non publiée n'est pas un
+ * fonds qui ne tourne pas. `unit` et `source` restent remplis : ils décrivent
+ * le CHAMP, pas la valeur, et le back les sert jusque dans les payloads
+ * d'indisponibilité — le front n'a donc pas à tester la présence du bloc.
+ */
+export function turnoverView(block) {
+  const pct = isMissing(block?.turnover_pct) ? null : block.turnover_pct;
+  const fraction = isMissing(block?.turnover) ? null : block.turnover;
+  return {
+    available: pct !== null,
+    pct,
+    pctDisplay:
+      pct === null
+        ? '—'
+        : formatPercent(pct, { alreadyPercent: true, withSign: false }),
+    fraction,
+    fractionDisplay: fraction === null ? '—' : formatNumber(fraction, 4),
+    unit: block?.unit ?? null,
+    source: block?.source ?? null,
+    note: block?.note ?? null,
+  };
+}
+
+/**
  * LES CLASSES D'ACTIFS — six postes, dont quatre à zéro MESURÉ.
  *
  * `asset_classes` ne porte pas de `zero_weight_*` : ici le back sert les six
@@ -469,9 +509,6 @@ export function refusedFieldsView(map) {
 export function compositionView(payload) {
   const state = unavailabilityView(payload?.unavailable_reason);
   const overview = payload?.fund_overview ?? {};
-  const turnover = isMissing(payload?.holdings_turnover)
-    ? null
-    : payload.holdings_turnover;
   return {
     ...state,
     served: !isMissing(payload),
@@ -489,14 +526,10 @@ export function compositionView(payload) {
     sectors: sectorWeightingsView(payload?.sector_weightings),
     fees: feesView(payload?.fees),
     assetClasses: assetClassesView(payload?.asset_classes),
-    // SERVI SANS UNITÉ DÉCLARÉE, à la différence des frais. `fees` porte un
-    // champ `unit` ; `holdings_turnover` n'en a aucun, et le payload ne dit
-    // nulle part si `0.32950002` est une part de 1 ou un multiple. On rend
-    // donc le nombre NU — ce qui est exactement ce qu'on sait. C'est la règle
-    // d'`aggregateSymbol` : un agrégat dont l'unité n'est pas servie ne prend
-    // pas l'unité du voisin.
-    holdingsTurnover: turnover,
-    holdingsTurnoverDisplay: turnover === null ? '—' : formatNumber(turnover, 4),
+    // PORTE SON UNITÉ depuis back #146 (`fraction`), comme les frais. Ce champ
+    // était un NOMBRE NU sans unité déclarée, et sortait donc sans « % » ;
+    // l'unité est mesurée, l'affichage la porte. Voir `turnoverView`.
+    holdingsTurnover: turnoverView(payload?.holdings_turnover),
     refused: refusedFieldsView(payload?.refused_fields),
     caveats: Array.isArray(payload?.caveats) ? [...payload.caveats] : [],
   };
