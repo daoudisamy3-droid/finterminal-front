@@ -11,7 +11,7 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **nineteen `npm run check:*` scripts** (**2 580 assertions**, counted 2026-10-04 by running all nineteen — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **nineteen `npm run check:*` scripts** (**2 598 assertions**, counted 2026-10-04 by running all nineteen — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -158,14 +158,28 @@ Backed by the back's `feat/isdw-composition`
 2026-10-04). Pure logic in `utils/benchmarkComposition.js`, label table in
 `components/portfolio/benchmarkLabels.js`, rendering in
 `components/portfolio/BenchmarkSection.jsx`, verified by
-`npm run check:benchmark` (356 assertions).
+`npm run check:benchmark` (374 assertions).
 
-**The fixture was PRODUCED by the back's own functions.**
-`scripts/fixtures/benchmark_isdw_2026_10_04.json` carries eleven payloads built
-by calling `build_composition` / `build_sector_gaps` on the measured
+**The fixture is the back's own output, and its main payload now comes straight
+off the production route.** `scripts/fixtures/benchmark_isdw_2026_10_04.json`
+carries eleven payloads. The `composition` one was **re-captured verbatim from
+`GET /api/v1/portfolio/benchmark/composition` in production** after back #146
+shipped — so it is the served bytes, not a reconstruction. The ten others were
+built by calling `build_composition` / `build_sector_gaps` on the measured
 `funds_data` readings and on the real `totals.sector_exposure` of
-`summary_v11_2026_09_14.json`. So the shape is the back's to the character,
-float sums included — it was not written by hand from the documentation.
+`summary_v11_2026_09_14.json`, and the four `composition_*` unavailability
+variants were patched with exactly the three fields #146 changed
+(`shape_version`, the `holdings_turnover` block, the sixth `caveats` entry) plus
+the amended `refused_fields` text. Either way the shape is the back's to the
+character, float sums included — none of it was written by hand from the
+documentation.
+
+**Re-capturing beats patching when the back changes a block.** The field-by-field
+patch of the previous shape would have missed two things the diff against
+production surfaced: the back added a **sixth** caveat (so a check pinned at five
+broke, correctly) and **amended the `category_average` refusal text** — it used
+to blame the column for an emptiness that comes from the fund, ISDW.L simply
+having no Yahoo category.
 
 - **The payload is a BARE business object** — no `{source, data}` envelope. That
   is the *ticker* routes' shape; every `/portfolio/*` serves flat, and a back
@@ -192,10 +206,39 @@ float sums included — it was not written by hand from the documentation.
   displayed value as the served field bit for bit. Same class of defect as the
   GBp ×100 quote and the unitless market cap. **`expense_ratio: null` is never
   `0,00 %`** — an unpublished ratio is not a free fund.
-- **`holdings_turnover` is served with NO declared unit**, unlike the fees, so
-  it renders as a bare number (`0,3295`), not « 32,95 % ». Same rule as
-  `aggregateSymbol`: an aggregate whose unit is not served does not borrow its
-  neighbour's. Reopen when the back serves a unit for it.
+- **`holdings_turnover` NOW carries its unit, and the open point is closed.**
+  It was served as a bare number with no declared unit, so it rendered
+  `0,3295` and a check **forbade** the « % » — displaying a percentage would
+  have asserted a scale nobody had measured. Back #146 measured it on **24
+  funds**: it is a `fraction`, so `0,32950002` is **32,95 %**, and the check is
+  now the exact inverse — it **requires** the « % ». Read through `turnoverView`,
+  which mirrors `feesView` field for field because the back serves the two
+  blocks on the same model and with the same unit word; two readers for two
+  identical blocks would have ended up reading one as the other. The displayed
+  percentage is the **served** `turnover_pct`, never derived here.
+  **The scale was established by the INTER-fund comparison, not the intra-fund
+  one** — and that is the reusable part. For the fees, two readings of the same
+  fact exist in two units (`0.006` and `0.6`) and confront each other on one
+  symbol. For the turnover they never do: the 15 measured ETFs serve the
+  `fund_operations` row and **never** have the `.info` key, the 9 mutual funds
+  have the key and return empty on the row, and **no symbol carries both**. What
+  settles it is that the same row returns **6,35 on BIL** — impossible as 6,35 %
+  for a 1-3 month T-Bill fund, which rolls at least four times a year per
+  maturity.
+  **Hence: the fraction is NOT bounded by 1, and nothing may cap it.** No
+  `Math.min`, no `clamp`, no percentage-width gauge — all three would print
+  100 % where the data says 635 %. A check greps for them. `turnover: null` is
+  never `0 %`: an unpublished turnover is not a fund that does not trade, same
+  rule as the fees. `unit` and `source` describe the **field**, not the value, so
+  the back fills them even in the `unavailable_reason` payloads — the front
+  therefore never tests the block's presence before its value (no `?? 0`), and a
+  check pins that on all four.
+  **`shape_version` of `/composition` is therefore `v2`** (a scalar and an object
+  do not read the same way); `/sector-gaps`, untouched by that lot, stays `v1`,
+  and the two are pinned side by side so nobody couples them.
+  The sibling open point is **still open**: the market capitalisation beside a
+  minor-unit quote has no served unit — see `aggregateSymbol`. Closing one did
+  not close the other.
 - **The sector weights sum to `1.000000004`, not 1.** No exact equality is
   written anywhere, the tolerance is **SERVED** (`sum_tolerance`, never typed in
   the front — a check greps for `1e-6`), and the sum displays « 100,00 % »,

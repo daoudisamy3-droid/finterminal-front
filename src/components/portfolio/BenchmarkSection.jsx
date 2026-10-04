@@ -218,27 +218,43 @@ function FeesCard({ fees, composition }) {
         </p>
       )}
 
-      {/* LA ROTATION EST SERVIE SANS UNITÉ DÉCLARÉE, à la différence des
-          frais. `fees` porte un champ `unit` ; `holdings_turnover` n'en a
-          aucun, et rien dans le payload ne dit si 0,3295 est une part de 1 ou
-          un multiple. Elle sort donc en nombre NU — ce qui est exactement ce
-          qu'on sait. Même règle qu'`aggregateSymbol` : un agrégat dont l'unité
-          n'est pas servie ne prend pas l'unité de son voisin. */}
-      {composition.holdingsTurnover !== null && (
-        <div className="pt-2 border-t border-border">
-          <div className="text-xxs uppercase tracking-wider text-text-tertiary">
-            Rotation annuelle des positions
-          </div>
-          <div
-            className="text-sm font-mono font-tabular text-text-primary"
-            title="Servie sans unité déclarée, à la différence du ratio de frais. Rendue telle quelle plutôt que convertie en pourcentage."
-          >
-            {composition.holdingsTurnoverDisplay}
-          </div>
-          <p className="text-xxs text-text-tertiary leading-relaxed">
-            Servie sans unité déclarée — rendue telle quelle.
-          </p>
+      {/* LA ROTATION PORTE SON UNITÉ depuis back #146 : elle est servie en
+          FRACTION, mesurée sur 24 fonds, et le bloc le dit comme celui des
+          frais. Elle sortait auparavant en nombre nu, faute d'unité servie.
+          AUCUN PLAFOND ET AUCUNE BARRE DE PROGRESSION : la fraction n'est pas
+          bornée par 1 — la même ligne amont rend 6,35 sur BIL, soit 635 %, et
+          une jauge bornée afficherait 100 %. Rendu exactement comme le ratio
+          de frais : le pourcentage servi par le back, jamais dérivé ici. */}
+      <div className="pt-2 border-t border-border">
+        <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+          Rotation annuelle des positions
         </div>
+        <div className="text-sm font-mono font-tabular text-text-primary">
+          {composition.holdingsTurnover.pctDisplay}
+        </div>
+        {!composition.holdingsTurnover.available && (
+          <p className="text-xxs text-text-tertiary leading-relaxed">
+            Ce taux n’est pas publié pour ce fonds. Une rotation absente n’est
+            pas un fonds qui ne tourne pas.
+          </p>
+        )}
+        {composition.holdingsTurnover.available && (
+          <p className="text-xxs text-text-tertiary font-mono font-tabular">
+            {composition.holdingsTurnover.fractionDisplay} en fraction
+          </p>
+        )}
+        {composition.holdingsTurnover.source && (
+          <p className="text-xxs text-text-tertiary leading-relaxed break-words">
+            Source : {composition.holdingsTurnover.source}
+          </p>
+        )}
+      </div>
+      {plainNote(composition.holdingsTurnover.note) && (
+        <ExpandableNote
+          label="Ce que le back dit de ce taux"
+          items={[plainNote(composition.holdingsTurnover.note)]}
+          numbered={false}
+        />
       )}
       {plainNote(fees.note) && (
         <ExpandableNote
