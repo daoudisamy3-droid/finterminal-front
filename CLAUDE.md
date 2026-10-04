@@ -11,9 +11,9 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-two `npm run check:*` scripts** (**3 071 assertions**, counted 2026-10-04 by running all twenty-two and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-three `npm run check:*` scripts** (**3 424 assertions**, counted 2026-10-04 by running all twenty-three and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
-**Read the EXIT CODE, never grep for a success phrase.** The twenty-two scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+**Read the EXIT CODE, never grep for a success phrase.** The twenty-three scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
