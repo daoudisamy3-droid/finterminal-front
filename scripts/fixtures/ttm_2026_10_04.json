@@ -1,0 +1,4694 @@
+{
+ "AAPL": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "Apple Inc.",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-06-30",
+    "currency": "USD",
+    "reporting_currency": "USD",
+    "quote_currency": "USD",
+    "currency_basis": {
+     "relation": "same",
+     "factor": 1,
+     "fx_pair_needed": null
+    },
+    "concepts": {
+     "revenues": {
+      "value": 466823000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 466823000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "net_income": {
+      "value": 128930000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 128930000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 14723212750.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 14723213250.0,
+       "relative_gap": 3.395997813181168e-08,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "operating_income": {
+      "value": 154859000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 154859000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "gross_profit": {
+      "value": 227123000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Gross Profit",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 227123000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "operating_cash_flow": {
+      "value": 146724000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Cash Flow",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 146724000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "capex": {
+      "value": 10041000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Capital Expenditure",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 10041000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "interest_expense": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 26976000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 26976000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "pretax_income": {
+      "value": 155906000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 155906000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "depreciation_amortization": {
+      "value": 13100000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Depreciation And Amortization",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 13100000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "share_based_compensation": {
+      "value": 13706000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Stock Based Compensation",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 13706000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 14778629000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 14778628500.0,
+       "relative_gap": 3.383263765536032e-08,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "eps_diluted": {
+      "value": 8.72,
+      "unit": "USD/shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": 15640000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Cash Dividends Paid",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 15640000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "share_repurchases": {
+      "value": 82226000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Repurchase Of Capital Stock",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 82226000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": 42901000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Research And Development",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 42901000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "sga": {
+      "value": 29363000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Selling General And Administration",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-09-30",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 29363000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 17,
+     "concepts_window_verified": 16,
+     "concepts_window_unverifiable": 1,
+     "missing_concepts": [
+      "interest_expense",
+      "share_issuance_proceeds"
+     ],
+     "window_status_counts": {
+      "verified_against_interim_periods": 16,
+      "no_ttm_value_served": 2,
+      "concept_not_verifiable_by_period_aggregation": 1
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "AAPL",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "RIO.L": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "Rio Tinto Group",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-06-30",
+    "currency": "USD",
+    "reporting_currency": "USD",
+    "quote_currency": "GBp",
+    "currency_basis": {
+     "relation": "fx_needed",
+     "factor": null,
+     "fx_pair_needed": "GBp/USD"
+    },
+    "concepts": {
+     "revenues": {
+      "value": 61793000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "net_income": {
+      "value": 12102000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 1625000000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "mean",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "operating_income": {
+      "value": 17496000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "gross_profit": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "operating_cash_flow": {
+      "value": 19081000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Cash Flow",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2024-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "capex": {
+      "value": 13548000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Capital Expenditure",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "interest_expense": {
+      "value": 1774000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Interest Expense",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 4237000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "pretax_income": {
+      "value": 17144000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "depreciation_amortization": {
+      "value": 7232000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Depreciation And Amortization",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_based_compensation": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 1639277172.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "mean",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "eps_diluted": {
+      "value": 7.382,
+      "unit": "USD/shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": 6594000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Cash Dividends Paid",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_repurchases": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "sga": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 13,
+     "concepts_window_verified": 0,
+     "concepts_window_unverifiable": 13,
+     "missing_concepts": [
+      "gross_profit",
+      "share_based_compensation",
+      "share_repurchases",
+      "share_issuance_proceeds",
+      "research_and_development",
+      "sga"
+     ],
+     "window_status_counts": {
+      "no_interim_statement_available": 12,
+      "no_ttm_value_served": 6,
+      "concept_not_verifiable_by_period_aggregation": 1
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Aucune fenêtre n'est vérifiable sur cette cotation : la source ne sert aucune période intermédiaire exploitable. C'est le cas des émetteurs qui publient par semestre. Les montants sont ceux de la source, et le dépôt ne peut ni les confirmer ni les contredire.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "RIO.L",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "TSCO.L": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "Tesco PLC",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-02-28",
+    "currency": "GBP",
+    "reporting_currency": "GBP",
+    "quote_currency": "GBp",
+    "currency_basis": {
+     "relation": "minor_unit",
+     "factor": 100,
+     "fx_pair_needed": null
+    },
+    "concepts": {
+     "revenues": {
+      "value": 73712000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "net_income": {
+      "value": 1787000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 6507000000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "mean",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "operating_income": {
+      "value": 3103000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "gross_profit": {
+      "value": 5538000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Gross Profit",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "operating_cash_flow": {
+      "value": 3906000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Operating Cash Flow",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "capex": {
+      "value": 1666000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Capital Expenditure",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "interest_expense": {
+      "value": 756000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Interest Expense",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 616000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "pretax_income": {
+      "value": 2403000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "depreciation_amortization": {
+      "value": 1895000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Depreciation And Amortization",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_based_compensation": {
+      "value": 55000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Stock Based Compensation",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 6606000000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "mean",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "eps_diluted": {
+      "value": 0.271,
+      "unit": "GBP/shares",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": 937000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Cash Dividends Paid",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_repurchases": {
+      "value": 1543000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Repurchase Of Capital Stock",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": null,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": null,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "sga": {
+      "value": 2435000000.0,
+      "unit": "GBP",
+      "period_type": "duration",
+      "end": "2026-02-28",
+      "tag_used": "Selling General And Administration",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2026-02-28",
+      "window": {
+       "status": "no_interim_statement_available",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 17,
+     "concepts_window_verified": 0,
+     "concepts_window_unverifiable": 17,
+     "missing_concepts": [
+      "share_issuance_proceeds",
+      "research_and_development"
+     ],
+     "window_status_counts": {
+      "no_interim_statement_available": 16,
+      "concept_not_verifiable_by_period_aggregation": 1,
+      "no_ttm_value_served": 2
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Aucune fenêtre n'est vérifiable sur cette cotation : la source ne sert aucune période intermédiaire exploitable. C'est le cas des émetteurs qui publient par semestre. Les montants sont ceux de la source, et le dépôt ne peut ni les confirmer ni les contredire.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "TSCO.L",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "ASML.AS": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "ASML Holding N.V.",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-06-30",
+    "currency": "EUR",
+    "reporting_currency": "EUR",
+    "quote_currency": "EUR",
+    "currency_basis": {
+     "relation": "same",
+     "factor": 1,
+     "fx_pair_needed": null
+    },
+    "concepts": {
+     "revenues": {
+      "value": 35327500000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 35327500000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "net_income": {
+      "value": 9813900000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_aggregate_diverges_from_ttm",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 10638400000.0,
+       "relative_gap": 0.07750225597834261,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 385850000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "operating_income": {
+      "value": 11550100000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_aggregate_diverges_from_ttm",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 12513400000.0,
+       "relative_gap": 0.07698147585788036,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "gross_profit": {
+      "value": 18240000000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Gross Profit",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_aggregate_diverges_from_ttm",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 18629300000.0,
+       "relative_gap": 0.02089718883693966,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "operating_cash_flow": {
+      "value": 11486900000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Cash Flow",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "capex": {
+      "value": 1594200000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Capital Expenditure",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "interest_expense": {
+      "value": 99400000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Interest Expense",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "concept_absent_from_interim_statement",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 2078400000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_aggregate_diverges_from_ttm",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 2217100000.0,
+       "relative_gap": 0.06255919895358802,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "pretax_income": {
+      "value": 11651700000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_aggregate_diverges_from_ttm",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 12614900000.0,
+       "relative_gap": 0.07635415262903392,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "depreciation_amortization": {
+      "value": 1036000000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Depreciation And Amortization",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "share_based_compensation": {
+      "value": 202900000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Stock Based Compensation",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 386350000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "eps_diluted": {
+      "value": 25.41,
+      "unit": "EUR/shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": 2894200000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Cash Dividends Paid",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "share_repurchases": {
+      "value": 3949700000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Repurchase Of Capital Stock",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": 139600000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Issuance Of Capital Stock",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": 5406500000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Research And Development",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_aggregate_diverges_from_ttm",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 4832500000.0,
+       "relative_gap": 0.10616850087857209,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "sga": {
+      "value": 1283400000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Selling General And Administration",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 1283400000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 19,
+     "concepts_window_verified": 2,
+     "concepts_window_unverifiable": 17,
+     "missing_concepts": [],
+     "window_status_counts": {
+      "verified_against_interim_periods": 2,
+      "interim_aggregate_diverges_from_ttm": 6,
+      "interim_period_missing_from_window": 2,
+      "interims_older_than_ttm_cutoff": 7,
+      "concept_absent_from_interim_statement": 1,
+      "concept_not_verifiable_by_period_aggregation": 1
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "ASML.AS",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "AIXA.DE": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "AIXTRON SE",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-06-30",
+    "currency": "EUR",
+    "reporting_currency": "EUR",
+    "quote_currency": "EUR",
+    "currency_basis": {
+     "relation": "same",
+     "factor": 1,
+     "fx_pair_needed": null
+    },
+    "concepts": {
+     "revenues": {
+      "value": 481085000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "net_income": {
+      "value": 58137000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 127444949.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31"
+       ],
+       "periods_missing": [
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "operating_income": {
+      "value": 72225000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "gross_profit": {
+      "value": 190041000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Gross Profit",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "operating_cash_flow": {
+      "value": 295944000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Cash Flow",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "capex": {
+      "value": 24420000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Capital Expenditure",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "interest_expense": {
+      "value": 4352000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Interest Expense",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 5123000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "pretax_income": {
+      "value": 63274000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "depreciation_amortization": {
+      "value": 19597000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Depreciation And Amortization",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "share_based_compensation": {
+      "value": 3379000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Stock Based Compensation",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 127444949.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31"
+       ],
+       "periods_missing": [
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "eps_diluted": {
+      "value": 0.52,
+      "unit": "EUR/shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": 16928000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Cash Dividends Paid",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_cadence_unreadable",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2025-12-31",
+       "months_covered": null
+      }
+     },
+     "share_repurchases": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": 444100000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Issuance Of Capital Stock",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 6,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2025-12-31",
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": 92074000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Research And Development",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "sga": {
+      "value": 49018000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Selling General And Administration",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 18,
+     "concepts_window_verified": 0,
+     "concepts_window_unverifiable": 18,
+     "missing_concepts": [
+      "share_repurchases"
+     ],
+     "window_status_counts": {
+      "interim_period_missing_from_window": 15,
+      "concept_not_verifiable_by_period_aggregation": 1,
+      "interim_cadence_unreadable": 1,
+      "no_ttm_value_served": 1,
+      "interims_older_than_ttm_cutoff": 1
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Aucune fenêtre n'est vérifiable sur cette cotation : la source ne sert aucune période intermédiaire exploitable. C'est le cas des émetteurs qui publient par semestre. Les montants sont ceux de la source, et le dépôt ne peut ni les confirmer ni les contredire.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "AIXA.DE",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "EOG": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "EOG Resources, Inc.",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-06-30",
+    "currency": "USD",
+    "reporting_currency": "USD",
+    "quote_currency": "USD",
+    "currency_basis": {
+     "relation": "same",
+     "factor": 1,
+     "fx_pair_needed": null
+    },
+    "concepts": {
+     "revenues": {
+      "value": 26637000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "net_income": {
+      "value": 6876000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2024-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 534000000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 534000000.0,
+       "relative_gap": 0.0,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "operating_income": {
+      "value": 9418000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "gross_profit": {
+      "value": 17414000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Gross Profit",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "operating_cash_flow": {
+      "value": 13358000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Cash Flow",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "capex": {
+      "value": 6744000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Capital Expenditure",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "interest_expense": {
+      "value": 270000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Interest Expense",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 1912000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "pretax_income": {
+      "value": 8788000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "depreciation_amortization": {
+      "value": 4847000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Depreciation Amortization Depletion",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "share_based_compensation": {
+      "value": 231000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Stock Based Compensation",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 537500000.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "verified_against_interim_periods",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [],
+       "interim_aggregate": 536750000.0,
+       "relative_gap": 0.0013953488372093023,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": 12
+      }
+     },
+     "eps_diluted": {
+      "value": 12.85,
+      "unit": "USD/shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": 2179000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Cash Dividends Paid",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "share_repurchases": {
+      "value": 2873000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Repurchase Of Capital Stock",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": null,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "sga": {
+      "value": 6449000000.0,
+      "unit": "USD",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Selling General And Administration",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interims_older_than_ttm_cutoff",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-03-31",
+       "months_covered": null
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 17,
+     "concepts_window_verified": 2,
+     "concepts_window_unverifiable": 15,
+     "missing_concepts": [
+      "share_issuance_proceeds",
+      "research_and_development"
+     ],
+     "window_status_counts": {
+      "interims_older_than_ttm_cutoff": 14,
+      "verified_against_interim_periods": 2,
+      "concept_not_verifiable_by_period_aggregation": 1,
+      "no_ttm_value_served": 2
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "EOG",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "IBE.MC": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "entity_name": "Iberdrola, S.A.",
+    "taxonomy": "yfinance-normalised",
+    "taxonomies_used": [
+     "yfinance-normalised"
+    ],
+    "shape_version": "v1",
+    "source_kind": "yahoo_normalised_statements",
+    "period_end": "2026-06-30",
+    "currency": "EUR",
+    "reporting_currency": "EUR",
+    "quote_currency": "EUR",
+    "currency_basis": {
+     "relation": "same",
+     "factor": 1,
+     "fx_pair_needed": null
+    },
+    "concepts": {
+     "revenues": {
+      "value": 44444600000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Total Revenue",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "net_income": {
+      "value": 7059200000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Net Income Common Stockholders",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_basic": {
+      "value": 6892299744.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Basic Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [
+        "2025-12-31"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "operating_income": {
+      "value": 10641600000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Operating Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "gross_profit": {
+      "value": 23951800000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Gross Profit",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": true,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "operating_cash_flow": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "capex": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "interest_expense": {
+      "value": 2361800000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Interest Expense",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "income_tax": {
+      "value": 1453500000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Tax Provision",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "pretax_income": {
+      "value": 7560000000.0,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Pretax Income",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "sum",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-12-31"
+       ],
+       "periods_missing": [
+        "2025-09-30"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "depreciation_amortization": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_based_compensation": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "shares_outstanding_diluted": {
+      "value": 6892299744.0,
+      "unit": "shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted Average Shares",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "interim_period_missing_from_window",
+       "aggregation": "mean",
+       "cadence_months": 3,
+       "periods_expected": 4,
+       "periods_used": [
+        "2026-06-30",
+        "2026-03-31",
+        "2025-09-30"
+       ],
+       "periods_missing": [
+        "2025-12-31"
+       ],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": "2026-06-30",
+       "months_covered": null
+      }
+     },
+     "eps_diluted": {
+      "value": 0.986,
+      "unit": "EUR/shares",
+      "period_type": "duration",
+      "end": "2026-06-30",
+      "tag_used": "Diluted EPS",
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": null,
+      "equals_last_annual": false,
+      "last_annual_end": "2025-12-31",
+      "window": {
+       "status": "concept_not_verifiable_by_period_aggregation",
+       "aggregation": "not_additive",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "dividends_paid": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_repurchases": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "share_issuance_proceeds": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "ttm_cashflow_frame_empty",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "research_and_development": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     },
+     "sga": {
+      "value": null,
+      "unit": "EUR",
+      "period_type": "duration",
+      "end": null,
+      "tag_used": null,
+      "taxonomy": "yfinance-normalised",
+      "unavailable_reason": "concept_absent_from_ttm_frame",
+      "equals_last_annual": null,
+      "last_annual_end": null,
+      "window": {
+       "status": "no_ttm_value_served",
+       "aggregation": "sum",
+       "cadence_months": null,
+       "periods_expected": null,
+       "periods_used": [],
+       "periods_missing": [],
+       "interim_aggregate": null,
+       "relative_gap": null,
+       "latest_interim_end": null,
+       "months_covered": null
+      }
+     }
+    },
+    "ttm_coverage": {
+     "concepts_requested": 19,
+     "concepts_with_value": 10,
+     "concepts_window_verified": 0,
+     "concepts_window_unverifiable": 10,
+     "missing_concepts": [
+      "operating_cash_flow",
+      "capex",
+      "depreciation_amortization",
+      "share_based_compensation",
+      "dividends_paid",
+      "share_repurchases",
+      "share_issuance_proceeds",
+      "research_and_development",
+      "sga"
+     ],
+     "window_status_counts": {
+      "interim_period_missing_from_window": 9,
+      "no_ttm_value_served": 9,
+      "concept_not_verifiable_by_period_aggregation": 1
+     },
+     "notes": [
+      "La colonne TTM de la source ne déclare PAS la durée qu'elle couvre : chaque concept porte un `window.status` qui dit si la fenêtre de douze mois a pu être recomposée depuis les périodes intermédiaires publiées, ou pourquoi elle ne l'a pas pu. Un `months_covered` à `null` signifie que la durée n'est pas démontrée — pas qu'elle est fausse.",
+      "Aucune fenêtre n'est vérifiable sur cette cotation : la source ne sert aucune période intermédiaire exploitable. C'est le cas des émetteurs qui publient par semestre. Les montants sont ceux de la source, et le dépôt ne peut ni les confirmer ni les contredire.",
+      "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+      "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+     ]
+    }
+   },
+   "symbol": "IBE.MC",
+   "family": "fundamentals_ttm"
+  }
+ },
+ "SPY": {
+  "http_status": 404,
+  "body": {
+   "detail": "Ticker SPY introuvable"
+  },
+  "built": {
+   "entity_name": "State Street SPDR S&P 500 ETF Trust",
+   "taxonomy": "yfinance-normalised",
+   "taxonomies_used": [
+    "yfinance-normalised"
+   ],
+   "shape_version": "v1",
+   "source_kind": "yahoo_normalised_statements",
+   "period_end": null,
+   "currency": "USD",
+   "reporting_currency": "USD",
+   "quote_currency": "USD",
+   "currency_basis": {
+    "relation": "same",
+    "factor": 1,
+    "fx_pair_needed": null
+   },
+   "concepts": {
+    "revenues": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "net_income": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "shares_outstanding_basic": {
+     "value": null,
+     "unit": "shares",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "mean",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "operating_income": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "gross_profit": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "operating_cash_flow": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "capex": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "interest_expense": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "income_tax": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "pretax_income": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "depreciation_amortization": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "share_based_compensation": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "shares_outstanding_diluted": {
+     "value": null,
+     "unit": "shares",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "mean",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "eps_diluted": {
+     "value": null,
+     "unit": "USD/shares",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "not_additive",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "dividends_paid": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "share_repurchases": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "share_issuance_proceeds": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "research_and_development": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "sga": {
+     "value": null,
+     "unit": "USD",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    }
+   },
+   "ttm_coverage": {
+    "concepts_requested": 19,
+    "concepts_with_value": 0,
+    "concepts_window_verified": 0,
+    "concepts_window_unverifiable": 0,
+    "missing_concepts": [
+     "revenues",
+     "net_income",
+     "shares_outstanding_basic",
+     "operating_income",
+     "gross_profit",
+     "operating_cash_flow",
+     "capex",
+     "interest_expense",
+     "income_tax",
+     "pretax_income",
+     "depreciation_amortization",
+     "share_based_compensation",
+     "shares_outstanding_diluted",
+     "eps_diluted",
+     "dividends_paid",
+     "share_repurchases",
+     "share_issuance_proceeds",
+     "research_and_development",
+     "sga"
+    ],
+    "window_status_counts": {
+     "no_ttm_value_served": 19
+    },
+    "notes": [
+     "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+     "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+    ]
+   }
+  }
+ },
+ "VOXR.DE": {
+  "http_status": 404,
+  "body": {
+   "detail": "Ticker VOXR.DE introuvable"
+  },
+  "built": {
+   "entity_name": null,
+   "taxonomy": "yfinance-normalised",
+   "taxonomies_used": [
+    "yfinance-normalised"
+   ],
+   "shape_version": "v1",
+   "source_kind": "yahoo_normalised_statements",
+   "period_end": null,
+   "currency": null,
+   "reporting_currency": null,
+   "quote_currency": null,
+   "currency_basis": {
+    "relation": "unknown",
+    "factor": null,
+    "fx_pair_needed": null
+   },
+   "concepts": {
+    "revenues": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "net_income": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "shares_outstanding_basic": {
+     "value": null,
+     "unit": "shares",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "mean",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "operating_income": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "gross_profit": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "operating_cash_flow": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "capex": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "interest_expense": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "income_tax": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "pretax_income": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "depreciation_amortization": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "share_based_compensation": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "shares_outstanding_diluted": {
+     "value": null,
+     "unit": "shares",
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "mean",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "eps_diluted": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "not_additive",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "dividends_paid": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "share_repurchases": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "share_issuance_proceeds": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_cashflow_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "research_and_development": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    },
+    "sga": {
+     "value": null,
+     "unit": null,
+     "period_type": "duration",
+     "end": null,
+     "tag_used": null,
+     "taxonomy": "yfinance-normalised",
+     "unavailable_reason": "ttm_income_frame_empty",
+     "equals_last_annual": null,
+     "last_annual_end": null,
+     "window": {
+      "status": "no_ttm_value_served",
+      "aggregation": "sum",
+      "cadence_months": null,
+      "periods_expected": null,
+      "periods_used": [],
+      "periods_missing": [],
+      "interim_aggregate": null,
+      "relative_gap": null,
+      "latest_interim_end": null,
+      "months_covered": null
+     }
+    }
+   },
+   "ttm_coverage": {
+    "concepts_requested": 19,
+    "concepts_with_value": 0,
+    "concepts_window_verified": 0,
+    "concepts_window_unverifiable": 0,
+    "missing_concepts": [
+     "revenues",
+     "net_income",
+     "shares_outstanding_basic",
+     "operating_income",
+     "gross_profit",
+     "operating_cash_flow",
+     "capex",
+     "interest_expense",
+     "income_tax",
+     "pretax_income",
+     "depreciation_amortization",
+     "share_based_compensation",
+     "shares_outstanding_diluted",
+     "eps_diluted",
+     "dividends_paid",
+     "share_repurchases",
+     "share_issuance_proceeds",
+     "research_and_development",
+     "sga"
+    ],
+    "window_status_counts": {
+     "no_ttm_value_served": 19
+    },
+    "notes": [
+     "Devise de PUBLICATION, lue dans `info['financialCurrency']` : la source ne porte aucune devise dans le cadre TTM lui-même, et ce champ n'offre AUCUNE dimension par période — une seule devise par émetteur, qu'on ne peut pas affiner. Rien n'est jamais converti.",
+     "`ttm_coverage` compte des CONCEPTS. Il ne se compare ni à `fundamentals_coverage.depth` (des états annuels) ni à `coverage.years_available` (des exercices de score) : une fenêtre glissante n'a qu'une période."
+    ]
+   }
+  }
+ }
+}
