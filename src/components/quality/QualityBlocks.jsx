@@ -249,7 +249,19 @@ export function RoicBlock({ detail, currency, source = SEC_SOURCE_LINE }) {
       title="ROIC"
       subtitle="EBIT × (1 − taux effectif borné) / (fonds propres + dette LT + dette courante − trésorerie)"
       source={source}
-      footer={<p>Ni WACC ni écart ROIC − WACC : la prime de risque serait une hypothèse. Montants en {currency ?? '—'}.</p>}
+      /* LA PHRASE QUI ÉTAIT ICI A ÉTÉ SUPPRIMÉE, et ce n'est pas un détail.
+          Elle disait « Ni WACC ni écart ROIC − WACC : la prime de risque
+          serait une hypothèse. » — faux depuis back #110 : la prime EST
+          arbitrée, datée, sourcée, âgée et servie avec sa sensibilité, et
+          l'écart ROIC − WACC est servi par `/cost-of-capital` depuis back
+          #150. Le pied de ce bloc affirmait donc au lecteur que le dépôt
+          refuse de faire quelque chose qu'il sait faire.
+          Troisième phrase en dur devenue fausse de ce dépôt (front #64, front
+          #65) : UNE PHRASE EN DUR NE SE CONTREDIT JAMAIS TOUTE SEULE. Rien ne
+          la remplace ici, parce que le payload de `/quality` ne sert pas
+          l'écart — et écrire d'où il vient serait une quatrième phrase en dur
+          à démentir un jour. Seule reste la devise, qui est SERVIE. */
+      footer={<p>Montants en {currency ?? '—'}.</p>}
     >
       <ScoreValue score={r} />
       <div className="mt-3">

@@ -11,9 +11,9 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty `npm run check:*` scripts** (**2 781 assertions**, counted 2026-10-04 by running all twenty — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-one `npm run check:*` scripts** (**2 943 assertions**, counted 2026-10-04 by running all twenty-one — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
-**Read the EXIT CODE, never grep for a success phrase.** The twenty scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+**Read the EXIT CODE, never grep for a success phrase.** The twenty-one scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -534,7 +534,72 @@ payload shape reads; peer selection is covered separately by `check:peers`).
 - **No verdict and no recommendation word**, and `check:valuation` greps for
   them **by word boundary** over the label tables and the components. The reason
   is measurable: the served premium method says « rachats » d'actions, and a
-  substring search would see « achat » in it.
+  substring search would see « achat » in it. **That grep reads the RAW JSX,
+  comments included** — it caught a forbidden word in a *comment* of the new
+  spread block that was explaining what the block forbids. Say what you forbid
+  without using the word.
+
+#### The ROIC − WACC spread block (back #150)
+
+Sits **immediately after `WaccBlock`**: it is that block's subtraction, and the
+reader needs both legs in view before their difference. Pure logic in
+`valueCreationSpreadView` (`utils/valuation.js`), labels in the `SPREAD_*`
+tables of `components/valuation/labels.js`, verified by
+`npm run check:spread` (**162 assertions**). The fixture
+`scripts/fixtures/roic_wacc_spread_2026_10_04.json` was **produced by the back's
+own functions** (`dcf.build_cost_of_capital`, `dcf.value_creation_spread`) run
+for real on 2026-10-04 — seven named contract paths, no hand-written value.
+
+- **`value` is a FRACTION that counts POINTS**, and the back says so in `unit`
+  (`percentage_points`). Rendered with `formatValuation(v, 'points')` → « +77,91
+  pt ». Through a rate formatter the same number prints « 77,91 % », a rate that
+  relates nothing to nothing — the taux-de-rotation defect again. The check pins
+  both renderings so the choice cannot silently flip.
+- **The front recomputes nothing**: not the spread, not the unit. A check greps
+  for `roic - wacc` in the reader and the block.
+- **Four refusals, each with its served sentence, and never a bare dash** —
+  `roic_unavailable`, `wacc_unavailable`, `fiscal_year_mismatch` (status
+  `undefined`, not `missing_inputs`: nothing is missing, the subtraction has no
+  meaning) and `not_applicable_to_unclassified_balance_sheet`. **`missingLegs`
+  names BOTH legs when both are gone**, because the back's `reason` only names
+  one by precedence. This is the defect sitting right next to it in
+  `ValuationTab.jsx`, where the `ROIC`, `Dette / EBITDA` and `Couverture
+  intérêts` rows render `'—'` with no reason at all (`MetricRow` has no `reason`
+  prop) — **measured, left alone, another box.** Do not copy it.
+- **`SPREAD_REASONS` is a table of its own** and reads *before* the general
+  `VALUATION_REASONS`: `wacc_unavailable` already exists there with
+  discounting-oriented wording for another block. Rewriting the shared entry
+  would change that other block's text.
+- **Coverage is capped at 28,6 % of the reference panel and is structurally nil
+  outside the US** (0 of 5) — `/quality` left the US gate, `/cost-of-capital`
+  did not. A non-US screen shows an empty block, and it must say why.
+- **Both fiscal years are on screen.** The two endpoints have independent
+  caches, so `fiscalYearsDiverge` is **computed**, never assumed false.
+- **No verdict.** `position` is a coordinate (`above_zero` / `below_zero` /
+  `at_zero`), one non-semantic tint either side of zero, the position carrying
+  the sign — the same grammar front #66 used for sector gaps. The check bans 23
+  judgement words by word boundary, `semantic-positive` / `semantic-negative` /
+  `semantic-warning`, trend arrows and every literal hex **inside the block's
+  own slice** (bound the slice to the function — unbounded, it swallowed
+  `DcfDirectBlock` and failed on somebody else's code).
+- **The sensitivity STRUCTURE is always served, with null cells** when there is
+  nothing to put in them. That is the right contract — a caller knows the shape
+  the hole has — and it is the opposite of what the check first expected.
+
+#### The false hardcoded sentence that was removed (Quality tab)
+
+`QualityBlocks.jsx` read, in the ROIC block's footer, **hardcoded**: « Ni WACC
+ni écart ROIC − WACC : la prime de risque serait une hypothèse. » **False since
+back #110**: the premium is arbitrated, dated, sourced, aged and served with its
+sensitivity, and back #150 serves the spread. The front was telling the reader
+that the repo refuses to do something it knows how to do.
+
+Third hardcoded sentence of this repo to go false (front #64, front #65).
+**Nothing replaced it** — `/quality` does not serve the spread, so naming where
+it comes from would be a fourth sentence to disown later. Only the currency,
+which is *served*, remains. A comment in place says why, and `check:spread`
+asserts both that the sentence is gone from the served code and that the comment
+survived. **A hardcoded sentence never contradicts itself.**
 
 ### Filing alerts (`/filing-alerts`)
 

@@ -1,0 +1,658 @@
+{
+  "_produced_by": "scripts/../wt-roic-wacc : dcf.build_cost_of_capital + dcf.value_creation_spread, executees le 2026-10-04",
+  "_shape_version": "v5",
+  "computed": {
+    "symbol": "AAPL",
+    "status": "computed",
+    "reason": null,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": {
+      "value": 0.09485707604169344,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+      "weight_equity": 0.9823832516059592,
+      "weight_debt": 0.017616748394040843,
+      "sensitivity": {
+        "equity_risk_premium_minus_1pp": 0.083831,
+        "equity_risk_premium_plus_1pp": 0.105883
+      }
+    },
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2025,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": 0.779080608466061,
+      "status": "computed",
+      "reason": null,
+      "missing_legs": [],
+      "roic": {
+        "value": 0.8739376845077544,
+        "status": "computed",
+        "reason": null,
+        "nopat": 112280891892.50276,
+        "invested_capital": 128477000000.0,
+        "tax_rate_effective": 0.15610002335586043,
+        "tax_rate_applied": 0.15610002335586043,
+        "tax_rate_bounded": false,
+        "current_debt_basis": "long_term_debt_current_only",
+        "fiscal_year": 2025
+      },
+      "wacc": 0.09485707604169344,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": 0.083831,
+          "roic": 0.8739376845077544,
+          "value": 0.7901066845077545
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": 0.105883,
+          "roic": 0.8739376845077544,
+          "value": 0.7680546845077545
+        }
+      }
+    }
+  },
+  "wacc_unavailable": {
+    "symbol": "RIO",
+    "status": "missing_inputs",
+    "reason": null,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+        "market_value_of_equity"
+      ],
+      "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+      "weight_equity": null,
+      "weight_debt": null,
+      "sensitivity": {
+        "equity_risk_premium_minus_1pp": null,
+        "equity_risk_premium_plus_1pp": null
+      }
+    },
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2025,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "wacc_unavailable",
+      "missing_legs": [
+        "wacc"
+      ],
+      "roic": {
+        "value": 0.1396175813487341,
+        "status": "computed",
+        "reason": null,
+        "nopat": 10507898407.468424,
+        "invested_capital": 75262000000.0,
+        "tax_rate_effective": 0.2964717188358045,
+        "tax_rate_applied": 0.2964717188358045,
+        "tax_rate_bounded": false,
+        "current_debt_basis": "short_term_borrowings_only",
+        "fiscal_year": 2025
+      },
+      "wacc": null,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": null,
+          "roic": null,
+          "value": null
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": null,
+          "roic": null,
+          "value": null
+        }
+      }
+    }
+  },
+  "not_applicable": {
+    "symbol": "JPM",
+    "status": "not_applicable",
+    "reason": "not_applicable_to_unclassified_balance_sheet",
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": null,
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2025,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": null,
+      "status": "not_applicable",
+      "reason": "not_applicable_to_unclassified_balance_sheet",
+      "missing_legs": [],
+      "roic": null,
+      "wacc": null,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": null,
+          "roic": null,
+          "value": null
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": null,
+          "roic": null,
+          "value": null
+        }
+      }
+    }
+  },
+  "computed_small": {
+    "symbol": "EOG",
+    "status": "computed",
+    "reason": null,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": {
+      "value": 0.07433188983827542,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+      "weight_equity": 0.9091602335186376,
+      "weight_debt": 0.0908397664813624,
+      "sensitivity": {
+        "equity_risk_premium_minus_1pp": 0.067939,
+        "equity_risk_premium_plus_1pp": 0.080725
+      }
+    },
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2025,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": 0.07107304346398556,
+      "status": "computed",
+      "reason": null,
+      "missing_legs": [],
+      "roic": {
+        "value": 0.14540493330226098,
+        "status": "computed",
+        "reason": null,
+        "nopat": 4998003772.398617,
+        "invested_capital": 34373000000.0,
+        "tax_rate_effective": 0.2172272870166614,
+        "tax_rate_applied": 0.2172272870166614,
+        "tax_rate_bounded": false,
+        "current_debt_basis": "long_term_debt_current_only",
+        "fiscal_year": 2025
+      },
+      "wacc": 0.07433188983827542,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": 0.067939,
+          "roic": 0.14540493330226098,
+          "value": 0.07746593330226098
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": 0.080725,
+          "roic": 0.14540493330226098,
+          "value": 0.06467993330226098
+        }
+      }
+    }
+  },
+  "roic_unavailable": {
+    "symbol": "AAPL(roic retire)",
+    "status": "missing_inputs",
+    "reason": null,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": {
+      "value": 0.09485707604169344,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+      "weight_equity": 0.9823832516059592,
+      "weight_debt": 0.017616748394040843,
+      "sensitivity": {
+        "equity_risk_premium_minus_1pp": 0.083831,
+        "equity_risk_premium_plus_1pp": 0.105883
+      }
+    },
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2025,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "roic_unavailable",
+      "missing_legs": [
+        "roic"
+      ],
+      "roic": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": "current_debt_not_reported",
+        "nopat": null,
+        "invested_capital": null,
+        "tax_rate_effective": null,
+        "tax_rate_applied": null,
+        "tax_rate_bounded": null,
+        "current_debt_basis": null,
+        "fiscal_year": 2025
+      },
+      "wacc": 0.09485707604169344,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": 0.083831,
+          "roic": null,
+          "value": null
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": 0.105883,
+          "roic": null,
+          "value": null
+        }
+      }
+    }
+  },
+  "fiscal_year_mismatch": {
+    "symbol": "AAPL(exercices divergents)",
+    "status": "computed",
+    "reason": null,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": {
+      "value": 0.09485707604169344,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "formula": "E/(D+E)*ke + D/(D+E)*kd*(1-t)",
+      "weight_equity": 0.9823832516059592,
+      "weight_debt": 0.017616748394040843,
+      "sensitivity": {
+        "equity_risk_premium_minus_1pp": 0.083831,
+        "equity_risk_premium_plus_1pp": 0.105883
+      }
+    },
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2024,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": null,
+      "status": "undefined",
+      "reason": "fiscal_year_mismatch",
+      "missing_legs": [],
+      "roic": {
+        "value": 0.8739376845077544,
+        "status": "computed",
+        "reason": null,
+        "nopat": 112280891892.50276,
+        "invested_capital": 128477000000.0,
+        "tax_rate_effective": 0.15610002335586043,
+        "tax_rate_applied": 0.15610002335586043,
+        "tax_rate_bounded": false,
+        "current_debt_basis": "long_term_debt_current_only",
+        "fiscal_year": 2024
+      },
+      "wacc": 0.09485707604169344,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": 0.083831,
+          "roic": null,
+          "value": null
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": 0.105883,
+          "roic": null,
+          "value": null
+        }
+      }
+    }
+  },
+  "both_legs_missing": {
+    "symbol": "AAPL(deux jambes retirees)",
+    "status": "missing_inputs",
+    "reason": null,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "shape_version": "v5",
+    "wacc": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+        "market_value_of_equity"
+      ],
+      "sensitivity": null
+    },
+    "value_creation_spread": {
+      "formula": "roic - wacc",
+      "unit": "percentage_points",
+      "unit_basis": "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la soustraction se refait à l'œil sur les deux nombres servis. Elle compte des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien à rien.",
+      "reason_precedence": "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch",
+      "fiscal_year": 2025,
+      "roic_fiscal_year": 2025,
+      "currency": "USD",
+      "bases": {
+        "roic": {
+          "numerator": "nopat_of_the_closed_fiscal_year",
+          "capital_base": "book_value_closing_balances",
+          "capital_formula": "stockholders_equity + long_term_debt + current_debt - cash_and_equivalents",
+          "time_basis": "trailing_fiscal_year"
+        },
+        "wacc": {
+          "equity_weight_base": "market_value",
+          "debt_weight_base": "book_value",
+          "time_basis": "spot",
+          "spot_inputs": [
+            "sovereign_10y_of_the_day",
+            "quote_price_of_the_day"
+          ]
+        },
+        "shared": {
+          "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+          "tax_rate_bounds": [
+            0.0,
+            0.5
+          ],
+          "fiscal_year": 2025,
+          "currency": "USD",
+          "currency_is_single_sourced": true
+        },
+        "asymmetry": "Un rendement comptable d'exercice clos rapporté à un coût de marché du jour. Les deux termes ne sont pas mesurés sur la même base ni à la même date.",
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": "Convention praticienne (Damodaran calcule le même écart de la même façon). Aucun des deux termes n'est retraité pour ressembler à l'autre : un capital investi réévalué au marché serait une estimation de plus, non mesurée."
+      },
+      "note": "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT — souverain 10 ans du jour, cours du jour. C'est la convention praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif au dernier chiffre, même exercice, même devise. Sa couverture est PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de référence portent l'écart, contre 64,3 % qui portent le ROIC seul et 42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que `/cost-of-capital` ne l'est pas. Mesure et panel : docs/phase0/roic-wacc-spread.md.",
+      "measurement_doc": "docs/phase0/roic-wacc-spread.md",
+      "decision_doc": "docs/roic-wacc-spread.md",
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "roic_unavailable",
+      "missing_legs": [
+        "roic",
+        "wacc"
+      ],
+      "roic": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": "current_debt_not_reported",
+        "nopat": null,
+        "invested_capital": null,
+        "tax_rate_effective": null,
+        "tax_rate_applied": null,
+        "tax_rate_bounded": null,
+        "current_debt_basis": null,
+        "fiscal_year": 2025
+      },
+      "wacc": null,
+      "sensitivity": {
+        "step_pp": 1.0,
+        "axis": "equity_risk_premium",
+        "roic_invariant_to_premium": true,
+        "note": "Une prime plus élevée fait un coût du capital plus élevé, donc un écart plus bas, d'autant de points. Le ROIC ne dépend d'aucune hypothèse de marché et ne se déplace pas.",
+        "equity_risk_premium_minus_1pp": {
+          "wacc": null,
+          "roic": null,
+          "value": null
+        },
+        "equity_risk_premium_plus_1pp": {
+          "wacc": null,
+          "roic": null,
+          "value": null
+        }
+      }
+    }
+  }
+}

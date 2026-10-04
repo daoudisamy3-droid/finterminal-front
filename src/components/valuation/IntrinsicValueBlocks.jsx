@@ -465,6 +465,207 @@ export function WaccBlock({ view }) {
   );
 }
 
+// --- 2 bis. L'écart ROIC − WACC, et ses deux bases ------------------------
+//
+// AUCUN VERDICT. Un écart au-dessus de zéro est une COORDONNÉE, et rien de
+// plus : ni une qualité, ni un avantage, ni une conclusion. UNE SEULE teinte
+// non sémantique de part et d'autre de zéro, la POSITION portant le signe —
+// exactement ce que front #66 a servi pour les écarts sectoriels. Pas de
+// `semantic-positive`, pas de `semantic-negative`, pas de flèche, pas de hex.
+// `scripts/check-roic-wacc-spread.mjs` le vérifie mécaniquement.
+//
+// ET AUCUN TIRET NU. Quand l'écart manque, la RAISON SERVIE s'affiche — c'est
+// le défaut qui est juste à côté dans `ValuationTab.jsx`, où trois lignes
+// rendent `'—'` sans rien dire, et ce bloc ne le reproduit pas.
+
+/** Une jambe de l'écart : son nom, sa valeur, sa base. */
+function Leg({ label, valueText, children }) {
+  return (
+    <div className="py-2 border-b border-border last:border-b-0">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-xs text-text-secondary">{label}</span>
+        <span className="text-xs font-mono font-tabular text-text-primary">
+          {valueText ?? '—'}
+        </span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function ValueCreationSpreadBlock({ view }) {
+  const s = view?.costOfCapital?.valueCreationSpread;
+  if (!s) return null;
+  const b = s.bases;
+  const sens = s.sensitivity;
+
+  return (
+    <RiskCard
+      title="Écart ROIC − WACC"
+      subtitle={s.formula ?? undefined}
+      source={SOURCE}
+      footer={
+        <>
+          {/* Phrases du back rendues telles quelles : la note porte la
+              couverture mesurée et l'unité porte sa propre définition. Les
+              réécrire ici créerait deux descriptions d'un seul compromis. */}
+          {s.unitBasis && <p>{s.unitBasis}</p>}
+          {s.note && <p>{s.note}</p>}
+        </>
+      }
+    >
+      <div className="flex items-baseline gap-4 flex-wrap mb-4">
+        <div>
+          <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+            Écart{s.unit === 'percentage_points' ? ' (points de pourcentage)' : ''}
+          </div>
+          <div
+            className={`font-mono font-tabular text-2xl font-semibold ${
+              s.shown ? 'text-text-primary' : 'text-text-tertiary'
+            }`}
+          >
+            {s.valueText}
+          </div>
+          {/* La POSITION, et rien de plus. Même teinte des deux côtés. */}
+          {s.positionText && (
+            <div className="text-xxs text-text-tertiary uppercase tracking-wider">
+              {s.positionText}
+            </div>
+          )}
+        </div>
+
+        {/* LE REFUS EST NOMMÉ, jamais un tiret seul. */}
+        {!s.shown && (
+          <div className="text-xs text-text-secondary leading-relaxed max-w-xl space-y-0.5">
+            {s.statusText && (
+              <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+                {s.statusText}
+              </div>
+            )}
+            {s.reason && <div>{s.reason}</div>}
+            {s.missingLegsText && <div>Jambe(s) absente(s) : {s.missingLegsText}.</div>}
+          </div>
+        )}
+
+        {s.shown && sens && (
+          <div className="text-xs text-text-secondary">
+            à ±1 point de prime de risque :{' '}
+            <span className="font-mono font-tabular text-text-primary">
+              {sens.plus1pp?.valueText ?? '—'}
+            </span>{' '}
+            …{' '}
+            <span className="font-mono font-tabular text-text-primary">
+              {sens.minus1pp?.valueText ?? '—'}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-1">
+        <Leg label="ROIC" valueText={s.roic?.text}>
+          <Origin>
+            {b?.roicNumerator ?? '—'} · capital investi {b?.roicCapital ?? '—'}
+            {b?.roicTime ? ` · ${b.roicTime}` : ''}
+          </Origin>
+          {b?.roicCapitalFormula && <Origin>{b.roicCapitalFormula}</Origin>}
+          {s.roic?.value === null && s.roic?.reason && (
+            <Origin>{s.roic.reason}</Origin>
+          )}
+        </Leg>
+
+        <Leg label="Coût moyen pondéré du capital" valueText={s.waccText}>
+          <Origin>
+            fonds propres {b?.waccEquity ?? '—'} · dette {b?.waccDebt ?? '—'}
+            {b?.waccTime ? ` · ${b.waccTime}` : ''}
+          </Origin>
+        </Leg>
+
+        {/* LES DEUX EXERCICES, parce que les deux endpoints ont des caches
+            indépendants et que la divergence doit être CONSTATABLE. */}
+        <Leg
+          label="Exercice de référence"
+          valueText={
+            s.fiscalYearsDiverge
+              ? `${s.roicFiscalYear} / ${s.fiscalYear}`
+              : (s.fiscalYear ?? '—')
+          }
+        >
+          <Origin>
+            {s.fiscalYearsDiverge
+              ? 'Les deux jambes ne portent pas sur le même exercice.'
+              : 'Même exercice des deux côtés.'}
+            {s.currency ? ` · comptes en ${s.currency}` : ''}
+          </Origin>
+        </Leg>
+
+        <Leg label="Taux d’impôt" valueText={s.roic?.taxAppliedText}>
+          <Origin>{b?.sharedTaxRate ?? '—'}</Origin>
+        </Leg>
+      </div>
+
+      {/* L'ASYMÉTRIE, ÉTIQUETÉE ET NON CORRIGÉE — phrases du back. */}
+      {b && (b.asymmetry || b.convention) && (
+        <div className="mt-4 border border-border rounded-card bg-bg-hover px-3 py-2 space-y-1">
+          <div className="text-xxs uppercase tracking-wider text-text-tertiary">
+            Les deux bases{b.asymmetryHandling ? ` — ${b.asymmetryHandling}` : ''}
+          </div>
+          {b.asymmetry && (
+            <p className="text-xs text-text-secondary leading-relaxed">{b.asymmetry}</p>
+          )}
+          {b.convention && (
+            <p className="text-xxs text-text-tertiary leading-relaxed">{b.convention}</p>
+          )}
+        </div>
+      )}
+
+      {/* LA SENSIBILITÉ, jamais dans un repli — et le fait qu'une seule jambe
+          bouge est servi par le back, pas déduit ici. */}
+      {s.shown && sens && (
+        <div className="mt-4">
+          <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-1">
+            Sensibilité à ±{formatNumber(sens.stepPp, 0)} point de prime de risque
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-text-tertiary">
+                  <th className="text-left font-normal py-1 pr-3">prime</th>
+                  <th className="text-right font-normal py-1 px-3">WACC</th>
+                  <th className="text-right font-normal py-1 px-3">ROIC</th>
+                  <th className="text-right font-normal py-1 pl-3">écart</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['−1 pt', sens.minus1pp],
+                  ['servie', { waccText: s.waccText, valueText: s.valueText }],
+                  ['+1 pt', sens.plus1pp],
+                ].map(([label, cell]) => (
+                  <tr key={label} className="border-b border-border last:border-b-0">
+                    <td className="py-1.5 pr-3 text-text-secondary whitespace-nowrap">{label}</td>
+                    <td className="py-1.5 px-3 text-right font-mono font-tabular text-text-primary">
+                      {cell?.waccText ?? '—'}
+                    </td>
+                    <td className="py-1.5 px-3 text-right font-mono font-tabular text-text-secondary">
+                      {s.roic?.text ?? '—'}
+                    </td>
+                    <td className="py-1.5 pl-3 text-right font-mono font-tabular text-text-primary">
+                      {cell?.valueText ?? '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {sens.note && (
+            <p className="text-xxs text-text-tertiary leading-relaxed mt-1">{sens.note}</p>
+          )}
+        </div>
+      )}
+    </RiskCard>
+  );
+}
+
 // --- 3. Le DCF direct, avec ses trois scénarios ----------------------------
 
 export function DcfDirectBlock({ view }) {
