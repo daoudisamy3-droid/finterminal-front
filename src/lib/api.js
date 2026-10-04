@@ -641,3 +641,19 @@ export async function fetchWatchlistCalendar() {
   const { data } = await apiClient.get('/api/v1/portfolio/watchlist/calendar');
   return data;
 }
+
+// Fil d'actualités générales de marché (back PR #148, Finnhub « general »).
+//
+// AUCUNE INTERCEPTION, et surtout aucune traduction d'un refus en liste vide :
+// la route rend toujours 200, soit avec un lot, soit avec `data: null` et un
+// `unavailable_reason` nommé parmi quatre. C'est `utils/marketNews.js` qui lit
+// cette distinction — la confondre ici ferait lire « plafond d'appels atteint »
+// comme « aucune actualité ».
+//
+// `limit` est omis : la route sert les 100 articles de la source par défaut, et
+// le back cache le lot entier sous une clé qui ne porte pas la limite. Passer
+// une limite ne ferait donc rien gagner côté réseau.
+export async function fetchMarketNews() {
+  const { data } = await apiClient.get('/api/v1/markets/news');
+  return data;
+}

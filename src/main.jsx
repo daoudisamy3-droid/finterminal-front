@@ -10,6 +10,7 @@ import MarketsPage from './pages/MarketsPage';
 import ScreenerPage from './pages/ScreenerPage';
 import MacroPage from './pages/MacroPage';
 import Monde from './pages/Monde';
+import NewsPage from './pages/NewsPage';
 import OverviewTab from './pages/ticker-tabs/OverviewTab';
 import PricesTab from './pages/ticker-tabs/PricesTab';
 import RiskTab from './pages/ticker-tabs/RiskTab';
@@ -35,6 +36,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/screener" element={<ScreenerPage />} />
           <Route path="/macro" element={<MacroPage />} />
           <Route path="/monde" element={<Monde />} />
+          <Route path="/news" element={<NewsPage />} />
           <Route path="/ticker/:symbol" element={<TickerPage />}>
             <Route index element={<Navigate to="overview" replace />} />
             <Route path="overview" element={<OverviewTab />} />

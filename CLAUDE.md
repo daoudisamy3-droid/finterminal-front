@@ -11,7 +11,9 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **nineteen `npm run check:*` scripts** (**2 598 assertions**, counted 2026-10-04 by running all nineteen — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty `npm run check:*` scripts** (**2 781 assertions**, counted 2026-10-04 by running all twenty — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+
+**Read the EXIT CODE, never grep for a success phrase.** The twenty scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -667,6 +669,79 @@ Twelve sections came from PR #57, two more (**Pétrole**, **Gaz**) from the EIA 
 **`TickerHeader` has two width regimes**, and the gutters are why. `grid-cols-12 gap-6` unconditionally overflowed the page by **81 px at 400 px**, on every tab: eleven gutters at 30 px reserve **330 px** before any column gets a pixel, against a 255 px content box, so the twelve `minmax(0, 1fr)` tracks collapsed to **0 px** each. `minmax(0, 1fr)` guards against columns that are too *wide*; it cannot compress a fixed gutter. Twelve columns therefore apply from `lg` up (identical geometry to before), two columns below, and the height is `min-h` below `lg` since stacked zones do not fit in 120 px. **Re-measure `scrollWidth <= innerWidth` at 400/640/1024/1280 when touching this grid.**
 
 **lightweight-charts** requires splitting chart creation and data injection into two separate `useEffect`s — creating and populating in one effect breaks on first load (fixed in `0eda8ac`). Preserve that split in `PricesChart.jsx` / `PriceChart.jsx`.
+
+### Actualités générales du marché (`/news`) — a feed that is NOT an edition of the day
+
+Backed by back PR #148 (`GET /api/v1/markets/news`, Finnhub `/news?category=general`;
+decision in `docs/market-news.md`, measurements in `docs/phase0/market-news.md`,
+both dated 2026-10-04). The terminal had **no general market feed** — every news
+view started from a symbol. Pure logic in `utils/marketNews.js`, label table in
+`components/news/marketNewsLabels.js`, page in `pages/NewsPage.jsx`, verified by
+`npm run check:news` (183 assertions).
+
+**The fixture is the back route's own output.**
+`scripts/fixtures/market_news_2026_10_04.json` carries five payloads, each
+produced by running `/api/v1/markets/news` on the `feat/market-news` branch
+against the real Finnhub API: the 100-article feed (real key, real network),
+plus the four refusals. `unavailable` is a **genuine** DNS failure (the real
+client pointed at a nonexistent host → `getaddrinfo failed`); `rate_limited` is
+the real client's `RateLimitError`, on a quota actually hit during the session.
+Only `empty`'s *trigger* is forced — Finnhub never returned `[]` — but its
+payload still comes out of the real route.
+
+- **The feed mixes nearly four days of articles, and the page says so.**
+  Measured: 100 articles spanning **92,6 hours**, of which **3** are less than
+  24 hours old, with a **23,1-hour** hole in the middle. So: **no "today"
+  filter** (it would serve 3 articles out of 100), a **window banner** naming
+  the two real bounds and the span read from `window`, and **every card carries
+  its absolute date as well as its relative age** — « il y a 3 heures » alone
+  reads as a live wire, « 01/10/2026 14:02 » tells the truth about a
+  three-day-old article. The page is never titled "actualités du jour": on that
+  reading the title would have been false on 97 of 100 cards.
+- **`formatSpanHours` switches to DAYS above 48 h.** « 92,6 heures » needs a
+  mental division to land on "almost four days", which is precisely the fact the
+  page exists to make obvious.
+- **No figure is written into the front.** Every number on screen comes from the
+  payload at runtime. The project rule is that a served figure must have its
+  measurement committed; the cheapest way to hold it on a front is to write none.
+- **A refusal is NEVER an empty list, and the four reasons stay apart.** The back
+  never serves `data: []` — it serves a lot, or `data: null` with one of four
+  named `unavailable_reason`s. `readMarketNews` returns one of three states
+  (`ok` / `refused` / `malformed`) and **never infers emptiness from
+  `articles.length`**. The four labels are distinct and a check pins that none
+  collapses to a generic « Données indisponibles » — flattening them here would
+  undo the back's work at the last step. `finnhub_rate_limited` says in so many
+  words that it is *not* an absence of news.
+- **A fifth, unknown reason is handled.** It stays a refusal, files under
+  `unknown_reason`, and the served code is displayed verbatim in mono — the back
+  can gain a reason before this file translates it. Same reflex as the benchmark
+  sub-tab: never test "different from the happy path".
+- **A malformed payload is not an empty feed.** No refusal *and* no readable
+  block means we do not know what happened, and saying so beats rendering
+  « aucune actualité ». An `articles: []` that the back never serves would still
+  read as a well-formed success at zero articles — a check pins both branches.
+- **The three mandatory fields are re-checked front-side** (`url`, `headline`,
+  `published_at`). A front that trusts the back on this renders a card with a
+  dead link the day the contract moves.
+- **The link is a real `<a href target="_blank" rel="noopener noreferrer">`**, not
+  `onClick` + `window.open` — middle-clickable, copyable, screen-reader
+  readable. A check counts the `rel`s against the `target`s so one forgotten
+  link fails.
+- **No verdict.** A news item is a news item, not a signal. No judgement word
+  (22 greped by **word boundary** over the four files — in substring form « cher »
+  matches « affi-cher-ait »), no `semantic-positive`/`negative`, no literal
+  colour, no trend icon, no `TrendBadge`, no sort, no grouping, no generated
+  summary. The `summary` shown is the source's, verbatim.
+- **No `refetchInterval`.** A news page invites one, but on a 60-calls-per-minute
+  ceiling a tab left open would burn the quota for a feed that publishes roughly
+  hourly. `staleTime` is 15 min, matching the back's `CACHE_TTL["market_news"]`
+  of 900 s — asking faster would re-read the same object. `retry: false`: the
+  three retryable refusals arrive as **200**, so React Query never sees them as
+  errors in the first place.
+- **Narrow-width:** the card goes `flex-col sm:flex-row`, the thumbnail is
+  `w-full sm:w-28`, and there is **no `grid-cols-12`** — 330 px of gutters for
+  255 px of content already cost this repo a 69 px overflow. Checks grep for the
+  grid, for unconditioned large gaps, and for pixel widths over 400.
 
 ## Git
 
