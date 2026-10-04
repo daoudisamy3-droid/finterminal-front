@@ -1046,6 +1046,46 @@ check(
   []
 );
 
+// ---------------------------------------------------------------------------
+// 16. RESPONSIVE À 400 px — VÉRIFIÉ STRUCTURELLEMENT, ET C'EST DIT
+//
+// Le dépôt a déjà payé un débordement de 69 px, puis de 81 px sur `TickerHeader`
+// : `grid-cols-12 gap-6` réserve 330 px de gouttières fixes pour 255 px
+// disponibles, et `minmax(0, 1fr)` ne compresse pas une gouttière. La règle qui
+// en est sortie — « remesurer `scrollWidth <= innerWidth` » — porte sur CETTE
+// grille, que ce chantier ne touche pas.
+//
+// Ce qui est vérifiable ici sans navigateur, et qui l'est : ce bloc n'introduit
+// aucune grille à gouttière fixe, et son seul élément plus large qu'un
+// téléphone — le tableau — vit dans son propre conteneur à défilement, donc il
+// ne pousse pas la page. La route n'étant pas en production, l'état PEUPLÉ ne
+// peut pas être rendu dans un navigateur aujourd'hui : ce contrôle est
+// structurel, et ne prétend pas être une mesure de rendu.
+const SECTION = CODE['src/components/fundamentals/TtmSection.jsx'];
+check(
+  'aucune grille à gouttière fixe dans le bloc — le défaut de 81 px n’est pas rejoué',
+  [/grid-cols-12/.test(SECTION), /grid-cols-\d+[^"']*gap-[6-9]/.test(SECTION)],
+  [false, false]
+);
+check(
+  'le seul élément large est le tableau, et il est dans un conteneur à défilement',
+  [
+    (SECTION.match(/min-w-\[/g) ?? []).length,
+    (SECTION.match(/overflow-x-auto/g) ?? []).length,
+  ],
+  [1, 1]
+);
+check(
+  'les rangées de devises et de légende se replient plutôt que de pousser la page',
+  (SECTION.match(/flex-wrap/g) ?? []).length,
+  2
+);
+check(
+  'aucune largeur en pixels ni en viewport n’est posée en dur',
+  [/w-\[\d+px\]/.test(SECTION), /\bw-screen\b|\d+vw/.test(SECTION)],
+  [false, false]
+);
+
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
   console.log(`${failures} échec(s)`);

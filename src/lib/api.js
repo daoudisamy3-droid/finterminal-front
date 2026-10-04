@@ -454,6 +454,12 @@ export const TICKER_FAMILIES = {
   FILINGS: 'filings',
   FILINGS_SEARCH: 'filings/search',
   FUNDAMENTALS_LONG: 'fundamentals/long',
+  // Agrégat glissant (TTM) du back PR #152. Famille yfinance dans LES DEUX
+  // univers — il n'existe aucun agrégat glissant dans les companyfacts XBRL de
+  // la SEC, donc aucune gate US ici et aucun 404 `out_of_coverage` à
+  // intercepter. Son refus est un 404 NU (« Ticker X introuvable »), cf.
+  // `fetchTickerFundamentalsTtm`.
+  FUNDAMENTALS_TTM: 'fundamentals/ttm',
   OWNERSHIP_FILINGS: 'ownership-filings',
   GOVERNANCE: 'governance',
   SHORT_INTEREST: 'short-interest',
@@ -656,4 +662,44 @@ export async function fetchWatchlistCalendar() {
 export async function fetchMarketNews() {
   const { data } = await apiClient.get('/api/v1/markets/news');
   return data;
+}
+
+// AGRÉGAT GLISSANT (TTM) — ET SON REFUS EST UN 404 **NU**, PAS UN
+// `out_of_coverage`.
+//
+// C'est la différence de contrat avec les quinze familles adossées à EDGAR, et
+// elle vient d'une mesure du back : il n'existe AUCUN agrégat glissant dans les
+// companyfacts XBRL de la SEC, donc le TTM est un chemin yfinance dans les deux
+// univers et la route n'a aucune gate de couverture US. Un ticker américain y
+// répond exactement comme une cotation hors US.
+//
+// Son 404 dit donc autre chose : la source ne sert AUCUNE valeur pour cette
+// cotation. Mesuré côté back sur cinq non-actions — fonds indiciel, indice,
+// paire de devises, crypto, symbole inexistant : **5 sur 5** rendent un cadre
+// TTM vide, et aucun ne lève. Un ETF et un symbole inexistant y sont
+// indiscernables, ce qui est précisément pourquoi le back tranche son 404 sur
+// `.info` et non sur les cadres.
+//
+// Ce n'est ni un incident à peindre en rouge ni quelque chose à retenter, d'où
+// la traduction en valeur (`absent: true`) plutôt qu'une levée. Le marqueur est
+// `absent` et NON `unavailable` : `unavailable` est le vocabulaire de la gate
+// de couverture SEC, et le réutiliser ici ferait afficher « hors couverture »
+// pour une raison qui n'a rien à voir avec une couverture.
+//
+// Le 503 reste une LEVÉE, délibérément : une source en panne se retente, et
+// React Query le fait trois fois. Le confondre avec l'absence ferait annoncer
+// « aucune donnée » sur une panne passagère.
+export async function fetchTickerFundamentalsTtm(symbol) {
+  try {
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${TICKER_FAMILIES.FUNDAMENTALS_TTM}`
+    );
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404) {
+      return { absent: true, detail: body?.detail ?? null };
+    }
+    throw error;
+  }
 }

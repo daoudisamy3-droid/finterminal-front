@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../../hooks/useTickerFundamentalsLong';
+import { useTickerFundamentalsTtm } from '../../hooks/useTickerFundamentalsTtm';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import FundamentalsTable from '../../components/fundamentals/FundamentalsTable';
 import RevenueMarginsChart from '../../components/fundamentals/RevenueMarginsChart';
@@ -11,6 +12,7 @@ import LongHistoryChart from '../../components/fundamentals/LongHistoryChart';
 import LongHistoryTable from '../../components/fundamentals/LongHistoryTable';
 import ProvenanceBanner from '../../components/coverage/ProvenanceBanner';
 import CoverageRefusal from '../../components/coverage/CoverageRefusal';
+import TtmSection from '../../components/fundamentals/TtmSection';
 
 export default function FundamentalsTab() {
   const { symbol } = useParams();
@@ -27,6 +29,7 @@ export default function FundamentalsTab() {
     isError,
   } = useTickerFundamentals(upperSymbol);
   const longResult = useTickerFundamentalsLong(upperSymbol);
+  const ttmResult = useTickerFundamentalsTtm(upperSymbol);
 
   if (isLoading) {
     return (
@@ -49,6 +52,18 @@ export default function FundamentalsTab() {
 
   return (
     <div className="p-6 space-y-6">
+      {/* L'AGRÉGAT GLISSANT EN TÊTE D'ONGLET, et c'est un arbitrage de lecture.
+          C'est la grandeur la plus FRAÎCHE de la page — les trois états qui
+          suivent sont annuels — et c'est aussi la seule dont la fenêtre peut
+          être invérifiable. La mettre en bas l'aurait enterrée sous trois
+          tableaux, alors que tout l'objet de ce bloc est qu'on ne puisse PAS
+          lire « 61 793 M USD » sans voir du même coup que la fenêtre de RIO.L
+          n'est démontrée sur aucun de ses postes.
+
+          Son `equals_last_annual` ne dépend pas de cette proximité : la phrase
+          NOMME l'arrêté de l'exercice clos, donc elle se lit seule. */}
+      <TtmSection result={ttmResult} />
+
       <section className="space-y-4">
         <RevenueMarginsChart incomeRows={income} years={years} currency={currency} />
         <FundamentalsTable

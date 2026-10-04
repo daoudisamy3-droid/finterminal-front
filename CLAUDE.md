@@ -11,9 +11,9 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-one `npm run check:*` scripts** (**2 943 assertions**, counted 2026-10-04 by running all twenty-one — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-two `npm run check:*` scripts** (**3 071 assertions**, counted 2026-10-04 by running all twenty-two — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
-**Read the EXIT CODE, never grep for a success phrase.** The twenty-one scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+**Read the EXIT CODE, never grep for a success phrase.** The twenty-two scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -422,6 +422,102 @@ payloads frozen 2026-09-19 for ASML.AS, AIXA.DE, RIO.L, 7203.T, NPN.JO, TSCO.L,
   accounts published in a different currency from the quote. Rendering it
   whenever a currency existed put « · USD » on AAPL, under a price already in
   dollars. It shows on RIO.L, NPN.JO and TSCO.L, and on nothing else.
+
+### Trailing twelve months (Fundamentals tab, top block) — a figure never appears without its window status
+
+Backed by back PR #152 (`/ticker/{s}/fundamentals/ttm`, `docs/ttm-non-us.md`,
+measurements `docs/phase0/ttm-non-us.md`). Pure logic in `utils/tickerTtm.js`,
+label tables in `components/fundamentals/ttmLabels.js`, rendering in
+`components/fundamentals/TtmSection.jsx`, verified by `npm run check:ttm`
+(128 assertions).
+
+**The source serves twelve months of figures and never declares the duration
+they cover.** The back recomposes the window itself, post by post, from the
+published interim periods, and serves the outcome of that attempt beside every
+number. **This block is the only thing that makes that outcome visible**, which
+is why the box could not be ticked on the back alone.
+
+- **The fixture is the back branch's own output**, not a reconstruction:
+  `app.services.yf_ttm.build_ttm` was run against the nine real fixtures frozen
+  by `scripts/extract_ttm_fixtures.py` on the back branch, and the result
+  copied verbatim, floats included. **The nine payloads exercise all NINE
+  window statuses**, so the label table is tested in full rather than on the
+  happy path only.
+- **`RIO.L` against `AAPL` is the whole test.** AAPL serves 17 values with
+  **16 proven** windows; RIO.L serves 13 with **zero** — it reports
+  half-yearly and Yahoo serves no quarterly frame. The coverage bar splits the
+  19 requested concepts into three segments (solid = proven, **hatched** =
+  value served with no proof, empty = not served) and sits **above** the table
+  at full width, so no figure is reachable without crossing it. **RIO.L's bar
+  has no solid pixel at all.** Segment widths come from `flexGrow` on the
+  served counters — no percentage is computed, which is also why no
+  multiplication exists in the subtree.
+- **`months_covered: null` is never written « 12 mois ».** 91 of the 111
+  served cells demonstrate no duration; they read « Durée de la fenêtre non
+  démontrée ». The displayed duration is read from the served field, never
+  from a constant — a supposed duration is an invented measurement, which is
+  what `/dcf` paid for on 2026-10-04.
+- **`isProvenWindow` tests the VALUE through the table, never the inequality to
+  the happy path.** `proven: true` is a datum on one of the nine entries. A
+  tenth status the back might add renders **no label at all** — not the machine
+  key, and not the success wording. This is the exact inverse of the PR #65
+  defect.
+- **`window.aggregation` is on every row, because it is worth three different
+  things and that is where a false figure was born.** The back's first draft
+  summed four quarters for *all* concepts: right for the 16 monetary flows,
+  wrong for share counts — a Yahoo share count **is already a period average**,
+  so summing it returned four times the figure (AAPL: 59 114 514 000 diluted
+  shares instead of 14 778 629 000) **under the "aggregate diverges" status,
+  i.e. blaming the source for its own mistake**. And EPS is neither: a
+  per-share line is the quotient of two aggregates. The three labels are
+  distinct, a check asserts no `mean`/`not_additive` row ever carries the sum
+  label, and **no `not_additive` row can carry a proven duration**.
+- **`equals_last_annual: true` says the annual serves the same figure** (17 of
+  TSCO.L's cells, whose fiscal year closed on the TTM cut-off date). Without
+  it a reader believes they hold fresher data than the annual table further
+  down the same tab. Tri-state read with `??`, never `Boolean(...)`: `null`
+  means the back could not compare, which is not "different".
+- **Nothing is converted, and the two currencies stay where they are.**
+  `reporting_currency` is the unit of the amounts, `quote_currency` the
+  quotation's. `minor_unit` is a **sub-unit factor** (TSCO.L: GBP accounts, GBp
+  quote, factor 100) — same currency, another unit, **not an exchange rate**;
+  `fx_needed` (RIO.L: USD accounts, GBp quote) means a rate is **missing** and
+  names the pair without applying it. `same` renders no sentence, as in
+  `currencyBasisView`. A check greps for any arithmetic on `factor` or `value`
+  and pins the displayed amounts against the served ones key by key.
+- **No `0` for a `null`, and no bare dash** — every null carries its served
+  reason, and the two empty-frame reasons never merge with the absent-post one
+  (IBE.MC: 7 under `ttm_cashflow_frame_empty`, 2 under
+  `concept_absent_from_ttm_frame`). **Do not reproduce the defect next door**:
+  three rows of `ValuationTab.jsx` print a bare `'—'` with no reason because
+  `MetricRow` has no `reason` prop. That file is another box and another piece
+  of work — it was not touched here.
+- **Its 404 is a BARE 404, not `out_of_coverage`**, so `fetchTickerData` is not
+  reused: `fetchTickerFundamentalsTtm` translates it to `{absent: true}`. The
+  marker is `absent` and deliberately **not** `unavailable` — that word is the
+  SEC coverage gate's vocabulary, and borrowing it would print « hors
+  couverture » for a reason unrelated to coverage. There is no US gate at all
+  here: **no rolling aggregate exists in SEC XBRL companyfacts**, so the TTM is
+  a yfinance path in *both* universes. A **503 still throws**, because an
+  outage retries where an absence does not.
+- **No ratio, no depth, no verdict.** No quotation serves more than one TTM
+  column, so there is nothing to compare over time and the screen does not
+  suggest otherwise. A trailing multiple would need a price and, more to the
+  point, a decision about a numerator whose window is unproven — separate work,
+  and it must read `window.status`.
+- **A divergent window is not painted red.** The only contrast used is solid
+  against hatch, which says proven against not proven and nothing else. A
+  hatch reads as an absence, not a datum — same grammar as the Benchmark
+  coverage bar and the dashed unclassified sector slice. `check:ttm` greps 21
+  judgement words by word boundary, plus `semantic-positive/negative`, trend
+  arrows and any hex.
+- **Measured against the brief, three things came back different**, and the
+  checks carry the corrected figures: IBE.MC's nine refusals are **two** causes
+  and not one; TSCO.L has **17** `equals_last_annual` cells, not 16; and
+  **no served zero exists anywhere in the nine fixtures** (0 of 111), so the
+  check pins that fact instead of asserting a zero-rendering path it never
+  observes — code that claims to handle a case it never sees is worse than its
+  absence.
 
 ### Valuation tab — two new blocks, and the reading order is a decision
 
