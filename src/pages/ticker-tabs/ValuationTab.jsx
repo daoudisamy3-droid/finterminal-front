@@ -17,6 +17,7 @@ import {
   FreeCashFlowBlock,
   NotApplicableBlock,
   ReverseDcfBlock,
+  ValueCreationSpreadBlock,
   WaccBlock,
 } from '../../components/valuation/IntrinsicValueBlocks';
 import {
@@ -351,6 +352,10 @@ export default function ValuationTab() {
                 {/* Le DCF inversé PASSE DEVANT. */}
                 <ReverseDcfBlock view={view} />
                 <WaccBlock view={view} />
+                {/* L'écart ROIC − WACC vient JUSTE APRÈS le coût du capital :
+                    il en est la soustraction, et le lecteur doit avoir les deux
+                    jambes sous les yeux avant leur différence. */}
+                <ValueCreationSpreadBlock view={view} />
                 <FreeCashFlowBlock view={view} />
                 <DcfDirectBlock view={view} />
               </>

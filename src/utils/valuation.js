@@ -68,6 +68,10 @@ import {
   SECTOR_METRIC_UNITS,
   shareBasisLabel,
   sharesDirectionLabel,
+  spreadBasisLabel,
+  spreadLegLabel,
+  spreadPositionLabel,
+  spreadReasonLabel,
   statusLabel,
   taxonomyLabel,
   valuationReasonLabel,
@@ -407,6 +411,145 @@ function equityRiskPremiumView(block) {
   };
 }
 
+/**
+ * L'écart ROIC − WACC — `value_creation_spread` du back (#150).
+ *
+ * ## L'UNITÉ VIENT DU BACK, ELLE N'EST PAS DEVINÉE ICI
+ *
+ * `value` est une FRACTION qui compte des POINTS DE POURCENTAGE, et le back le
+ * dit dans `unit` (`percentage_points`). C'est la convention déjà en place pour
+ * `gaps_in_points`, et `formatValuation(v, 'points')` la rend : « +77,91 pt ».
+ * Rendre cette fraction avec l'unité `rate` écrirait « 77,91 % », c'est-à-dire
+ * un taux qui ne rapporte rien à rien — la classe de défaut du taux de rotation
+ * (back #146) et de la capitalisation en sous-unité.
+ *
+ * ## AUCUN VERDICT, ET LA POSITION PORTE LE SIGNE
+ *
+ * `position` est une COORDONNÉE (`above_zero` / `below_zero` / `at_zero`), pas
+ * un jugement. Aucune teinte sémantique, aucune flèche : une seule teinte de
+ * part et d'autre de zéro, comme front #66 pour les écarts sectoriels.
+ * `scripts/check-roic-wacc-spread.mjs` le vérifie mécaniquement.
+ *
+ * ## LES DEUX EXERCICES SONT SERVIS, ET LE BLOC LES COMPARE
+ *
+ * Le back sert `fiscal_year` (celui du WACC) ET `roic_fiscal_year`. Ils sont
+ * égaux aujourd'hui par construction, mais les deux endpoints ont des caches
+ * indépendants : `fiscalYearsDiverge` est donc calculé, jamais supposé faux.
+ */
+function valueCreationSpreadView(spread, currency) {
+  if (!spread) return null;
+  const value = spread.value ?? null;
+  const roic = spread.roic ?? null;
+  const bases = spread.bases ?? null;
+  const sensitivity = spread.sensitivity ?? null;
+  const legs = Array.isArray(spread.missing_legs) ? spread.missing_legs : [];
+
+  const cell = (key) => {
+    const c = sensitivity?.[key] ?? null;
+    if (!c) return null;
+    return {
+      wacc: c.wacc ?? null,
+      waccText: formatValuation(c.wacc, 'rate'),
+      roic: c.roic ?? null,
+      value: c.value ?? null,
+      valueText: formatValuation(c.value, 'points'),
+    };
+  };
+
+  return {
+    status: spread.status ?? null,
+    statusText: statusLabel(spread.status),
+    reasonCode: spread.reason ?? null,
+    reason: spreadReasonLabel(spread.reason),
+    // `shown` se lit AVANT `value` : `null` n'est jamais zéro, et un écart de
+    // zéro point est une mesure parfaitement valide qu'il ne faut pas confondre
+    // avec un refus.
+    shown: value !== null && value !== undefined,
+    value,
+    // L'unité SERVIE, telle quelle — jamais réécrite ici.
+    unit: spread.unit ?? null,
+    valueText: formatValuation(value, 'points'),
+    // Phrases du back rendues telles quelles.
+    unitBasis: spread.unit_basis ?? null,
+    note: spread.note ?? null,
+    formula: spread.formula ?? null,
+    reasonPrecedence: spread.reason_precedence ?? null,
+
+    // La POSITION, pas un jugement.
+    position:
+      value === null || value === undefined
+        ? null
+        : value > 0
+          ? 'above_zero'
+          : value < 0
+            ? 'below_zero'
+            : 'at_zero',
+    positionText:
+      value === null || value === undefined
+        ? null
+        : spreadPositionLabel(value > 0 ? 'above_zero' : value < 0 ? 'below_zero' : 'at_zero'),
+
+    // Les DEUX jambes manquantes, parce que `reason` n'en nomme qu'une.
+    missingLegs: legs,
+    missingLegsText: legs.map((leg) => spreadLegLabel(leg)).filter(Boolean).join(' et ') || null,
+
+    fiscalYear: spread.fiscal_year ?? null,
+    roicFiscalYear: spread.roic_fiscal_year ?? null,
+    fiscalYearsDiverge:
+      spread.fiscal_year !== null &&
+      spread.fiscal_year !== undefined &&
+      spread.roic_fiscal_year !== null &&
+      spread.roic_fiscal_year !== undefined &&
+      spread.fiscal_year !== spread.roic_fiscal_year,
+    currency: spread.currency ?? currency ?? null,
+
+    roic: roic && {
+      value: roic.value ?? null,
+      text: formatValuation(roic.value, 'rate'),
+      status: roic.status ?? null,
+      statusText: statusLabel(roic.status),
+      reason: valuationReasonLabel(roic.reason),
+      reasonCode: roic.reason ?? null,
+      nopatText: formatValuation(roic.nopat, 'amount', currency),
+      investedCapitalText: formatValuation(roic.invested_capital, 'amount', currency),
+      taxAppliedText: formatValuation(roic.tax_rate_applied, 'rate'),
+      taxBounded: roic.tax_rate_bounded ?? null,
+      fiscalYear: roic.fiscal_year ?? null,
+    },
+    wacc: spread.wacc ?? null,
+    waccText: formatValuation(spread.wacc, 'rate'),
+
+    bases: bases && {
+      roicCapital: spreadBasisLabel(bases.roic?.capital_base),
+      roicCapitalCode: bases.roic?.capital_base ?? null,
+      roicNumerator: spreadBasisLabel(bases.roic?.numerator),
+      roicCapitalFormula: bases.roic?.capital_formula ?? null,
+      roicTime: spreadBasisLabel(bases.roic?.time_basis),
+      waccEquity: spreadBasisLabel(bases.wacc?.equity_weight_base),
+      waccEquityCode: bases.wacc?.equity_weight_base ?? null,
+      waccDebt: spreadBasisLabel(bases.wacc?.debt_weight_base),
+      waccTime: spreadBasisLabel(bases.wacc?.time_basis),
+      sharedTaxRate: spreadBasisLabel(bases.shared?.tax_rate),
+      sharedFiscalYear: bases.shared?.fiscal_year ?? null,
+      sharedCurrency: bases.shared?.currency ?? null,
+      // Phrases du back rendues telles quelles.
+      asymmetry: bases.asymmetry ?? null,
+      asymmetryHandling: spreadBasisLabel(bases.asymmetry_handling),
+      convention: bases.convention ?? null,
+    },
+
+    sensitivity: sensitivity && {
+      stepPp: sensitivity.step_pp ?? null,
+      axis: sensitivity.axis ?? null,
+      // Le fait qui compte : le ROIC ne bouge pas avec la prime.
+      roicInvariant: sensitivity.roic_invariant_to_premium === true,
+      note: sensitivity.note ?? null,
+      minus1pp: cell('equity_risk_premium_minus_1pp'),
+      plus1pp: cell('equity_risk_premium_plus_1pp'),
+    },
+  };
+}
+
 function costOfCapitalView(coc) {
   if (!coc) return null;
   const currency = coc.currency ?? null;
@@ -585,6 +728,12 @@ function costOfCapitalView(coc) {
           }
         : null,
     },
+
+    // L'écart ROIC − WACC (back #150). Il vit dans le payload du coût du
+    // capital parce que c'est là que les deux jambes se rencontrent : le ROIC
+    // y est APPELÉ depuis `quality_scores`, pas recopié, donc l'onglet Qualité
+    // et celui-ci affichent le même chiffre au dernier bit.
+    valueCreationSpread: valueCreationSpreadView(coc.value_creation_spread, currency),
   };
 }
 

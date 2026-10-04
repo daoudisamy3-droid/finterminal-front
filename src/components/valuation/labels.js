@@ -299,6 +299,77 @@ export const VALUATION_DEFAULT_YEARS = 10;
 //
 // Exporté pour `scripts/check-valuation.mjs`, jamais utilisé pour filtrer quoi
 // que ce soit. La recherche est par FRONTIÈRE DE MOT : « rachats » contient
+// --- Écart ROIC − WACC -----------------------------------------------------
+//
+// Table SÉPARÉE de `VALUATION_REASONS`, et c'est volontaire : `wacc_unavailable`
+// y existe déjà avec une formulation tournée vers l'actualisation (« sans taux
+// d'actualisation, rien n'est actualisé »), juste pour ce bloc-ci. Réécrire
+// l'entrée partagée changerait le texte d'un AUTRE bloc ; en ajouter une
+// seconde sous le même nom dans la même table serait ambigu. Le bloc de l'écart
+// lit donc cette table D'ABORD et retombe sur la table générale ensuite.
+export const SPREAD_REASONS = {
+  roic_unavailable:
+    'La jambe MESURÉE manque : aucun ROIC n’est calculable sur cet exercice. Le coût du capital, lui, peut être servi — un écart n’est pas la moitié d’un écart.',
+  wacc_unavailable:
+    'La jambe MODÉLISÉE manque : aucun coût moyen pondéré du capital n’est calculable. Le ROIC, lui, peut être servi, et il l’est à côté.',
+  fiscal_year_mismatch:
+    'Les deux jambes existent mais ne portent pas sur le même exercice : la soustraction n’a pas de sens, et rien n’est servi à la place. Les deux exercices sont affichés.',
+  not_applicable_to_unclassified_balance_sheet:
+    'Bilan non classé (banque, assureur, société d’investissement) : ni résultat opérationnel au sens GAAP, ni distinction courant / non courant. Il n’y a ni ROIC ni coût du capital à comparer — les deux endpoints refusent au même endroit.',
+};
+
+export function spreadReasonLabel(reason) {
+  if (!reason) return null;
+  return SPREAD_REASONS[reason] ?? VALUATION_REASONS[reason] ?? null;
+}
+
+// Les DEUX BASES, nommées par le back et libellées ici. L'asymétrie est
+// ÉTIQUETÉE, jamais corrigée : c'est le lecteur qui doit savoir qu'il compare
+// un rendement comptable d'exercice clos à un coût de marché du jour.
+export const SPREAD_BASIS_LABELS = {
+  book_value_closing_balances: 'valeur comptable, soldes de clôture',
+  market_value: 'valeur de marché (cours × actions)',
+  book_value: 'valeur comptable',
+  trailing_fiscal_year: 'exercice écoulé et clos',
+  spot: 'du jour (souverain 10 ans et cours du jour)',
+  nopat_of_the_closed_fiscal_year: 'NOPAT de l’exercice clos',
+  effective_tax_rate_bounded_to_the_same_two_bounds:
+    'taux d’impôt effectif, écrêté aux deux mêmes bornes des deux côtés',
+  labeled_not_corrected: 'étiquetée, non corrigée',
+};
+
+export function spreadBasisLabel(code) {
+  if (!code) return null;
+  return SPREAD_BASIS_LABELS[code] ?? null;
+}
+
+// Les jambes nommées dans `missing_legs`. Le back en sert les DEUX quand les
+// deux manquent, parce que `reason` n'en désigne qu'une par précédence.
+export const SPREAD_LEG_LABELS = {
+  roic: 'ROIC',
+  wacc: 'coût moyen pondéré du capital',
+};
+
+export function spreadLegLabel(code) {
+  if (!code) return null;
+  return SPREAD_LEG_LABELS[code] ?? null;
+}
+
+// La POSITION par rapport à zéro, et rien d'autre. Pas de verdict, pas de
+// direction de gestion : un écart au-dessus de zéro n'est ni une qualité ni
+// une conclusion. C'est exactement ce que front #66 a servi pour les
+// écarts sectoriels — la position porte le signe, le vocabulaire ne porte rien.
+export const SPREAD_POSITION_LABELS = {
+  above_zero: 'au-dessus de zéro',
+  below_zero: 'au-dessous de zéro',
+  at_zero: 'à zéro',
+};
+
+export function spreadPositionLabel(code) {
+  if (!code) return null;
+  return SPREAD_POSITION_LABELS[code] ?? null;
+}
+
 // « achat » et doit passer.
 export const FORBIDDEN_VALUATION_WORDS = [
   'acheter',
