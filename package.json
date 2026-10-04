@@ -27,6 +27,7 @@
     "check:benchmark": "node scripts/check-benchmark.mjs",
     "check:news": "node scripts/check-news.mjs",
     "check:spread": "node scripts/check-roic-wacc-spread.mjs",
+    "check:ttm": "node scripts/check-ttm.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {
