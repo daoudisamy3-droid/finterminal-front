@@ -1,0 +1,1138 @@
+{
+ "cones_all_windows_served_aapl": {
+  "source": "yfinance",
+  "data": {
+   "symbol": "AAPL",
+   "as_of": "2026-10-09",
+   "computed_at": "2026-10-10T14:40:45Z",
+   "currency": "USD",
+   "exchange_timezone": "America/New_York",
+   "shape_version": "v1",
+   "params": {
+    "lookback_period": "max",
+    "interval": "1d",
+    "interval_reason": "les deux séries de la source se contredisent sur Londres : sur tout l'historique de RIO.L, 61 seaux hebdomadaires sur 1 998 — soit 3,05 % — portent une ouverture qu'aucune séance du quotidien ne porte, et les 61 tombent sur un premier jour de seau férié ; 0 sur 2 392 pour AAPL. La clôture, elle, coïncide toujours des deux côtés. Le cône ne lit donc que l'intervalle 1d (mesuré, docs/phase0/volatility-cones.md).",
+    "estimator": "close_to_close",
+    "return_type": "simple",
+    "annualization_factor": 252,
+    "windows": [
+     10,
+     20,
+     30,
+     60,
+     90,
+     120,
+     180,
+     252
+    ],
+    "quantiles": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "quantile_method": "linear_interpolation",
+    "percentile_definition": "part des fenêtres glissantes de l'historique dont la volatilité réalisée est inférieure ou égale à la fenêtre courante, courante INCLUSE (100 = plus haut de l'historique disponible)",
+    "min_independent_windows": 5,
+    "fx_converted": false,
+    "measured_in": "quotation_currency",
+    "dividend_adjustment": {
+     "applied": "source_adj_close",
+     "default": "source_adj_close",
+     "minor_unit_currencies": [
+      "GBX",
+      "GBp",
+      "ILA",
+      "ZAc"
+     ],
+     "minor_unit_rule": "rebuilt_from_close_and_dividends",
+     "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit"
+    },
+    "is_forecast": false
+   },
+   "coverage": {
+    "sessions": 11549,
+    "returns_used": 11548,
+    "first_session": "1980-12-12",
+    "last_session": "2026-10-09",
+    "windows_requested": 8,
+    "windows_served": 8,
+    "windows_refused": 0
+   },
+   "cones": [
+    {
+     "window_sessions": 10,
+     "status": "computed",
+     "reason": null,
+     "observations": 11539,
+     "observations_required": 41,
+     "independent_windows": 1154,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 19.69256962581913,
+      "percentile": 16.27524048877719,
+      "window_first_session": "2026-09-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 5.284541195022453,
+      "p25_pct": 23.446131642991542,
+      "median_pct": 33.61840784315815,
+      "p75_pct": 46.77329906257265,
+      "max_pct": 277.6289197414921
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2010-12-29",
+      "max_window_last_session": "2000-09-29"
+     },
+     "first_window_last_session": "1980-12-29"
+    },
+    {
+     "window_sessions": 20,
+     "status": "computed",
+     "reason": null,
+     "observations": 11529,
+     "observations_required": 81,
+     "independent_windows": 577,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 16.362750278635655,
+      "percentile": 5.7940844826090725,
+      "window_first_session": "2026-09-14",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 7.235000179741036,
+      "p25_pct": 25.40795322311762,
+      "median_pct": 35.043636112826675,
+      "p75_pct": 47.82819514871975,
+      "max_pct": 204.55098300683125
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2010-12-31",
+      "max_window_last_session": "2000-10-13"
+     },
+     "first_window_last_session": "1981-01-13"
+    },
+    {
+     "window_sessions": 30,
+     "status": "computed",
+     "reason": null,
+     "observations": 11519,
+     "observations_required": 121,
+     "independent_windows": 384,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 21.538682832001932,
+      "percentile": 13.72514975258269,
+      "window_first_session": "2026-08-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 8.0715559579763,
+      "p25_pct": 26.173400070370462,
+      "median_pct": 36.06583891759747,
+      "p75_pct": 48.1714310098707,
+      "max_pct": 170.9385402164117
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2017-01-27",
+      "max_window_last_session": "2000-11-02"
+     },
+     "first_window_last_session": "1981-01-27"
+    },
+    {
+     "window_sessions": 60,
+     "status": "computed",
+     "reason": null,
+     "observations": 11489,
+     "observations_required": 241,
+     "independent_windows": 192,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 25.95050548161042,
+      "percentile": 22.45626251196797,
+      "window_first_session": "2026-07-17",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 10.400585407390283,
+      "p25_pct": 27.12321253242401,
+      "median_pct": 38.078763253573165,
+      "p75_pct": 48.43763879336282,
+      "max_pct": 131.12698095540333
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2017-04-28",
+      "max_window_last_session": "2000-12-11"
+     },
+     "first_window_last_session": "1981-03-11"
+    },
+    {
+     "window_sessions": 90,
+     "status": "computed",
+     "reason": null,
+     "observations": 11459,
+     "observations_required": 361,
+     "independent_windows": 128,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 28.894522142940662,
+      "percentile": 26.843529103761234,
+      "window_first_session": "2026-06-03",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 13.769067414202357,
+      "p25_pct": 27.66394998762154,
+      "median_pct": 38.57199526290956,
+      "p75_pct": 48.604824193083324,
+      "max_pct": 115.54566102961323
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2017-04-25",
+      "max_window_last_session": "2001-01-29"
+     },
+     "first_window_last_session": "1981-04-23"
+    },
+    {
+     "window_sessions": 120,
+     "status": "computed",
+     "reason": null,
+     "observations": 11429,
+     "observations_required": 481,
+     "independent_windows": 96,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 27.344661769764173,
+      "percentile": 23.037886079272027,
+      "window_first_session": "2026-04-21",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 14.031426287504784,
+      "p25_pct": 28.085098647500477,
+      "median_pct": 38.20911345283589,
+      "p75_pct": 49.31908690002927,
+      "max_pct": 104.45757256801377
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2017-05-11",
+      "max_window_last_session": "2001-03-06"
+     },
+     "first_window_last_session": "1981-06-05"
+    },
+    {
+     "window_sessions": 180,
+     "status": "computed",
+     "reason": null,
+     "observations": 11369,
+     "observations_required": 721,
+     "independent_windows": 64,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 26.77448044022067,
+      "percentile": 20.44155158765063,
+      "window_first_session": "2026-01-23",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 15.41417853575933,
+      "p25_pct": 28.923676951116388,
+      "median_pct": 38.5054697356818,
+      "p75_pct": 49.477390552112695,
+      "max_pct": 94.99801501881808
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2017-06-07",
+      "max_window_last_session": "2001-05-03"
+     },
+     "first_window_last_session": "1981-08-31"
+    },
+    {
+     "window_sessions": 252,
+     "status": "computed",
+     "reason": null,
+     "observations": 11297,
+     "observations_required": 1009,
+     "independent_windows": 45,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 24.69012627393335,
+      "percentile": 13.36638045498805,
+      "window_first_session": "2025-10-09",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 16.923480452964725,
+      "p25_pct": 29.739618522825996,
+      "median_pct": 39.50402675425361,
+      "p75_pct": 50.81009345125049,
+      "max_pct": 87.75190957959136
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2017-08-01",
+      "max_window_last_session": "2001-07-18"
+     },
+     "first_window_last_session": "1981-12-11"
+    }
+   ],
+   "note": "Un cône situe la volatilité réalisée du moment dans la distribution de la même mesure sur tout l'historique disponible du titre. Un percentile est une coordonnée, pas un avis : il ne dit ni ce que la volatilité va faire, ni si son niveau est souhaitable. Chaque fenêtre porte son propre seuil, et une fenêtre sous le seuil sort à null avec ses deux comptes plutôt qu'avec un chiffre bâti sur des fenêtres qui se recouvrent presque entièrement. Mesures : docs/phase0/volatility-cones.md."
+  },
+  "symbol": "AAPL",
+  "family": "volatility_cones"
+ },
+ "cones_partial_refusal_ttan": {
+  "source": "yfinance",
+  "data": {
+   "symbol": "TTAN",
+   "as_of": "2026-10-09",
+   "computed_at": "2026-10-10T14:40:45Z",
+   "currency": "USD",
+   "exchange_timezone": "America/New_York",
+   "shape_version": "v1",
+   "params": {
+    "lookback_period": "max",
+    "interval": "1d",
+    "interval_reason": "les deux séries de la source se contredisent sur Londres : sur tout l'historique de RIO.L, 61 seaux hebdomadaires sur 1 998 — soit 3,05 % — portent une ouverture qu'aucune séance du quotidien ne porte, et les 61 tombent sur un premier jour de seau férié ; 0 sur 2 392 pour AAPL. La clôture, elle, coïncide toujours des deux côtés. Le cône ne lit donc que l'intervalle 1d (mesuré, docs/phase0/volatility-cones.md).",
+    "estimator": "close_to_close",
+    "return_type": "simple",
+    "annualization_factor": 252,
+    "windows": [
+     10,
+     20,
+     30,
+     60,
+     90,
+     120,
+     180,
+     252
+    ],
+    "quantiles": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "quantile_method": "linear_interpolation",
+    "percentile_definition": "part des fenêtres glissantes de l'historique dont la volatilité réalisée est inférieure ou égale à la fenêtre courante, courante INCLUSE (100 = plus haut de l'historique disponible)",
+    "min_independent_windows": 5,
+    "fx_converted": false,
+    "measured_in": "quotation_currency",
+    "dividend_adjustment": {
+     "applied": "source_adj_close",
+     "default": "source_adj_close",
+     "minor_unit_currencies": [
+      "GBX",
+      "GBp",
+      "ILA",
+      "ZAc"
+     ],
+     "minor_unit_rule": "rebuilt_from_close_and_dividends",
+     "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit"
+    },
+    "is_forecast": false
+   },
+   "coverage": {
+    "sessions": 457,
+    "returns_used": 456,
+    "first_session": "2024-12-12",
+    "last_session": "2026-10-09",
+    "windows_requested": 8,
+    "windows_served": 5,
+    "windows_refused": 3
+   },
+   "cones": [
+    {
+     "window_sessions": 10,
+     "status": "computed",
+     "reason": null,
+     "observations": 447,
+     "observations_required": 41,
+     "independent_windows": 45,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 56.67018913591625,
+      "percentile": 64.87695749440716,
+      "window_first_session": "2026-09-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 16.08360391438728,
+      "p25_pct": 35.537076750509485,
+      "median_pct": 46.6917234264273,
+      "p75_pct": 62.25584269272805,
+      "max_pct": 173.12269899135566
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2025-07-10",
+      "max_window_last_session": "2026-09-22"
+     },
+     "first_window_last_session": "2024-12-27"
+    },
+    {
+     "window_sessions": 20,
+     "status": "computed",
+     "reason": null,
+     "observations": 437,
+     "observations_required": 81,
+     "independent_windows": 22,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 67.96535677391192,
+      "percentile": 86.2700228832952,
+      "window_first_session": "2026-09-14",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 22.70902853859606,
+      "p25_pct": 38.90700913572512,
+      "median_pct": 49.97281189716873,
+      "p75_pct": 63.78229925244011,
+      "max_pct": 131.3498047980415
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2025-02-27",
+      "max_window_last_session": "2026-10-05"
+     },
+     "first_window_last_session": "2025-01-14"
+    },
+    {
+     "window_sessions": 30,
+     "status": "computed",
+     "reason": null,
+     "observations": 427,
+     "observations_required": 121,
+     "independent_windows": 15,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 109.87003621152907,
+      "percentile": 98.1264637002342,
+      "window_first_session": "2026-08-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 22.456980911096856,
+      "p25_pct": 39.96705018680076,
+      "median_pct": 53.49229302528568,
+      "p75_pct": 61.08367482792103,
+      "max_pct": 113.58427954263136
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2025-07-31",
+      "max_window_last_session": "2026-10-08"
+     },
+     "first_window_last_session": "2025-01-29"
+    },
+    {
+     "window_sessions": 60,
+     "status": "computed",
+     "reason": null,
+     "observations": 397,
+     "observations_required": 241,
+     "independent_windows": 7,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 89.46942566892254,
+      "percentile": 99.49622166246851,
+      "window_first_session": "2026-07-17",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 33.79438484973153,
+      "p25_pct": 45.40556413960215,
+      "median_pct": 55.44382053966888,
+      "p75_pct": 59.91952738097293,
+      "max_pct": 89.84330166379775
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2025-08-06",
+      "max_window_last_session": "2026-10-07"
+     },
+     "first_window_last_session": "2025-03-13"
+    },
+    {
+     "window_sessions": 90,
+     "status": "computed",
+     "reason": null,
+     "observations": 367,
+     "observations_required": 361,
+     "independent_windows": 5,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 79.8585359664366,
+      "percentile": 95.91280653950953,
+      "window_first_session": "2026-06-03",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 38.51617849342659,
+      "p25_pct": 44.976624737409196,
+      "median_pct": 52.51485438614022,
+      "p75_pct": 58.52108316821726,
+      "max_pct": 82.30685131034913
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2025-09-03",
+      "max_window_last_session": "2026-10-06"
+     },
+     "first_window_last_session": "2025-04-25"
+    },
+    {
+     "window_sessions": 120,
+     "status": "insufficient_history",
+     "reason": "insufficient_history",
+     "observations": 337,
+     "observations_required": 481,
+     "independent_windows": 3,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": null,
+      "percentile": null,
+      "window_first_session": null,
+      "window_last_session": null
+     },
+     "distribution": {
+      "min_pct": null,
+      "p25_pct": null,
+      "median_pct": null,
+      "p75_pct": null,
+      "max_pct": null
+     },
+     "min_max_sessions": {
+      "min_window_last_session": null,
+      "max_window_last_session": null
+     },
+     "first_window_last_session": null
+    },
+    {
+     "window_sessions": 180,
+     "status": "insufficient_history",
+     "reason": "insufficient_history",
+     "observations": 277,
+     "observations_required": 721,
+     "independent_windows": 2,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": null,
+      "percentile": null,
+      "window_first_session": null,
+      "window_last_session": null
+     },
+     "distribution": {
+      "min_pct": null,
+      "p25_pct": null,
+      "median_pct": null,
+      "p75_pct": null,
+      "max_pct": null
+     },
+     "min_max_sessions": {
+      "min_window_last_session": null,
+      "max_window_last_session": null
+     },
+     "first_window_last_session": null
+    },
+    {
+     "window_sessions": 252,
+     "status": "insufficient_history",
+     "reason": "insufficient_history",
+     "observations": 205,
+     "observations_required": 1009,
+     "independent_windows": 1,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": null,
+      "percentile": null,
+      "window_first_session": null,
+      "window_last_session": null
+     },
+     "distribution": {
+      "min_pct": null,
+      "p25_pct": null,
+      "median_pct": null,
+      "p75_pct": null,
+      "max_pct": null
+     },
+     "min_max_sessions": {
+      "min_window_last_session": null,
+      "max_window_last_session": null
+     },
+     "first_window_last_session": null
+    }
+   ],
+   "note": "Un cône situe la volatilité réalisée du moment dans la distribution de la même mesure sur tout l'historique disponible du titre. Un percentile est une coordonnée, pas un avis : il ne dit ni ce que la volatilité va faire, ni si son niveau est souhaitable. Chaque fenêtre porte son propre seuil, et une fenêtre sous le seuil sort à null avec ses deux comptes plutôt qu'avec un chiffre bâti sur des fenêtres qui se recouvrent presque entièrement. Mesures : docs/phase0/volatility-cones.md."
+  },
+  "symbol": "TTAN",
+  "family": "volatility_cones"
+ },
+ "cones_minor_unit_rio_l": {
+  "source": "yfinance",
+  "data": {
+   "symbol": "RIO.L",
+   "as_of": "2026-10-09",
+   "computed_at": "2026-10-10T14:40:45Z",
+   "currency": "GBp",
+   "exchange_timezone": "Europe/London",
+   "shape_version": "v1",
+   "params": {
+    "lookback_period": "max",
+    "interval": "1d",
+    "interval_reason": "les deux séries de la source se contredisent sur Londres : sur tout l'historique de RIO.L, 61 seaux hebdomadaires sur 1 998 — soit 3,05 % — portent une ouverture qu'aucune séance du quotidien ne porte, et les 61 tombent sur un premier jour de seau férié ; 0 sur 2 392 pour AAPL. La clôture, elle, coïncide toujours des deux côtés. Le cône ne lit donc que l'intervalle 1d (mesuré, docs/phase0/volatility-cones.md).",
+    "estimator": "close_to_close",
+    "return_type": "simple",
+    "annualization_factor": 252,
+    "windows": [
+     10,
+     20,
+     30,
+     60,
+     90,
+     120,
+     180,
+     252
+    ],
+    "quantiles": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "quantile_method": "linear_interpolation",
+    "percentile_definition": "part des fenêtres glissantes de l'historique dont la volatilité réalisée est inférieure ou égale à la fenêtre courante, courante INCLUSE (100 = plus haut de l'historique disponible)",
+    "min_independent_windows": 5,
+    "fx_converted": false,
+    "measured_in": "quotation_currency",
+    "dividend_adjustment": {
+     "applied": "rebuilt_from_close_and_dividends",
+     "default": "source_adj_close",
+     "minor_unit_currencies": [
+      "GBX",
+      "GBp",
+      "ILA",
+      "ZAc"
+     ],
+     "minor_unit_rule": "rebuilt_from_close_and_dividends",
+     "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit"
+    },
+    "is_forecast": false
+   },
+   "coverage": {
+    "sessions": 9814,
+    "returns_used": 9813,
+    "first_session": "1988-07-01",
+    "last_session": "2026-10-09",
+    "windows_requested": 8,
+    "windows_served": 8,
+    "windows_refused": 0
+   },
+   "cones": [
+    {
+     "window_sessions": 10,
+     "status": "computed",
+     "reason": null,
+     "observations": 9804,
+     "observations_required": 41,
+     "independent_windows": 981,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 21.208682982510982,
+      "percentile": 33.200734394124844,
+      "window_first_session": "2026-09-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 2.4608278377181048,
+      "p25_pct": 18.911278760729672,
+      "median_pct": 25.71985596007409,
+      "p75_pct": 34.233187950957486,
+      "max_pct": 228.8528224848069
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1995-06-02",
+      "max_window_last_session": "2008-12-03"
+     },
+     "first_window_last_session": "1988-07-15"
+    },
+    {
+     "window_sessions": 20,
+     "status": "computed",
+     "reason": null,
+     "observations": 9794,
+     "observations_required": 81,
+     "independent_windows": 490,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 20.193232451623782,
+      "percentile": 24.58648151929753,
+      "window_first_session": "2026-09-14",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 7.389572507909054,
+      "p25_pct": 20.267037416216688,
+      "median_pct": 26.63526468441798,
+      "p75_pct": 34.093524038446745,
+      "max_pct": 196.6750582552339
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1995-05-03",
+      "max_window_last_session": "2008-12-15"
+     },
+     "first_window_last_session": "1988-07-29"
+    },
+    {
+     "window_sessions": 30,
+     "status": "computed",
+     "reason": null,
+     "observations": 9784,
+     "observations_required": 121,
+     "independent_windows": 327,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 19.936187343161855,
+      "percentile": 21.69869174161897,
+      "window_first_session": "2026-08-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 7.136075535080004,
+      "p25_pct": 21.016502377703766,
+      "median_pct": 26.92511916033357,
+      "p75_pct": 34.10613566574524,
+      "max_pct": 174.44294986255213
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1995-06-05",
+      "max_window_last_session": "2008-11-25"
+     },
+     "first_window_last_session": "1988-08-12"
+    },
+    {
+     "window_sessions": 60,
+     "status": "computed",
+     "reason": null,
+     "observations": 9754,
+     "observations_required": 241,
+     "independent_windows": 163,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 22.5108259021943,
+      "percentile": 27.68095140455198,
+      "window_first_session": "2026-07-17",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 10.806709618913855,
+      "p25_pct": 21.667811101177428,
+      "median_pct": 27.436677249080304,
+      "p75_pct": 34.41590033244425,
+      "max_pct": 157.503811713181
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1995-06-15",
+      "max_window_last_session": "2008-12-10"
+     },
+     "first_window_last_session": "1988-09-23"
+    },
+    {
+     "window_sessions": 90,
+     "status": "computed",
+     "reason": null,
+     "observations": 9724,
+     "observations_required": 361,
+     "independent_windows": 109,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 25.898485809398018,
+      "percentile": 42.5545043192102,
+      "window_first_session": "2026-06-05",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 13.576533808993917,
+      "p25_pct": 22.25797460947942,
+      "median_pct": 27.560831853557872,
+      "p75_pct": 34.49120260155113,
+      "max_pct": 138.58656753836252
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1996-06-20",
+      "max_window_last_session": "2009-01-16"
+     },
+     "first_window_last_session": "1988-11-04"
+    },
+    {
+     "window_sessions": 120,
+     "status": "computed",
+     "reason": null,
+     "observations": 9694,
+     "observations_required": 481,
+     "independent_windows": 81,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 28.031144415549587,
+      "percentile": 50.74272746028471,
+      "window_first_session": "2026-04-22",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 13.880828769315489,
+      "p25_pct": 22.325317130418924,
+      "median_pct": 27.87373261078458,
+      "p75_pct": 35.219000971957676,
+      "max_pct": 127.12700833188606
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1996-07-30",
+      "max_window_last_session": "2009-03-10"
+     },
+     "first_window_last_session": "1988-12-16"
+    },
+    {
+     "window_sessions": 180,
+     "status": "computed",
+     "reason": null,
+     "observations": 9634,
+     "observations_required": 721,
+     "independent_windows": 54,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 28.789070071457466,
+      "percentile": 50.633174174797595,
+      "window_first_session": "2026-01-26",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 14.418690520628386,
+      "p25_pct": 22.750619647452567,
+      "median_pct": 28.595636387604074,
+      "p75_pct": 35.52121976702703,
+      "max_pct": 113.72615836226832
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1996-07-11",
+      "max_window_last_session": "2009-05-22"
+     },
+     "first_window_last_session": "1989-03-10"
+    },
+    {
+     "window_sessions": 252,
+     "status": "computed",
+     "reason": null,
+     "observations": 9562,
+     "observations_required": 1009,
+     "independent_windows": 38,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 27.251902148595573,
+      "percentile": 46.266471449487554,
+      "window_first_session": "2025-10-10",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 14.968166314391217,
+      "p25_pct": 23.27537092757933,
+      "median_pct": 28.34210796461933,
+      "p75_pct": 35.79619142972061,
+      "max_pct": 101.25666162996788
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "1996-03-22",
+      "max_window_last_session": "2009-07-30"
+     },
+     "first_window_last_session": "1989-06-20"
+    }
+   ],
+   "note": "Un cône situe la volatilité réalisée du moment dans la distribution de la même mesure sur tout l'historique disponible du titre. Un percentile est une coordonnée, pas un avis : il ne dit ni ce que la volatilité va faire, ni si son niveau est souhaitable. Chaque fenêtre porte son propre seuil, et une fenêtre sous le seuil sort à null avec ses deux comptes plutôt qu'avec un chiffre bâti sur des fenêtres qui se recouvrent presque entièrement. Mesures : docs/phase0/volatility-cones.md."
+  },
+  "symbol": "RIO.L",
+  "family": "volatility_cones"
+ },
+ "cones_eur_aixa_de": {
+  "source": "yfinance",
+  "data": {
+   "symbol": "AIXA.DE",
+   "as_of": "2026-10-09",
+   "computed_at": "2026-10-10T14:40:45Z",
+   "currency": "EUR",
+   "exchange_timezone": "Europe/Berlin",
+   "shape_version": "v1",
+   "params": {
+    "lookback_period": "max",
+    "interval": "1d",
+    "interval_reason": "les deux séries de la source se contredisent sur Londres : sur tout l'historique de RIO.L, 61 seaux hebdomadaires sur 1 998 — soit 3,05 % — portent une ouverture qu'aucune séance du quotidien ne porte, et les 61 tombent sur un premier jour de seau férié ; 0 sur 2 392 pour AAPL. La clôture, elle, coïncide toujours des deux côtés. Le cône ne lit donc que l'intervalle 1d (mesuré, docs/phase0/volatility-cones.md).",
+    "estimator": "close_to_close",
+    "return_type": "simple",
+    "annualization_factor": 252,
+    "windows": [
+     10,
+     20,
+     30,
+     60,
+     90,
+     120,
+     180,
+     252
+    ],
+    "quantiles": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "quantile_method": "linear_interpolation",
+    "percentile_definition": "part des fenêtres glissantes de l'historique dont la volatilité réalisée est inférieure ou égale à la fenêtre courante, courante INCLUSE (100 = plus haut de l'historique disponible)",
+    "min_independent_windows": 5,
+    "fx_converted": false,
+    "measured_in": "quotation_currency",
+    "dividend_adjustment": {
+     "applied": "source_adj_close",
+     "default": "source_adj_close",
+     "minor_unit_currencies": [
+      "GBX",
+      "GBp",
+      "ILA",
+      "ZAc"
+     ],
+     "minor_unit_rule": "rebuilt_from_close_and_dividends",
+     "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit"
+    },
+    "is_forecast": false
+   },
+   "coverage": {
+    "sessions": 7401,
+    "returns_used": 7400,
+    "first_session": "1997-11-11",
+    "last_session": "2026-10-09",
+    "windows_requested": 8,
+    "windows_served": 8,
+    "windows_refused": 0
+   },
+   "cones": [
+    {
+     "window_sessions": 10,
+     "status": "computed",
+     "reason": null,
+     "observations": 7391,
+     "observations_required": 41,
+     "independent_windows": 740,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 59.84283622529053,
+      "percentile": 70.80232715464754,
+      "window_first_session": "2026-09-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 4.483057233863821,
+      "p25_pct": 34.386720469111786,
+      "median_pct": 46.63266781349591,
+      "p75_pct": 63.26319060780834,
+      "max_pct": 1114.0834517135702
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2016-10-04",
+      "max_window_last_session": "1999-07-01"
+     },
+     "first_window_last_session": "1997-11-25"
+    },
+    {
+     "window_sessions": 20,
+     "status": "computed",
+     "reason": null,
+     "observations": 7381,
+     "observations_required": 81,
+     "independent_windows": 370,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 63.2803639924063,
+      "percentile": 73.32339791356185,
+      "window_first_session": "2026-09-14",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 6.687225691215883,
+      "p25_pct": 38.14207281518468,
+      "median_pct": 49.024597358334944,
+      "p75_pct": 64.51890467390793,
+      "max_pct": 776.628740767112
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2016-09-28",
+      "max_window_last_session": "1999-07-27"
+     },
+     "first_window_last_session": "1997-12-09"
+    },
+    {
+     "window_sessions": 30,
+     "status": "computed",
+     "reason": null,
+     "observations": 7371,
+     "observations_required": 121,
+     "independent_windows": 246,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 58.691947695726974,
+      "percentile": 65.24216524216524,
+      "window_first_session": "2026-08-31",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 9.1334608827084,
+      "p25_pct": 39.715682417358614,
+      "median_pct": 50.432177365406,
+      "p75_pct": 64.8706152326898,
+      "max_pct": 631.087368945033
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2016-10-05",
+      "max_window_last_session": "1999-08-10"
+     },
+     "first_window_last_session": "1997-12-23"
+    },
+    {
+     "window_sessions": 60,
+     "status": "computed",
+     "reason": null,
+     "observations": 7341,
+     "observations_required": 241,
+     "independent_windows": 123,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 59.09165234841268,
+      "percentile": 65.1818553330609,
+      "window_first_session": "2026-07-20",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 15.133041318967123,
+      "p25_pct": 42.2598897112592,
+      "median_pct": 51.30636441148605,
+      "p75_pct": 64.77282592123787,
+      "max_pct": 445.59824855188594
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2016-10-04",
+      "max_window_last_session": "1999-09-21"
+     },
+     "first_window_last_session": "1998-02-03"
+    },
+    {
+     "window_sessions": 90,
+     "status": "computed",
+     "reason": null,
+     "observations": 7311,
+     "observations_required": 361,
+     "independent_windows": 82,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 63.19284457000152,
+      "percentile": 72.6849952126932,
+      "window_first_session": "2026-06-08",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 19.51069772487283,
+      "p25_pct": 42.97497068223072,
+      "median_pct": 52.17685191876172,
+      "p75_pct": 64.99919659621261,
+      "max_pct": 364.1826053556957
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2016-10-04",
+      "max_window_last_session": "1999-07-02"
+     },
+     "first_window_last_session": "1998-03-17"
+    },
+    {
+     "window_sessions": 120,
+     "status": "computed",
+     "reason": null,
+     "observations": 7281,
+     "observations_required": 481,
+     "independent_windows": 61,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 65.90531438568041,
+      "percentile": 76.30819942315615,
+      "window_first_session": "2026-04-24",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 28.109476497086234,
+      "p25_pct": 43.016033183557504,
+      "median_pct": 52.23386387939312,
+      "p75_pct": 64.82639533484812,
+      "max_pct": 316.7542336137822
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2013-12-30",
+      "max_window_last_session": "1999-11-22"
+     },
+     "first_window_last_session": "1998-04-28"
+    },
+    {
+     "window_sessions": 180,
+     "status": "computed",
+     "reason": null,
+     "observations": 7221,
+     "observations_required": 721,
+     "independent_windows": 41,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 69.3184887645936,
+      "percentile": 77.20537321700596,
+      "window_first_session": "2026-01-28",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 29.88891324512399,
+      "p25_pct": 44.19908418083195,
+      "median_pct": 51.62916681113899,
+      "p75_pct": 67.1183915285631,
+      "max_pct": 261.36987083497513
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2014-07-23",
+      "max_window_last_session": "2000-03-07"
+     },
+     "first_window_last_session": "1998-07-21"
+    },
+    {
+     "window_sessions": 252,
+     "status": "computed",
+     "reason": null,
+     "observations": 7149,
+     "observations_required": 1009,
+     "independent_windows": 29,
+     "independent_windows_required": 5,
+     "current": {
+      "annualized_pct": 69.41080879367483,
+      "percentile": 75.75884739124353,
+      "window_first_session": "2025-10-13",
+      "window_last_session": "2026-10-09"
+     },
+     "distribution": {
+      "min_pct": 29.964592373952733,
+      "p25_pct": 45.16470126045547,
+      "median_pct": 50.863729409561536,
+      "p75_pct": 68.62484056887762,
+      "max_pct": 229.59561602699816
+     },
+     "min_max_sessions": {
+      "min_window_last_session": "2014-07-28",
+      "max_window_last_session": "2000-06-15"
+     },
+     "first_window_last_session": "1998-10-29"
+    }
+   ],
+   "note": "Un cône situe la volatilité réalisée du moment dans la distribution de la même mesure sur tout l'historique disponible du titre. Un percentile est une coordonnée, pas un avis : il ne dit ni ce que la volatilité va faire, ni si son niveau est souhaitable. Chaque fenêtre porte son propre seuil, et une fenêtre sous le seuil sort à null avec ses deux comptes plutôt qu'avec un chiffre bâti sur des fenêtres qui se recouvrent presque entièrement. Mesures : docs/phase0/volatility-cones.md."
+  },
+  "symbol": "AIXA.DE",
+  "family": "volatility_cones"
+ },
+ "cones_out_of_coverage_404_body": {
+  "error": "out_of_coverage",
+  "detail": "40 séances exploitables : aucune des 8 fenêtres n'atteint son seuil — la plus courte en exige 41 observations glissantes et n'en a que 30",
+  "symbol": "TTAN"
+ },
+ "cones_not_found_404_body": {
+  "detail": "Not Found"
+ }
+}

@@ -2,6 +2,8 @@ import { useParams } from 'react-router-dom';
 import { useTickerRiskMetrics } from '../../hooks/useTickerRiskMetrics';
 import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../../components/ui';
 import VolatilityCard from '../../components/prices/VolatilityCard';
+import ImpliedVolatilityCard from '../../components/risk/ImpliedVolatilityCard';
+import VolatilityConesCard from '../../components/risk/VolatilityConesCard';
 import {
   BenchmarkStrip,
   DrawdownBlock,
@@ -106,6 +108,23 @@ export default function RiskTab() {
           <VolatilityCard symbol={upperSymbol} />
         </div>
       )}
+      {/* LES DEUX CASES DE FRONT #72, HORS DE `body` ET DANS CET ORDRE.
+          Chacune a son propre hook : une panne de `/risk-metrics` ne les
+          emporte pas, et inversement — même arbitrage que `VolatilityCard`.
+          Elles sont donc rendues dans les quatre états de l'onglet, et pas
+          seulement dans la branche « contenu ».
+
+          L'ORDRE EST UNE DÉCISION. Le cône vient d'abord : il décrit la même
+          grandeur que la carte GARCH juste au-dessus — une volatilité calculée
+          sur des clôtures DÉJÀ observées — et les deux se lisent ensemble, le
+          modèle projetant la séance suivante là où le cône situe la fenêtre
+          courante dans son propre historique. La volatilité implicite vient
+          ensuite, et en dernier, parce qu'elle n'est pas de la même nature :
+          c'est un PRIX, extrait du prix auquel un contrat se négocie
+          aujourd'hui. L'intercaler entre les deux mesures du passé inviterait
+          à la lire comme une troisième version de la même chose. */}
+      <VolatilityConesCard symbol={upperSymbol} />
+      <ImpliedVolatilityCard symbol={upperSymbol} />
     </div>
   );
 }
