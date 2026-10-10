@@ -55,11 +55,24 @@ export function performanceUnavailableLabel(reason) {
 // Pourquoi un XIRR ou un MIRR est nul — le bloc `money_weighted`.
 //
 // TABLE À PART, et elle se lit AVANT `PERFORMANCE_UNAVAILABLE_REASONS` :
-// `no_valuation` et `fx_unknown` existent dans les deux, avec des conséquences
-// différentes. Au niveau du payload, `no_valuation` dit que la courbe de
-// valeur est vide ; ici, il dit que la valeur terminale d'un calcul de flux
-// n'est pas connue. Réécrire l'entrée partagée changerait le texte de l'autre
-// bloc.
+// `no_valuation` et `fx_unknown` existent dans les DEUX tables.
+//
+// **MESURÉ : une seule des deux clés partagées diverge vraiment.**
+//
+//   `no_valuation`  DIVERGE. Au niveau du payload il dit que la courbe de
+//                   valeur est vide ; ici, que la valeur TERMINALE d'un calcul
+//                   de flux n'est pas connue. C'est pour celle-là que la table
+//                   séparée est nécessaire, et réécrire l'entrée partagée
+//                   changerait le texte de l'autre bloc.
+//   `fx_unknown`    est IDENTIQUE au caractère près. Cause et conséquence sont
+//                   les mêmes des deux côtés : un fixing manquant empêche de
+//                   reconstituer les flux en euros, que l'on calcule une
+//                   courbe ou un taux.
+//
+// La duplication de `fx_unknown` est donc ASSUMÉE et non accidentelle : ce qui
+// est voulu est l'INDÉPENDANCE des deux tables, pas la différence de tous
+// leurs textes. `check:mirr` épingle les deux faits, pour que personne ne
+// « factorise » en croyant supprimer un doublon.
 //
 // Les refus propres au MIRR sont DISJOINTS de ceux du XIRR, et c'est le back
 // qui le veut : « aucun achat » et « aucune rentrée » se corrigent des deux

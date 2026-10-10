@@ -29,6 +29,9 @@
     "check:spread": "node scripts/check-roic-wacc-spread.mjs",
     "check:ttm": "node scripts/check-ttm.mjs",
     "check:screener-global": "node scripts/check-screener-global.mjs",
+    "check:risk-contribution": "node scripts/check-risk-contribution.mjs",
+    "check:stress-historical": "node scripts/check-stress-historical.mjs",
+    "check:mirr": "node scripts/check-mirr.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT"
   },
   "dependencies": {

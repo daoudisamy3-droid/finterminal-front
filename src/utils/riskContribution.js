@@ -291,10 +291,17 @@ function recompositionView(r) {
  * exploitable n'y est pas, et l'écran ne doit donc pas annoncer « sur N lignes
  * du portefeuille ».
  *
- * La plus petite valeur propre est servie TELLE QUELLE, négative comprise
- * (−5,38e-20 mesuré) : une covariance empirique de rang incomplet n'est pas
- * semi-définie positive en flottant, et borner ce signe à zéro masquerait
- * précisément la dégénérescence qu'on mesure.
+ * La plus petite valeur propre est servie TELLE QUELLE, négative comprise :
+ * une covariance empirique de rang incomplet n'est pas semi-définie positive
+ * en flottant, et borner ce signe à zéro masquerait précisément la
+ * dégénérescence qu'on mesure.
+ *
+ * **MESURÉ LE 2026-10-10, ET LE SIGNE DÉPEND DU BLOC** : −5,38e-20 dans le
+ * bloc en devise de BASE, +1,73e-19 dans celui de la devise de COMPTE, qui est
+ * celui que cet écran lit. Le même payload sert donc les deux signes pour la
+ * même dégénérescence — ce qui est la meilleure raison possible de n'en borner
+ * aucun. Le RANG, lui, vaut 5 dans les deux : la dégénérescence est
+ * structurelle, seul son résidu flottant change de côté.
  */
 function conditioningView(c, { sharedCount }) {
   const reason = c?.degraded_reason ?? null;

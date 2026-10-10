@@ -24,7 +24,7 @@
  * arrivera.
  */
 
-import { formatCurrency, formatNumber } from './format.js';
+import { formatCurrency, formatNumber, formatPercent } from './format.js';
 import {
   drawdownView,
   formatByKind,
@@ -126,10 +126,27 @@ function mirrView(mw) {
     annualized: mw.mirr_annualized ?? null,
     horizonWarning: mw.mirr_horizon_warning === true,
     horizonBelowDays: mw.mirr_horizon_warning_below_days ?? null,
-    financeRateText: formatByKind(mw.mirr_finance_rate, 'fraction'),
+    // UN TAUX POSÉ N'A PAS DE SIGNE, et c'est ce qui le distingue d'un
+    // rendement. `formatByKind(x, 'fraction')` préfixe un `+` : il est fait
+    // pour le MIRR et le XIRR, qui sont des rendements et dont la direction se
+    // lit. Appliqué à l'hypothèse, il affichait « +2,09 % » là où la même
+    // valeur, servie comme moyenne de la fenêtre €STR dans
+    // `mirr_rate_assumption.mean_annual_pct` et rendue en `pct_unsigned`,
+    // s'affichait « 2,09 % » — DEUX écritures du MÊME nombre sur le MÊME
+    // écran, qui se lisent comme deux mesures. Même classe de défaut que le
+    // centime d'écart entre la grille de sensibilité et la carte qu'elle
+    // encadre. Les deux taux posés sont donc NON SIGNÉS, et les deux chiffres
+    // coïncident à l'écran parce qu'ils coïncident dans le payload.
+    financeRateText: isMissing(mw.mirr_finance_rate)
+      ? '—'
+      : formatPercent(mw.mirr_finance_rate, { withSign: false }),
+    financeRate: mw.mirr_finance_rate ?? null,
     financeRateSource: mw.mirr_finance_rate_source ?? null,
     financeRateOverridden: mw.mirr_finance_rate_overridden ?? null,
-    reinvestmentRateText: formatByKind(mw.mirr_reinvestment_rate, 'fraction'),
+    reinvestmentRateText: isMissing(mw.mirr_reinvestment_rate)
+      ? '—'
+      : formatPercent(mw.mirr_reinvestment_rate, { withSign: false }),
+    reinvestmentRate: mw.mirr_reinvestment_rate ?? null,
     reinvestmentRateSource: mw.mirr_reinvestment_rate_source ?? null,
     reinvestmentRateOverridden: mw.mirr_reinvestment_rate_overridden ?? null,
     // Les deux taux posés valent-ils la MÊME chose ? Mesuré : oui aujourd'hui,
