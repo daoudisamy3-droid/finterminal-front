@@ -574,6 +574,29 @@ export const TICKER_FAMILIES = {
   // hook l'appelle.
   COST_OF_CAPITAL: 'cost-of-capital',
   DCF: 'dcf',
+  // Back #156. TROIS sorties, et deux d'entre elles sont INDISCERNABLES chez la
+  // source : une cotation connue sans options listées et un symbole qui
+  // n'existe pas rendent tous deux un tuple d'échéances vide chez yfinance, et
+  // aucun des deux ne lève. Le back les sépare, et le front garde la
+  // séparation :
+  //
+  //   200 + `classification: "options_served"`               la chaîne est là
+  //   200 + `classification: "known_without_listed_options"` tout à `null`,
+  //         raison nommée. Mesuré le 2026-10-10 : `SAP` sert 15 échéances sur
+  //         sa cotation de New York quand `SAP.DE` n'en sert AUCUNE. Ce n'est
+  //         donc pas une propriété du titre mais de la cotation.
+  //   404 NU                                                 symbole inconnu
+  //
+  // Le 404 ne porte PAS `error: "out_of_coverage"` (mesuré : corps
+  // `{"detail":"Ticker ZZZZNOPE introuvable"}`), donc `fetchTickerData` le
+  // laisserait remonter en erreur — d'où `fetchTickerImpliedVolatility`.
+  IMPLIED_VOLATILITY: 'implied-volatility',
+  // Back #157. 404 `out_of_coverage` quand AUCUNE des huit fenêtres n'atteint
+  // son seuil — intercepté par `fetchTickerData`, le `detail` du back portant
+  // les deux comptes de la plus courte. Le seuil des 1 000 séances de
+  // `/volatility` n'est PAS hérité : chaque fenêtre porte le sien, et un refus
+  // PARTIEL arrive en 200 avec ses lignes vides et leurs comptes.
+  VOLATILITY_CONES: 'volatility-cones',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
@@ -762,6 +785,73 @@ export async function fetchTickerFundamentalsTtm(symbol) {
     const body = error.response?.data;
     if (error.response?.status === 404) {
       return { absent: true, detail: body?.detail ?? null };
+    }
+    throw error;
+  }
+}
+
+// LE 404 DE LA VOLATILITÉ IMPLICITE EST UN SYMBOLE INCONNU, ET RIEN D'AUTRE.
+//
+// Mesuré en production le 2026-10-10 : `GET /ticker/ZZZZNOPE/implied-volatility`
+// rend `404 {"detail":"Ticker ZZZZNOPE introuvable"}` — un corps PLAT, sans
+// `error`, donc hors de l'interception étroite de `fetchTickerData`. Et c'est le
+// SEUL 404 de cette route : une cotation connue qui ne liste aucune option rend
+// **200** avec `unavailable_reason: "no_listed_options_on_this_quotation"`
+// (vérifié sur RIO.L, SAP.DE et AIXA.DE, 7,3 Ko de payload chacun, tout à
+// `null` sauf le bloc de cotation et la jambe GARCH de `comparison`).
+//
+// Le marqueur s'appelle `symbolUnknown` et délibérément PAS `unavailable` :
+// ce mot est le vocabulaire de la gate de couverture SEC, et l'emprunter ferait
+// afficher « hors couverture » pour une raison qui n'a rien à voir.
+//
+// Le 503 reste une LEVÉE : une chaîne d'options injoignable se retente.
+export async function fetchTickerImpliedVolatility(symbol) {
+  try {
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${TICKER_FAMILIES.IMPLIED_VOLATILITY}`
+    );
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404) {
+      return { symbolUnknown: true, detail: body?.detail ?? null };
+    }
+    throw error;
+  }
+}
+
+// LES CÔNES ONT DEUX 404, ET ILS NE DISENT PAS LA MÊME CHOSE.
+//
+//   404 `out_of_coverage` — aucune des huit fenêtres n'atteint son seuil. Le
+//   `detail` du back porte les deux comptes de la plus courte (« 40 séances
+//   exploitables : … la plus courte en exige 41 observations glissantes et n'en
+//   a que 30 »). Déjà intercepté par `fetchTickerData` : on le réutilise tel
+//   quel, et le marqueur reste `unavailable`.
+//
+//   404 NU — le symbole est inconnu. Re-mesuré le 2026-10-10 APRÈS la fusion de
+//   la PR back #157 (`main` back = `841d641`) : la route EST servie en
+//   production et rend `{"detail":"Ticker ZZZZNOPE introuvable"}` — le même
+//   corps plat que `/implied-volatility`, et le seul `raise` nu de la route
+//   (`TickerNotFoundError`). Le `{"detail":"Not Found"}` relevé plus tôt dans
+//   la journée était le 404 du ROUTEUR FastAPI sur un chemin pas encore
+//   déployé : un artefact d'état de déploiement, et pas un terme du contrat —
+//   il a donc disparu d'ici ET de la fixture, qui l'avait figé. La distinction
+//   qui reste est celle que le corps PORTE : `out_of_coverage` ou rien.
+//   Le marqueur reste `notFound`, et l'écran rend le `detail` servi sans
+//   nommer de cause par-dessus.
+export async function fetchTickerVolatilityCones(symbol) {
+  try {
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${TICKER_FAMILIES.VOLATILITY_CONES}`
+    );
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404) {
+      if (body?.error === 'out_of_coverage') {
+        return { unavailable: true, detail: body.detail ?? null };
+      }
+      return { notFound: true, detail: body?.detail ?? null };
     }
     throw error;
   }
