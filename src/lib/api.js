@@ -150,6 +150,30 @@ export async function fetchPortfolioPerformance() {
   return data;
 }
 
+// Stress tests historiques 2008 / 2020 / 2022 sur l'exposition d'AUJOURD'HUI.
+//
+// MÊME interception que `/risk`, et pour la même raison écrite dans le
+// contrat du back : 404 `out_of_coverage` quand le portefeuille est vide — il
+// n'y a aucune exposition à stresser, et il n'y en aura pas tant qu'aucune
+// transaction n'est saisie. Un 503 (série de référence ou historiques de prix
+// manquants) reste une erreur et remonte tel quel : celui-là se retente, et
+// sans référence aucun épisode ne peut être daté.
+//
+// **Objet métier NU**, comme tous les `/portfolio/*` : pas d'enveloppe
+// `{source, data}`. Rien à déballer.
+export async function fetchPortfolioHistoricalStress() {
+  try {
+    const { data } = await apiClient.get('/api/v1/portfolio/stress/historical');
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'out_of_coverage') {
+      return { unavailable: true, detail: body.detail ?? null };
+    }
+    throw error;
+  }
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;

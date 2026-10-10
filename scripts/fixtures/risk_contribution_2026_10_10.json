@@ -1,0 +1,1515 @@
+{
+ "risk": {
+  "as_of": "2026-10-09",
+  "computed_at": "2026-10-10T17:10:53Z",
+  "base_currency": "USD",
+  "account_currency": "EUR",
+  "shape_version": "v7",
+  "params": {
+   "lookback_period": "5y",
+   "return_type": "simple",
+   "scale": 100,
+   "annualization_factor": 252,
+   "min_sessions_garch": 1000,
+   "min_sessions_portfolio": 250,
+   "horizon": "H+1",
+   "weights_priced_at": "as_of_close",
+   "dividend_adjustment": {
+    "default": "source_adj_close",
+    "minor_unit_currencies": [
+     "GBX",
+     "GBp",
+     "ILA",
+     "ZAc"
+    ],
+    "minor_unit_rule": "rebuilt_from_close_and_dividends",
+    "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit"
+   }
+  },
+  "fx": {
+   "source": "ECB",
+   "series": "EXR.D.USD.EUR.SP00.A",
+   "pair": "EUR/USD",
+   "fixing": "concertation 14:15 CET, publication ~16:00 CET",
+   "approximation": "le fixing précède la clôture XETRA (17:30 CET) et la clôture US (22:00 CET) : +0,64 point de volatilité annualisée sur la ligne EUR contre un spot aligné US (mesuré, etape0_fx.md)",
+   "available": true
+  },
+  "fx_source": "ECB",
+  "fx_as_of": "2026-10-09",
+  "lines_sharing_a_quote_ticker": {
+   "AIXA.DE": [
+    "AIXA",
+    "AIXA.DE"
+   ]
+  },
+  "positions": [
+   {
+    "ticker": "RIO",
+    "quote_ticker": "RIO",
+    "currency": "USD",
+    "quantity": 0.54168507,
+    "close_native": 94.77999877929688,
+    "close_usd": 94.77999877929688,
+    "market_value_usd": 51.34091027336334,
+    "priced_at": "2026-10-09",
+    "sessions": 1255,
+    "returns_used": 1254,
+    "first_session": "2021-10-11",
+    "last_session": "2026-10-09",
+    "fx_sessions_dropped": 0,
+    "fx_dates_dropped": [],
+    "volatility_annualized_pct": {
+     "native": 29.05269823338098,
+     "eur": 28.461336876528676
+    },
+    "volatility_sessions": {
+     "native": 1254,
+     "eur": 1242
+    },
+    "fx_sessions_dropped_eur": 12,
+    "fx_dates_dropped_eur": [
+     "2022-04-18",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-26",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-26",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-26",
+     "2026-04-06",
+     "2026-05-01"
+    ],
+    "degraded_reason": null,
+    "weight": 0.1464385576129519,
+    "weight_eur": 0.14643855761295188
+   },
+   {
+    "ticker": "AIXA",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1.00136051,
+    "close_native": 36.40999984741211,
+    "close_usd": 40.801045829010015,
+    "market_value_usd": 40.85655605987084,
+    "priced_at": "2026-10-09",
+    "sessions": 1275,
+    "returns_used": 1274,
+    "first_session": "2021-10-11",
+    "last_session": "2026-10-09",
+    "fx_sessions_dropped": 0,
+    "fx_dates_dropped": [],
+    "volatility_annualized_pct": {
+     "native": 52.334125623681246,
+     "eur": 52.334125623681246
+    },
+    "volatility_sessions": {
+     "native": 1274,
+     "eur": 1274
+    },
+    "fx_sessions_dropped_eur": 0,
+    "fx_dates_dropped_eur": [],
+    "degraded_reason": null,
+    "weight": 0.11653426296074611,
+    "weight_eur": 0.1165342629607461
+   },
+   {
+    "ticker": "EOG",
+    "quote_ticker": "EOG",
+    "currency": "USD",
+    "quantity": 0.37901706,
+    "close_native": 148.16000366210938,
+    "close_usd": 148.16000366210938,
+    "market_value_usd": 56.15516899760193,
+    "priced_at": "2026-10-09",
+    "sessions": 1255,
+    "returns_used": 1254,
+    "first_session": "2021-10-11",
+    "last_session": "2026-10-09",
+    "fx_sessions_dropped": 0,
+    "fx_dates_dropped": [],
+    "volatility_annualized_pct": {
+     "native": 32.24514032783981,
+     "eur": 33.05107820606982
+    },
+    "volatility_sessions": {
+     "native": 1254,
+     "eur": 1242
+    },
+    "fx_sessions_dropped_eur": 12,
+    "fx_dates_dropped_eur": [
+     "2022-04-18",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-26",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-26",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-26",
+     "2026-04-06",
+     "2026-05-01"
+    ],
+    "degraded_reason": null,
+    "weight": 0.1601701626779839,
+    "weight_eur": 0.16017016267798387
+   },
+   {
+    "ticker": "TMDX",
+    "quote_ticker": "TMDX",
+    "currency": "USD",
+    "quantity": 0.9975679,
+    "close_native": 77.87000274658203,
+    "close_usd": 77.87000274658203,
+    "market_value_usd": 77.68061511290206,
+    "priced_at": "2026-10-09",
+    "sessions": 1255,
+    "returns_used": 1254,
+    "first_session": "2021-10-11",
+    "last_session": "2026-10-09",
+    "fx_sessions_dropped": 0,
+    "fx_dates_dropped": [],
+    "volatility_annualized_pct": {
+     "native": 71.39812645893845,
+     "eur": 72.56984392880798
+    },
+    "volatility_sessions": {
+     "native": 1254,
+     "eur": 1242
+    },
+    "fx_sessions_dropped_eur": 12,
+    "fx_dates_dropped_eur": [
+     "2022-04-18",
+     "2023-04-10",
+     "2023-05-01",
+     "2023-12-26",
+     "2024-04-01",
+     "2024-05-01",
+     "2024-12-26",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-26",
+     "2026-04-06",
+     "2026-05-01"
+    ],
+    "degraded_reason": null,
+    "weight": 0.22156672273732644,
+    "weight_eur": 0.22156672273732647
+   },
+   {
+    "ticker": "AIXA.DE",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1,
+    "close_native": 36.40999984741211,
+    "close_usd": 40.801045829010015,
+    "market_value_usd": 40.801045829010015,
+    "priced_at": "2026-10-09",
+    "sessions": 1275,
+    "returns_used": 1274,
+    "first_session": "2021-10-11",
+    "last_session": "2026-10-09",
+    "fx_sessions_dropped": 0,
+    "fx_dates_dropped": [],
+    "volatility_annualized_pct": {
+     "native": 52.33412569720664,
+     "eur": 52.33412569720664
+    },
+    "volatility_sessions": {
+     "native": 1274,
+     "eur": 1274
+    },
+    "fx_sessions_dropped_eur": 0,
+    "fx_dates_dropped_eur": [],
+    "degraded_reason": null,
+    "weight": 0.11637593234103681,
+    "weight_eur": 0.11637593234103678
+   },
+   {
+    "ticker": "TTAN",
+    "quote_ticker": "TTAN",
+    "currency": "USD",
+    "quantity": 1.15391443,
+    "close_native": 72.58999633789062,
+    "close_usd": 72.58999633789062,
+    "market_value_usd": 83.76264424793915,
+    "priced_at": "2026-10-09",
+    "sessions": 457,
+    "returns_used": 456,
+    "first_session": "2024-12-12",
+    "last_session": "2026-10-09",
+    "fx_sessions_dropped": 0,
+    "fx_dates_dropped": [],
+    "volatility_annualized_pct": {
+     "native": 57.39885738512033,
+     "eur": 58.47100052987327
+    },
+    "volatility_sessions": {
+     "native": 456,
+     "eur": 450
+    },
+    "fx_sessions_dropped_eur": 6,
+    "fx_dates_dropped_eur": [
+     "2024-12-26",
+     "2025-04-21",
+     "2025-05-01",
+     "2025-12-26",
+     "2026-04-06",
+     "2026-05-01"
+    ],
+    "degraded_reason": null,
+    "weight": 0.2389143616699549,
+    "weight_eur": 0.23891436166995486
+   }
+  ],
+  "portfolio": {
+   "volatility": {
+    "daily_pct": 1.760708391098761,
+    "annualized_pct": 27.95037920491184
+   },
+   "risk_contribution": {
+    "method": "euler",
+    "measured_on": "empirical_covariance",
+    "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+    "by_ticker": {
+     "RIO": {
+      "weight": 0.1464385576129519,
+      "volatility_daily_pct": 1.7749801179033537,
+      "marginal_daily_pct": 0.5678960099759979,
+      "contribution_daily_pct": 0.08316187257503567,
+      "percent_of_total": 4.723205330051215,
+      "degraded_reason": null
+     },
+     "AIXA": {
+      "weight": 0.11653426296074611,
+      "volatility_daily_pct": 3.9894073266689083,
+      "marginal_daily_pct": 2.403280122643069,
+      "contribution_daily_pct": 0.2800644777804216,
+      "percent_of_total": 15.906352193031168,
+      "degraded_reason": null
+     },
+     "EOG": {
+      "weight": 0.1601701626779839,
+      "volatility_daily_pct": 1.8733381908098787,
+      "marginal_daily_pct": 0.33940919846949846,
+      "contribution_daily_pct": 0.05436322653326369,
+      "percent_of_total": 3.0875769552809706,
+      "degraded_reason": null
+     },
+     "TMDX": {
+      "weight": 0.22156672273732644,
+      "volatility_daily_pct": 3.7356742600600388,
+      "marginal_daily_pct": 2.444437502274571,
+      "contribution_daily_pct": 0.5416060063151926,
+      "percent_of_total": 30.76068751948221,
+      "degraded_reason": null
+     },
+     "AIXA.DE": {
+      "weight": 0.11637593234103681,
+      "volatility_daily_pct": 3.9894073266689083,
+      "marginal_daily_pct": 2.403280122643069,
+      "contribution_daily_pct": 0.27968396494926845,
+      "percent_of_total": 15.884740844265139,
+      "degraded_reason": null
+     },
+     "TTAN": {
+      "weight": 0.2389143616699549,
+      "volatility_daily_pct": 3.6462646046663703,
+      "marginal_daily_pct": 2.1841669094236056,
+      "contribution_daily_pct": 0.5218288429455789,
+      "percent_of_total": 29.637437157889284,
+      "degraded_reason": null
+     }
+    },
+    "by_quote_ticker": {
+     "RIO": {
+      "tickers": [
+       "RIO"
+      ],
+      "lines": 1,
+      "weight": 0.1464385576129519,
+      "marginal_daily_pct": 0.5678960099759979,
+      "contribution_daily_pct": 0.08316187257503567,
+      "percent_of_total": 4.723205330051215,
+      "degraded_reason": null
+     },
+     "AIXA.DE": {
+      "tickers": [
+       "AIXA",
+       "AIXA.DE"
+      ],
+      "lines": 2,
+      "weight": 0.23291019530178292,
+      "marginal_daily_pct": 2.403280122643069,
+      "contribution_daily_pct": 0.55974844272969,
+      "percent_of_total": 31.791093037296307,
+      "degraded_reason": null
+     },
+     "EOG": {
+      "tickers": [
+       "EOG"
+      ],
+      "lines": 1,
+      "weight": 0.1601701626779839,
+      "marginal_daily_pct": 0.33940919846949846,
+      "contribution_daily_pct": 0.05436322653326369,
+      "percent_of_total": 3.0875769552809706,
+      "degraded_reason": null
+     },
+     "TMDX": {
+      "tickers": [
+       "TMDX"
+      ],
+      "lines": 1,
+      "weight": 0.22156672273732644,
+      "marginal_daily_pct": 2.444437502274571,
+      "contribution_daily_pct": 0.5416060063151926,
+      "percent_of_total": 30.76068751948221,
+      "degraded_reason": null
+     },
+     "TTAN": {
+      "tickers": [
+       "TTAN"
+      ],
+      "lines": 1,
+      "weight": 0.2389143616699549,
+      "marginal_daily_pct": 2.184166909423605,
+      "contribution_daily_pct": 0.5218288429455789,
+      "percent_of_total": 29.637437157889284,
+      "degraded_reason": null
+     }
+    },
+    "recomposition": {
+     "sum_contribution_daily_pct": 1.7607083910987607,
+     "served_volatility_daily_pct": 1.760708391098761,
+     "gap_daily_pct": -4.440892098500626e-16,
+     "gap_relative": -2.5222189664975185e-16,
+     "tolerance_relative": 1e-12,
+     "within_tolerance": true,
+     "sum_percent_of_total": 100,
+     "sum_percent_of_total_gap": 0
+    },
+    "conditioning": {
+     "lines": 6,
+     "rank": 5,
+     "full_rank": false,
+     "smallest_eigenvalue": -5.383555217538591e-20,
+     "largest_eigenvalue": 0.0032372360075613735,
+     "degraded_reason": null
+    },
+    "degraded_reason": null
+   },
+   "n_sessions": 446,
+   "first_session": "2024-12-13",
+   "last_session": "2026-10-09",
+   "tickers": [
+    "RIO",
+    "AIXA",
+    "EOG",
+    "TMDX",
+    "AIXA.DE",
+    "TTAN"
+   ],
+   "weights": {
+    "RIO": 0.1464385576129519,
+    "AIXA": 0.11653426296074611,
+    "EOG": 0.1601701626779839,
+    "TMDX": 0.22156672273732644,
+    "AIXA.DE": 0.11637593234103681,
+    "TTAN": 0.2389143616699549
+   },
+   "volatility_daily_pct_by_ticker": {
+    "RIO": 1.7749801179033537,
+    "AIXA": 3.9894073266689083,
+    "EOG": 1.8733381908098787,
+    "TMDX": 3.7356742600600388,
+    "AIXA.DE": 3.9894073266689083,
+    "TTAN": 3.6462646046663703
+   },
+   "correlation": [
+    [
+     1,
+     0.21892746697490315,
+     0.1213264670822875,
+     0.0744962951602231,
+     0.21892746697490315,
+     0.002201310900729577
+    ],
+    [
+     0.21892746697490315,
+     1,
+     -0.09897104446102704,
+     0.11486832780498892,
+     0.9999999999999999,
+     0.010582797774104103
+    ],
+    [
+     0.1213264670822875,
+     -0.09897104446102704,
+     1,
+     0.07476806974919922,
+     -0.09897104446102704,
+     0.02007703412248458
+    ],
+    [
+     0.0744962951602231,
+     0.11486832780498892,
+     0.07476806974919922,
+     1,
+     0.11486832780498892,
+     0.20190381970275978
+    ],
+    [
+     0.21892746697490315,
+     0.9999999999999999,
+     -0.09897104446102704,
+     0.11486832780498892,
+     1,
+     0.010582797774104103
+    ],
+    [
+     0.002201310900729577,
+     0.010582797774104103,
+     0.02007703412248458,
+     0.20190381970275978,
+     0.010582797774104103,
+     1
+    ]
+   ],
+   "pairwise_sessions": {
+    "RIO|AIXA": 1237,
+    "RIO|EOG": 1254,
+    "RIO|TMDX": 1254,
+    "RIO|AIXA.DE": 1237,
+    "RIO|TTAN": 456,
+    "AIXA|EOG": 1237,
+    "AIXA|TMDX": 1237,
+    "AIXA|AIXA.DE": 1274,
+    "AIXA|TTAN": 446,
+    "EOG|TMDX": 1254,
+    "EOG|AIXA.DE": 1237,
+    "EOG|TTAN": 456,
+    "TMDX|AIXA.DE": 1237,
+    "TMDX|TTAN": 456,
+    "AIXA.DE|TTAN": 446
+   },
+   "degraded_reason": null
+  },
+  "portfolio_eur": {
+   "volatility": {
+    "daily_pct": 1.7636028104034716,
+    "annualized_pct": 27.99632668693309
+   },
+   "risk_contribution": {
+    "method": "euler",
+    "measured_on": "empirical_covariance",
+    "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+    "by_ticker": {
+     "RIO": {
+      "weight": 0.14643855761295188,
+      "volatility_daily_pct": 1.7174915838876819,
+      "marginal_daily_pct": 0.5092299749760824,
+      "contribution_daily_pct": 0.07457090302877707,
+      "percent_of_total": 4.228327523004852,
+      "degraded_reason": null
+     },
+     "AIXA": {
+      "weight": 0.1165342629607461,
+      "volatility_daily_pct": 3.9316911198784417,
+      "marginal_daily_pct": 2.275070173105071,
+      "contribution_daily_pct": 0.2651236258067765,
+      "percent_of_total": 15.033068911141184,
+      "degraded_reason": null
+     },
+     "EOG": {
+      "weight": 0.16017016267798387,
+      "volatility_daily_pct": 1.9709317055497242,
+      "marginal_daily_pct": 0.4532468274556107,
+      "contribution_daily_pct": 0.07259661808684524,
+      "percent_of_total": 4.1163814016738165,
+      "degraded_reason": null
+     },
+     "TMDX": {
+      "weight": 0.22156672273732647,
+      "volatility_daily_pct": 3.7655733904797697,
+      "marginal_daily_pct": 2.470151686645776,
+      "contribution_daily_pct": 0.5473034138741839,
+      "percent_of_total": 31.033258205625874,
+      "degraded_reason": null
+     },
+     "AIXA.DE": {
+      "weight": 0.11637593234103678,
+      "volatility_daily_pct": 3.9316911198784417,
+      "marginal_daily_pct": 2.275070173105071,
+      "contribution_daily_pct": 0.2647634125363866,
+      "percent_of_total": 15.01264405877278,
+      "degraded_reason": null
+     },
+     "TTAN": {
+      "weight": 0.23891436166995486,
+      "volatility_daily_pct": 3.6986666904707692,
+      "marginal_daily_pct": 2.2570632979169134,
+      "contribution_daily_pct": 0.5392448370705025,
+      "percent_of_total": 30.576319899781502,
+      "degraded_reason": null
+     }
+    },
+    "by_quote_ticker": {
+     "RIO": {
+      "tickers": [
+       "RIO"
+      ],
+      "lines": 1,
+      "weight": 0.14643855761295188,
+      "marginal_daily_pct": 0.5092299749760822,
+      "contribution_daily_pct": 0.07457090302877707,
+      "percent_of_total": 4.228327523004852,
+      "degraded_reason": null
+     },
+     "AIXA.DE": {
+      "tickers": [
+       "AIXA",
+       "AIXA.DE"
+      ],
+      "lines": 2,
+      "weight": 0.23291019530178286,
+      "marginal_daily_pct": 2.275070173105071,
+      "contribution_daily_pct": 0.5298870383431631,
+      "percent_of_total": 30.045712969913964,
+      "degraded_reason": null
+     },
+     "EOG": {
+      "tickers": [
+       "EOG"
+      ],
+      "lines": 1,
+      "weight": 0.16017016267798387,
+      "marginal_daily_pct": 0.4532468274556106,
+      "contribution_daily_pct": 0.07259661808684524,
+      "percent_of_total": 4.1163814016738165,
+      "degraded_reason": null
+     },
+     "TMDX": {
+      "tickers": [
+       "TMDX"
+      ],
+      "lines": 1,
+      "weight": 0.22156672273732647,
+      "marginal_daily_pct": 2.470151686645776,
+      "contribution_daily_pct": 0.5473034138741839,
+      "percent_of_total": 31.033258205625874,
+      "degraded_reason": null
+     },
+     "TTAN": {
+      "tickers": [
+       "TTAN"
+      ],
+      "lines": 1,
+      "weight": 0.23891436166995486,
+      "marginal_daily_pct": 2.2570632979169134,
+      "contribution_daily_pct": 0.5392448370705025,
+      "percent_of_total": 30.576319899781502,
+      "degraded_reason": null
+     }
+    },
+    "recomposition": {
+     "sum_contribution_daily_pct": 1.763602810403472,
+     "served_volatility_daily_pct": 1.7636028104034716,
+     "gap_daily_pct": 4.440892098500626e-16,
+     "gap_relative": 2.5180795087782e-16,
+     "tolerance_relative": 1e-12,
+     "within_tolerance": true,
+     "sum_percent_of_total": 100,
+     "sum_percent_of_total_gap": 0
+    },
+    "conditioning": {
+     "lines": 6,
+     "rank": 5,
+     "full_rank": false,
+     "smallest_eigenvalue": 1.7317411782747918e-19,
+     "largest_eigenvalue": 0.0031339287611229436,
+     "degraded_reason": null
+    },
+    "degraded_reason": null
+   },
+   "n_sessions": 446,
+   "first_session": "2024-12-13",
+   "last_session": "2026-10-09",
+   "tickers": [
+    "RIO",
+    "AIXA",
+    "EOG",
+    "TMDX",
+    "AIXA.DE",
+    "TTAN"
+   ],
+   "weights": {
+    "RIO": 0.14643855761295188,
+    "AIXA": 0.1165342629607461,
+    "EOG": 0.16017016267798387,
+    "TMDX": 0.22156672273732647,
+    "AIXA.DE": 0.11637593234103678,
+    "TTAN": 0.23891436166995486
+   },
+   "volatility_daily_pct_by_ticker": {
+    "RIO": 1.7174915838876819,
+    "AIXA": 3.9316911198784417,
+    "EOG": 1.9709317055497242,
+    "TMDX": 3.7655733904797697,
+    "AIXA.DE": 3.9316911198784417,
+    "TTAN": 3.6986666904707692
+   },
+   "correlation": [
+    [
+     1,
+     0.17843649500721162,
+     0.15289211284978257,
+     0.06915961818872313,
+     0.17843649500721162,
+     0.0022946045292026713
+    ],
+    [
+     0.17843649500721162,
+     1,
+     -0.09573458158647599,
+     0.10314516374269413,
+     1,
+     0.004598745117869544
+    ],
+    [
+     0.15289211284978257,
+     -0.09573458158647599,
+     1,
+     0.10213397787938379,
+     -0.09573458158647599,
+     0.06097845571957032
+    ],
+    [
+     0.06915961818872313,
+     0.10314516374269413,
+     0.10213397787938379,
+     1,
+     0.10314516374269413,
+     0.20197487453736315
+    ],
+    [
+     0.17843649500721162,
+     1,
+     -0.09573458158647599,
+     0.10314516374269413,
+     1,
+     0.004598745117869544
+    ],
+    [
+     0.0022946045292026713,
+     0.004598745117869544,
+     0.06097845571957032,
+     0.20197487453736315,
+     0.004598745117869544,
+     1
+    ]
+   ],
+   "pairwise_sessions": {
+    "RIO|AIXA": 1237,
+    "RIO|EOG": 1242,
+    "RIO|TMDX": 1242,
+    "RIO|AIXA.DE": 1237,
+    "RIO|TTAN": 450,
+    "AIXA|EOG": 1237,
+    "AIXA|TMDX": 1237,
+    "AIXA|AIXA.DE": 1274,
+    "AIXA|TTAN": 446,
+    "EOG|TMDX": 1242,
+    "EOG|AIXA.DE": 1237,
+    "EOG|TTAN": 450,
+    "TMDX|AIXA.DE": 1237,
+    "TMDX|TTAN": 450,
+    "AIXA.DE|TTAN": 446
+   },
+   "degraded_reason": null
+  },
+  "garch": {
+   "RIO": {
+    "volatility": {
+     "daily_pct": 1.5988889834459703,
+     "annualized_pct": 25.38157574519344
+    },
+    "omega": 0.12625140062379392,
+    "alpha": 0.060681525040471945,
+    "beta": 0.9011939324912067,
+    "persistence": 0.9618754575316787,
+    "mu": 0.07509439558514218,
+    "variance_h1": 2.556445981384888,
+    "last_shock_squared": 2.1540118659142267,
+    "last_variance": 2.5515993537879074,
+    "unconditional_annualized_pct": 28.88790535844849,
+    "convergence_flag": 0,
+    "degraded_reason": null,
+    "sessions_used": 1254
+   },
+   "AIXA": {
+    "volatility": {
+     "daily_pct": 3.640915056346835,
+     "annualized_pct": 57.79773470282668
+    },
+    "omega": 0.16844178142802987,
+    "alpha": 0.01423243736299918,
+    "beta": 0.9713864495138709,
+    "persistence": 0.98561888687687,
+    "mu": 0.06552654212534521,
+    "variance_h1": 13.256262447533077,
+    "last_shock_squared": 0.017888593135579653,
+    "last_variance": 13.473078684979999,
+    "unconditional_annualized_pct": 54.328652324020595,
+    "convergence_flag": 0,
+    "degraded_reason": null,
+    "sessions_used": 1274
+   },
+   "EOG": {
+    "volatility": {
+     "daily_pct": 1.847165421526307,
+     "annualized_pct": 29.322842014538423
+    },
+    "omega": 0.04615333548052747,
+    "alpha": 0.04584357806443769,
+    "beta": 0.9431400810967469,
+    "persistence": 0.9889836591611846,
+    "mu": 0.060610007793911465,
+    "variance_h1": 3.4120200944824592,
+    "last_shock_squared": 0.08778078194061578,
+    "last_variance": 3.5645209457783857,
+    "unconditional_annualized_pct": 32.49250052603088,
+    "convergence_flag": 0,
+    "degraded_reason": null,
+    "sessions_used": 1254
+   },
+   "TMDX": {
+    "volatility": {
+     "daily_pct": 3.9595057569893006,
+     "annualized_pct": 62.85520528633342
+    },
+    "omega": 8.50793263256851,
+    "alpha": 0.27164399601558203,
+    "beta": 0.38268704622743877,
+    "persistence": 0.6543310422430209,
+    "mu": 0.23963521132403864,
+    "variance_h1": 15.677685839631415,
+    "last_shock_squared": 2.7889383482528585,
+    "last_variance": 16.755609871601262,
+    "unconditional_annualized_pct": 78.75571913849359,
+    "convergence_flag": 0,
+    "degraded_reason": null,
+    "sessions_used": 1254
+   },
+   "AIXA.DE": {
+    "volatility": {
+     "daily_pct": 3.640915020683699,
+     "annualized_pct": 57.79773413669194
+    },
+    "omega": 0.16844177801635768,
+    "alpha": 0.014232440644577507,
+    "beta": 0.9713864460307543,
+    "persistence": 0.9856188866753318,
+    "mu": 0.06552646678798885,
+    "variance_h1": 13.25626218784018,
+    "last_shock_squared": 0.017888572983106886,
+    "last_variance": 13.47307846969513,
+    "unconditional_annualized_pct": 54.32865139314256,
+    "convergence_flag": 0,
+    "degraded_reason": null,
+    "sessions_used": 1274
+   },
+   "TTAN": {
+    "volatility": {
+     "daily_pct": null,
+     "annualized_pct": null
+    },
+    "omega": null,
+    "alpha": null,
+    "beta": null,
+    "persistence": null,
+    "mu": null,
+    "variance_h1": null,
+    "last_shock_squared": null,
+    "last_variance": null,
+    "unconditional_annualized_pct": null,
+    "convergence_flag": null,
+    "sessions_used": 456,
+    "degraded_reason": "insufficient_history"
+   }
+  },
+  "garch_measured_in": "USD"
+ },
+ "contribution_degraded": {
+  "method": "euler",
+  "measured_on": "empirical_covariance",
+  "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+  "by_ticker": {
+   "RIO": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "AIXA": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "EOG": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "TMDX": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "AIXA.DE": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "TTAN": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   }
+  },
+  "by_quote_ticker": {
+   "RIO": {
+    "tickers": [
+     "RIO"
+    ],
+    "lines": 1,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "AIXA.DE": {
+    "tickers": [
+     "AIXA",
+     "AIXA.DE"
+    ],
+    "lines": 2,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "EOG": {
+    "tickers": [
+     "EOG"
+    ],
+    "lines": 1,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "TMDX": {
+    "tickers": [
+     "TMDX"
+    ],
+    "lines": 1,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   },
+   "TTAN": {
+    "tickers": [
+     "TTAN"
+    ],
+    "lines": 1,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "insufficient_intersection"
+   }
+  },
+  "recomposition": {
+   "sum_contribution_daily_pct": null,
+   "served_volatility_daily_pct": null,
+   "gap_daily_pct": null,
+   "gap_relative": null,
+   "tolerance_relative": 1e-12,
+   "within_tolerance": null,
+   "sum_percent_of_total": null,
+   "sum_percent_of_total_gap": null
+  },
+  "conditioning": {
+   "lines": null,
+   "rank": null,
+   "full_rank": null,
+   "smallest_eigenvalue": null,
+   "largest_eigenvalue": null,
+   "degraded_reason": "insufficient_intersection"
+  },
+  "degraded_reason": "insufficient_intersection"
+ },
+ "contribution_line_absent": {
+  "method": "euler",
+  "measured_on": "empirical_covariance",
+  "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+  "by_ticker": {
+   "RIO": {
+    "weight": 0.14643855761295188,
+    "volatility_daily_pct": 1.7174915838876819,
+    "marginal_daily_pct": 0.5092299749760824,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "not_measurable"
+   },
+   "EOG": {
+    "weight": 0.16017016267798387,
+    "volatility_daily_pct": 1.9709317055497242,
+    "marginal_daily_pct": 0.4532468274556107,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "weight": 0.22156672273732647,
+    "volatility_daily_pct": 3.7655733904797697,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "weight": 0.11637593234103678,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2647634125363866,
+    "percent_of_total": 15.01264405877278,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "weight": null,
+    "volatility_daily_pct": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "absent_from_covariance"
+   }
+  },
+  "by_quote_ticker": {
+   "RIO": {
+    "tickers": [
+     "RIO"
+    ],
+    "lines": 1,
+    "weight": 0.14643855761295188,
+    "marginal_daily_pct": 0.5092299749760822,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "tickers": [
+     "AIXA",
+     "AIXA.DE"
+    ],
+    "lines": 2,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "incomplete_group"
+   },
+   "EOG": {
+    "tickers": [
+     "EOG"
+    ],
+    "lines": 1,
+    "weight": 0.16017016267798387,
+    "marginal_daily_pct": 0.4532468274556106,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "tickers": [
+     "TMDX"
+    ],
+    "lines": 1,
+    "weight": 0.22156672273732647,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "tickers": [
+     "TTAN"
+    ],
+    "lines": 1,
+    "weight": null,
+    "marginal_daily_pct": null,
+    "contribution_daily_pct": null,
+    "percent_of_total": null,
+    "degraded_reason": "absent_from_covariance"
+   }
+  },
+  "recomposition": {
+   "sum_contribution_daily_pct": 1.763602810403472,
+   "served_volatility_daily_pct": 1.7636028104034716,
+   "gap_daily_pct": 4.440892098500626e-16,
+   "gap_relative": 2.5180795087782e-16,
+   "tolerance_relative": 1e-12,
+   "within_tolerance": true,
+   "sum_percent_of_total": 100,
+   "sum_percent_of_total_gap": 0
+  },
+  "conditioning": {
+   "lines": 6,
+   "rank": 5,
+   "full_rank": false,
+   "smallest_eigenvalue": 1.7317411782747918e-19,
+   "largest_eigenvalue": 0.0031339287611229436,
+   "degraded_reason": null
+  },
+  "degraded_reason": null
+ },
+ "contribution_conditioning_unavailable": {
+  "method": "euler",
+  "measured_on": "empirical_covariance",
+  "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+  "by_ticker": {
+   "RIO": {
+    "weight": 0.14643855761295188,
+    "volatility_daily_pct": 1.7174915838876819,
+    "marginal_daily_pct": 0.5092299749760824,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA": {
+    "weight": 0.1165342629607461,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2651236258067765,
+    "percent_of_total": 15.033068911141184,
+    "degraded_reason": null
+   },
+   "EOG": {
+    "weight": 0.16017016267798387,
+    "volatility_daily_pct": 1.9709317055497242,
+    "marginal_daily_pct": 0.4532468274556107,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "weight": 0.22156672273732647,
+    "volatility_daily_pct": 3.7655733904797697,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "weight": 0.11637593234103678,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2647634125363866,
+    "percent_of_total": 15.01264405877278,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "weight": 0.23891436166995486,
+    "volatility_daily_pct": 3.6986666904707692,
+    "marginal_daily_pct": 2.2570632979169134,
+    "contribution_daily_pct": 0.5392448370705025,
+    "percent_of_total": 30.576319899781502,
+    "degraded_reason": null
+   }
+  },
+  "by_quote_ticker": {
+   "RIO": {
+    "tickers": [
+     "RIO"
+    ],
+    "lines": 1,
+    "weight": 0.14643855761295188,
+    "marginal_daily_pct": 0.5092299749760822,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "tickers": [
+     "AIXA",
+     "AIXA.DE"
+    ],
+    "lines": 2,
+    "weight": 0.23291019530178286,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.5298870383431631,
+    "percent_of_total": 30.045712969913964,
+    "degraded_reason": null
+   },
+   "EOG": {
+    "tickers": [
+     "EOG"
+    ],
+    "lines": 1,
+    "weight": 0.16017016267798387,
+    "marginal_daily_pct": 0.4532468274556106,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "tickers": [
+     "TMDX"
+    ],
+    "lines": 1,
+    "weight": 0.22156672273732647,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "tickers": [
+     "TTAN"
+    ],
+    "lines": 1,
+    "weight": 0.23891436166995486,
+    "marginal_daily_pct": 2.2570632979169134,
+    "contribution_daily_pct": 0.5392448370705025,
+    "percent_of_total": 30.576319899781502,
+    "degraded_reason": null
+   }
+  },
+  "recomposition": {
+   "sum_contribution_daily_pct": 1.763602810403472,
+   "served_volatility_daily_pct": 1.7636028104034716,
+   "gap_daily_pct": 4.440892098500626e-16,
+   "gap_relative": 2.5180795087782e-16,
+   "tolerance_relative": 1e-12,
+   "within_tolerance": true,
+   "sum_percent_of_total": 100,
+   "sum_percent_of_total_gap": 0
+  },
+  "conditioning": {
+   "lines": 6,
+   "rank": null,
+   "full_rank": null,
+   "smallest_eigenvalue": null,
+   "largest_eigenvalue": null,
+   "degraded_reason": "conditioning_unavailable"
+  },
+  "degraded_reason": null
+ },
+ "contribution_negative_share_patched": {
+  "method": "euler",
+  "measured_on": "empirical_covariance",
+  "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+  "by_ticker": {
+   "RIO": {
+    "weight": 0.14643855761295188,
+    "volatility_daily_pct": 1.7174915838876819,
+    "marginal_daily_pct": 0.5092299749760824,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA": {
+    "weight": 0.1165342629607461,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2651236258067765,
+    "percent_of_total": 15.033068911141184,
+    "degraded_reason": null
+   },
+   "EOG": {
+    "weight": 0.16017016267798387,
+    "volatility_daily_pct": 1.9709317055497242,
+    "marginal_daily_pct": 0.4532468274556107,
+    "contribution_daily_pct": -0.0725,
+    "percent_of_total": -4.1164,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "weight": 0.22156672273732647,
+    "volatility_daily_pct": 3.7655733904797697,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "weight": 0.11637593234103678,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2647634125363866,
+    "percent_of_total": 15.01264405877278,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "weight": 0.23891436166995486,
+    "volatility_daily_pct": 3.6986666904707692,
+    "marginal_daily_pct": 2.2570632979169134,
+    "contribution_daily_pct": 0.5392448370705025,
+    "percent_of_total": 30.576319899781502,
+    "degraded_reason": null
+   }
+  },
+  "by_quote_ticker": {
+   "RIO": {
+    "tickers": [
+     "RIO"
+    ],
+    "lines": 1,
+    "weight": 0.14643855761295188,
+    "marginal_daily_pct": 0.5092299749760822,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "tickers": [
+     "AIXA",
+     "AIXA.DE"
+    ],
+    "lines": 2,
+    "weight": 0.23291019530178286,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.5298870383431631,
+    "percent_of_total": 30.045712969913964,
+    "degraded_reason": null
+   },
+   "EOG": {
+    "tickers": [
+     "EOG"
+    ],
+    "lines": 1,
+    "weight": 0.16017016267798387,
+    "marginal_daily_pct": 0.4532468274556106,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "tickers": [
+     "TMDX"
+    ],
+    "lines": 1,
+    "weight": 0.22156672273732647,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "tickers": [
+     "TTAN"
+    ],
+    "lines": 1,
+    "weight": 0.23891436166995486,
+    "marginal_daily_pct": 2.2570632979169134,
+    "contribution_daily_pct": 0.5392448370705025,
+    "percent_of_total": 30.576319899781502,
+    "degraded_reason": null
+   }
+  },
+  "recomposition": {
+   "sum_contribution_daily_pct": 1.763602810403472,
+   "served_volatility_daily_pct": 1.7636028104034716,
+   "gap_daily_pct": 4.440892098500626e-16,
+   "gap_relative": 2.5180795087782e-16,
+   "tolerance_relative": 1e-12,
+   "within_tolerance": true,
+   "sum_percent_of_total": 100,
+   "sum_percent_of_total_gap": 0
+  },
+  "conditioning": {
+   "lines": 6,
+   "rank": 5,
+   "full_rank": false,
+   "smallest_eigenvalue": 1.7317411782747918e-19,
+   "largest_eigenvalue": 0.0031339287611229436,
+   "degraded_reason": null
+  },
+  "degraded_reason": null
+ },
+ "contribution_no_shared_quote": {
+  "method": "euler",
+  "measured_on": "empirical_covariance",
+  "note": "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et les deux blocs ne se mélangent jamais. Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses séances INTERSECTÉES, jamais ceux de `positions[].volatility_annualized_pct`, qui portent l'historique propre à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points annualisés, et les mélanger fait manquer la recomposition de 1,439 %. C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la volatilité de ce bloc comme un CHAMP et non comme une promesse. La décomposition n'inverse aucune matrice : elle reste définie à rang incomplet, et `conditioning` donne ce rang à chaque appel. DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` découpe le risque par LIGNE, sur les mêmes clés que `weights` ; `by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par sous-jacent, en additionnant les lignes qui partagent le même symbole (`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux somment chacun à 100 % du même risque. Le second existe parce que le premier peut MASQUER une concentration sans la fausser : mesuré en production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent ensemble 32,89 % du risque de ce bloc, soit la première contribution du portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner deux colonnes identiques laisse la volatilité du bloc inchangée au bit près et la part du groupe à un dernier bit près. Le second axe ne corrige rien, il rend visible. Une contribution de 0,0 est une MESURE ; une absence porte sa raison dans son propre `degraded_reason`. Mesures : docs/phase0/portfolio-risk-contribution.md.",
+  "by_ticker": {
+   "RIO": {
+    "weight": 0.14643855761295188,
+    "volatility_daily_pct": 1.7174915838876819,
+    "marginal_daily_pct": 0.5092299749760824,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "AIXA": {
+    "weight": 0.1165342629607461,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2651236258067765,
+    "percent_of_total": 15.033068911141184,
+    "degraded_reason": null
+   },
+   "EOG": {
+    "weight": 0.16017016267798387,
+    "volatility_daily_pct": 1.9709317055497242,
+    "marginal_daily_pct": 0.4532468274556107,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "weight": 0.22156672273732647,
+    "volatility_daily_pct": 3.7655733904797697,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "weight": 0.11637593234103678,
+    "volatility_daily_pct": 3.9316911198784417,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2647634125363866,
+    "percent_of_total": 15.01264405877278,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "weight": 0.23891436166995486,
+    "volatility_daily_pct": 3.6986666904707692,
+    "marginal_daily_pct": 2.2570632979169134,
+    "contribution_daily_pct": 0.5392448370705025,
+    "percent_of_total": 30.576319899781502,
+    "degraded_reason": null
+   }
+  },
+  "by_quote_ticker": {
+   "RIO": {
+    "tickers": [
+     "RIO"
+    ],
+    "lines": 1,
+    "weight": 0.14643855761295188,
+    "marginal_daily_pct": 0.5092299749760822,
+    "contribution_daily_pct": 0.07457090302877707,
+    "percent_of_total": 4.228327523004852,
+    "degraded_reason": null
+   },
+   "EOG": {
+    "tickers": [
+     "EOG"
+    ],
+    "lines": 1,
+    "weight": 0.16017016267798387,
+    "marginal_daily_pct": 0.4532468274556106,
+    "contribution_daily_pct": 0.07259661808684524,
+    "percent_of_total": 4.1163814016738165,
+    "degraded_reason": null
+   },
+   "TMDX": {
+    "tickers": [
+     "TMDX"
+    ],
+    "lines": 1,
+    "weight": 0.22156672273732647,
+    "marginal_daily_pct": 2.470151686645776,
+    "contribution_daily_pct": 0.5473034138741839,
+    "percent_of_total": 31.033258205625874,
+    "degraded_reason": null
+   },
+   "TTAN": {
+    "tickers": [
+     "TTAN"
+    ],
+    "lines": 1,
+    "weight": 0.23891436166995486,
+    "marginal_daily_pct": 2.2570632979169134,
+    "contribution_daily_pct": 0.5392448370705025,
+    "percent_of_total": 30.576319899781502,
+    "degraded_reason": null
+   },
+   "AIXA": {
+    "tickers": [
+     "AIXA"
+    ],
+    "lines": 1,
+    "weight": 0.1165342629607461,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2651236258067765,
+    "percent_of_total": 15.033068911141184,
+    "degraded_reason": null
+   },
+   "AIXA.DE": {
+    "tickers": [
+     "AIXA.DE"
+    ],
+    "lines": 1,
+    "weight": 0.11637593234103678,
+    "marginal_daily_pct": 2.275070173105071,
+    "contribution_daily_pct": 0.2647634125363866,
+    "percent_of_total": 15.01264405877278,
+    "degraded_reason": null
+   }
+  },
+  "recomposition": {
+   "sum_contribution_daily_pct": 1.763602810403472,
+   "served_volatility_daily_pct": 1.7636028104034716,
+   "gap_daily_pct": 4.440892098500626e-16,
+   "gap_relative": 2.5180795087782e-16,
+   "tolerance_relative": 1e-12,
+   "within_tolerance": true,
+   "sum_percent_of_total": 100,
+   "sum_percent_of_total_gap": 0
+  },
+  "conditioning": {
+   "lines": 6,
+   "rank": 5,
+   "full_rank": false,
+   "smallest_eigenvalue": 1.7317411782747918e-19,
+   "largest_eigenvalue": 0.0031339287611229436,
+   "degraded_reason": null
+  },
+  "degraded_reason": null
+ }
+}

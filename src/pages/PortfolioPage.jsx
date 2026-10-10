@@ -10,6 +10,7 @@ import {
   LoadingSkeleton,
 } from '../components/ui';
 import RiskSection from '../components/portfolio/RiskSection';
+import StressHistoricalSection from '../components/portfolio/StressHistoricalSection';
 import PerformanceHeader from '../components/portfolio/PerformanceHeader';
 import PortfolioValueChart from '../components/portfolio/PortfolioValueChart';
 import PerformanceCard from '../components/portfolio/PerformanceCard';
@@ -514,6 +515,19 @@ function PortfolioContent({ data }) {
       {/* RISQUE — section autonome : son propre hook, ses propres états.
           Une panne de /risk ne peut pas emporter la page. */}
       <RiskSection />
+
+      {/* STRESS TESTS HISTORIQUES — juste après le risque, et c'est le même
+          sujet vu par l'autre bout : le risque mesure la dispersion des
+          rendements RÉCENTS, les épisodes montrent ce que l'exposition
+          d'aujourd'hui aurait subi dans trois marchés passés. Les deux partent
+          des MÊMES poids (le back le déclare : `weights.same_basis_as` vaut
+          `/portfolio/risk`), donc les lire à la suite n'oblige à changer
+          d'hypothèse nulle part.
+
+          Section AUTONOME, comme le risque au-dessus : son propre hook, ses
+          propres états, et c'est la route la plus chère de la page à froid
+          côté back. Une panne n'emporte pas le portefeuille. */}
+      <StressHistoricalSection />
 
       {/* TRANSACTIONS — la source de vérité, jamais affichée jusqu'ici.
           Placée APRÈS le risque et AVANT les clôturées : c'est de la donnée
