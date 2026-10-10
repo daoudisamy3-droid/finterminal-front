@@ -24,7 +24,7 @@
  * arrivera.
  */
 
-import { formatCurrency, formatNumber } from './format.js';
+import { formatCurrency, formatNumber, formatPercent } from './format.js';
 import {
   drawdownView,
   formatByKind,
@@ -36,6 +36,7 @@ import {
 import {
   PORTFOLIO_OWN_METRICS,
   PORTFOLIO_RELATIVE_METRICS,
+  moneyWeightedReasonLabel,
   performanceUnavailableLabel,
   riskPriceSeriesLabel,
   riskReasonLabel,
@@ -75,6 +76,109 @@ function ownBlockRows(block) {
   if (!block) return [];
   const [vol, ...ratios] = metricRows(block, PORTFOLIO_OWN_METRICS);
   return [vol, ...varMetricRows(block.var), ...ratios];
+}
+
+/**
+ * LE MIRR, À CÔTÉ DU XIRR — forme **v2** de `/portfolio/performance`.
+ *
+ * ## Les TROIS mesures ne se réconcilient pas, et l'écran ne les classe pas
+ *
+ * Le TWR pondère le TEMPS, le XIRR pondère l'ARGENT, le MIRR pondère l'argent
+ * **sous une hypothèse de réinvestissement EXPLICITE**. Ce ne sont pas trois
+ * versions d'un même chiffre, et il n'existe aucun ordre entre elles : « le
+ * MIRR est plus bas » n'est pas une sous-performance, c'est la conséquence
+ * arithmétique du taux qu'on a POSÉ.
+ *
+ * ## La conséquence arithmétique est SERVIE, pas déduite ici
+ *
+ * `mirr_vs_xirr_pp` est servi (−19,22 points mesurés le 2026-10-10), et le
+ * back sert aussi la phrase qui dit ce que cet écart mesure : la distance entre
+ * les taux DÉCLARÉS et le taux interne du portefeuille, et rien d'autre. Les
+ * deux sont rendus tels quels. Le front ne soustrait rien et ne compare rien :
+ * `mirrBelowXirr` est un booléen tiré de deux champs servis, et il ne sert qu'à
+ * choisir entre deux formulations factuelles — jamais à écrire un verdict.
+ *
+ * ## Les deux taux sont POSÉS, donc toujours affichés avec leur source
+ *
+ * Financement et réinvestissement valent tous deux l'€STR servi dans
+ * `risk_free` du même payload — zéro appel réseau de plus, et un âge qui se
+ * mesure (`age_days`) au lieu d'être oublié. `overridden` dit si l'appelant a
+ * imposé un taux : une hypothèse imposée n'est pas la même chose qu'une
+ * hypothèse par défaut, et les confondre masquerait qui a décidé.
+ */
+function mirrView(mw) {
+  const reason = mw.mirr_unavailable_reason ?? null;
+  const assumption = mw.mirr_rate_assumption ?? null;
+  const below =
+    !isMissing(mw.mirr) && !isMissing(mw.xirr) && reason === null
+      ? mw.mirr < mw.xirr
+      : null;
+  return {
+    text: reason ? '—' : formatByKind(mw.mirr, 'fraction'),
+    value: reason ? null : mw.mirr ?? null,
+    unavailable: reason,
+    unavailableLabel: moneyWeightedReasonLabel(reason),
+    windowDays: mw.mirr_window_days ?? null,
+    valuationDate: mw.mirr_valuation_date ?? null,
+    firstCashFlow: mw.mirr_first_cash_flow ?? null,
+    cashFlows: mw.mirr_cash_flows ?? null,
+    dayCount: mw.mirr_day_count ?? null,
+    annualized: mw.mirr_annualized ?? null,
+    horizonWarning: mw.mirr_horizon_warning === true,
+    horizonBelowDays: mw.mirr_horizon_warning_below_days ?? null,
+    // UN TAUX POSÉ N'A PAS DE SIGNE, et c'est ce qui le distingue d'un
+    // rendement. `formatByKind(x, 'fraction')` préfixe un `+` : il est fait
+    // pour le MIRR et le XIRR, qui sont des rendements et dont la direction se
+    // lit. Appliqué à l'hypothèse, il affichait « +2,09 % » là où la même
+    // valeur, servie comme moyenne de la fenêtre €STR dans
+    // `mirr_rate_assumption.mean_annual_pct` et rendue en `pct_unsigned`,
+    // s'affichait « 2,09 % » — DEUX écritures du MÊME nombre sur le MÊME
+    // écran, qui se lisent comme deux mesures. Même classe de défaut que le
+    // centime d'écart entre la grille de sensibilité et la carte qu'elle
+    // encadre. Les deux taux posés sont donc NON SIGNÉS, et les deux chiffres
+    // coïncident à l'écran parce qu'ils coïncident dans le payload.
+    financeRateText: isMissing(mw.mirr_finance_rate)
+      ? '—'
+      : formatPercent(mw.mirr_finance_rate, { withSign: false }),
+    financeRate: mw.mirr_finance_rate ?? null,
+    financeRateSource: mw.mirr_finance_rate_source ?? null,
+    financeRateOverridden: mw.mirr_finance_rate_overridden ?? null,
+    reinvestmentRateText: isMissing(mw.mirr_reinvestment_rate)
+      ? '—'
+      : formatPercent(mw.mirr_reinvestment_rate, { withSign: false }),
+    reinvestmentRate: mw.mirr_reinvestment_rate ?? null,
+    reinvestmentRateSource: mw.mirr_reinvestment_rate_source ?? null,
+    reinvestmentRateOverridden: mw.mirr_reinvestment_rate_overridden ?? null,
+    // Les deux taux posés valent-ils la MÊME chose ? Mesuré : oui aujourd'hui,
+    // les deux à l'€STR. Le jour où ils divergeraient, la phrase de l'écran
+    // doit en nommer deux et non un.
+    ratesAgree:
+      isMissing(mw.mirr_finance_rate) || isMissing(mw.mirr_reinvestment_rate)
+        ? null
+        : mw.mirr_finance_rate === mw.mirr_reinvestment_rate,
+    assumption: assumption
+      ? {
+          name: assumption.name ?? null,
+          author: assumption.author ?? null,
+          source: assumption.source ?? null,
+          series: assumption.series ?? null,
+          dayCount: assumption.day_count ?? null,
+          method: assumption.method ?? null,
+          referenceUrl: assumption.reference_url ?? null,
+          meanText: isMissing(assumption.mean_annual_pct)
+            ? '—'
+            : formatByKind(assumption.mean_annual_pct, 'pct_unsigned'),
+          firstDate: assumption.first_date ?? null,
+          lastDate: assumption.last_date ?? null,
+          ageDays: assumption.age_days ?? null,
+        }
+      : null,
+    formula: mw.mirr_formula ?? null,
+    // SERVI, jamais soustrait ici.
+    vsXirrText: formatByKind(mw.mirr_vs_xirr_pp, 'points'),
+    vsXirrNote: mw.mirr_vs_xirr_note ?? null,
+    mirrBelowXirr: below,
+  };
 }
 
 /**
@@ -131,11 +235,13 @@ export function portfolioPerformanceView(payload) {
           text: mw.xirr_unavailable_reason ? '—' : formatByKind(mw.xirr, 'fraction'),
           value: mw.xirr_unavailable_reason ? null : mw.xirr ?? null,
           unavailable: mw.xirr_unavailable_reason ?? null,
+          unavailableLabel: moneyWeightedReasonLabel(mw.xirr_unavailable_reason ?? null),
           valuationDate: mw.xirr_valuation_date ?? null,
           windowDays: mw.xirr_window_days ?? null,
           horizonWarning: mw.xirr_horizon_warning === true,
           note: mw.note ?? null,
           source: mw.source ?? null,
+          mirr: mirrView(mw),
         }
       : null,
     valueChange: vc

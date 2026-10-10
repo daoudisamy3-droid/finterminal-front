@@ -52,6 +52,60 @@ export function performanceUnavailableLabel(reason) {
   return PERFORMANCE_UNAVAILABLE_REASONS[reason] ?? null;
 }
 
+// Pourquoi un XIRR ou un MIRR est nul — le bloc `money_weighted`.
+//
+// TABLE À PART, et elle se lit AVANT `PERFORMANCE_UNAVAILABLE_REASONS` :
+// `no_valuation` et `fx_unknown` existent dans les DEUX tables.
+//
+// **MESURÉ : une seule des deux clés partagées diverge vraiment.**
+//
+//   `no_valuation`  DIVERGE. Au niveau du payload il dit que la courbe de
+//                   valeur est vide ; ici, que la valeur TERMINALE d'un calcul
+//                   de flux n'est pas connue. C'est pour celle-là que la table
+//                   séparée est nécessaire, et réécrire l'entrée partagée
+//                   changerait le texte de l'autre bloc.
+//   `fx_unknown`    est IDENTIQUE au caractère près. Cause et conséquence sont
+//                   les mêmes des deux côtés : un fixing manquant empêche de
+//                   reconstituer les flux en euros, que l'on calcule une
+//                   courbe ou un taux.
+//
+// La duplication de `fx_unknown` est donc ASSUMÉE et non accidentelle : ce qui
+// est voulu est l'INDÉPENDANCE des deux tables, pas la différence de tous
+// leurs textes. `check:mirr` épingle les deux faits, pour que personne ne
+// « factorise » en croyant supprimer un doublon.
+//
+// Les refus propres au MIRR sont DISJOINTS de ceux du XIRR, et c'est le back
+// qui le veut : « aucun achat » et « aucune rentrée » se corrigent des deux
+// côtés opposés du calcul. Le MIRR n'a en revanche AUCUN refus de convergence
+// — c'est une formule fermée, là où le XIRR cherche une racine par bissection.
+export const MONEY_WEIGHTED_REASONS = {
+  no_cash_flow: 'Aucun flux : il n’y a rien à actualiser.',
+  no_sign_change:
+    'Aucun changement de signe dans les flux : il n’existe pas de taux qui annule leur valeur actuelle. C’est le cas d’un portefeuille qui n’a fait qu’acheter et n’est pas encore valorisé.',
+  single_date:
+    'Tous les flux au même jour, ou valorisation antérieure au premier flux : la durée d’exposition est nulle, donc le taux annualisé n’existe pas. Ce n’est pas 0 %, c’est indéfini.',
+  did_not_converge: 'La recherche du taux n’a pas convergé dans les bornes admises.',
+  no_valuation:
+    'Aucune valeur terminale : sans la valeur du portefeuille à la date de valorisation, les flux ne se referment pas.',
+  fx_unknown:
+    'Taux de change inconnu sur au moins une transaction : les flux en euros ne peuvent pas être reconstitués.',
+  no_negative_cash_flow:
+    'Aucun flux sortant : sans achat, il n’y a rien à financer, donc aucun taux de financement à appliquer.',
+  no_positive_cash_flow:
+    'Aucun flux entrant : sans vente, sans dividende et sans valeur terminale, il n’y a rien à réinvestir.',
+  assumption_rate_unavailable:
+    'Le taux posé n’est pas servi : l’€STR n’a pas répondu sur la fenêtre, et aucun taux n’est inventé à sa place.',
+  non_positive_base:
+    'La base du quotient n’est pas positive : une puissance fractionnaire d’un rapport négatif n’est pas un réel, le refus est donc nommé plutôt que levé.',
+  money_weighted_unavailable:
+    'Le XIRR est indisponible, donc sa valeur terminale et sa date de valorisation le sont aussi : le MIRR ne les refabrique pas.',
+};
+
+export function moneyWeightedReasonLabel(reason) {
+  if (!reason) return null;
+  return MONEY_WEIGHTED_REASONS[reason] ?? null;
+}
+
 // Qui a choisi l'indice. Toujours affiché : un bêta ne se lit pas sans savoir
 // contre quoi il est mesuré, ni pourquoi celui-là.
 export const BENCHMARK_SELECTIONS = {

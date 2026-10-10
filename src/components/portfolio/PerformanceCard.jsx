@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../ui';
 import { usePortfolioPerformance } from '../../hooks/usePortfolioPerformance';
 import { horizonWarningText } from '../../utils/portfolioPerformance';
@@ -12,8 +12,13 @@ function Shell({ children, right }) {
       <div className="px-4 py-3 border-b border-border flex items-baseline justify-between gap-3 flex-wrap">
         <div>
           <h3 className="text-sm font-semibold text-text-primary">Performance</h3>
+          {/* TROIS mesures nommées dès le sous-titre, chacune par ce qu'elle
+              pèse — et le MIRR par l'hypothèse qui le distingue du XIRR. Les
+              lister sans dire ce qui les sépare les présenterait comme trois
+              versions d'un même chiffre. */}
           <p className="text-xxs text-text-tertiary">
-            Pondérée par le temps (TWR) et pondérée par l’argent (XIRR), en euros
+            Pondérée par le temps (TWR), pondérée par l’argent (XIRR), et pondérée par l’argent
+            sous hypothèse de réinvestissement déclarée (MIRR) — en euros
           </p>
         </div>
         {right}
@@ -36,6 +41,210 @@ function Tile({ label, sublabel, value, muted, children }) {
         {value}
       </div>
       {children}
+    </div>
+  );
+}
+
+/** Une ligne « intitulé → valeur » du détail de l'hypothèse. */
+function DetailLine({ label, children }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 py-1 border-b border-border last:border-b-0">
+      <span className="text-xxs text-text-tertiary">{label}</span>
+      <span className="text-xxs text-text-secondary text-right min-w-0">{children}</span>
+    </div>
+  );
+}
+
+/**
+ * LE MIRR — troisième mesure de `money_weighted`, forme **v2**.
+ *
+ * ## POURQUOI IL N'EST PAS UNE CINQUIÈME TUILE
+ *
+ * Les quatre tuiles du haut sont des chiffres qui se lisent seuls. Le MIRR ne
+ * se lit PAS seul : il vaut ce que vaut l'hypothèse de réinvestissement qu'on
+ * lui a posée, et cette hypothèse est servie avec son auteur, sa série, sa
+ * fenêtre et son âge. Une tuile de plus dans la rangée aurait mis le nombre à
+ * égalité de présentation avec le TWR et le XIRR — donc l'aurait proposé comme
+ * un quatrième score comparable, exactement la lecture que le back refuse dans
+ * sa propre note. Il a donc son bloc, et l'hypothèse y tient dans le même
+ * cadre que le nombre.
+ *
+ * ## CE QUI EST SERVI, ET CE QUE LE FRONT NE FAIT PAS
+ *
+ * `mirr_vs_xirr_pp` est SERVI (−19,22 pt mesuré le 2026-10-10) et la phrase qui
+ * dit ce que cet écart mesure l'est aussi : la distance entre les taux DÉCLARÉS
+ * et le taux interne du portefeuille, et rien d'autre. Les deux sont rendus
+ * tels quels. Le front ne soustrait rien, ne classe rien, et `mirrBelowXirr` ne
+ * choisit qu'entre deux formulations de SENS — « plus bas que » ou « plus haut
+ * que » — jamais entre deux jugements.
+ *
+ * ## LES DEUX TAUX SONT POSÉS, DONC TOUJOURS AVEC LEUR SOURCE
+ *
+ * Financement et réinvestissement valent tous deux l'€STR servi dans
+ * `risk_free` du même payload. `ratesAgree` est un TRI-ÉTAT : quand les deux
+ * taux coïncident la phrase en nomme UN, le jour où ils divergeraient elle en
+ * nommerait DEUX. Les confondre masquerait laquelle des deux hypothèses a
+ * bougé. `overridden` dit si l'appelant a imposé un taux : une hypothèse
+ * imposée n'est pas une hypothèse par défaut.
+ *
+ * Aucun seuil n'est écrit ici : l'horizon court se lit sur
+ * `horizonBelowDays`, SERVI (365), contre `windowDays`, SERVI (220).
+ */
+function MirrBlock({ mirr }) {
+  if (!mirr) return null;
+
+  const a = mirr.assumption;
+
+  return (
+    <div className="border border-border rounded-card bg-bg p-3 space-y-3">
+      <div className="flex flex-col lg:flex-row lg:items-start gap-4">
+        <div className="min-w-0 lg:w-56 shrink-0">
+          <div className="text-xxs uppercase tracking-wider text-text-tertiary">MIRR annualisé</div>
+          <div className="text-xxs text-text-tertiary">
+            pondéré par l’argent, sous hypothèse de réinvestissement déclarée
+          </div>
+          <div
+            className={`font-mono font-tabular text-xl font-semibold ${
+              mirr.unavailable || mirr.horizonWarning ? 'text-text-secondary' : 'text-text-primary'
+            }`}
+          >
+            {mirr.text}
+          </div>
+          {/* Une absence porte SA raison. Jamais un « 0,00 % ». */}
+          {mirr.unavailable && (
+            <p className="text-xxs text-text-secondary leading-relaxed mt-1">
+              {mirr.unavailableLabel ?? (
+                <span className="font-mono">{mirr.unavailable}</span>
+              )}
+            </p>
+          )}
+          {!mirr.unavailable && (
+            <div className="text-xxs text-text-tertiary leading-relaxed mt-1">
+              {mirr.cashFlows !== null && <>{formatNumber(mirr.cashFlows, 0)} flux · </>}
+              {mirr.windowDays !== null && <>{formatNumber(mirr.windowDays, 0)} jours</>}
+              {mirr.dayCount && <> · {mirr.dayCount}</>}
+              <br />
+              du {formatDateShort(mirr.firstCashFlow)} au {formatDateShort(mirr.valuationDate)}
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1 space-y-1">
+          {/* LES DEUX TAUX POSÉS. `ratesAgree` est un tri-état : une seule
+              phrase quand ils coïncident, deux lignes le jour où ils
+              divergeront. */}
+          {mirr.ratesAgree === true ? (
+            <DetailLine label="Taux de financement et de réinvestissement (identiques)">
+              <span className="font-mono font-tabular text-text-primary">
+                {mirr.financeRateText}
+              </span>
+              {mirr.financeRateSource && <> · {mirr.financeRateSource}</>}
+              {mirr.financeRateOverridden === true && <> · imposé par l’appelant</>}
+            </DetailLine>
+          ) : (
+            <>
+              <DetailLine label="Taux de financement">
+                <span className="font-mono font-tabular text-text-primary">
+                  {mirr.financeRateText}
+                </span>
+                {mirr.financeRateSource && <> · {mirr.financeRateSource}</>}
+                {mirr.financeRateOverridden === true && <> · imposé par l’appelant</>}
+              </DetailLine>
+              <DetailLine label="Taux de réinvestissement">
+                <span className="font-mono font-tabular text-text-primary">
+                  {mirr.reinvestmentRateText}
+                </span>
+                {mirr.reinvestmentRateSource && <> · {mirr.reinvestmentRateSource}</>}
+                {mirr.reinvestmentRateOverridden === true && <> · imposé par l’appelant</>}
+              </DetailLine>
+            </>
+          )}
+
+          {a && (
+            <>
+              <DetailLine label="Hypothèse posée">
+                {a.name ?? '—'}
+                {a.author ? ` — ${a.author}` : ''}
+                {a.source ? ` (${a.source}` : ''}
+                {a.source && a.series ? `, ${a.series}` : ''}
+                {a.source && a.dayCount ? `, ${a.dayCount}` : ''}
+                {a.source ? ')' : ''}
+              </DetailLine>
+              <DetailLine label="Moyenne de la fenêtre">
+                <span className="font-mono font-tabular text-text-primary">{a.meanText}</span>
+                {' du '}
+                {formatDateShort(a.firstDate)} au {formatDateShort(a.lastDate)}
+                {/* L'ÂGE est servi et toujours affiché : un taux posé lu hier
+                    n'est pas le même objet qu'un taux posé lu il y a un mois. */}
+                {a.ageDays !== null && <> · {formatNumber(a.ageDays, 0)} j d’âge</>}
+              </DetailLine>
+              {a.referenceUrl && (
+                <DetailLine label="Référence">
+                  <a
+                    href={a.referenceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-text-secondary hover:text-text-primary transition-colors"
+                  >
+                    Consulter la série
+                    <ExternalLink size={11} />
+                  </a>
+                </DetailLine>
+              )}
+            </>
+          )}
+
+          {/* L'ÉCART EST SERVI, jamais soustrait ici. */}
+          {!mirr.unavailable && (
+            <DetailLine label="Écart au XIRR, servi par le back">
+              <span className="font-mono font-tabular text-text-primary">{mirr.vsXirrText}</span>
+            </DetailLine>
+          )}
+        </div>
+      </div>
+
+      {/* L'HORIZON COURT, lu sur DEUX champs servis — aucun seuil en dur. */}
+      {mirr.horizonWarning && mirr.windowDays !== null && mirr.horizonBelowDays !== null && (
+        <div className="flex items-start gap-2 border border-border rounded-card bg-bg-hover px-3 py-2">
+          <AlertTriangle
+            size={14}
+            strokeWidth={1.5}
+            className="text-text-tertiary shrink-0 mt-0.5"
+          />
+          <p className="text-xxs text-text-secondary leading-relaxed">
+            Fenêtre de {formatNumber(mirr.windowDays, 0)} jours, sous le seuil de{' '}
+            {formatNumber(mirr.horizonBelowDays, 0)} jours servi avec l’avertissement : annualiser
+            une fenêtre plus courte qu’un an prolonge sur douze mois ce qui n’a été observé que sur
+            une partie de l’année.
+          </p>
+        </div>
+      )}
+
+      <div className="text-xxs text-text-tertiary leading-relaxed space-y-1">
+        {/* `mirrBelowXirr` ne choisit qu'un SENS, lu sur deux champs servis.
+            Le tri-état `null` (un des deux taux absent) ne rend rien. */}
+        {mirr.mirrBelowXirr === true && (
+          <p>
+            Le taux de réinvestissement déclaré est inférieur au taux interne que le XIRR résout, et
+            le MIRR ressort donc plus bas que lui : c’est la conséquence arithmétique de l’hypothèse
+            posée, lisible comme telle, et ce n’est pas une quatrième mesure.
+          </p>
+        )}
+        {mirr.mirrBelowXirr === false && (
+          <p>
+            Le taux de réinvestissement déclaré est supérieur au taux interne que le XIRR résout, et
+            le MIRR ressort donc plus haut que lui : c’est la conséquence arithmétique de
+            l’hypothèse posée, lisible comme telle, et ce n’est pas une quatrième mesure.
+          </p>
+        )}
+        {/* La phrase du back, rendue VERBATIM : c'est elle qui dit ce que
+            l'écart mesure, et la reformuler ferait diverger deux descriptions
+            du même compromis. */}
+        {mirr.vsXirrNote && <p>{mirr.vsXirrNote}</p>}
+        {/* U+2212 n'a pas de glyphe en `font-mono` : la formule servie par le
+            back n'utilise que des traits d'union ASCII. */}
+        {mirr.formula && <p className="font-mono">{mirr.formula}</p>}
+      </div>
     </div>
   );
 }
@@ -199,15 +408,27 @@ export default function PerformanceCard() {
         </div>
 
         <div className="text-xxs text-text-tertiary leading-relaxed space-y-1">
+          {/* CE QUE CHACUNE SUPPOSE, nommé mesure par mesure. Les trois ne se
+              réconcilient pas : le TWR pèse le TEMPS, le XIRR l'ARGENT, le
+              MIRR l'argent SOUS UNE HYPOTHÈSE. Il n'existe aucun ordre entre
+              elles, et cette phrase ne les range pas — elle dit ce que chacune
+              tient pour acquis. */}
           <p className="text-xs text-text-secondary">
             Le TWR neutralise les achats et les ventes : il mesure ce qu’ont fait les titres, séance après
             séance. Le XIRR pèse chaque euro par la durée où il est resté placé : il dépend aussi du moment
-            où l’argent est entré.
+            où l’argent est entré, et ne suppose rien de ce que deviennent les flux. Le MIRR pèse l’argent
+            lui aussi, mais il déclare ce qu’ils deviennent : un taux de financement et un taux de
+            réinvestissement POSÉS, nommés sous le chiffre. Les trois ne répondent pas à la même question
+            et ne se ramènent pas l’une à l’autre.
           </p>
           {/* Phrases du back, rendues telles quelles. */}
           {mw?.note && <p>{mw.note}</p>}
           {vc?.note && <p>{vc.note}</p>}
         </div>
+
+        {/* LE MIRR, APRÈS la phrase qui dit ce que chaque mesure suppose, et
+            non dans la rangée de tuiles : son hypothèse voyage avec lui. */}
+        <MirrBlock mirr={mw?.mirr} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="space-y-1">

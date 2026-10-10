@@ -11,9 +11,11 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-three `npm run check:*` scripts** (**3 424 assertions**, counted 2026-10-04 by running all twenty-three and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-six `npm run check:*` scripts** (**4 096 assertions**, counted 2026-10-10 by running all twenty-six and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
-**Read the EXIT CODE, never grep for a success phrase.** The twenty-three scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
+**BOTH SIGNALS ARE NECESSARY, and the exit code is the only reliable one.** Measured 2026-10-05: **all the `check:*` scripts returned 0 on a syntactically INVALID JS file** that only `npm run build` refused. The scripts import pure modules; they do not parse the JSX. Run both, and read `echo $?` for each. Beware also that a pipe (`| tail`) overwrites npm's exit code — use `${PIPESTATUS[0]}` or redirect to a file.
+
+**Read the EXIT CODE, never grep for a success phrase.** The scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
 Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http://localhost:8000`. `VITE_WM_URL` optionally overrides the WorldMonitor iframe host.
 
@@ -1042,6 +1044,175 @@ payload still comes out of the real route.
   `w-full sm:w-28`, and there is **no `grid-cols-12`** — 330 px of gutters for
   255 px of content already cost this repo a 69 px overflow. Checks grep for the
   grid, for unconditioned large gaps, and for pixel widths over 400.
+
+### Risk contribution, historical stress, MIRR — three blocks whose subject is what a single number hides
+
+Backed by back `/portfolio/risk` **v7** (`risk_contribution`),
+`/portfolio/stress/historical` **v1**, and `/portfolio/performance` **v2**
+(`money_weighted.mirr`). Pure logic in `utils/riskContribution.js`,
+`utils/portfolioStress.js` and `mirrView` in `utils/portfolioPerformance.js`;
+label tables in `portfolio/riskContributionLabels.js`,
+`portfolio/stressLabels.js` and `MONEY_WEIGHTED_REASONS` of
+`risk/labels.js`; verified by `npm run check:risk-contribution` (**219
+assertions**), `check:stress-historical` (**251**) and `check:mirr` (**202**).
+
+**The three fixtures' main entries are the production responses byte for
+byte**, verified 2026-10-10 against the live routes — identical field by field,
+the only difference being `computed_at` on `/performance`. The sixteen other
+entries are blocks derived from them, one per named contract path.
+
+- **TWO AXES, each worth 100 % of the SAME risk, never added to each other.**
+  `by_ticker` cuts the risk by LINE, `by_quote_ticker` by quotation SYMBOL.
+  Only ONE is rendered at a time, behind a selector, and there is **no total
+  row**: two columns side by side would be addable at a glance, which is
+  exactly the falsehood the block exists to prevent. `AIXA` and `AIXA.DE` are
+  the same underlying — two lines of **11,65 %** and **11,64 %** of WEIGHT
+  carrying **15,03 %** and **15,01 %** of the risk. A reader sorting by weight
+  never sees it, so the lines of one symbol are rendered **contiguous** and a
+  banner names the group.
+- **THE MEASUREMENT CURRENCY MOVES THE FIGURE, AND ITS RANK.** The displayed
+  block is `portfolio_eur` (account currency), as all of `RiskSection` since
+  v5. Measured on the two served blocks: the shared group is **30,05 %** in
+  euro and **31,79 %** in dollar — and it is the **FIRST** contribution in
+  dollar but only the **THIRD** in euro (behind TMDX 31,03 % and TTAN
+  30,58 %). So the screen never writes "the first contribution": it would be
+  true in one block and false in the other, on one payload. `comparison`
+  serves the other block's share beside it so the gap reads instead of being
+  guessed. Same split on the smallest eigenvalue — **negative** (−5,38e-20) in
+  the base block, **positive** (+1,73e-19) in the account one — which is the
+  best possible reason to clamp neither sign.
+- **The share bar is drawn only under THREE served conditions**:
+  `recomposition.within_tolerance`, no line carrying a `degraded_reason`, and
+  no negative share. `flexGrow` always fills its container, so a missing line
+  would stretch the survivors to 100 % of an amputated total; and a negative
+  `flexGrow` is **ignored by the browser**, hence silent. An Euler
+  decomposition is **not** bounded by zero. Outside those conditions the screen
+  draws nothing and the table carries the named absences — front #67's guard
+  applied to a quantity **verified** bounded rather than assumed so.
+- **`conditioning` carries the RANK, not an inverse** (5 of 6 lines, the matrix
+  is singular). Measured back-side: `np.linalg.inv` raises on one machine and
+  not another facing the same degeneracy. The screen says what the rank
+  measures, and `lines` is the count of lines **entered into the matrix**, not
+  of portfolio lines.
+- **⚠ The back's served `note` carries HARDCODED figures that have gone
+  false.** It reads « deux lignes pesant 11,95 % et 11,93 % portent ensemble
+  32,89 % », where the same payload serves **11,65 % / 11,64 %** and **31,79 %
+  (base) / 30,05 % (account)**. No currency gives 32,89 %. It is a frozen
+  earlier reading — the fourth hardcoded sentence of this project to go false,
+  and **the first one on the BACK side**. The front renders it verbatim anyway
+  (repo rule), and `check:risk-contribution` pins the contradiction so the
+  assertions break the day the back refreshes it.
+- **Historical stress is a HYPOTHETICAL EXPOSURE, and « performance » is
+  banned.** Today's weights applied to a past episode's returns, on a history
+  where this portfolio did not exist. Counterfactual by construction. A back
+  test forbids the word server-side; `check:stress-historical` measures that in
+  the **served** front code (comments stripped, literals kept) the word appears
+  **ZERO** times — not "zero except": the real-history route path arrives
+  through the payload, never typed in the front.
+- **Coverage is impossible to bypass**: 2008 **4 lines / 6, 53,95 %** of the
+  weight; 2020 and 2022 **5 / 6, 76,11 %**; `is_complete_portfolio: false`
+  everywhere. The full-width bar sits **before** the table, the uncovered part
+  **hatched from `currentColor`**, widths from `flexGrow` on the **served**
+  weights (front #70's rule) — never a front-computed percentage. **The 4
+  covered lines of 2008 carry only 3 DISTINCT UNDERLYINGS**: counting lines, a
+  reader believes they hold four bets where they hold three. A second bar puts
+  one segment per covered line with the shared symbol's lines **contiguous**,
+  so its share of the covered part reads geometrically — a deliberate refusal
+  to write « 43,17 % of the covered part », a number that is **not served** and
+  that the front does not divide to obtain.
+- **Weights are never renormalised** (`weights_renormalized: false`), and the
+  display does not renormalise either: they sum to `weight_covered`, never to
+  1. **The two labelled impacts always travel together** — on the whole
+  portfolio (mechanically UNDERSTATED, and the payload says so in its own
+  sentence) and the same brought back to the covered part. Serving one without
+  the other would mislead in one direction or the other.
+- **⚠ A line return's SIGN changes with the measurement currency.** Measured on
+  2022: RIO is **−7,44 % native** but **+8,28 % in euro**. So the two
+  commodity lines are **not** in opposite directions in the currency the holder
+  bears — both rise (EOG +67,48 %, TMDX +138,81 % in euro against +43,16 % and
+  +104,13 % native). The account view is therefore displayed FIRST, the native
+  one beside it only when the line does not already quote in the account
+  currency, and the screen writes no sentence about "opposite directions".
+- **Three reasons are PARAMETERISED BY A DATE**
+  (`no_price_history_before_…`, `no_session_on_or_before_…`,
+  `no_fx_fixing_on_…`), so they cannot be table keys; `stressReasonLabel`
+  recognises the three FORMS first, then the four fixed ones, then returns
+  `null`. They do not say the same thing — depth, calendar, FX — and conflating
+  them would send someone hunting the fault in the wrong place.
+- **A cross-source invariant is now pinned**: `coverageView` reads its counters
+  from `coverage` and its bar segments from `lines.filter(covered)`. If the two
+  diverged, the bar would show one fewer segment than the counter beside it —
+  two served figures contradicting each other on screen with neither being
+  wrong. Checked on the three real episodes. The derived `episode_no_session`
+  entry **is** internally inconsistent (announces 5 covered for 4 covered
+  lines); that is named as a known limitation rather than masked, and that
+  entry is only asked for what it exercises — the dated calendar label.
+- **The MIRR is not a fifth tile, and that is the decision.** It does not read
+  alone: it is worth what its declared reinvestment assumption is worth. A tile
+  in the row would have given it the same presentation standing as the TWR and
+  the XIRR, i.e. offered it as a fourth comparable score — the reading the back
+  refuses in its own note. It gets its own block, with the assumption in the
+  same frame as the number: both posed rates with their source and
+  `overridden` flag, then €STR's author, series, day count, window mean and
+  **age**.
+- **THE THREE MEASURES DO NOT RECONCILE AND ARE NOT RANKED.** TWR weights
+  TIME, XIRR weights MONEY, MIRR weights money **under an EXPLICIT
+  assumption**. Measured: MIRR **13,05 %**, XIRR **32,26 %**, served gap
+  **−19,22 pt**. The front subtracts nothing (a grep forbids
+  `mirr - xirr`), and `mirrBelowXirr` picks only between two statements of
+  DIRECTION — never between two judgements. « sous-performance » and
+  « décevant » are in the forbidden list.
+- **A POSED RATE HAS NO SIGN — defect found and fixed in this lot.**
+  `formatByKind(x, 'fraction')` prefixes a `+`, which is right for a RETURN.
+  Applied to the assumption it printed « +2,09 % » while the *same* value,
+  served as the €STR window mean and rendered `pct_unsigned`, printed
+  « 2,09 % » — **two spellings of one number on one screen**, which read as two
+  measurements. Same defect class as the one-cent gap between the sensitivity
+  grid and the card framing it. Both posed rates are now unsigned.
+- **`ratesAgree` is a TRI-STATE and the screen depends on it**: one sentence
+  naming ONE rate when they coincide (they both equal €STR today), TWO lines
+  the day they diverge, and `null` — never `false` — when a rate is absent,
+  which would print two rows of dashes.
+- **No threshold is written in the front.** The short-horizon notice reads
+  `mirr_horizon_warning_below_days` (**365**, served) against
+  `mirr_window_days` (**220**, served). Every figure on the three screens comes
+  from the payload at runtime, and the three checks grep for each of them as a
+  literal.
+- **⚠ MEASURED, CONTRARY TO THE BRIEF: the space before « % » in this repo is
+  an ORDINARY space (U+0020), not a non-breaking one.** `formatPercent` in
+  `format.js` writes `` `${sign}${formatNumber(v, decimals)} %` `` and has done
+  since long before this lot, so **every** percentage in the app is in that
+  case. Posing a non-breaking space here would have created a SECOND
+  typographic convention in a repo with a single formatting site, and made this
+  block diverge from its neighbours on the same card. The fact is pinned, not
+  corrected: if the convention must change, it changes in `format.js` and
+  `check:mirr` fails to say so.
+- **`fx_unknown` is IDENTICAL in the two reason tables, and only
+  `no_valuation` diverges.** `MONEY_WEIGHTED_REASONS` must stay independent of
+  `PERFORMANCE_UNAVAILABLE_REASONS` — `no_valuation` means "the value curve is
+  empty" at payload level and "the terminal value of a cash-flow calculation is
+  unknown" here — but what is wanted is the two tables' **independence**, not
+  the difference of all their texts. Both facts are pinned so nobody
+  "factorises" the duplicate away.
+- **« acheter » is allowed in exactly one measured place** and nowhere else:
+  `no_sign_change` describes « un portefeuille qui n'a fait qu'acheter et n'est
+  pas encore valorisé ». Same exception shape as `check:screener-global`'s
+  « recommande », which is permitted only inside its own negation — and the
+  exception itself is checked, so a plain « acheter » anywhere else still
+  fails. **« insuffisant » is deliberately NOT in the lists**: it qualifies
+  DATA DEPTH (`insufficient_history`), never the portfolio.
+- **The three checks carry a control OF the control.** An `é` inside an
+  `[eé]` class matches nothing under Git Bash (multibyte) and three scripts of
+  this repo once counted 0 in silence. Each judgement-word grep therefore
+  carries a positive accented witness, a negative one, and an assertion that
+  the list does contain accented words — so a vacuous `[]` cannot be read as a
+  pass.
+- **Zero network call added for the risk block**: the decomposition lives in
+  the same payload as the volatility it cuts, and the card is mounted directly
+  under the banner serving that total. Stress gets its own hook (`staleTime`
+  1 h): it is the **most expensive route on the page cold** — a `period="max"`
+  series per line plus the 24 811-session reference — so it is only called when
+  its section is mounted, and an outage cannot take the page down.
 
 ## Git
 

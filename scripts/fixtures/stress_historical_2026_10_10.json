@@ -1,0 +1,1916 @@
+{
+ "stress": {
+  "as_of": "2026-10-09",
+  "computed_at": "2026-10-10T17:10:54Z",
+  "shape_version": "v1",
+  "measure": {
+   "kind": "hypothetical_exposure",
+   "label": "exposition hypothétique : les poids de la clôture `as_of` appliqués aux rendements de l'épisode, sur une histoire où ce portefeuille n'existait pas. Contrefactuelle par construction. Ce n'est PAS un rendement réellement obtenu, et l'histoire réelle du portefeuille est mesurée ailleurs, par le `twr` de `/portfolio/performance` — deux mesures, deux questions, jamais réconciliées.",
+   "weights_priced_at": "as_of_close",
+   "weights_renormalized": false,
+   "real_history_served_by": "/api/v1/portfolio/performance (twr)",
+   "reconciliation": "aucune : deux mesures, deux questions"
+  },
+  "base_currency": "USD",
+  "account_currency": "EUR",
+  "fx": {
+   "source": "ECB",
+   "series": "EXR.D.USD.EUR.SP00.A",
+   "pair": "EUR/USD",
+   "rule": "conversion sur les PRIX avant le rendement",
+   "gap_rule": "aucune interpolation, aucun report : séance refusée",
+   "series_starts": "1999-01-04",
+   "fixing": "concertation 14:15 CET, publication ~16:00 CET"
+  },
+  "price_series": {
+   "lines": "close_total_return",
+   "lines_rule": "rebuilt_from_close_and_dividends",
+   "reference": "close_price_only",
+   "note": "les rendements de ligne sont des rendements TOTAUX reconstruits depuis `Close` et `Dividends` ; le drawdown de référence est un drawdown de PRIX, un indice ne servant aucun détachement. Les deux ne se comparent pas terme à terme."
+  },
+  "weights": {
+   "priced_at": "as_of_close",
+   "basis": "quantite_x_cloture_cotee_de_la_derniere_seance_de_la_ligne",
+   "same_basis_as": "/api/v1/portfolio/risk",
+   "renormalized": false,
+   "per_line_sessions": {
+    "RIO": "2026-10-09",
+    "AIXA": "2026-10-09",
+    "EOG": "2026-10-09",
+    "TMDX": "2026-10-09",
+    "AIXA.DE": "2026-10-09",
+    "TTAN": "2026-10-09"
+   },
+   "caveat": "deux lignes de deux places ne sont pas forcément pricées à la même séance, et une séance de retard sur une seule ligne déplace TOUS les poids. La séance de chaque ligne est servie pour que l'écart se lise au lieu d'être déduit."
+  },
+  "note": "Exposition hypothétique, jamais un rendement obtenu. Épisodes datés sur les clôtures quotidiennes de `^GSPC` (24 811 séances depuis 1927-12-30) : pic 2007-10-09 → creux 2009-03-09, drawdown de référence −56,775 % ; pic 2020-02-19 → creux 2020-03-23, −33,925 % ; pic 2022-01-03 → creux 2022-10-12, −25,425 %. Le choix de la série ne déplace aucune de ces six dates : `^SP500TR` rend les mêmes 3 fois sur 3, avec des drawdowns de −55,250 %, −33,790 % et −24,492 % — c'est l'amplitude qui change, pas la datation. Rendements de ligne en rendement TOTAL reconstruit depuis `Close` et `Dividends` : l'écart au prix seul vaut jusqu'à 9,46 points (RIO, 2022). Change au fixing ECB `EXR.D.USD.EUR.SP00.A`, dont la série commence le 1999-01-04 (1,1789) : un épisode antérieur sortirait en refus nommé, jamais en chiffre non converti. Mesures : `docs/phase0/portfolio-historical-stress.md`.",
+  "measurement_doc": "docs/phase0/portfolio-historical-stress.md",
+  "episodes": [
+   {
+    "key": "crisis_2008",
+    "label": "Crise financière de 2008",
+    "search_window": {
+     "start": "2007-07-01",
+     "end": "2009-06-30",
+     "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+    },
+    "reference": {
+     "series": "^GSPC",
+     "name": "S&P 500",
+     "price_series": "close_price_only",
+     "sessions_in_window": 504,
+     "peak_date": "2007-10-09",
+     "peak_close": 1565.1500244140625,
+     "trough_date": "2009-03-09",
+     "trough_close": 676.530029296875,
+     "drawdown_pct": -56.77538774277282,
+     "peak_on_window_edge": false,
+     "reason": null
+    },
+    "coverage": {
+     "lines_covered": 4,
+     "lines_total": 6,
+     "lines_uncovered": [
+      {
+       "ticker": "TMDX",
+       "weight": 0.22156672273732644,
+       "reason": "no_price_history_before_2007-10-09"
+      },
+      {
+       "ticker": "TTAN",
+       "weight": 0.2389143616699549,
+       "reason": "no_price_history_before_2007-10-09"
+      }
+     ],
+     "weight_covered": 0.5395189155927187,
+     "weight_uncovered": 0.4604810844072813,
+     "weight_covered_eur": 0.5395189155927186,
+     "weight_uncovered_eur": 0.4604810844072814,
+     "is_complete_portfolio": false,
+     "distinct_underlyings_covered": 3,
+     "distinct_underlyings_total": 5,
+     "duplicated_underlyings": [
+      {
+       "quote_ticker": "AIXA.DE",
+       "tickers": [
+        "AIXA",
+        "AIXA.DE"
+       ],
+       "weight": 0.23291019530178292,
+       "covered": true
+      }
+     ],
+     "weights_renormalized": false
+    },
+    "lines": [
+     {
+      "ticker": "RIO",
+      "quote_ticker": "RIO",
+      "currency": "USD",
+      "quantity": 0.54168507,
+      "weight": 0.1464385576129519,
+      "weight_eur": 0.14643855761295188,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1990-06-28",
+      "sessions": 9137,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2007-10-09",
+      "trough_session": "2009-03-09",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -71.2339968168877,
+       "usd": -71.2339968168877,
+       "eur": -67.86403607788718
+      },
+      "fx": {
+       "peak": 1.4037,
+       "trough": 1.2565,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "AIXA",
+      "quote_ticker": "AIXA.DE",
+      "currency": "EUR",
+      "quantity": 1.00136051,
+      "weight": 0.11653426296074611,
+      "weight_eur": 0.1165342629607461,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1997-11-11",
+      "sessions": 7401,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2007-10-09",
+      "trough_session": "2009-03-09",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -56.6109088373229,
+       "usd": -61.16093677715768,
+       "eur": -56.6109088373229
+      },
+      "fx": {
+       "peak": 1.4037,
+       "trough": 1.2565,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "EOG",
+      "quote_ticker": "EOG",
+      "currency": "USD",
+      "quantity": 0.37901706,
+      "weight": 0.1601701626779839,
+      "weight_eur": 0.16017016267798387,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1989-10-04",
+      "sessions": 9322,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2007-10-09",
+      "trough_session": "2009-03-09",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -35.05940598384991,
+       "usd": -35.05940598384991,
+       "eur": -27.45156241904506
+      },
+      "fx": {
+       "peak": 1.4037,
+       "trough": 1.2565,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "TMDX",
+      "quote_ticker": "TMDX",
+      "currency": "USD",
+      "quantity": 0.9975679,
+      "weight": 0.22156672273732644,
+      "weight_eur": 0.22156672273732647,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "2019-05-02",
+      "sessions": 1871,
+      "covered": false,
+      "reason": "no_price_history_before_2007-10-09",
+      "peak_session": null,
+      "trough_session": null,
+      "sessions_aligned": null,
+      "return_pct": {
+       "native": null,
+       "usd": null,
+       "eur": null
+      },
+      "fx": {
+       "peak": null,
+       "trough": null,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "AIXA.DE",
+      "quote_ticker": "AIXA.DE",
+      "currency": "EUR",
+      "quantity": 1,
+      "weight": 0.11637593234103681,
+      "weight_eur": 0.11637593234103678,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1997-11-11",
+      "sessions": 7401,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2007-10-09",
+      "trough_session": "2009-03-09",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -56.6109088373229,
+       "usd": -61.16093677715768,
+       "eur": -56.6109088373229
+      },
+      "fx": {
+       "peak": 1.4037,
+       "trough": 1.2565,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "TTAN",
+      "quote_ticker": "TTAN",
+      "currency": "USD",
+      "quantity": 1.15391443,
+      "weight": 0.2389143616699549,
+      "weight_eur": 0.23891436166995486,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "2024-12-12",
+      "sessions": 457,
+      "covered": false,
+      "reason": "no_price_history_before_2007-10-09",
+      "peak_session": null,
+      "trough_session": null,
+      "sessions_aligned": null,
+      "return_pct": {
+       "native": null,
+       "usd": null,
+       "eur": null
+      },
+      "fx": {
+       "peak": null,
+       "trough": null,
+       "reason": null
+      }
+     }
+    ],
+    "portfolio": {
+     "currency": "USD",
+     "price_series": "close_total_return",
+     "total_return_rule": "rebuilt_from_close_and_dividends",
+     "impact_pct": {
+      "value": -30.291880236305158,
+      "label": "sur le portefeuille entier, part non couverte comprise",
+      "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+      "weights_sum": 0.5395189155927187,
+      "weights_renormalized": false,
+      "is_understated_by_construction": true,
+      "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+      "reason": null
+     },
+     "impact_on_covered_part_pct": {
+      "value": -56.146094902022696,
+      "label": "sur la part couverte seulement",
+      "basis": "impact_pct_divise_par_weight_covered",
+      "covered_weight": 0.5395189155927187,
+      "is_understated_by_construction": false,
+      "reason": null
+     },
+     "lines_without_return": []
+    },
+    "portfolio_eur": {
+     "currency": "EUR",
+     "price_series": "close_total_return",
+     "total_return_rule": "rebuilt_from_close_and_dividends",
+     "impact_pct": {
+      "value": -27.520090608974705,
+      "label": "sur le portefeuille entier, part non couverte comprise",
+      "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+      "weights_sum": 0.5395189155927186,
+      "weights_renormalized": false,
+      "is_understated_by_construction": true,
+      "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+      "reason": null
+     },
+     "impact_on_covered_part_pct": {
+      "value": -51.008574145618184,
+      "label": "sur la part couverte seulement",
+      "basis": "impact_pct_divise_par_weight_covered",
+      "covered_weight": 0.5395189155927186,
+      "is_understated_by_construction": false,
+      "reason": null
+     },
+     "lines_without_return": []
+    }
+   },
+   {
+    "key": "covid_2020",
+    "label": "Choc de mars 2020",
+    "search_window": {
+     "start": "2020-01-01",
+     "end": "2020-06-30",
+     "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+    },
+    "reference": {
+     "series": "^GSPC",
+     "name": "S&P 500",
+     "price_series": "close_price_only",
+     "sessions_in_window": 125,
+     "peak_date": "2020-02-19",
+     "peak_close": 3386.14990234375,
+     "trough_date": "2020-03-23",
+     "trough_close": 2237.39990234375,
+     "drawdown_pct": -33.92496000265327,
+     "peak_on_window_edge": false,
+     "reason": null
+    },
+    "coverage": {
+     "lines_covered": 5,
+     "lines_total": 6,
+     "lines_uncovered": [
+      {
+       "ticker": "TTAN",
+       "weight": 0.2389143616699549,
+       "reason": "no_price_history_before_2020-02-19"
+      }
+     ],
+     "weight_covered": 0.7610856383300452,
+     "weight_uncovered": 0.23891436166995483,
+     "weight_covered_eur": 0.7610856383300451,
+     "weight_uncovered_eur": 0.23891436166995494,
+     "is_complete_portfolio": false,
+     "distinct_underlyings_covered": 4,
+     "distinct_underlyings_total": 5,
+     "duplicated_underlyings": [
+      {
+       "quote_ticker": "AIXA.DE",
+       "tickers": [
+        "AIXA",
+        "AIXA.DE"
+       ],
+       "weight": 0.23291019530178292,
+       "covered": true
+      }
+     ],
+     "weights_renormalized": false
+    },
+    "lines": [
+     {
+      "ticker": "RIO",
+      "quote_ticker": "RIO",
+      "currency": "USD",
+      "quantity": 0.54168507,
+      "weight": 0.1464385576129519,
+      "weight_eur": 0.14643855761295188,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1990-06-28",
+      "sessions": 9137,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2020-02-19",
+      "trough_session": "2020-03-23",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -29.680664492216668,
+       "usd": -29.680664492216668,
+       "eur": -29.56980214373922
+      },
+      "fx": {
+       "peak": 1.08,
+       "trough": 1.0783,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "AIXA",
+      "quote_ticker": "AIXA.DE",
+      "currency": "EUR",
+      "quantity": 1.00136051,
+      "weight": 0.11653426296074611,
+      "weight_eur": 0.1165342629607461,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1997-11-11",
+      "sessions": 7401,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2020-02-19",
+      "trough_session": "2020-03-23",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -37.21972879383203,
+       "usd": -37.31854959110099,
+       "eur": -37.21972879383203
+      },
+      "fx": {
+       "peak": 1.08,
+       "trough": 1.0783,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "EOG",
+      "quote_ticker": "EOG",
+      "currency": "USD",
+      "quantity": 0.37901706,
+      "weight": 0.1601701626779839,
+      "weight_eur": 0.16017016267798387,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1989-10-04",
+      "sessions": 9322,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2020-02-19",
+      "trough_session": "2020-03-23",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -55.30538113209633,
+       "usd": -55.30538113209633,
+       "eur": -55.234917576429595
+      },
+      "fx": {
+       "peak": 1.08,
+       "trough": 1.0783,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "TMDX",
+      "quote_ticker": "TMDX",
+      "currency": "USD",
+      "quantity": 0.9975679,
+      "weight": 0.22156672273732644,
+      "weight_eur": 0.22156672273732647,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "2019-05-02",
+      "sessions": 1871,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2020-02-19",
+      "trough_session": "2020-03-23",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -31.58943821121677,
+       "usd": -31.58943821121677,
+       "eur": -31.481585150806
+      },
+      "fx": {
+       "peak": 1.08,
+       "trough": 1.0783,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "AIXA.DE",
+      "quote_ticker": "AIXA.DE",
+      "currency": "EUR",
+      "quantity": 1,
+      "weight": 0.11637593234103681,
+      "weight_eur": 0.11637593234103678,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1997-11-11",
+      "sessions": 7401,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2020-02-19",
+      "trough_session": "2020-03-23",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -37.21972879383203,
+       "usd": -37.31854959110099,
+       "eur": -37.21972879383203
+      },
+      "fx": {
+       "peak": 1.08,
+       "trough": 1.0783,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "TTAN",
+      "quote_ticker": "TTAN",
+      "currency": "USD",
+      "quantity": 1.15391443,
+      "weight": 0.2389143616699549,
+      "weight_eur": 0.23891436166995486,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "2024-12-12",
+      "sessions": 457,
+      "covered": false,
+      "reason": "no_price_history_before_2020-02-19",
+      "peak_session": null,
+      "trough_session": null,
+      "sessions_aligned": null,
+      "return_pct": {
+       "native": null,
+       "usd": null,
+       "eur": null
+      },
+      "fx": {
+       "peak": null,
+       "trough": null,
+       "reason": null
+      }
+     }
+    ],
+    "portfolio": {
+     "currency": "USD",
+     "price_series": "close_total_return",
+     "total_return_rule": "rebuilt_from_close_and_dividends",
+     "impact_pct": {
+      "value": -28.89570456134511,
+      "label": "sur le portefeuille entier, part non couverte comprise",
+      "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+      "weights_sum": 0.7610856383300452,
+      "weights_renormalized": false,
+      "is_understated_by_construction": true,
+      "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+      "reason": null
+     },
+     "impact_on_covered_part_pct": {
+      "value": -37.96642993388672,
+      "label": "sur la part couverte seulement",
+      "basis": "impact_pct_divise_par_weight_covered",
+      "covered_weight": 0.7610856383300452,
+      "is_understated_by_construction": false,
+      "reason": null
+     },
+     "lines_without_return": []
+    },
+    "portfolio_eur": {
+     "currency": "EUR",
+     "price_series": "close_total_return",
+     "total_return_rule": "rebuilt_from_close_and_dividends",
+     "impact_pct": {
+      "value": -28.82127085944228,
+      "label": "sur le portefeuille entier, part non couverte comprise",
+      "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+      "weights_sum": 0.7610856383300451,
+      "weights_renormalized": false,
+      "is_understated_by_construction": true,
+      "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+      "reason": null
+     },
+     "impact_on_covered_part_pct": {
+      "value": -37.8686305560583,
+      "label": "sur la part couverte seulement",
+      "basis": "impact_pct_divise_par_weight_covered",
+      "covered_weight": 0.7610856383300451,
+      "is_understated_by_construction": false,
+      "reason": null
+     },
+     "lines_without_return": []
+    }
+   },
+   {
+    "key": "tightening_2022",
+    "label": "Resserrement monétaire de 2022",
+    "search_window": {
+     "start": "2022-01-01",
+     "end": "2022-12-31",
+     "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+    },
+    "reference": {
+     "series": "^GSPC",
+     "name": "S&P 500",
+     "price_series": "close_price_only",
+     "sessions_in_window": 251,
+     "peak_date": "2022-01-03",
+     "peak_close": 4796.56005859375,
+     "trough_date": "2022-10-12",
+     "trough_close": 3577.030029296875,
+     "drawdown_pct": -25.42509661923039,
+     "peak_on_window_edge": true,
+     "reason": null
+    },
+    "coverage": {
+     "lines_covered": 5,
+     "lines_total": 6,
+     "lines_uncovered": [
+      {
+       "ticker": "TTAN",
+       "weight": 0.2389143616699549,
+       "reason": "no_price_history_before_2022-01-03"
+      }
+     ],
+     "weight_covered": 0.7610856383300452,
+     "weight_uncovered": 0.23891436166995483,
+     "weight_covered_eur": 0.7610856383300451,
+     "weight_uncovered_eur": 0.23891436166995494,
+     "is_complete_portfolio": false,
+     "distinct_underlyings_covered": 4,
+     "distinct_underlyings_total": 5,
+     "duplicated_underlyings": [
+      {
+       "quote_ticker": "AIXA.DE",
+       "tickers": [
+        "AIXA",
+        "AIXA.DE"
+       ],
+       "weight": 0.23291019530178292,
+       "covered": true
+      }
+     ],
+     "weights_renormalized": false
+    },
+    "lines": [
+     {
+      "ticker": "RIO",
+      "quote_ticker": "RIO",
+      "currency": "USD",
+      "quantity": 0.54168507,
+      "weight": 0.1464385576129519,
+      "weight_eur": 0.14643855761295188,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1990-06-28",
+      "sessions": 9137,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2022-01-03",
+      "trough_session": "2022-10-12",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": -7.441526058426195,
+       "usd": -7.441526058426195,
+       "eur": 8.283687575373033
+      },
+      "fx": {
+       "peak": 1.1355,
+       "trough": 0.9706,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "AIXA",
+      "quote_ticker": "AIXA.DE",
+      "currency": "EUR",
+      "quantity": 1.00136051,
+      "weight": 0.11653426296074611,
+      "weight_eur": 0.1165342629607461,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1997-11-11",
+      "sessions": 7401,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2022-01-03",
+      "trough_session": "2022-10-12",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": 36.464936007018565,
+       "usd": 16.647174714585855,
+       "eur": 36.464936007018565
+      },
+      "fx": {
+       "peak": 1.1355,
+       "trough": 0.9706,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "EOG",
+      "quote_ticker": "EOG",
+      "currency": "USD",
+      "quantity": 0.37901706,
+      "weight": 0.1601701626779839,
+      "weight_eur": 0.16017016267798387,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1989-10-04",
+      "sessions": 9322,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2022-01-03",
+      "trough_session": "2022-10-12",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": 43.15815456146803,
+       "usd": 43.15815456146803,
+       "eur": 67.4799963986678
+      },
+      "fx": {
+       "peak": 1.1355,
+       "trough": 0.9706,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "TMDX",
+      "quote_ticker": "TMDX",
+      "currency": "USD",
+      "quantity": 0.9975679,
+      "weight": 0.22156672273732644,
+      "weight_eur": 0.22156672273732647,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "2019-05-02",
+      "sessions": 1871,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2022-01-03",
+      "trough_session": "2022-10-12",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": 104.12776480020499,
+       "usd": 104.12776480020499,
+       "eur": 138.808033103887
+      },
+      "fx": {
+       "peak": 1.1355,
+       "trough": 0.9706,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "AIXA.DE",
+      "quote_ticker": "AIXA.DE",
+      "currency": "EUR",
+      "quantity": 1,
+      "weight": 0.11637593234103681,
+      "weight_eur": 0.11637593234103678,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "1997-11-11",
+      "sessions": 7401,
+      "covered": true,
+      "reason": null,
+      "peak_session": "2022-01-03",
+      "trough_session": "2022-10-12",
+      "sessions_aligned": true,
+      "return_pct": {
+       "native": 36.464936007018565,
+       "usd": 16.647174714585855,
+       "eur": 36.464936007018565
+      },
+      "fx": {
+       "peak": 1.1355,
+       "trough": 0.9706,
+       "reason": null
+      }
+     },
+     {
+      "ticker": "TTAN",
+      "quote_ticker": "TTAN",
+      "currency": "USD",
+      "quantity": 1.15391443,
+      "weight": 0.2389143616699549,
+      "weight_eur": 0.23891436166995486,
+      "weight_priced_at": "2026-10-09",
+      "first_session": "2024-12-12",
+      "sessions": 457,
+      "covered": false,
+      "reason": "no_price_history_before_2022-01-03",
+      "peak_session": null,
+      "trough_session": null,
+      "sessions_aligned": null,
+      "return_pct": {
+       "native": null,
+       "usd": null,
+       "eur": null
+      },
+      "fx": {
+       "peak": null,
+       "trough": null,
+       "reason": null
+      }
+     }
+    ],
+    "portfolio": {
+     "currency": "USD",
+     "price_series": "close_total_return",
+     "total_return_rule": "rebuilt_from_close_and_dividends",
+     "impact_pct": {
+      "value": 32.771466601298435,
+      "label": "sur le portefeuille entier, part non couverte comprise",
+      "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+      "weights_sum": 0.7610856383300452,
+      "weights_renormalized": false,
+      "is_understated_by_construction": true,
+      "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+      "reason": null
+     },
+     "impact_on_covered_part_pct": {
+      "value": 43.058842462465535,
+      "label": "sur la part couverte seulement",
+      "basis": "impact_pct_divise_par_weight_covered",
+      "covered_weight": 0.7610856383300452,
+      "is_understated_by_construction": false,
+      "reason": null
+     },
+     "lines_without_return": []
+    },
+    "portfolio_eur": {
+     "currency": "EUR",
+     "price_series": "close_total_return",
+     "total_return_rule": "rebuilt_from_close_and_dividends",
+     "impact_pct": {
+      "value": 51.26962961244262,
+      "label": "sur le portefeuille entier, part non couverte comprise",
+      "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+      "weights_sum": 0.7610856383300451,
+      "weights_renormalized": false,
+      "is_understated_by_construction": true,
+      "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+      "reason": null
+     },
+     "impact_on_covered_part_pct": {
+      "value": 67.36381167950712,
+      "label": "sur la part couverte seulement",
+      "basis": "impact_pct_divise_par_weight_covered",
+      "covered_weight": 0.7610856383300451,
+      "is_understated_by_construction": false,
+      "reason": null
+     },
+     "lines_without_return": []
+    }
+   }
+  ]
+ },
+ "episode_no_coverage": {
+  "key": "crisis_2008",
+  "label": "Crise financière de 2008",
+  "search_window": {
+   "start": "2007-07-01",
+   "end": "2009-06-30",
+   "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+  },
+  "reference": {
+   "series": "^GSPC",
+   "name": "S&P 500",
+   "price_series": "close_price_only",
+   "sessions_in_window": 504,
+   "peak_date": "2007-10-09",
+   "peak_close": 1565.1500244140625,
+   "trough_date": "2009-03-09",
+   "trough_close": 676.530029296875,
+   "drawdown_pct": -56.77538774277282,
+   "peak_on_window_edge": false,
+   "reason": null
+  },
+  "coverage": {
+   "lines_covered": 0,
+   "lines_total": 6,
+   "lines_uncovered": [
+    {
+     "ticker": "RIO",
+     "weight": 0.1464385576129519,
+     "reason": "no_price_history_before_2007-10-09"
+    },
+    {
+     "ticker": "AIXA",
+     "weight": 0.11653426296074611,
+     "reason": "no_price_history_before_2007-10-09"
+    },
+    {
+     "ticker": "EOG",
+     "weight": 0.1601701626779839,
+     "reason": "no_price_history_before_2007-10-09"
+    },
+    {
+     "ticker": "TMDX",
+     "weight": 0.22156672273732644,
+     "reason": "no_price_history_before_2007-10-09"
+    },
+    {
+     "ticker": "AIXA.DE",
+     "weight": 0.11637593234103681,
+     "reason": "no_price_history_before_2007-10-09"
+    },
+    {
+     "ticker": "TTAN",
+     "weight": 0.2389143616699549,
+     "reason": "no_price_history_before_2007-10-09"
+    }
+   ],
+   "weight_covered": 0,
+   "weight_uncovered": 1,
+   "weight_covered_eur": 0,
+   "weight_uncovered_eur": 1,
+   "is_complete_portfolio": false,
+   "distinct_underlyings_covered": 0,
+   "distinct_underlyings_total": 5,
+   "duplicated_underlyings": [
+    {
+     "quote_ticker": "AIXA.DE",
+     "tickers": [
+      "AIXA",
+      "AIXA.DE"
+     ],
+     "weight": 0.23291019530178292,
+     "covered": false
+    }
+   ],
+   "weights_renormalized": false
+  },
+  "lines": [
+   {
+    "ticker": "RIO",
+    "quote_ticker": "RIO",
+    "currency": "USD",
+    "quantity": 0.54168507,
+    "weight": 0.1464385576129519,
+    "weight_eur": 0.14643855761295188,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1990-06-28",
+    "sessions": 9137,
+    "covered": false,
+    "reason": "no_price_history_before_2007-10-09",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1.00136051,
+    "weight": 0.11653426296074611,
+    "weight_eur": 0.1165342629607461,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": false,
+    "reason": "no_price_history_before_2007-10-09",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "EOG",
+    "quote_ticker": "EOG",
+    "currency": "USD",
+    "quantity": 0.37901706,
+    "weight": 0.1601701626779839,
+    "weight_eur": 0.16017016267798387,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1989-10-04",
+    "sessions": 9322,
+    "covered": false,
+    "reason": "no_price_history_before_2007-10-09",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TMDX",
+    "quote_ticker": "TMDX",
+    "currency": "USD",
+    "quantity": 0.9975679,
+    "weight": 0.22156672273732644,
+    "weight_eur": 0.22156672273732647,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2019-05-02",
+    "sessions": 1871,
+    "covered": false,
+    "reason": "no_price_history_before_2007-10-09",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA.DE",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1,
+    "weight": 0.11637593234103681,
+    "weight_eur": 0.11637593234103678,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": false,
+    "reason": "no_price_history_before_2007-10-09",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TTAN",
+    "quote_ticker": "TTAN",
+    "currency": "USD",
+    "quantity": 1.15391443,
+    "weight": 0.2389143616699549,
+    "weight_eur": 0.23891436166995486,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2024-12-12",
+    "sessions": 457,
+    "covered": false,
+    "reason": "no_price_history_before_2007-10-09",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   }
+  ],
+  "portfolio": {
+   "currency": "USD",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": null,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "impact_on_covered_part_pct": {
+    "value": null,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0,
+    "is_understated_by_construction": false,
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "lines_without_return": []
+  },
+  "portfolio_eur": {
+   "currency": "EUR",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": null,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "impact_on_covered_part_pct": {
+    "value": null,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0,
+    "is_understated_by_construction": false,
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "lines_without_return": []
+  }
+ },
+ "episode_incomplete": {
+  "key": "tightening_2022",
+  "label": "Resserrement monétaire de 2022",
+  "search_window": {
+   "start": "2022-01-01",
+   "end": "2022-12-31",
+   "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+  },
+  "reference": {
+   "series": "^GSPC",
+   "name": "S&P 500",
+   "price_series": "close_price_only",
+   "sessions_in_window": 251,
+   "peak_date": "2022-01-03",
+   "peak_close": 4796.56005859375,
+   "trough_date": "2022-10-12",
+   "trough_close": 3577.030029296875,
+   "drawdown_pct": -25.42509661923039,
+   "peak_on_window_edge": true,
+   "reason": null
+  },
+  "coverage": {
+   "lines_covered": 5,
+   "lines_total": 6,
+   "lines_uncovered": [
+    {
+     "ticker": "TTAN",
+     "weight": 0.2389143616699549,
+     "reason": "no_price_history_before_2022-01-03"
+    }
+   ],
+   "weight_covered": 0.7610856383300452,
+   "weight_uncovered": 0.23891436166995483,
+   "weight_covered_eur": 0.7610856383300451,
+   "weight_uncovered_eur": 0.23891436166995494,
+   "is_complete_portfolio": false,
+   "distinct_underlyings_covered": 4,
+   "distinct_underlyings_total": 5,
+   "duplicated_underlyings": [
+    {
+     "quote_ticker": "AIXA.DE",
+     "tickers": [
+      "AIXA",
+      "AIXA.DE"
+     ],
+     "weight": 0.23291019530178292,
+     "covered": true
+    }
+   ],
+   "weights_renormalized": false
+  },
+  "lines": [
+   {
+    "ticker": "RIO",
+    "quote_ticker": "RIO",
+    "currency": "USD",
+    "quantity": 0.54168507,
+    "weight": 0.1464385576129519,
+    "weight_eur": 0.14643855761295188,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1990-06-28",
+    "sessions": 9137,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2022-01-03",
+    "trough_session": "2022-10-12",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": -7.441526058426195,
+     "usd": -7.441526058426195,
+     "eur": 8.283687575373033
+    },
+    "fx": {
+     "peak": 1.1355,
+     "trough": 0.9706,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1.00136051,
+    "weight": 0.11653426296074611,
+    "weight_eur": 0.1165342629607461,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2022-01-03",
+    "trough_session": "2022-10-12",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": 36.464936007018565,
+     "usd": 16.647174714585855,
+     "eur": 36.464936007018565
+    },
+    "fx": {
+     "peak": 1.1355,
+     "trough": 0.9706,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "EOG",
+    "quote_ticker": "EOG",
+    "currency": "USD",
+    "quantity": 0.37901706,
+    "weight": 0.1601701626779839,
+    "weight_eur": 0.16017016267798387,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1989-10-04",
+    "sessions": 9322,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2022-01-03",
+    "trough_session": "2022-10-12",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": 43.15815456146803,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": 0.9706,
+     "reason": "no_fx_fixing_on_2022-01-03"
+    }
+   },
+   {
+    "ticker": "TMDX",
+    "quote_ticker": "TMDX",
+    "currency": "USD",
+    "quantity": 0.9975679,
+    "weight": 0.22156672273732644,
+    "weight_eur": 0.22156672273732647,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2019-05-02",
+    "sessions": 1871,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2022-01-03",
+    "trough_session": "2022-10-12",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": 104.12776480020499,
+     "usd": 104.12776480020499,
+     "eur": 138.808033103887
+    },
+    "fx": {
+     "peak": 1.1355,
+     "trough": 0.9706,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA.DE",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1,
+    "weight": 0.11637593234103681,
+    "weight_eur": 0.11637593234103678,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2022-01-03",
+    "trough_session": "2022-10-12",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": 36.464936007018565,
+     "usd": 16.647174714585855,
+     "eur": 36.464936007018565
+    },
+    "fx": {
+     "peak": 1.1355,
+     "trough": 0.9706,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TTAN",
+    "quote_ticker": "TTAN",
+    "currency": "USD",
+    "quantity": 1.15391443,
+    "weight": 0.2389143616699549,
+    "weight_eur": 0.23891436166995486,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2024-12-12",
+    "sessions": 457,
+    "covered": false,
+    "reason": "no_price_history_before_2022-01-03",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   }
+  ],
+  "portfolio": {
+   "currency": "USD",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": null,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0.7610856383300452,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": "incomplete_covered_returns"
+   },
+   "impact_on_covered_part_pct": {
+    "value": null,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0.7610856383300452,
+    "is_understated_by_construction": false,
+    "reason": "incomplete_covered_returns"
+   },
+   "lines_without_return": [
+    "EOG"
+   ]
+  },
+  "portfolio_eur": {
+   "currency": "EUR",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": null,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0.7610856383300451,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": "incomplete_covered_returns"
+   },
+   "impact_on_covered_part_pct": {
+    "value": null,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0.7610856383300451,
+    "is_understated_by_construction": false,
+    "reason": "incomplete_covered_returns"
+   },
+   "lines_without_return": [
+    "EOG"
+   ]
+  }
+ },
+ "episode_no_reference": {
+  "key": "covid_2020",
+  "label": "Choc de mars 2020",
+  "search_window": {
+   "start": "2020-01-01",
+   "end": "2020-06-30",
+   "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+  },
+  "reference": {
+   "series": "^GSPC",
+   "name": "S&P 500",
+   "price_series": "close_price_only",
+   "sessions_in_window": 0,
+   "peak_date": null,
+   "peak_close": null,
+   "trough_date": null,
+   "trough_close": null,
+   "drawdown_pct": null,
+   "peak_on_window_edge": null,
+   "reason": "no_reference_session_in_search_window"
+  },
+  "coverage": {
+   "lines_covered": 0,
+   "lines_total": 6,
+   "lines_uncovered": [
+    {
+     "ticker": "RIO",
+     "weight": 0.1464385576129519,
+     "reason": "no_reference_session_in_search_window"
+    },
+    {
+     "ticker": "AIXA",
+     "weight": 0.11653426296074611,
+     "reason": "no_reference_session_in_search_window"
+    },
+    {
+     "ticker": "EOG",
+     "weight": 0.1601701626779839,
+     "reason": "no_reference_session_in_search_window"
+    },
+    {
+     "ticker": "TMDX",
+     "weight": 0.22156672273732644,
+     "reason": "no_reference_session_in_search_window"
+    },
+    {
+     "ticker": "AIXA.DE",
+     "weight": 0.11637593234103681,
+     "reason": "no_reference_session_in_search_window"
+    },
+    {
+     "ticker": "TTAN",
+     "weight": 0.2389143616699549,
+     "reason": "no_reference_session_in_search_window"
+    }
+   ],
+   "weight_covered": 0,
+   "weight_uncovered": 1,
+   "weight_covered_eur": 0,
+   "weight_uncovered_eur": 1,
+   "is_complete_portfolio": false,
+   "distinct_underlyings_covered": 0,
+   "distinct_underlyings_total": 5,
+   "duplicated_underlyings": [
+    {
+     "quote_ticker": "AIXA.DE",
+     "tickers": [
+      "AIXA",
+      "AIXA.DE"
+     ],
+     "weight": 0.23291019530178292,
+     "covered": false
+    }
+   ],
+   "weights_renormalized": false
+  },
+  "lines": [
+   {
+    "ticker": "RIO",
+    "quote_ticker": "RIO",
+    "currency": "USD",
+    "quantity": 0.54168507,
+    "weight": 0.1464385576129519,
+    "weight_eur": 0.14643855761295188,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1990-06-28",
+    "sessions": 9137,
+    "covered": false,
+    "reason": "no_reference_session_in_search_window",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1.00136051,
+    "weight": 0.11653426296074611,
+    "weight_eur": 0.1165342629607461,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": false,
+    "reason": "no_reference_session_in_search_window",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "EOG",
+    "quote_ticker": "EOG",
+    "currency": "USD",
+    "quantity": 0.37901706,
+    "weight": 0.1601701626779839,
+    "weight_eur": 0.16017016267798387,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1989-10-04",
+    "sessions": 9322,
+    "covered": false,
+    "reason": "no_reference_session_in_search_window",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TMDX",
+    "quote_ticker": "TMDX",
+    "currency": "USD",
+    "quantity": 0.9975679,
+    "weight": 0.22156672273732644,
+    "weight_eur": 0.22156672273732647,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2019-05-02",
+    "sessions": 1871,
+    "covered": false,
+    "reason": "no_reference_session_in_search_window",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA.DE",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1,
+    "weight": 0.11637593234103681,
+    "weight_eur": 0.11637593234103678,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": false,
+    "reason": "no_reference_session_in_search_window",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TTAN",
+    "quote_ticker": "TTAN",
+    "currency": "USD",
+    "quantity": 1.15391443,
+    "weight": 0.2389143616699549,
+    "weight_eur": 0.23891436166995486,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2024-12-12",
+    "sessions": 457,
+    "covered": false,
+    "reason": "no_reference_session_in_search_window",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   }
+  ],
+  "portfolio": {
+   "currency": "USD",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": null,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "impact_on_covered_part_pct": {
+    "value": null,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0,
+    "is_understated_by_construction": false,
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "lines_without_return": []
+  },
+  "portfolio_eur": {
+   "currency": "EUR",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": null,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "impact_on_covered_part_pct": {
+    "value": null,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0,
+    "is_understated_by_construction": false,
+    "reason": "no_covered_line_in_this_episode"
+   },
+   "lines_without_return": []
+  }
+ },
+ "episode_no_session": {
+  "key": "covid_2020",
+  "label": "Choc de mars 2020",
+  "search_window": {
+   "start": "2020-01-01",
+   "end": "2020-06-30",
+   "note": "la fenêtre est la SEULE constante de l'épisode ; le pic et le creux sont mesurés sur la série de référence"
+  },
+  "reference": {
+   "series": "^GSPC",
+   "name": "S&P 500",
+   "price_series": "close_price_only",
+   "sessions_in_window": 125,
+   "peak_date": "2020-02-19",
+   "peak_close": 3386.14990234375,
+   "trough_date": "2020-03-23",
+   "trough_close": 2237.39990234375,
+   "drawdown_pct": -33.92496000265327,
+   "peak_on_window_edge": false,
+   "reason": null
+  },
+  "coverage": {
+   "lines_covered": 5,
+   "lines_total": 6,
+   "lines_uncovered": [
+    {
+     "ticker": "TTAN",
+     "weight": 0.2389143616699549,
+     "reason": "no_price_history_before_2020-02-19"
+    }
+   ],
+   "weight_covered": 0.7610856383300452,
+   "weight_uncovered": 0.23891436166995483,
+   "weight_covered_eur": 0.7610856383300451,
+   "weight_uncovered_eur": 0.23891436166995494,
+   "is_complete_portfolio": false,
+   "distinct_underlyings_covered": 4,
+   "distinct_underlyings_total": 5,
+   "duplicated_underlyings": [
+    {
+     "quote_ticker": "AIXA.DE",
+     "tickers": [
+      "AIXA",
+      "AIXA.DE"
+     ],
+     "weight": 0.23291019530178292,
+     "covered": true
+    }
+   ],
+   "weights_renormalized": false
+  },
+  "lines": [
+   {
+    "ticker": "RIO",
+    "quote_ticker": "RIO",
+    "currency": "USD",
+    "quantity": 0.54168507,
+    "weight": 0.1464385576129519,
+    "weight_eur": 0.14643855761295188,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1990-06-28",
+    "sessions": 9137,
+    "covered": false,
+    "reason": "no_session_on_or_before_2020-03-23",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1.00136051,
+    "weight": 0.11653426296074611,
+    "weight_eur": 0.1165342629607461,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2020-02-19",
+    "trough_session": "2020-03-23",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": -37.21972879383203,
+     "usd": -37.31854959110099,
+     "eur": -37.21972879383203
+    },
+    "fx": {
+     "peak": 1.08,
+     "trough": 1.0783,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "EOG",
+    "quote_ticker": "EOG",
+    "currency": "USD",
+    "quantity": 0.37901706,
+    "weight": 0.1601701626779839,
+    "weight_eur": 0.16017016267798387,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1989-10-04",
+    "sessions": 9322,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2020-02-19",
+    "trough_session": "2020-03-23",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": -55.30538113209633,
+     "usd": -55.30538113209633,
+     "eur": -55.234917576429595
+    },
+    "fx": {
+     "peak": 1.08,
+     "trough": 1.0783,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TMDX",
+    "quote_ticker": "TMDX",
+    "currency": "USD",
+    "quantity": 0.9975679,
+    "weight": 0.22156672273732644,
+    "weight_eur": 0.22156672273732647,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2019-05-02",
+    "sessions": 1871,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2020-02-19",
+    "trough_session": "2020-03-23",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": -31.58943821121677,
+     "usd": -31.58943821121677,
+     "eur": -31.481585150806
+    },
+    "fx": {
+     "peak": 1.08,
+     "trough": 1.0783,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "AIXA.DE",
+    "quote_ticker": "AIXA.DE",
+    "currency": "EUR",
+    "quantity": 1,
+    "weight": 0.11637593234103681,
+    "weight_eur": 0.11637593234103678,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "1997-11-11",
+    "sessions": 7401,
+    "covered": true,
+    "reason": null,
+    "peak_session": "2020-02-19",
+    "trough_session": "2020-03-23",
+    "sessions_aligned": true,
+    "return_pct": {
+     "native": -37.21972879383203,
+     "usd": -37.31854959110099,
+     "eur": -37.21972879383203
+    },
+    "fx": {
+     "peak": 1.08,
+     "trough": 1.0783,
+     "reason": null
+    }
+   },
+   {
+    "ticker": "TTAN",
+    "quote_ticker": "TTAN",
+    "currency": "USD",
+    "quantity": 1.15391443,
+    "weight": 0.2389143616699549,
+    "weight_eur": 0.23891436166995486,
+    "weight_priced_at": "2026-10-09",
+    "first_session": "2024-12-12",
+    "sessions": 457,
+    "covered": false,
+    "reason": "no_price_history_before_2020-02-19",
+    "peak_session": null,
+    "trough_session": null,
+    "sessions_aligned": null,
+    "return_pct": {
+     "native": null,
+     "usd": null,
+     "eur": null
+    },
+    "fx": {
+     "peak": null,
+     "trough": null,
+     "reason": null
+    }
+   }
+  ],
+  "portfolio": {
+   "currency": "USD",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": -28.89570456134511,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0.7610856383300452,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": null
+   },
+   "impact_on_covered_part_pct": {
+    "value": -37.96642993388672,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0.7610856383300452,
+    "is_understated_by_construction": false,
+    "reason": null
+   },
+   "lines_without_return": []
+  },
+  "portfolio_eur": {
+   "currency": "EUR",
+   "price_series": "close_total_return",
+   "total_return_rule": "rebuilt_from_close_and_dividends",
+   "impact_pct": {
+    "value": -28.82127085944228,
+    "label": "sur le portefeuille entier, part non couverte comprise",
+    "basis": "somme_des_rendements_ponderes_sur_les_seules_lignes_couvertes",
+    "weights_sum": 0.7610856383300451,
+    "weights_renormalized": false,
+    "is_understated_by_construction": true,
+    "understatement": "mécaniquement SOUS-ESTIMÉE : la part non couverte n'apporte aucun rendement à cette somme, et son absence n'est pas un zéro mesuré. Les poids servis somment à `weight_covered`, jamais à 1 — ils ne sont JAMAIS renormalisés.",
+    "reason": null
+   },
+   "impact_on_covered_part_pct": {
+    "value": -37.8686305560583,
+    "label": "sur la part couverte seulement",
+    "basis": "impact_pct_divise_par_weight_covered",
+    "covered_weight": 0.7610856383300451,
+    "is_understated_by_construction": false,
+    "reason": null
+   },
+   "lines_without_return": []
+  }
+ }
+}

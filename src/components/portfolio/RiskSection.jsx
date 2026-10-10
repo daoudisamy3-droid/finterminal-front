@@ -4,9 +4,11 @@ import { formatDateShort } from '../../utils/date';
 import { weightsPricedAtLabel } from './riskLabels';
 import { baseCurrencyLabel } from './labels';
 import RiskVolatilityBanner from './RiskVolatilityBanner';
+import RiskContributionCard from './RiskContributionCard';
 import CorrelationMatrix from './CorrelationMatrix';
 import GarchVolatilityTable from './GarchVolatilityTable';
 import { accountCurrencyBlock } from './riskViews';
+import { riskContributionView } from '../../utils/riskContribution';
 
 /**
  * Section Risque — mesure, jamais allocation.
@@ -56,6 +58,11 @@ export default function RiskSection() {
   // déclare lui-même où il mesure, et le jour où il convertira, l'écran suivra
   // sans qu'on y touche.
   const garchCurrency = baseCurrencyLabel(garch_measured_in);
+  // La décomposition vit dans le MÊME payload que la volatilité et la
+  // corrélation : aucun appel réseau de plus, et la carte apparaît sous la
+  // bannière qui sert le total qu'elle découpe. Une vue nulle (forme
+  // antérieure à v7, sans `risk_contribution`) ne rend simplement rien.
+  const contribution = riskContributionView(data);
 
   return (
     <div>
@@ -63,6 +70,13 @@ export default function RiskSection() {
 
       <div className="space-y-4">
         <RiskVolatilityBanner portfolio={portfolio} asOf={as_of} />
+
+        {/* DIRECTEMENT SOUS LE TOTAL QU'ELLE DÉCOUPE. La bannière au-dessus
+            sert la volatilité du bloc ; cette carte dit d'où elle vient, ligne
+            par ligne puis sous-jacent par sous-jacent. Les mettre dans l'autre
+            ordre ferait lire des parts avant le chiffre dont elles sont les
+            parts. */}
+        <RiskContributionCard view={contribution} />
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <div className="space-y-2">
