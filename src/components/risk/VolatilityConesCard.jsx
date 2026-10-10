@@ -78,15 +78,38 @@ export default function VolatilityConesCard({ symbol }) {
     );
   }
 
-  // 404 SANS raison nommée. Deux causes possibles, indiscernables depuis ici, et
-  // on les nomme toutes les deux au lieu d'en affirmer une.
+  // 404 SANS le marqueur `out_of_coverage`.
+  //
+  // CE TEXTE A ÉTÉ CORRIGÉ APRÈS MESURE, ET LA CORRECTION EST LE SUJET. Il
+  // disait « soit le symbole lui est inconnu, soit la version déployée ne sert
+  // pas encore cette route » — vrai le 2026-10-10 au matin, quand la route
+  // répondait `{"detail":"Not Found"}` parce que la PR back #157 n'était pas
+  // fusionnée. Elle l'est (`main` back = `841d641`), et la route sert : mesuré
+  // le 2026-10-10, `GET /ticker/ZZZZNOPE/volatility-cones` rend
+  // `{"detail":"Ticker ZZZZNOPE introuvable"}`, le seul `raise` nu du routeur
+  // étant `TickerNotFoundError`. La seconde moitié de la phrase était donc
+  // devenue fausse — et un écran qui énumère une cause morte fait douter de
+  // celle qui reste.
+  //
+  // UN ÉCRAN NE DÉCRIT PAS L'ÉTAT D'UN DÉPLOIEMENT : il ne peut pas le mesurer,
+  // et la phrase vieillit toute seule. Quatrième phrase en dur de ce dépôt à
+  // devenir fausse (front #64, #65, et la phrase ROIC − WACC de `/quality`).
+  // Ce qui reste ici est ce que le front MESURE vraiment : le corps ne porte
+  // pas `out_of_coverage`, donc ce refus ne parle pas d'un historique trop
+  // court — et la raison servie est rendue telle quelle, jamais reformulée.
   if (view?.state === 'not_found') {
     return (
       <RiskCard title={title}>
-        <DataUnavailable reason="Les cônes ne sont pas servis pour ce symbole. Le back a répondu 404 sans raison nommée : soit le symbole lui est inconnu, soit la version déployée ne sert pas encore cette route." />
-        {view.detail && (
-          <p className="text-xxs text-text-tertiary font-mono mt-2">{view.detail}</p>
-        )}
+        <DataUnavailable
+          reason={
+            view.detail ??
+            'Les cônes ne sont pas servis pour ce symbole. Le back a répondu 404 sans nommer de raison : ce refus ne porte pas sur un historique trop court.'
+          }
+        />
+        <p className="text-xxs text-text-tertiary mt-2">
+          Ce 404 ne porte pas le marqueur d’un historique insuffisant : il ne dit rien de la
+          profondeur disponible pour ce symbole.
+        </p>
       </RiskCard>
     );
   }

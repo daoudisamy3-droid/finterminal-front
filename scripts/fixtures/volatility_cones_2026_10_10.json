@@ -1133,6 +1133,6 @@
   "symbol": "TTAN"
  },
  "cones_not_found_404_body": {
-  "detail": "Not Found"
+  "detail": "Ticker ZZZZNOPE introuvable"
  }
 }

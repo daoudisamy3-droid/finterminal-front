@@ -177,11 +177,17 @@ function coneRow(raw) {
  *   `unavailable`  404 `out_of_coverage` — AUCUNE fenêtre n'atteint son seuil,
  *                  et le `detail` du back porte les deux comptes de la plus
  *                  courte. Intercepté par `fetchTickerData`.
- *   `not_found`    404 SANS raison nommée. Mesuré le 2026-10-10 : la route
- *                  répond `{"detail":"Not Found"}` tant que la PR back #157
- *                  n'est pas fusionnée, et c'est aussi ce qu'un symbole inconnu
- *                  rendrait. On ne tranche donc pas entre les deux — le texte
- *                  nomme les deux causes possibles au lieu d'en affirmer une.
+ *   `not_found`    404 SANS le marqueur `out_of_coverage`. Re-mesuré le
+ *                  2026-10-10 APRÈS la fusion de la PR back #157 (`main` back
+ *                  = `841d641`) : la route sert, et son unique 404 nu est
+ *                  `TickerNotFoundError` →
+ *                  `{"detail":"Ticker ZZZZNOPE introuvable"}`. La lecture
+ *                  précédente — « la route n'est pas encore déployée » — était
+ *                  un artefact de déploiement capturé AVANT la fusion, pas un
+ *                  terme du contrat. L'écran ne dit donc plus rien d'un
+ *                  déploiement : il dit ce qui est mesurable ici, à savoir que
+ *                  ce refus ne porte pas le marqueur d'un historique
+ *                  insuffisant, et il rend le `detail` servi tel quel.
  *   `null`         rien n'est encore arrivé.
  */
 export function volatilityConesView(response) {

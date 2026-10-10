@@ -1013,27 +1013,57 @@ check('et il y a bien quelque chose à grep', SHOWN.length > 2000, true);
 
 // --- 10.1 CONTRÔLE DU CONTRÔLE : LA FRONTIÈRE À GAUCHE NE SUFFIT PAS --------
 //
-// Mesuré, et contraire à ce que `check-news.mjs` l. 509 affirme : la forme à
-// frontière gauche matche « afficherait », qui est précisément le contre-exemple
-// que ce commentaire dit éviter. Elle n'a jamais nui là-bas parce que « cher »
-// a été retiré de la liste. Ici le mot est dans la liste, donc la forme change.
+// CETTE SECTION A ÉTÉ RÉÉCRITE PARCE QU'ELLE SE TROMPAIT DE CONTRE-EXEMPLE, ET
+// C'EST LA PARTIE RÉUTILISABLE. Elle affirmait, « contre `check-news.mjs`
+// l. 509 », que la forme à frontière gauche matche « afficherait ». Mesuré
+// ici : elle ne le matche PAS, et `check-news.mjs` ne dit pas cela — il dit que
+// la forme en SOUS-CHAÎNE, sans aucune frontière, matche « affi-cher-ait ».
+// Trois formes, pas deux, et confondre les deux dernières fait écrire une
+// attente fausse sur une conclusion juste.
+//
+// La conclusion, elle, TIENT : la frontière gauche est insuffisante. Mais son
+// contre-exemple est un mot qui COMMENCE par l'interdit, pas un mot qui le
+// contient au milieu — « cherche », « chercher », « achats ». La frontière
+// gauche voit le début de chaîne et laisse passer ; seule la frontière DROITE
+// les rattrape.
+const subPattern = (w) => new RegExp(w, 'iu');
+
 check(
-  'la frontière gauche seule matche « afficherait » — la forme du dépôt est insuffisante',
-  stemPattern('cher').test('afficherait'),
-  true
+  'la SOUS-CHAÎNE matche « afficherait » — ce que `check-news.mjs` l. 509 dit vraiment',
+  [
+    subPattern('cher').test('afficherait'),
+    subPattern('achat').test('rachats'),
+  ],
+  [true, true]
 );
-check('et aussi « cherche » et « rechercher »', [
-  stemPattern('cher').test('cherche'),
-  stemPattern('cher').test('rechercher'),
-], [true, true]);
 check(
-  'la forme à DEUX frontières ne les matche pas',
+  'la frontière GAUCHE, elle, ne matche NI « afficherait » NI « rechercher »',
+  [
+    stemPattern('cher').test('afficherait'),
+    stemPattern('cher').test('rechercher'),
+    stemPattern('achat').test('rachats'),
+  ],
+  [false, false, false]
+);
+check(
+  'elle est pourtant insuffisante : un mot qui COMMENCE par l’interdit passe',
+  [
+    stemPattern('cher').test('cherche'),
+    stemPattern('cher').test('chercher'),
+    stemPattern('achat').test('achats'),
+  ],
+  [true, true, true]
+);
+check(
+  'la forme à DEUX frontières ne matche aucun des cinq',
   [
     wordPattern('cher').test('afficherait'),
     wordPattern('cher').test('cherche'),
+    wordPattern('cher').test('chercher'),
     wordPattern('cher').test('rechercher'),
+    wordPattern('achat').test('achats'),
   ],
-  [false, false, false]
+  [false, false, false, false, false]
 );
 check('mais elle matche bien le mot seul', wordPattern('cher').test('un contrat cher'), true);
 check('et le mot en fin de phrase', wordPattern('cher').test('c’est cher'), true);
@@ -1058,15 +1088,47 @@ check(
   wordPattern('élevée').test('une volatilité élevée aujourd’hui'),
   true
 );
+// LE TÉMOIN EST UNE LISTE, PAS UN COMPTE SUR LE TOTAL — ET C'EST LA LEÇON.
+//
+// Ces deux assertions attendaient `6`, c'est-à-dire LES SIX fichiers du lot, et
+// elles rendaient `3`. Le défaut n'était pas la lecture des accents : c'était
+// un compteur GLOBAL là où la grandeur est PAR FICHIER. « Tous les fichiers
+// portent un accent » n'est pas une propriété du lot — les deux hooks ne
+// contiennent aucun `é` hors commentaire, et `code()` dépouille justement les
+// commentaires, donc l'attente mesurait du vide. Même classe que le compteur
+// d'outils MCP du back, qui a rougi sur le travail d'un autre chantier.
+//
+// La forme juste énumère les fichiers où le témoin EXISTE. Elle garde la
+// propriété qu'on veut vraiment : si un `é` cessait de se lire, la liste
+// tomberait à vide et l'assertion échouerait — alors qu'un `grep -c … || echo
+// 0` aurait rendu zéro en silence.
+const WITH_ACCENT = SOURCES.filter(([, body]) => /volatilité/.test(body)).map(([n]) => n);
+const WITH_APOSTROPHE = SOURCES.filter(([, body]) => /’/.test(body)).map(([n]) => n);
+
+check('les accents de NOS fichiers se lisent — témoin positif, nommé', WITH_ACCENT, [
+  'utils/impliedVolatility.js',
+  'utils/volatilityCones.js',
+  'components/risk/VolatilityConesCard.jsx',
+]);
+check('et l’apostrophe TYPOGRAPHIQUE s’y lit aussi', WITH_APOSTROPHE, [
+  'utils/impliedVolatility.js',
+  'components/risk/ImpliedVolatilityCard.jsx',
+  'components/risk/VolatilityConesCard.jsx',
+]);
+// Et le zéro est explicitement refusé : une liste vide passerait l'égalité
+// ci-dessus le jour où on la régénérerait sans réfléchir.
 check(
-  'les accents de NOS fichiers se lisent — témoin positif dans la source',
-  SOURCES.filter(([, body]) => /volatilité/.test(body)).length,
-  6
+  'et aucune des deux listes n’est vide — un témoin absent n’est pas un témoin',
+  [WITH_ACCENT.length > 0, WITH_APOSTROPHE.length > 0],
+  [true, true]
 );
+// Les deux fichiers SANS témoin sont nommés, pour que leur absence soit un
+// fait mesuré et pas un oubli : deux hooks de huit lignes utiles, dont tout le
+// français vit dans un bloc de commentaire que `code()` retire.
 check(
-  'et l’apostrophe TYPOGRAPHIQUE s’y lit aussi',
-  SOURCES.filter(([, body]) => /’/.test(body)).length,
-  6
+  'les deux hooks n’en portent aucun, et c’est mesuré',
+  SOURCES.filter(([, body]) => !/volatilité/.test(body) && !/’/.test(body)).map(([n]) => n),
+  ['hooks/useTickerImpliedVolatility.js', 'hooks/useTickerVolatilityCones.js']
 );
 check(
   'les libellés servis utilisent l’apostrophe typographique, pas la droite',
@@ -1327,13 +1389,42 @@ const notFound = volatilityConesView({
 });
 check('le 404 NU rend un état DIFFÉRENT', notFound.state, 'not_found');
 check('et il ne porte aucune raison nommée', CONES.cones_not_found_404_body.error ?? null, null);
-check('le detail réellement servi est celui du routeur', notFound.detail, 'Not Found');
+// LE CORPS RÉELLEMENT SERVI, RE-MESURÉ APRÈS LA FUSION DE LA PR BACK #157.
+//
+// La fixture figeait `{"detail":"Not Found"}` — le 404 du ROUTEUR FastAPI sur
+// un chemin pas encore déployé, capturé le 2026-10-10 avant la fusion. Ce
+// n'était pas le contrat de la route : c'était son absence. Re-mesuré le même
+// jour sur `main` back = `841d641`, la route sert et son unique 404 nu est
+// `TickerNotFoundError` → le MÊME corps plat que `/implied-volatility`.
+// Les deux fixtures portent donc désormais le même corps, et c'est le fait.
+check('le detail réellement servi nomme le symbole', notFound.detail, 'Ticker ZZZZNOPE introuvable');
 check(
-  'l’écran nomme les DEUX causes possibles au lieu d’en affirmer une',
-  /soit le symbole lui est inconnu, soit la version déployée ne sert pas encore cette route/.test(
-    SRC('components/risk/VolatilityConesCard.jsx')
+  'et c’est le MÊME corps que le 404 de la chaîne d’options',
+  CONES.cones_not_found_404_body.detail,
+  IV.iv_symbol_unknown_404_body.detail
+);
+// L'ÉCRAN NE DÉCRIT PLUS L'ÉTAT D'UN DÉPLOIEMENT. Il disait « soit le symbole
+// lui est inconnu, soit la version déployée ne sert pas encore cette route » :
+// la seconde moitié est morte avec la fusion, et une phrase en dur qui vieillit
+// est le défaut que ce dépôt a déjà payé trois fois (front #64, #65, la phrase
+// ROIC − WACC de `/quality`). Ce contrôle interdit son retour et exige la forme
+// mesurable : le marqueur absent, et le `detail` servi rendu tel quel.
+check(
+  'aucune affirmation sur l’état du déploiement ne subsiste à l’écran',
+  /ne sert pas encore cette route|pas encore déployée|version déployée/.test(
+    code('components/risk/VolatilityConesCard.jsx')
   ),
+  false
+);
+check(
+  'l’écran dit ce qu’il MESURE : le marqueur d’historique insuffisant est absent',
+  /ne porte pas le marqueur/.test(code('components/risk/VolatilityConesCard.jsx')),
   true
+);
+check(
+  'et le `detail` servi est ce qui est rendu, jamais une cause reformulée',
+  volatilityConesView({ notFound: true, detail: 'Ticker ZZZZNOPE introuvable' }).detail,
+  'Ticker ZZZZNOPE introuvable'
 );
 check('un payload vide ne rend rien plutôt qu’un état inventé', [volatilityConesView(null), volatilityConesView({})], [null, null]);
 check('et la vue de la chaîne non plus', [impliedVolatilityView(null), impliedVolatilityView({})], [null, null]);

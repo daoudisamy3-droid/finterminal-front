@@ -828,12 +828,17 @@ export async function fetchTickerImpliedVolatility(symbol) {
 //   a que 30 »). Déjà intercepté par `fetchTickerData` : on le réutilise tel
 //   quel, et le marqueur reste `unavailable`.
 //
-//   404 NU — le symbole est inconnu. Mesuré le 2026-10-10, c'est AUSSI ce que
-//   rend la production tant que la PR back #157 n'est pas fusionnée :
-//   `{"detail":"Not Found"}`, le routeur FastAPI ne connaissant pas encore le
-//   chemin. Les deux causes sont indiscernables depuis le front, donc on ne
-//   tranche pas : le marqueur est `notFound` et l'écran NOMME les deux
-//   possibilités au lieu d'en affirmer une.
+//   404 NU — le symbole est inconnu. Re-mesuré le 2026-10-10 APRÈS la fusion de
+//   la PR back #157 (`main` back = `841d641`) : la route EST servie en
+//   production et rend `{"detail":"Ticker ZZZZNOPE introuvable"}` — le même
+//   corps plat que `/implied-volatility`, et le seul `raise` nu de la route
+//   (`TickerNotFoundError`). Le `{"detail":"Not Found"}` relevé plus tôt dans
+//   la journée était le 404 du ROUTEUR FastAPI sur un chemin pas encore
+//   déployé : un artefact d'état de déploiement, et pas un terme du contrat —
+//   il a donc disparu d'ici ET de la fixture, qui l'avait figé. La distinction
+//   qui reste est celle que le corps PORTE : `out_of_coverage` ou rien.
+//   Le marqueur reste `notFound`, et l'écran rend le `detail` servi sans
+//   nommer de cause par-dessus.
 export async function fetchTickerVolatilityCones(symbol) {
   try {
     const { data } = await apiClient.get(

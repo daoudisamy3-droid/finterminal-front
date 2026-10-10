@@ -11,9 +11,11 @@ npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
 ```
 
-There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-six `npm run check:*` scripts** (**4 096 assertions**, counted 2026-10-10 by running all twenty-six and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
+There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-seven `npm run check:*` scripts** (**4 374 assertions**, counted 2026-10-10 by running all twenty-seven and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
 **BOTH SIGNALS ARE NECESSARY, and the exit code is the only reliable one.** Measured 2026-10-05: **all the `check:*` scripts returned 0 on a syntactically INVALID JS file** that only `npm run build` refused. The scripts import pure modules; they do not parse the JSX. Run both, and read `echo $?` for each. Beware also that a pipe (`| tail`) overwrites npm's exit code — use `${PIPESTATUS[0]}` or redirect to a file.
+
+**A script that is not declared in `package.json` never runs.** `check:cones-iv` was written with 272 assertions and left out of the `scripts` block, so every sweep reported "all green" without ever executing it — and it was failing 4 assertions at the time. The sweep enumerates `package.json`, not `scripts/*.mjs`: an undeclared file is invisible to the only signal this repo trusts. **Declare the script in the same commit that creates it**, and check the two counts moved.
 
 **Read the EXIT CODE, never grep for a success phrase.** The scripts announce success in **four different wordings** — « TOUT PASSE — 82 vérifications », « 31/31 vérifications passées », « OK — 48/48 vérifications passent », « 183/183 vérifications passent ». A grep for any one of them reported « 13 scripts failing » while all nineteen were passing. `npm run check:x; echo $?` is the only reliable signal, and a script that fails exits 1. `npm start` is the Railway production entrypoint (`vite preview` on `$PORT`); `vite.config.js` whitelists `*.up.railway.app` for preview.
 
@@ -362,6 +364,118 @@ Backed by back PR #102 (`/ticker/{s}/risk-metrics`, `/portfolio/performance`) an
 - **Quality: read `status` before `value`.** A value is shown only under `computed` or `partial`; otherwise status + translated reason + missing inputs. Piotroski is « score / criteria evaluated », never « / 9 » by default. Banks (`balance_sheet: unclassified`) only get DuPont 3. Thresholds are literature references; no verdict word (a check greps for them). Extreme values (GGBY Z″ −5 000 576,79) are shown in compact notation with the exact value in a tooltip, never clipped. Non-US tickers get the back's `out_of_coverage` sentence.
 - `VolatilityCard` (GARCH) moved from Prices to Risk, next to the VaR; it keeps its own hook.
 - Mono font has no glyph for U+2212: formulas rendered in `font-mono` use an ASCII hyphen.
+
+#### Realised volatility cones and implied volatility (back #156 / #157)
+
+Two cards at the bottom of the Risk tab, **outside the `body` branch** so each
+survives a `/risk-metrics` outage, and in this order: the **cone first**, the
+implied volatility **last**. Pure logic in `utils/volatilityCones.js` and
+`utils/impliedVolatility.js`, rendering in `components/risk/VolatilityConesCard.jsx`
+and `ImpliedVolatilityCard.jsx`, verified by `npm run check:cones-iv`
+(**278 assertions** on production payloads frozen under
+`scripts/fixtures/{volatility_cones,implied_volatility}_2026_10_10.json`).
+
+**The order is the decision.** The cone measures the same quantity as the GARCH
+card above it — a volatility computed on closes **already observed**. Implied
+volatility is not a third reading of that: it is a **PRICE**, extracted from
+what a contract trades at today. Slotting it between the two past measurements
+would invite reading it as one more version of the same thing.
+
+- **The two legs of `comparison` are two BASES, and the back labels each one.**
+  Both are served in **percentage** — `value_source_fraction` keeps the source's
+  raw fraction — so **the front never converts**: the source serves implied
+  volatility as a fraction, and a stray ×100 is this repo's default defect
+  (the GBp quote, the ISDW fee ratio). The gap is in **points**, `comparable` is
+  **false on all six quotations** on `horizon_mismatch` (implied runs to expiry,
+  the model forecasts H+1), and `interpretation` is served **null** — the front
+  writes none in its place.
+- **AGE IS THIS SOURCE'S REAL DEFECT, and it is the subject rather than a
+  footnote.** Every point carries `age_days`, `as_of` and `stale`, none is
+  nulled — a trade that happened is a fact. `points_all_fresh` is **false on
+  AAPL** (21 expirations, 2 outside the age window, 29,46 % of the chain), and
+  SAP runs **10 of 15 stale, 67,78 % of its chain**, with a last trade **645,08
+  days** old. A term structure shown without its age asserts today's price from
+  last year's data. The staleness threshold is **read from the payload**, never
+  copied into the front, and an absent threshold produces **no sentence** rather
+  than an invented number.
+- **`points_all_fresh` has THREE states, and the third is not the second.**
+  `null` (nothing listed, nothing to date) is kept apart from `false`, and a
+  missing block renders neither "fresh" nor "stale".
+- **The sentinel is not a zero.** `implied_volatility == 0.0` does not exist in
+  the source (0 of 4 907); its sentinel is `1.0000000000000003e-05`, served
+  **288 times (5,87 %), 288 of 288 in the money**. The back nulls it under
+  `source_sentinel_not_a_volatility` and the row renders a dash **with that
+  reason**, never a `0`.
+- **Two indistinguishable voids upstream, two answers here.** A known quotation
+  with no listed options → **200**, everything null,
+  `no_listed_options_on_this_quotation`; an unknown symbol → **404**. This is a
+  property of the **QUOTATION, not of the security**: `SAP` serves 15
+  expirations in New York where `SAP.DE` serves none, and the label says so
+  explicitly — it never claims the security has no implied volatility.
+  **A refusal on one half never erases the other:** RIO.L and AIXA.DE list no
+  options and still serve their GARCH (**23,14 %** and **57,07 %**). TTAN is the
+  **mirror** — implied served, model leg absent with its own reason. No quotation
+  loses both halves at once.
+- **A PERCENTILE IS A COORDINATE, NOT A JUDGEMENT.** `params.is_forecast` is
+  **false** and the screen says so. The percentile is the only quantity here
+  that gets a graphic mark, and it is a mark of **POSITION**, never a width — a
+  position carries a coordinate, a surface carries a quantity. Its bounds are
+  **verified in the payload** (`percentileView`), not assumed: out of bounds the
+  number renders **without** its mark rather than being pulled back into the
+  track.
+- **A volatility is NOT bounded and nothing may cap it** — `distribution.max_pct`
+  reaches **1 114,08 %** on the fixture set, and one implied volatility exceeds
+  1 (**145,90 %** rendered). No `Math.min`, no `clamp`, no percentage-width
+  gauge: front #67's guard. A check greps the four files for all three.
+- **The partial refusal is the instructive case and it is SHOWN, row by row.**
+  TTAN serves **5 of 8** windows; the three refused carry **TWO counts each**
+  (W=120 → 337/481 observations **and** 3/5 independent windows; W=180 →
+  277/721 and 2/5; W=252 → 205/1009 and 1/5), rendered by the **shared** helper
+  of `/portfolio/performance`. The five served windows stay on screen. Hiding
+  the whole card, or serving a bare dash, would throw away five sound
+  measurements for three absences. **The real threshold is the independent-window
+  count**, and it is a floor rather than a comfort margin: TTAN's W=90 clears it
+  at **exactly 5 of 5**, so the actual count stays beside the figure.
+- **The cone is in the QUOTATION currency with no conversion** (`fx_converted:
+  false`, `measured_in: quotation_currency`), so it is **not comparable** to
+  `volatility_annualized_pct.eur` of `/portfolio/risk` — and the card says so.
+- **Two cadences, measured, and they are opposites.** The option chain moves
+  **intraday** and the back puts no session date in its cache key, so
+  `staleTime` is **5 min**; the cone is a function of (`as_of`, full history)
+  with `as_of` **in** the back's key, so invalidation comes from the KEY and
+  60 min is right — asking faster would return the identical object.
+- **The cones route has two 404s and they do not say the same thing.**
+  `out_of_coverage` (no window reaches its threshold — the `detail` carries the
+  shortest window's two counts) is intercepted by `fetchTickerData`; a **bare**
+  404 is `TickerNotFoundError`, the same flat body as `/implied-volatility`
+  (`{"detail":"Ticker X introuvable"}`). The implied-volatility route has **only**
+  that bare one, so it gets its own fetcher and the marker is `symbolUnknown`,
+  deliberately **not** `unavailable` — that word is the SEC coverage gate's
+  vocabulary. **A 503 still throws** in both: an outage retries, an absence does
+  not.
+- **No verdict, and no position is held or implied.** This is a risk
+  measurement, never a suggested trade. `check:cones-iv` greps 24 stems by
+  **left** boundary and 19 whole words by **both** boundaries over the four
+  files with comments stripped, **and over the strings actually served**, plus
+  every hex, `rgb()`/`hsl()`, CSS colour name, `semantic-*` tint, trend arrow
+  and any sort of the content. **The list lives in the check and nowhere else:**
+  a module cannot cite the words it forbids. **Measured exception, and it is the
+  back's:** `refused.put_call_ratio` contains « verdict » inside its own
+  negation on all six payloads, so the check pins that location and count
+  instead of dropping the word from the list.
+- **Three corrections measured against the brief and the previous agent's work**,
+  carried in the checks: the bare-404 fixture had frozen
+  `{"detail":"Not Found"}`, which was the **FastAPI router's** 404 on a path not
+  yet deployed — a deployment artefact captured before back #157 merged, not a
+  contract term, and the screen had turned it into a hardcoded sentence
+  (« soit la version déployée ne sert pas encore cette route ») that went false
+  on merge, the **fourth** such sentence in this repo; §10.1's premise was
+  backwards (the **left-boundary** form does not match « afficherait » — the
+  **substring** form does, which is what `check-news.mjs` actually says, and the
+  real counter-example is a word that **starts** with the forbidden one, like
+  « cherche » or « achats »); and the accent witness compared a **global** count
+  against the file total, where the quantity is **per file** — the two hooks
+  carry no accent outside a stripped comment, so « 6 » was measuring emptiness.
 
 ### Non-US coverage — two paths, two depths, and `source_kind` separates them
 
