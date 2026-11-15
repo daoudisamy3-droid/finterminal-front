@@ -1,0 +1,560 @@
+{
+  "_provenance": "routes reelles du back sur base SQLite d'exemple, voir gen_fund_fixtures.py",
+  "book": {
+    "source": "fund_book",
+    "data": {
+      "lines": [
+        {
+          "position_id": 1,
+          "proposal_id": 1,
+          "symbol": "EXA",
+          "quote_symbol": "EXA",
+          "currency": "USD",
+          "role": "analyste-tech",
+          "conviction": 4.0,
+          "horizon_days": 180,
+          "thesis": "Exemple : marge brute en hausse sur quatre trimestres.",
+          "proposed_at": "2026-11-09T14:00:00",
+          "status": "OPEN",
+          "pending_reason": null,
+          "entry_date": "2026-11-09",
+          "entry_price": 100.0,
+          "quantity": 11.6,
+          "exit_date": null,
+          "exit_price": null,
+          "last_session": "2026-11-13",
+          "value_eur": 1110.0,
+          "cost_eur": 1000.0000000000001,
+          "pnl_eur": 109.99999999999989
+        },
+        {
+          "position_id": 2,
+          "proposal_id": 2,
+          "symbol": "EXB",
+          "quote_symbol": "EXB",
+          "currency": "USD",
+          "role": "analyste-energie",
+          "conviction": 2.0,
+          "horizon_days": 90,
+          "thesis": "Exemple : stocks en baisse, valorisation sous la médiane.",
+          "proposed_at": "2026-11-09T14:05:00",
+          "status": "CLOSED",
+          "pending_reason": null,
+          "entry_date": "2026-11-09",
+          "entry_price": 50.0,
+          "quantity": 23.2,
+          "exit_date": "2026-11-12",
+          "exit_price": 46.0,
+          "last_session": "2026-11-12",
+          "value_eur": 920.0000000000001,
+          "cost_eur": 1000.0000000000001,
+          "pnl_eur": -80.0
+        },
+        {
+          "position_id": 3,
+          "proposal_id": 3,
+          "symbol": "EXC.T",
+          "quote_symbol": "EXC.T",
+          "currency": null,
+          "role": "analyste-tech",
+          "conviction": 3.0,
+          "horizon_days": 365,
+          "thesis": "Exemple : ligne cotée en yen, hors des devises du livre.",
+          "proposed_at": "2026-11-10T14:00:00",
+          "status": "PENDING_ENTRY",
+          "pending_reason": "fx_unsupported_currency",
+          "entry_date": null,
+          "entry_price": null,
+          "quantity": null,
+          "exit_date": null,
+          "exit_price": null,
+          "last_session": null,
+          "value_eur": null,
+          "cost_eur": 1000.0,
+          "pnl_eur": null
+        },
+        {
+          "position_id": 4,
+          "proposal_id": 5,
+          "symbol": "EXD",
+          "quote_symbol": "EXD",
+          "currency": null,
+          "role": "analyste-sante",
+          "conviction": 5.0,
+          "horizon_days": 180,
+          "thesis": "Exemple : proposée après la clôture du vendredi.",
+          "proposed_at": "2026-11-13T22:00:00",
+          "status": "PENDING_ENTRY",
+          "pending_reason": "no_session_after_proposal",
+          "entry_date": null,
+          "entry_price": null,
+          "quantity": null,
+          "exit_date": null,
+          "exit_price": null,
+          "last_session": null,
+          "value_eur": null,
+          "cost_eur": 1000.0,
+          "pnl_eur": null
+        }
+      ],
+      "totals": {
+        "lines": 4,
+        "open": 1,
+        "unpriced_lines": 0,
+        "value_eur": 1110.0,
+        "cost_eur": 1000.0000000000001,
+        "pnl_eur": 109.99999999999989
+      },
+      "book_currencies": [
+        "EUR",
+        "USD"
+      ]
+    },
+    "family": "fund"
+  },
+  "scorecard": {
+    "source": "fund_scorecard",
+    "data": {
+      "as_of": "2026-11-15",
+      "overall": {
+        "proposals": 5,
+        "positions": 4,
+        "pending_entry": 2,
+        "open": 1,
+        "closed": 1,
+        "hit_rate": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 1,
+          "observations_required": 25
+        },
+        "hit_rate_vs_benchmark": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 1,
+          "observations_required": 25
+        },
+        "mean_realized_return_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 1,
+          "observations_required": 25
+        },
+        "information_coefficient": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 0,
+          "observations_required": 17,
+          "t_statistic": null,
+          "method": "spearman_rank_correlation"
+        }
+      },
+      "by_role": [
+        {
+          "role": "analyste-energie",
+          "book": {
+            "sessions": 3,
+            "sessions_skipped": [],
+            "first_session": "2026-11-09",
+            "last_session": "2026-11-12",
+            "twr_pct": -8.000000000000007,
+            "value_eur": 920.0000000000001,
+            "drawdown": {
+              "first_session": "2026-11-09",
+              "last_session": "2026-11-12",
+              "sessions": 4,
+              "max_drawdown_pct": -8.000000000000007,
+              "peak_date": "2026-11-09",
+              "trough_date": "2026-11-12",
+              "recovered": false,
+              "recovery_date": null,
+              "recovery_sessions": null,
+              "peak_to_recovery_days": null,
+              "current_drawdown_pct": -8.000000000000007,
+              "current_peak_date": "2026-11-09",
+              "unavailable_reason": null
+            },
+            "regression": {
+              "observations": 3,
+              "beta": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 378
+              },
+              "beta_standard_error": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 378
+              },
+              "beta_blume": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 378
+              },
+              "correlation": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 378
+              },
+              "r_squared": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 378
+              },
+              "alpha_annualized_pct": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 756
+              },
+              "alpha_annualized_standard_error_pct": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 3,
+                "observations_required": 756
+              }
+            }
+          },
+          "proposals": 2,
+          "positions": 1,
+          "pending_entry": 0,
+          "open": 0,
+          "closed": 1,
+          "hit_rate": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 1,
+            "observations_required": 25
+          },
+          "hit_rate_vs_benchmark": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 1,
+            "observations_required": 25
+          },
+          "mean_realized_return_pct": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 1,
+            "observations_required": 25
+          },
+          "information_coefficient": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 17,
+            "t_statistic": null,
+            "method": "spearman_rank_correlation"
+          }
+        },
+        {
+          "role": "analyste-sante",
+          "book": {
+            "sessions": 0,
+            "sessions_skipped": [],
+            "first_session": null,
+            "last_session": null,
+            "twr_pct": null,
+            "value_eur": null,
+            "drawdown": {
+              "first_session": null,
+              "last_session": null,
+              "sessions": 0,
+              "max_drawdown_pct": null,
+              "peak_date": null,
+              "trough_date": null,
+              "recovered": null,
+              "recovery_date": null,
+              "recovery_sessions": null,
+              "peak_to_recovery_days": null,
+              "current_drawdown_pct": null,
+              "current_peak_date": null,
+              "unavailable_reason": "insufficient_history"
+            },
+            "regression": {
+              "observations": 0,
+              "beta": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 378
+              },
+              "beta_standard_error": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 378
+              },
+              "beta_blume": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 378
+              },
+              "correlation": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 378
+              },
+              "r_squared": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 378
+              },
+              "alpha_annualized_pct": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 756
+              },
+              "alpha_annualized_standard_error_pct": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 0,
+                "observations_required": 756
+              }
+            }
+          },
+          "proposals": 1,
+          "positions": 1,
+          "pending_entry": 1,
+          "open": 0,
+          "closed": 0,
+          "hit_rate": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "hit_rate_vs_benchmark": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "mean_realized_return_pct": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "information_coefficient": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 17,
+            "t_statistic": null,
+            "method": "spearman_rank_correlation"
+          }
+        },
+        {
+          "role": "analyste-tech",
+          "book": {
+            "sessions": 4,
+            "sessions_skipped": [],
+            "first_session": "2026-11-09",
+            "last_session": "2026-11-13",
+            "twr_pct": 10.999999999999964,
+            "value_eur": 1110.0,
+            "drawdown": {
+              "first_session": "2026-11-09",
+              "last_session": "2026-11-13",
+              "sessions": 5,
+              "max_drawdown_pct": -0.9615384615384581,
+              "peak_date": "2026-11-10",
+              "trough_date": "2026-11-11",
+              "recovered": true,
+              "recovery_date": "2026-11-12",
+              "recovery_sessions": 1,
+              "peak_to_recovery_days": 2,
+              "current_drawdown_pct": 0.0,
+              "current_peak_date": "2026-11-13",
+              "unavailable_reason": null
+            },
+            "regression": {
+              "observations": 4,
+              "beta": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 378
+              },
+              "beta_standard_error": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 378
+              },
+              "beta_blume": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 378
+              },
+              "correlation": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 378
+              },
+              "r_squared": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 378
+              },
+              "alpha_annualized_pct": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 756
+              },
+              "alpha_annualized_standard_error_pct": {
+                "value": null,
+                "unavailable_reason": "insufficient_history",
+                "observations": 4,
+                "observations_required": 756
+              }
+            }
+          },
+          "proposals": 2,
+          "positions": 2,
+          "pending_entry": 1,
+          "open": 1,
+          "closed": 0,
+          "hit_rate": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "hit_rate_vs_benchmark": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "mean_realized_return_pct": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "information_coefficient": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 17,
+            "t_statistic": null,
+            "method": "spearman_rank_correlation"
+          }
+        }
+      ],
+      "book": {
+        "sessions": 4,
+        "sessions_skipped": [],
+        "first_session": "2026-11-09",
+        "last_session": "2026-11-13",
+        "twr_pct": 2.7777777777777457,
+        "value_eur": 1110.0,
+        "drawdown": {
+          "first_session": "2026-11-09",
+          "last_session": "2026-11-13",
+          "sessions": 5,
+          "max_drawdown_pct": -1.980198019801982,
+          "peak_date": "2026-11-10",
+          "trough_date": "2026-11-11",
+          "recovered": true,
+          "recovery_date": "2026-11-13",
+          "recovery_sessions": 2,
+          "peak_to_recovery_days": 3,
+          "current_drawdown_pct": 0.0,
+          "current_peak_date": "2026-11-13",
+          "unavailable_reason": null
+        },
+        "regression": {
+          "observations": 4,
+          "beta": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 378
+          },
+          "beta_standard_error": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 378
+          },
+          "beta_blume": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 378
+          },
+          "correlation": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 378
+          },
+          "r_squared": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 378
+          },
+          "alpha_annualized_pct": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 756
+          },
+          "alpha_annualized_standard_error_pct": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 4,
+            "observations_required": 756
+          }
+        }
+      },
+      "convention": {
+        "price_series": "close_split_adjusted_only",
+        "total_return_rule": "price_only_both_sides",
+        "book_currencies": [
+          "EUR",
+          "USD"
+        ],
+        "benchmark_symbol": "ISDW.L",
+        "scoring_library": "finterminal.risk_metrics",
+        "trading_sessions_per_year": 252,
+        "min_closed_for_hit_rate": 25,
+        "min_proposals_for_information_coefficient": 17,
+        "min_sessions_for_beta": 378,
+        "min_sessions_for_alpha": 756
+      },
+      "caveats": [
+        "Aucun dividende n'est crédité au livre fictif, et la référence est lue en prix elle aussi — la comparaison est symétrique, mais un ETF de capitalisation réinvestit ses coupons dans son propre cours et garde donc un avantage que ce lot ne corrige pas.",
+        "Aucun frais de courtage, aucun écart achat-vente, aucun impact de marché. Sur le compte réel, les frais mesurés pèsent 52 % du gain total : un livre fictif rentable ne dit pas qu'il l'aurait été.",
+        "Le livre ne porte que des lignes en euro et en dollar, parce que le dépôt n'a qu'un seul chemin de change. Une proposition sur une autre devise est enregistrée et reste en attente d'entrée.",
+        "Les propositions ne sont pas des recommandations d'achat et aucune n'est exécutée : ce livre existe pour noter un dispositif, pas pour décider à la place de son utilisateur."
+      ],
+      "benchmark_available": true
+    },
+    "family": "fund"
+  },
+  "unreachable": {
+    "source": "none",
+    "data": {
+      "unavailable_reason": "store_unreachable"
+    },
+    "family": "fund"
+  }
+}
