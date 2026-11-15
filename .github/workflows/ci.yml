@@ -1,0 +1,34 @@
+# Contrôle automatique de chaque PR du front (et de main).
+# Trois signaux, tous lus par leur CODE DE SORTIE (voir CLAUDE.md) :
+#   1. npm run build        — la syntaxe et l'assemblage, que les check:* ne voient pas ;
+#   2. tous les check:*     — énumérés depuis package.json, la seule liste qui fait foi ;
+#   3. npm run smoke        — un vrai navigateur ouvre chaque page : ni exception, ni écran blanc.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Tous les check:* de package.json
+        run: |
+          echec=0
+          for s in $(node -e "console.log(Object.keys(require('./package.json').scripts).filter(k=>k.startsWith('check:')).join(' '))"); do
+            if npm run -s "$s" > "/tmp/$s.log" 2>&1; then echo "ok    $s"; else echo "ÉCHEC $s"; tail -20 "/tmp/$s.log"; echec=1; fi
+          done
+          exit $echec
+      - name: Navigateur Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Chaque page s'ouvre sans planter
+        run: npm run smoke

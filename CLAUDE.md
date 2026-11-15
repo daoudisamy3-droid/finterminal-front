@@ -9,7 +9,10 @@ npm install
 npm run dev        # Vite dev server on :5173 (host: true)
 npm run build      # production build to dist/
 npm run preview    # serve dist/ on :5173
+npm run smoke      # after build: Chromium opens every route, fails on an uncaught exception or a blank screen
 ```
+
+**CI (`.github/workflows/ci.yml`) runs on every PR and on `main`**: `npm run build`, then every `check:*` enumerated from `package.json`, then `npm run smoke`. A route added to `main.jsx` must be added to `PAGES` in `scripts/smoke-pages.mjs`. The smoke runs with no reachable back (no key, no CORS origin), so it proves each page renders its error states without crashing — not that data shows. `node scripts/smoke-pages.mjs --base <url> --captures <dir>` points it at a served front (production after a merge) and saves a full-page capture per route.
 
 There is no test runner, linter, formatter, or TypeScript in this project. Verification is done by `npm run build`, the **twenty-seven `npm run check:*` scripts** (**4 374 assertions**, counted 2026-10-10 by running all twenty-seven and reading each **exit code** — not estimated; replayed on real production payloads frozen under `scripts/fixtures/`), and running `npm run dev` to look at the page.
 
