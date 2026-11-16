@@ -9,6 +9,9 @@ import { useTickerDcf } from '../../hooks/useTickerDcf';
 import { useTickerValuationBands } from '../../hooks/useTickerValuationBands';
 import { useTickerRelativeValuation } from '../../hooks/useTickerRelativeValuation';
 import { useTickerShareholderReturns } from '../../hooks/useTickerShareholderReturns';
+import { useTickerQuality } from '../../hooks/useTickerQuality';
+import SolvencyBlock from '../../components/valuation/SolvencyBlock';
+import { SOLVENCY_YEARS } from '../../components/valuation/solvencyLabels';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import LazySection from '../../components/macro/LazySection';
 import ValuationCard from '../../components/valuation/ValuationCard';
@@ -127,6 +130,8 @@ export default function ValuationTab() {
   const { data: divStats } = useTickerDividendStats(upperSymbol);
 
   const dcfQuery = useTickerDcf(upperSymbol, { horizonYears, terminalGrowth, equityRiskPremium });
+  // Dernier exercice seul : le bloc de solidité ne lit que lui (R3-2).
+  const solvencyQuery = useTickerQuality(upperSymbol, SOLVENCY_YEARS);
 
   if (ratiosLoading) {
     return (
@@ -180,7 +185,9 @@ export default function ValuationTab() {
               : undefined,
         },
         { label: 'ROA', value: pct(ratios.roa) },
-        { label: 'ROIC', value: pct(ratios.roic) },
+        // ROIC : lu dans `/quality` par le bloc « Solidité financière — comptes
+        // publiés » ci-dessous (R3-2). La case lisait ici un nom FMP absent de
+        // la source servie et restait « — » sur toute cotation.
         { label: 'Marge brute', value: pct(ratios.grossMargin) },
         { label: 'Marge opérationnelle', value: pct(ratios.operatingMargin) },
         {
@@ -232,19 +239,10 @@ export default function ValuationTab() {
               : undefined,
         },
         { label: 'Quick Ratio', value: num(ratios.quickRatio, 2) },
-        {
-          label: 'Dette / EBITDA',
-          value: num(ratios.debtEbitda, 2),
-          color:
-            ratios.debtEbitda !== null && !isNaN(ratios.debtEbitda)
-              ? ratios.debtEbitda < 2
-                ? 'text-semantic-positive'
-                : ratios.debtEbitda > 4
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
-        },
-        { label: 'Couverture intérêts', value: num(ratios.interestCoverage, 1) },
+        // Dette / EBITDA et couverture des intérêts : lues dans `/quality`
+        // (bloc `solvency`, back #259) par le bloc sous les cartes (R3-2), avec
+        // statut et raison. Elles lisaient ici `netDebtToEBITDA` et
+        // `interestCoverage`, que la source servie ne porte pas.
       ]
     : [];
 
@@ -319,6 +317,10 @@ export default function ValuationTab() {
           <ValuationCard title="Dividendes" icon={Coins} metrics={dividendMetrics} />
         </div>
       )}
+
+      {/* Hors de la branche des ratios : une panne de `/ratios` n'éteint pas
+          les comptes publiés, et inversement. */}
+      <SolvencyBlock query={solvencyQuery} />
 
       {/* ===================== VALEUR INTRINSÈQUE ===================== */}
       <h2 className="text-xxs uppercase tracking-wider text-text-tertiary pt-2">

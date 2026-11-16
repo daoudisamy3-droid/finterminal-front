@@ -1,0 +1,4356 @@
+{
+  "_provenance": "route reelle get_quality_scores du back (main apres #259), vrai YFinanceService, reseau reel, service SEC non cable (cotations hors US) ; years=1 ; voir gen_quality_solvency_2026_11_16.py",
+  "AIXA.DE": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "AIXTRON SE",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "EUR",
+      "balance_sheet": "classified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "EUR",
+        "reporting_currency": "EUR",
+        "currency_basis": {
+          "relation": "same",
+          "factor": 1,
+          "fx_pair_needed": null
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Income"
+          }
+        ],
+        "income_tax": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Long Term Debt And Capital Lease Obligation"
+          }
+        ],
+        "debt_current": [],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Assets"
+          }
+        ],
+        "liabilities_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Liabilities"
+          }
+        ],
+        "shares_outstanding_end": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Gross Profit"
+          }
+        ],
+        "retained_earnings": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Accounts Receivable"
+          }
+        ],
+        "ppe_net": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.09363279009828328,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.15313393896706867,
+              "asset_turnover": 0.5352578374526223,
+              "equity_multiplier": 1.1423349805432936
+            },
+            "five_factor": {
+              "value": 0.09363279009828328,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.8485786827301239,
+              "interest_burden": 0.9414780929526237,
+              "operating_margin": 0.19167660883439464,
+              "asset_turnover": 0.5352578374526223,
+              "equity_multiplier": 1.1423349805432936
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 5,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 5,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.08368822461402198,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.20459805555255517,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.019504564134125983,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.12090983093853319,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": -0.00024478247848897834,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": 1.4873205172179447,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.001011761046531396,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.015001618511034145,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.06824626409818248,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 12.861209697378039,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.540512780070457,
+              "x2": 0.37997351370430177,
+              "x3": 0.10259640713495027,
+              "x4": 7.035508904279001,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -3.321550342747882,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.7687065708092162,
+              "gmi": 1.037547189465757,
+              "aqi": 0.9289832364240137,
+              "sgi": 0.879008274382896,
+              "depi": 0.9120668120695624,
+              "sgai": 1.1973540853104332,
+              "lvgi": 0.7364433511394722,
+              "tata": -0.11842182455377709
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.11965289553341076,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 133.51439299123905,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": -0.8530784564769947,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.023224154417127205,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 123406000.0,
+            "gross_debt": 2866000.0,
+            "net_debt": -105275000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 4,
+          "roic": 0,
+          "piotroski_complete": 2,
+          "piotroski_any": 3,
+          "altman_z": 0,
+          "altman_z2": 4,
+          "beneish": 3,
+          "sloan_cash_flow": 3,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 4,
+          "net_debt_to_ebitda": 4,
+          "gross_debt_to_ebitda": 4
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "EUR",
+      "quote_currency": "EUR",
+      "currency_basis": {
+        "relation": "same",
+        "factor": 1,
+        "fx_pair_needed": null
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 32,
+        "missing_concepts": [
+          "debt_current",
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "share_repurchases",
+          "income_taxes_payable"
+        ],
+        "years_min": 2022,
+        "years_max": 2025,
+        "depth": 4,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 4 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "AIXA.DE",
+    "family": "quality"
+  },
+  "6525.T": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "Kokusai Electric Corporation",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "JPY",
+      "balance_sheet": "classified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "JPY",
+        "reporting_currency": "JPY",
+        "currency_basis": {
+          "relation": "same",
+          "factor": 1,
+          "fx_pair_needed": null
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Operating Income"
+          }
+        ],
+        "income_tax": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Long Term Debt"
+          }
+        ],
+        "debt_current": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Current Debt"
+          }
+        ],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Current Assets"
+          }
+        ],
+        "liabilities_current": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Current Liabilities"
+          }
+        ],
+        "shares_outstanding_end": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Gross Profit"
+          }
+        ],
+        "retained_earnings": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Accounts Receivable"
+          }
+        ],
+        "ppe_net": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2026,
+          "fiscal_period_end": "2026-03-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.13726912026268984,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.12803780856648192,
+              "asset_turnover": 0.6536181594737223,
+              "equity_multiplier": 1.6402517444246818
+            },
+            "five_factor": {
+              "value": 0.13726912026268984,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.7388252043496404,
+              "interest_burden": 0.9737785639162444,
+              "operating_margin": 0.17796570514592966,
+              "asset_turnover": 0.6536181594737223,
+              "equity_multiplier": 1.6402517444246818
+            }
+          },
+          "roic": {
+            "value": 0.1475062456115886,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 30909491249.171555,
+            "invested_capital": 209547000000.0,
+            "tax_rate_effective": 0.2611747956503596,
+            "tax_rate_applied": 0.2611747956503596,
+            "tax_rate_bounded": false,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 5,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 5,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.08813453114385439,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.14289688210077536,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.007765403065445273,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.05476235095692099,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": -0.030023730461054655,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.04255535644860155,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.0028799596264493547,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.014003296123614398,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.051927886891330495,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 5.89180475752665,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.2644456678288819,
+              "x2": 0.5323251533401175,
+              "x3": 0.1163216166469257,
+              "x4": 1.5618856312505343,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -2.832561565065725,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.9002690158584524,
+              "gmi": 1.0340035208082134,
+              "aqi": 0.9252252107711658,
+              "sgi": 0.9838699551757187,
+              "depi": 1.0258972020312596,
+              "sgai": 1.1088634911927748,
+              "lvgi": 0.9238971609435278,
+              "tata": -0.051999399429457985
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.05334512315130425,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "income_taxes_payable[2026]",
+                "income_taxes_payable[2025]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 28.852413793103448,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": -0.17326917936380648,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.8343580147910541,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 56115000000.0,
+            "gross_debt": 46820000000.0,
+            "net_debt": -9723000000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 4,
+          "roic": 4,
+          "piotroski_complete": 2,
+          "piotroski_any": 3,
+          "altman_z": 0,
+          "altman_z2": 4,
+          "beneish": 3,
+          "sloan_cash_flow": 3,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 4,
+          "net_debt_to_ebitda": 4,
+          "gross_debt_to_ebitda": 4
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "JPY",
+      "quote_currency": "JPY",
+      "currency_basis": {
+        "relation": "same",
+        "factor": 1,
+        "fx_pair_needed": null
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 31,
+        "missing_concepts": [
+          "share_based_compensation",
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "share_issuance_proceeds",
+          "research_and_development",
+          "income_taxes_payable"
+        ],
+        "years_min": 2023,
+        "years_max": 2026,
+        "depth": 4,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Yahoo sert `0` là où un émetteur n'a rien publié : sur share_repurchases, un zéro ne se distingue pas d'une ligne absente.",
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 4 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "6525.T",
+    "family": "quality"
+  },
+  "8306.T": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "Mitsubishi UFJ Financial Group, Inc.",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "JPY",
+      "balance_sheet": "unclassified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "JPY",
+        "reporting_currency": "JPY",
+        "currency_basis": {
+          "relation": "same",
+          "factor": 1,
+          "fx_pair_needed": null
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [],
+        "income_tax": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Long Term Debt"
+          }
+        ],
+        "debt_current": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Current Debt"
+          }
+        ],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [],
+        "liabilities_current": [],
+        "shares_outstanding_end": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [],
+        "retained_earnings": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [],
+        "ppe_net": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2026,
+          "fiscal_period_end": "2026-03-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.10897120594198448,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.32272153434492845,
+              "asset_turnover": 0.017420837172640438,
+              "equity_multiplier": 19.382723026446932
+            },
+            "five_factor": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "not_applicable",
+            "reason": "not_applicable_to_unclassified_balance_sheet",
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": null,
+            "status": "not_applicable",
+            "reason": "not_applicable_to_unclassified_balance_sheet",
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": null,
+            "criteria_evaluated": 0,
+            "criteria_total": 9,
+            "complete": false,
+            "criteria": {
+              "roa_positive": null,
+              "cfo_positive": null,
+              "roa_improving": null,
+              "cfo_exceeds_net_income": null,
+              "leverage_not_increasing": null,
+              "current_ratio_improving": null,
+              "no_share_issuance": null,
+              "gross_margin_improving": null,
+              "asset_turnover_improving": null
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "position": null
+            }
+          },
+          "beneish": {
+            "value": null,
+            "status": "not_applicable",
+            "reason": "not_applicable_to_unclassified_balance_sheet",
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": null,
+              "gmi": null,
+              "aqi": null,
+              "sgi": null,
+              "depi": null,
+              "sgai": null,
+              "lvgi": null,
+              "tata": null
+            },
+            "missing_variables": [
+              "dsri",
+              "gmi",
+              "aqi",
+              "sgi",
+              "depi",
+              "sgai",
+              "lvgi",
+              "tata"
+            ],
+            "position": null
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "not_applicable",
+              "reason": "not_applicable_to_unclassified_balance_sheet",
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": null,
+            "gross_debt": null,
+            "net_debt": null,
+            "current_debt_basis": null,
+            "current_debt_reason": null
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 0,
+          "roic": 0,
+          "piotroski_complete": 0,
+          "piotroski_any": 0,
+          "altman_z": 0,
+          "altman_z2": 0,
+          "beneish": 0,
+          "sloan_cash_flow": 0,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 0,
+          "net_debt_to_ebitda": 0,
+          "gross_debt_to_ebitda": 0
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "JPY",
+      "quote_currency": "JPY",
+      "currency_basis": {
+        "relation": "same",
+        "factor": 1,
+        "fx_pair_needed": null
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 26,
+        "missing_concepts": [
+          "operating_income",
+          "gross_profit",
+          "assets_current",
+          "liabilities_current",
+          "share_based_compensation",
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "research_and_development",
+          "inventory",
+          "accounts_receivable",
+          "income_taxes_payable"
+        ],
+        "years_min": 2023,
+        "years_max": 2026,
+        "depth": 4,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 4 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "8306.T",
+    "family": "quality"
+  },
+  "NEL.OL": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "Nel ASA",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "NOK",
+      "balance_sheet": "classified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "NOK",
+        "reporting_currency": "NOK",
+        "currency_basis": {
+          "relation": "same",
+          "factor": 1,
+          "fx_pair_needed": null
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Income"
+          }
+        ],
+        "income_tax": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2021,
+            "to": 2024,
+            "tag": "yfinance-normalised:Long Term Debt"
+          }
+        ],
+        "debt_current": [],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Assets"
+          }
+        ],
+        "liabilities_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Liabilities"
+          }
+        ],
+        "shares_outstanding_end": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Gross Profit"
+          }
+        ],
+        "retained_earnings": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Accounts Receivable"
+          }
+        ],
+        "ppe_net": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": -0.3216522089106965,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": -1.3135693178585297,
+              "asset_turnover": 0.194300311166487,
+              "equity_multiplier": 1.260259692976401
+            },
+            "five_factor": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_pretax_or_operating_income",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "long_term_debt[2025]",
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 2,
+            "status": "partial",
+            "reason": null,
+            "missing_inputs": [
+              "long_term_debt[2025]"
+            ],
+            "definition": "piotroski",
+            "score": 2,
+            "criteria_evaluated": 8,
+            "criteria_total": 9,
+            "complete": false,
+            "criteria": {
+              "roa_positive": {
+                "value": -0.20067805460856963,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": -0.04009938117563305,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.16957949561291988,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.16057867343293658,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "long_term_debt[2025]"
+                ]
+              },
+              "current_ratio_improving": {
+                "value": 0.5050489044528739,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.10002501808492041,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.053373768375062025,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.024127176801323147,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 3.078938474908229,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.44828894745676273,
+              "x2": -0.9093429028863597,
+              "x3": -0.13866235531081142,
+              "x4": 3.842316067323858,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": null,
+            "missing_inputs": [
+              "long_term_debt[2025]"
+            ],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.4961899946791145,
+              "gmi": 1.0913886581665377,
+              "aqi": 0.804699779614823,
+              "sgi": 0.6929331344713935,
+              "depi": 0.24083454059882548,
+              "sgai": 0.9543460680055545,
+              "lvgi": null,
+              "tata": -0.20422761957637459
+            },
+            "missing_variables": [
+              "lvgi"
+            ],
+            "position": null
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.17979185588831728,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": -41.22636756238004,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "long_term_debt[2025]"
+              ],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "long_term_debt[2025]"
+              ],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 402554000.0,
+            "gross_debt": null,
+            "net_debt": null,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 0,
+          "roic": 0,
+          "piotroski_complete": 1,
+          "piotroski_any": 3,
+          "altman_z": 0,
+          "altman_z2": 4,
+          "beneish": 2,
+          "sloan_cash_flow": 3,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 4,
+          "net_debt_to_ebitda": 0,
+          "gross_debt_to_ebitda": 0
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "NOK",
+      "quote_currency": "NOK",
+      "currency_basis": {
+        "relation": "same",
+        "factor": 1,
+        "fx_pair_needed": null
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 33,
+        "missing_concepts": [
+          "debt_current",
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "income_taxes_payable"
+        ],
+        "years_min": 2021,
+        "years_max": 2025,
+        "depth": 5,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Yahoo sert `0` là où un émetteur n'a rien publié : sur share_repurchases, un zéro ne se distingue pas d'une ligne absente.",
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 5 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "NEL.OL",
+    "family": "quality"
+  },
+  "ITM.L": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "ITM Power Plc",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "GBP",
+      "balance_sheet": "classified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "GBp",
+        "reporting_currency": "GBP",
+        "currency_basis": {
+          "relation": "minor_unit",
+          "factor": 100,
+          "fx_pair_needed": null
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Operating Income"
+          }
+        ],
+        "income_tax": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Long Term Debt And Capital Lease Obligation"
+          }
+        ],
+        "debt_current": [],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Current Assets"
+          }
+        ],
+        "liabilities_current": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Current Liabilities"
+          }
+        ],
+        "shares_outstanding_end": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Gross Profit"
+          }
+        ],
+        "retained_earnings": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Accounts Receivable"
+          }
+        ],
+        "ppe_net": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2023,
+            "to": 2026,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2026,
+          "fiscal_period_end": "2026-04-30",
+          "dupont": {
+            "three_factor": {
+              "value": -0.10408996251561849,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": -0.572593763603455,
+              "asset_turnover": 0.11743071380719591,
+              "equity_multiplier": 1.548034152436485
+            },
+            "five_factor": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_pretax_or_operating_income",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2026]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 4,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 4,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": -0.07308371641459335,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": -0.07015358341813759,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": 0.046133845486077456,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.002930132996455767,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.004622367101344445,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.3388711874577214,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.12015338778698564,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.7699346580162022,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.05942960038372254,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 1.5382389597530708,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.5233680313600568,
+              "x2": -0.9996421681917117,
+              "x3": -0.08216679267009791,
+              "x4": 1.824703799122987,
+              "position": "between_reference_thresholds"
+            }
+          },
+          "beneish": {
+            "value": null,
+            "status": "undefined",
+            "reason": "non_positive_denominator:gmi",
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.508329653418391,
+              "gmi": null,
+              "aqi": 0.9892776056051691,
+              "sgi": 1.676152073732719,
+              "depi": 0.9581739677668921,
+              "sgai": 1.2909533450779496,
+              "lvgi": 1.109870264424705,
+              "tata": -0.002695845653419715
+            },
+            "missing_variables": [
+              "gmi"
+            ],
+            "position": null
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.0028081110128677063,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2026]",
+                "income_taxes_payable[2025]",
+                "current_debt[2026]",
+                "current_debt[2025]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": -24.788961038961038,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": -21826000.0,
+            "gross_debt": 12983000.0,
+            "net_debt": -202635000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 0,
+          "roic": 0,
+          "piotroski_complete": 2,
+          "piotroski_any": 3,
+          "altman_z": 0,
+          "altman_z2": 4,
+          "beneish": 0,
+          "sloan_cash_flow": 3,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 4,
+          "net_debt_to_ebitda": 0,
+          "gross_debt_to_ebitda": 0
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "GBP",
+      "quote_currency": "GBp",
+      "currency_basis": {
+        "relation": "minor_unit",
+        "factor": 100,
+        "fx_pair_needed": null
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 30,
+        "missing_concepts": [
+          "debt_current",
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "dividends_paid",
+          "share_repurchases",
+          "goodwill",
+          "income_taxes_payable"
+        ],
+        "years_min": 2022,
+        "years_max": 2026,
+        "depth": 5,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 5 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "ITM.L",
+    "family": "quality"
+  },
+  "RIO.L": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "Rio Tinto Group",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "USD",
+      "balance_sheet": "classified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "GBp",
+        "reporting_currency": "USD",
+        "currency_basis": {
+          "relation": "fx_needed",
+          "factor": null,
+          "fx_pair_needed": "GBp/USD"
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Income"
+          }
+        ],
+        "income_tax": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Long Term Debt"
+          }
+        ],
+        "debt_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Debt"
+          }
+        ],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2021,
+            "to": 2024,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Assets"
+          }
+        ],
+        "liabilities_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Liabilities"
+          }
+        ],
+        "shares_outstanding_end": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Gross Profit"
+          }
+        ],
+        "retained_earnings": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Accounts Receivable"
+          }
+        ],
+        "ppe_net": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.1602173528607945,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.17290676289947604,
+              "asset_turnover": 0.4499383303929681,
+              "equity_multiplier": 2.0594183560278445
+            },
+            "five_factor": {
+              "value": 0.1602173528607945,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.6841021416803954,
+              "interest_burden": 0.9430346970481616,
+              "operating_margin": 0.2680176272597939,
+              "asset_turnover": 0.4499383303929681,
+              "equity_multiplier": 2.0594183560278445
+            }
+          },
+          "roic": {
+            "value": 0.14072387527417443,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 10868104887.424492,
+            "invested_capital": 77230000000.0,
+            "tax_rate_effective": 0.2964717188358045,
+            "tax_rate_applied": 0.2964717188358045,
+            "tax_rate_bounded": false,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 3,
+            "status": "partial",
+            "reason": null,
+            "missing_inputs": [
+              "operating_cash_flow[2025]"
+            ],
+            "definition": "piotroski",
+            "score": 3,
+            "criteria_evaluated": 7,
+            "criteria_total": 9,
+            "complete": false,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.09695872978810344,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "operating_cash_flow[2025]"
+                ]
+              },
+              "roa_improving": {
+                "value": -0.014601980600215135,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "operating_cash_flow[2025]"
+                ]
+              },
+              "leverage_not_increasing": {
+                "value": 0.06476623648608675,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.18352888574396317,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.0007550493668098968,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.00997653212213128,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.04256784537855548,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 3.405107303430699,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.0518258887449064,
+              "x2": 0.36362429938642643,
+              "x3": 0.12059140372515652,
+              "x4": 1.0184190706964864,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": null,
+            "missing_inputs": [
+              "operating_cash_flow[2025]"
+            ],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.0556572817018353,
+              "gmi": 0.9826280970830065,
+              "aqi": 1.076645224735273,
+              "sgi": 1.0741734690074174,
+              "depi": 1.1223041955931194,
+              "sgai": 0.8705094708531405,
+              "lvgi": 1.2075921053732532,
+              "tata": null
+            },
+            "missing_variables": [
+              "tata"
+            ],
+            "position": null
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "operating_cash_flow[2025]"
+              ],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 8.44614543466375,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": 0.6822701475595914,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.9957321225879682,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 22025000000.0,
+            "gross_debt": 21931000000.0,
+            "net_debt": 15027000000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 4,
+          "roic": 4,
+          "piotroski_complete": 1,
+          "piotroski_any": 3,
+          "altman_z": 0,
+          "altman_z2": 4,
+          "beneish": 2,
+          "sloan_cash_flow": 2,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 4,
+          "net_debt_to_ebitda": 4,
+          "gross_debt_to_ebitda": 4
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "USD",
+      "quote_currency": "GBp",
+      "currency_basis": {
+        "relation": "fx_needed",
+        "factor": null,
+        "fx_pair_needed": "GBp/USD"
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 32,
+        "missing_concepts": [
+          "share_based_compensation",
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "share_issuance_proceeds",
+          "income_taxes_payable"
+        ],
+        "years_min": 2021,
+        "years_max": 2025,
+        "depth": 5,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Yahoo sert `0` là où un émetteur n'a rien publié : sur share_repurchases, un zéro ne se distingue pas d'une ligne absente.",
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 5 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "RIO.L",
+    "family": "quality"
+  },
+  "NOVO-B.CO": {
+    "source": "yfinance",
+    "data": {
+      "entity_name": "Novo Nordisk A/S",
+      "cik": null,
+      "cik_source": null,
+      "taxonomy": "yfinance-normalised",
+      "currency": "DKK",
+      "balance_sheet": "classified",
+      "issuer": {
+        "sic": null,
+        "sic_description": null
+      },
+      "market_data": {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": "yfinance",
+        "share_basis": "current_split_base",
+        "quote_currency": "DKK",
+        "reporting_currency": "DKK",
+        "currency_basis": {
+          "relation": "same",
+          "factor": 1,
+          "fx_pair_needed": null
+        }
+      },
+      "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+      "ratios_unit": "fraction (0.25 = 25 %)",
+      "definitions": {
+        "dupont_3": {
+          "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-3",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "dupont_5": {
+          "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+          "inputs": [
+            "net_income[t]",
+            "pretax_income[t]",
+            "operating_income[t]",
+            "revenues[t]",
+            "assets[t]",
+            "stockholders_equity[t]"
+          ],
+          "doc": "docs/quality-scores.md#dupont-5",
+          "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+        },
+        "roic": {
+          "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+          "inputs": [
+            "operating_income[t]",
+            "income_tax[t]",
+            "pretax_income[t]",
+            "stockholders_equity[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#roic",
+          "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+        },
+        "piotroski": {
+          "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+          "inputs": [
+            "net_income[t, t-1]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1, t-2]",
+            "long_term_debt[t, t-1]",
+            "assets_current[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "shares_outstanding_end[t, t-1]",
+            "gross_profit[t, t-1]",
+            "revenues[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#piotroski",
+          "reference": "Piotroski (2000), Journal of Accounting Research 38"
+        },
+        "altman_z": {
+          "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+          "reference_thresholds": [
+            1.81,
+            2.99
+          ],
+          "calibration_population": "industriels cotés (SIC 2000-3999)",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "liabilities[t]",
+            "revenues[t]",
+            "assets[t]",
+            "shares_outstanding_end[t]",
+            "cours de clôture à la fin d'exercice"
+          ],
+          "doc": "docs/quality-scores.md#altman-z",
+          "reference": "Altman (1968), Journal of Finance 23(4)"
+        },
+        "altman_z2": {
+          "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+          "reference_thresholds": [
+            1.1,
+            2.6
+          ],
+          "calibration_population": "non-industriels et émetteurs émergents",
+          "inputs": [
+            "assets_current[t]",
+            "liabilities_current[t]",
+            "retained_earnings[t]",
+            "operating_income[t]",
+            "stockholders_equity[t]",
+            "liabilities[t]",
+            "assets[t]"
+          ],
+          "doc": "docs/quality-scores.md#altman-z2",
+          "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+        },
+        "beneish": {
+          "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+          "inputs": [
+            "accounts_receivable[t, t-1]",
+            "revenues[t, t-1]",
+            "gross_profit[t, t-1]",
+            "assets_current[t, t-1]",
+            "ppe_net[t, t-1]",
+            "assets[t, t-1]",
+            "depreciation_amortization[t, t-1]",
+            "sga[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "long_term_debt[t, t-1]",
+            "net_income[t]",
+            "operating_cash_flow[t]"
+          ],
+          "reference_thresholds": [
+            -1.78
+          ],
+          "doc": "docs/quality-scores.md#beneish",
+          "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+        },
+        "sloan_cash_flow": {
+          "formula": "(NI − CFO) / actif moyen",
+          "inputs": [
+            "net_income[t]",
+            "operating_cash_flow[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-cash-flow",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "sloan_balance_sheet": {
+          "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+          "inputs": [
+            "assets_current[t, t-1]",
+            "cash_and_equivalents[t, t-1]",
+            "liabilities_current[t, t-1]",
+            "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+            "income_taxes_payable[t, t-1]",
+            "depreciation_amortization[t]",
+            "assets[t, t-1]"
+          ],
+          "doc": "docs/quality-scores.md#sloan-balance-sheet",
+          "reference": "Sloan (1996), The Accounting Review 71(3)"
+        },
+        "interest_coverage": {
+          "formula": "EBIT / charge d'intérêts",
+          "inputs": [
+            "operating_income[t]",
+            "interest_expense[t]"
+          ],
+          "doc": "docs/quality-scores.md#interest-coverage",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "net_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+            "cash_and_equivalents[t]"
+          ],
+          "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        },
+        "gross_debt_to_ebitda": {
+          "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+          "inputs": [
+            "operating_income[t]",
+            "depreciation_amortization[t]",
+            "long_term_debt[t]",
+            "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+          ],
+          "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+          "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+        }
+      },
+      "input_tags": {
+        "net_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net Income Common Stockholders"
+          }
+        ],
+        "revenues": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Revenue"
+          }
+        ],
+        "assets": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Assets"
+          }
+        ],
+        "stockholders_equity": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Stockholders Equity"
+          }
+        ],
+        "pretax_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Pretax Income"
+          }
+        ],
+        "operating_income": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Income"
+          }
+        ],
+        "income_tax": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Tax Provision"
+          }
+        ],
+        "long_term_debt": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Long Term Debt"
+          }
+        ],
+        "debt_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Debt"
+          }
+        ],
+        "long_term_debt_current": [],
+        "short_term_borrowings": [],
+        "cash_and_equivalents": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Cash And Cash Equivalents"
+          }
+        ],
+        "operating_cash_flow": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Operating Cash Flow"
+          }
+        ],
+        "assets_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Assets"
+          }
+        ],
+        "liabilities_current": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Current Liabilities"
+          }
+        ],
+        "shares_outstanding_end": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Ordinary Shares Number"
+          }
+        ],
+        "gross_profit": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Gross Profit"
+          }
+        ],
+        "retained_earnings": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Retained Earnings"
+          }
+        ],
+        "liabilities": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Total Liabilities Net Minority Interest"
+          }
+        ],
+        "accounts_receivable": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Accounts Receivable"
+          }
+        ],
+        "ppe_net": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Net PPE"
+          }
+        ],
+        "depreciation_amortization": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Depreciation And Amortization"
+          }
+        ],
+        "sga": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Selling General And Administration"
+          }
+        ],
+        "income_taxes_payable": [],
+        "interest_expense": [
+          {
+            "from": 2022,
+            "to": 2025,
+            "tag": "yfinance-normalised:Interest Expense"
+          }
+        ]
+      },
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.5278824202383958,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.3314329718116636,
+              "asset_turnover": 0.569281380433301,
+              "equity_multiplier": 2.79778610336671
+            },
+            "five_factor": {
+              "value": 0.5278824202383958,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.7846943465604412,
+              "interest_burden": 1.022575945103323,
+              "operating_margin": 0.4130471358682991,
+              "asset_turnover": 0.569281380433301,
+              "equity_multiplier": 2.79778610336671
+            }
+          },
+          "roic": {
+            "value": 0.3454593797723647,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 100172510893.21281,
+            "invested_capital": 289969000000.0,
+            "tax_rate_effective": 0.21530565343955876,
+            "tax_rate_applied": 0.21530565343955876,
+            "tax_rate_bounded": false,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 4,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 4,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.2199901209114533,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.25578678349762685,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.10113069209771086,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.03579666258617357,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.005536727405691799,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": 0.0561853261478767,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.00048158275984708855,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.036901941926800956,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.259666591214714,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 2.814820330375948,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": -0.07958710780214477,
+              "x2": 0.35972974864708546,
+              "x3": 0.23514004369112657,
+              "x4": 0.5562396984420461,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -2.6208676631925254,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.925346841557097,
+              "gmi": 1.0455699379072096,
+              "aqi": 0.9777803364112957,
+              "sgi": 1.0642589780408604,
+              "depi": 0.7634271283683164,
+              "sgai": 0.9800914055595651,
+              "lvgi": 0.9301382758445504,
+              "tata": -0.030701673598550014
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.03305398341351588,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 30.344188257665795,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": 0.6739692532531407,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.8599111885556898,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 142324000000.0,
+            "gross_debt": 122386000000.0,
+            "net_debt": 95922000000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ],
+      "coverage": {
+        "years_available": 4,
+        "years_served": 1,
+        "scores_computed": {
+          "dupont_3": 4,
+          "dupont_5": 4,
+          "roic": 4,
+          "piotroski_complete": 2,
+          "piotroski_any": 3,
+          "altman_z": 0,
+          "altman_z2": 4,
+          "beneish": 3,
+          "sloan_cash_flow": 3,
+          "sloan_balance_sheet": 0,
+          "interest_coverage": 4,
+          "net_debt_to_ebitda": 4,
+          "gross_debt_to_ebitda": 4
+        }
+      },
+      "source_kind": "yahoo_normalised_statements",
+      "reporting_currency": "DKK",
+      "quote_currency": "DKK",
+      "currency_basis": {
+        "relation": "same",
+        "factor": 1,
+        "fx_pair_needed": null
+      },
+      "fundamentals_coverage": {
+        "concepts_requested": 37,
+        "concepts_with_data": 33,
+        "missing_concepts": [
+          "long_term_debt_current",
+          "short_term_borrowings",
+          "share_issuance_proceeds",
+          "income_taxes_payable"
+        ],
+        "years_min": 2021,
+        "years_max": 2025,
+        "depth": 5,
+        "unit_mismatched": 0,
+        "currency_mismatched": 0,
+        "other_currencies": [],
+        "notes": [
+          "Aucun équivalent retenu chez Yahoo pour long_term_debt_current, short_term_borrowings — composantes que le dépôt interdit de reconstruire par somme.",
+          "Profondeur de 5 exercices : assez pour un ratio ou une croissance, pas pour un percentile ni une bande de multiples."
+        ]
+      },
+      "computed_at": "2026-11-16"
+    },
+    "symbol": "NOVO-B.CO",
+    "family": "quality"
+  },
+  "ZZZQEXEMPLE.DE": {
+    "_http_status": 404,
+    "detail": "Ticker ZZZQEXEMPLE.DE introuvable"
+  }
+}
