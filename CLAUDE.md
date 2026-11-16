@@ -159,6 +159,15 @@ Five EDGAR families are wired today: `holders` and `insiders` (`SmartMoneyTab`),
 
 **The dividend amount and its yield-on-cost follow the SAME display rule**, deliberately. The back cannot yet distinguish "no dividend received" from "zero", so rendering « 0,00 % » under a « — » would put two neighbouring cells in contradiction. The ambiguity stays in **one** place and lifts at once when the back serves `null`.
 
+### Portfolio › Fiche d'ordre sub-tab (F9a) — calculations, never an instruction
+
+Fourth sub-tab of `PortfolioPage`, over `GET /portfolio/order-ticket` (back lots 8b-1 to 8c-1, shape v4). Pure logic in `utils/orderTicket.js`, labels in `components/portfolio/orderTicketLabels.js`, rendering in `OrderTicketSection.jsx`, hook `useOrderTicket.js`, verified by `npm run check:order-ticket` (91 assertions). Fixtures: `order_ticket_2026_11_16.json` comes out of the **real route** on an in-memory SQLite base of **fictitious** orders (`EXA`, `EXB`), spread read by the real `YFinanceService` on KO and SPY — `gen_order_ticket_2026_11_16.py`; `order_ticket_prod_2026_11_16.json` is the production body read by the MCP. Rules:
+- **The query fires on submit only**: the key carries the SUBMITTED params, never the typing (a symbol letter would re-read two years of prices back-side). Empty fields send nothing; the venue is never derived from the symbol, the two currencies are DECLARED by the reader.
+- **`limit_exceeded` is `true` or `null`, never `false`** — the known cost is a LOWER BOUND of the full cost. `null` renders its served reason, never « sous la limite », and a `false` served by mistake is read as `null`.
+- **Three break-even amounts side by side** (99,71 € / 199,41 € / 498,53 € in production): a proportional FX markup eats the limit. None is chosen for the reader. The observed fee keeps its **four** decimals (0,9971 €): rounded it would read « 1,00 € ».
+- **A schedule `null` is never zero**: undeclared currencies, « no line in the schedule » (XETR, XTSE) and a zero rate (XNYS, XNAS → « 0,00 € ») are three different sentences. The three FTTs are named, never applied.
+- **The 422 on a venue outside the five is a VALUE** (`fetchOrderTicket` returns `{refused, detail}`, the back's sentence verbatim); any other error throws. Session hours are sliced from the served ISO, never converted to the reader's timezone. The spread is an ESTIMATE shown with its simulation band and window; no liquidity word. **Measured, contrary to the brief: SPY is ABOVE the 0,20 % floor** (0,2379 %), so no fixture carries `below_measurement_floor` — its label exists, unexercised.
+
 ### Portfolio › Benchmark sub-tab — two panels over two routes that always answer 200
 
 Backed by the back's `feat/isdw-composition`

@@ -373,6 +373,23 @@ export async function fetchMacroRegimeInflationLiquidity() {
   return data;
 }
 
+// Fiche d'ordre (back lots 8b-1 à 8c-1). 200 dans tous les cas servis, sauf
+// une place hors des cinq recoupées : 422 avec une phrase du back. Ce 422 est
+// une RÉPONSE (le choix de place est refusé), pas une panne : il revient comme
+// valeur `{refused, detail}`, et toute autre erreur lève toujours.
+export async function fetchOrderTicket(params = {}) {
+  try {
+    const { data } = await apiClient.get('/api/v1/portfolio/order-ticket', { params });
+    return data;
+  } catch (err) {
+    const detail = err?.response?.data?.detail;
+    if (err?.response?.status === 422 && typeof detail === 'string') {
+      return { refused: true, detail };
+    }
+    throw err;
+  }
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;

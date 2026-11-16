@@ -1,0 +1,1416 @@
+{
+  "_provenance": "route reelle get_order_ticket du back (bfc9d1e) sur une base SQLite d'exemple a symboles fictifs ; ecart lu par le vrai YFinanceService sur KO et SPY ; voir gen_order_ticket_2026_11_16.py",
+  "bare": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": null,
+        "rate_on_buy": null,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": null,
+      "date": "2026-11-16",
+      "session": null,
+      "unavailable_reason": "no_exchange"
+    },
+    "spread": null
+  },
+  "converted_over_limit": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": 150,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": 0.0064,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": 0.0,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": "EUR",
+        "order_currency": "USD",
+        "applies": true,
+        "fee_eur": 0.75,
+        "unavailable_reason": null,
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XNYS",
+        "rate_on_buy": 0.0,
+        "fee_eur": 0.0,
+        "unavailable_reason": null,
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": 0.75
+    },
+    "complete_cost_lower_bound_eur": 1.71,
+    "complete_cost_lower_bound_ratio": 0.0114,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": true,
+    "limit_verdict_reason": null,
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XNYS",
+      "timezone": "America/New_York",
+      "date": "2026-11-16",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": true,
+      "session": {
+        "date": "2026-11-16",
+        "open": {
+          "utc": "2026-11-16T14:30:00+00:00",
+          "local": "2026-11-16T09:30:00-05:00"
+        },
+        "close": {
+          "utc": "2026-11-16T21:00:00+00:00",
+          "local": "2026-11-16T16:00:00-05:00"
+        },
+        "early_close": false
+      },
+      "unavailable_reason": null
+    },
+    "spread": {
+      "basis": "estimated",
+      "estimator": "edge_ardia_guidotti_kroencke_2024",
+      "window_sessions": 252,
+      "sessions": 252,
+      "first_session": "2025-11-13",
+      "last_session": "2026-11-13",
+      "sessions_dropped": 0,
+      "spread_estimate": 0.004592,
+      "max_abs_daily_return": 0.04875,
+      "measurement_floor": 0.002,
+      "simulation_band": {
+        "true_spread": 0.005,
+        "median": 0.005,
+        "p10": 0.0039,
+        "p90": 0.0058
+      },
+      "unavailable_reason": null,
+      "symbol": "KO",
+      "quote_symbol": "KO"
+    }
+  },
+  "same_currency_lower_bound": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": 1000,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": 0.00096,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": 0.0,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": "EUR",
+        "order_currency": "EUR",
+        "applies": false,
+        "fee_eur": null,
+        "unavailable_reason": "same_currency_no_conversion",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XETR",
+        "rate_on_buy": null,
+        "fee_eur": null,
+        "unavailable_reason": "no_line_for_this_market_in_the_schedule",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": 0.0
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": 0.00096,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "complete_cost_is_a_lower_bound",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XETR",
+      "timezone": "Europe/Berlin",
+      "date": "2026-11-16",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": true,
+      "session": {
+        "date": "2026-11-16",
+        "open": {
+          "utc": "2026-11-16T08:00:00+00:00",
+          "local": "2026-11-16T09:00:00+01:00"
+        },
+        "close": {
+          "utc": "2026-11-16T16:30:00+00:00",
+          "local": "2026-11-16T17:30:00+01:00"
+        },
+        "early_close": false
+      },
+      "unavailable_reason": null
+    },
+    "spread": null
+  },
+  "london_tax": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": 500,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": 0.00192,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": 0.0,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": "EUR",
+        "order_currency": "GBP",
+        "applies": true,
+        "fee_eur": 2.5,
+        "unavailable_reason": null,
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XLON",
+        "rate_on_buy": 0.005,
+        "fee_eur": 2.5,
+        "unavailable_reason": null,
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": 5.0
+    },
+    "complete_cost_lower_bound_eur": 5.96,
+    "complete_cost_lower_bound_ratio": 0.01192,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": true,
+    "limit_verdict_reason": null,
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XLON",
+      "timezone": "Europe/London",
+      "date": "2026-11-16",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": true,
+      "session": {
+        "date": "2026-11-16",
+        "open": {
+          "utc": "2026-11-16T08:00:00+00:00",
+          "local": "2026-11-16T08:00:00+00:00"
+        },
+        "close": {
+          "utc": "2026-11-16T16:30:00+00:00",
+          "local": "2026-11-16T16:30:00+00:00"
+        },
+        "early_close": false
+      },
+      "unavailable_reason": null
+    },
+    "spread": null
+  },
+  "currencies_not_declared": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": 300,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": 0.0032,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": 0.0,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XNAS",
+        "rate_on_buy": 0.0,
+        "fee_eur": 0.0,
+        "unavailable_reason": null,
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": 0.0
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": 0.0032,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "complete_cost_is_a_lower_bound",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XNAS",
+      "timezone": "America/New_York",
+      "date": "2026-11-16",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": true,
+      "session": {
+        "date": "2026-11-16",
+        "open": {
+          "utc": "2026-11-16T14:30:00+00:00",
+          "local": "2026-11-16T09:30:00-05:00"
+        },
+        "close": {
+          "utc": "2026-11-16T21:00:00+00:00",
+          "local": "2026-11-16T16:00:00-05:00"
+        },
+        "early_close": false
+      },
+      "unavailable_reason": null
+    },
+    "spread": null
+  },
+  "closed_day": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XNYS",
+        "rate_on_buy": 0.0,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XNYS",
+      "timezone": "America/New_York",
+      "date": "2026-11-21",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": false,
+      "session": {
+        "date": "2026-11-23",
+        "open": {
+          "utc": "2026-11-23T14:30:00+00:00",
+          "local": "2026-11-23T09:30:00-05:00"
+        },
+        "close": {
+          "utc": "2026-11-23T21:00:00+00:00",
+          "local": "2026-11-23T16:00:00-05:00"
+        },
+        "early_close": false
+      },
+      "unavailable_reason": null
+    },
+    "spread": null
+  },
+  "early_close": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XNYS",
+        "rate_on_buy": 0.0,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XNYS",
+      "timezone": "America/New_York",
+      "date": "2026-11-27",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": true,
+      "session": {
+        "date": "2026-11-27",
+        "open": {
+          "utc": "2026-11-27T14:30:00+00:00",
+          "local": "2026-11-27T09:30:00-05:00"
+        },
+        "close": {
+          "utc": "2026-11-27T18:00:00+00:00",
+          "local": "2026-11-27T13:00:00-05:00"
+        },
+        "early_close": true
+      },
+      "unavailable_reason": null
+    },
+    "spread": null
+  },
+  "outside_calendar": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2028-06",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XNYS",
+        "rate_on_buy": 0.0,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": "XNYS",
+      "timezone": "America/New_York",
+      "date": "2028-06-01",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": null,
+      "session": null,
+      "unavailable_reason": "outside_calendar_bounds"
+    },
+    "spread": null
+  },
+  "exchange_refused": {
+    "_http_status": 422,
+    "detail": "place non recoupée : XPAR (acceptées : XETR, XNYS, XNAS, XLON, XTSE)"
+  },
+  "spread_spy": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": null,
+        "rate_on_buy": null,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": null,
+      "date": "2026-11-16",
+      "session": null,
+      "unavailable_reason": "no_exchange"
+    },
+    "spread": {
+      "basis": "estimated",
+      "estimator": "edge_ardia_guidotti_kroencke_2024",
+      "window_sessions": 252,
+      "sessions": 252,
+      "first_session": "2025-11-13",
+      "last_session": "2026-11-13",
+      "sessions_dropped": 0,
+      "spread_estimate": 0.002379,
+      "max_abs_daily_return": 0.045093,
+      "measurement_floor": 0.002,
+      "simulation_band": {
+        "true_spread": 0.001,
+        "median": 0.0013,
+        "p10": 0.0006,
+        "p90": 0.0021
+      },
+      "unavailable_reason": null,
+      "symbol": "SPY",
+      "quote_symbol": "SPY"
+    }
+  },
+  "spread_insufficient": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": null,
+        "rate_on_buy": null,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": null,
+      "date": "2026-11-16",
+      "session": null,
+      "unavailable_reason": "no_exchange"
+    },
+    "spread": {
+      "basis": "estimated",
+      "estimator": "edge_ardia_guidotti_kroencke_2024",
+      "window_sessions": 252,
+      "sessions": 40,
+      "first_session": "2026-09-21",
+      "last_session": "2026-11-13",
+      "sessions_dropped": 0,
+      "spread_estimate": null,
+      "max_abs_daily_return": null,
+      "measurement_floor": 0.002,
+      "simulation_band": null,
+      "unavailable_reason": "insufficient_sessions",
+      "symbol": "KO-COURT",
+      "quote_symbol": "KO-COURT"
+    }
+  },
+  "spread_unknown_symbol": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": null,
+        "rate_on_buy": null,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": null,
+      "date": "2026-11-16",
+      "session": null,
+      "unavailable_reason": "no_exchange"
+    },
+    "spread": {
+      "basis": "estimated",
+      "estimator": "edge_ardia_guidotti_kroencke_2024",
+      "window_sessions": 252,
+      "sessions": 0,
+      "first_session": null,
+      "last_session": null,
+      "sessions_dropped": 0,
+      "spread_estimate": null,
+      "max_abs_daily_return": null,
+      "measurement_floor": 0.002,
+      "simulation_band": null,
+      "unavailable_reason": "source_unavailable",
+      "symbol": "ZZZQEXEMPLE",
+      "quote_symbol": "ZZZQEXEMPLE"
+    }
+  },
+  "spread_no_service": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": null,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": 0.96,
+      "observed_fee_eur_values": [
+        0.86,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "orders_reconciled": 8,
+      "orders_paid": 6,
+      "orders_free": 2,
+      "free_rule_known": false,
+      "orders_excluded": [
+        {
+          "id": 9,
+          "reason": "écart de rapprochement -2.0000 EUR"
+        }
+      ],
+      "paid_orders_over_limit": 6,
+      "first_order_date": "2026-03-02",
+      "last_order_date": "2026-10-05",
+      "break_even_amount_eur": 96.0,
+      "break_even_amount_eur_with_conversion": 192.0,
+      "break_even_amount_eur_with_weekend_conversion": 480.0
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": null,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": null,
+        "rate_on_buy": null,
+        "fee_eur": null,
+        "unavailable_reason": "no_amount",
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": null
+    },
+    "complete_cost_lower_bound_eur": 0.96,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_amount",
+    "unavailable_reason": null,
+    "session": {
+      "exchange": null,
+      "date": "2026-11-16",
+      "session": null,
+      "unavailable_reason": "no_exchange"
+    },
+    "spread": {
+      "basis": "estimated",
+      "estimator": "edge_ardia_guidotti_kroencke_2024",
+      "window_sessions": 252,
+      "sessions": 0,
+      "first_session": null,
+      "last_session": null,
+      "sessions_dropped": 0,
+      "spread_estimate": null,
+      "max_abs_daily_return": null,
+      "measurement_floor": 0.002,
+      "simulation_band": null,
+      "unavailable_reason": "source_unavailable",
+      "symbol": "KO",
+      "quote_symbol": "KO"
+    }
+  },
+  "empty_book": {
+    "shape_version": 4,
+    "limit_ratio": 0.01,
+    "amount_eur": 150,
+    "order_fee": {
+      "basis": "observed",
+      "observed_fee_eur": null,
+      "observed_fee_eur_values": [],
+      "orders_reconciled": 0,
+      "orders_paid": 0,
+      "orders_free": 0,
+      "free_rule_known": false,
+      "orders_excluded": [],
+      "paid_orders_over_limit": 0,
+      "first_order_date": null,
+      "last_order_date": null,
+      "break_even_amount_eur": null,
+      "break_even_amount_eur_with_conversion": null,
+      "break_even_amount_eur_with_weekend_conversion": null
+    },
+    "order_fee_ratio_if_paid": null,
+    "cost_scope": "observed_order_fee_plus_published_schedule",
+    "published_schedule": {
+      "source": {
+        "name": "XTB — Table des frais et commissions",
+        "effective_date": "2026-05-29",
+        "file": "docs/sources/xtb-table-frais-commissions-2026-05-29.pdf",
+        "transcription": "docs/sources/xtb-table-frais-commissions-2026-05-29.md",
+        "sha256": "4fa748c4f840061791a1b6611713967fabbb08abdfb83b09e7891cf9b4289e4c"
+      },
+      "commission": {
+        "turnover_month": "2026-11",
+        "turnover_eur": 0,
+        "threshold_eur": 100000.0,
+        "tier": "under",
+        "rate": 0.0,
+        "minimum_eur": 0.0,
+        "fee_eur": 0.0,
+        "contradicts_observed_fee": true
+      },
+      "fx_conversion": {
+        "markup": 0.005,
+        "markup_weekend_and_holidays": 0.008,
+        "account_currency": null,
+        "order_currency": null,
+        "applies": null,
+        "fee_eur": null,
+        "unavailable_reason": "account_or_order_currency_not_declared",
+        "is_lower_bound": true,
+        "bid_ask_published": false,
+        "weekend_rule_evaluated": false
+      },
+      "local_tax": {
+        "exchange": "XNYS",
+        "rate_on_buy": 0.0,
+        "fee_eur": 0.0,
+        "unavailable_reason": null,
+        "rates_needing_an_official_list": {
+          "France": 1000000000,
+          "Espagne": 1000000000,
+          "Italie": 500000000
+        }
+      },
+      "total_eur": 0.0
+    },
+    "complete_cost_lower_bound_eur": null,
+    "complete_cost_lower_bound_ratio": null,
+    "missing_components": [
+      "fx_bid_ask_spread",
+      "order_fee_line_unexplained",
+      "net_acquisition_basis_for_financial_transaction_taxes"
+    ],
+    "limit_exceeded": null,
+    "limit_verdict_reason": "no_paid_order",
+    "unavailable_reason": "no_paid_order",
+    "session": {
+      "exchange": "XNYS",
+      "timezone": "America/New_York",
+      "date": "2026-11-16",
+      "calendar_bounds": {
+        "first_session": "2006-11-16",
+        "last_session": "2027-11-16"
+      },
+      "is_session": true,
+      "session": {
+        "date": "2026-11-16",
+        "open": {
+          "utc": "2026-11-16T14:30:00+00:00",
+          "local": "2026-11-16T09:30:00-05:00"
+        },
+        "close": {
+          "utc": "2026-11-16T21:00:00+00:00",
+          "local": "2026-11-16T16:00:00-05:00"
+        },
+        "early_close": false
+      },
+      "unavailable_reason": null
+    },
+    "spread": null
+  }
+}
