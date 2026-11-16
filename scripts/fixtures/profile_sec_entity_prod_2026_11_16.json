@@ -1,0 +1,18 @@
+{
+  "_provenance": "blocs sec_entity et sec_entity_unavailable_reason des corps de PRODUCTION de GET /api/v1/ticker/{s}/profile, lus par le MCP FinTerminal (ticker_profile) le 2026-11-16 vers 16:00 UTC et recopies tels que servis ; data (FMP, 36 champs) non recopie",
+  "TTAN": {
+    "source": "fmp",
+    "sec_entity": {"source": "sec_submissions", "cik": "0001638826", "cik_basis": "company_tickers_table", "sic": "7372", "sic_description": "Services-Prepackaged Software", "filer_category": ["Large accelerated filer"], "fiscal_year_end": "0131", "fiscal_year_end_iso": "--01-31", "listings": [{"ticker": "TTAN", "exchange": "Nasdaq"}], "listings_unavailable_reason": null, "state_of_incorporation": "DE"},
+    "sec_entity_unavailable_reason": null
+  },
+  "SPY": {
+    "source": "fmp",
+    "sec_entity": {"source": "sec_submissions", "cik": "0000884394", "cik_basis": "company_tickers_table", "sic": null, "sic_description": null, "filer_category": null, "fiscal_year_end": "0930", "fiscal_year_end_iso": "--09-30", "listings": [{"ticker": "SPY", "exchange": "NYSE"}], "listings_unavailable_reason": null, "state_of_incorporation": "NY"},
+    "sec_entity_unavailable_reason": null
+  },
+  "TCEHY": {
+    "source": "fmp",
+    "sec_entity": null,
+    "sec_entity_unavailable_reason": "not_in_sec_ticker_table"
+  }
+}

@@ -885,6 +885,13 @@ Pure logic in `utils/filingAlerts.js`, labels in `components/filings/alertLabels
 - **An empty window is content, not missing data**, and it says so with the
   back's `disclaimer` verbatim.
 
+### Identité déclarée à la SEC (Vue d'ensemble, R7-2)
+
+Last block of the Overview tab, over the `sec_entity` block of `/profile` (back #264). Pure logic in `utils/secEntity.js`, labels in `components/overview/secEntityLabels.js`, rendering in `SecEntityCard.jsx`, verified by `npm run check:sec-entity` (68 assertions). **No extra request**: the block sits on the `/profile` ENVELOPE beside `data`, `extractProfile` copies it (`secEntityServed`, `secEntity`, `secEntityUnavailableReason`), and the card takes the same query as the header. Fixtures: `profile_sec_entity_2026_11_16.json` comes out of the **real route** `get_profile` with the real `read_sec_entity`/`build_sec_entity` and `YFinanceService`, the `submissions` index **replayed** from the back's Phase 0 freeze (no SEC contact on the workstation), two outages **simulated** by the replayer and named in `_provenance` — `gen_profile_sec_entity_2026_11_16.py`; `profile_sec_entity_prod_2026_11_16.json` holds the production blocks of TTAN, SPY and TCEHY read by the MCP (TTAN identical to the replayed route, pinned). Rules:
+- **Four refusal reasons, four sentences, refusal before error**; `out_of_coverage` says only what the code does (no SEC call for a non-US symbol), never a « couverture SEC limitée » house sentence. An unknown reason shows its code, no invented sentence. A pre-#264 body (key absent) renders nothing.
+- **The fiscal year end is read from `fiscal_year_end_iso`, never assumed December** (TTAN closes 31 January); an unparsed form shows the raw `MMDD` and says so. `sic` stays a string (« 0100 »).
+- **A `null` field reads « non déclaré à la SEC »**, never a bare dash — measured in production on SPY: no SIC, no filer status. Values are served uncorrected (RS's typo, RIO's EDGAR country code `X0`); listings are pairs, never sorted; filer statuses are translated for the five known ones, served text otherwise.
+
 ### Discovery — the screener stops describing the portfolio and starts searching
 
 Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`

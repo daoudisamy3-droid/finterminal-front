@@ -1,0 +1,272 @@
+{
+  "_provenance": "route reelle get_profile du back (main apres #264), vrai YFinanceService (reseau reel), vrais read_sec_entity/build_sec_entity ; index submissions REJOUE depuis docs/phase0/profil-sec-brut.json (champs d'entite lus au MCP le 2026-11-16, CIK de la table) ; MPWR (source_unavailable) et KEX (empty_submissions) : pannes SIMULEES par le rejoueur ; data reduit a six cles ; voir gen_profile_sec_entity_2026_11_16.py",
+  "TTAN": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "TTAN",
+      "longName": "ServiceTitan, Inc.",
+      "shortName": "ServiceTitan, Inc.",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "exchange": "NMS"
+    },
+    "symbol": "TTAN",
+    "family": "profile",
+    "sec_entity": {
+      "source": "sec_submissions",
+      "cik": "0001638826",
+      "cik_basis": "company_tickers_table",
+      "sic": "7372",
+      "sic_description": "Services-Prepackaged Software",
+      "filer_category": [
+        "Large accelerated filer"
+      ],
+      "fiscal_year_end": "0131",
+      "fiscal_year_end_iso": "--01-31",
+      "listings": [
+        {
+          "ticker": "TTAN",
+          "exchange": "Nasdaq"
+        }
+      ],
+      "listings_unavailable_reason": null,
+      "state_of_incorporation": "DE"
+    },
+    "sec_entity_unavailable_reason": null,
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "RIO": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "RIO",
+      "longName": "Rio Tinto Group",
+      "shortName": "Rio Tinto Plc",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "exchange": "NYQ"
+    },
+    "symbol": "RIO",
+    "family": "profile",
+    "sec_entity": {
+      "source": "sec_submissions",
+      "cik": "0000863064",
+      "cik_basis": "company_tickers_table",
+      "sic": "1000",
+      "sic_description": "Metal Mining",
+      "filer_category": [
+        "Large accelerated filer"
+      ],
+      "fiscal_year_end": "1231",
+      "fiscal_year_end_iso": "--12-31",
+      "listings": [
+        {
+          "ticker": "RIO",
+          "exchange": "NYSE"
+        },
+        {
+          "ticker": "RTPPF",
+          "exchange": "OTC"
+        }
+      ],
+      "listings_unavailable_reason": null,
+      "state_of_incorporation": "X0"
+    },
+    "sec_entity_unavailable_reason": null,
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "DMRC": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "DMRC",
+      "longName": "Digimarc Corporation",
+      "shortName": "Digimarc Corporation",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "exchange": "NMS"
+    },
+    "symbol": "DMRC",
+    "family": "profile",
+    "sec_entity": {
+      "source": "sec_submissions",
+      "cik": "0002119322",
+      "cik_basis": "company_tickers_table",
+      "sic": "7373",
+      "sic_description": "Services-Computer Integrated Systems Design",
+      "filer_category": [
+        "Non-accelerated filer",
+        "Smaller reporting company"
+      ],
+      "fiscal_year_end": "1231",
+      "fiscal_year_end_iso": "--12-31",
+      "listings": [
+        {
+          "ticker": "DMRC",
+          "exchange": "Nasdaq"
+        }
+      ],
+      "listings_unavailable_reason": null,
+      "state_of_incorporation": "OR"
+    },
+    "sec_entity_unavailable_reason": null,
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "RS": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "RS",
+      "longName": "Reliance, Inc.",
+      "shortName": "Reliance, Inc.",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "exchange": "NYQ"
+    },
+    "symbol": "RS",
+    "family": "profile",
+    "sec_entity": {
+      "source": "sec_submissions",
+      "cik": "0000861884",
+      "cik_basis": "company_tickers_table",
+      "sic": "5051",
+      "sic_description": "Wholesale-Metals Service Centers & of fices",
+      "filer_category": [
+        "Large accelerated filer"
+      ],
+      "fiscal_year_end": "1231",
+      "fiscal_year_end_iso": "--12-31",
+      "listings": [
+        {
+          "ticker": "RS",
+          "exchange": "NYSE"
+        }
+      ],
+      "listings_unavailable_reason": null,
+      "state_of_incorporation": "DE"
+    },
+    "sec_entity_unavailable_reason": null,
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "AIXA.DE": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "AIXA.DE",
+      "longName": "AIXTRON SE",
+      "shortName": "AIXTRON SE                    N",
+      "currency": "EUR",
+      "financialCurrency": "EUR",
+      "exchange": "GER"
+    },
+    "symbol": "AIXA.DE",
+    "family": "profile",
+    "sec_entity": null,
+    "sec_entity_unavailable_reason": "out_of_coverage",
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "TCEHY": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "TCEHY",
+      "longName": "Tencent Holdings Limited",
+      "shortName": "Tencent Holding Ltd.",
+      "currency": "USD",
+      "financialCurrency": "CNY",
+      "exchange": "PNK"
+    },
+    "symbol": "TCEHY",
+    "family": "profile",
+    "sec_entity": null,
+    "sec_entity_unavailable_reason": "not_in_sec_ticker_table",
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "MPWR": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "MPWR",
+      "longName": "Monolithic Power Systems, Inc.",
+      "shortName": "Monolithic Power Systems, Inc.",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "exchange": "NMS"
+    },
+    "symbol": "MPWR",
+    "family": "profile",
+    "sec_entity": null,
+    "sec_entity_unavailable_reason": "source_unavailable",
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "KEX": {
+    "source": "yfinance",
+    "data": {
+      "symbol": "KEX",
+      "longName": "Kirby Corporation",
+      "shortName": "Kirby Corporation",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "exchange": "NYQ"
+    },
+    "symbol": "KEX",
+    "family": "profile",
+    "sec_entity": null,
+    "sec_entity_unavailable_reason": "empty_submissions",
+    "_data_trimmed_to": [
+      "symbol",
+      "longName",
+      "shortName",
+      "currency",
+      "financialCurrency",
+      "exchange"
+    ]
+  },
+  "ZZZQEXEMPLE.DE": {
+    "_http_status": 404,
+    "detail": "Ticker ZZZQEXEMPLE.DE introuvable"
+  }
+}

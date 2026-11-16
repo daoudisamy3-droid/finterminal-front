@@ -7,11 +7,13 @@ import UpcomingEventsCard from '../../components/overview/UpcomingEventsCard';
 import RecentNewsCard from '../../components/overview/RecentNewsCard';
 import PeersCard from '../../components/overview/PeersCard';
 import FilingAlertsBanner from '../../components/overview/FilingAlertsBanner';
+import SecEntityCard from '../../components/overview/SecEntityCard';
 
 export default function OverviewTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
-  const { data: profile } = useTickerProfile(upperSymbol);
+  const profileQuery = useTickerProfile(upperSymbol);
+  const profile = profileQuery.data;
   // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
   // défaut — une devise absente rend un montant nu, pas un montant en $.
   const currency = profile?.currency ?? null;
@@ -38,6 +40,10 @@ export default function OverviewTab() {
       <RecentNewsCard symbol={upperSymbol} />
 
       <PeersCard symbol={upperSymbol} />
+
+      {/* Identité déclarée à la SEC (R7-2) : lue dans la réponse du profil
+          déjà chargée pour l'en-tête, donc aucune requête de plus. */}
+      <SecEntityCard query={profileQuery} />
     </div>
   );
 }
