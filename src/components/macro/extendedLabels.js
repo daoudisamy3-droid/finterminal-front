@@ -36,6 +36,11 @@ export const MACRO_SECTIONS = [
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
   { id: 'stress', label: 'Stress financier', short: 'Stress', group: 'stress' },
+  // Les deux axes du RÉGIME (back lots 10a et 10c) suivent les indices de
+  // stress dont le premier est tiré : deux routes, donc deux sections d'une
+  // requête chacune, aucune ne demande de groupe étendu.
+  { id: 'regime-stress', label: 'Régime de stress (NFCI)', short: 'Régime', group: null },
+  { id: 'regime-inflation', label: 'Inflation et liquidité — positions', short: 'Positions infl.', group: null },
   { id: 'matieres', label: 'Matières premières', short: 'Matières', group: 'commodities' },
   // L'énergie EIA suit les matières premières : le groupe `commodities` sert
   // les PRIX spot (WTI, Brent, Henry Hub), ces deux sections servent la donnée

@@ -751,11 +751,25 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // délibérément : deux rapports EIA, deux routes, deux régimes de fraîcheur, donc
 // deux sections d'une requête chacune. Leur logique propre est vérifiée par
 // `npm run check:energy` ; ici on ne verrouille que la STRUCTURE de la page.
-check('quatorze sections', MACRO_SECTIONS.length, 14);
+// Puis 14 → 16 avec les deux axes du RÉGIME (F8, 2026-11-16) : deux routes
+// `/macro/us/regime/*`, donc deux sections d'une requête chacune, et aucune ne
+// demande de groupe étendu — la garde du budget FRED ci-dessous est intacte.
+// Leur logique propre est vérifiée par `npm run check:macro-regime`.
+check('seize sections', MACRO_SECTIONS.length, 16);
 check(
-  'sept sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'neuf sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
-  ['politique', 'inflation', 'activite', 'petrole', 'gaz', 'publications', 'positionnement']
+  [
+    'politique',
+    'inflation',
+    'activite',
+    'regime-stress',
+    'regime-inflation',
+    'petrole',
+    'gaz',
+    'publications',
+    'positionnement',
+  ]
 );
 check(
   'les sept groupes sont demandés par sept sections distinctes',
