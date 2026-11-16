@@ -1,0 +1,734 @@
+{
+  "_provenance": "routes reelles du back (macro_regime_stress, macro_regime_inflation_liquidity) ; stress ecrit par le vrai job refresh_macro_regime.run sur NFCI reel (fredgraph.csv) dans une base SQLite d'exemple ; voir gen_macro_regime_2026_11_16.py. Production : macro_regime_prod_2026_11_16.json",
+  "nfci_last_points": [
+    [
+      "2026-10-23",
+      -0.471
+    ],
+    [
+      "2026-10-30",
+      -0.465
+    ],
+    [
+      "2026-11-06",
+      -0.462
+    ]
+  ],
+  "job_exit_full": 0,
+  "stress": {
+    "source": "database",
+    "data": {
+      "series_id": "NFCI",
+      "probability_basis": "filtered",
+      "threshold": 0.5,
+      "stress_probability": 0.000357,
+      "regime": "calm",
+      "stressed_regime_index": 1,
+      "variances": [
+        0.04421024,
+        1.27751345
+      ],
+      "converged": true,
+      "unavailable_reason": null,
+      "fit_error": null,
+      "computed_on": "2026-11-16",
+      "computed_at": "2026-11-16T05:00:00",
+      "computed_age_days": 0,
+      "first_observation": "1971-01-08",
+      "last_observation": "2026-11-06",
+      "last_observation_age_days": 10,
+      "observations": 2914,
+      "series_points_total": 2914,
+      "series_points_served": 52,
+      "series": [
+        {
+          "date": "2025-11-14",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2025-11-21",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2025-11-28",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2025-12-05",
+          "stress_probability": 0.000325
+        },
+        {
+          "date": "2025-12-12",
+          "stress_probability": 0.000323
+        },
+        {
+          "date": "2025-12-19",
+          "stress_probability": 0.00032
+        },
+        {
+          "date": "2025-12-26",
+          "stress_probability": 0.000318
+        },
+        {
+          "date": "2026-01-02",
+          "stress_probability": 0.000316
+        },
+        {
+          "date": "2026-01-09",
+          "stress_probability": 0.000315
+        },
+        {
+          "date": "2026-01-16",
+          "stress_probability": 0.000315
+        },
+        {
+          "date": "2026-01-23",
+          "stress_probability": 0.000315
+        },
+        {
+          "date": "2026-01-30",
+          "stress_probability": 0.000315
+        },
+        {
+          "date": "2026-02-06",
+          "stress_probability": 0.000315
+        },
+        {
+          "date": "2026-02-13",
+          "stress_probability": 0.000316
+        },
+        {
+          "date": "2026-02-20",
+          "stress_probability": 0.00032
+        },
+        {
+          "date": "2026-02-27",
+          "stress_probability": 0.000326
+        },
+        {
+          "date": "2026-03-06",
+          "stress_probability": 0.000336
+        },
+        {
+          "date": "2026-03-13",
+          "stress_probability": 0.000347
+        },
+        {
+          "date": "2026-03-20",
+          "stress_probability": 0.000355
+        },
+        {
+          "date": "2026-03-27",
+          "stress_probability": 0.000359
+        },
+        {
+          "date": "2026-04-03",
+          "stress_probability": 0.000355
+        },
+        {
+          "date": "2026-04-10",
+          "stress_probability": 0.000347
+        },
+        {
+          "date": "2026-04-17",
+          "stress_probability": 0.000339
+        },
+        {
+          "date": "2026-04-24",
+          "stress_probability": 0.000333
+        },
+        {
+          "date": "2026-05-01",
+          "stress_probability": 0.000329
+        },
+        {
+          "date": "2026-05-08",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2026-05-15",
+          "stress_probability": 0.000326
+        },
+        {
+          "date": "2026-05-22",
+          "stress_probability": 0.000326
+        },
+        {
+          "date": "2026-05-29",
+          "stress_probability": 0.000326
+        },
+        {
+          "date": "2026-06-05",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2026-06-12",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2026-06-19",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2026-06-26",
+          "stress_probability": 0.000326
+        },
+        {
+          "date": "2026-07-03",
+          "stress_probability": 0.000324
+        },
+        {
+          "date": "2026-07-10",
+          "stress_probability": 0.000322
+        },
+        {
+          "date": "2026-07-17",
+          "stress_probability": 0.00032
+        },
+        {
+          "date": "2026-07-24",
+          "stress_probability": 0.000319
+        },
+        {
+          "date": "2026-07-31",
+          "stress_probability": 0.000318
+        },
+        {
+          "date": "2026-08-07",
+          "stress_probability": 0.000317
+        },
+        {
+          "date": "2026-08-14",
+          "stress_probability": 0.000316
+        },
+        {
+          "date": "2026-08-21",
+          "stress_probability": 0.000316
+        },
+        {
+          "date": "2026-08-28",
+          "stress_probability": 0.000316
+        },
+        {
+          "date": "2026-09-04",
+          "stress_probability": 0.000317
+        },
+        {
+          "date": "2026-09-11",
+          "stress_probability": 0.000319
+        },
+        {
+          "date": "2026-09-18",
+          "stress_probability": 0.000322
+        },
+        {
+          "date": "2026-09-25",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2026-10-02",
+          "stress_probability": 0.000332
+        },
+        {
+          "date": "2026-10-09",
+          "stress_probability": 0.000338
+        },
+        {
+          "date": "2026-10-16",
+          "stress_probability": 0.000343
+        },
+        {
+          "date": "2026-10-23",
+          "stress_probability": 0.000349
+        },
+        {
+          "date": "2026-10-30",
+          "stress_probability": 0.000354
+        },
+        {
+          "date": "2026-11-06",
+          "stress_probability": 0.000357
+        }
+      ]
+    }
+  },
+  "stress_weeks_8": {
+    "source": "database",
+    "data": {
+      "series_id": "NFCI",
+      "probability_basis": "filtered",
+      "threshold": 0.5,
+      "stress_probability": 0.000357,
+      "regime": "calm",
+      "stressed_regime_index": 1,
+      "variances": [
+        0.04421024,
+        1.27751345
+      ],
+      "converged": true,
+      "unavailable_reason": null,
+      "fit_error": null,
+      "computed_on": "2026-11-16",
+      "computed_at": "2026-11-16T05:00:00",
+      "computed_age_days": 0,
+      "first_observation": "1971-01-08",
+      "last_observation": "2026-11-06",
+      "last_observation_age_days": 10,
+      "observations": 2914,
+      "series_points_total": 2914,
+      "series_points_served": 8,
+      "series": [
+        {
+          "date": "2026-09-18",
+          "stress_probability": 0.000322
+        },
+        {
+          "date": "2026-09-25",
+          "stress_probability": 0.000327
+        },
+        {
+          "date": "2026-10-02",
+          "stress_probability": 0.000332
+        },
+        {
+          "date": "2026-10-09",
+          "stress_probability": 0.000338
+        },
+        {
+          "date": "2026-10-16",
+          "stress_probability": 0.000343
+        },
+        {
+          "date": "2026-10-23",
+          "stress_probability": 0.000349
+        },
+        {
+          "date": "2026-10-30",
+          "stress_probability": 0.000354
+        },
+        {
+          "date": "2026-11-06",
+          "stress_probability": 0.000357
+        }
+      ]
+    }
+  },
+  "job_exit_short": 1,
+  "stress_no_probability": {
+    "source": "database",
+    "data": {
+      "series_id": "NFCI",
+      "probability_basis": "filtered",
+      "threshold": 0.5,
+      "stress_probability": null,
+      "regime": null,
+      "stressed_regime_index": null,
+      "variances": null,
+      "converged": null,
+      "unavailable_reason": "insufficient_observations",
+      "fit_error": null,
+      "computed_on": "2026-11-16",
+      "computed_at": "2026-11-16T05:00:00",
+      "computed_age_days": 0,
+      "first_observation": "2026-06-26",
+      "last_observation": "2026-11-06",
+      "last_observation_age_days": 10,
+      "observations": 20,
+      "series_points_total": 0,
+      "series_points_served": 0,
+      "series": []
+    }
+  },
+  "stress_no_rows": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "no_rows"
+  },
+  "stress_store_unreachable": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "store_unreachable"
+  },
+  "inflation_fred_key_missing": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "fred_key_missing"
+  },
+  "inflation_partial": {
+    "source": "fred",
+    "data": {
+      "inflation": {
+        "base": "common_window",
+        "shared_base": true,
+        "common_window_start": "2003-01-02",
+        "min_episodes": 10,
+        "series": {
+          "CPI": {
+            "fred_id": "CPIAUCSL",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": 3.717251,
+            "date": "2026-09-01",
+            "percentile": 82.33,
+            "base": "common_window",
+            "first_date": "2003-02-01",
+            "n": 283,
+            "episodes": 13,
+            "few_episodes": false,
+            "latest_observation_date": "2026-10-01",
+            "latest_unavailable_reason": "year_ago_observation_missing",
+            "unavailable_reason": null
+          },
+          "CORE_CPI": {
+            "fred_id": "CPILFESL",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": 2.565841,
+            "date": "2026-09-01",
+            "percentile": 75.97,
+            "base": "common_window",
+            "first_date": "2003-02-01",
+            "n": 283,
+            "episodes": 10,
+            "few_episodes": false,
+            "latest_observation_date": "2026-10-01",
+            "latest_unavailable_reason": "year_ago_observation_missing",
+            "unavailable_reason": null
+          },
+          "PCE": {
+            "fred_id": "PCEPI",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": 3.648874,
+            "date": "2026-09-01",
+            "percentile": 89.08,
+            "base": "common_window",
+            "first_date": "2003-02-01",
+            "n": 284,
+            "episodes": 11,
+            "few_episodes": false,
+            "latest_observation_date": "2026-09-01",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          },
+          "BREAKEVEN_5Y": {
+            "fred_id": "T5YIE",
+            "frequency": "daily",
+            "quantity": "level",
+            "value": 2.3,
+            "date": "2026-11-13",
+            "percentile": 69.54,
+            "base": "common_window",
+            "first_date": "2003-01-02",
+            "n": 5971,
+            "episodes": 48,
+            "few_episodes": false,
+            "latest_observation_date": "2026-11-13",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          },
+          "BREAKEVEN_10Y": {
+            "fred_id": "T10YIE",
+            "frequency": "daily",
+            "quantity": "level",
+            "value": 2.24,
+            "date": "2026-11-13",
+            "percentile": 52.35,
+            "base": "common_window",
+            "first_date": "2003-01-02",
+            "n": 5971,
+            "episodes": 58,
+            "few_episodes": false,
+            "latest_observation_date": "2026-11-13",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          },
+          "FORWARD_INFLATION_5Y5Y": {
+            "fred_id": "T5YIFR",
+            "frequency": "daily",
+            "quantity": "level",
+            "value": 2.18,
+            "date": "2026-11-13",
+            "percentile": 34.7,
+            "base": "common_window",
+            "first_date": "2003-01-02",
+            "n": 5971,
+            "episodes": 101,
+            "few_episodes": false,
+            "latest_observation_date": "2026-11-13",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          }
+        }
+      },
+      "liquidity": {
+        "base": "full_history",
+        "shared_base": false,
+        "common_window_start": null,
+        "min_episodes": 10,
+        "series": {
+          "NET_LIQUIDITY": {
+            "fred_id": "WALCL-WDTGAL-RRPONTSYD",
+            "frequency": "weekly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "FED_BALANCE_SHEET": {
+            "fred_id": "WALCL",
+            "frequency": "weekly",
+            "quantity": "annual_change_pct",
+            "value": 2.711132,
+            "date": "2026-11-11",
+            "percentile": 43.9,
+            "base": "full_history",
+            "first_date": "2003-12-17",
+            "n": 1196,
+            "episodes": 27,
+            "few_episodes": false,
+            "latest_observation_date": "2026-11-11",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          },
+          "RESERVES": {
+            "fred_id": "WRESBAL",
+            "frequency": "weekly",
+            "quantity": "annual_change_pct",
+            "value": 3.69779,
+            "date": "2026-11-11",
+            "percentile": 55.85,
+            "base": "full_history",
+            "first_date": "2003-12-17",
+            "n": 1196,
+            "episodes": 66,
+            "few_episodes": false,
+            "latest_observation_date": "2026-11-11",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          },
+          "M2": {
+            "fred_id": "M2SL",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": 5.709913,
+            "date": "2026-09-01",
+            "percentile": 36.95,
+            "base": "full_history",
+            "first_date": "1960-01-01",
+            "n": 801,
+            "episodes": 19,
+            "few_episodes": false,
+            "latest_observation_date": "2026-09-01",
+            "latest_unavailable_reason": null,
+            "unavailable_reason": null
+          }
+        }
+      },
+      "series_not_read": [
+        "NET_LIQUIDITY"
+      ]
+    }
+  },
+  "inflation_all_down": {
+    "source": "none",
+    "data": {
+      "inflation": {
+        "base": "common_window",
+        "shared_base": true,
+        "common_window_start": "2003-01-02",
+        "min_episodes": 10,
+        "series": {
+          "CPI": {
+            "fred_id": "CPIAUCSL",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "CORE_CPI": {
+            "fred_id": "CPILFESL",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "PCE": {
+            "fred_id": "PCEPI",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "BREAKEVEN_5Y": {
+            "fred_id": "T5YIE",
+            "frequency": "daily",
+            "quantity": "level",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "BREAKEVEN_10Y": {
+            "fred_id": "T10YIE",
+            "frequency": "daily",
+            "quantity": "level",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "FORWARD_INFLATION_5Y5Y": {
+            "fred_id": "T5YIFR",
+            "frequency": "daily",
+            "quantity": "level",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          }
+        }
+      },
+      "liquidity": {
+        "base": "full_history",
+        "shared_base": false,
+        "common_window_start": null,
+        "min_episodes": 10,
+        "series": {
+          "NET_LIQUIDITY": {
+            "fred_id": "WALCL-WDTGAL-RRPONTSYD",
+            "frequency": "weekly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "FED_BALANCE_SHEET": {
+            "fred_id": "WALCL",
+            "frequency": "weekly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "RESERVES": {
+            "fred_id": "WRESBAL",
+            "frequency": "weekly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          },
+          "M2": {
+            "fred_id": "M2SL",
+            "frequency": "monthly",
+            "quantity": "annual_change_pct",
+            "value": null,
+            "date": null,
+            "percentile": null,
+            "base": null,
+            "first_date": null,
+            "n": null,
+            "episodes": null,
+            "few_episodes": null,
+            "latest_observation_date": null,
+            "latest_unavailable_reason": null,
+            "unavailable_reason": "no_observation"
+          }
+        }
+      },
+      "series_not_read": [
+        "CPI",
+        "CORE_CPI",
+        "PCE",
+        "BREAKEVEN_5Y",
+        "BREAKEVEN_10Y",
+        "FORWARD_INFLATION_5Y5Y",
+        "NET_LIQUIDITY",
+        "FED_BALANCE_SHEET",
+        "RESERVES",
+        "M2"
+      ]
+    }
+  }
+}

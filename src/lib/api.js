@@ -359,6 +359,20 @@ export async function fetchEnergyGasStorage() {
   return data;
 }
 
+// Les deux axes du régime macro US. Les deux routes répondent TOUJOURS 200 :
+// une absence (`no_rows`, `store_unreachable`, `fred_key_missing`) arrive dans
+// le corps avec sa raison, donc rien à intercepter ici. Deux fetchers et non
+// un : deux sections, une requête chacune (invariant de la page Macro).
+export async function fetchMacroRegimeStress(weeks = 52) {
+  const { data } = await apiClient.get('/api/v1/macro/us/regime/stress', { params: { weeks } });
+  return data;
+}
+
+export async function fetchMacroRegimeInflationLiquidity() {
+  const { data } = await apiClient.get('/api/v1/macro/us/regime/inflation-liquidity');
+  return data;
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;

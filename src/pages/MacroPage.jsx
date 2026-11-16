@@ -12,6 +12,8 @@ import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
 import PositioningSection from '../components/macro/PositioningSection';
+import RegimeStressSection from '../components/macro/RegimeStressSection';
+import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
 import LazySection from '../components/macro/LazySection';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
 import { useMacroEu } from '../hooks/useMacroEu';
@@ -31,7 +33,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — QUATORZE SECTIONS, ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — SEIZE SECTIONS (dont les deux axes du régime, F8), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -172,6 +174,24 @@ export default function MacroPage() {
                       hint="Indices de conditions financières et volatilité implicite"
                       visible={visible}
                       columns={4}
+                    />
+                  )}
+                </LazySection>
+
+                {/* Les deux axes du régime macro : une route chacun, émise à
+                    l'affichage. L'axe stress est tiré de NFCI, tuilé juste au-dessus. */}
+                <LazySection id="regime-stress">
+                  {(visible) => (
+                    <RegimeStressSection id="regime-stress" title="Régime de stress" visible={visible} />
+                  )}
+                </LazySection>
+
+                <LazySection id="regime-inflation">
+                  {(visible) => (
+                    <RegimeInflationLiquiditySection
+                      id="regime-inflation"
+                      title="Inflation et liquidité — positions historiques"
+                      visible={visible}
                     />
                   )}
                 </LazySection>
