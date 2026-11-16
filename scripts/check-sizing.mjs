@@ -1,11 +1,12 @@
 /**
  * Vérification du sous-onglet « Portefeuille › Taille selon la volatilité » :
- * `GET /portfolio/sizing` (forme v1, lot 9b du back).
+ * `GET /portfolio/sizing` (forme v2, lot 9b du back + dette D15 ; v1 lue en repli).
  *
- * Entrée : `scripts/fixtures/portfolio_sizing_2026_11_16.json`, sorti de la
- * VRAIE route du back (`7e839a3`) avec les vrais `RiskService` et
+ * Entrée : `scripts/fixtures/portfolio_sizing_v2_2026_11_16.json`, sorti de la
+ * VRAIE route du back (branche D15, `a629245`, forme v2) avec les vrais `RiskService` et
  * `YFinanceService`, sur une base SQLite d'exemple (titres publics, jamais le
- * vrai portefeuille) ; produit par `gen_portfolio_sizing_2026_11_16.py`. Le
+ * vrai portefeuille) ; produit par `gen_portfolio_sizing_2026_11_16.py`. L'ancienne fixture v1
+ * (`portfolio_sizing_2026_11_16.json`, `main` `7e839a3`) reste la preuve du repli. Le
  * corps de PRODUCTION a été lu par le MCP le 2026-11-16 et n'est pas figé ici
  * (il porte les lignes du vrai portefeuille) : ce qu'il a établi — la devise
  * du panier — est recoupé sur la fixture, qui sert la même forme.
@@ -26,7 +27,8 @@ import { formatCurrency } from '../src/utils/format.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const read = (rel) => readFileSync(join(HERE, '..', rel), 'utf-8');
-const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_sizing_2026_11_16.json'), 'utf-8'));
+const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_sizing_v2_2026_11_16.json'), 'utf-8'));
+const FX1 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_sizing_2026_11_16.json'), 'utf-8'));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 let failures = 0;
@@ -45,7 +47,8 @@ const plain = (s) => (typeof s === 'string' ? s.replace(/[  ]/g, ' ') : s);
 section('Les fixtures sont celles qu’on croit');
 
 const ok200 = Object.entries(FX).filter(([k, v]) => k !== '_provenance' && !v._http_status);
-check('quatre réponses 200, toutes en forme v1', [ok200.length, ok200.every(([, v]) => v.shape_version === 'v1')], [4, true]);
+check('quatre réponses 200, toutes en forme v2', [ok200.length, ok200.every(([, v]) => v.shape_version === 'v2')], [4, true]);
+check('l’ancienne fixture reste en v1', Object.entries(FX1).filter(([k, v]) => k !== '_provenance' && !v._http_status).every(([, v]) => v.shape_version === 'v1'), true);
 check('mesurées en USD (base_currency servie)', ok200.every(([, v]) => v.base_currency === 'USD'), true);
 check('portefeuille vide : 404 out_of_coverage réel', [FX.empty_book._http_status, FX.empty_book.error], [404, 'out_of_coverage']);
 check('montant nul : 422 réel de la validation', FX.special_amount_zero._http_status, 422);
@@ -60,9 +63,10 @@ section('LA DEVISE DU PANIER EST base_currency, JAMAIS LE SUFFIXE « _eur »');
 
 const big = sizingView(FX.diverse_amount_10000);
 const ws = FX.diverse_amount_10000.whole_shares;
-check('les champs servis s’appellent bien *_eur (le piège existe)', ['amount_eur', 'min_amount_eur', 'invested_eur'].every((k) => k in ws), true);
+check('v2 : les champs servis n’ont plus de suffixe *_eur (D15)', [['amount', 'min_amount', 'invested'].every((k) => k in ws), Object.keys(ws).concat(ws.lines.flatMap(Object.keys)).some((k) => k.endsWith('_eur'))], [true, false]);
+check('v1 : le piège existait (*_eur servis en dollars)', ['amount_eur', 'min_amount_eur', 'invested_eur'].every((k) => k in FX1.diverse_amount_10000.whole_shares), true);
 check('… et la vue lit la devise servie', big.currency, 'USD');
-check('plancher écrit en dollars, au champ servi près', plain(big.basket.minAmountText), plain(formatCurrency(ws.min_amount_eur, 'USD')));
+check('plancher écrit en dollars, au champ servi près', plain(big.basket.minAmountText), plain(formatCurrency(ws.min_amount, 'USD')));
 check('aucun montant du panier ne porte le signe euro', [
   big.basket.amountText, big.basket.investedText, big.basket.uninvestedText, big.basket.minAmountText,
   ...big.basket.lines.flatMap((l) => [l.targetAmountText, l.priceText, l.spentText]),
@@ -125,12 +129,34 @@ check('500 $ : aucune action entière nulle part', small.nothingBought, true);
 check('… rien d’investi, et le non-investi est le montant', [plain(small.investedText), plain(small.uninvestedText)], ['$ 0,00', '$ 500,00']);
 check('… aucun écart de poids inventé (null servi)', small.maxDriftText, '—');
 check('… poids obtenus absents, jamais 0 %', small.lines.every((l) => l.weightAfterText === '—'), true);
-check('… le plancher dit à partir de combien', plain(small.minAmountText), plain(formatCurrency(FX.special_amount_500.whole_shares.min_amount_eur, 'USD')));
+check('… le plancher dit à partir de combien', plain(small.minAmountText), plain(formatCurrency(FX.special_amount_500.whole_shares.min_amount, 'USD')));
 check('… sept lignes à zéro action, dans l’ordre servi', small.zeroShareLines, FX.special_amount_500.whole_shares.zero_share_lines);
 check('… la ligne refusée n’entre pas dans le panier', small.lines.some((l) => l.line === 'ZZZQEXEMPLE'), false);
 check('10 000 $ : des actions partout, aucune ligne à zéro', [big.basket.nothingBought, big.basket.zeroShareLines], [false, []]);
 check('… nombres d’actions entiers, servis', big.basket.lines.map((l) => l.shares), ws.lines.map((l) => l.shares));
-check('… plancher par ligne dans l’ordre servi', big.basket.floors.map((f) => f.line), Object.keys(ws.min_amount_per_line_eur));
+check('… plancher par ligne dans l’ordre servi', big.basket.floors.map((f) => f.line), Object.keys(ws.min_amount_per_line));
+
+// =============================================================================
+section('Le repli v1 : le front se déploie AVANT le back');
+
+// v1 réel (fixture de `main`) : mêmes montants servis sous les anciens noms.
+const w1 = FX1.diverse_amount_10000.whole_shares;
+const b1 = sizingView(FX1.diverse_amount_10000).basket;
+check('v1 réel : le plancher se lit sous `min_amount_eur`', plain(b1.minAmountText), plain(formatCurrency(w1.min_amount_eur, 'USD')));
+check('v1 réel : le prix de la première ligne se lit sous `price_eur`', plain(b1.lines[0].priceText), plain(formatCurrency(w1.lines[0].price_eur, 'USD')));
+check('v1 réel : aucun montant du panier n’est un tiret', [b1.amountText, b1.investedText, b1.uninvestedText, b1.minAmountText, ...b1.lines.flatMap((l) => [l.targetAmountText, l.priceText, l.spentText])].includes('—'), false);
+// Dérivé du v2 réel par UNE modification nommée : remettre les noms v1.
+const RENAME = { amount: 'amount_eur', invested: 'invested_eur', uninvested: 'uninvested_eur', min_amount: 'min_amount_eur',
+  min_amount_per_line: 'min_amount_per_line_eur', target_amount: 'target_amount_eur', price: 'price_eur', spent: 'spent_eur' };
+const renamed = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [RENAME[k] ?? k, v]));
+const asV1 = clone(FX.diverse_amount_10000);
+asV1.shape_version = 'v1';
+asV1.whole_shares = { ...renamed(asV1.whole_shares), lines: asV1.whole_shares.lines.map(renamed) };
+check('v2 renommé en v1 : la vue du panier est identique', sizingView(asV1).basket, big.basket);
+const both = clone(FX.diverse_amount_10000);
+both.whole_shares.price_eur = 1;
+both.whole_shares.lines[0].price_eur = 1;
+check('les deux noms servis : le nom v2 prime', sizingView(both).basket, big.basket);
 
 // =============================================================================
 section('Le portefeuille vide est une valeur, et les cas dérivés');
@@ -142,7 +168,7 @@ const unknownReason = clone(FX.special);
 unknownReason.sizing.lines_refused.ZZZQEXEMPLE = 'raison_future';
 const ur = sizingView(unknownReason).rows.find((r) => r.line === 'ZZZQEXEMPLE');
 check('raison de refus inconnue : code gardé, aucune phrase', [ur.refusedLabel, ur.refusedReason], [null, 'raison_future']);
-check('corps sans sizing → malformed', sizingView({ shape_version: 'v1' }).state, 'malformed');
+check('corps sans sizing → malformed', sizingView({ shape_version: 'v2' }).state, 'malformed');
 check('rien du tout → malformed', sizingView(null).state, 'malformed');
 check('les phrases de raison sont distinctes', new Set(Object.values(SIZING_REASONS)).size, Object.keys(SIZING_REASONS).length);
 
