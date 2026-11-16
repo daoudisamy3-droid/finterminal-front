@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchFundBook, fetchFundScorecard } from '../lib/api';
+import { fetchFundBook, fetchFundProposals, fetchFundScorecard } from '../lib/api';
 
 /**
  * Livre fictif et tableau de bord de l'équipe du fonds.
@@ -17,6 +17,15 @@ export function useFundBook() {
   return useQuery({
     queryKey: ['fund', 'book'],
     queryFn: fetchFundBook,
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
+/** Le journal ne relit que la base : son propre hook, pour qu'un tableau de bord lent ne le retienne pas. */
+export function useFundProposals() {
+  return useQuery({
+    queryKey: ['fund', 'proposals'],
+    queryFn: fetchFundProposals,
     staleTime: 30 * 60 * 1000,
   });
 }

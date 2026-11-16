@@ -4,11 +4,13 @@ import Sidebar from '../components/layout/Sidebar';
 import TopBar from '../components/layout/TopBar';
 import { LoadingSkeleton } from '../components/ui';
 import {
+  FUND_JOURNAL_EMPTY,
   FUND_NOT_A_PORTFOLIO,
   FUND_PAGE_TITLE,
   FUND_STATES,
 } from '../components/fund/fundLabels';
-import { useFundBook, useFundScorecard } from '../hooks/useFundBook';
+import { useFundBook, useFundProposals, useFundScorecard } from '../hooks/useFundBook';
+import { proposalsView } from '../utils/fundProposals';
 import {
   FUND_EMPTY,
   FUND_FAILED,
@@ -23,9 +25,9 @@ import {
 /**
  * Page « Fonds » — le livre FICTIF de l'équipe et son tableau de bord.
  *
- * Deux routes du back (`/fund/book`, `/fund/scorecard`) servies depuis le lot 1
- * du bloc équipe et affichées nulle part jusqu'ici. Les propositions et le
- * comité noté viendront dans deux autres blocs de cette page.
+ * Trois routes du back (`/fund/book`, `/fund/scorecard`, `/fund/proposals`)
+ * servies depuis le lot 1 du bloc équipe. Le comité noté viendra dans un autre
+ * bloc de cette page.
  *
  * ## Ce que l'écran s'interdit
  *
@@ -41,8 +43,10 @@ import {
 export default function FundPage() {
   const book = useFundBook();
   const score = useFundScorecard();
+  const journal = useFundProposals();
   const bookV = bookView(book.data, book);
   const scoreV = scorecardView(score.data, score);
+  const journalV = proposalsView(journal.data, journal);
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex">
@@ -66,6 +70,11 @@ export default function FundPage() {
             <section>
               <h2 className="text-base font-semibold mb-3">Lignes du livre</h2>
               <Book view={bookV} />
+            </section>
+
+            <section>
+              <h2 className="text-base font-semibold mb-3">Journal des propositions</h2>
+              <Journal view={journalV} />
             </section>
           </div>
         </main>
@@ -168,6 +177,68 @@ function LineRow({ line }) {
         <tr>
           <td colSpan={10} className="px-3 pb-2 text-xs text-text-secondary">
             Thèse : {line.thesis}
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+
+/** Le journal : chaque acte dans l'ordre servi, sa thèse verbatim sous la ligne. */
+function Journal({ view }) {
+  if (view.state !== FUND_READY) {
+    return (
+      <div className="space-y-2">
+        <NonContent view={view} emptyState={FUND_JOURNAL_EMPTY} />
+        {view.writePath && <p className="text-xxs text-text-tertiary">{view.writePath}</p>}
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-3">
+      {view.window && (
+        <p className={`text-xs ${view.truncated ? 'text-text-primary' : 'text-text-secondary'}`}>
+          {view.window}
+        </p>
+      )}
+      <div className="overflow-x-auto border border-border rounded-card">
+        <table className="w-full text-sm">
+          <thead className="bg-bg-card text-text-secondary text-xs">
+            <tr>
+              {['Inscrite le', 'Titre', 'Poste', 'Acte', 'Conviction', 'Horizon', 'Taille fictive'].map((h) => (
+                <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {view.rows.map((row) => (
+              <ProposalRow key={row.key} row={row} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {view.writePath && <p className="text-xxs text-text-tertiary">{view.writePath}</p>}
+    </div>
+  );
+}
+
+function ProposalRow({ row }) {
+  return (
+    <>
+      <tr className="border-t border-border align-top">
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{row.stamp}</td>
+        <td className="px-3 py-2 font-mono">{row.symbol}</td>
+        <td className="px-3 py-2">{row.role}</td>
+        <td className="px-3 py-2">{row.actionLabel ?? '—'}</td>
+        <td className="px-3 py-2 font-mono font-tabular">{row.conviction}</td>
+        <td className="px-3 py-2 font-mono font-tabular">{row.horizon}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{row.notional}</td>
+      </tr>
+      {(row.thesis || row.notes) && (
+        <tr>
+          <td colSpan={7} className="px-3 pb-2 text-xs text-text-secondary">
+            {row.thesis && <span className="block">Thèse : {row.thesis}</span>}
+            {row.notes && <span className="block text-text-tertiary">Notes : {row.notes}</span>}
           </td>
         </tr>
       )}

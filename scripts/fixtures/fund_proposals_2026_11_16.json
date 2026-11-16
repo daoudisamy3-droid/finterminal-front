@@ -1,0 +1,205 @@
+{
+  "_provenance": "route reelle get_fund_proposals du back sur base SQLite d'exemple (gen_fund_proposals_2026_11_16.py) ; fund_proposals_prod = reponse de production lue par le MCP le 2026-11-16",
+  "journal": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [
+        {
+          "id": 5,
+          "recorded_at": "2026-11-13T22:00:00",
+          "symbol": "EXD",
+          "role": "analyste-sante",
+          "action": "BUY",
+          "conviction": 5.0,
+          "horizon_days": 180,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : proposée après la clôture du vendredi.",
+          "notes": null
+        },
+        {
+          "id": 4,
+          "recorded_at": "2026-11-11T21:00:00",
+          "symbol": "EXB",
+          "role": "analyste-energie",
+          "action": "EXIT",
+          "conviction": 2.0,
+          "horizon_days": 90,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : solde de la ligne.",
+          "notes": null
+        },
+        {
+          "id": 3,
+          "recorded_at": "2026-11-10T14:00:00",
+          "symbol": "EXC.T",
+          "role": "analyste-tech",
+          "action": "BUY",
+          "conviction": 3.0,
+          "horizon_days": 365,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : ligne cotée en yen, hors des devises du livre.",
+          "notes": null
+        },
+        {
+          "id": 2,
+          "recorded_at": "2026-11-09T14:05:00",
+          "symbol": "EXB",
+          "role": "analyste-energie",
+          "action": "BUY",
+          "conviction": 2.0,
+          "horizon_days": 90,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : stocks en baisse, valorisation sous la médiane.",
+          "notes": null
+        },
+        {
+          "id": 1,
+          "recorded_at": "2026-11-09T14:00:00",
+          "symbol": "EXA",
+          "role": "analyste-tech",
+          "action": "BUY",
+          "conviction": 4.0,
+          "horizon_days": 180,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : marge brute en hausse sur quatre trimestres.",
+          "notes": null
+        }
+      ],
+      "window": {
+        "rows_available": 5,
+        "rows_served": 5,
+        "truncated": false,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      }
+    },
+    "family": "fund"
+  },
+  "truncated": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [
+        {
+          "id": 5,
+          "recorded_at": "2026-11-13T22:00:00",
+          "symbol": "EXD",
+          "role": "analyste-sante",
+          "action": "BUY",
+          "conviction": 5.0,
+          "horizon_days": 180,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : proposée après la clôture du vendredi.",
+          "notes": null
+        },
+        {
+          "id": 4,
+          "recorded_at": "2026-11-11T21:00:00",
+          "symbol": "EXB",
+          "role": "analyste-energie",
+          "action": "EXIT",
+          "conviction": 2.0,
+          "horizon_days": 90,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : solde de la ligne.",
+          "notes": null
+        }
+      ],
+      "window": {
+        "rows_available": 5,
+        "rows_served": 2,
+        "truncated": true,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      }
+    },
+    "family": "fund"
+  },
+  "by_role": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [
+        {
+          "id": 4,
+          "recorded_at": "2026-11-11T21:00:00",
+          "symbol": "EXB",
+          "role": "analyste-energie",
+          "action": "EXIT",
+          "conviction": 2.0,
+          "horizon_days": 90,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : solde de la ligne.",
+          "notes": null
+        },
+        {
+          "id": 2,
+          "recorded_at": "2026-11-09T14:05:00",
+          "symbol": "EXB",
+          "role": "analyste-energie",
+          "action": "BUY",
+          "conviction": 2.0,
+          "horizon_days": 90,
+          "notional_eur": 1000.0,
+          "thesis": "Exemple : stocks en baisse, valorisation sous la médiane.",
+          "notes": null
+        }
+      ],
+      "window": {
+        "rows_available": 2,
+        "rows_served": 2,
+        "truncated": false,
+        "role": "analyste-energie",
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      }
+    },
+    "family": "fund"
+  },
+  "unreachable": {
+    "source": "none",
+    "data": {
+      "unavailable_reason": "store_unreachable"
+    },
+    "family": "fund"
+  },
+  "fund_proposals_prod": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [],
+      "window": {
+        "rows_available": 0,
+        "rows_served": 0,
+        "truncated": false,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      }
+    },
+    "family": "fund"
+  }
+}
