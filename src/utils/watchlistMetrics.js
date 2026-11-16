@@ -91,6 +91,50 @@ function cell(value, display, reason) {
   };
 }
 
+/**
+ * L'instant servi, tel quel : « 16/11 à 20:59 UTC ».
+ *
+ * Tranché dans la chaîne ISO, **jamais converti** vers le fuseau du lecteur :
+ * le back sert l'instant en UTC et le dit. Une chaîne qui n'est pas un instant
+ * UTC lisible rend `null` — pas de `Date`, donc jamais 1970 ni « Invalid Date ».
+ */
+export function sessionInstantDisplay(iso) {
+  if (typeof iso !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(?:Z|\+00:00)$/.exec(iso);
+  if (!m) return null;
+  return `${m[3]}/${m[2]} à ${m[4]}:${m[5]} UTC`;
+}
+
+/**
+ * L'état de séance : la valeur BRUTE de `marketState` (`POST`, `POSTPOST`,
+ * `PREPRE`…), et son instant à côté. **Aucune traduction en « ouvert » ou
+ * « fermé »** (le back n'en fait aucune) et aucune couleur : la valeur s'affiche
+ * telle que servie. Les deux champs portent chacun leur raison d'absence ; un
+ * état servi sans son instant reste affiché, l'instant dit pourquoi il manque.
+ */
+function sessionCell(item) {
+  const state =
+    typeof item.market_state === 'string' && item.market_state !== ''
+      ? item.market_state
+      : null;
+  const base = cell(state, state, item.market_state_unavailable_reason);
+  const atDisplay = sessionInstantDisplay(item.market_state_at);
+  return {
+    ...base,
+    at: {
+      available: atDisplay !== null,
+      display: atDisplay ?? INDISPONIBLE,
+      why:
+        atDisplay !== null
+          ? null
+          : `Heure ${INDISPONIBLE_LABEL.toLowerCase()} : ${
+              metricReasonLabel(item.market_state_at_unavailable_reason) ??
+              'raison non servie'
+            }`,
+    },
+  };
+}
+
 /** Une cellule qui n'a pas encore été demandée. Ni servie, ni absente. */
 export function pendingCell() {
   return {
@@ -110,6 +154,7 @@ export function pendingMetrics() {
     peRatio: pendingCell(),
     dividendYield: pendingCell(),
     volatility: pendingCell(),
+    marketState: pendingCell(),
     volatilityAsOf: null,
   };
 }
@@ -143,6 +188,7 @@ export function metricsRow(item) {
       }),
       item.volatility_unavailable_reason
     ),
+    marketState: sessionCell(item),
     volatilityAsOf: item.volatility_as_of ?? null,
   };
 }
@@ -200,6 +246,7 @@ export function mergeMetrics(rows, bySymbol, { loaded = true } = {}) {
         blank.peRatio = cell(null, null, REASON_SOURCE_UNAVAILABLE);
         blank.dividendYield = cell(null, null, REASON_SOURCE_UNAVAILABLE);
         blank.volatility = cell(null, null, REASON_SOURCE_UNAVAILABLE);
+        blank.marketState = cell(null, null, REASON_SOURCE_UNAVAILABLE);
       }
       return { ...row, ...blank };
     }
@@ -209,6 +256,7 @@ export function mergeMetrics(rows, bySymbol, { loaded = true } = {}) {
       peRatio: metrics.peRatio,
       dividendYield: metrics.dividendYield,
       volatility: metrics.volatility,
+      marketState: metrics.marketState,
       volatilityAsOf: metrics.volatilityAsOf,
       // La devise répare la clôture de la PR #50, sur cette ligne seulement.
       lastClose: applyCurrency(row.lastClose, metrics.currency),
@@ -231,6 +279,9 @@ export const PAID_COLUMNS = [
     align: 'right',
     sortKey: 'volatility',
   },
+  // Valeur brute, non triable : un tri alphabétique de `POST` / `PREPRE` n'a
+  // aucun sens pour le lecteur (R21-2).
+  { key: 'marketState', label: 'État de séance', align: 'right' },
 ];
 
 /**
@@ -245,7 +296,9 @@ export function metricsNotice(view) {
   return (
     'PER et rendement relevés avec la cotation ; volatilité GARCH(1,1) ' +
     'annualisée, dans la devise de cotation de chaque titre. Le rendement est ' +
-    'servi en pourcentage par la source.'
+    'servi en pourcentage par la source. L’état de séance est la valeur brute ' +
+    'de la source (POST, POSTPOST, PREPRE…), avec l’heure de la dernière ' +
+    'cotation en UTC : ni traduit en « ouvert » ou « fermé », ni converti.'
   );
 }
 
