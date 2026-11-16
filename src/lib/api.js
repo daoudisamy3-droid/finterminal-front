@@ -174,6 +174,21 @@ export async function fetchPortfolioHistoricalStress() {
   }
 }
 
+// LIVRE FICTIF DE L'ÉQUIPE DU FONDS — lecture seule, et il n'existe AUCUNE
+// route d'écriture sous `/fund` (le back le vérifie par un test). Enveloppe
+// `{source, data, family}` ; toujours 200 : une base muette arrive en
+// `source: "none"` + `unavailable_reason`, que `utils/fundBook.js` distingue
+// d'un livre vide. Rien à intercepter ici.
+export async function fetchFundBook() {
+  const { data } = await apiClient.get('/api/v1/fund/book');
+  return data;
+}
+
+export async function fetchFundScorecard() {
+  const { data } = await apiClient.get('/api/v1/fund/scorecard');
+  return data;
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;
