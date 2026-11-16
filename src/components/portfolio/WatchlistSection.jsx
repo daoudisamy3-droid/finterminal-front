@@ -350,6 +350,24 @@ export default function WatchlistSection() {
                       <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
                         <PaidCell cell={row.volatility} />
                       </td>
+                      {/* L'état de séance : valeur brute, heure UTC dessous. */}
+                      <td className="font-mono text-[13px] font-tabular py-1.5 px-3 text-right">
+                        <PaidCell cell={row.marketState} />
+                        {row.marketState.available && (
+                          <span
+                            className={`block text-xxs font-sans ${
+                              row.marketState.at.available
+                                ? 'text-text-tertiary'
+                                : 'text-text-tertiary cursor-help'
+                            }`}
+                            title={row.marketState.at.why ?? undefined}
+                          >
+                            {row.marketState.at.available
+                              ? row.marketState.at.display
+                              : `heure ${INDISPONIBLE_LABEL.toLowerCase()}`}
+                          </span>
+                        )}
+                      </td>
 
                       <td className="py-1.5 px-2 text-right">
                         {confirming === row.symbol ? (

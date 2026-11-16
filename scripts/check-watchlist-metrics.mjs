@@ -337,17 +337,23 @@ check(
 
 console.log('\nColonnes payantes déclarées');
 
-check('trois colonnes', PAID_COLUMNS.length, 3);
+// R21-2 : une quatrième colonne, l'état de séance (valeur brute), NON triable
+// à dessein ; son détail est dans `check-watchlist-session.mjs`.
+check('quatre colonnes', PAID_COLUMNS.length, 4);
 check(
   'chacune existe sur une ligne fusionnée',
   PAID_COLUMNS.every((c) => Object.prototype.hasOwnProperty.call(mergedBySymbol.EOG, c.key)),
   true
 );
-check('et chacune est triable', PAID_COLUMNS.every((c) => c.sortKey), true);
+check(
+  'les trois premières sont triables, l’état de séance non',
+  PAID_COLUMNS.map((c) => Boolean(c.sortKey)),
+  [true, true, true, false]
+);
 check(
   'les libellés sont français',
   PAID_COLUMNS.map((c) => c.label),
-  ['PER', 'Rendement', 'Volatilité']
+  ['PER', 'Rendement', 'Volatilité', 'État de séance']
 );
 
 // =============================================================================
