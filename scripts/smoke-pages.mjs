@@ -31,7 +31,7 @@ import { chromium } from 'playwright';
 
 const ONGLETS = ['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valuation',
   'smart-money', 'governance', 'halal', 'analysts', 'calendar', 'news'];
-const PAGES = ['/', '/portfolio', '/markets', '/screener', '/macro', '/monde', '/news', '/fonds',
+const PAGES = ['/', '/portfolio', '/markets', '/screener', '/macro', '/monde', '/news', '/fonds', '/exclusions',
   ...ONGLETS.map((o) => `/ticker/AAPL/${o}`)];
 
 function arg(nom) {

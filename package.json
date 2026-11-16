@@ -36,6 +36,7 @@
     "check:fund": "node scripts/check-fund.mjs",
     "check:fund-committee": "node scripts/check-fund-committee.mjs",
     "check:header-pe": "node scripts/check-header-pe.mjs",
+    "check:exclusions": "node scripts/check-exclusions.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },
