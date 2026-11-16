@@ -1425,6 +1425,15 @@ entries are blocks derived from them, one per named contract path.
 
 `block_changes` (back #298) est servi **à côté** de `blocks` et se joint par `accession_number` (`utils/blockChanges.js`). Deux colonnes, « Δ actions » et « Δ points », **toujours ensemble** : CVI passe de 70,8 % à 64,1 % à 71 201 875 actions des deux côtés (0 action, −6,7 points). Une absence dit sa phrase (`blockChangesLabels.js`), jamais un zéro ; liste coupée à 20 → « un dépôt précédent plus ancien peut exister ». Clé absente (serveur d'avant #298) = « Comparaison non servie ». Aucun mot de jugement, aucune couleur de gain. `check:block-changes`, fixture sortie du vrai `build_payload` (`gen_ownership_changes_2026_11_16.py`).
 
+### Marchés › Volatilité (R23-2) — des chiffres montrés, jamais jugés
+
+Septième sous-onglet de `MarketsPage`, sur `GET /api/v1/markets/volatility` (back `#307`, `v1`, enveloppe `{source, data}`, toujours 200). Logique pure dans `utils/marketsVolatility.js`, rendu dans `components/markets/volatility/VolatilityTab.jsx`, hook `useMarketsVolatility.js`, `npm run check:markets-volatility` (50 vérifications). Fixture : `markets_volatility_2026_11_16.json`, produite par la **vraie route** et le vrai `CboeClient` sur les fichiers Cboe figés par la Phase 0 du back (`gen_markets_volatility_2026_11_16.py`). Règles :
+- **Trois blocs, chacun son `status`, lu avant les valeurs** : une panne de l'un ne retire pas les deux autres. `source: "none"` ou `data: null` = l'écran dit que Cboe ne répond pas, il ne montre pas de zéros.
+- **Aucune pente qualifiée, aucun signal** (ni contango, ni backwardation) : un test cherche les mots de jugement dans ce qui atteint l'écran.
+- **`settlement_pending` a trois états** : `true` (la séance précédente est servie, l'écran le dit), `false`, `null` (délai inconnu — jamais lu comme « non »).
+- **Deux dates de SKEW** : la cotation du jour et `history_last_date`, qui peut la précéder ; les deux sont montrées.
+- **Heures** : New York telle que Cboe l'écrit (sans fuseau) et UTC converti par le back ; `as_of` n'est jamais l'heure d'une donnée. L'axe de la courbe est en jours réels jusqu'à l'échéance.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
