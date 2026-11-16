@@ -755,12 +755,16 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // `/macro/us/regime/*`, donc deux sections d'une requête chacune, et aucune ne
 // demande de groupe étendu — la garde du budget FRED ci-dessous est intacte.
 // Leur logique propre est vérifiée par `npm run check:macro-regime`.
-check('seize sections', MACRO_SECTIONS.length, 16);
+// Puis 16 → 17 avec la courbe des taux ZONE EURO (F10, 2026-11-16) : une route
+// `/macro/eu/curve` (BCE, pas FRED), une section d'une requête, aucun groupe
+// étendu. Logique propre vérifiée par `npm run check:macro-eu-curve`.
+check('dix-sept sections', MACRO_SECTIONS.length, 17);
 check(
-  'neuf sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'dix sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
+    'courbe-euro',
     'inflation',
     'activite',
     'regime-stress',

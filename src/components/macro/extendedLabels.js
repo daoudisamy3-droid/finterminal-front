@@ -29,6 +29,10 @@ export const GROUP_IDS = ['rates', 'real_rates', 'credit', 'liquidity', 'cycle',
 export const MACRO_SECTIONS = [
   { id: 'politique', label: 'Politique monétaire', short: 'Politique', group: null },
   { id: 'courbe', label: 'Courbe des taux', short: 'Courbe', group: 'rates' },
+  // La courbe ZONE EURO (F10) suit l'américaine : une autre route (BCE), donc
+  // une section d'une requête, sans groupe étendu. Ce n'est pas une variante de
+  // la courbe américaine — un modèle ajusté contre des points cotés.
+  { id: 'courbe-euro', label: 'Courbe des taux zone euro', short: 'Courbe €', group: null },
   { id: 'taux-reels', label: 'Taux réels et points morts', short: 'Taux réels', group: 'real_rates' },
   { id: 'inflation', label: 'Inflation', short: 'Inflation', group: null },
   { id: 'credit', label: 'Crédit', short: 'Crédit', group: 'credit' },
