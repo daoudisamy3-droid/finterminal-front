@@ -4,13 +4,23 @@ import Sidebar from '../components/layout/Sidebar';
 import TopBar from '../components/layout/TopBar';
 import { LoadingSkeleton } from '../components/ui';
 import {
+  COMMITTEE_EMPTY,
+  COMMITTEE_INTRO,
   FUND_JOURNAL_EMPTY,
   FUND_NOT_A_PORTFOLIO,
   FUND_PAGE_TITLE,
   FUND_STATES,
 } from '../components/fund/fundLabels';
-import { useFundBook, useFundProposals, useFundScorecard } from '../hooks/useFundBook';
+import {
+  useFundBook,
+  useFundCommittee,
+  useFundCommitteeRanking,
+  useFundCommitteeScores,
+  useFundProposals,
+  useFundScorecard,
+} from '../hooks/useFundBook';
 import { proposalsView } from '../utils/fundProposals';
+import { committeeView, rankingView, scoresView } from '../utils/fundCommittee';
 import {
   FUND_EMPTY,
   FUND_FAILED,
@@ -25,9 +35,10 @@ import {
 /**
  * Page « Fonds » — le livre FICTIF de l'équipe et son tableau de bord.
  *
- * Trois routes du back (`/fund/book`, `/fund/scorecard`, `/fund/proposals`)
- * servies depuis le lot 1 du bloc équipe. Le comité noté viendra dans un autre
- * bloc de cette page.
+ * Six routes du back : le livre (`/fund/book`, `/fund/scorecard`,
+ * `/fund/proposals`) et le comité noté (`/fund/committee`,
+ * `/fund/committee/scores`, `/fund/committee/ranking`). Seule une affirmation
+ * à l'état `frozen` affiche un verdict (`utils/fundCommittee.js`).
  *
  * ## Ce que l'écran s'interdit
  *
@@ -47,6 +58,12 @@ export default function FundPage() {
   const bookV = bookView(book.data, book);
   const scoreV = scorecardView(score.data, score);
   const journalV = proposalsView(journal.data, journal);
+  const committee = useFundCommittee();
+  const scores = useFundCommitteeScores();
+  const ranking = useFundCommitteeRanking();
+  const committeeV = committeeView(committee.data, committee);
+  const scoresV = scoresView(scores.data, scores);
+  const rankingV = rankingView(ranking.data, ranking);
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex">
@@ -75,6 +92,25 @@ export default function FundPage() {
             <section>
               <h2 className="text-base font-semibold mb-3">Journal des propositions</h2>
               <Journal view={journalV} />
+            </section>
+
+            <section className="space-y-4">
+              <div>
+                <h2 className="text-base font-semibold">Comité noté</h2>
+                <p className="text-xs text-text-secondary mt-1">{COMMITTEE_INTRO}</p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold mb-2">Taux de réussite</h3>
+                <Scores view={scoresV} />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold mb-2">Classement par parties tirées au sort</h3>
+                <Ranking view={rankingV} />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold mb-2">Affirmations</h3>
+                <Committee view={committeeV} />
+              </div>
             </section>
           </div>
         </main>
@@ -296,6 +332,186 @@ function BookBlock({ book, benchmark }) {
       </dl>
       <MetricTable metrics={book.regression} />
     </div>
+  );
+}
+
+/** Taux de réussite : ensemble, par côté, puis par agent dans l'ordre servi. */
+function Scores({ view }) {
+  if (view.state !== FUND_READY && view.state !== FUND_EMPTY) return <NonContent view={view} />;
+  const head = [
+    { key: 'all', label: 'Tous côtés', ...view.overall },
+    { key: 'bull', label: 'Côté haussier', ...view.bull },
+    { key: 'bear', label: 'Côté baissier', ...view.bear },
+  ];
+  return (
+    <div className="space-y-3">
+      <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
+        <p className="text-xs text-text-tertiary">
+          Seul un verdict figé compte. Une affirmation sans réponse possible ne compte ni pour ni contre.
+        </p>
+        <MetricTable metrics={head} />
+      </div>
+      {view.agents.length > 0 && (
+        <div className="overflow-x-auto border border-border rounded-card">
+          <table className="w-full text-sm">
+            <thead className="bg-bg-card text-text-secondary text-xs">
+              <tr>
+                {['Agent', 'Verdicts figés', 'Tous côtés', 'Haussier', 'Baissier'].map((h) => (
+                  <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {view.agents.map((a) => (
+                <tr key={a.agent} className="border-t border-border align-top">
+                  <td className="px-3 py-2 font-mono break-all">{a.agent}</td>
+                  <td className="px-3 py-2 font-mono font-tabular">{a.settled ?? '—'}</td>
+                  {[a.all, a.bull, a.bear].map((m, i) => (
+                    <td key={i} className="px-3 py-2 font-mono font-tabular whitespace-nowrap">
+                      {m.value}
+                      {m.note && <span className="block text-xxs text-text-tertiary font-sans whitespace-normal">{m.note}</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {view.window && <p className="text-xs text-text-primary">{view.window}</p>}
+      {view.independence && <p className="text-xxs text-text-tertiary">{view.independence}</p>}
+    </div>
+  );
+}
+
+/** Classement : forces sur les parties décisives, somme nulle, agents dans l'ordre servi. */
+function Ranking({ view }) {
+  if (view.state !== FUND_READY && view.state !== FUND_EMPTY) return <NonContent view={view} />;
+  return (
+    <div className="space-y-3">
+      <div className="bg-bg-card border border-border rounded-card p-4 space-y-2">
+        <p className="text-xs text-text-secondary">{view.games}</p>
+        {view.notPlayed && <p className="text-xs text-text-secondary">{view.notPlayed}</p>}
+        {view.fitReason && <p className="text-sm">Classement non servi : {view.fitReason}.</p>}
+        {view.sideAdvantage && (
+          <p className="text-xs text-text-secondary">
+            Avantage du côté haussier, absorbé par le modèle : <span className="font-mono font-tabular">{view.sideAdvantage}</span>
+          </p>
+        )}
+        <p className="text-xxs text-text-tertiary">
+          Une force se lit contre la moyenne des agents classés (somme nulle), jamais dans l’absolu. Un agent n’est pas plus fort pour avoir tiré plus souvent le côté haussier.
+        </p>
+      </div>
+      {view.agents.length > 0 && (
+        <div className="overflow-x-auto border border-border rounded-card">
+          <table className="w-full text-sm">
+            <thead className="bg-bg-card text-text-secondary text-xs">
+              <tr>
+                {['Agent', 'Parties', 'Côtés tirés', 'Bilan', 'Force'].map((h) => (
+                  <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {view.agents.map((a) => (
+                <tr key={a.agent} className="border-t border-border align-top">
+                  <td className="px-3 py-2 font-mono break-all">{a.agent}</td>
+                  <td className="px-3 py-2 font-mono font-tabular">{a.games}</td>
+                  <td className="px-3 py-2 text-xs whitespace-nowrap">{a.sides}</td>
+                  <td className="px-3 py-2 text-xs whitespace-nowrap">{a.record}</td>
+                  <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">
+                    {a.strength.value}
+                    {a.strength.note && <span className="block text-xxs text-text-tertiary font-sans whitespace-normal">{a.strength.note}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {view.window && <p className="text-xs text-text-primary">{view.window}</p>}
+      {view.independence && <p className="text-xxs text-text-tertiary">{view.independence}</p>}
+    </div>
+  );
+}
+
+/** Les affirmations, plus récente d'abord, chacune avec son état ; le verdict sous `frozen` seulement. */
+function Committee({ view }) {
+  if (view.state !== FUND_READY) {
+    return (
+      <div className="space-y-2">
+        <NonContent view={view} emptyState={COMMITTEE_EMPTY} />
+        {view.writePath && <p className="text-xxs text-text-tertiary">{view.writePath}</p>}
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-3">
+      <p className="text-xs text-text-secondary">Sur cette page : {view.counts}</p>
+      {view.window && (
+        <p className={`text-xs ${view.truncated ? 'text-text-primary' : 'text-text-secondary'}`}>{view.window}</p>
+      )}
+      <div className="overflow-x-auto border border-border rounded-card">
+        <table className="w-full text-sm">
+          <thead className="bg-bg-card text-text-secondary text-xs">
+            <tr>
+              {['Inscrite le', 'Titre', 'Agent', 'Côté', 'Affirmation', 'État', 'Verdict'].map((h) => (
+                <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {view.rows.map((row) => (
+              <ClaimRow key={row.key} row={row} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {view.writePath && <p className="text-xxs text-text-tertiary">{view.writePath}</p>}
+    </div>
+  );
+}
+
+function ClaimRow({ row }) {
+  return (
+    <>
+      <tr className="border-t border-border align-top">
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{row.stamp}</td>
+        <td className="px-3 py-2 font-mono">{row.symbol}</td>
+        <td className="px-3 py-2 font-mono break-all">{row.agent}</td>
+        <td className="px-3 py-2">{row.sideLabel ?? '—'}</td>
+        <td className="px-3 py-2 whitespace-nowrap">{row.claim ?? '—'}</td>
+        <td className="px-3 py-2">
+          {row.stateLabel ?? '—'}
+          {row.reason && <span className="block text-xxs text-text-tertiary">{row.reason}</span>}
+          {row.schedule && (
+            <span className="block text-xxs text-text-tertiary">
+              base {row.schedule.base} · échéance {row.schedule.maturity}
+            </span>
+          )}
+        </td>
+        <td className="px-3 py-2 whitespace-nowrap">
+          {row.verdict ? (
+            <>
+              {row.verdict.holds ?? '—'}
+              <span className="block text-xxs text-text-tertiary font-mono font-tabular">
+                {row.verdict.totalReturn} {row.verdict.window}
+              </span>
+            </>
+          ) : (
+            '—'
+          )}
+        </td>
+      </tr>
+      {(row.argument || row.notes) && (
+        <tr>
+          <td colSpan={7} className="px-3 pb-2 text-xs text-text-secondary">
+            {row.argument && <span className="block">Argument : {row.argument}</span>}
+            {row.notes && <span className="block text-text-tertiary">Notes : {row.notes}</span>}
+          </td>
+        </tr>
+      )}
+    </>
   );
 }
 

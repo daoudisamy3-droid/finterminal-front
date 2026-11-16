@@ -1,0 +1,2775 @@
+{
+  "_provenance": "routes reelles du back (get_fund_committee, get_fund_committee_scores, get_fund_committee_ranking) sur bases SQLite d'exemple, verdicts figes par run_pass ; voir gen_fund_committee_2026_11_16.py. prod = reponses de production lues par le MCP le 2026-11-16",
+  "_pass_report": {
+    "claims_open": 670,
+    "verdicts_written": 669,
+    "verdicts_existing": 0,
+    "waiting": {
+      "maturity_not_reached": 1
+    },
+    "refused": [],
+    "symbols_without_series": []
+  },
+  "committee": {
+    "source": "committee_claim",
+    "data": {
+      "entries": [
+        {
+          "claim": {
+            "id": 675,
+            "recorded_at": "2026-11-10T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 90,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : échéance en février 2027.",
+            "notes": null
+          },
+          "state": "pending",
+          "state_reason": "maturity_not_reached",
+          "verdict": null,
+          "schedule": {
+            "base_session": "2026-11-10",
+            "maturity_date": "2027-02-08"
+          }
+        },
+        {
+          "claim": {
+            "id": 674,
+            "recorded_at": "2026-10-02T15:00:00",
+            "symbol": "EXQ",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : la source ne répond pas.",
+            "notes": null
+          },
+          "state": "unknown",
+          "state_reason": "series_unavailable",
+          "verdict": null,
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 673,
+            "recorded_at": "2026-10-01T15:00:00",
+            "symbol": "EXN",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : la source ne sert pas la devise.",
+            "notes": null
+          },
+          "state": "unknown",
+          "state_reason": "currency_unknown",
+          "verdict": null,
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 672,
+            "recorded_at": "2026-06-01T15:00:00",
+            "symbol": "EXZ",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -10.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 90,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : la série s'arrête avant l'échéance.",
+            "notes": null
+          },
+          "state": "unresolved",
+          "state_reason": "no_session_after_maturity",
+          "verdict": null,
+          "schedule": {
+            "base_session": "2026-06-01",
+            "maturity_date": "2026-08-30"
+          }
+        },
+        {
+          "claim": {
+            "id": 671,
+            "recorded_at": "2026-09-01T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 60,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : échue après le passage du 2 novembre.",
+            "notes": null
+          },
+          "state": "awaiting_pass",
+          "state_reason": "awaiting_evening_pass",
+          "verdict": null,
+          "schedule": {
+            "base_session": "2026-09-01",
+            "maturity_date": "2026-10-31"
+          }
+        },
+        {
+          "claim": {
+            "id": 670,
+            "recorded_at": "2026-10-20T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "pending",
+          "state_reason": "maturity_not_reached",
+          "verdict": null,
+          "schedule": {
+            "base_session": "2026-10-20",
+            "maturity_date": "2026-11-19"
+          }
+        },
+        {
+          "claim": {
+            "id": 669,
+            "recorded_at": "2026-08-03T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 669,
+            "claim_id": 669,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-03",
+            "base_close": 159.8265,
+            "maturity_date": "2026-09-02",
+            "end_session": "2026-09-02",
+            "end_close": 158.1838,
+            "total_return_pct": -1.027802,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 668,
+            "recorded_at": "2026-04-20T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 668,
+            "claim_id": 668,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-04-20",
+            "base_close": 180.2867,
+            "maturity_date": "2026-05-20",
+            "end_session": "2026-05-20",
+            "end_close": 172.6738,
+            "total_return_pct": -4.222663,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 667,
+            "recorded_at": "2026-04-13T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 667,
+            "claim_id": 667,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-04-13",
+            "base_close": 175.081,
+            "maturity_date": "2026-05-13",
+            "end_session": "2026-05-13",
+            "end_close": 177.53,
+            "total_return_pct": 1.398781,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 666,
+            "recorded_at": "2026-04-06T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 666,
+            "claim_id": 666,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-04-06",
+            "base_close": 175.0694,
+            "maturity_date": "2026-05-06",
+            "end_session": "2026-05-06",
+            "end_close": 178.4983,
+            "total_return_pct": 1.958595,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 665,
+            "recorded_at": "2026-03-30T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 665,
+            "claim_id": 665,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-30",
+            "base_close": 171.9918,
+            "maturity_date": "2026-04-29",
+            "end_session": "2026-04-29",
+            "end_close": 176.8164,
+            "total_return_pct": 2.805134,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 664,
+            "recorded_at": "2026-03-23T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 664,
+            "claim_id": 664,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-23",
+            "base_close": 173.3755,
+            "maturity_date": "2026-04-22",
+            "end_session": "2026-04-22",
+            "end_close": 181.0489,
+            "total_return_pct": 4.425885,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 663,
+            "recorded_at": "2026-03-16T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 663,
+            "claim_id": 663,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-16",
+            "base_close": 172.1139,
+            "maturity_date": "2026-04-15",
+            "end_session": "2026-04-15",
+            "end_close": 179.443,
+            "total_return_pct": 4.258285,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 662,
+            "recorded_at": "2026-03-09T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 662,
+            "claim_id": 662,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-09",
+            "base_close": 172.3317,
+            "maturity_date": "2026-04-08",
+            "end_session": "2026-04-08",
+            "end_close": 175.5855,
+            "total_return_pct": 1.888103,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 661,
+            "recorded_at": "2026-03-02T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 661,
+            "claim_id": 661,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-02",
+            "base_close": 169.14,
+            "maturity_date": "2026-04-01",
+            "end_session": "2026-04-01",
+            "end_close": 173.0331,
+            "total_return_pct": 2.301703,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 660,
+            "recorded_at": "2026-08-04T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 660,
+            "claim_id": 660,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-04",
+            "base_close": 158.1887,
+            "maturity_date": "2026-09-03",
+            "end_session": "2026-09-03",
+            "end_close": 164.7906,
+            "total_return_pct": 4.173433,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 659,
+            "recorded_at": "2026-08-04T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 659,
+            "claim_id": 659,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-04",
+            "base_close": 158.1887,
+            "maturity_date": "2026-09-03",
+            "end_session": "2026-09-03",
+            "end_close": 164.7906,
+            "total_return_pct": 4.173433,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 658,
+            "recorded_at": "2026-08-03T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 658,
+            "claim_id": 658,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-03",
+            "base_close": 30.4026,
+            "maturity_date": "2026-09-02",
+            "end_session": "2026-09-02",
+            "end_close": 31.0359,
+            "total_return_pct": 2.083046,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 657,
+            "recorded_at": "2026-08-03T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-hardi",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 657,
+            "claim_id": 657,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-03",
+            "base_close": 30.4026,
+            "maturity_date": "2026-09-02",
+            "end_session": "2026-09-02",
+            "end_close": 31.0359,
+            "total_return_pct": 2.083046,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 656,
+            "recorded_at": "2026-08-02T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 656,
+            "claim_id": 656,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-03",
+            "base_close": 159.8265,
+            "maturity_date": "2026-09-02",
+            "end_session": "2026-09-02",
+            "end_close": 158.1838,
+            "total_return_pct": -1.027802,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 655,
+            "recorded_at": "2026-08-02T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 655,
+            "claim_id": 655,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-08-03",
+            "base_close": 159.8265,
+            "maturity_date": "2026-09-02",
+            "end_session": "2026-09-02",
+            "end_close": 158.1838,
+            "total_return_pct": -1.027802,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 654,
+            "recorded_at": "2026-07-30T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 654,
+            "claim_id": 654,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-30",
+            "base_close": 30.5958,
+            "maturity_date": "2026-08-29",
+            "end_session": "2026-08-31",
+            "end_close": 30.7609,
+            "total_return_pct": 0.539617,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 653,
+            "recorded_at": "2026-07-30T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 653,
+            "claim_id": 653,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-30",
+            "base_close": 30.5958,
+            "maturity_date": "2026-08-29",
+            "end_session": "2026-08-31",
+            "end_close": 30.7609,
+            "total_return_pct": 0.539617,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 652,
+            "recorded_at": "2026-07-29T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 652,
+            "claim_id": 652,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-29",
+            "base_close": 156.2763,
+            "maturity_date": "2026-08-28",
+            "end_session": "2026-08-28",
+            "end_close": 150.7721,
+            "total_return_pct": -3.522095,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 651,
+            "recorded_at": "2026-07-29T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 651,
+            "claim_id": 651,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-29",
+            "base_close": 156.2763,
+            "maturity_date": "2026-08-28",
+            "end_session": "2026-08-28",
+            "end_close": 150.7721,
+            "total_return_pct": -3.522095,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 650,
+            "recorded_at": "2026-07-28T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 650,
+            "claim_id": 650,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-28",
+            "base_close": 30.5052,
+            "maturity_date": "2026-08-27",
+            "end_session": "2026-08-27",
+            "end_close": 30.9536,
+            "total_return_pct": 1.469913,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 649,
+            "recorded_at": "2026-07-28T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 649,
+            "claim_id": 649,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-28",
+            "base_close": 30.5052,
+            "maturity_date": "2026-08-27",
+            "end_session": "2026-08-27",
+            "end_close": 30.9536,
+            "total_return_pct": 1.469913,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 648,
+            "recorded_at": "2026-07-25T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 648,
+            "claim_id": 648,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-27",
+            "base_close": 154.487,
+            "maturity_date": "2026-08-26",
+            "end_session": "2026-08-26",
+            "end_close": 155.6896,
+            "total_return_pct": 0.778447,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 647,
+            "recorded_at": "2026-07-25T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 647,
+            "claim_id": 647,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-27",
+            "base_close": 154.487,
+            "maturity_date": "2026-08-26",
+            "end_session": "2026-08-26",
+            "end_close": 155.6896,
+            "total_return_pct": 0.778447,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 646,
+            "recorded_at": "2026-07-24T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 646,
+            "claim_id": 646,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-24",
+            "base_close": 30.5215,
+            "maturity_date": "2026-08-23",
+            "end_session": "2026-08-24",
+            "end_close": 31.6635,
+            "total_return_pct": 3.741625,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 645,
+            "recorded_at": "2026-07-24T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 645,
+            "claim_id": 645,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-24",
+            "base_close": 30.5215,
+            "maturity_date": "2026-08-23",
+            "end_session": "2026-08-24",
+            "end_close": 31.6635,
+            "total_return_pct": 3.741625,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 644,
+            "recorded_at": "2026-07-23T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 644,
+            "claim_id": 644,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-23",
+            "base_close": 159.0211,
+            "maturity_date": "2026-08-22",
+            "end_session": "2026-08-24",
+            "end_close": 158.0157,
+            "total_return_pct": -0.632243,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 643,
+            "recorded_at": "2026-07-23T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 643,
+            "claim_id": 643,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-23",
+            "base_close": 159.0211,
+            "maturity_date": "2026-08-22",
+            "end_session": "2026-08-24",
+            "end_close": 158.0157,
+            "total_return_pct": -0.632243,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 642,
+            "recorded_at": "2026-07-20T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 642,
+            "claim_id": 642,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-20",
+            "base_close": 28.465,
+            "maturity_date": "2026-08-19",
+            "end_session": "2026-08-19",
+            "end_close": 31.5621,
+            "total_return_pct": 10.880379,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 641,
+            "recorded_at": "2026-07-20T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 641,
+            "claim_id": 641,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-20",
+            "base_close": 28.465,
+            "maturity_date": "2026-08-19",
+            "end_session": "2026-08-19",
+            "end_close": 31.5621,
+            "total_return_pct": 10.880379,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 640,
+            "recorded_at": "2026-07-19T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 640,
+            "claim_id": 640,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-20",
+            "base_close": 155.3337,
+            "maturity_date": "2026-08-19",
+            "end_session": "2026-08-19",
+            "end_close": 154.3846,
+            "total_return_pct": -0.611007,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 639,
+            "recorded_at": "2026-07-19T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 639,
+            "claim_id": 639,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-20",
+            "base_close": 155.3337,
+            "maturity_date": "2026-08-19",
+            "end_session": "2026-08-19",
+            "end_close": 154.3846,
+            "total_return_pct": -0.611007,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 638,
+            "recorded_at": "2026-07-18T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 638,
+            "claim_id": 638,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-20",
+            "base_close": 28.465,
+            "maturity_date": "2026-08-19",
+            "end_session": "2026-08-19",
+            "end_close": 31.5621,
+            "total_return_pct": 10.880379,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 637,
+            "recorded_at": "2026-07-18T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 637,
+            "claim_id": 637,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-20",
+            "base_close": 28.465,
+            "maturity_date": "2026-08-19",
+            "end_session": "2026-08-19",
+            "end_close": 31.5621,
+            "total_return_pct": 10.880379,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 636,
+            "recorded_at": "2026-07-15T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 636,
+            "claim_id": 636,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-15",
+            "base_close": 152.3301,
+            "maturity_date": "2026-08-14",
+            "end_session": "2026-08-14",
+            "end_close": 152.7814,
+            "total_return_pct": 0.296264,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 635,
+            "recorded_at": "2026-07-15T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 635,
+            "claim_id": 635,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-15",
+            "base_close": 152.3301,
+            "maturity_date": "2026-08-14",
+            "end_session": "2026-08-14",
+            "end_close": 152.7814,
+            "total_return_pct": 0.296264,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 634,
+            "recorded_at": "2026-07-14T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 634,
+            "claim_id": 634,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-14",
+            "base_close": 28.5031,
+            "maturity_date": "2026-08-13",
+            "end_session": "2026-08-13",
+            "end_close": 30.1793,
+            "total_return_pct": 5.880764,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 633,
+            "recorded_at": "2026-07-14T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 633,
+            "claim_id": 633,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-14",
+            "base_close": 28.5031,
+            "maturity_date": "2026-08-13",
+            "end_session": "2026-08-13",
+            "end_close": 30.1793,
+            "total_return_pct": 5.880764,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 632,
+            "recorded_at": "2026-07-13T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 632,
+            "claim_id": 632,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-13",
+            "base_close": 154.6263,
+            "maturity_date": "2026-08-12",
+            "end_session": "2026-08-12",
+            "end_close": 153.7287,
+            "total_return_pct": -0.580496,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 631,
+            "recorded_at": "2026-07-13T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-median",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 631,
+            "claim_id": 631,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-13",
+            "base_close": 154.6263,
+            "maturity_date": "2026-08-12",
+            "end_session": "2026-08-12",
+            "end_close": 153.7287,
+            "total_return_pct": -0.580496,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 630,
+            "recorded_at": "2026-07-10T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-median",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 630,
+            "claim_id": 630,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-10",
+            "base_close": 28.9025,
+            "maturity_date": "2026-08-09",
+            "end_session": "2026-08-10",
+            "end_close": 29.7602,
+            "total_return_pct": 2.967563,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 629,
+            "recorded_at": "2026-07-10T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-prudent",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": -4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 629,
+            "claim_id": 629,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-10",
+            "base_close": 28.9025,
+            "maturity_date": "2026-08-09",
+            "end_session": "2026-08-10",
+            "end_close": 29.7602,
+            "total_return_pct": 2.967563,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 628,
+            "recorded_at": "2026-07-09T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-prudent",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": 4.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 628,
+            "claim_id": 628,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-09",
+            "base_close": 153.5673,
+            "maturity_date": "2026-08-08",
+            "end_session": "2026-08-10",
+            "end_close": 153.7741,
+            "total_return_pct": 0.134664,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 627,
+            "recorded_at": "2026-07-09T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-hardi",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument haussier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 627,
+            "claim_id": 627,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-09",
+            "base_close": 153.5673,
+            "maturity_date": "2026-08-08",
+            "end_session": "2026-08-10",
+            "end_close": 153.7741,
+            "total_return_pct": 0.134664,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 626,
+            "recorded_at": "2026-07-08T15:00:00",
+            "symbol": "EXB",
+            "agent": "agent-exemple-hardi",
+            "side": "BEAR",
+            "variable": "total_return",
+            "comparator": "<=",
+            "threshold": -5.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : argument baissier tiré au sort.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 626,
+            "claim_id": 626,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-07-08",
+            "base_close": 29.9111,
+            "maturity_date": "2026-08-07",
+            "end_session": "2026-08-07",
+            "end_close": 30.3621,
+            "total_return_pct": 1.507801,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        }
+      ],
+      "counts": {
+        "frozen": 44,
+        "pending": 2,
+        "unresolved": 1,
+        "awaiting_pass": 1,
+        "unknown": 2
+      },
+      "window": {
+        "limit": 50,
+        "rows_returned": 50,
+        "rows_available": 675,
+        "truncated": true
+      },
+      "filters": {
+        "symbol": null,
+        "agent": null,
+        "side": null
+      },
+      "write_path": {
+        "claims": "python -m scripts.record_claim",
+        "verdicts": "python -m scripts.resolve_claims (job fund_valuation, 23:30 UTC)",
+        "api_or_mcp_write": null
+      }
+    },
+    "family": "fund"
+  },
+  "committee_agent": {
+    "source": "committee_claim",
+    "data": {
+      "entries": [
+        {
+          "claim": {
+            "id": 668,
+            "recorded_at": "2026-04-20T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 668,
+            "claim_id": 668,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-04-20",
+            "base_close": 180.2867,
+            "maturity_date": "2026-05-20",
+            "end_session": "2026-05-20",
+            "end_close": 172.6738,
+            "total_return_pct": -4.222663,
+            "claim_holds": false,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 667,
+            "recorded_at": "2026-04-13T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 667,
+            "claim_id": 667,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-04-13",
+            "base_close": 175.081,
+            "maturity_date": "2026-05-13",
+            "end_session": "2026-05-13",
+            "end_close": 177.53,
+            "total_return_pct": 1.398781,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 666,
+            "recorded_at": "2026-04-06T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 666,
+            "claim_id": 666,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-04-06",
+            "base_close": 175.0694,
+            "maturity_date": "2026-05-06",
+            "end_session": "2026-05-06",
+            "end_close": 178.4983,
+            "total_return_pct": 1.958595,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 665,
+            "recorded_at": "2026-03-30T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 665,
+            "claim_id": 665,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-30",
+            "base_close": 171.9918,
+            "maturity_date": "2026-04-29",
+            "end_session": "2026-04-29",
+            "end_close": 176.8164,
+            "total_return_pct": 2.805134,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 664,
+            "recorded_at": "2026-03-23T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 664,
+            "claim_id": 664,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-23",
+            "base_close": 173.3755,
+            "maturity_date": "2026-04-22",
+            "end_session": "2026-04-22",
+            "end_close": 181.0489,
+            "total_return_pct": 4.425885,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 663,
+            "recorded_at": "2026-03-16T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 663,
+            "claim_id": 663,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-16",
+            "base_close": 172.1139,
+            "maturity_date": "2026-04-15",
+            "end_session": "2026-04-15",
+            "end_close": 179.443,
+            "total_return_pct": 4.258285,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 662,
+            "recorded_at": "2026-03-09T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 662,
+            "claim_id": 662,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-09",
+            "base_close": 172.3317,
+            "maturity_date": "2026-04-08",
+            "end_session": "2026-04-08",
+            "end_close": 175.5855,
+            "total_return_pct": 1.888103,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        },
+        {
+          "claim": {
+            "id": 661,
+            "recorded_at": "2026-03-02T15:00:00",
+            "symbol": "EXA",
+            "agent": "agent-exemple-seul",
+            "side": "BULL",
+            "variable": "total_return",
+            "comparator": ">=",
+            "threshold": 0.0,
+            "unit": "percent",
+            "return_basis": "total",
+            "horizon_days": 30,
+            "resolution_tool": "ticker_ohlcv:1day",
+            "argument": "Exemple : affirmation hors tirage.",
+            "notes": null
+          },
+          "state": "frozen",
+          "state_reason": null,
+          "verdict": {
+            "id": 661,
+            "claim_id": 661,
+            "frozen_at": "2026-11-16T04:23:39",
+            "rule": "committee_resolution.resolve_total_return",
+            "evaluated_at": "maturity_session",
+            "base_session": "2026-03-02",
+            "base_close": 169.14,
+            "maturity_date": "2026-04-01",
+            "end_session": "2026-04-01",
+            "end_close": 173.0331,
+            "total_return_pct": 2.301703,
+            "claim_holds": true,
+            "series_source": "yfinance",
+            "adjustment_rule": "source_adj_close"
+          },
+          "schedule": null
+        }
+      ],
+      "counts": {
+        "frozen": 8,
+        "pending": 0,
+        "unresolved": 0,
+        "awaiting_pass": 0,
+        "unknown": 0
+      },
+      "window": {
+        "limit": 50,
+        "rows_returned": 8,
+        "rows_available": 8,
+        "truncated": false
+      },
+      "filters": {
+        "symbol": null,
+        "agent": "agent-exemple-seul",
+        "side": null
+      },
+      "write_path": {
+        "claims": "python -m scripts.record_claim",
+        "verdicts": "python -m scripts.resolve_claims (job fund_valuation, 23:30 UTC)",
+        "api_or_mcp_write": null
+      }
+    },
+    "family": "fund"
+  },
+  "scores": {
+    "source": "committee_verdict",
+    "data": {
+      "overall": {
+        "value": 0.48878923766816146,
+        "unavailable_reason": null,
+        "observations": 669,
+        "observations_required": 25
+      },
+      "by_side": {
+        "BULL": {
+          "value": 0.504424778761062,
+          "unavailable_reason": null,
+          "observations": 339,
+          "observations_required": 25
+        },
+        "BEAR": {
+          "value": 0.4727272727272727,
+          "unavailable_reason": null,
+          "observations": 330,
+          "observations_required": 25
+        }
+      },
+      "by_agent": [
+        {
+          "agent": "agent-exemple-hardi",
+          "all": {
+            "value": 0.20361990950226244,
+            "unavailable_reason": null,
+            "observations": 221,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": 0.20689655172413793,
+              "unavailable_reason": null,
+              "observations": 116,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": 0.2,
+              "unavailable_reason": null,
+              "observations": 105,
+              "observations_required": 25
+            }
+          }
+        },
+        {
+          "agent": "agent-exemple-median",
+          "all": {
+            "value": 0.5272727272727272,
+            "unavailable_reason": null,
+            "observations": 220,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": 0.5675675675675675,
+              "unavailable_reason": null,
+              "observations": 111,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": 0.48623853211009177,
+              "unavailable_reason": null,
+              "observations": 109,
+              "observations_required": 25
+            }
+          }
+        },
+        {
+          "agent": "agent-exemple-prudent",
+          "all": {
+            "value": 0.7227272727272728,
+            "unavailable_reason": null,
+            "observations": 220,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": 0.7403846153846154,
+              "unavailable_reason": null,
+              "observations": 104,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": 0.7068965517241379,
+              "unavailable_reason": null,
+              "observations": 116,
+              "observations_required": 25
+            }
+          }
+        },
+        {
+          "agent": "agent-exemple-seul",
+          "all": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 8,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": null,
+              "unavailable_reason": "insufficient_history",
+              "observations": 8,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": null,
+              "unavailable_reason": "insufficient_history",
+              "observations": 0,
+              "observations_required": 25
+            }
+          }
+        }
+      ],
+      "convention": {
+        "counted_state": "frozen",
+        "success": "claim_holds",
+        "min_settled": 25,
+        "agent_key": "as_recorded"
+      },
+      "independence": {
+        "assumed": false,
+        "note": "Les soldes ne sont pas indépendants : plusieurs affirmations du même agent sur le même titre et la même échéance se tranchent sur une seule série. Le seuil de 25 soldes est un plancher, pas une garantie."
+      },
+      "filters": {
+        "agent": null
+      },
+      "window": {
+        "limit": 100,
+        "agents_returned": 4,
+        "agents_available": 4,
+        "truncated": false
+      }
+    },
+    "family": "fund"
+  },
+  "scores_cut": {
+    "source": "committee_verdict",
+    "data": {
+      "overall": {
+        "value": 0.48878923766816146,
+        "unavailable_reason": null,
+        "observations": 669,
+        "observations_required": 25
+      },
+      "by_side": {
+        "BULL": {
+          "value": 0.504424778761062,
+          "unavailable_reason": null,
+          "observations": 339,
+          "observations_required": 25
+        },
+        "BEAR": {
+          "value": 0.4727272727272727,
+          "unavailable_reason": null,
+          "observations": 330,
+          "observations_required": 25
+        }
+      },
+      "by_agent": [
+        {
+          "agent": "agent-exemple-hardi",
+          "all": {
+            "value": 0.20361990950226244,
+            "unavailable_reason": null,
+            "observations": 221,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": 0.20689655172413793,
+              "unavailable_reason": null,
+              "observations": 116,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": 0.2,
+              "unavailable_reason": null,
+              "observations": 105,
+              "observations_required": 25
+            }
+          }
+        },
+        {
+          "agent": "agent-exemple-median",
+          "all": {
+            "value": 0.5272727272727272,
+            "unavailable_reason": null,
+            "observations": 220,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": 0.5675675675675675,
+              "unavailable_reason": null,
+              "observations": 111,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": 0.48623853211009177,
+              "unavailable_reason": null,
+              "observations": 109,
+              "observations_required": 25
+            }
+          }
+        }
+      ],
+      "convention": {
+        "counted_state": "frozen",
+        "success": "claim_holds",
+        "min_settled": 25,
+        "agent_key": "as_recorded"
+      },
+      "independence": {
+        "assumed": false,
+        "note": "Les soldes ne sont pas indépendants : plusieurs affirmations du même agent sur le même titre et la même échéance se tranchent sur une seule série. Le seuil de 25 soldes est un plancher, pas une garantie."
+      },
+      "filters": {
+        "agent": null
+      },
+      "window": {
+        "limit": 2,
+        "agents_returned": 2,
+        "agents_available": 4,
+        "truncated": true
+      }
+    },
+    "family": "fund"
+  },
+  "ranking": {
+    "source": "committee_verdict",
+    "data": {
+      "fit": {
+        "unavailable_reason": null,
+        "agents_fitted": 3,
+        "components": 1,
+        "side_advantage": 0.08586241820505536,
+        "side_advantage_se": 0.13666516658839822
+      },
+      "games": {
+        "played": 330,
+        "decisive": 272,
+        "draws": 58,
+        "not_played": {
+          "one_side_frozen": 1,
+          "window_mismatch": 0
+        }
+      },
+      "by_agent": [
+        {
+          "agent": "agent-exemple-hardi",
+          "games": 220,
+          "as_bull": 115,
+          "as_bear": 105,
+          "wins": 45,
+          "losses": 141,
+          "draws": 34,
+          "decisive": 186,
+          "strength": {
+            "value": -0.7592829096126933,
+            "unavailable_reason": null,
+            "observations": 220,
+            "observations_required": 100,
+            "standard_error": 0.11505181262157033
+          }
+        },
+        {
+          "agent": "agent-exemple-median",
+          "games": 220,
+          "as_bull": 111,
+          "as_bear": 109,
+          "wins": 92,
+          "losses": 79,
+          "draws": 49,
+          "decisive": 171,
+          "strength": {
+            "value": 0.11589743825107392,
+            "unavailable_reason": null,
+            "observations": 220,
+            "observations_required": 100,
+            "standard_error": 0.10869888397165059
+          }
+        },
+        {
+          "agent": "agent-exemple-prudent",
+          "games": 220,
+          "as_bull": 104,
+          "as_bear": 116,
+          "wins": 135,
+          "losses": 52,
+          "draws": 33,
+          "decisive": 187,
+          "strength": {
+            "value": 0.6433854713616194,
+            "unavailable_reason": null,
+            "observations": 220,
+            "observations_required": 100,
+            "standard_error": 0.11139749773553943
+          }
+        }
+      ],
+      "convention": {
+        "model": "bradley_terry_decisive_only",
+        "side_term": true,
+        "reference": "sum_zero",
+        "draws": "counted_apart",
+        "min_games_per_agent": 100,
+        "game": "draw_both_sides_frozen_same_window",
+        "agent_key": "as_recorded"
+      },
+      "independence": {
+        "assumed": true,
+        "note": "L'ajustement et ses erreurs-types supposent les parties indépendantes. Elles ne le sont pas toutes : plusieurs tirages sur le même titre et la même fenêtre sont départagés par une seule série, donc l'erreur-type servie est optimiste."
+      },
+      "filters": {
+        "agent": null
+      },
+      "window": {
+        "limit": 100,
+        "agents_returned": 3,
+        "agents_available": 3,
+        "truncated": false
+      }
+    },
+    "family": "fund"
+  },
+  "ranking_small": {
+    "source": "committee_verdict",
+    "data": {
+      "fit": {
+        "unavailable_reason": null,
+        "agents_fitted": 2,
+        "components": 1,
+        "side_advantage": 0.5493061443340552,
+        "side_advantage_se": 0.6770032003862787
+      },
+      "games": {
+        "played": 12,
+        "decisive": 12,
+        "draws": 0,
+        "not_played": {
+          "one_side_frozen": 0,
+          "window_mismatch": 0
+        }
+      },
+      "by_agent": [
+        {
+          "agent": "agent-exemple-hardi",
+          "games": 12,
+          "as_bull": 8,
+          "as_bear": 4,
+          "wins": 5,
+          "losses": 7,
+          "draws": 0,
+          "decisive": 12,
+          "strength": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 12,
+            "observations_required": 100,
+            "standard_error": null
+          }
+        },
+        {
+          "agent": "agent-exemple-prudent",
+          "games": 12,
+          "as_bull": 4,
+          "as_bear": 8,
+          "wins": 7,
+          "losses": 5,
+          "draws": 0,
+          "decisive": 12,
+          "strength": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 12,
+            "observations_required": 100,
+            "standard_error": null
+          }
+        }
+      ],
+      "convention": {
+        "model": "bradley_terry_decisive_only",
+        "side_term": true,
+        "reference": "sum_zero",
+        "draws": "counted_apart",
+        "min_games_per_agent": 100,
+        "game": "draw_both_sides_frozen_same_window",
+        "agent_key": "as_recorded"
+      },
+      "independence": {
+        "assumed": true,
+        "note": "L'ajustement et ses erreurs-types supposent les parties indépendantes. Elles ne le sont pas toutes : plusieurs tirages sur le même titre et la même fenêtre sont départagés par une seule série, donc l'erreur-type servie est optimiste."
+      },
+      "filters": {
+        "agent": null
+      },
+      "window": {
+        "limit": 100,
+        "agents_returned": 2,
+        "agents_available": 2,
+        "truncated": false
+      }
+    },
+    "family": "fund"
+  },
+  "scores_small": {
+    "source": "committee_verdict",
+    "data": {
+      "overall": {
+        "value": null,
+        "unavailable_reason": "insufficient_history",
+        "observations": 24,
+        "observations_required": 25
+      },
+      "by_side": {
+        "BULL": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 12,
+          "observations_required": 25
+        },
+        "BEAR": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 12,
+          "observations_required": 25
+        }
+      },
+      "by_agent": [
+        {
+          "agent": "agent-exemple-hardi",
+          "all": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 12,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": null,
+              "unavailable_reason": "insufficient_history",
+              "observations": 8,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": null,
+              "unavailable_reason": "insufficient_history",
+              "observations": 4,
+              "observations_required": 25
+            }
+          }
+        },
+        {
+          "agent": "agent-exemple-prudent",
+          "all": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 12,
+            "observations_required": 25
+          },
+          "by_side": {
+            "BULL": {
+              "value": null,
+              "unavailable_reason": "insufficient_history",
+              "observations": 4,
+              "observations_required": 25
+            },
+            "BEAR": {
+              "value": null,
+              "unavailable_reason": "insufficient_history",
+              "observations": 8,
+              "observations_required": 25
+            }
+          }
+        }
+      ],
+      "convention": {
+        "counted_state": "frozen",
+        "success": "claim_holds",
+        "min_settled": 25,
+        "agent_key": "as_recorded"
+      },
+      "independence": {
+        "assumed": false,
+        "note": "Les soldes ne sont pas indépendants : plusieurs affirmations du même agent sur le même titre et la même échéance se tranchent sur une seule série. Le seuil de 25 soldes est un plancher, pas une garantie."
+      },
+      "filters": {
+        "agent": null
+      },
+      "window": {
+        "limit": 100,
+        "agents_returned": 2,
+        "agents_available": 2,
+        "truncated": false
+      }
+    },
+    "family": "fund"
+  },
+  "unreachable": {
+    "source": "none",
+    "data": {
+      "unavailable_reason": "store_unreachable"
+    },
+    "family": "fund"
+  },
+  "prod": {
+    "committee": {
+      "source": "committee_claim",
+      "data": {
+        "entries": [],
+        "counts": {
+          "frozen": 0,
+          "pending": 0,
+          "unresolved": 0,
+          "awaiting_pass": 0,
+          "unknown": 0
+        },
+        "window": {
+          "limit": 50,
+          "rows_returned": 0,
+          "rows_available": 0,
+          "truncated": false
+        },
+        "filters": {
+          "symbol": null,
+          "agent": null,
+          "side": null
+        },
+        "write_path": {
+          "claims": "python -m scripts.record_claim",
+          "verdicts": "python -m scripts.resolve_claims (job fund_valuation, 23:30 UTC)",
+          "api_or_mcp_write": null
+        }
+      },
+      "family": "fund"
+    },
+    "scores": {
+      "source": "committee_verdict",
+      "data": {
+        "overall": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 0,
+          "observations_required": 25
+        },
+        "by_side": {
+          "BULL": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          },
+          "BEAR": {
+            "value": null,
+            "unavailable_reason": "insufficient_history",
+            "observations": 0,
+            "observations_required": 25
+          }
+        },
+        "by_agent": [],
+        "convention": {
+          "counted_state": "frozen",
+          "success": "claim_holds",
+          "min_settled": 25,
+          "agent_key": "as_recorded"
+        },
+        "independence": {
+          "assumed": false,
+          "note": "Les soldes ne sont pas indépendants : plusieurs affirmations du même agent sur le même titre et la même échéance se tranchent sur une seule série. Le seuil de 25 soldes est un plancher, pas une garantie."
+        },
+        "filters": {
+          "agent": null
+        },
+        "window": {
+          "limit": 100,
+          "agents_returned": 0,
+          "agents_available": 0,
+          "truncated": false
+        }
+      },
+      "family": "fund"
+    },
+    "ranking": {
+      "source": "committee_verdict",
+      "data": {
+        "fit": {
+          "unavailable_reason": "too_few_agents",
+          "agents_fitted": 0,
+          "components": 0,
+          "side_advantage": null,
+          "side_advantage_se": null
+        },
+        "games": {
+          "played": 0,
+          "decisive": 0,
+          "draws": 0,
+          "not_played": {
+            "one_side_frozen": 0,
+            "window_mismatch": 0
+          }
+        },
+        "by_agent": [],
+        "convention": {
+          "model": "bradley_terry_decisive_only",
+          "side_term": true,
+          "reference": "sum_zero",
+          "draws": "counted_apart",
+          "min_games_per_agent": 100,
+          "game": "draw_both_sides_frozen_same_window",
+          "agent_key": "as_recorded"
+        },
+        "independence": {
+          "assumed": true,
+          "note": "L'ajustement et ses erreurs-types supposent les parties indépendantes. Elles ne le sont pas toutes : plusieurs tirages sur le même titre et la même fenêtre sont départagés par une seule série, donc l'erreur-type servie est optimiste."
+        },
+        "filters": {
+          "agent": null
+        },
+        "window": {
+          "limit": 100,
+          "agents_returned": 0,
+          "agents_available": 0,
+          "truncated": false
+        }
+      },
+      "family": "fund"
+    }
+  }
+}
