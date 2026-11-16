@@ -21,9 +21,10 @@ import TransactionsTable from '../components/portfolio/TransactionsTable';
 import PortfolioTabs from '../components/portfolio/PortfolioTabs';
 import WatchlistSection from '../components/portfolio/WatchlistSection';
 import BenchmarkSection from '../components/portfolio/BenchmarkSection';
+import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
-import { GitCompare, Plus, Star, Wallet } from 'lucide-react';
+import { GitCompare, Plus, Receipt, Star, Wallet } from 'lucide-react';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -68,7 +69,7 @@ function PriceStamp({ row }) {
   );
 }
 
-// Les TROIS onglets de la page. L'ordre est celui de la lecture : on vient ici
+// Les QUATRE onglets de la page. L'ordre est celui de la lecture : on vient ici
 // pour son portefeuille, le benchmark est ce contre quoi on le lit, la
 // watchlist est ce qu'on consulte ensuite.
 //
@@ -76,10 +77,13 @@ function PriceStamp({ row }) {
 // panneaux décrivent le fonds contre lequel les cartes de performance de
 // l'onglet Portefeuille se mesurent déjà (`PerformanceHeader`,
 // `PortfolioValueChart`). La watchlist, elle, ne parle pas du portefeuille.
+// La fiche d'ordre (F9a) vient en dernier : elle ne décrit pas le
+// portefeuille, elle calcule le coût d'un ordre à partir de son historique.
 const PORTFOLIO_TABS = [
   { id: 'portefeuille', label: 'Portefeuille', icon: Wallet },
   { id: 'benchmark', label: 'Benchmark', icon: GitCompare },
   { id: 'watchlist', label: 'Watchlist', icon: Star },
+  { id: 'fiche-ordre', label: 'Fiche d’ordre', icon: Receipt },
 ];
 
 export default function PortfolioPage() {
@@ -115,6 +119,8 @@ export default function PortfolioPage() {
             <BenchmarkSection active={tab === 'benchmark'} />
           ) : tab === 'watchlist' ? (
             <WatchlistSection />
+          ) : tab === 'fiche-ordre' ? (
+            <OrderTicketSection active={tab === 'fiche-ordre'} />
           ) : isLoading ? (
             <PortfolioSkeleton />
           ) : isError || !data ? (
