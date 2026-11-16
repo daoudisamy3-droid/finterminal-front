@@ -892,6 +892,14 @@ Last block of the Overview tab, over the `sec_entity` block of `/profile` (back 
 - **The fiscal year end is read from `fiscal_year_end_iso`, never assumed December** (TTAN closes 31 January); an unparsed form shows the raw `MMDD` and says so. `sic` stays a string (« 0100 »).
 - **A `null` field reads « non déclaré à la SEC »**, never a bare dash — measured in production on SPY: no SIC, no filer status. Values are served uncorrected (RS's typo, RIO's EDGAR country code `X0`); listings are pairs, never sorted; filer statuses are translated for the five known ones, served text otherwise.
 
+### Équivalent en euro au cours du jour (Fondamentaux › Historique long, R8-2)
+
+Over the `eur_equivalent` block of `/fundamentals/long` (back #273, arbitration back `#266`): the published amount stays first, its euro equivalent sits **under** it in parentheses — « (≈ 41,35 Md €) » — and a note above the table gives the rate both ways, its source, pair and time. Pure logic in `utils/eurEquivalent.js`, note in `components/fundamentals/EurEquivalentNote.jsx`, verified by `npm run check:eur-equivalent` (53 assertions). **No extra request**: the block sits on the ENVELOPE and `extractFundamentalsLong` carries it as `eurEquivalent`. Fixtures: `fundamentals_long_eur_2026_11_16.json` comes out of the **real route** with the real `YFinanceService`, `FXService` and `EcbClient` on five non-US quotations (no SEC contact on the workstation), two outages simulated by swapping the FX service and two blocks from the real `build_eur_equivalent` — `gen_fundamentals_long_eur_2026_11_16.py`; `fundamentals_long_eur_prod_2026_11_16.json` is an NVO extract of the production body read by the MCP. Rules:
+- **A rate, not a converted amount**: `value × rate` only on the units of `applies_to_units` — never a share count — and the rate is read as served, never rebuilt from `quoted`, never crossed through the dollar.
+- **The rate is the ACCOUNTS currency's** (`data.currency`): RIO.L quotes in GBp and gets the USD rate.
+- **Three refusals, three sentences** (`amount_in_eur`, `amount_currency_unknown`, `fx_unavailable`); an ECB fallback says why the spot did not serve; a pre-#273 body renders nothing. Time is sliced from the served ISO, never converted.
+- The note says today's rate is applied to every fiscal year and is **not the rate of the time**. Measured contrary to R8-1: TWD had a Yahoo spot on 2026-11-16. No account in a minor unit was found, so the factor-100 path is coded, not exercised.
+
 ### Discovery — the screener stops describing the portfolio and starts searching
 
 Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`

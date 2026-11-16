@@ -1,5 +1,6 @@
 import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { CONCEPT_LABELS, CONCEPT_ORDER } from './longHistoryLabels';
+import { eurEquivalentText } from '../../utils/eurEquivalent';
 
 export default function LongHistoryTable({ data, currency = null }) {
   if (!data || !data.years || data.years.length === 0) return null;
@@ -95,6 +96,9 @@ export default function LongHistoryTable({ data, currency = null }) {
                   </td>
                   {years.map((year) => {
                     const point = concept.byYear[year];
+                    // R8-2 : l'équivalent du jour sous le montant publié, jamais
+                    // à sa place ; `null` sur les actions et sans taux servi.
+                    const eur = eurEquivalentText(point?.value ?? null, concept.unit, data.eurEquivalent);
                     return (
                       <td
                         key={year}
@@ -104,6 +108,9 @@ export default function LongHistoryTable({ data, currency = null }) {
                         }`}
                       >
                         {formatCell(concept, point)}
+                        {eur && (
+                          <span className="block text-xxs text-text-tertiary">{eur}</span>
+                        )}
                       </td>
                     );
                   })}

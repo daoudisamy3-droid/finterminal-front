@@ -13,6 +13,7 @@ import LongHistoryTable from '../../components/fundamentals/LongHistoryTable';
 import ProvenanceBanner from '../../components/coverage/ProvenanceBanner';
 import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import TtmSection from '../../components/fundamentals/TtmSection';
+import EurEquivalentNote from '../../components/fundamentals/EurEquivalentNote';
 
 export default function FundamentalsTab() {
   const { symbol } = useParams();
@@ -127,6 +128,7 @@ function LongHistorySection({ result, currency }) {
         currencyBasis={data.currencyBasis}
       />
       <LongHistoryChart data={data} currency={amountCurrency} />
+      <EurEquivalentNote view={data.eurEquivalent} />
       <LongHistoryTable data={data} currency={amountCurrency} />
     </section>
   );
