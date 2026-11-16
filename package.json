@@ -42,6 +42,7 @@
     "check:order-ticket": "node scripts/check-order-ticket.mjs",
     "check:sizing": "node scripts/check-sizing.mjs",
     "check:solvency": "node scripts/check-solvency.mjs",
+    "check:sec-entity": "node scripts/check-sec-entity.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

@@ -52,6 +52,13 @@ export function extractProfile(response) {
     employees: pick(d, 'fullTimeEmployees'),
     website: pick(d, 'website'),
     ipoDate: pick(d, 'ipoDate', 'firstTradeDateMilliseconds'),
+    // Identité déclarée à la SEC (back #264) : servie sur l'ENVELOPPE, à côté
+    // de `data`, jamais dedans — `data` garde la forme de sa source. `Served`
+    // distingue un serveur d'avant #264 (clé absente) d'un bloc `null` dont
+    // la raison est servie. Lu par `secEntityView`.
+    secEntityServed: Object.prototype.hasOwnProperty.call(response, 'sec_entity'),
+    secEntity: response.sec_entity ?? null,
+    secEntityUnavailableReason: response.sec_entity_unavailable_reason ?? null,
   };
 }
 
