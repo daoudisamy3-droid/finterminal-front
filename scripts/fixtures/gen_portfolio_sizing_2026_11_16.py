@@ -1,11 +1,11 @@
 """Produit `scripts/fixtures/portfolio_sizing_2026_11_16.json` du front.
 
 Copié ici pour la traçabilité ; il ne tourne PAS depuis le front. Lancé depuis
-la racine de `finterminal-back` (`main` au 2026-11-16, `7e839a3`) :
+la racine de `finterminal-back` (branche `fix/d15-sizing-noms-devise`, `a629245`, forme v2 ; la fixture v1 est celle de `main` `7e839a3`) :
 
     .venv/Scripts/python <ce fichier> <chemin du json>
 
-La VRAIE route `get_sizing` (`app/routes/portfolio.py`, forme v1) est montée
+La VRAIE route `get_sizing` (`app/routes/portfolio.py`, forme v2) est montée
 dans une application FastAPI avec le VRAI routeur, le VRAI gestionnaire du 404
 `out_of_coverage` d'`app.main`, et les VRAIS services (`RiskService`,
 `YFinanceService`, `EcbClient`) — exactement ce que compose `app.main`. La base
@@ -119,7 +119,7 @@ async def get(app, **params):
 async def main(out_path):
     out = {
         "_provenance": (
-            "route reelle get_sizing du back (7e839a3), vrais RiskService et YFinanceService, "
+            "route reelle get_sizing du back (branche D15 a629245, forme v2 ; la fixture v1 reste pour le repli), vrais RiskService et YFinanceService, "
             "sur une base SQLite d'exemple (titres publics, jamais le vrai portefeuille) ; "
             "voir gen_portfolio_sizing_2026_11_16.py"
         )

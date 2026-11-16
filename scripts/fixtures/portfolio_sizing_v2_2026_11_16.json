@@ -1,0 +1,486 @@
+{
+  "_provenance": "route reelle get_sizing du back (branche D15 a629245, forme v2 ; la fixture v1 reste pour le repli), vrais RiskService et YFinanceService, sur une base SQLite d'exemple (titres publics, jamais le vrai portefeuille) ; voir gen_portfolio_sizing_2026_11_16.py",
+  "diverse": {
+    "shape_version": "v2",
+    "as_of": "2026-11-13",
+    "base_currency": "USD",
+    "lines": 6,
+    "lines_sharing_a_quote_ticker": {},
+    "sigma_annualized_pct": {
+      "KO": 16.900107584619807,
+      "JNJ": 18.094505086651207,
+      "XOM": 26.69039416773608,
+      "MSFT": 28.45068867208809,
+      "JPM": 24.45142453266025,
+      "NEE": 26.995756104959362
+    },
+    "sectors": {
+      "KO": "Consumer Staples",
+      "JNJ": "Health Care",
+      "XOM": "Energy",
+      "MSFT": "Information Technology",
+      "JPM": "Financials",
+      "NEE": "Utilities"
+    },
+    "sizing": {
+      "sigma_source": "position_own_history_annualized",
+      "line_cap": 0.2,
+      "sector_cap": 0.4,
+      "weights": {
+        "KO": 0.2,
+        "JNJ": 0.2,
+        "XOM": 0.14931372,
+        "MSFT": 0.14007542,
+        "JPM": 0.16298609,
+        "NEE": 0.14762476
+      },
+      "weights_before_caps": {
+        "KO": 0.22329429,
+        "JNJ": 0.20855489,
+        "XOM": 0.14138786,
+        "MSFT": 0.13263994,
+        "JPM": 0.15433447,
+        "NEE": 0.13978855
+      },
+      "binding": [
+        "line:KO",
+        "line:JNJ"
+      ],
+      "passes": 3,
+      "by_sector": {
+        "Consumer Staples": 0.2,
+        "Health Care": 0.2,
+        "Energy": 0.14931372,
+        "Information Technology": 0.14007542,
+        "Financials": 0.16298609,
+        "Utilities": 0.14762476
+      },
+      "by_underlying": {
+        "KO": 0.2,
+        "JNJ": 0.2,
+        "XOM": 0.14931372,
+        "MSFT": 0.14007542,
+        "JPM": 0.16298609,
+        "NEE": 0.14762476
+      },
+      "lines_without_sector": [],
+      "uncapped_sector_weight": 0,
+      "lines_refused": {}
+    },
+    "whole_shares": null
+  },
+  "diverse_amount_10000": {
+    "shape_version": "v2",
+    "as_of": "2026-11-13",
+    "base_currency": "USD",
+    "lines": 6,
+    "lines_sharing_a_quote_ticker": {},
+    "sigma_annualized_pct": {
+      "KO": 16.900104614171692,
+      "JNJ": 18.094487247661238,
+      "XOM": 26.69039416773608,
+      "MSFT": 28.450707852882523,
+      "JPM": 24.45142061644342,
+      "NEE": 26.995758801825016
+    },
+    "sectors": {
+      "KO": "Consumer Staples",
+      "JNJ": "Health Care",
+      "XOM": "Energy",
+      "MSFT": "Information Technology",
+      "JPM": "Financials",
+      "NEE": "Utilities"
+    },
+    "sizing": {
+      "sigma_source": "position_own_history_annualized",
+      "line_cap": 0.2,
+      "sector_cap": 0.4,
+      "weights": {
+        "KO": 0.2,
+        "JNJ": 0.2,
+        "XOM": 0.14931374,
+        "MSFT": 0.14007534,
+        "JPM": 0.16298614,
+        "NEE": 0.14762477
+      },
+      "weights_before_caps": {
+        "KO": 0.2232943,
+        "JNJ": 0.20855507,
+        "XOM": 0.14138783,
+        "MSFT": 0.13263983,
+        "JPM": 0.15433447,
+        "NEE": 0.13978851
+      },
+      "binding": [
+        "line:KO",
+        "line:JNJ"
+      ],
+      "passes": 3,
+      "by_sector": {
+        "Consumer Staples": 0.2,
+        "Health Care": 0.2,
+        "Energy": 0.14931374,
+        "Information Technology": 0.14007534,
+        "Financials": 0.16298614,
+        "Utilities": 0.14762477
+      },
+      "by_underlying": {
+        "KO": 0.2,
+        "JNJ": 0.2,
+        "XOM": 0.14931374,
+        "MSFT": 0.14007534,
+        "JPM": 0.16298614,
+        "NEE": 0.14762477
+      },
+      "lines_without_sector": [],
+      "uncapped_sector_weight": 0,
+      "lines_refused": {}
+    },
+    "whole_shares": {
+      "amount": 10000.0,
+      "invested": 8943.78,
+      "uninvested": 1056.22,
+      "zero_share_lines": [],
+      "max_weight_drift": 0.02292577,
+      "min_amount": 3739.99,
+      "min_amount_per_line": {
+        "KO": 496.25,
+        "JNJ": 1428.75,
+        "XOM": 1142.49,
+        "MSFT": 3739.99,
+        "JPM": 2124.05,
+        "NEE": 576.6
+      },
+      "lines": [
+        {
+          "line": "KO",
+          "target_weight": 0.2,
+          "target_amount": 2000.0,
+          "price": 99.25,
+          "shares": 20,
+          "spent": 1985.0,
+          "weight_after": 0.22194195
+        },
+        {
+          "line": "JNJ",
+          "target_weight": 0.2,
+          "target_amount": 2000.0,
+          "price": 285.75,
+          "shares": 6,
+          "spent": 1714.5,
+          "weight_after": 0.19169747
+        },
+        {
+          "line": "XOM",
+          "target_weight": 0.14931374,
+          "target_amount": 1493.14,
+          "price": 170.59,
+          "shares": 8,
+          "spent": 1364.72,
+          "weight_after": 0.15258873
+        },
+        {
+          "line": "MSFT",
+          "target_weight": 0.14007534,
+          "target_amount": 1400.75,
+          "price": 523.88,
+          "shares": 2,
+          "spent": 1047.76,
+          "weight_after": 0.11714957
+        },
+        {
+          "line": "JPM",
+          "target_weight": 0.16298614,
+          "target_amount": 1629.86,
+          "price": 346.19,
+          "shares": 4,
+          "spent": 1384.76,
+          "weight_after": 0.15482939
+        },
+        {
+          "line": "NEE",
+          "target_weight": 0.14762477,
+          "target_amount": 1476.25,
+          "price": 85.12,
+          "shares": 17,
+          "spent": 1447.04,
+          "weight_after": 0.16179289
+        }
+      ]
+    }
+  },
+  "special": {
+    "shape_version": "v2",
+    "as_of": "2026-11-13",
+    "base_currency": "USD",
+    "lines": 8,
+    "lines_sharing_a_quote_ticker": {
+      "KO": [
+        "KO",
+        "EXKO"
+      ]
+    },
+    "sigma_annualized_pct": {
+      "MSFT": 28.450704073546788,
+      "NVDA": 51.94403643937908,
+      "AAPL": 28.159046453838442,
+      "KO": 16.900096723061225,
+      "EXKO": 16.900104401510923,
+      "CAT": 32.63789153821941,
+      "SPY": 17.33453102150538
+    },
+    "sectors": {
+      "MSFT": "Information Technology",
+      "NVDA": "Information Technology",
+      "AAPL": "Information Technology",
+      "KO": "Consumer Staples",
+      "EXKO": "Consumer Staples",
+      "CAT": "Industrials",
+      "SPY": null,
+      "ZZZQEXEMPLE": null
+    },
+    "sizing": {
+      "sigma_source": "position_own_history_annualized",
+      "line_cap": 0.2,
+      "sector_cap": 0.4,
+      "weights": {
+        "MSFT": 0.15636753,
+        "NVDA": 0.08564537,
+        "AAPL": 0.1579871,
+        "KO": 0.10000002,
+        "EXKO": 0.09999998,
+        "CAT": 0.2,
+        "SPY": 0.2
+      },
+      "weights_before_caps": {
+        "MSFT": 0.11851172,
+        "NVDA": 0.06491105,
+        "AAPL": 0.1197392,
+        "KO": 0.19951021,
+        "EXKO": 0.19951012,
+        "CAT": 0.10330759,
+        "SPY": 0.19451012
+      },
+      "binding": [
+        "line:KO",
+        "line:SPY",
+        "sector:Information Technology"
+      ],
+      "passes": 4,
+      "by_sector": {
+        "Consumer Staples": 0.2,
+        "Information Technology": 0.4,
+        "Industrials": 0.2
+      },
+      "by_underlying": {
+        "KO": 0.2,
+        "SPY": 0.2,
+        "MSFT": 0.15636753,
+        "NVDA": 0.08564537,
+        "AAPL": 0.1579871,
+        "CAT": 0.2
+      },
+      "lines_without_sector": [
+        "SPY"
+      ],
+      "uncapped_sector_weight": 0.2,
+      "lines_refused": {
+        "ZZZQEXEMPLE": "no_volatility"
+      }
+    },
+    "whole_shares": null
+  },
+  "special_amount_500": {
+    "shape_version": "v2",
+    "as_of": "2026-11-13",
+    "base_currency": "USD",
+    "lines": 8,
+    "lines_sharing_a_quote_ticker": {
+      "KO": [
+        "KO",
+        "EXKO"
+      ]
+    },
+    "sigma_annualized_pct": {
+      "MSFT": 28.450707852882523,
+      "NVDA": 51.94403420185893,
+      "AAPL": 28.159046453838442,
+      "KO": 16.900096723061225,
+      "EXKO": 16.90010853478922,
+      "CAT": 32.63789153821941,
+      "SPY": 17.33453102150538
+    },
+    "sectors": {
+      "MSFT": "Information Technology",
+      "NVDA": "Information Technology",
+      "AAPL": "Information Technology",
+      "KO": "Consumer Staples",
+      "EXKO": "Consumer Staples",
+      "CAT": "Industrials",
+      "SPY": null,
+      "ZZZQEXEMPLE": null
+    },
+    "sizing": {
+      "sigma_source": "position_own_history_annualized",
+      "line_cap": 0.2,
+      "sector_cap": 0.4,
+      "weights": {
+        "MSFT": 0.15636751,
+        "NVDA": 0.08564538,
+        "AAPL": 0.15798711,
+        "KO": 0.10000003,
+        "EXKO": 0.09999997,
+        "CAT": 0.2,
+        "SPY": 0.2
+      },
+      "weights_before_caps": {
+        "MSFT": 0.11851171,
+        "NVDA": 0.06491105,
+        "AAPL": 0.11973921,
+        "KO": 0.19951022,
+        "EXKO": 0.19951008,
+        "CAT": 0.10330759,
+        "SPY": 0.19451014
+      },
+      "binding": [
+        "line:KO",
+        "line:SPY",
+        "sector:Information Technology"
+      ],
+      "passes": 4,
+      "by_sector": {
+        "Consumer Staples": 0.2,
+        "Information Technology": 0.4,
+        "Industrials": 0.2
+      },
+      "by_underlying": {
+        "KO": 0.2,
+        "SPY": 0.2,
+        "MSFT": 0.15636751,
+        "NVDA": 0.08564538,
+        "AAPL": 0.15798711,
+        "CAT": 0.2
+      },
+      "lines_without_sector": [
+        "SPY"
+      ],
+      "uncapped_sector_weight": 0.2,
+      "lines_refused": {
+        "ZZZQEXEMPLE": "no_volatility"
+      }
+    },
+    "whole_shares": {
+      "amount": 500.0,
+      "invested": 0.0,
+      "uninvested": 500.0,
+      "zero_share_lines": [
+        "MSFT",
+        "NVDA",
+        "AAPL",
+        "KO",
+        "EXKO",
+        "CAT",
+        "SPY"
+      ],
+      "max_weight_drift": null,
+      "min_amount": 3771.85,
+      "min_amount_per_line": {
+        "MSFT": 3350.31,
+        "NVDA": 1901.45,
+        "AAPL": 2255.06,
+        "KO": 992.5,
+        "EXKO": 992.5,
+        "CAT": 3001.0,
+        "SPY": 3771.85
+      },
+      "lines": [
+        {
+          "line": "MSFT",
+          "target_weight": 0.15636751,
+          "target_amount": 78.18,
+          "price": 523.88,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        },
+        {
+          "line": "NVDA",
+          "target_weight": 0.08564538,
+          "target_amount": 42.82,
+          "price": 162.85,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        },
+        {
+          "line": "AAPL",
+          "target_weight": 0.15798711,
+          "target_amount": 78.99,
+          "price": 356.27,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        },
+        {
+          "line": "KO",
+          "target_weight": 0.10000003,
+          "target_amount": 50.0,
+          "price": 99.25,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        },
+        {
+          "line": "EXKO",
+          "target_weight": 0.09999997,
+          "target_amount": 50.0,
+          "price": 99.25,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        },
+        {
+          "line": "CAT",
+          "target_weight": 0.2,
+          "target_amount": 100.0,
+          "price": 600.2,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        },
+        {
+          "line": "SPY",
+          "target_weight": 0.2,
+          "target_amount": 100.0,
+          "price": 754.37,
+          "shares": 0,
+          "spent": 0.0,
+          "weight_after": null
+        }
+      ]
+    }
+  },
+  "special_amount_zero": {
+    "_http_status": 422,
+    "detail": [
+      {
+        "type": "greater_than",
+        "loc": [
+          "query",
+          "amount"
+        ],
+        "msg": "Input should be greater than 0",
+        "input": "0",
+        "ctx": {
+          "gt": 0.0
+        }
+      }
+    ]
+  },
+  "empty_book": {
+    "_http_status": 404,
+    "error": "out_of_coverage",
+    "detail": "aucune position ouverte : il n'y a rien à mesurer",
+    "symbol": "portfolio"
+  }
+}

@@ -1,6 +1,6 @@
 /**
  * Lecture pure de la taille selon la volatilité — `GET /api/v1/portfolio/sizing`
- * (forme v1, lot 9b du back ; décisions et mesures dans
+ * (forme v2, lot 9b du back + dette D15 ; v1 encore lue en repli ; décisions et mesures dans
  * `docs/phase0/taille-volatilite.md` du back).
  *
  * CE QUE L'ÉCRAN FAIT, ET RIEN DE PLUS : il relaie une arithmétique. Les poids
@@ -11,9 +11,10 @@
  *
  * QUATRE RÈGLES QUE LA ROUTE IMPOSE :
  *
- * 1. **L'unité du panier est `base_currency`, PAS le suffixe des champs.** Les
- *    montants du panier s'appellent `amount_eur`, `price_eur`, `min_amount_eur`…
- *    alors que la route les sert EN DOLLARS, aux clôtures de l'`as_of` du bloc
+ * 1. **L'unité du panier est `base_currency`, PAS le suffixe des champs.** En v1
+ *    les montants du panier s'appelaient `amount_eur`, `price_eur`,
+ *    `min_amount_eur`… alors que la route les servait EN DOLLARS (v2 : mêmes
+ *    champs sans suffixe, dette D15), aux clôtures de l'`as_of` du bloc
  *    risque. Mesuré en production le 2026-11-16 : `price_eur` d'EOG vaut
  *    158,32, le cours en DOLLARS, et `base_currency` vaut `USD`. Lire le
  *    suffixe aurait affiché des dollars avec le signe euro. Aucune conversion
@@ -75,28 +76,35 @@ function basketView(ws, currency) {
   const money = (v) => (isNum(v) ? formatCurrency(v, currency) : '—');
   const lines = Array.isArray(ws.lines) ? ws.lines : [];
   const zero = Array.isArray(ws.zero_share_lines) ? ws.zero_share_lines : [];
-  const floors = isObj(ws.min_amount_per_line_eur) ? ws.min_amount_per_line_eur : {};
+  // v2 (PR 278 du back, dette D15) : champs sans suffixe. v1 : `*_eur` qui portaient
+  // des dollars. Le nom v2 prime ; le v1 reste lu tant que la route déployée
+  // peut encore le servir (le front se déploie AVANT le back). Aucune
+  // conversion : la devise est `base_currency` dans les deux formes.
+  const pick = (o, v2, v1) => o?.[v2] ?? o?.[v1];
+  const floorsRaw = pick(ws, 'min_amount_per_line', 'min_amount_per_line_eur');
+  const floors = isObj(floorsRaw) ? floorsRaw : {};
+  const minAmount = pick(ws, 'min_amount', 'min_amount_eur');
   return {
-    amountText: money(ws.amount_eur),
-    investedText: money(ws.invested_eur),
-    uninvestedText: money(ws.uninvested_eur),
+    amountText: money(pick(ws, 'amount', 'amount_eur')),
+    investedText: money(pick(ws, 'invested', 'invested_eur')),
+    uninvestedText: money(pick(ws, 'uninvested', 'uninvested_eur')),
     zeroShareLines: zero,
     // Toutes les lignes à zéro action : rien n'est investi, et `weight_after`
     // est `null` partout (aucun dénominateur). Une phrase le dit.
     nothingBought: lines.length > 0 && lines.every((l) => l.shares === 0 || l.shares === null),
     maxDrift: ws.max_weight_drift ?? null,
     maxDriftText: weight(ws.max_weight_drift),
-    minAmount: ws.min_amount_eur ?? null,
-    minAmountText: money(ws.min_amount_eur),
+    minAmount: minAmount ?? null,
+    minAmountText: money(minAmount),
     floors: Object.entries(floors).map(([line, v]) => ({ line, text: money(v) })),
     lines: lines.map((l) => ({
       line: l.line,
       targetWeightText: weight(l.target_weight),
-      targetAmountText: money(l.target_amount_eur),
-      priceText: money(l.price_eur),
+      targetAmountText: money(pick(l, 'target_amount', 'target_amount_eur')),
+      priceText: money(pick(l, 'price', 'price_eur')),
       shares: isNum(l.shares) ? l.shares : null,
       sharesText: isNum(l.shares) ? formatNumber(l.shares, 0) : '—',
-      spentText: money(l.spent_eur),
+      spentText: money(pick(l, 'spent', 'spent_eur')),
       weightAfterText: weight(l.weight_after),
       reason: l.unavailable_reason ?? null,
       reasonLabel: l.unavailable_reason ? SIZING_REASONS[l.unavailable_reason] ?? null : null,
