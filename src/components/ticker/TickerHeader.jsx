@@ -1,5 +1,6 @@
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerQuote } from '../../hooks/useTickerQuote';
+import { useTickerRatios } from '../../hooks/useTickerRatios';
 import {
   aggregateSymbol,
   formatCurrency,
@@ -38,6 +39,13 @@ export default function TickerHeader({ symbol }) {
     isLoading: quoteLoading,
     isError: quoteError,
   } = useTickerQuote(symbol);
+  // Le P/E vient de `/ratios`, comme la carte Synthèse : même clé de requête,
+  // donc aucun appel de plus sur la Vue d'ensemble. `/quote` n'en sert aucun.
+  const {
+    data: ratios,
+    isLoading: ratiosLoading,
+    isError: ratiosError,
+  } = useTickerRatios(symbol);
 
   if (profileLoading || quoteLoading) {
     return (
@@ -267,9 +275,22 @@ export default function TickerHeader({ symbol }) {
             <div className="text-xxs uppercase tracking-wider text-text-tertiary">
               P/E TTM
             </div>
-            <div className="font-mono text-lg font-semibold text-text-primary font-tabular mt-1">
-              {quote?.peTtm ? formatNumber(quote.peTtm, 1) : '—'}
-            </div>
+            {ratiosLoading ? (
+              <LoadingSkeleton className="h-6 w-12 mt-1" />
+            ) : (
+              <div
+                className="font-mono text-lg font-semibold text-text-primary font-tabular mt-1"
+                title={
+                  ratiosError
+                    ? 'Ratios injoignables pour le moment'
+                    : ratios?.peTtm == null
+                    ? 'P/E non servi par la source pour ce titre'
+                    : undefined
+                }
+              >
+                {ratiosError ? '—' : formatNumber(ratios?.peTtm ?? null, 1)}
+              </div>
+            )}
           </div>
         </div>
       </div>
