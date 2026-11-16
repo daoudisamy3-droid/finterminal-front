@@ -153,6 +153,13 @@ export function extractRatios(response) {
     dividendPerShare: pick(d, 'dividendPerShareTTM', 'lastDividend'),
 
     beta: pick(d, 'beta'),
+
+    // R9-2 : le bloc des montants (back #274), passé TEL QUEL à
+    // `infoAmountsView`. `undefined` (clé absente : voie FMP, back d'avant
+    // #274) n'est pas `null` : le lecteur dit lequel des deux.
+    source: response?.source ?? null,
+    amounts: d.amounts,
+    currencyCheck: d.currency_check ?? null,
   };
 }
 
