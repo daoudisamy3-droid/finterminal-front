@@ -22,9 +22,10 @@ import PortfolioTabs from '../components/portfolio/PortfolioTabs';
 import WatchlistSection from '../components/portfolio/WatchlistSection';
 import BenchmarkSection from '../components/portfolio/BenchmarkSection';
 import OrderTicketSection from '../components/portfolio/OrderTicketSection';
+import SizingSection from '../components/portfolio/SizingSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
-import { GitCompare, Plus, Receipt, Star, Wallet } from 'lucide-react';
+import { GitCompare, Plus, Receipt, Scale, Star, Wallet } from 'lucide-react';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -79,11 +80,14 @@ function PriceStamp({ row }) {
 // `PortfolioValueChart`). La watchlist, elle, ne parle pas du portefeuille.
 // La fiche d'ordre (F9a) vient en dernier : elle ne décrit pas le
 // portefeuille, elle calcule le coût d'un ordre à partir de son historique.
+// La taille selon la volatilité (F9b) la suit : elle répartit un montant sur
+// les lignes actuelles, et son panier se lit à côté du coût d'un ordre.
 const PORTFOLIO_TABS = [
   { id: 'portefeuille', label: 'Portefeuille', icon: Wallet },
   { id: 'benchmark', label: 'Benchmark', icon: GitCompare },
   { id: 'watchlist', label: 'Watchlist', icon: Star },
   { id: 'fiche-ordre', label: 'Fiche d’ordre', icon: Receipt },
+  { id: 'taille', label: 'Taille selon la volatilité', icon: Scale },
 ];
 
 export default function PortfolioPage() {
@@ -121,6 +125,8 @@ export default function PortfolioPage() {
             <WatchlistSection />
           ) : tab === 'fiche-ordre' ? (
             <OrderTicketSection active={tab === 'fiche-ordre'} />
+          ) : tab === 'taille' ? (
+            <SizingSection active={tab === 'taille'} />
           ) : isLoading ? (
             <PortfolioSkeleton />
           ) : isError || !data ? (
