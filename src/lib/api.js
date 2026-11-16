@@ -197,6 +197,25 @@ export async function fetchFundProposals() {
   return data;
 }
 
+// COMITÉ NOTÉ — trois lectures, toujours 200, même enveloppe de refus que le
+// livre. Aucun paramètre : les `limit` par défaut du back (50 affirmations,
+// 100 agents) sont mesurés sous le plafond de transport, et chaque réponse dit
+// sa coupe (`window.truncated`).
+export async function fetchFundCommittee() {
+  const { data } = await apiClient.get('/api/v1/fund/committee');
+  return data;
+}
+
+export async function fetchFundCommitteeScores() {
+  const { data } = await apiClient.get('/api/v1/fund/committee/scores');
+  return data;
+}
+
+export async function fetchFundCommitteeRanking() {
+  const { data } = await apiClient.get('/api/v1/fund/committee/ranking');
+  return data;
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;

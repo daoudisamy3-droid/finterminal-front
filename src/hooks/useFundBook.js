@@ -1,5 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchFundBook, fetchFundProposals, fetchFundScorecard } from '../lib/api';
+import {
+  fetchFundBook,
+  fetchFundCommittee,
+  fetchFundCommitteeRanking,
+  fetchFundCommitteeScores,
+  fetchFundProposals,
+  fetchFundScorecard,
+} from '../lib/api';
 
 /**
  * Livre fictif et tableau de bord de l'équipe du fonds.
@@ -26,6 +33,36 @@ export function useFundProposals() {
   return useQuery({
     queryKey: ['fund', 'proposals'],
     queryFn: fetchFundProposals,
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
+/**
+ * Le comité noté : trois hooks pour trois routes. `/committee` relit la série
+ * de cours des affirmations non figées, donc peut être lent ou muet ; les taux
+ * et le classement ne lisent que la base. Un seul hook les ferait tomber ensemble.
+ * Les verdicts ne se figent qu'une fois par soir : 30 min, comme le livre.
+ */
+export function useFundCommittee() {
+  return useQuery({
+    queryKey: ['fund', 'committee'],
+    queryFn: fetchFundCommittee,
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
+export function useFundCommitteeScores() {
+  return useQuery({
+    queryKey: ['fund', 'committee', 'scores'],
+    queryFn: fetchFundCommitteeScores,
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
+export function useFundCommitteeRanking() {
+  return useQuery({
+    queryKey: ['fund', 'committee', 'ranking'],
+    queryFn: fetchFundCommitteeRanking,
     staleTime: 30 * 60 * 1000,
   });
 }

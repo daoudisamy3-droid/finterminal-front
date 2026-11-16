@@ -48,6 +48,72 @@ export const FUND_JOURNAL_EMPTY = {
     'La base a répondu : le journal est vide. Une proposition s’inscrit par un script local, jamais depuis cette page.',
 };
 
+/**
+ * Le comité noté (`/fund/committee*`). Haussier et baissier sont les deux
+ * côtés d'un débat tiré au sort, pas un avis sur le titre.
+ */
+export const COMMITTEE_SIDES = {
+  BULL: 'Haussier',
+  BEAR: 'Baissier',
+};
+
+/** Les cinq états servis. SEUL `frozen` porte un verdict. */
+export const COMMITTEE_STATES = {
+  frozen: 'Verdict figé',
+  pending: 'En attente',
+  unresolved: 'Sans réponse possible',
+  awaiting_pass: 'Tranchable, pas encore figé',
+  unknown: 'Non lisible',
+};
+
+/** Pourquoi une affirmation n'a pas de verdict figé. Chaque raison dit une chose différente. */
+export const COMMITTEE_STATE_REASONS = {
+  no_session_after_recorded_at: 'aucune séance close depuis l’inscription',
+  maturity_not_reached: 'échéance pas encore atteinte',
+  no_session_after_maturity:
+    'la série n’a plus de séance après l’échéance : rien ne viendra, et ce n’est pas un échec de l’affirmation',
+  awaiting_evening_pass:
+    'la règle trancherait déjà, mais seul le passage du soir fige : aucun rendement n’est affiché avant',
+  series_unavailable: 'la source de cours n’a pas répondu à cette lecture',
+  currency_unknown: 'la source ne sert pas la devise : la règle d’ajustement n’est pas nommable',
+  rule_refused: 'la règle refuse cette affirmation',
+};
+
+/** Les variables du catalogue du back ; une seule est ouverte. */
+export const COMMITTEE_VARIABLES = {
+  total_return: 'Rendement total',
+};
+
+/** Le verdict figé, tel que servi par `claim_holds`. */
+export const COMMITTEE_HOLDS = {
+  true: 'Tenue',
+  false: 'Non tenue',
+};
+
+/** Pourquoi le classement entier n'est pas servi. */
+export const COMMITTEE_FIT_REASONS = {
+  too_few_agents: 'moins de deux agents ont joué une partie décisive : il n’y a encore personne à comparer',
+  graph_not_connected:
+    'les agents forment des groupes qui ne se sont jamais affrontés : aucune échelle commune n’existe',
+  not_identified:
+    'un agent ou un côté gagne tout, ou un agent n’a joué qu’un côté : la force n’est pas estimable',
+};
+
+/** Pourquoi la force d'UN agent n'est pas servie (hors seuil de parties). */
+export const COMMITTEE_STRENGTH_REASONS = {
+  no_decisive_game: 'aucune partie décisive : seulement des nuls',
+  ...COMMITTEE_FIT_REASONS,
+};
+
+export const COMMITTEE_EMPTY = {
+  title: 'Aucune affirmation inscrite',
+  detail:
+    'La base a répondu : le comité n’a encore rien affirmé. Une affirmation s’inscrit par un script local, jamais depuis cette page.',
+};
+
+export const COMMITTEE_INTRO =
+  'Chaque agent écrit une affirmation vérifiable (un seuil de rendement total à une échéance). Le passage du soir la tranche une fois l’échéance passée, et le verdict ne se réécrit plus. Ce n’est jamais une idée à suivre.';
+
 export const FUND_STATES = {
   unreachable: {
     title: 'Base du livre injoignable',
