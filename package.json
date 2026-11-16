@@ -39,6 +39,7 @@
     "check:exclusions": "node scripts/check-exclusions.mjs",
     "check:macro-regime": "node scripts/check-macro-regime.mjs",
     "check:order-ticket": "node scripts/check-order-ticket.mjs",
+    "check:sizing": "node scripts/check-sizing.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

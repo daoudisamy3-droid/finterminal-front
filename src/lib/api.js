@@ -390,6 +390,24 @@ export async function fetchOrderTicket(params = {}) {
   }
 }
 
+// Taille selon la volatilité (lot 9b du back). La route lit `/portfolio/risk`
+// par le même appel, donc elle hérite de son contrat : 404 `out_of_coverage`
+// quand le portefeuille est vide, traduit en valeur comme `fetchPortfolioRisk`
+// (même interception étroite). Le 503 d'une source de prix en panne remonte
+// tel quel : celui-là se retente. `amount` absent = aucun panier demandé.
+export async function fetchPortfolioSizing(params = {}) {
+  try {
+    const { data } = await apiClient.get('/api/v1/portfolio/sizing', { params });
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'out_of_coverage') {
+      return { unavailable: true, detail: body.detail ?? null };
+    }
+    throw error;
+  }
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;
