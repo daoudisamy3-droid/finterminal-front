@@ -2,7 +2,7 @@ import { SEMANTIC_COLORS } from './colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-// Six onglets. `sectors` et `valuation` viennent du chantier de découverte :
+// Sept onglets (le septième, `volatility`, lit Cboe : R23-2). Six à l'origine. `sectors` et `valuation` viennent du chantier de découverte :
 // ils entrent ici et pas dans une page à part parce qu'ils répondent à la
 // même question que les trois premiers — « où en est le marché » — et non à
 // « que vaut ce titre ». Les sous-onglets restent du `useState` local et non
@@ -14,6 +14,7 @@ const TABS = [
   { key: 'forex', label: 'Devises' },
   { key: 'commodities', label: 'Matières premières' },
   { key: 'ipo', label: 'IPO' },
+  { key: 'volatility', label: 'Volatilité' },
 ];
 
 export default function SubTabNav({ active, onChange }) {

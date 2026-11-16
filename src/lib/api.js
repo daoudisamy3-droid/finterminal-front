@@ -268,6 +268,16 @@ export async function fetchMarketsIpoCalendar() {
   return data;
 }
 
+// Futures VIX, sept indices Cboe, un an de SKEW (back #307, R23-2).
+//
+// Aucune interception : la route rend toujours 200. Cboe muet → `source:
+// "none"` et un `status` par bloc ; client absent → `data: null`. Un bloc muet
+// n'est donc jamais traduit ici en liste vide.
+export async function fetchMarketsVolatility() {
+  const { data } = await apiClient.get('/api/v1/markets/volatility');
+  return data;
+}
+
 export async function fetchMacroEu() {
   const { data } = await apiClient.get('/api/v1/macro/eu/dashboard');
   return data;

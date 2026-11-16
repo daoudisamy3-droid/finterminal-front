@@ -6,6 +6,7 @@ import IndicesTab from '../components/markets/indices/IndicesTab';
 import ForexTab from '../components/markets/forex/ForexTab';
 import CommoditiesTab from '../components/markets/commodities/CommoditiesTab';
 import IpoTab from '../components/markets/ipo/IpoTab';
+import VolatilityTab from '../components/markets/volatility/VolatilityTab';
 import SectorsPane from '../components/discovery/SectorsPane';
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
@@ -29,7 +30,8 @@ export default function MarketsPage() {
               </h1>
               <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
                 Indices, devises et matières premières — données yfinance, cache 5 min · IPO — Finnhub, cache 1 h ·
-                Secteurs — source non officielle, univers US, cache 24 h · Valorisation — page scrapée, cache 24 h
+                Secteurs — source non officielle, univers US, cache 24 h · Valorisation — page scrapée, cache 24 h ·
+                Volatilité — Cboe, cotation différée
               </p>
             </header>
 
@@ -56,6 +58,7 @@ export default function MarketsPage() {
               {active === 'forex' && <ForexTab />}
               {active === 'commodities' && <CommoditiesTab />}
               {active === 'ipo' && <IpoTab />}
+              {active === 'volatility' && <VolatilityTab />}
             </div>
           </div>
         </main>
