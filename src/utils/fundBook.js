@@ -70,8 +70,8 @@ function quoted(value, currency) {
   return formatCurrency(value, currency ?? null);
 }
 
-/** Les deux routes ont la même enveloppe de refus : on la lit avant tout. */
-function readEnvelope(payload, expectedSource, { isLoading, isError }) {
+/** Les routes `/fund/*` ont la même enveloppe de refus : on la lit avant tout. */
+export function readEnvelope(payload, expectedSource, { isLoading, isError }) {
   if (isLoading) return { state: FUND_PENDING };
   if (isError) return { state: FUND_FAILED };
   if (!payload || typeof payload !== 'object') return { state: FUND_MALFORMED };

@@ -1,5 +1,5 @@
 /**
- * Vérification de la page Fonds : `/fund/book` et `/fund/scorecard`.
+ * Vérification de la page Fonds : `/fund/book`, `/fund/scorecard` et `/fund/proposals`.
  *
  * Entrées, dans `scripts/fixtures/` :
  *
@@ -9,6 +9,9 @@
  *                                        une base d'exemple (symboles fictifs
  *                                        EXA…EXD), produites par
  *                                        `gen_fund_book_scorecard_2026_11_16.py`
+ *   fund_proposals_2026_11_16.json       journal : vraie route `get_fund_proposals`
+ *                                        sur la même base d'exemple, plus la
+ *                                        réponse de production (vide) lue par le MCP
  *
  * Aucun payload n'est écrit à la main ici : les cas absents des deux fichiers
  * (raison inconnue, forme illisible) sont DÉRIVÉS d'un payload réel par une
@@ -33,7 +36,8 @@ import {
   signedEur,
   unpricedNotice,
 } from '../src/utils/fundBook.js';
-import { FUND_LINE_STATUS, FUND_PENDING_REASONS } from '../src/components/fund/fundLabels.js';
+import { proposalsView, servedStamp, windowText } from '../src/utils/fundProposals.js';
+import { FUND_LINE_STATUS, FUND_PENDING_REASONS, FUND_PROPOSAL_ACTIONS } from '../src/components/fund/fundLabels.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const load = (name) => JSON.parse(readFileSync(join(HERE, 'fixtures', name), 'utf-8'));
@@ -41,6 +45,7 @@ const read = (rel) => readFileSync(join(HERE, '..', rel), 'utf-8');
 
 const PROD = load('fund_prod_2026_11_16.json');
 const EX = load('fund_book_scorecard_2026_11_16.json');
+const JR = load('fund_proposals_2026_11_16.json');
 
 let failures = 0;
 let checks = 0;
@@ -163,9 +168,76 @@ section('Tableau de bord d’exemple');
 }
 
 // =============================================================================
+section('Journal — production (vide)');
+{
+  const v = proposalsView(JR.fund_proposals_prod);
+  check('journal vide → empty, pas unreachable', v.state, FUND_EMPTY);
+  check('chemin d’écriture dit même sur un journal vide', v.writePath,
+    'Aucune route ni aucun outil ne permet d’écrire dans ce journal depuis l’extérieur. L’heure est prise par l’horloge de la base, pas par l’équipe. Une ligne inscrite n’est jamais modifiée ni supprimée.');
+}
+
+section('Journal — sortie de la vraie route');
+{
+  const v = proposalsView(JR.journal);
+  check('état ready', v.state, FUND_READY);
+  check('ordre SERVI gardé (plus récent d’abord)', v.rows.map((r) => r.key), [5, 4, 3, 2, 1]);
+  check('acte d’ouverture traduit', v.rows[0].actionLabel, FUND_PROPOSAL_ACTIONS.BUY);
+  check('acte de solde traduit', v.rows[1].actionLabel, FUND_PROPOSAL_ACTIONS.EXIT);
+  check('heure naïve servie → aucun fuseau affirmé', v.rows[0].stamp, '13/11/2026 22:00');
+  check('conviction sur l’échelle servie', v.rows[0].conviction, '5 / 5');
+  check('horizon en jours', v.rows[2].horizon, '365 j');
+  // Séparateur de milliers d'`Intl` fr-FR : espace fine insécable (U+202F).
+  check('taille fictive en euros', v.rows[0].notional, '1 000,00 €');
+  check('thèse verbatim', v.rows[4].thesis, JR.journal.data.proposals[4].thesis);
+  check('notes absentes → null, rien d’affiché', v.rows[0].notes, null);
+  check('fenêtre complète dite', v.window, '5 propositions, de la plus récente à la plus ancienne.');
+  check('non coupé', v.truncated, false);
+
+  const t = proposalsView(JR.truncated);
+  check('coupe servie → dite avec les deux comptes', t.window, '2 propositions affichées sur 5 : les plus anciennes ne sont pas affichées.');
+  check('coupe marquée', t.truncated, true);
+  check('coupe : les deux plus récentes', t.rows.map((r) => r.key), [5, 4]);
+
+  const r = proposalsView(JR.by_role);
+  check('filtre servi gardé', r.filter, { role: 'analyste-energie', symbol: null });
+  check('filtre : seules ses lignes', r.rows.map((x) => x.role), ['analyste-energie', 'analyste-energie']);
+
+  check('base injoignable → unreachable, PAS empty', proposalsView(JR.unreachable).state, FUND_UNREACHABLE);
+  check('raison servie gardée', proposalsView(JR.unreachable).reason, 'store_unreachable');
+}
+
+section('Journal — cas dérivés d’un payload réel');
+{
+  check('heure UTC servie (Postgres) → nommée', servedStamp('2026-11-13T22:00:00+00:00'), '13/11/2026 22:00 UTC');
+  check('Z → UTC', servedStamp('2026-11-13T22:00:00Z'), '13/11/2026 22:00 UTC');
+  check('autre décalage → tel quel, jamais converti', servedStamp('2026-11-13T23:00:00+01:00'), '13/11/2026 23:00 +01:00');
+  check('microsecondes tolérées', servedStamp('2026-11-13T22:00:00.123456+00:00'), '13/11/2026 22:00 UTC');
+  check('horodatage illisible → tiret', servedStamp('hier soir'), '—');
+  check('horodatage absent → tiret', servedStamp(null), '—');
+  const odd = structuredClone(JR.journal);
+  odd.data.proposals[0].action = 'SHORT';
+  check('acte inconnu → aucun libellé, pas le code', proposalsView(odd).rows[0].actionLabel, null);
+  const noted = structuredClone(JR.journal);
+  noted.data.proposals[0].notes = 'Exemple : note libre.';
+  check('notes servies → affichées', proposalsView(noted).rows[0].notes, 'Exemple : note libre.');
+  const writable = structuredClone(JR.journal);
+  writable.data.write_path.http_write_route = '/api/v1/fund/proposals';
+  check('une route d’écriture servie → la phrase « aucune route » tombe',
+    /Aucune route/.test(proposalsView(writable).writePath ?? ''), false);
+  const noWp = structuredClone(JR.journal);
+  delete noWp.data.write_path;
+  check('chemin d’écriture absent → rien affirmé', proposalsView(noWp).writePath, null);
+  check('forme illisible → malformed', proposalsView({ source: 'fund_journal', data: { proposals: null } }).state, FUND_MALFORMED);
+  check('autre source → malformed', proposalsView({ ...JR.journal, source: 'fund_book' }).state, FUND_MALFORMED);
+  check('chargement → pending', proposalsView(undefined, { isLoading: true }).state, FUND_PENDING);
+  check('erreur → failed', proposalsView(undefined, { isError: true }).state, FUND_FAILED);
+  check('singulier', windowText({ rows_served: 1, rows_available: 1, truncated: false }), '1 proposition, de la plus récente à la plus ancienne.');
+}
+
+// =============================================================================
 section('Ce que l’écran s’interdit');
 {
-  const FILES = ['src/pages/FundPage.jsx', 'src/utils/fundBook.js', 'src/components/fund/fundLabels.js', 'src/hooks/useFundBook.js'];
+  const FILES = ['src/pages/FundPage.jsx', 'src/utils/fundBook.js', 'src/utils/fundProposals.js', 'src/components/fund/fundLabels.js', 'src/hooks/useFundBook.js'];
   const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
   const served = FILES.map((f) => stripComments(read(f))).join('\n');
   // Mots de jugement, recherchés par frontière de mot, commentaires retirés.
@@ -185,6 +257,9 @@ section('Ce que l’écran s’interdit');
   check('route dans le test navigateur', /'\/fonds'/.test(read('scripts/smoke-pages.mjs')), true);
   check('entrée de navigation', /to: '\/fonds'/.test(read('src/components/layout/Sidebar.jsx')), true);
   check('trois états de ligne traduits', Object.keys(FUND_LINE_STATUS), ['PENDING_ENTRY', 'OPEN', 'CLOSED']);
+  check('deux actes du journal traduits', Object.keys(FUND_PROPOSAL_ACTIONS), ['BUY', 'EXIT']);
+  check('aucun mot de marché dans les actes', /achat|vente|ordre/i.test(Object.values(FUND_PROPOSAL_ACTIONS).join(' ')), false);
+  check('aucun appel avec paramètre d’écriture sur le journal', /fund\/proposals['"`],\s*\{/.test(read('src/lib/api.js')), false);
 }
 
 console.log(`\n${failures === 0 ? 'TOUT PASSE' : `${failures} ÉCHEC(S)`} — ${checks} vérifications\n`);

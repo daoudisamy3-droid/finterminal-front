@@ -189,6 +189,14 @@ export async function fetchFundScorecard() {
   return data;
 }
 
+// Le journal des propositions, du plus récent au plus ancien. Aucun paramètre :
+// le `limit` par défaut du back (100) est celui qu'on veut, et `window.truncated`
+// dit la coupe s'il y en a une.
+export async function fetchFundProposals() {
+  const { data } = await apiClient.get('/api/v1/fund/proposals');
+  return data;
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;

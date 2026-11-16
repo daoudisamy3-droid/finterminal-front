@@ -33,6 +33,21 @@ export const FUND_METRIC_REASONS = {
   degenerate_series: 'série sans variation : le calcul n’a pas de sens',
 };
 
+/**
+ * Les deux actes du journal. Une ligne FICTIVE s'ouvre ou se solde : aucun mot
+ * de marché, pour que l'acte ne se lise jamais comme un ordre.
+ */
+export const FUND_PROPOSAL_ACTIONS = {
+  BUY: 'Ouvre une ligne fictive',
+  EXIT: 'Solde une ligne fictive',
+};
+
+export const FUND_JOURNAL_EMPTY = {
+  title: 'Aucune proposition inscrite',
+  detail:
+    'La base a répondu : le journal est vide. Une proposition s’inscrit par un script local, jamais depuis cette page.',
+};
+
 export const FUND_STATES = {
   unreachable: {
     title: 'Base du livre injoignable',
