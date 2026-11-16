@@ -900,6 +900,14 @@ Over the `eur_equivalent` block of `/fundamentals/long` (back #273, arbitration 
 - **Three refusals, three sentences** (`amount_in_eur`, `amount_currency_unknown`, `fx_unavailable`); an ECB fallback says why the spot did not serve; a pre-#273 body renders nothing. Time is sliced from the served ISO, never converted.
 - The note says today's rate is applied to every fiscal year and is **not the rate of the time**. Measured contrary to R8-1: TWD had a Yahoo spot on 2026-11-16. No account in a minor unit was found, so the factor-100 path is coded, not exercised.
 
+### Montants des comptes (Valorisation, R9-2)
+
+A block right under the four ratio cards, over the `amounts` block of `/ratios` (back #274, `docs/phase0/info-normalisees.md`): enterprise value, EBITDA, free cash flow, total debt, cash, float shares and the two dates. **No extra request**: it takes the same `/ratios` query as the cards (`extractRatios` now carries `source`, `amounts` raw and `currencyCheck`). Pure logic in `utils/infoAmounts.js`, labels in `components/valuation/infoAmountsLabels.js`, rendering in `InfoAmountsBlock.jsx`, verified by `npm run check:info-amounts` (49 assertions). Fixtures: `ratios_amounts_2026_11_16.json` comes out of the **real route** `get_ratios` with the real `YFinanceService` (NOVO-B.CO, NVO, RIO, RIO.L, AIXA.DE, 6525.T, an unknown symbol), `currency_unknown` from the real `info_amounts` — `gen_ratios_amounts_2026_11_16.py`; `ratios_amounts_prod_2026_11_16.json` is NVO's production body read by the MCP. Rules:
+- **Amounts are in the ACCOUNTS currency** (`amounts.currency`): NVO quotes USD and publishes DKK, RIO.L quotes GBp and publishes USD — RIO.L's amounts equal RIO's, no factor 100. Nothing is converted, summed or recomputed.
+- **A withheld EV is not a missing EV**: `null` + key in `withheld` → the short served reason under the row and the full sentence in a banner (Yahoo adds a quote-currency market cap to accounts-currency debt); a `null` outside `withheld` reads « non servi par la source ». An unknown reason keeps its code.
+- **Float shares are a raw count**, no float percentage; `float_exceeds_shares_outstanding` is tri-state (RIO: true, note shown; AIXA.DE: null, no float served).
+- A body without the block (FMP path, pre-#274) says the source does not serve it, before the error state.
+
 ### Discovery — the screener stops describing the portfolio and starts searching
 
 Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`

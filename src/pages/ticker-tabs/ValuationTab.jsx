@@ -11,6 +11,7 @@ import { useTickerRelativeValuation } from '../../hooks/useTickerRelativeValuati
 import { useTickerShareholderReturns } from '../../hooks/useTickerShareholderReturns';
 import { useTickerQuality } from '../../hooks/useTickerQuality';
 import SolvencyBlock from '../../components/valuation/SolvencyBlock';
+import InfoAmountsBlock from '../../components/valuation/InfoAmountsBlock';
 import { SOLVENCY_YEARS } from '../../components/valuation/solvencyLabels';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import LazySection from '../../components/macro/LazySection';
@@ -121,11 +122,8 @@ export default function ValuationTab() {
   const [equityRiskPremium, setEquityRiskPremium] = useState(null);
   const [years, setYears] = useState(VALUATION_DEFAULT_YEARS);
 
-  const {
-    data: ratios,
-    isLoading: ratiosLoading,
-    isError: ratiosError,
-  } = useTickerRatios(upperSymbol);
+  const ratiosQuery = useTickerRatios(upperSymbol);
+  const { data: ratios, isLoading: ratiosLoading, isError: ratiosError } = ratiosQuery;
   const { data: quote } = useTickerQuote(upperSymbol);
   const { data: divStats } = useTickerDividendStats(upperSymbol);
 
@@ -317,6 +315,10 @@ export default function ValuationTab() {
           <ValuationCard title="Dividendes" icon={Coins} metrics={dividendMetrics} />
         </div>
       )}
+
+      {/* Les montants d'où dérivent EV/EBITDA et EV/Revenue (R9-2) : même
+          requête `/ratios` que les cartes, aucun appel de plus. */}
+      <InfoAmountsBlock query={ratiosQuery} />
 
       {/* Hors de la branche des ratios : une panne de `/ratios` n'éteint pas
           les comptes publiés, et inversement. */}

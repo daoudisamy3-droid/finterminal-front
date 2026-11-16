@@ -44,6 +44,7 @@
     "check:solvency": "node scripts/check-solvency.mjs",
     "check:sec-entity": "node scripts/check-sec-entity.mjs",
     "check:eur-equivalent": "node scripts/check-eur-equivalent.mjs",
+    "check:info-amounts": "node scripts/check-info-amounts.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },
