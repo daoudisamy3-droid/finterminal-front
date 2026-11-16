@@ -2,8 +2,9 @@ import { ExternalLink } from 'lucide-react';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { DEGRADED_REASON_LABELS, INTENT_MAP } from './labels';
+import { changeView, signed } from '../../utils/blockChanges';
 
-export default function OwnershipBlocksTable({ blocks, counts }) {
+export default function OwnershipBlocksTable({ blocks, counts, blockChanges }) {
   const rows = blocks ?? [];
   const truncated =
     counts && counts.blocksAvailable > counts.blocksReturned
@@ -30,12 +31,12 @@ export default function OwnershipBlocksTable({ blocks, counts }) {
           <table className="w-full border-collapse">
             <thead>
               <tr className="border-b border-border">
-                {['Date', 'Formulaire', 'Nature', 'Détenteur', '% capital', 'Actions', ''].map(
+                {['Date', 'Formulaire', 'Nature', 'Détenteur', '% capital', 'Actions', 'Δ actions', 'Δ points', ''].map(
                   (head, index) => (
                     <th
                       key={head || index}
                       className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 ${
-                        index >= 4 && index <= 5 ? 'text-right' : 'text-left'
+                        index >= 4 && index <= 7 ? 'text-right' : 'text-left'
                       }`}
                     >
                       {head}
@@ -51,6 +52,7 @@ export default function OwnershipBlocksTable({ blocks, counts }) {
                 // servie mais s'efface visuellement, pour ne pas concurrencer
                 // les dépôts structurés qui portent les chiffres.
                 const isLegacy = row.era === 'legacy';
+                const change = changeView(blockChanges, row.accessionNumber);
                 return (
                   <tr
                     key={row.accessionNumber ?? index}
@@ -110,6 +112,29 @@ export default function OwnershipBlocksTable({ blocks, counts }) {
                         ? formatNumber(row.aggregateShares, 0)
                         : '—'}
                     </td>
+                    {change.state === 'compared' ? (
+                      <>
+                        <td
+                          className="py-2 px-3 text-right font-mono text-[13px] font-tabular text-text-primary whitespace-nowrap"
+                          title={`Contre le dépôt du ${formatDateShort(change.previousFiledDate)}${change.scheduleChanged ? ` (${change.scheduleChanged})` : ''}`}
+                        >
+                          {signed(change.deltaShares, 0)}
+                        </td>
+                        <td
+                          className="py-2 px-3 text-right font-mono text-[13px] font-tabular text-text-primary whitespace-nowrap"
+                          title={`Contre le dépôt du ${formatDateShort(change.previousFiledDate)}`}
+                        >
+                          {signed(change.deltaPercentPoints, 1)}
+                        </td>
+                      </>
+                    ) : (
+                      <td
+                        colSpan={2}
+                        className="py-2 px-3 text-xxs text-text-tertiary"
+                      >
+                        {change.text}
+                      </td>
+                    )}
                     <td className="py-2 px-3 text-right">
                       {row.edgarUrl && (
                         <a

@@ -1421,6 +1421,10 @@ entries are blocks derived from them, one per named contract path.
   series per line plus the 24 811-session reference — so it is only called when
   its section is mounted, and an outage cannot take the page down.
 
+### Blocs 13D/G — la comparaison au dépôt précédent (R16-2)
+
+`block_changes` (back #298) est servi **à côté** de `blocks` et se joint par `accession_number` (`utils/blockChanges.js`). Deux colonnes, « Δ actions » et « Δ points », **toujours ensemble** : CVI passe de 70,8 % à 64,1 % à 71 201 875 actions des deux côtés (0 action, −6,7 points). Une absence dit sa phrase (`blockChangesLabels.js`), jamais un zéro ; liste coupée à 20 → « un dépôt précédent plus ancien peut exister ». Clé absente (serveur d'avant #298) = « Comparaison non servie ». Aucun mot de jugement, aucune couleur de gain. `check:block-changes`, fixture sortie du vrai `build_payload` (`gen_ownership_changes_2026_11_16.py`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
