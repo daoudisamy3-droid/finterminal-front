@@ -14,6 +14,7 @@
     "check:watchlist": "node scripts/check-watchlist.mjs",
     "check:watchlist-metrics": "node scripts/check-watchlist-metrics.mjs",
     "check:watchlist-session": "node scripts/check-watchlist-session.mjs",
+    "check:watchlist-filings": "node scripts/check-watchlist-filings.mjs",
     "check:watchlist-chart": "node scripts/check-watchlist-chart.mjs",
     "check:sector": "node scripts/check-sector.mjs",
     "check:shown-routes": "node scripts/check-shown-routes.mjs",
