@@ -1,0 +1,28 @@
+{
+  "_provenance": "bloc shelf_registration de ticker_quality('EOG', years=1) lu au MCP FinTerminal en production le 2026-11-16 (extrait de l'enveloppe, scores non gardes)",
+  "EOG": {
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": ["S-3", "S-3ASR", "F-3", "F-3ASR"],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "S-3ASR",
+          "filing_date": "2024-12-20",
+          "file_number": "333-283988",
+          "accession_number": "0001193125-24-283177",
+          "automatic": true,
+          "effective_date": "2024-12-20",
+          "effective_date_basis": "automatic_shelf_effective_on_filing",
+          "three_year_limit": "2027-12-20",
+          "three_year_limit_unavailable_reason": null
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null
+  }
+}

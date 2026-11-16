@@ -436,6 +436,12 @@ export function qualityView(response) {
   const md = d.market_data ?? {};
   const base = {
     source: response.source ?? null,
+    // Étagères d'émission (R13-2, back #291) : le bloc est sur l'ENVELOPPE,
+    // à côté de `data`. `shelfServed` dit si la clé est là (un serveur d'avant
+    // #291 ne la sert pas : rien n'est rendu) ; `shelfView` fait le reste.
+    shelfServed: 'shelf_registration' in response,
+    shelf: response.shelf_registration ?? null,
+    shelfUnavailableReason: response.shelf_registration_unavailable_reason ?? null,
     // Provenance, profondeur et relation de devise — muettes sur le chemin SEC.
     // `fundamentals_coverage` porte ici ce que `coverage` porte sur
     // `/fundamentals/long` : `depthView` lit donc une enveloppe reconstruite,
