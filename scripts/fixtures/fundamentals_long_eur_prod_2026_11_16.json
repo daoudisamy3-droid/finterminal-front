@@ -1,0 +1,21 @@
+{
+  "_provenance": "extrait du corps de production GET /api/v1/ticker/NVO/fundamentals/long lu par le MCP FinTerminal (ticker_fundamentals_long) le 2026-11-16 a 16:51 UTC : enveloppe recopiee champ pour champ, data reduit a currency et a deux concepts (revenues 2025, eps_diluted 2025, shares_outstanding_end 2025) recopies tels que servis ; chemin SEC (edgar), que le poste ne peut pas rejouer faute de contact SEC",
+  "NVO": {
+    "source": "edgar",
+    "symbol": "NVO",
+    "family": "fundamentals_long",
+    "data": {
+      "entity_name": "NOVO NORDISK A/S",
+      "taxonomy": "ifrs-full",
+      "currency": "DKK",
+      "concepts": {
+        "revenues": {"unit": "DKK", "period_type": "duration", "series": [{"year": 2025, "value": 309064000000, "end": "2025-12-31", "filed": "2026-02-04", "form": "20-F", "tag_used": "Revenue", "taxonomy": "ifrs-full"}]},
+        "eps_diluted": {"unit": "DKK/shares", "period_type": "duration", "series": [{"year": 2025, "value": 23.03, "end": "2025-12-31", "filed": "2026-02-04", "form": "20-F", "tag_used": "DilutedEarningsLossPerShare", "taxonomy": "ifrs-full"}]},
+        "shares_outstanding_end": {"unit": "shares", "period_type": "instant", "series": [{"year": 2025, "value": 4444000000, "end": "2025-12-31", "filed": "2026-02-04", "form": "20-F", "tag_used": "NumberOfSharesOutstanding", "taxonomy": "ifrs-full"}]}
+      },
+      "coverage": {"concepts_requested": 37, "concepts_with_data": 34, "missing_concepts": ["debt_current", "share_issuance_proceeds", "sga"], "years_min": 2018, "years_max": 2025, "unit_mismatched": 0, "currency_mismatched": 0, "other_currencies": []}
+    },
+    "eur_equivalent": {"amount_currency": "DKK", "rate_currency": "DKK", "minor_unit_factor": null, "rate": 0.13377747454883546, "quoted": 7.4751, "quoted_as": "DKK pour 1 EUR", "source": "yahoo_spot", "quoted_on": "EURDKK=X", "as_of": "2026-11-16T16:51:17+00:00", "spot_unavailable_reason": null, "applies_to_units": ["DKK", "DKK/shares"], "indicative": true},
+    "eur_equivalent_unavailable_reason": null
+  }
+}

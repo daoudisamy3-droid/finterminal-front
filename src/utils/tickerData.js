@@ -5,6 +5,7 @@ import {
   refusalView,
 } from './nonUsCoverage.js';
 import { peerSizeView, peersSelectionView } from './peersSelection.js';
+import { eurEquivalentView } from './eurEquivalent.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -1109,6 +1110,10 @@ export function extractFundamentalsLong(response) {
     provenance: provenanceView(response),
     depth: depthView(response),
     currencyBasis: currencyBasisView(response),
+    // R8-2 : le taux du jour servi À CÔTÉ de `data` (back #273). Un taux, pas
+    // un montant : la multiplication se fait au point d'affichage, sur les
+    // seules unités que le back autorise.
+    eurEquivalent: eurEquivalentView(response),
     coverage: {
       conceptsRequested: coverage.concepts_requested ?? null,
       conceptsWithData: coverage.concepts_with_data ?? null,
