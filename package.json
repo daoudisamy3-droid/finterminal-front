@@ -41,6 +41,7 @@
     "check:macro-eu-curve": "node scripts/check-macro-eu-curve.mjs",
     "check:order-ticket": "node scripts/check-order-ticket.mjs",
     "check:sizing": "node scripts/check-sizing.mjs",
+    "check:solvency": "node scripts/check-solvency.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

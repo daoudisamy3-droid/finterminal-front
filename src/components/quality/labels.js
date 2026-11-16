@@ -56,6 +56,11 @@ export const QUALITY_REASONS = {
     'Résultat avant impôt ou résultat opérationnel nul ou négatif : sur une perte, le rapport de deux négatifs donnerait une « charge d’intérêts » positive et fausse. Le DuPont à 3 facteurs reste calculé.',
   tax_rate_undefined_non_positive_pretax_income:
     'Résultat avant impôt nul ou négatif : aucun taux d’impôt n’a de sens, et aucun taux légal n’est substitué.',
+  // Bloc `solvency` (back #259, R3-1).
+  non_positive_ebitda:
+    'EBITDA nul ou négatif : rapporter une dette à un EBITDA négatif donnerait un multiple négatif sans signification. Les montants restent affichés.',
+  non_positive_interest_expense:
+    'Charge d’intérêts nulle ou négative : la couverture des intérêts n’est pas définie.',
   current_debt_components_without_total:
     'Deux composantes de dette courante publiées sans total : les additionner risquerait de compter deux fois la même dette.',
   current_debt_not_reported:

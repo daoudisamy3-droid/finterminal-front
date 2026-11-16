@@ -626,9 +626,9 @@ is why the box could not be ticked on the back alone.
   reason, and the two empty-frame reasons never merge with the absent-post one
   (IBE.MC: 7 under `ttm_cashflow_frame_empty`, 2 under
   `concept_absent_from_ttm_frame`). **Do not reproduce the defect next door**:
-  three rows of `ValuationTab.jsx` print a bare `'—'` with no reason because
-  `MetricRow` has no `reason` prop. That file is another box and another piece
-  of work — it was not touched here.
+  three rows of `ValuationTab.jsx` printed a bare `'—'` with no reason because
+  `MetricRow` has no `reason` prop — removed by R3-2 (see « Solidité financière
+  — comptes publiés » below).
 - **Its 404 is a BARE 404, not `out_of_coverage`**, so `fetchTickerData` is not
   reused: `fetchTickerFundamentalsTtm` translates it to `{absent: true}`. The
   marker is `absent` and deliberately **not** `unavailable` — that word is the
@@ -795,10 +795,11 @@ for real on 2026-10-04 — seven named contract paths, no hand-written value.
   `undefined`, not `missing_inputs`: nothing is missing, the subtraction has no
   meaning) and `not_applicable_to_unclassified_balance_sheet`. **`missingLegs`
   names BOTH legs when both are gone**, because the back's `reason` only names
-  one by precedence. This is the defect sitting right next to it in
+  one by precedence. This was the defect sitting right next to it in
   `ValuationTab.jsx`, where the `ROIC`, `Dette / EBITDA` and `Couverture
-  intérêts` rows render `'—'` with no reason at all (`MetricRow` has no `reason`
-  prop) — **measured, left alone, another box.** Do not copy it.
+  intérêts` rows rendered `'—'` with no reason at all (`MetricRow` has no
+  `reason` prop) — fixed by R3-2, which moved them to their own block. Do not
+  copy it.
 - **`SPREAD_REASONS` is a table of its own** and reads *before* the general
   `VALUATION_REASONS`: `wacc_unavailable` already exists there with
   discounting-oriented wording for another block. Rewriting the shared entry
@@ -818,6 +819,34 @@ for real on 2026-10-04 — seven named contract paths, no hand-written value.
 - **The sensitivity STRUCTURE is always served, with null cells** when there is
   nothing to put in them. That is the right contract — a caller knows the shape
   the hole has — and it is the opposite of what the check first expected.
+
+#### Solidité financière — comptes publiés (R3-2, back #259)
+
+A full-width block right under the four ratio cards, **outside** their branch
+(a `/ratios` outage does not take it down). It replaces three rows of those
+cards — « ROIC », « Dette / EBITDA », « Couverture intérêts » — which read FMP
+names (`returnOnCapital…`, `netDebtToEBITDA`, `interestCoverage`) that the
+served `/ratios` source never carries: measured back-side 2026-11-16, they were
+`'—'` on every quotation, with no reason. Pure logic in `utils/solvency.js`
+(on top of `qualityView` / `scoreView`, the Quality tab's readers), labels in
+`components/valuation/solvencyLabels.js`, rendering in `SolvencyBlock.jsx`,
+hook `useTickerQuality(symbol, 1)`, verified by `npm run check:solvency`
+(80 assertions). Fixture: `quality_solvency_2026_11_16.json` comes out of the
+**real route** with the real `YFinanceService` on eight **non-US** quotations
+(no SEC contact on the workstation; the SEC path was cross-checked on the
+production body read by the MCP — EOG 2025: 27,17 / 0,419) —
+`gen_quality_solvency_2026_11_16.py`. Rules:
+- **`status` before `value`**, through `scoreView`: a null carries its served
+  reason (new `non_positive_ebitda`, `non_positive_interest_expense` in
+  `QUALITY_REASONS`) or its missing inputs, never a bare dash. Bank
+  (`not_applicable`) gets one sentence for the block.
+- **A negative net debt and a negative coverage are MEASURES**, shown with a
+  sentence (net cash; operating loss), never coloured. No threshold colour on
+  any of the four, unlike the legacy rows of the cards above.
+- **Amounts in the ACCOUNTS currency** (`data.currency`: USD for RIO.L), served
+  EBITDA / gross / net debt, no arithmetic. Unreported current debt counts
+  zero in gross debt **and is named**, the back's rule.
+- Formulas are read from `definitions`, U+2212 turned to ASCII for the mono font.
 
 #### The false hardcoded sentence that was removed (Quality tab)
 
@@ -1013,10 +1042,10 @@ numbers each come from a real response).
 - **A `null` is never a `0`, and a dash never comes alone.** Every absence
   carries the back's own `unavailable_reasons{field: reason}` in the cell's
   tooltip, and `dashWithoutReason` flags the day the back stops naming one.
-  **This is the defect sitting right next door** — `ValuationTab.jsx` prints
-  three bare `'—'` because `MetricRow` has no `reason` prop. That file is
-  another box and was not touched; this one does not repeat it, and a check
-  pins that `MetricRow` is absent from the subtree.
+  **This was the defect sitting right next door** — `ValuationTab.jsx` printed
+  three bare `'—'` because `MetricRow` has no `reason` prop (removed by R3-2);
+  this one does not repeat it, and a check pins that `MetricRow` is absent
+  from the subtree.
 - **An empty list is not a verdict — the lesson back #132 paid.** The seven
   `zero_reason` codes get **seven distinct French labels** and seven distinct
   levers, and a check asserts no two share either. The sharp one is
