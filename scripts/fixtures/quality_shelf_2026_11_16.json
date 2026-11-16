@@ -1,0 +1,3019 @@
+{
+  "_provenance": "route reelle get_quality_scores du back (main apres #291), vrai YFinanceService (reseau reel), vrais read_shelf_registration/build_shelf_registration ; index submissions REJOUE depuis docs/phase0/dilution-brut.json (ARDX, EOG, TMDX, RIO, MSTR, lus au MCP le 2026-11-16) et tests/fixtures/cik_cinq_familles/submissions_DMRC_table.json (index entier) ; scores par le chemin yfinance meme pour un titre americain, etiquete `source: edgar` par la route (le chemin SEC exige un contact absent du poste) ; MPWR (source_unavailable) et KEX (empty_submissions) : pannes SIMULEES ; DMRC_SANS_AVIS : DMRC sans ses lignes EFFECT ; TMDX_INCOMPLET : TMDX avec une page `files` DERIVEE (filingTo 2026-11-01) ; years=1 ; voir gen_quality_shelf_2026_11_16.py",
+  "EOG": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "EOG Resources, Inc.",
+      "years": [
+        {
+          "fiscal_year": 2024,
+          "fiscal_period_end": "2024-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.21815270348540083,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.2738899820343913,
+              "asset_turnover": 0.4954435637689145,
+              "equity_multiplier": 1.6076453953868692
+            },
+            "five_factor": {
+              "value": 0.21815270348540083,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.7791433438792894,
+              "interest_burden": 0.9957591178965225,
+              "operating_margin": 0.35302421079647534,
+              "asset_turnover": 0.4954435637689145,
+              "equity_multiplier": 1.6076453953868692
+            }
+          },
+          "roic": {
+            "value": 0.239390566882684,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 6430270017.035775,
+            "invested_capital": 26861000000.0,
+            "tax_rate_effective": 0.22085665612071065,
+            "tax_rate_applied": 0.22085665612071065,
+            "tax_rate_bounded": false,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 4,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 4,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.14599721823198122,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.27687712337825204,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.03756131310639591,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.13087990514627085,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.005256523532163916,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.3411380495572294,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": -0.040718720544556074,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.0333854713462635,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.027293606204646985,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 5.5815478090980575,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.12452846183189929,
+              "x2": 0.5709532488449964,
+              "x3": 0.17490357309371424,
+              "x4": 1.6456966638631902,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -3.1033432240225656,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.9675193411576989,
+              "gmi": 1.0488536272617017,
+              "aqi": 0.9975137084337271,
+              "sgi": 1.0084548356483478,
+              "depi": 0.9101641741329135,
+              "sgai": 0.9973948796162464,
+              "lvgi": 1.1428964432982673,
+              "tata": -0.12164625100665452
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.1260942631503795,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "income_taxes_payable[2024]",
+                "income_taxes_payable[2023]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 59.80434782608695,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": -0.20144001294393657,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.3722999757301189,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 12361000000.0,
+            "gross_debt": 4602000000.0,
+            "net_debt": -2490000000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ]
+    },
+    "symbol": "EOG",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "S-3ASR",
+          "filing_date": "2024-12-20",
+          "file_number": "333-283988",
+          "accession_number": "0001193125-24-283177",
+          "automatic": true,
+          "effective_date": "2024-12-20",
+          "effective_date_basis": "automatic_shelf_effective_on_filing",
+          "three_year_limit": "2027-12-20",
+          "three_year_limit_unavailable_reason": null
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "ARDX": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Ardelyx, Inc.",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": -0.36896896657062933,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": -0.15122999116174016,
+              "asset_turnover": 0.8120349917464773,
+              "equity_multiplier": 3.0045343188638447
+            },
+            "five_factor": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_pretax_or_operating_income",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 2,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 2,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": -0.14136186931158407,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": -0.09749308095852247,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.009847212699390323,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.04386878835306159,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.02136062505203347,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.2650324320078698,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.026618717473932667,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.05447375999736277,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.18634966790535631,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": -2.3382777011470317,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.585545569812043,
+              "x2": -1.8878218674492229,
+              "x3": -0.08169193228124177,
+              "x4": 0.4988689844765505,
+              "position": "below_lower_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -2.3868915012623653,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.0197907586718038,
+              "gmi": 0.9396702622956313,
+              "aqi": 1.2934934980878265,
+              "sgi": 1.2209283155733406,
+              "depi": 1.1400574818509803,
+              "sgai": 1.0677188293129094,
+              "lvgi": 1.1071186798791552,
+              "tata": -0.038109743941435875
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.04078697786758101,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": -1.4429537291358547,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": -37918000.0,
+            "gross_debt": 202834000.0,
+            "net_debt": 134835000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ]
+    },
+    "symbol": "ARDX",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "S-3ASR",
+          "filing_date": "2025-11-03",
+          "file_number": "333-291230",
+          "accession_number": "0001193125-25-262712",
+          "automatic": true,
+          "effective_date": "2025-11-03",
+          "effective_date_basis": "automatic_shelf_effective_on_filing",
+          "three_year_limit": "2028-11-03",
+          "three_year_limit_unavailable_reason": null
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "MSTR": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Strategy Inc",
+      "years": [
+        {
+          "fiscal_year": 2024,
+          "fiscal_period_end": "2024-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": -0.06399681974487745,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": -2.5173069288130914,
+              "asset_turnover": 0.017933046312861342,
+              "equity_multiplier": 1.4176471575619594
+            },
+            "five_factor": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_pretax_or_operating_income",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "undefined",
+            "reason": "tax_rate_undefined_non_positive_pretax_income",
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 2,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 2,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": -0.24496674875192334,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": -0.01113526261682871,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.42300516101410784,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.23383148613509463,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": -0.13852474529985945,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.11869204320764946,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.4570695873843965,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.05780866847313555,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.10858116586399304,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 2.1981758337745023,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": -0.003987821396213427,
+              "x2": -0.08384547327519276,
+              "x3": -0.002442221378259331,
+              "x4": 2.394365631116851,
+              "position": "between_reference_thresholds"
+            }
+          },
+          "beneish": {
+            "value": -2.5195999184266475,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.055567651066345,
+              "gmi": 1.0802177750574438,
+              "aqi": 1.0664135675702895,
+              "sgi": 0.9338956718339745,
+              "depi": 0.7986344097304374,
+              "sgai": 1.1258817905036411,
+              "lvgi": 0.5550822205409263,
+              "tata": -0.04309095239320553
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.0727714336955049,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "income_taxes_payable[2024]",
+                "income_taxes_payable[2023]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": -1.018969664680906,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": -45308000.0,
+            "gross_debt": 7191675000.0,
+            "net_debt": 7153558000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ]
+    },
+    "symbol": "MSTR",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "S-3ASR",
+          "filing_date": "2025-01-27",
+          "file_number": "333-284510",
+          "accession_number": "0001193125-25-012707",
+          "automatic": true,
+          "effective_date": "2025-01-27",
+          "effective_date_basis": "automatic_shelf_effective_on_filing",
+          "three_year_limit": "2028-01-27",
+          "three_year_limit_unavailable_reason": null
+        },
+        {
+          "form": "S-3ASR",
+          "filing_date": "2024-08-01",
+          "file_number": "333-281175",
+          "accession_number": "0001193125-24-191523",
+          "automatic": true,
+          "effective_date": "2024-08-01",
+          "effective_date_basis": "automatic_shelf_effective_on_filing",
+          "three_year_limit": "2027-08-01",
+          "three_year_limit_unavailable_reason": null
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "RIO": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Rio Tinto Group",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.1602173528607945,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.17290676289947604,
+              "asset_turnover": 0.4499383303929681,
+              "equity_multiplier": 2.0594183560278445
+            },
+            "five_factor": {
+              "value": 0.1602173528607945,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.6841021416803954,
+              "interest_burden": 0.9430346970481616,
+              "operating_margin": 0.2680176272597939,
+              "asset_turnover": 0.4499383303929681,
+              "equity_multiplier": 2.0594183560278445
+            }
+          },
+          "roic": {
+            "value": 0.14072387527417443,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 10868104887.424492,
+            "invested_capital": 77230000000.0,
+            "tax_rate_effective": 0.2964717188358045,
+            "tax_rate_applied": 0.2964717188358045,
+            "tax_rate_bounded": false,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 3,
+            "status": "partial",
+            "reason": null,
+            "missing_inputs": [
+              "operating_cash_flow[2025]"
+            ],
+            "definition": "piotroski",
+            "score": 3,
+            "criteria_evaluated": 7,
+            "criteria_total": 9,
+            "complete": false,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.09695872978810344,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "operating_cash_flow[2025]"
+                ]
+              },
+              "roa_improving": {
+                "value": -0.014601980600215135,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "operating_cash_flow[2025]"
+                ]
+              },
+              "leverage_not_increasing": {
+                "value": 0.06476623648608675,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -0.18352888574396317,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.0007550493668098968,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.00997653212213128,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.04256784537855548,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 3.405107303430699,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.0518258887449064,
+              "x2": 0.36362429938642643,
+              "x3": 0.12059140372515652,
+              "x4": 1.0184190706964864,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": null,
+            "missing_inputs": [
+              "operating_cash_flow[2025]"
+            ],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.0556572817018353,
+              "gmi": 0.9826280970830065,
+              "aqi": 1.076645224735273,
+              "sgi": 1.0741734690074174,
+              "depi": 1.1223041955931194,
+              "sgai": 0.8705094708531405,
+              "lvgi": 1.2075921053732532,
+              "tata": null
+            },
+            "missing_variables": [
+              "tata"
+            ],
+            "position": null
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "operating_cash_flow[2025]"
+              ],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 8.44614543466375,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": 0.6822701475595914,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.9957321225879682,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 22025000000.0,
+            "gross_debt": 21931000000.0,
+            "net_debt": 15027000000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ]
+    },
+    "symbol": "RIO",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "F-3ASR",
+          "filing_date": "2026-05-07",
+          "file_number": "333-295627",
+          "accession_number": "0001628280-26-031874",
+          "automatic": true,
+          "effective_date": "2026-05-07",
+          "effective_date_basis": "automatic_shelf_effective_on_filing",
+          "three_year_limit": "2029-05-07",
+          "three_year_limit_unavailable_reason": null
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "DMRC": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Digimarc Corporation",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": -0.8031270973675707,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": -0.952702503464748,
+              "asset_turnover": 0.6403753918199327,
+              "equity_multiplier": 1.316413532526287
+            },
+            "five_factor": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_pretax_or_operating_income",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 2,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 2,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": -0.4264313808304517,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": -0.15546551223503946,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": 0.057852063404328365,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.27096586859541216,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.00032975450519563606,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -1.7490380575744082,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.018888113514770877,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.014763318215458539,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.029332327658214363,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": -22.839795331208308,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.2452509535858605,
+              "x2": -7.233789040371615,
+              "x3": -0.6227576570112164,
+              "x4": 3.1604210857097965,
+              "position": "below_lower_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -4.24040181703156,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.1506840859658891,
+              "gmi": 1.0239600119946806,
+              "aqi": 1.2296210200028859,
+              "sgi": 0.8827372585767088,
+              "depi": 0.9413522302306793,
+              "sgai": 0.9611364583285782,
+              "lvgi": 1.2626997766098127,
+              "tata": -0.3876656973450659
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.31897703613933687,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "interest_expense[2025]"
+              ],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": -24690000.0,
+            "gross_debt": 4314000.0,
+            "net_debt": -5506000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ]
+    },
+    "symbol": "DMRC",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "S-3",
+          "filing_date": "2026-07-07",
+          "file_number": "333-297287",
+          "accession_number": "0001437749-26-022825",
+          "automatic": false,
+          "effective_date": "2026-07-13",
+          "effective_date_basis": "effect_notice_same_file_number",
+          "three_year_limit": "2029-07-13",
+          "three_year_limit_unavailable_reason": null
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "DMRC_SANS_AVIS": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Digimarc Corporation",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": -0.8031270973675707,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": -0.952702503464748,
+              "asset_turnover": 0.6403753918199327,
+              "equity_multiplier": 1.316413532526287
+            },
+            "five_factor": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_pretax_or_operating_income",
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": null,
+              "interest_burden": null,
+              "operating_margin": null,
+              "asset_turnover": null,
+              "equity_multiplier": null
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 2,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 2,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": -0.4264313808304517,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": -0.15546551223503946,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": 0.057852063404328365,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.27096586859541216,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.00032975450519563606,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -1.7490380575744082,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.018888113514770877,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.014763318215458539,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.029332327658214363,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": -22.839795331208308,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.2452509535858605,
+              "x2": -7.233789040371615,
+              "x3": -0.6227576570112164,
+              "x4": 3.1604210857097965,
+              "position": "below_lower_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -4.24040181703156,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.1506840859658891,
+              "gmi": 1.0239600119946806,
+              "aqi": 1.2296210200028859,
+              "sgi": 0.8827372585767088,
+              "depi": 0.9413522302306793,
+              "sgai": 0.9611364583285782,
+              "lvgi": 1.2626997766098127,
+              "tata": -0.3876656973450659
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.31897703613933687,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "interest_expense[2025]"
+              ],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": null,
+              "status": "undefined",
+              "reason": "non_positive_ebitda",
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": -24690000.0,
+            "gross_debt": 4314000.0,
+            "net_debt": -5506000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ]
+    },
+    "symbol": "DMRC",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": [
+        {
+          "form": "S-3",
+          "filing_date": "2026-07-07",
+          "file_number": "333-297287",
+          "accession_number": "0001437749-26-022825",
+          "automatic": false,
+          "effective_date": null,
+          "effective_date_basis": null,
+          "three_year_limit": null,
+          "three_year_limit_unavailable_reason": "no_effect_notice_in_index"
+        }
+      ]
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "TMDX": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "TransMedics Group, Inc.",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.40222151764954556,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.3142739647296257,
+              "asset_turnover": 0.5667440116888016,
+              "equity_multiplier": 2.2582392728809975
+            },
+            "five_factor": {
+              "value": 0.40222151764954556,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 1.7697866483138334,
+              "interest_burden": 0.9902286729966938,
+              "operating_margin": 0.1793296052479463,
+              "asset_turnover": 0.5667440116888016,
+              "equity_multiplier": 2.2582392728809975
+            }
+          },
+          "roic": {
+            "value": 0.21842192607493086,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 108583000.0,
+            "invested_capital": 497125000.0,
+            "tax_rate_effective": -0.7697866483138335,
+            "tax_rate_applied": 0.0,
+            "tax_rate_bounded": true,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 7,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 7,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.23665797760410706,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.23982807595301936,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": 0.1864290268402061,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.003170098348912292,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": -0.1379153465548417,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -1.1573398266782882,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.019329839408516375,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.005628910547693759,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.12766167538326206,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 4.037104210672205,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.5133768824184063,
+              "x2": -0.2601619471851123,
+              "x3": 0.10163397989279026,
+              "x4": 0.7947613951917859,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -0.7601485507627439,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.6289305565270853,
+              "gmi": 0.9906058015491329,
+              "aqi": 5.107236222770689,
+              "sgi": 1.3713230964352041,
+              "depi": 0.8380422240803658,
+              "sgai": 0.8008013322303177,
+              "lvgi": 0.7823293544747708,
+              "tata": -0.0023858708522210875
+            },
+            "missing_variables": [],
+            "position": "above_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.0027226375725053127,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 7.878609780873603,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": 0.17695627835719757,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 3.774018914619056,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 135768000.0,
+            "gross_debt": 512391000.0,
+            "net_debt": 24025000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ]
+    },
+    "symbol": "TMDX",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": true,
+      "registrations": []
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "TMDX_INCOMPLET": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "TransMedics Group, Inc.",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.40222151764954556,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.3142739647296257,
+              "asset_turnover": 0.5667440116888016,
+              "equity_multiplier": 2.2582392728809975
+            },
+            "five_factor": {
+              "value": 0.40222151764954556,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 1.7697866483138334,
+              "interest_burden": 0.9902286729966938,
+              "operating_margin": 0.1793296052479463,
+              "asset_turnover": 0.5667440116888016,
+              "equity_multiplier": 2.2582392728809975
+            }
+          },
+          "roic": {
+            "value": 0.21842192607493086,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 108583000.0,
+            "invested_capital": 497125000.0,
+            "tax_rate_effective": -0.7697866483138335,
+            "tax_rate_applied": 0.0,
+            "tax_rate_bounded": true,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 7,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 7,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.23665797760410706,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.23982807595301936,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": 0.1864290268402061,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.003170098348912292,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": -0.1379153465548417,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": -1.1573398266782882,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.019329839408516375,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.005628910547693759,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.12766167538326206,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 4.037104210672205,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.5133768824184063,
+              "x2": -0.2601619471851123,
+              "x3": 0.10163397989279026,
+              "x4": 0.7947613951917859,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -0.7601485507627439,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.6289305565270853,
+              "gmi": 0.9906058015491329,
+              "aqi": 5.107236222770689,
+              "sgi": 1.3713230964352041,
+              "depi": 0.8380422240803658,
+              "sgai": 0.8008013322303177,
+              "lvgi": 0.7823293544747708,
+              "tata": -0.0023858708522210875
+            },
+            "missing_variables": [],
+            "position": "above_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.0027226375725053127,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 7.878609780873603,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": 0.17695627835719757,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 3.774018914619056,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 135768000.0,
+            "gross_debt": 512391000.0,
+            "net_debt": 24025000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ]
+    },
+    "symbol": "TMDX",
+    "family": "quality",
+    "shelf_registration": {
+      "source": "sec_submissions",
+      "meaning": "capacity_to_issue_not_an_issuance",
+      "rule": "17 CFR 230.415(a)(5)",
+      "forms_read": [
+        "S-3",
+        "S-3ASR",
+        "F-3",
+        "F-3ASR"
+      ],
+      "as_of": "2026-11-16",
+      "window_start": "2023-11-16",
+      "index_complete_for_window": false,
+      "registrations": []
+    },
+    "shelf_registration_unavailable_reason": null,
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "AIXA.DE": {
+    "source": "yfinance",
+    "data": {
+      "currency": "EUR",
+      "entity_name": "AIXTRON SE",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.09363279009828328,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.15313393896706867,
+              "asset_turnover": 0.5352578374526223,
+              "equity_multiplier": 1.1423349805432936
+            },
+            "five_factor": {
+              "value": 0.09363279009828328,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.8485786827301239,
+              "interest_burden": 0.9414780929526237,
+              "operating_margin": 0.19167660883439464,
+              "asset_turnover": 0.5352578374526223,
+              "equity_multiplier": 1.1423349805432936
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 5,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 5,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.08368822461402198,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.20459805555255517,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.019504564134125983,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.12090983093853319,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": -0.00024478247848897834,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": 1.4873205172179447,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.001011761046531396,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.015001618511034145,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.06824626409818248,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 12.861209697378039,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.540512780070457,
+              "x2": 0.37997351370430177,
+              "x3": 0.10259640713495027,
+              "x4": 7.035508904279001,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -3.321550342747882,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.7687065708092162,
+              "gmi": 1.037547189465757,
+              "aqi": 0.9289832364240137,
+              "sgi": 0.879008274382896,
+              "depi": 0.9120668120695624,
+              "sgai": 1.1973540853104332,
+              "lvgi": 0.7364433511394722,
+              "tata": -0.11842182455377709
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.11965289553341076,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 133.51439299123905,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": -0.8530784564769947,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.023224154417127205,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 123406000.0,
+            "gross_debt": 2866000.0,
+            "net_debt": -105275000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ]
+    },
+    "symbol": "AIXA.DE",
+    "family": "quality",
+    "shelf_registration": null,
+    "shelf_registration_unavailable_reason": "out_of_coverage",
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "MPWR": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Monolithic Power Systems, Inc.",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.17598287638358465,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.2227171228819345,
+              "asset_turnover": 0.6653139252572422,
+              "equity_multiplier": 1.1876546971440156
+            },
+            "five_factor": {
+              "value": 0.17598287638358465,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.811106789730311,
+              "interest_burden": 1.0515758211233044,
+              "operating_margin": 0.26111689868942706,
+              "asset_turnover": 0.6653139252572422,
+              "equity_multiplier": 1.1876546971440156
+            }
+          },
+          "roic": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "current_debt_not_reported",
+            "missing_inputs": [
+              "current_debt[2025]"
+            ],
+            "definition": "roic",
+            "nopat": null,
+            "invested_capital": null,
+            "tax_rate_effective": null,
+            "tax_rate_applied": null,
+            "tax_rate_bounded": null,
+            "current_debt_basis": null
+          },
+          "piotroski": {
+            "value": 4,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "piotroski",
+            "score": 4,
+            "criteria_evaluated": 9,
+            "criteria_total": 9,
+            "complete": true,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.17676748140264212,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": 0.23840854286707347,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "roa_improving": {
+                "value": -0.4772288782050237,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": 0.061641061464431365,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "leverage_not_increasing": {
+                "value": 0.0008199098971719892,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": 0.5992514748798267,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": 0.01852665035652301,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": -0.0013680080621625897,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": -0.11296138934961551,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 11.629098873836991,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.43260632125466625,
+              "x2": 0.6222048596168184,
+              "x3": 0.17372470881806037,
+              "x4": 5.328936686474464,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": -2.4332527612024695,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 1.1719712945022966,
+              "gmi": 1.0024792289152098,
+              "aqi": 0.7961583383214169,
+              "sgi": 1.2643101807802093,
+              "depi": 0.8880330477296471,
+              "sgai": 0.9507419417944409,
+              "lvgi": 1.0612079699079584,
+              "tata": -0.05167112957682742
+            },
+            "missing_variables": [],
+            "position": "at_or_below_reference_threshold"
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": -0.05621748630775454,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": "current_debt_not_reported",
+              "missing_inputs": [
+                "income_taxes_payable[2025]",
+                "income_taxes_payable[2024]",
+                "current_debt[2025]",
+                "current_debt[2024]"
+              ],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": null
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "interest_expense[2025]"
+              ],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": -1.3817210288946156,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 0.02556746536192199,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 781149000.0,
+            "gross_debt": 19972000.0,
+            "net_debt": -1079330000.0,
+            "current_debt_basis": null,
+            "current_debt_reason": "current_debt_not_reported"
+          }
+        }
+      ]
+    },
+    "symbol": "MPWR",
+    "family": "quality",
+    "shelf_registration": null,
+    "shelf_registration_unavailable_reason": "source_unavailable",
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  },
+  "KEX": {
+    "source": "edgar",
+    "data": {
+      "currency": "USD",
+      "entity_name": "Kirby Corporation",
+      "years": [
+        {
+          "fiscal_year": 2025,
+          "fiscal_period_end": "2025-12-31",
+          "dupont": {
+            "three_factor": {
+              "value": 0.10487109644929525,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_3",
+              "net_margin": 0.10538428382455671,
+              "asset_turnover": 0.5599242349216759,
+              "equity_multiplier": 1.7772588885943905
+            },
+            "five_factor": {
+              "value": 0.10487109644929525,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "dupont_5",
+              "tax_burden": 0.7520343139334594,
+              "interest_burden": 0.9591370021322656,
+              "operating_margin": 0.14610246577785704,
+              "asset_turnover": 0.5599242349216759,
+              "equity_multiplier": 1.7772588885943905
+            }
+          },
+          "roic": {
+            "value": 0.08778855548091134,
+            "status": "computed",
+            "reason": null,
+            "missing_inputs": [],
+            "definition": "roic",
+            "nopat": 370557072.87892544,
+            "invested_capital": 4221018000.0,
+            "tax_rate_effective": 0.24606289190771555,
+            "tax_rate_applied": 0.24606289190771555,
+            "tax_rate_bounded": false,
+            "current_debt_basis": "debt_current"
+          },
+          "piotroski": {
+            "value": 6,
+            "status": "partial",
+            "reason": null,
+            "missing_inputs": [
+              "operating_cash_flow[2025]"
+            ],
+            "definition": "piotroski",
+            "score": 6,
+            "criteria_evaluated": 7,
+            "criteria_total": 9,
+            "complete": false,
+            "criteria": {
+              "roa_positive": {
+                "value": 0.0605811530921648,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_positive": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "operating_cash_flow[2025]"
+                ]
+              },
+              "roa_improving": {
+                "value": 0.010483262369423171,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "cfo_exceeds_net_income": {
+                "value": null,
+                "passed": null,
+                "status": "missing_inputs",
+                "reason": null,
+                "missing_inputs": [
+                  "operating_cash_flow[2025]"
+                ]
+              },
+              "leverage_not_increasing": {
+                "value": 0.004012897094104888,
+                "passed": false,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "current_ratio_improving": {
+                "value": 0.07126400659662668,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "no_share_issuance": {
+                "value": -0.060883385437588415,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "gross_margin_improving": {
+                "value": 0.009933574535135346,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              },
+              "asset_turnover_improving": {
+                "value": 0.004121338365069454,
+                "passed": true,
+                "status": "computed",
+                "reason": null,
+                "missing_inputs": []
+              }
+            }
+          },
+          "altman": {
+            "z": {
+              "value": null,
+              "status": "undefined",
+              "reason": "sic_unavailable",
+              "missing_inputs": [],
+              "definition": "altman_z",
+              "x1": null,
+              "x2": null,
+              "x3": null,
+              "x4": null,
+              "x5": null,
+              "position": null,
+              "market_value_of_equity": null
+            },
+            "z_double_prime": {
+              "value": 4.115731421482525,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "altman_z2",
+              "x1": 0.06180562895251284,
+              "x2": 0.5547463442767157,
+              "x3": 0.08180631137083694,
+              "x4": 1.2876904769523079,
+              "position": "above_upper_reference_threshold"
+            }
+          },
+          "beneish": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": null,
+            "missing_inputs": [
+              "operating_cash_flow[2025]"
+            ],
+            "definition": "beneish",
+            "variables": {
+              "dsri": 0.9383938706835669,
+              "gmi": 0.9621732268517776,
+              "aqi": 1.0346189156203156,
+              "sgi": 1.0300605411840498,
+              "depi": 0.9372783219929842,
+              "sgai": 1.0261344740694762,
+              "lvgi": 0.9843423380888252,
+              "tata": null
+            },
+            "missing_variables": [
+              "tata"
+            ],
+            "position": null
+          },
+          "sloan": {
+            "cash_flow": {
+              "value": null,
+              "status": "missing_inputs",
+              "reason": null,
+              "missing_inputs": [
+                "operating_cash_flow[2025]"
+              ],
+              "definition": "sloan_cash_flow"
+            },
+            "balance_sheet": {
+              "value": -0.043375727666710204,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "sloan_balance_sheet",
+              "current_debt_basis": "debt_current"
+            }
+          },
+          "solvency": {
+            "interest_coverage": {
+              "value": 10.609277527143998,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "interest_coverage"
+            },
+            "net_debt_to_ebitda": {
+              "value": 1.1123365915762113,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "net_debt_to_ebitda"
+            },
+            "gross_debt_to_ebitda": {
+              "value": 1.216588452956637,
+              "status": "computed",
+              "reason": null,
+              "missing_inputs": [],
+              "definition": "gross_debt_to_ebitda"
+            },
+            "ebitda": 755622000.0,
+            "gross_debt": 919281000.0,
+            "net_debt": 840506000.0,
+            "current_debt_basis": "debt_current",
+            "current_debt_reason": null
+          }
+        }
+      ]
+    },
+    "symbol": "KEX",
+    "family": "quality",
+    "shelf_registration": null,
+    "shelf_registration_unavailable_reason": "empty_submissions",
+    "_data_keys": [
+      "balance_sheet",
+      "cik",
+      "cik_source",
+      "computed_at",
+      "coverage",
+      "currency",
+      "currency_basis",
+      "definitions",
+      "entity_name",
+      "fundamentals_coverage",
+      "input_tags",
+      "issuer",
+      "market_data",
+      "notice",
+      "quote_currency",
+      "ratios_unit",
+      "reporting_currency",
+      "source_kind",
+      "taxonomy",
+      "years"
+    ],
+    "_data_trimmed_to": [
+      "currency",
+      "entity_name",
+      "years[:1]"
+    ]
+  }
+}

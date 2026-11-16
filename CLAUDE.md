@@ -908,6 +908,15 @@ A block right under the four ratio cards, over the `amounts` block of `/ratios` 
 - **Float shares are a raw count**, no float percentage; `float_exceeds_shares_outstanding` is tri-state (RIO: true, note shown; AIXA.DE: null, no float served).
 - A body without the block (FMP path, pre-#274) says the source does not serve it, before the error state.
 
+### Étagères d'émission en vigueur (Qualité, R13-2)
+
+Last block of the Quality tab (both its `content` and `empty` states), over the `shelf_registration` block of `/quality` (back #291, `docs/phase0/dilution.md` §6). **No extra request**: the block sits on the ENVELOPE beside `data`; `qualityView` carries it as `shelfServed`, `shelf`, `shelfUnavailableReason`. Pure logic in `utils/shelfRegistration.js`, labels in `components/quality/shelfLabels.js`, rendering in `ShelfBlock.jsx`, verified by `npm run check:shelf` (52 assertions). Fixtures: `quality_shelf_2026_11_16.json` comes out of the **real route** `get_quality_scores` with the real `read_shelf_registration` and `YFinanceService`; the `submissions` index is **replayed** from the back's freezes (no SEC contact on the workstation), the scores go through the yfinance path even for US tickers (the route labels them `source: edgar`), two outages are simulated and two cases derived from a real index, all named in `_provenance` — `gen_quality_shelf_2026_11_16.py`. `quality_shelf_prod_2026_11_16.json` is EOG's production block read by the MCP (identical to the replayed route, pinned). Rules:
+- **A shelf is a CAPACITY to issue, never an issuance**: the title, the labels and the served `meaning` say so; the words « dilution », « alerte », any judgement word are banned from the three files (a check greps them).
+- **An empty list says « aucune étagère » only if `index_complete_for_window === true`**: `false` and any non-boolean read differently (tri-state, never `Boolean`).
+- **A `null` effective date or limit carries its served reason** (`no_effect_notice_in_index`), never a bare dash; the limit is shown as served, never recomputed (no date arithmetic), and the screen says it is an upper bound (a withdrawal or replacement before it is not read).
+- **Four refusal reasons, four sentences**, refusal before error; an unknown reason, meaning or basis keeps its code and gets no invented sentence; a pre-#291 body renders nothing. A refused block removes no score.
+- No labelled « ATM » sign: that is R13-1b, back-side and still to be measured.
+
 ### Discovery — the screener stops describing the portfolio and starts searching
 
 Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`
