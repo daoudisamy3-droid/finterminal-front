@@ -46,6 +46,7 @@
     "check:eur-equivalent": "node scripts/check-eur-equivalent.mjs",
     "check:info-amounts": "node scripts/check-info-amounts.mjs",
     "check:shelf": "node scripts/check-shelf.mjs",
+    "check:block-changes": "node scripts/check-block-changes.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

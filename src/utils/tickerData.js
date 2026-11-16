@@ -6,6 +6,7 @@ import {
 } from './nonUsCoverage.js';
 import { peerSizeView, peersSelectionView } from './peersSelection.js';
 import { eurEquivalentView } from './eurEquivalent.js';
+import { extractBlockChanges } from './blockChanges.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -1160,6 +1161,8 @@ export function extractOwnershipFilings(response) {
           degradedReason: b.degraded_reason ?? null,
         }))
       : [],
+    // R16-2 : comparaison au dépôt précédent du même CIK (back #298).
+    blockChanges: extractBlockChanges(d.block_changes),
     plannedSales: Array.isArray(d.planned_sales)
       ? d.planned_sales.map((p) => ({
           noticeDate: p.notice_date ?? null,

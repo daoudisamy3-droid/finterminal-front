@@ -191,7 +191,11 @@ function OwnershipPane({ result, currency }) {
 
   return (
     <div className="space-y-4">
-      <OwnershipBlocksTable blocks={data.blocks} counts={data.counts} />
+      <OwnershipBlocksTable
+        blocks={data.blocks}
+        counts={data.counts}
+        blockChanges={data.blockChanges}
+      />
       <PlannedSalesTable
         plannedSales={data.plannedSales}
         counts={data.counts}
