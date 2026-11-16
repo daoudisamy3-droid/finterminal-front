@@ -216,6 +216,32 @@ export async function fetchFundCommitteeRanking() {
   return data;
 }
 
+// LISTES D'EXCLUSION PUBLIÉES — trois lectures, aucune route d'écriture (le
+// back le garantit : la clé partagée part dans le bundle). Toujours 200 : une
+// base fermée arrive en `source: "none"` + `unavailable_reason`, que
+// `utils/exclusions.js` distingue d'une liste vide et d'un « non ».
+export async function fetchExclusionsCheck(symbols) {
+  const { data } = await apiClient.get('/api/v1/exclusions/check', {
+    params: { symbols: symbols.join(',') },
+  });
+  return data;
+}
+
+export async function fetchExclusionSources() {
+  const { data } = await apiClient.get('/api/v1/exclusions/sources');
+  return data;
+}
+
+// Un filtre absent n'est pas transmis : `source=` vide serait une source inconnue.
+// Le `limit` par défaut du back (100) suffit, `window.truncated` dit la coupe.
+export async function fetchExclusions({ source, q } = {}) {
+  const params = {};
+  if (source) params.source = source;
+  if (q) params.q = q;
+  const { data } = await apiClient.get('/api/v1/exclusions', { params });
+  return data;
+}
+
 export async function fetchMarketsIndices() {
   const { data } = await apiClient.get('/api/v1/markets/indices');
   return data;

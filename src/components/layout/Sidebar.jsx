@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Wallet, BarChart3, TrendingUp, Globe, Calendar, Settings, Filter, Newspaper, Briefcase } from 'lucide-react';
+import { Search, Wallet, BarChart3, TrendingUp, Globe, Calendar, Settings, Filter, Newspaper, Briefcase, ShieldBan } from 'lucide-react';
 
 const NAV_ITEMS = [
   { icon: Search, label: 'Recherche', to: '/', enabled: true },
@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { icon: Globe, label: 'Monde', to: '/monde', enabled: true },
   { icon: Newspaper, label: 'Actualités', to: '/news', enabled: true },
   { icon: Briefcase, label: 'Fonds', to: '/fonds', enabled: true },
+  { icon: ShieldBan, label: 'Exclusions', to: '/exclusions', enabled: true },
   { icon: Calendar, label: 'Calendrier', to: '#', enabled: false },
 ];
 
