@@ -305,6 +305,15 @@ export async function fetchMacroCurve(date) {
   return data;
 }
 
+// Courbe zone euro (BCE, back #174) : deux variantes de notation, Bund 10 ans
+// à part. Répond 200 avec `data: null` et sa raison quand rien n'est servi —
+// rien à intercepter ici. Une date avant le 2004-09-06 ou future est un 422,
+// mais l'écran ne demande que la dernière séance.
+export async function fetchMacroEuCurve() {
+  const { data } = await apiClient.get('/api/v1/macro/eu/curve');
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.

@@ -1,0 +1,2261 @@
+{
+  "_provenance": "route reelle du back (macro_eu_curve) avec les vrais clients EcbClient et BundesbankClient, reseau reel le 2026-11-16 ; voir gen_macro_eu_curve_2026_11_16.py",
+  "latest": {
+    "source": "ecb",
+    "data": {
+      "as_of": "2026-11-13",
+      "requested_date": null,
+      "unit": "percent_per_annum",
+      "reference_tenor": "10Y",
+      "as_of_rule": "dernière séance où la maturité de référence (10 ans) est publiée dans LES DEUX variantes de notation, à la date demandée ou avant",
+      "method": {
+        "model": "Svensson (ajustement par minimisation de l'erreur de rendement)",
+        "provider_model": "SV_C_YM",
+        "rate_type": "zero_coupon_spot",
+        "compounding": "continuous",
+        "decimals": 6,
+        "quoted_points": false,
+        "not_directly_comparable_to": "les rendements au pair cotés servis par /macro/us/curve (séries FRED DGS*) : la BCE publie aussi une famille de rendements au pair (PY_), mesurée à 2,81 pb du comptant à 10 ans et 6,51 pb au maximum (20 ans)"
+      },
+      "tenors": [
+        {
+          "tenor": "3M",
+          "years": 0.25
+        },
+        {
+          "tenor": "6M",
+          "years": 0.5
+        },
+        {
+          "tenor": "1Y",
+          "years": 1.0
+        },
+        {
+          "tenor": "2Y",
+          "years": 2.0
+        },
+        {
+          "tenor": "3Y",
+          "years": 3.0
+        },
+        {
+          "tenor": "5Y",
+          "years": 5.0
+        },
+        {
+          "tenor": "7Y",
+          "years": 7.0
+        },
+        {
+          "tenor": "10Y",
+          "years": 10.0
+        },
+        {
+          "tenor": "15Y",
+          "years": 15.0
+        },
+        {
+          "tenor": "20Y",
+          "years": 20.0
+        },
+        {
+          "tenor": "30Y",
+          "years": 30.0
+        }
+      ],
+      "excluded_rating_variant": {
+        "instrument": "G_N_W",
+        "reason": "only_two_tenors_and_its_own_calendar"
+      },
+      "variants": {
+        "aaa": {
+          "instrument": "G_N_A",
+          "label": "Courbe des taux zone euro — émetteurs souverains de notation AAA",
+          "source_label": "Government bond, nominal, all issuers whose rating is triple A",
+          "curves": {
+            "as_of": {
+              "date": "2026-11-13",
+              "target_date": "2026-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.6407938612
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.7845416487
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.9562686302
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.0718048758
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.0953321136
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.147993274
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.2469227363
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.4115908883
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.6132731555
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7054236994
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.6723028296
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-10-13",
+              "target_date": "2026-10-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.553935896
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.719850428
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.9250142702
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.0815162392
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.1286599904
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.2069812178
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.318685158
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.491778165
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.6950849694
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.782925682
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.7381893728
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-11-13",
+              "target_date": "2025-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 1.9089892362
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 1.9148331819
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 1.9337710145
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 1.9946614329
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.0768754
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.2728521645
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.4766801335
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 2.7505385733
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.0689547494
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.2254607246
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.2330026821
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.339786,
+            "10Y_3M": 0.770797
+          }
+        },
+        "all_ratings": {
+          "instrument": "G_N_C",
+          "label": "Courbe des taux zone euro — émetteurs souverains, toutes notations",
+          "source_label": "Government bond, nominal, all issuers all ratings included",
+          "curves": {
+            "as_of": {
+              "date": "2026-11-13",
+              "target_date": "2026-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.7386148283
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.9070407765
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 3.0946327168
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.2391339943
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.3269199239
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.5276884115
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.7370050943
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.0035602465
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.2914085045
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.4230251201
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.4121647747
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-10-13",
+              "target_date": "2026-10-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.7105862783
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.8695307078
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 3.0775191776
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.2821323317
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.3995323247
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.6107631781
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.8200435326
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.0873565521
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.3695480319
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.4853687541
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.4309187226
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-11-13",
+              "target_date": "2025-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.024708129
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.0085887741
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.005760784
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.0783311335
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.2065690441
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.5130883445
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.8094670882
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.1780450848
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.5825498615
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7828755634
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.8190569643
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.764426,
+            "10Y_3M": 1.264945
+          }
+        }
+      },
+      "bund_10y": {
+        "tenor": "10Y",
+        "issuer": "DE",
+        "label": "Rendement du Bund allemand 10 ans",
+        "source": "bundesbank",
+        "method": {
+          "model": "Svensson (Zinsstrukturkurve, Svensson-Methode)",
+          "rate_type": "zero_coupon_spot",
+          "decimals": 2,
+          "quoted_points": false
+        },
+        "value": 3.43,
+        "date": "2026-11-13",
+        "source_last_date": "2026-11-16",
+        "unavailable_reason": null
+      }
+    },
+    "cached": false
+  },
+  "shifted": {
+    "source": "ecb",
+    "data": {
+      "as_of": "2026-05-06",
+      "requested_date": "2026-05-06",
+      "unit": "percent_per_annum",
+      "reference_tenor": "10Y",
+      "as_of_rule": "dernière séance où la maturité de référence (10 ans) est publiée dans LES DEUX variantes de notation, à la date demandée ou avant",
+      "method": {
+        "model": "Svensson (ajustement par minimisation de l'erreur de rendement)",
+        "provider_model": "SV_C_YM",
+        "rate_type": "zero_coupon_spot",
+        "compounding": "continuous",
+        "decimals": 6,
+        "quoted_points": false,
+        "not_directly_comparable_to": "les rendements au pair cotés servis par /macro/us/curve (séries FRED DGS*) : la BCE publie aussi une famille de rendements au pair (PY_), mesurée à 2,81 pb du comptant à 10 ans et 6,51 pb au maximum (20 ans)"
+      },
+      "tenors": [
+        {
+          "tenor": "3M",
+          "years": 0.25
+        },
+        {
+          "tenor": "6M",
+          "years": 0.5
+        },
+        {
+          "tenor": "1Y",
+          "years": 1.0
+        },
+        {
+          "tenor": "2Y",
+          "years": 2.0
+        },
+        {
+          "tenor": "3Y",
+          "years": 3.0
+        },
+        {
+          "tenor": "5Y",
+          "years": 5.0
+        },
+        {
+          "tenor": "7Y",
+          "years": 7.0
+        },
+        {
+          "tenor": "10Y",
+          "years": 10.0
+        },
+        {
+          "tenor": "15Y",
+          "years": 15.0
+        },
+        {
+          "tenor": "20Y",
+          "years": 20.0
+        },
+        {
+          "tenor": "30Y",
+          "years": 30.0
+        }
+      ],
+      "excluded_rating_variant": {
+        "instrument": "G_N_W",
+        "reason": "only_two_tenors_and_its_own_calendar"
+      },
+      "variants": {
+        "aaa": {
+          "instrument": "G_N_A",
+          "label": "Courbe des taux zone euro — émetteurs souverains de notation AAA",
+          "source_label": "Government bond, nominal, all issuers whose rating is triple A",
+          "curves": {
+            "as_of": {
+              "date": "2026-05-06",
+              "target_date": "2026-05-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.1084745823
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.2842704265
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.4612584607
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.5384893356
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.5530679922
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.6541049258
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.8133434103
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.048338757
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.3278234232
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.4695400895
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.4863775008
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-04-02",
+              "target_date": "2026-04-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.1767644767
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.3438173545
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.5157193924
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.5948155184
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.6088876372
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.7021804905
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.8527163268
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.0751288521
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.3329827985
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.4534152949
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.4357075242
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-05-06",
+              "target_date": "2025-05-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 1.9341178068
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 1.8760577323
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 1.8005528891
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 1.7671821893
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 1.829469608
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.0705974143
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.3342053763
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 2.6544648641
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 2.9514415773
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.040910375
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 2.9306231282
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.509849,
+            "10Y_3M": 0.939864
+          }
+        },
+        "all_ratings": {
+          "instrument": "G_N_C",
+          "label": "Courbe des taux zone euro — émetteurs souverains, toutes notations",
+          "source_label": "Government bond, nominal, all issuers all ratings included",
+          "curves": {
+            "as_of": {
+              "date": "2026-05-06",
+              "target_date": "2026-05-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.1798841731
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.3587298195
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.5044301459
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.5808158008
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.6605428301
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.8860727764
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.1191513628
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.4195261634
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.7706776794
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.9693423546
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.0751820896
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-04-02",
+              "target_date": "2026-04-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.24381668
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.4185368855
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.6015758575
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.715824719
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.7810021601
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.977757819
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.2107031612
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.521646569
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.8662242267
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.0261923652
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.0136282202
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-05-06",
+              "target_date": "2025-05-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.0831799505
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 1.9814407199
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 1.8676154553
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 1.8654657083
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.0100164858
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.4094594203
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.7793868142
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.1957146592
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.5861150487
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7312295283
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.657539247
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.83871,
+            "10Y_3M": 1.239642
+          }
+        }
+      },
+      "bund_10y": {
+        "tenor": "10Y",
+        "issuer": "DE",
+        "label": "Rendement du Bund allemand 10 ans",
+        "source": "bundesbank",
+        "method": {
+          "model": "Svensson (Zinsstrukturkurve, Svensson-Methode)",
+          "rate_type": "zero_coupon_spot",
+          "decimals": 2,
+          "quoted_points": false
+        },
+        "value": 3.08,
+        "date": "2026-05-06",
+        "source_last_date": "2026-05-06",
+        "unavailable_reason": null
+      }
+    },
+    "cached": false
+  },
+  "first_session": {
+    "source": "ecb",
+    "data": {
+      "as_of": "2004-09-06",
+      "requested_date": "2004-09-06",
+      "unit": "percent_per_annum",
+      "reference_tenor": "10Y",
+      "as_of_rule": "dernière séance où la maturité de référence (10 ans) est publiée dans LES DEUX variantes de notation, à la date demandée ou avant",
+      "method": {
+        "model": "Svensson (ajustement par minimisation de l'erreur de rendement)",
+        "provider_model": "SV_C_YM",
+        "rate_type": "zero_coupon_spot",
+        "compounding": "continuous",
+        "decimals": 6,
+        "quoted_points": false,
+        "not_directly_comparable_to": "les rendements au pair cotés servis par /macro/us/curve (séries FRED DGS*) : la BCE publie aussi une famille de rendements au pair (PY_), mesurée à 2,81 pb du comptant à 10 ans et 6,51 pb au maximum (20 ans)"
+      },
+      "tenors": [
+        {
+          "tenor": "3M",
+          "years": 0.25
+        },
+        {
+          "tenor": "6M",
+          "years": 0.5
+        },
+        {
+          "tenor": "1Y",
+          "years": 1.0
+        },
+        {
+          "tenor": "2Y",
+          "years": 2.0
+        },
+        {
+          "tenor": "3Y",
+          "years": 3.0
+        },
+        {
+          "tenor": "5Y",
+          "years": 5.0
+        },
+        {
+          "tenor": "7Y",
+          "years": 7.0
+        },
+        {
+          "tenor": "10Y",
+          "years": 10.0
+        },
+        {
+          "tenor": "15Y",
+          "years": 15.0
+        },
+        {
+          "tenor": "20Y",
+          "years": 20.0
+        },
+        {
+          "tenor": "30Y",
+          "years": 30.0
+        }
+      ],
+      "excluded_rating_variant": {
+        "instrument": "G_N_W",
+        "reason": "only_two_tenors_and_its_own_calendar"
+      },
+      "variants": {
+        "aaa": {
+          "instrument": "G_N_A",
+          "label": "Courbe des taux zone euro — émetteurs souverains de notation AAA",
+          "source_label": "Government bond, nominal, all issuers whose rating is triple A",
+          "curves": {
+            "as_of": {
+              "date": "2004-09-06",
+              "target_date": "2004-09-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.034172388015244
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.121920290025289
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.298838461460412
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.64126153598198
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.9515779981757713
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.4572221881024747
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.828505244973507
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.20921992630835
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.576353555272046
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.779293043246166
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.988680065192988
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": null,
+              "target_date": "2004-08-06",
+              "points": [],
+              "missing_tenors": [
+                "3M",
+                "6M",
+                "1Y",
+                "2Y",
+                "3Y",
+                "5Y",
+                "7Y",
+                "10Y",
+                "15Y",
+                "20Y",
+                "30Y"
+              ],
+              "unavailable_reason": "no_observation_before_target"
+            },
+            "1y_ago": {
+              "date": null,
+              "target_date": "2003-09-06",
+              "points": [],
+              "missing_tenors": [
+                "3M",
+                "6M",
+                "1Y",
+                "2Y",
+                "3Y",
+                "5Y",
+                "7Y",
+                "10Y",
+                "15Y",
+                "20Y",
+                "30Y"
+              ],
+              "unavailable_reason": "no_observation_before_target"
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 1.567958,
+            "10Y_3M": 2.175048
+          }
+        },
+        "all_ratings": {
+          "instrument": "G_N_C",
+          "label": "Courbe des taux zone euro — émetteurs souverains, toutes notations",
+          "source_label": "Government bond, nominal, all issuers all ratings included",
+          "curves": {
+            "as_of": {
+              "date": "2004-09-06",
+              "target_date": "2004-09-06",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.00166453155179
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.102527884309075
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.297177455845652
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.655493572001728
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.9711613621793522
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.483732057943961
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.865320225215381
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.262767322619997
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.646854774245137
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.853753794889721
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 5.056951195894824
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": null,
+              "target_date": "2004-08-06",
+              "points": [],
+              "missing_tenors": [
+                "3M",
+                "6M",
+                "1Y",
+                "2Y",
+                "3Y",
+                "5Y",
+                "7Y",
+                "10Y",
+                "15Y",
+                "20Y",
+                "30Y"
+              ],
+              "unavailable_reason": "no_observation_before_target"
+            },
+            "1y_ago": {
+              "date": null,
+              "target_date": "2003-09-06",
+              "points": [],
+              "missing_tenors": [
+                "3M",
+                "6M",
+                "1Y",
+                "2Y",
+                "3Y",
+                "5Y",
+                "7Y",
+                "10Y",
+                "15Y",
+                "20Y",
+                "30Y"
+              ],
+              "unavailable_reason": "no_observation_before_target"
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 1.607274,
+            "10Y_3M": 2.261103
+          }
+        }
+      },
+      "bund_10y": {
+        "tenor": "10Y",
+        "issuer": "DE",
+        "label": "Rendement du Bund allemand 10 ans",
+        "source": "bundesbank",
+        "method": {
+          "model": "Svensson (Zinsstrukturkurve, Svensson-Methode)",
+          "rate_type": "zero_coupon_spot",
+          "decimals": 2,
+          "quoted_points": false
+        },
+        "value": 4.31,
+        "date": "2004-09-06",
+        "source_last_date": "2004-09-06",
+        "unavailable_reason": null
+      }
+    },
+    "cached": false
+  },
+  "tenor_missing": {
+    "source": "ecb",
+    "data": {
+      "as_of": "2026-11-13",
+      "requested_date": null,
+      "unit": "percent_per_annum",
+      "reference_tenor": "10Y",
+      "as_of_rule": "dernière séance où la maturité de référence (10 ans) est publiée dans LES DEUX variantes de notation, à la date demandée ou avant",
+      "method": {
+        "model": "Svensson (ajustement par minimisation de l'erreur de rendement)",
+        "provider_model": "SV_C_YM",
+        "rate_type": "zero_coupon_spot",
+        "compounding": "continuous",
+        "decimals": 6,
+        "quoted_points": false,
+        "not_directly_comparable_to": "les rendements au pair cotés servis par /macro/us/curve (séries FRED DGS*) : la BCE publie aussi une famille de rendements au pair (PY_), mesurée à 2,81 pb du comptant à 10 ans et 6,51 pb au maximum (20 ans)"
+      },
+      "tenors": [
+        {
+          "tenor": "3M",
+          "years": 0.25
+        },
+        {
+          "tenor": "6M",
+          "years": 0.5
+        },
+        {
+          "tenor": "1Y",
+          "years": 1.0
+        },
+        {
+          "tenor": "2Y",
+          "years": 2.0
+        },
+        {
+          "tenor": "3Y",
+          "years": 3.0
+        },
+        {
+          "tenor": "5Y",
+          "years": 5.0
+        },
+        {
+          "tenor": "7Y",
+          "years": 7.0
+        },
+        {
+          "tenor": "10Y",
+          "years": 10.0
+        },
+        {
+          "tenor": "15Y",
+          "years": 15.0
+        },
+        {
+          "tenor": "20Y",
+          "years": 20.0
+        },
+        {
+          "tenor": "30Y",
+          "years": 30.0
+        }
+      ],
+      "excluded_rating_variant": {
+        "instrument": "G_N_W",
+        "reason": "only_two_tenors_and_its_own_calendar"
+      },
+      "variants": {
+        "aaa": {
+          "instrument": "G_N_A",
+          "label": "Courbe des taux zone euro — émetteurs souverains de notation AAA",
+          "source_label": "Government bond, nominal, all issuers whose rating is triple A",
+          "curves": {
+            "as_of": {
+              "date": "2026-11-13",
+              "target_date": "2026-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.6407938612
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.7845416487
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.9562686302
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.0718048758
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.0953321136
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.147993274
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.2469227363
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.4115908883
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.6132731555
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7054236994
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.6723028296
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-10-13",
+              "target_date": "2026-10-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.553935896
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.719850428
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.9250142702
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.0815162392
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.1286599904
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.2069812178
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.318685158
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.491778165
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.6950849694
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.782925682
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.7381893728
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-11-13",
+              "target_date": "2025-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 1.9089892362
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 1.9148331819
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 1.9337710145
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 1.9946614329
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.0768754
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.2728521645
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.4766801335
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 2.7505385733
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.0689547494
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.2254607246
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.2330026821
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.339786,
+            "10Y_3M": 0.770797
+          }
+        },
+        "all_ratings": {
+          "instrument": "G_N_C",
+          "label": "Courbe des taux zone euro — émetteurs souverains, toutes notations",
+          "source_label": "Government bond, nominal, all issuers all ratings included",
+          "curves": {
+            "as_of": {
+              "date": "2026-11-13",
+              "target_date": "2026-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.7386148283
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.9070407765
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 3.0946327168
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.2391339943
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.3269199239
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.5276884115
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.7370050943
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.0035602465
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.2914085045
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.4230251201
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": null
+                }
+              ],
+              "missing_tenors": [
+                "30Y"
+              ]
+            },
+            "1m_ago": {
+              "date": "2026-10-13",
+              "target_date": "2026-10-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.7105862783
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.8695307078
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 3.0775191776
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.2821323317
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.3995323247
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.6107631781
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.8200435326
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.0873565521
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.3695480319
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.4853687541
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": null
+                }
+              ],
+              "missing_tenors": [
+                "30Y"
+              ]
+            },
+            "1y_ago": {
+              "date": "2025-11-13",
+              "target_date": "2025-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.024708129
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.0085887741
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.005760784
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.0783311335
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.2065690441
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.5130883445
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.8094670882
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.1780450848
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.5825498615
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7828755634
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": null
+                }
+              ],
+              "missing_tenors": [
+                "30Y"
+              ]
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.764426,
+            "10Y_3M": 1.264945
+          }
+        }
+      },
+      "bund_10y": {
+        "tenor": "10Y",
+        "issuer": "DE",
+        "label": "Rendement du Bund allemand 10 ans",
+        "source": "bundesbank",
+        "method": {
+          "model": "Svensson (Zinsstrukturkurve, Svensson-Methode)",
+          "rate_type": "zero_coupon_spot",
+          "decimals": 2,
+          "quoted_points": false
+        },
+        "value": 3.43,
+        "date": "2026-11-13",
+        "source_last_date": "2026-11-16",
+        "unavailable_reason": null
+      }
+    },
+    "cached": false
+  },
+  "bund_missing": {
+    "source": "ecb",
+    "data": {
+      "as_of": "2026-11-13",
+      "requested_date": null,
+      "unit": "percent_per_annum",
+      "reference_tenor": "10Y",
+      "as_of_rule": "dernière séance où la maturité de référence (10 ans) est publiée dans LES DEUX variantes de notation, à la date demandée ou avant",
+      "method": {
+        "model": "Svensson (ajustement par minimisation de l'erreur de rendement)",
+        "provider_model": "SV_C_YM",
+        "rate_type": "zero_coupon_spot",
+        "compounding": "continuous",
+        "decimals": 6,
+        "quoted_points": false,
+        "not_directly_comparable_to": "les rendements au pair cotés servis par /macro/us/curve (séries FRED DGS*) : la BCE publie aussi une famille de rendements au pair (PY_), mesurée à 2,81 pb du comptant à 10 ans et 6,51 pb au maximum (20 ans)"
+      },
+      "tenors": [
+        {
+          "tenor": "3M",
+          "years": 0.25
+        },
+        {
+          "tenor": "6M",
+          "years": 0.5
+        },
+        {
+          "tenor": "1Y",
+          "years": 1.0
+        },
+        {
+          "tenor": "2Y",
+          "years": 2.0
+        },
+        {
+          "tenor": "3Y",
+          "years": 3.0
+        },
+        {
+          "tenor": "5Y",
+          "years": 5.0
+        },
+        {
+          "tenor": "7Y",
+          "years": 7.0
+        },
+        {
+          "tenor": "10Y",
+          "years": 10.0
+        },
+        {
+          "tenor": "15Y",
+          "years": 15.0
+        },
+        {
+          "tenor": "20Y",
+          "years": 20.0
+        },
+        {
+          "tenor": "30Y",
+          "years": 30.0
+        }
+      ],
+      "excluded_rating_variant": {
+        "instrument": "G_N_W",
+        "reason": "only_two_tenors_and_its_own_calendar"
+      },
+      "variants": {
+        "aaa": {
+          "instrument": "G_N_A",
+          "label": "Courbe des taux zone euro — émetteurs souverains de notation AAA",
+          "source_label": "Government bond, nominal, all issuers whose rating is triple A",
+          "curves": {
+            "as_of": {
+              "date": "2026-11-13",
+              "target_date": "2026-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.6407938612
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.7845416487
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.9562686302
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.0718048758
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.0953321136
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.147993274
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.2469227363
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.4115908883
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.6132731555
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7054236994
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.6723028296
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-10-13",
+              "target_date": "2026-10-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.553935896
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.719850428
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.9250142702
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.0815162392
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.1286599904
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.2069812178
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.318685158
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.491778165
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.6950849694
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.782925682
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.7381893728
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-11-13",
+              "target_date": "2025-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 1.9089892362
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 1.9148331819
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 1.9337710145
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 1.9946614329
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.0768754
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.2728521645
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.4766801335
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 2.7505385733
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.0689547494
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.2254607246
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.2330026821
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.339786,
+            "10Y_3M": 0.770797
+          }
+        },
+        "all_ratings": {
+          "instrument": "G_N_C",
+          "label": "Courbe des taux zone euro — émetteurs souverains, toutes notations",
+          "source_label": "Government bond, nominal, all issuers all ratings included",
+          "curves": {
+            "as_of": {
+              "date": "2026-11-13",
+              "target_date": "2026-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.7386148283
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.9070407765
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 3.0946327168
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.2391339943
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.3269199239
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.5276884115
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.7370050943
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.0035602465
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.2914085045
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.4230251201
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.4121647747
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1m_ago": {
+              "date": "2026-10-13",
+              "target_date": "2026-10-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.7105862783
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.8695307078
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 3.0775191776
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 3.2821323317
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 3.3995323247
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 3.6107631781
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 3.8200435326
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 4.0873565521
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 4.3695480319
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 4.4853687541
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 4.4309187226
+                }
+              ],
+              "missing_tenors": []
+            },
+            "1y_ago": {
+              "date": "2025-11-13",
+              "target_date": "2025-11-13",
+              "points": [
+                {
+                  "tenor": "3M",
+                  "years": 0.25,
+                  "value": 2.024708129
+                },
+                {
+                  "tenor": "6M",
+                  "years": 0.5,
+                  "value": 2.0085887741
+                },
+                {
+                  "tenor": "1Y",
+                  "years": 1.0,
+                  "value": 2.005760784
+                },
+                {
+                  "tenor": "2Y",
+                  "years": 2.0,
+                  "value": 2.0783311335
+                },
+                {
+                  "tenor": "3Y",
+                  "years": 3.0,
+                  "value": 2.2065690441
+                },
+                {
+                  "tenor": "5Y",
+                  "years": 5.0,
+                  "value": 2.5130883445
+                },
+                {
+                  "tenor": "7Y",
+                  "years": 7.0,
+                  "value": 2.8094670882
+                },
+                {
+                  "tenor": "10Y",
+                  "years": 10.0,
+                  "value": 3.1780450848
+                },
+                {
+                  "tenor": "15Y",
+                  "years": 15.0,
+                  "value": 3.5825498615
+                },
+                {
+                  "tenor": "20Y",
+                  "years": 20.0,
+                  "value": 3.7828755634
+                },
+                {
+                  "tenor": "30Y",
+                  "years": 30.0,
+                  "value": 3.8190569643
+                }
+              ],
+              "missing_tenors": []
+            }
+          },
+          "spreads": {
+            "10Y_2Y": 0.764426,
+            "10Y_3M": 1.264945
+          }
+        }
+      },
+      "bund_10y": {
+        "tenor": "10Y",
+        "issuer": "DE",
+        "label": "Rendement du Bund allemand 10 ans",
+        "source": "bundesbank",
+        "method": {
+          "model": "Svensson (Zinsstrukturkurve, Svensson-Methode)",
+          "rate_type": "zero_coupon_spot",
+          "decimals": 2,
+          "quoted_points": false
+        },
+        "value": null,
+        "date": null,
+        "source_last_date": null,
+        "unavailable_reason": "series_unavailable"
+      }
+    },
+    "cached": false
+  },
+  "ecb_unavailable": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "ecb_unavailable"
+  },
+  "all_down": {
+    "source": "none",
+    "data": null,
+    "cached": false
+  },
+  "refused_before_first_session": {
+    "status_code": 422,
+    "detail": "date antérieure à la première séance du flux YC de la BCE (2004-09-06)"
+  }
+}

@@ -6,6 +6,7 @@ import PolicySection from '../components/macro/PolicySection';
 import InflationSection from '../components/macro/InflationSection';
 import ActivitySection from '../components/macro/ActivitySection';
 import CurveSection from '../components/macro/CurveSection';
+import EuCurveSection from '../components/macro/EuCurveSection';
 import ExtendedGroupSection from '../components/macro/ExtendedGroupSection';
 import LiquiditySection from '../components/macro/LiquiditySection';
 import CalendarSection from '../components/macro/CalendarSection';
@@ -33,7 +34,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — SEIZE SECTIONS (dont les deux axes du régime, F8), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — DIX-SEPT SECTIONS (dont les deux axes du régime, F8, et la courbe zone euro, F10), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -112,6 +113,14 @@ export default function MacroPage() {
 
                 <LazySection id="courbe">
                   {(visible) => <CurveSection id="courbe" title="Courbe des taux" visible={visible} />}
+                </LazySection>
+
+                {/* Courbe zone euro (F10) : une autre route (BCE), un modèle
+                    ajusté et non des points cotés — d'où une section à part. */}
+                <LazySection id="courbe-euro">
+                  {(visible) => (
+                    <EuCurveSection id="courbe-euro" title="Courbe des taux zone euro" visible={visible} />
+                  )}
                 </LazySection>
 
                 <LazySection id="taux-reels">
