@@ -34,6 +34,7 @@
     "check:mirr": "node scripts/check-mirr.mjs",
     "check:cones-iv": "node scripts/check-cones-iv.mjs",
     "check:fund": "node scripts/check-fund.mjs",
+    "check:header-pe": "node scripts/check-header-pe.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

@@ -69,7 +69,12 @@ export function extractQuote(response) {
     priceAvg200: pick(d, 'priceAvg200', 'twoHundredDayAverage'),
     volume: pick(d, 'volume', 'regularMarketVolume'),
     avgVolume: pick(d, 'averageVolume', 'averageDailyVolume3Month'),
-    peTtm: pick(d, 'trailingPE'),
+    // PAS DE P/E ICI, ET C'EST VOULU. `/quote` sert la forme FMP quelle que
+    // soit la source, et cette forme n'a aucun champ de P/E : mesuré le
+    // 2026-11-16 sur AAPL et EOG en production. Un `peTtm` lu ici valait donc
+    // `null` partout, et l'en-tête de la fiche affichait « — » quand la carte
+    // Synthèse, qui lit `/ratios`, affichait 39,7. Le P/E se lit dans
+    // `extractRatios`, une seule source pour tout l'écran (`check:header-pe`).
     timestamp: pick(d, 'timestamp', 'regularMarketTime'),
   };
 }
