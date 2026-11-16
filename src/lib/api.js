@@ -860,6 +860,14 @@ export async function fetchWatchlistCalendar() {
   return data;
 }
 
+// Les nouveaux dépôts SEC des titres suivis (back `#305`). Enveloppe nue,
+// toujours 200 : le statut de chaque titre est dans `symbols`, aucune
+// interception. Lancée à l'ouverture du panneau (cf. `useWatchlistFilings`).
+export async function fetchWatchlistFilings() {
+  const { data } = await apiClient.get('/api/v1/portfolio/watchlist/filings');
+  return data;
+}
+
 // Fil d'actualités générales de marché (back PR #148, Finnhub « general »).
 //
 // AUCUNE INTERCEPTION, et surtout aucune traduction d'un refus en liste vide :

@@ -5,6 +5,7 @@ import SymbolAutocomplete from './SymbolAutocomplete';
 import WatchlistChart from './WatchlistChart';
 import WatchlistComposition from './WatchlistComposition';
 import WatchlistCalendar from './WatchlistCalendar';
+import WatchlistFilings from './WatchlistFilings';
 import {
   addErrorMessage,
   useAddToWatchlist,
@@ -446,6 +447,9 @@ export default function WatchlistSection() {
           défaut, et ne lance sa requête qu'à l'ouverture. Une watchlist vide
           ne l'affiche pas — l'`EmptyState` plus haut le dit déjà. */}
       {!view.isEmpty && <WatchlistCalendar />}
+
+      {/* --- Les nouveaux dépôts SEC (R22-2) : même règle, panneau replié. */}
+      {!view.isEmpty && <WatchlistFilings />}
     </div>
   );
 }

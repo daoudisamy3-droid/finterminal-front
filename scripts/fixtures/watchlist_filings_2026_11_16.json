@@ -1,0 +1,1075 @@
+{
+  "_provenance": "index submissions rebatis depuis docs/phase0/depots-watchlist-brut.json du back (MCP ticker_filings, 2026-11-16), lignes par le vrai load_filings et enveloppe par le vrai build_payload (main apres #305) ; SOURCE_MUETTE et NON_SEC sont DERIVES (erreur injectee sur un symbole)",
+  "NOMINAL": {
+    "shape_version": "v1",
+    "source": "sec_edgar_submissions",
+    "as_of": "2026-11-16T22:00:00Z",
+    "window": {
+      "days": 30,
+      "since": "2026-10-17T22:00:00Z",
+      "basis": "accepted_at"
+    },
+    "freshness": {
+      "index_cache_seconds": 900,
+      "note": "La SEC publie l'index à jour en temps réel (délai typique inférieur à une seconde) ; le retard servi est celui du cache, 15 minutes au plus."
+    },
+    "families": {
+      "insider": [
+        "3",
+        "4",
+        "5",
+        "144",
+        "3/A",
+        "4/A",
+        "5/A",
+        "144/A"
+      ]
+    },
+    "limit": 200,
+    "total": 21,
+    "count": 21,
+    "truncated": false,
+    "items": [
+      {
+        "symbol": "MPWR",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-13",
+        "accepted_at": "2026-11-13T23:39:26Z",
+        "accession": "0001280452-26-000021",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000128045226000021/0001280452-26-000021-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-13",
+        "accepted_at": "2026-11-13T22:09:34Z",
+        "accession": "0001214659-26-014159",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926014159/0001214659-26-014159-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "SCHEDULE 13G/A",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-10",
+        "accepted_at": "2026-11-10T21:47:54Z",
+        "accession": "0000914208-26-000440",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000091420826000440/0000914208-26-000440-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-06",
+        "accepted_at": "2026-11-06T20:38:25Z",
+        "accession": "0001193125-26-451723",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526451723/0001193125-26-451723-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-06T01:33:10Z",
+        "accession": "0001638826-26-000114",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000114/0001638826-26-000114-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-05T23:47:28Z",
+        "accession": "0001214659-26-013798",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926013798/0001214659-26-013798-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "SCHEDULE 13G/A",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-05T18:22:28Z",
+        "accession": "0000315066-26-002809",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000031506626002809/0000315066-26-002809-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-04",
+        "accepted_at": "2026-11-04T23:28:20Z",
+        "accession": "0001958244-26-000695",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000195824426000695/0001958244-26-000695-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-04",
+        "accepted_at": "2026-11-04T16:22:51Z",
+        "accession": "0001193125-26-446564",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526446564/0001193125-26-446564-index.htm"
+      },
+      {
+        "symbol": "ARDX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:05:48Z",
+        "accession": "0001437402-26-000059",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000059/0001437402-26-000059-index.htm"
+      },
+      {
+        "symbol": "ARDX",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "7.01",
+          "9.01"
+        ],
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:03:50Z",
+        "accession": "0001437402-26-000058",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/0001437402-26-000058-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:01:46Z",
+        "accession": "0001628280-26-069440",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026069440/0001628280-26-069440-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-02",
+        "accepted_at": "2026-11-02T21:48:49Z",
+        "accession": "0001628280-26-068928",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000162828026068928/0001628280-26-068928-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "3",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-29",
+        "accepted_at": "2026-10-29T22:06:27Z",
+        "accession": "0001214659-26-013445",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926013445/0001214659-26-013445-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "5.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-29",
+        "accepted_at": "2026-10-29T20:01:11Z",
+        "accession": "0001628280-26-068202",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026068202/0001628280-26-068202-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-28",
+        "accepted_at": "2026-10-28T20:31:53Z",
+        "accession": "0001123292-26-001445",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000112329226001445/0001123292-26-001445-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-28",
+        "accepted_at": "2026-10-28T20:11:19Z",
+        "accession": "0001193125-26-436155",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526436155/0001193125-26-436155-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-27",
+        "accepted_at": "2026-10-27T20:18:34Z",
+        "accession": "0001921094-26-001120",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000192109426001120/0001921094-26-001120-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-10-27",
+        "accepted_at": "2026-10-27T20:10:39Z",
+        "accession": "0001104659-26-119157",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926119157/0001104659-26-119157-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-21",
+        "accepted_at": "2026-10-21T20:20:17Z",
+        "accession": "0001171843-26-006744",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000117184326006744/0001171843-26-006744-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-19",
+        "accepted_at": "2026-10-19T20:26:52Z",
+        "accession": "0001638826-26-000112",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000112/0001638826-26-000112-index.htm"
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "RS",
+        "status": "read",
+        "cik": "0000861884",
+        "entity_name": "RELIANCE, INC.",
+        "in_window": 4,
+        "latest_accepted_at": "2026-10-28T20:31:53Z",
+        "reason": null
+      },
+      {
+        "symbol": "MPWR",
+        "status": "read",
+        "cik": "0001280452",
+        "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+        "in_window": 8,
+        "latest_accepted_at": "2026-11-13T23:39:26Z",
+        "reason": null
+      },
+      {
+        "symbol": "KEX",
+        "status": "read",
+        "cik": "0000056047",
+        "entity_name": "KIRBY CORP",
+        "in_window": 4,
+        "latest_accepted_at": "2026-11-06T20:38:25Z",
+        "reason": null
+      },
+      {
+        "symbol": "ARDX",
+        "status": "read",
+        "cik": "0001437402",
+        "entity_name": "ARDELYX, INC.",
+        "in_window": 2,
+        "latest_accepted_at": "2026-11-03T21:05:48Z",
+        "reason": null
+      },
+      {
+        "symbol": "TTAN",
+        "status": "read",
+        "cik": "0001638826",
+        "entity_name": "ServiceTitan, Inc.",
+        "in_window": 3,
+        "latest_accepted_at": "2026-11-06T01:33:10Z",
+        "reason": null
+      },
+      {
+        "symbol": "6525.T",
+        "status": "out_of_coverage",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "couverture SEC limitée aux émetteurs US : aucun index de dépôts"
+      }
+    ],
+    "total_symbols": 6
+  },
+  "SOURCE_MUETTE": {
+    "shape_version": "v1",
+    "source": "sec_edgar_submissions",
+    "as_of": "2026-11-16T22:00:00Z",
+    "window": {
+      "days": 30,
+      "since": "2026-10-17T22:00:00Z",
+      "basis": "accepted_at"
+    },
+    "freshness": {
+      "index_cache_seconds": 900,
+      "note": "La SEC publie l'index à jour en temps réel (délai typique inférieur à une seconde) ; le retard servi est celui du cache, 15 minutes au plus."
+    },
+    "families": {
+      "insider": [
+        "3",
+        "4",
+        "5",
+        "144",
+        "3/A",
+        "4/A",
+        "5/A",
+        "144/A"
+      ]
+    },
+    "limit": 200,
+    "total": 13,
+    "count": 13,
+    "truncated": false,
+    "items": [
+      {
+        "symbol": "KEX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-06",
+        "accepted_at": "2026-11-06T20:38:25Z",
+        "accession": "0001193125-26-451723",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526451723/0001193125-26-451723-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-06T01:33:10Z",
+        "accession": "0001638826-26-000114",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000114/0001638826-26-000114-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-04",
+        "accepted_at": "2026-11-04T23:28:20Z",
+        "accession": "0001958244-26-000695",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000195824426000695/0001958244-26-000695-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-04",
+        "accepted_at": "2026-11-04T16:22:51Z",
+        "accession": "0001193125-26-446564",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526446564/0001193125-26-446564-index.htm"
+      },
+      {
+        "symbol": "ARDX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:05:48Z",
+        "accession": "0001437402-26-000059",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000059/0001437402-26-000059-index.htm"
+      },
+      {
+        "symbol": "ARDX",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "7.01",
+          "9.01"
+        ],
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:03:50Z",
+        "accession": "0001437402-26-000058",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/0001437402-26-000058-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-02",
+        "accepted_at": "2026-11-02T21:48:49Z",
+        "accession": "0001628280-26-068928",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000162828026068928/0001628280-26-068928-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-28",
+        "accepted_at": "2026-10-28T20:31:53Z",
+        "accession": "0001123292-26-001445",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000112329226001445/0001123292-26-001445-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-28",
+        "accepted_at": "2026-10-28T20:11:19Z",
+        "accession": "0001193125-26-436155",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526436155/0001193125-26-436155-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-27",
+        "accepted_at": "2026-10-27T20:18:34Z",
+        "accession": "0001921094-26-001120",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000192109426001120/0001921094-26-001120-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-10-27",
+        "accepted_at": "2026-10-27T20:10:39Z",
+        "accession": "0001104659-26-119157",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000110465926119157/0001104659-26-119157-index.htm"
+      },
+      {
+        "symbol": "RS",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-21",
+        "accepted_at": "2026-10-21T20:20:17Z",
+        "accession": "0001171843-26-006744",
+        "url": "https://www.sec.gov/Archives/edgar/data/861884/000117184326006744/0001171843-26-006744-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-19",
+        "accepted_at": "2026-10-19T20:26:52Z",
+        "accession": "0001638826-26-000112",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000112/0001638826-26-000112-index.htm"
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "RS",
+        "status": "read",
+        "cik": "0000861884",
+        "entity_name": "RELIANCE, INC.",
+        "in_window": 4,
+        "latest_accepted_at": "2026-10-28T20:31:53Z",
+        "reason": null
+      },
+      {
+        "symbol": "MPWR",
+        "status": "source_unavailable",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "index SEC muet : SourceUnavailableError"
+      },
+      {
+        "symbol": "KEX",
+        "status": "read",
+        "cik": "0000056047",
+        "entity_name": "KIRBY CORP",
+        "in_window": 4,
+        "latest_accepted_at": "2026-11-06T20:38:25Z",
+        "reason": null
+      },
+      {
+        "symbol": "ARDX",
+        "status": "read",
+        "cik": "0001437402",
+        "entity_name": "ARDELYX, INC.",
+        "in_window": 2,
+        "latest_accepted_at": "2026-11-03T21:05:48Z",
+        "reason": null
+      },
+      {
+        "symbol": "TTAN",
+        "status": "read",
+        "cik": "0001638826",
+        "entity_name": "ServiceTitan, Inc.",
+        "in_window": 3,
+        "latest_accepted_at": "2026-11-06T01:33:10Z",
+        "reason": null
+      },
+      {
+        "symbol": "6525.T",
+        "status": "out_of_coverage",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "couverture SEC limitée aux émetteurs US : aucun index de dépôts"
+      }
+    ],
+    "total_symbols": 6
+  },
+  "NON_SEC": {
+    "shape_version": "v1",
+    "source": "sec_edgar_submissions",
+    "as_of": "2026-11-16T22:00:00Z",
+    "window": {
+      "days": 30,
+      "since": "2026-10-17T22:00:00Z",
+      "basis": "accepted_at"
+    },
+    "freshness": {
+      "index_cache_seconds": 900,
+      "note": "La SEC publie l'index à jour en temps réel (délai typique inférieur à une seconde) ; le retard servi est celui du cache, 15 minutes au plus."
+    },
+    "families": {
+      "insider": [
+        "3",
+        "4",
+        "5",
+        "144",
+        "3/A",
+        "4/A",
+        "5/A",
+        "144/A"
+      ]
+    },
+    "limit": 200,
+    "total": 17,
+    "count": 17,
+    "truncated": false,
+    "items": [
+      {
+        "symbol": "MPWR",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-13",
+        "accepted_at": "2026-11-13T23:39:26Z",
+        "accession": "0001280452-26-000021",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000128045226000021/0001280452-26-000021-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-13",
+        "accepted_at": "2026-11-13T22:09:34Z",
+        "accession": "0001214659-26-014159",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926014159/0001214659-26-014159-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "SCHEDULE 13G/A",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-10",
+        "accepted_at": "2026-11-10T21:47:54Z",
+        "accession": "0000914208-26-000440",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000091420826000440/0000914208-26-000440-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-06",
+        "accepted_at": "2026-11-06T20:38:25Z",
+        "accession": "0001193125-26-451723",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526451723/0001193125-26-451723-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-06T01:33:10Z",
+        "accession": "0001638826-26-000114",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000114/0001638826-26-000114-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-05T23:47:28Z",
+        "accession": "0001214659-26-013798",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926013798/0001214659-26-013798-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "SCHEDULE 13G/A",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-05T18:22:28Z",
+        "accession": "0000315066-26-002809",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000031506626002809/0000315066-26-002809-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-04",
+        "accepted_at": "2026-11-04T23:28:20Z",
+        "accession": "0001958244-26-000695",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000195824426000695/0001958244-26-000695-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-04",
+        "accepted_at": "2026-11-04T16:22:51Z",
+        "accession": "0001193125-26-446564",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526446564/0001193125-26-446564-index.htm"
+      },
+      {
+        "symbol": "ARDX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:05:48Z",
+        "accession": "0001437402-26-000059",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000059/0001437402-26-000059-index.htm"
+      },
+      {
+        "symbol": "ARDX",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "7.01",
+          "9.01"
+        ],
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:03:50Z",
+        "accession": "0001437402-26-000058",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/0001437402-26-000058-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-03",
+        "accepted_at": "2026-11-03T21:01:46Z",
+        "accession": "0001628280-26-069440",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026069440/0001628280-26-069440-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-02",
+        "accepted_at": "2026-11-02T21:48:49Z",
+        "accession": "0001628280-26-068928",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000162828026068928/0001628280-26-068928-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "3",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-29",
+        "accepted_at": "2026-10-29T22:06:27Z",
+        "accession": "0001214659-26-013445",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926013445/0001214659-26-013445-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "5.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-29",
+        "accepted_at": "2026-10-29T20:01:11Z",
+        "accession": "0001628280-26-068202",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026068202/0001628280-26-068202-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "8-K",
+        "family": "other",
+        "items": [
+          "2.02",
+          "9.01"
+        ],
+        "filing_date": "2026-10-28",
+        "accepted_at": "2026-10-28T20:11:19Z",
+        "accession": "0001193125-26-436155",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526436155/0001193125-26-436155-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-10-19",
+        "accepted_at": "2026-10-19T20:26:52Z",
+        "accession": "0001638826-26-000112",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000112/0001638826-26-000112-index.htm"
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "RS",
+        "status": "not_in_sec_tickers",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "symbole absent de la table company_tickers de la SEC"
+      },
+      {
+        "symbol": "MPWR",
+        "status": "read",
+        "cik": "0001280452",
+        "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+        "in_window": 8,
+        "latest_accepted_at": "2026-11-13T23:39:26Z",
+        "reason": null
+      },
+      {
+        "symbol": "KEX",
+        "status": "read",
+        "cik": "0000056047",
+        "entity_name": "KIRBY CORP",
+        "in_window": 4,
+        "latest_accepted_at": "2026-11-06T20:38:25Z",
+        "reason": null
+      },
+      {
+        "symbol": "ARDX",
+        "status": "read",
+        "cik": "0001437402",
+        "entity_name": "ARDELYX, INC.",
+        "in_window": 2,
+        "latest_accepted_at": "2026-11-03T21:05:48Z",
+        "reason": null
+      },
+      {
+        "symbol": "TTAN",
+        "status": "read",
+        "cik": "0001638826",
+        "entity_name": "ServiceTitan, Inc.",
+        "in_window": 3,
+        "latest_accepted_at": "2026-11-06T01:33:10Z",
+        "reason": null
+      },
+      {
+        "symbol": "6525.T",
+        "status": "out_of_coverage",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "couverture SEC limitée aux émetteurs US : aucun index de dépôts"
+      }
+    ],
+    "total_symbols": 6
+  },
+  "COUPE": {
+    "shape_version": "v1",
+    "source": "sec_edgar_submissions",
+    "as_of": "2026-11-16T22:00:00Z",
+    "window": {
+      "days": 30,
+      "since": "2026-10-17T22:00:00Z",
+      "basis": "accepted_at"
+    },
+    "freshness": {
+      "index_cache_seconds": 900,
+      "note": "La SEC publie l'index à jour en temps réel (délai typique inférieur à une seconde) ; le retard servi est celui du cache, 15 minutes au plus."
+    },
+    "families": {
+      "insider": [
+        "3",
+        "4",
+        "5",
+        "144",
+        "3/A",
+        "4/A",
+        "5/A",
+        "144/A"
+      ]
+    },
+    "limit": 5,
+    "total": 21,
+    "count": 5,
+    "truncated": true,
+    "items": [
+      {
+        "symbol": "MPWR",
+        "form": "144",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-13",
+        "accepted_at": "2026-11-13T23:39:26Z",
+        "accession": "0001280452-26-000021",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000128045226000021/0001280452-26-000021-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-13",
+        "accepted_at": "2026-11-13T22:09:34Z",
+        "accession": "0001214659-26-014159",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000121465926014159/0001214659-26-014159-index.htm"
+      },
+      {
+        "symbol": "MPWR",
+        "form": "SCHEDULE 13G/A",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-10",
+        "accepted_at": "2026-11-10T21:47:54Z",
+        "accession": "0000914208-26-000440",
+        "url": "https://www.sec.gov/Archives/edgar/data/1280452/000091420826000440/0000914208-26-000440-index.htm"
+      },
+      {
+        "symbol": "KEX",
+        "form": "10-Q",
+        "family": "other",
+        "items": null,
+        "filing_date": "2026-11-06",
+        "accepted_at": "2026-11-06T20:38:25Z",
+        "accession": "0001193125-26-451723",
+        "url": "https://www.sec.gov/Archives/edgar/data/56047/000119312526451723/0001193125-26-451723-index.htm"
+      },
+      {
+        "symbol": "TTAN",
+        "form": "4",
+        "family": "insider",
+        "items": null,
+        "filing_date": "2026-11-05",
+        "accepted_at": "2026-11-06T01:33:10Z",
+        "accession": "0001638826-26-000114",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000114/0001638826-26-000114-index.htm"
+      }
+    ],
+    "symbols": [
+      {
+        "symbol": "RS",
+        "status": "read",
+        "cik": "0000861884",
+        "entity_name": "RELIANCE, INC.",
+        "in_window": 4,
+        "latest_accepted_at": "2026-10-28T20:31:53Z",
+        "reason": null
+      },
+      {
+        "symbol": "MPWR",
+        "status": "read",
+        "cik": "0001280452",
+        "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+        "in_window": 8,
+        "latest_accepted_at": "2026-11-13T23:39:26Z",
+        "reason": null
+      },
+      {
+        "symbol": "KEX",
+        "status": "read",
+        "cik": "0000056047",
+        "entity_name": "KIRBY CORP",
+        "in_window": 4,
+        "latest_accepted_at": "2026-11-06T20:38:25Z",
+        "reason": null
+      },
+      {
+        "symbol": "ARDX",
+        "status": "read",
+        "cik": "0001437402",
+        "entity_name": "ARDELYX, INC.",
+        "in_window": 2,
+        "latest_accepted_at": "2026-11-03T21:05:48Z",
+        "reason": null
+      },
+      {
+        "symbol": "TTAN",
+        "status": "read",
+        "cik": "0001638826",
+        "entity_name": "ServiceTitan, Inc.",
+        "in_window": 3,
+        "latest_accepted_at": "2026-11-06T01:33:10Z",
+        "reason": null
+      },
+      {
+        "symbol": "6525.T",
+        "status": "out_of_coverage",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "couverture SEC limitée aux émetteurs US : aucun index de dépôts"
+      }
+    ],
+    "total_symbols": 6
+  },
+  "FENETRE_VIDE": {
+    "shape_version": "v1",
+    "source": "sec_edgar_submissions",
+    "as_of": "2026-11-16T22:00:00Z",
+    "window": {
+      "days": 1,
+      "since": "2026-11-15T22:00:00Z",
+      "basis": "accepted_at"
+    },
+    "freshness": {
+      "index_cache_seconds": 900,
+      "note": "La SEC publie l'index à jour en temps réel (délai typique inférieur à une seconde) ; le retard servi est celui du cache, 15 minutes au plus."
+    },
+    "families": {
+      "insider": [
+        "3",
+        "4",
+        "5",
+        "144",
+        "3/A",
+        "4/A",
+        "5/A",
+        "144/A"
+      ]
+    },
+    "limit": 200,
+    "total": 0,
+    "count": 0,
+    "truncated": false,
+    "items": [],
+    "symbols": [
+      {
+        "symbol": "RS",
+        "status": "read",
+        "cik": "0000861884",
+        "entity_name": "RELIANCE, INC.",
+        "in_window": 0,
+        "latest_accepted_at": "2026-10-28T20:31:53Z",
+        "reason": null
+      },
+      {
+        "symbol": "MPWR",
+        "status": "read",
+        "cik": "0001280452",
+        "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+        "in_window": 0,
+        "latest_accepted_at": "2026-11-13T23:39:26Z",
+        "reason": null
+      },
+      {
+        "symbol": "KEX",
+        "status": "read",
+        "cik": "0000056047",
+        "entity_name": "KIRBY CORP",
+        "in_window": 0,
+        "latest_accepted_at": "2026-11-06T20:38:25Z",
+        "reason": null
+      },
+      {
+        "symbol": "ARDX",
+        "status": "read",
+        "cik": "0001437402",
+        "entity_name": "ARDELYX, INC.",
+        "in_window": 0,
+        "latest_accepted_at": "2026-11-03T21:05:48Z",
+        "reason": null
+      },
+      {
+        "symbol": "TTAN",
+        "status": "read",
+        "cik": "0001638826",
+        "entity_name": "ServiceTitan, Inc.",
+        "in_window": 0,
+        "latest_accepted_at": "2026-11-06T01:33:10Z",
+        "reason": null
+      },
+      {
+        "symbol": "6525.T",
+        "status": "out_of_coverage",
+        "cik": null,
+        "entity_name": null,
+        "in_window": null,
+        "latest_accepted_at": null,
+        "reason": "couverture SEC limitée aux émetteurs US : aucun index de dépôts"
+      }
+    ],
+    "total_symbols": 6
+  },
+  "VIDE": {
+    "shape_version": "v1",
+    "source": "sec_edgar_submissions",
+    "as_of": "2026-11-16T22:00:00Z",
+    "window": {
+      "days": 30,
+      "since": "2026-10-17T22:00:00Z",
+      "basis": "accepted_at"
+    },
+    "freshness": {
+      "index_cache_seconds": 900,
+      "note": "La SEC publie l'index à jour en temps réel (délai typique inférieur à une seconde) ; le retard servi est celui du cache, 15 minutes au plus."
+    },
+    "families": {
+      "insider": [
+        "3",
+        "4",
+        "5",
+        "144",
+        "3/A",
+        "4/A",
+        "5/A",
+        "144/A"
+      ]
+    },
+    "limit": 200,
+    "total": 0,
+    "count": 0,
+    "truncated": false,
+    "items": [],
+    "symbols": [],
+    "total_symbols": 0
+  }
+}
