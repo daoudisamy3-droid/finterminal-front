@@ -278,6 +278,17 @@ export async function fetchMarketsVolatility() {
   return data;
 }
 
+// Hausses, baisses, plus actifs, plus shortés (back #114, R56-2).
+//
+// Aucune interception : sur les quatre écrans acceptés, la route rend toujours
+// 200. Yahoo muet ou service absent → `source: "none"`, `data: null` et
+// `unavailable_reason`. Seul un écran hors liste rend 422, et le front n'en
+// envoie aucun.
+export async function fetchMarketsMovers(screen, limit = 25) {
+  const { data } = await apiClient.get('/api/v1/markets/movers', { params: { screen, limit } });
+  return data;
+}
+
 export async function fetchMacroEu() {
   const { data } = await apiClient.get('/api/v1/macro/eu/dashboard');
   return data;
