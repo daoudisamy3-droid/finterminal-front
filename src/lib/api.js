@@ -289,6 +289,17 @@ export async function fetchMarketsMovers(screen, limit = 25) {
   return data;
 }
 
+// Splits et regroupements à venir, toutes places (back #369, R57-2).
+//
+// Aucune interception : la route rend toujours 200 sur 7 à 31 jours. Yahoo muet,
+// forme changée ou client absent → `source: "none"`, `data: null` et
+// `unavailable_reason`. Seul `days` hors bornes rend 422, et le front n'en envoie
+// aucun.
+export async function fetchMarketsSplitsCalendar(days = 31) {
+  const { data } = await apiClient.get('/api/v1/markets/splits-calendar', { params: { days } });
+  return data;
+}
+
 export async function fetchMacroEu() {
   const { data } = await apiClient.get('/api/v1/macro/eu/dashboard');
   return data;

@@ -16,7 +16,7 @@ const TABS = [
   { key: 'valuation', label: 'Valorisation' },
   { key: 'forex', label: 'Devises' },
   { key: 'commodities', label: 'Matières premières' },
-  { key: 'ipo', label: 'IPO' },
+  { key: 'ipo', label: 'IPO & splits' },
   { key: 'volatility', label: 'Volatilité' },
   { key: 'movers', label: 'Mouvements du jour' },
 ];
