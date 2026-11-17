@@ -14,6 +14,9 @@ import OwnershipBlocksTable from '../../components/smart-money/OwnershipBlocksTa
 import PlannedSalesTable from '../../components/smart-money/PlannedSalesTable';
 import ShortInterestCard from '../../components/smart-money/ShortInterestCard';
 import ShortInterestChart from '../../components/smart-money/ShortInterestChart';
+import OffExchangeVolumeCard from '../../components/smart-money/OffExchangeVolumeCard';
+import LazySection from '../../components/macro/LazySection';
+import { useTickerOffExchange } from '../../hooks/useTickerOffExchange';
 
 function InsidersPane({ result, currency }) {
   const { isLoading, isError, data } = result;
@@ -121,6 +124,13 @@ export default function SmartMoneyTab() {
           non une table documentaire. */}
       <ShortInterestPane result={shortInterestResult} />
 
+      {/* Rangée pleine largeur, juste après les positions courtes : même
+          source (FINRA), même nature de donnée datée et publiée avec retard.
+          Montée au défilement : la route lit FINRA puis Yahoo à froid (R41-2). */}
+      <LazySection id="smart-money-off-exchange">
+        {(visible) => <OffExchangeSection symbol={upperSymbol} visible={visible} />}
+      </LazySection>
+
       {/* Rangée pleine largeur : deux tables larges qui ne tiendraient pas
           dans une colonne de la grille. */}
       <OwnershipPane result={ownershipResult} currency={currency} />
@@ -128,6 +138,12 @@ export default function SmartMoneyTab() {
   );
 }
 
+
+function OffExchangeSection({ symbol, visible }) {
+  const result = useTickerOffExchange(symbol, visible);
+  if (!visible) return <LoadingSkeleton className="h-64" />;
+  return <OffExchangeVolumeCard result={result} />;
+}
 
 function ShortInterestPane({ result }) {
   const { isLoading, isError, data } = result;

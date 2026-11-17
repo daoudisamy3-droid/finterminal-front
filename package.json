@@ -55,6 +55,7 @@
     "check:technicals": "node scripts/check-technicals.mjs",
     "check:listing": "node scripts/check-listing.mjs",
     "check:also-viewed": "node scripts/check-also-viewed.mjs",
+    "check:off-exchange": "node scripts/check-off-exchange.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

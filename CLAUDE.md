@@ -356,6 +356,14 @@ Backed by `/short-interest` (back PR #28): FINRA Rule 4560 positions, published 
 
 **A tooltip on a gap is impossible, not forgotten.** Recharts drops null-valued points from the tooltip payload, so a hole never opens one. A branch was written for it, measured as unreachable, and removed: code that claims to handle a case it never sees is worse than its absence. The hole reads from the broken curve, and the header gives the count.
 
+### Volumes échangés hors bourse (Smart Money, R41-2)
+
+Rangée pleine largeur juste après les positions courtes, montée au défilement (`LazySection id="smart-money-off-exchange"`), sur `GET /ticker/{s}/off-exchange` (back `#352`, enveloppe `{source, data}`, sans paramètre : 18 semaines, totaux seuls). Logique pure dans `utils/offExchange.js`, libellés dans `components/smart-money/offExchangeLabels.js`, rendu dans `OffExchangeVolumeCard.jsx`, hook `useTickerOffExchange.js` (24 h, le cache du back), `npm run check:off-exchange` (68 vérifications). Fixture : `off_exchange_2026_11_17.json`, sortie de la **vraie route** avec l'application montée dans le processus, le vrai `FinraService` (anonyme) et le vrai `YFinanceService` (EOG, RIO, TMDX, CRWD, un symbole inconnu de FINRA, AIXA.DE) ; FINRA muet SIMULÉ en retirant le service — `gen_off_exchange_2026_11_17.py`. `off_exchange_prod_2026_11_17.json` : extrait du corps d'EOG en production lu au MCP (identique à la vraie route, épinglé). Règles :
+- **Le palier se lit AVANT le tableau** : Tier 1 publié 17 j après le vendredi, Tier 2 31 j (RIO, TMDX : dernière semaine au 12/10 quand EOG est au 26/10, publiées le même jour). L'âge est un calendrier, jamais une panne ; un palier sans délai mesuré le dit.
+- **Les deux totaux et la part sont SERVIS** : rien n'est additionné, divisé ni trié ; une part absente porte sa raison (cinq phrases, code inconnu tel quel), jamais « 0,00 % ». Avant un fractionnement (CRWD, 02/07) les volumes restent, la part tombe nommée. Une semaine révisée par FINRA est marquée.
+- **Trois états à part** : refus hors US (404 `out_of_coverage`, phrase du serveur, avant l'erreur), FINRA muet (`source: "none"`), aucune ligne publiée (`status: "no_rows"`, jamais un volume nul).
+- **Ni achat ni vente** : la phrase servie `not_served` est rendue telle quelle ; aucun mot du sens des échanges ni de jugement dans les trois fichiers (le check les cherche, avec l'exception servie « ni achat ni vente » épinglée). Pas de détail par plateforme (`detail=true`) dans ce lot.
+
 ### Governance tab (`/ticker/:symbol/governance`)
 
 First tab built entirely from scratch. Sits between Smart Money and Analystes — it continues the « who owns, who gets paid » thread. Backed by `/governance` (back PR #26): the latest annual proxy (DEF 14A), served as filed, no restatement and no verdict.
