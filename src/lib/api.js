@@ -332,6 +332,14 @@ export async function fetchMacroGdpnow() {
   return data;
 }
 
+// Positions nettes des primary dealers (NY Fed, back #365) : 19 lignes en
+// millions de dollars, chacune son `status`. Répond toujours 200 (`source:
+// none` et sa raison quand rien n'a répondu) — rien à intercepter ici.
+export async function fetchMacroPrimaryDealers() {
+  const { data } = await apiClient.get('/api/v1/macro/primary-dealers/positions');
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.
