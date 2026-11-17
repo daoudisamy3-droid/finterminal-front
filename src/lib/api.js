@@ -753,6 +753,10 @@ export const TICKER_FAMILIES = {
   // Back #345 (R37-1). « Consultés aussi par les lecteurs de Yahoo » — PAS des
   // pairs. Lu par `fetchTickerAlsoViewed`, qui traduit son 404 propre.
   ALSO_VIEWED: 'also-viewed',
+  // Back #352 (R41-1). Volumes hors bourse publiés par FINRA. Toujours 200 sur
+  // un ticker US (`status: "no_rows"` ou `source: "none"` nommés) ; hors US
+  // 404 `out_of_coverage`, intercepté par `fetchTickerData`.
+  OFF_EXCHANGE: 'off-exchange',
 };
 
 // `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne

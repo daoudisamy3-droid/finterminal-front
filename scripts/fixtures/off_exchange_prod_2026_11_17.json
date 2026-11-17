@@ -1,0 +1,14 @@
+{
+ "_provenance": "extrait du corps servi par la PRODUCTION, lu au MCP ticker_off_exchange_volume(\"EOG\") le 2026-11-17 vers 15:00 UTC (http_status 200) : enveloppe, palier, derniere semaine et derniere ligne de la serie recopies champ pour champ ; 18 semaines servies",
+ "EOG": {
+  "http_status": 200,
+  "source": "finra",
+  "status": "ok",
+  "tier": {"code": "T1", "description": "NMS Tier 1", "measured_publication_lag_days": 17},
+  "latest": {"week_start": "2026-10-26", "published_on": "2026-11-16", "age_days": 1},
+  "weeks_served": 18,
+  "first_week": "2026-06-29",
+  "last_row": {"week_start": "2026-10-26", "ats": {"shares": 2801290, "trades": 75584, "notional_usd": 455547645.231047, "published_on": "2026-11-16", "updated_on": "2026-11-16"}, "otc": {"shares": 1885720.289921, "trades": 31380, "notional_usd": 307379207.62515, "published_on": "2026-11-16", "updated_on": "2026-11-16"}, "consolidated_volume": 11234300, "share_of_consolidated": {"ats": 0.2494, "otc": 0.1679}, "share_unavailable_reason": null},
+  "revised_row": {"week_start": "2026-09-07", "otc_published_on": "2026-09-28", "otc_updated_on": "2026-10-22"}
+ }
+}

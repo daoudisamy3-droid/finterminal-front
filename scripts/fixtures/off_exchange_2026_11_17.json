@@ -1,0 +1,1868 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/off-exchange du back (main apres #352), application montee dans le processus, vrai FinraService (anonyme) et vrai YFinanceService, reseau reel, lu le 2026-11-17 ; EOG_FINRA_MUET : service FINRA retire de l'application (SIMULE) ; voir gen_off_exchange_2026_11_17.py",
+ "EOG": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "volume échangé hors bourse, déclaré à FINRA",
+    "not_served": "ni achat ni vente : FINRA ne publie pas le sens des échanges, ni l'identité des donneurs d'ordre",
+    "status": "ok",
+    "tier": {
+     "code": "T1",
+     "description": "NMS Tier 1",
+     "measured_publication_lag_days": 17
+    },
+    "latest": {
+     "week_start": "2026-10-26",
+     "published_on": "2026-11-16",
+     "age_days": 1
+    },
+    "series": [
+     {
+      "week_start": "2026-06-29",
+      "ats": {
+       "shares": 2897716,
+       "trades": 74256,
+       "notional_usd": 378996599.63872,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "otc": {
+       "shares": 2323147.927203,
+       "trades": 32217,
+       "notional_usd": 303079564.926543,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "consolidated_volume": 13160900.0,
+      "share_of_consolidated": {
+       "ats": 0.2202,
+       "otc": 0.1765
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-06",
+      "ats": {
+       "shares": 2907691,
+       "trades": 73888,
+       "notional_usd": 389801540.110568,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "otc": {
+       "shares": 3629946.524704,
+       "trades": 31681,
+       "notional_usd": 488644475.116695,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "consolidated_volume": 14645500.0,
+      "share_of_consolidated": {
+       "ats": 0.1985,
+       "otc": 0.2479
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-13",
+      "ats": {
+       "shares": 3297792,
+       "trades": 76609,
+       "notional_usd": 456933915.324435,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "otc": {
+       "shares": 2953455.055335,
+       "trades": 29337,
+       "notional_usd": 409862634.565422,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "consolidated_volume": 16657300.0,
+      "share_of_consolidated": {
+       "ats": 0.198,
+       "otc": 0.1773
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-20",
+      "ats": {
+       "shares": 3072805,
+       "trades": 82650,
+       "notional_usd": 442036321.237603,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "otc": {
+       "shares": 2923155.053168,
+       "trades": 30511,
+       "notional_usd": 420301444.089074,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "consolidated_volume": 14025700.0,
+      "share_of_consolidated": {
+       "ats": 0.2191,
+       "otc": 0.2084
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-27",
+      "ats": {
+       "shares": 3093079,
+       "trades": 88058,
+       "notional_usd": 443148800.936367,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "otc": {
+       "shares": 2294307.318992,
+       "trades": 34504,
+       "notional_usd": 330903496.061772,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "consolidated_volume": 12916900.0,
+      "share_of_consolidated": {
+       "ats": 0.2395,
+       "otc": 0.1776
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-03",
+      "ats": {
+       "shares": 5417084,
+       "trades": 123293,
+       "notional_usd": 748194735.07246,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "otc": {
+       "shares": 2608056.799631,
+       "trades": 39093,
+       "notional_usd": 363908370.426683,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "consolidated_volume": 18900400.0,
+      "share_of_consolidated": {
+       "ats": 0.2866,
+       "otc": 0.138
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-10",
+      "ats": {
+       "shares": 2937463,
+       "trades": 80027,
+       "notional_usd": 417239809.27529,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "otc": {
+       "shares": 2094033.745383,
+       "trades": 28309,
+       "notional_usd": 297772766.887459,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "consolidated_volume": 13443200.0,
+      "share_of_consolidated": {
+       "ats": 0.2185,
+       "otc": 0.1558
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-17",
+      "ats": {
+       "shares": 2455026,
+       "trades": 70191,
+       "notional_usd": 367549392.006028,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "otc": {
+       "shares": 2104970.723884,
+       "trades": 34584,
+       "notional_usd": 315840884.846698,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "consolidated_volume": 12215100.0,
+      "share_of_consolidated": {
+       "ats": 0.201,
+       "otc": 0.1723
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-24",
+      "ats": {
+       "shares": 3936857,
+       "trades": 82429,
+       "notional_usd": 573957880.988245,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "otc": {
+       "shares": 1689454.357957,
+       "trades": 33985,
+       "notional_usd": 247359610.940523,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "consolidated_volume": 13239800.0,
+      "share_of_consolidated": {
+       "ats": 0.2974,
+       "otc": 0.1276
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-31",
+      "ats": {
+       "shares": 4013848,
+       "trades": 86241,
+       "notional_usd": 589700478.608238,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "otc": {
+       "shares": 2435094.53786,
+       "trades": 32714,
+       "notional_usd": 357445747.511812,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "consolidated_volume": 16168100.0,
+      "share_of_consolidated": {
+       "ats": 0.2483,
+       "otc": 0.1506
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-07",
+      "ats": {
+       "shares": 2363520,
+       "trades": 66152,
+       "notional_usd": 346929104.701075,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "otc": {
+       "shares": 3058904.201321,
+       "trades": 25916,
+       "notional_usd": 450098800.156005,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-10-22"
+      },
+      "consolidated_volume": 11993500.0,
+      "share_of_consolidated": {
+       "ats": 0.1971,
+       "otc": 0.255
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-14",
+      "ats": {
+       "shares": 4203493,
+       "trades": 101098,
+       "notional_usd": 622417530.719986,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "otc": {
+       "shares": 4589065.322477,
+       "trades": 39878,
+       "notional_usd": 671433729.024396,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "consolidated_volume": 22765300.0,
+      "share_of_consolidated": {
+       "ats": 0.1846,
+       "otc": 0.2016
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-21",
+      "ats": {
+       "shares": 3387056,
+       "trades": 88654,
+       "notional_usd": 479188762.61321,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "otc": {
+       "shares": 2306247.899291,
+       "trades": 32461,
+       "notional_usd": 325364490.550249,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "consolidated_volume": 14013400.0,
+      "share_of_consolidated": {
+       "ats": 0.2417,
+       "otc": 0.1646
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-28",
+      "ats": {
+       "shares": 3824196,
+       "trades": 87838,
+       "notional_usd": 536100891.024189,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "otc": {
+       "shares": 2574611.132808,
+       "trades": 33155,
+       "notional_usd": 361159612.471635,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "consolidated_volume": 15404400.0,
+      "share_of_consolidated": {
+       "ats": 0.2483,
+       "otc": 0.1671
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-05",
+      "ats": {
+       "shares": 3078232,
+       "trades": 83225,
+       "notional_usd": 450051974.868177,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "otc": {
+       "shares": 2196289.51325,
+       "trades": 30957,
+       "notional_usd": 319367996.428695,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "consolidated_volume": 12700500.0,
+      "share_of_consolidated": {
+       "ats": 0.2424,
+       "otc": 0.1729
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-12",
+      "ats": {
+       "shares": 4108258,
+       "trades": 95960,
+       "notional_usd": 630853075.907559,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "otc": {
+       "shares": 2028746.460625,
+       "trades": 37719,
+       "notional_usd": 312053578.566901,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "consolidated_volume": 15935400.0,
+      "share_of_consolidated": {
+       "ats": 0.2578,
+       "otc": 0.1273
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-19",
+      "ats": {
+       "shares": 3237813,
+       "trades": 83357,
+       "notional_usd": 514201378.073245,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "otc": {
+       "shares": 1819725.238518,
+       "trades": 36265,
+       "notional_usd": 290701416.599083,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "consolidated_volume": 11960600.0,
+      "share_of_consolidated": {
+       "ats": 0.2707,
+       "otc": 0.1521
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-26",
+      "ats": {
+       "shares": 2801290,
+       "trades": 75584,
+       "notional_usd": 455547645.231047,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "otc": {
+       "shares": 1885720.289921,
+       "trades": 31380,
+       "notional_usd": 307379207.62515,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "consolidated_volume": 11234300.0,
+      "share_of_consolidated": {
+       "ats": 0.2494,
+       "otc": 0.1679
+      },
+      "share_unavailable_reason": null
+     }
+    ],
+    "participants": null,
+    "coverage": {
+     "weeks_requested": 18,
+     "weeks_served": 18,
+     "window": {
+      "from": "2026-06-02",
+      "to": "2026-11-17"
+     },
+     "splits_in_window": []
+    },
+    "sources": {
+     "volumes": "FINRA otcMarket/weeklySummary (ATS_W_SMBL, OTC_W_SMBL)",
+     "consolidated_volume": "yfinance, bougie hebdomadaire du lundi (ajustée des fractionnements)"
+    }
+   },
+   "symbol": "EOG",
+   "family": "off_exchange"
+  }
+ },
+ "RIO": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "volume échangé hors bourse, déclaré à FINRA",
+    "not_served": "ni achat ni vente : FINRA ne publie pas le sens des échanges, ni l'identité des donneurs d'ordre",
+    "status": "ok",
+    "tier": {
+     "code": "T2",
+     "description": "NMS Tier 2",
+     "measured_publication_lag_days": 31
+    },
+    "latest": {
+     "week_start": "2026-10-12",
+     "published_on": "2026-11-16",
+     "age_days": 1
+    },
+    "series": [
+     {
+      "week_start": "2026-06-15",
+      "ats": {
+       "shares": 2399805,
+       "trades": 49246,
+       "notional_usd": 249966066.205736,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "otc": {
+       "shares": 1411455.957571,
+       "trades": 20518,
+       "notional_usd": 146113884.253221,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "consolidated_volume": 11054800.0,
+      "share_of_consolidated": {
+       "ats": 0.2171,
+       "otc": 0.1277
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-06-22",
+      "ats": {
+       "shares": 2847938,
+       "trades": 54608,
+       "notional_usd": 272373033.344266,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "otc": {
+       "shares": 2256577.34029,
+       "trades": 28671,
+       "notional_usd": 216087435.525426,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "consolidated_volume": 13945900.0,
+      "share_of_consolidated": {
+       "ats": 0.2042,
+       "otc": 0.1618
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-06-29",
+      "ats": {
+       "shares": 1789854,
+       "trades": 41890,
+       "notional_usd": 168623608.352133,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "otc": {
+       "shares": 1356824.491663,
+       "trades": 20133,
+       "notional_usd": 127872949.073375,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "consolidated_volume": 9685200.0,
+      "share_of_consolidated": {
+       "ats": 0.1848,
+       "otc": 0.1401
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-06",
+      "ats": {
+       "shares": 3122226,
+       "trades": 65005,
+       "notional_usd": 281404009.218467,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "otc": {
+       "shares": 2589257.601682,
+       "trades": 27862,
+       "notional_usd": 234760796.296755,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "consolidated_volume": 15445200.0,
+      "share_of_consolidated": {
+       "ats": 0.2021,
+       "otc": 0.1676
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-13",
+      "ats": {
+       "shares": 3530994,
+       "trades": 64304,
+       "notional_usd": 322684366.343309,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "otc": {
+       "shares": 1982624.190497,
+       "trades": 24997,
+       "notional_usd": 181118629.004968,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "consolidated_volume": 15691300.0,
+      "share_of_consolidated": {
+       "ats": 0.225,
+       "otc": 0.1264
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-20",
+      "ats": {
+       "shares": 2436031,
+       "trades": 55439,
+       "notional_usd": 221552712.338546,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "otc": {
+       "shares": 2363338.560323,
+       "trades": 20947,
+       "notional_usd": 214453285.488649,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "consolidated_volume": 13454800.0,
+      "share_of_consolidated": {
+       "ats": 0.1811,
+       "otc": 0.1757
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-27",
+      "ats": {
+       "shares": 3847799,
+       "trades": 68487,
+       "notional_usd": 362346467.727014,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "otc": {
+       "shares": 1985479.318729,
+       "trades": 22650,
+       "notional_usd": 185968325.199108,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "consolidated_volume": 15371700.0,
+      "share_of_consolidated": {
+       "ats": 0.2503,
+       "otc": 0.1292
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-03",
+      "ats": {
+       "shares": 2636752,
+       "trades": 53441,
+       "notional_usd": 262953596.515263,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "otc": {
+       "shares": 1349874.084711,
+       "trades": 23311,
+       "notional_usd": 134546412.307419,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "consolidated_volume": 11416300.0,
+      "share_of_consolidated": {
+       "ats": 0.231,
+       "otc": 0.1182
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-10",
+      "ats": {
+       "shares": 2726279,
+       "trades": 51018,
+       "notional_usd": 271774017.463454,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "otc": {
+       "shares": 1524063.707489,
+       "trades": 23014,
+       "notional_usd": 151720219.817071,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-17"
+      },
+      "consolidated_volume": 10261400.0,
+      "share_of_consolidated": {
+       "ats": 0.2657,
+       "otc": 0.1485
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-17",
+      "ats": {
+       "shares": 3058214,
+       "trades": 60032,
+       "notional_usd": 307307288.91295,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "otc": {
+       "shares": 3669955.098435,
+       "trades": 25180,
+       "notional_usd": 369029217.881179,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "consolidated_volume": 14118300.0,
+      "share_of_consolidated": {
+       "ats": 0.2166,
+       "otc": 0.2599
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-24",
+      "ats": {
+       "shares": 1883273,
+       "trades": 40891,
+       "notional_usd": 197545859.723928,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "otc": {
+       "shares": 2678817.219561,
+       "trades": 22528,
+       "notional_usd": 280585439.919158,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "consolidated_volume": 10243700.0,
+      "share_of_consolidated": {
+       "ats": 0.1838,
+       "otc": 0.2615
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-31",
+      "ats": {
+       "shares": 1956176,
+       "trades": 40447,
+       "notional_usd": 200933650.884417,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "otc": {
+       "shares": 2087241.363466,
+       "trades": 18205,
+       "notional_usd": 214278847.45508,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "consolidated_volume": 8645000.0,
+      "share_of_consolidated": {
+       "ats": 0.2263,
+       "otc": 0.2414
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-07",
+      "ats": {
+       "shares": 1378122,
+       "trades": 34467,
+       "notional_usd": 140114537.798152,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "otc": {
+       "shares": 1428984.191961,
+       "trades": 17590,
+       "notional_usd": 144439650.228879,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-22"
+      },
+      "consolidated_volume": 6812500.0,
+      "share_of_consolidated": {
+       "ats": 0.2023,
+       "otc": 0.2098
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-14",
+      "ats": {
+       "shares": 1508408,
+       "trades": 37746,
+       "notional_usd": 146526109.611783,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "otc": {
+       "shares": 1802745.859522,
+       "trades": 22032,
+       "notional_usd": 175181823.146912,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "consolidated_volume": 8379700.0,
+      "share_of_consolidated": {
+       "ats": 0.18,
+       "otc": 0.2151
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-21",
+      "ats": {
+       "shares": 1745847,
+       "trades": 39946,
+       "notional_usd": 166628698.305605,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "otc": {
+       "shares": 2026150.80872,
+       "trades": 22643,
+       "notional_usd": 192943477.719207,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "consolidated_volume": 8901900.0,
+      "share_of_consolidated": {
+       "ats": 0.1961,
+       "otc": 0.2276
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-28",
+      "ats": {
+       "shares": 2096665,
+       "trades": 52589,
+       "notional_usd": 196763391.407417,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "otc": {
+       "shares": 2505493.900249,
+       "trades": 21669,
+       "notional_usd": 235506372.207153,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "consolidated_volume": 10323400.0,
+      "share_of_consolidated": {
+       "ats": 0.2031,
+       "otc": 0.2427
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-05",
+      "ats": {
+       "shares": 2162427,
+       "trades": 51013,
+       "notional_usd": 203932759.497657,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "otc": {
+       "shares": 1858276.11108,
+       "trades": 22198,
+       "notional_usd": 175395065.758821,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "consolidated_volume": 9736200.0,
+      "share_of_consolidated": {
+       "ats": 0.2221,
+       "otc": 0.1909
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-12",
+      "ats": {
+       "shares": 2240763,
+       "trades": 57248,
+       "notional_usd": 204989431.915071,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "otc": {
+       "shares": 2171184.475395,
+       "trades": 23251,
+       "notional_usd": 197951391.420928,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "consolidated_volume": 10927500.0,
+      "share_of_consolidated": {
+       "ats": 0.2051,
+       "otc": 0.1987
+      },
+      "share_unavailable_reason": null
+     }
+    ],
+    "participants": null,
+    "coverage": {
+     "weeks_requested": 18,
+     "weeks_served": 18,
+     "window": {
+      "from": "2026-06-02",
+      "to": "2026-11-17"
+     },
+     "splits_in_window": []
+    },
+    "sources": {
+     "volumes": "FINRA otcMarket/weeklySummary (ATS_W_SMBL, OTC_W_SMBL)",
+     "consolidated_volume": "yfinance, bougie hebdomadaire du lundi (ajustée des fractionnements)"
+    }
+   },
+   "symbol": "RIO",
+   "family": "off_exchange"
+  }
+ },
+ "TMDX": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "volume échangé hors bourse, déclaré à FINRA",
+    "not_served": "ni achat ni vente : FINRA ne publie pas le sens des échanges, ni l'identité des donneurs d'ordre",
+    "status": "ok",
+    "tier": {
+     "code": "T2",
+     "description": "NMS Tier 2",
+     "measured_publication_lag_days": 31
+    },
+    "latest": {
+     "week_start": "2026-10-12",
+     "published_on": "2026-11-16",
+     "age_days": 1
+    },
+    "series": [
+     {
+      "week_start": "2026-06-15",
+      "ats": {
+       "shares": 1014421,
+       "trades": 25553,
+       "notional_usd": 77845539.612961,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "otc": {
+       "shares": 917576.423154,
+       "trades": 13553,
+       "notional_usd": 70108041.725599,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "consolidated_volume": 4260900.0,
+      "share_of_consolidated": {
+       "ats": 0.2381,
+       "otc": 0.2153
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-06-22",
+      "ats": {
+       "shares": 1911462,
+       "trades": 39568,
+       "notional_usd": 140082690.789906,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "otc": {
+       "shares": 1294456.192822,
+       "trades": 21573,
+       "notional_usd": 93604501.818813,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "consolidated_volume": 7243700.0,
+      "share_of_consolidated": {
+       "ats": 0.2639,
+       "otc": 0.1787
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-06-29",
+      "ats": {
+       "shares": 1120746,
+       "trades": 29739,
+       "notional_usd": 76139888.281956,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "otc": {
+       "shares": 927587.822405,
+       "trades": 17742,
+       "notional_usd": 62953817.874911,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "consolidated_volume": 4560600.0,
+      "share_of_consolidated": {
+       "ats": 0.2457,
+       "otc": 0.2034
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-06",
+      "ats": {
+       "shares": 965007,
+       "trades": 34236,
+       "notional_usd": 68637181.970537,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "otc": {
+       "shares": 898260.558011,
+       "trades": 13809,
+       "notional_usd": 63852588.833818,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "consolidated_volume": 3656500.0,
+      "share_of_consolidated": {
+       "ats": 0.2639,
+       "otc": 0.2457
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-13",
+      "ats": {
+       "shares": 996146,
+       "trades": 31524,
+       "notional_usd": 75022844.606346,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "otc": {
+       "shares": 633890.372092,
+       "trades": 14855,
+       "notional_usd": 47714445.084619,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "consolidated_volume": 3947500.0,
+      "share_of_consolidated": {
+       "ats": 0.2523,
+       "otc": 0.1606
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-20",
+      "ats": {
+       "shares": 1224696,
+       "trades": 30464,
+       "notional_usd": 88924659.438374,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "otc": {
+       "shares": 812582.095773,
+       "trades": 12360,
+       "notional_usd": 59054644.784291,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "consolidated_volume": 4467100.0,
+      "share_of_consolidated": {
+       "ats": 0.2742,
+       "otc": 0.1819
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-27",
+      "ats": {
+       "shares": 1104606,
+       "trades": 34645,
+       "notional_usd": 83666210.672716,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "otc": {
+       "shares": 611473.172102,
+       "trades": 11934,
+       "notional_usd": 46178912.211008,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "consolidated_volume": 4056700.0,
+      "share_of_consolidated": {
+       "ats": 0.2723,
+       "otc": 0.1507
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-03",
+      "ats": {
+       "shares": 2186296,
+       "trades": 53070,
+       "notional_usd": 170391498.708161,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "otc": {
+       "shares": 1218854.308518,
+       "trades": 23087,
+       "notional_usd": 95220382.659982,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "consolidated_volume": 7979100.0,
+      "share_of_consolidated": {
+       "ats": 0.274,
+       "otc": 0.1528
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-10",
+      "ats": {
+       "shares": 1135667,
+       "trades": 36973,
+       "notional_usd": 99516861.608416,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "otc": {
+       "shares": 962293.97665,
+       "trades": 14959,
+       "notional_usd": 84248212.633651,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "consolidated_volume": 4072700.0,
+      "share_of_consolidated": {
+       "ats": 0.2788,
+       "otc": 0.2363
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-17",
+      "ats": {
+       "shares": 902232,
+       "trades": 32617,
+       "notional_usd": 83134149.499004,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "otc": {
+       "shares": 504960.642577,
+       "trades": 12868,
+       "notional_usd": 46417549.395057,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "consolidated_volume": 3212000.0,
+      "share_of_consolidated": {
+       "ats": 0.2809,
+       "otc": 0.1572
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-24",
+      "ats": {
+       "shares": 719064,
+       "trades": 27742,
+       "notional_usd": 66134940.149974,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "otc": {
+       "shares": 531304.700554,
+       "trades": 10866,
+       "notional_usd": 49098493.836927,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "consolidated_volume": 2672900.0,
+      "share_of_consolidated": {
+       "ats": 0.269,
+       "otc": 0.1988
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-31",
+      "ats": {
+       "shares": 998834,
+       "trades": 33419,
+       "notional_usd": 84511430.388081,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "otc": {
+       "shares": 649349.549965,
+       "trades": 11881,
+       "notional_usd": 54627218.786762,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "consolidated_volume": 3775000.0,
+      "share_of_consolidated": {
+       "ats": 0.2646,
+       "otc": 0.172
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-07",
+      "ats": {
+       "shares": 847283,
+       "trades": 30075,
+       "notional_usd": 71434181.058752,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "otc": {
+       "shares": 662715.40487,
+       "trades": 10848,
+       "notional_usd": 55928915.613611,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "consolidated_volume": 3097500.0,
+      "share_of_consolidated": {
+       "ats": 0.2735,
+       "otc": 0.214
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-14",
+      "ats": {
+       "shares": 1142559,
+       "trades": 33100,
+       "notional_usd": 99268869.162927,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "otc": {
+       "shares": 748255.136272,
+       "trades": 12175,
+       "notional_usd": 64856432.493162,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "consolidated_volume": 4482700.0,
+      "share_of_consolidated": {
+       "ats": 0.2549,
+       "otc": 0.1669
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-21",
+      "ats": {
+       "shares": 1117104,
+       "trades": 32099,
+       "notional_usd": 96329680.702194,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "otc": {
+       "shares": 430170.697383,
+       "trades": 10686,
+       "notional_usd": 37044694.333478,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "consolidated_volume": 3277500.0,
+      "share_of_consolidated": {
+       "ats": 0.3408,
+       "otc": 0.1312
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-28",
+      "ats": {
+       "shares": 1026866,
+       "trades": 30110,
+       "notional_usd": 82858479.732041,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "otc": {
+       "shares": 672992.181583,
+       "trades": 13703,
+       "notional_usd": 54276397.720372,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "consolidated_volume": 3532700.0,
+      "share_of_consolidated": {
+       "ats": 0.2907,
+       "otc": 0.1905
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-05",
+      "ats": {
+       "shares": 1087952,
+       "trades": 28752,
+       "notional_usd": 87390236.794753,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "otc": {
+       "shares": 763111.203909,
+       "trades": 12820,
+       "notional_usd": 61467195.852233,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "consolidated_volume": 4211300.0,
+      "share_of_consolidated": {
+       "ats": 0.2583,
+       "otc": 0.1812
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-12",
+      "ats": {
+       "shares": 1270491,
+       "trades": 31447,
+       "notional_usd": 96015301.088627,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "otc": {
+       "shares": 891716.427448,
+       "trades": 13859,
+       "notional_usd": 67604473.308595,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "consolidated_volume": 4609500.0,
+      "share_of_consolidated": {
+       "ats": 0.2756,
+       "otc": 0.1935
+      },
+      "share_unavailable_reason": null
+     }
+    ],
+    "participants": null,
+    "coverage": {
+     "weeks_requested": 18,
+     "weeks_served": 18,
+     "window": {
+      "from": "2026-06-02",
+      "to": "2026-11-17"
+     },
+     "splits_in_window": []
+    },
+    "sources": {
+     "volumes": "FINRA otcMarket/weeklySummary (ATS_W_SMBL, OTC_W_SMBL)",
+     "consolidated_volume": "yfinance, bougie hebdomadaire du lundi (ajustée des fractionnements)"
+    }
+   },
+   "symbol": "TMDX",
+   "family": "off_exchange"
+  }
+ },
+ "CRWD": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "volume échangé hors bourse, déclaré à FINRA",
+    "not_served": "ni achat ni vente : FINRA ne publie pas le sens des échanges, ni l'identité des donneurs d'ordre",
+    "status": "ok",
+    "tier": {
+     "code": "T1",
+     "description": "NMS Tier 1",
+     "measured_publication_lag_days": 17
+    },
+    "latest": {
+     "week_start": "2026-10-26",
+     "published_on": "2026-11-16",
+     "age_days": 1
+    },
+    "series": [
+     {
+      "week_start": "2026-06-29",
+      "ats": {
+       "shares": 4440004,
+       "trades": 131488,
+       "notional_usd": 2052119185.446133,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "otc": {
+       "shares": 7263227.99455,
+       "trades": 145644,
+       "notional_usd": 3534382212.983576,
+       "published_on": "2026-07-20",
+       "updated_on": "2026-07-20"
+      },
+      "consolidated_volume": 55675500.0,
+      "share_of_consolidated": null,
+      "share_unavailable_reason": "split_in_window"
+     },
+     {
+      "week_start": "2026-07-06",
+      "ats": {
+       "shares": 9210316,
+       "trades": 207219,
+       "notional_usd": 1793928622.841133,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "otc": {
+       "shares": 12104585.431693,
+       "trades": 197699,
+       "notional_usd": 2351747508.578764,
+       "published_on": "2026-07-27",
+       "updated_on": "2026-07-27"
+      },
+      "consolidated_volume": 43275100.0,
+      "share_of_consolidated": {
+       "ats": 0.2128,
+       "otc": 0.2797
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-13",
+      "ats": {
+       "shares": 11058729,
+       "trades": 225016,
+       "notional_usd": 2247160079.443473,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "otc": {
+       "shares": 11007422.360221,
+       "trades": 191211,
+       "notional_usd": 2244481352.917131,
+       "published_on": "2026-08-03",
+       "updated_on": "2026-08-03"
+      },
+      "consolidated_volume": 47747000.0,
+      "share_of_consolidated": {
+       "ats": 0.2316,
+       "otc": 0.2305
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-20",
+      "ats": {
+       "shares": 8516537,
+       "trades": 188005,
+       "notional_usd": 1622496375.089987,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "otc": {
+       "shares": 9746759.215397,
+       "trades": 168046,
+       "notional_usd": 1849583359.750992,
+       "published_on": "2026-08-10",
+       "updated_on": "2026-08-10"
+      },
+      "consolidated_volume": 38711700.0,
+      "share_of_consolidated": {
+       "ats": 0.22,
+       "otc": 0.2518
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-07-27",
+      "ats": {
+       "shares": 9065143,
+       "trades": 188622,
+       "notional_usd": 1660051748.68668,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "otc": {
+       "shares": 9337274.535997,
+       "trades": 146663,
+       "notional_usd": 1712332872.135534,
+       "published_on": "2026-08-17",
+       "updated_on": "2026-08-17"
+      },
+      "consolidated_volume": 39054300.0,
+      "share_of_consolidated": {
+       "ats": 0.2321,
+       "otc": 0.2391
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-03",
+      "ats": {
+       "shares": 8740896,
+       "trades": 208265,
+       "notional_usd": 1806294338.169081,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "otc": {
+       "shares": 8482920.437879,
+       "trades": 175905,
+       "notional_usd": 1762585001.509652,
+       "published_on": "2026-08-24",
+       "updated_on": "2026-08-24"
+      },
+      "consolidated_volume": 38775300.0,
+      "share_of_consolidated": {
+       "ats": 0.2254,
+       "otc": 0.2188
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-10",
+      "ats": {
+       "shares": 8617148,
+       "trades": 185194,
+       "notional_usd": 1916898459.454287,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "otc": {
+       "shares": 8319030.799717,
+       "trades": 171490,
+       "notional_usd": 1846490144.119717,
+       "published_on": "2026-08-31",
+       "updated_on": "2026-08-31"
+      },
+      "consolidated_volume": 34014000.0,
+      "share_of_consolidated": {
+       "ats": 0.2533,
+       "otc": 0.2446
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-17",
+      "ats": {
+       "shares": 10283616,
+       "trades": 217016,
+       "notional_usd": 2070850068.667472,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "otc": {
+       "shares": 9420279.918255,
+       "trades": 200260,
+       "notional_usd": 1902035874.902542,
+       "published_on": "2026-09-08",
+       "updated_on": "2026-09-08"
+      },
+      "consolidated_volume": 41154100.0,
+      "share_of_consolidated": {
+       "ats": 0.2499,
+       "otc": 0.2289
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-24",
+      "ats": {
+       "shares": 14251754,
+       "trades": 306535,
+       "notional_usd": 2948167840.586818,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "otc": {
+       "shares": 18636826.638369,
+       "trades": 339977,
+       "notional_usd": 3894816943.374007,
+       "published_on": "2026-09-14",
+       "updated_on": "2026-09-14"
+      },
+      "consolidated_volume": 67383500.0,
+      "share_of_consolidated": {
+       "ats": 0.2115,
+       "otc": 0.2766
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-08-31",
+      "ats": {
+       "shares": 12737557,
+       "trades": 263311,
+       "notional_usd": 2741190315.925822,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "otc": {
+       "shares": 18893652.015754,
+       "trades": 291827,
+       "notional_usd": 4087425201.461341,
+       "published_on": "2026-09-21",
+       "updated_on": "2026-09-21"
+      },
+      "consolidated_volume": 64443100.0,
+      "share_of_consolidated": {
+       "ats": 0.1977,
+       "otc": 0.2932
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-07",
+      "ats": {
+       "shares": 5493588,
+       "trades": 138416,
+       "notional_usd": 1147062866.700208,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "otc": {
+       "shares": 7797373.970216,
+       "trades": 132270,
+       "notional_usd": 1630047375.40537,
+       "published_on": "2026-09-28",
+       "updated_on": "2026-09-28"
+      },
+      "consolidated_volume": 27954100.0,
+      "share_of_consolidated": {
+       "ats": 0.1965,
+       "otc": 0.2789
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-14",
+      "ats": {
+       "shares": 14552013,
+       "trades": 310700,
+       "notional_usd": 3474570589.196779,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "otc": {
+       "shares": 29840456.441337,
+       "trades": 393496,
+       "notional_usd": 7103194401.476926,
+       "published_on": "2026-10-05",
+       "updated_on": "2026-10-05"
+      },
+      "consolidated_volume": 86167500.0,
+      "share_of_consolidated": {
+       "ats": 0.1689,
+       "otc": 0.3463
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-21",
+      "ats": {
+       "shares": 9814140,
+       "trades": 229360,
+       "notional_usd": 2496469205.763048,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "otc": {
+       "shares": 15439724.402437,
+       "trades": 270138,
+       "notional_usd": 3919894201.158932,
+       "published_on": "2026-10-12",
+       "updated_on": "2026-10-12"
+      },
+      "consolidated_volume": 51557800.0,
+      "share_of_consolidated": {
+       "ats": 0.1904,
+       "otc": 0.2995
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-09-28",
+      "ats": {
+       "shares": 8089787,
+       "trades": 194617,
+       "notional_usd": 2125807256.855517,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "otc": {
+       "shares": 9847970.926979,
+       "trades": 207882,
+       "notional_usd": 2592506130.927699,
+       "published_on": "2026-10-19",
+       "updated_on": "2026-10-19"
+      },
+      "consolidated_volume": 37648300.0,
+      "share_of_consolidated": {
+       "ats": 0.2149,
+       "otc": 0.2616
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-05",
+      "ats": {
+       "shares": 9211935,
+       "trades": 238302,
+       "notional_usd": 2493386334.925308,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "otc": {
+       "shares": 10421928.177003,
+       "trades": 244402,
+       "notional_usd": 2829708316.126178,
+       "published_on": "2026-10-26",
+       "updated_on": "2026-10-26"
+      },
+      "consolidated_volume": 38025300.0,
+      "share_of_consolidated": {
+       "ats": 0.2423,
+       "otc": 0.2741
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-12",
+      "ats": {
+       "shares": 10723247,
+       "trades": 249973,
+       "notional_usd": 2652677456.934651,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "otc": {
+       "shares": 11441035.736098,
+       "trades": 270872,
+       "notional_usd": 2829652011.059703,
+       "published_on": "2026-11-02",
+       "updated_on": "2026-11-02"
+      },
+      "consolidated_volume": 47404900.0,
+      "share_of_consolidated": {
+       "ats": 0.2262,
+       "otc": 0.2413
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-19",
+      "ats": {
+       "shares": 11422705,
+       "trades": 246683,
+       "notional_usd": 2732064081.368688,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "otc": {
+       "shares": 14142514.07398,
+       "trades": 237119,
+       "notional_usd": 3364780155.020912,
+       "published_on": "2026-11-09",
+       "updated_on": "2026-11-09"
+      },
+      "consolidated_volume": 49254000.0,
+      "share_of_consolidated": {
+       "ats": 0.2319,
+       "otc": 0.2871
+      },
+      "share_unavailable_reason": null
+     },
+     {
+      "week_start": "2026-10-26",
+      "ats": {
+       "shares": 10982921,
+       "trades": 231566,
+       "notional_usd": 2839051918.06555,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "otc": {
+       "shares": 11481307.370305,
+       "trades": 221613,
+       "notional_usd": 2989938915.717864,
+       "published_on": "2026-11-16",
+       "updated_on": "2026-11-16"
+      },
+      "consolidated_volume": 45240500.0,
+      "share_of_consolidated": {
+       "ats": 0.2428,
+       "otc": 0.2538
+      },
+      "share_unavailable_reason": null
+     }
+    ],
+    "participants": null,
+    "coverage": {
+     "weeks_requested": 18,
+     "weeks_served": 18,
+     "window": {
+      "from": "2026-06-02",
+      "to": "2026-11-17"
+     },
+     "splits_in_window": [
+      "2026-07-02"
+     ]
+    },
+    "sources": {
+     "volumes": "FINRA otcMarket/weeklySummary (ATS_W_SMBL, OTC_W_SMBL)",
+     "consolidated_volume": "yfinance, bougie hebdomadaire du lundi (ajustée des fractionnements)"
+    }
+   },
+   "symbol": "CRWD",
+   "family": "off_exchange"
+  }
+ },
+ "ZZQXW": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "volume échangé hors bourse, déclaré à FINRA",
+    "not_served": "ni achat ni vente : FINRA ne publie pas le sens des échanges, ni l'identité des donneurs d'ordre",
+    "status": "no_rows",
+    "tier": null,
+    "latest": null,
+    "series": [],
+    "participants": null,
+    "coverage": {
+     "weeks_requested": 18,
+     "weeks_served": 0,
+     "window": {
+      "from": "2026-06-02",
+      "to": "2026-11-17"
+     },
+     "splits_in_window": []
+    },
+    "sources": {
+     "volumes": "FINRA otcMarket/weeklySummary (ATS_W_SMBL, OTC_W_SMBL)",
+     "consolidated_volume": "yfinance, bougie hebdomadaire du lundi (ajustée des fractionnements)"
+    }
+   },
+   "symbol": "ZZQXW",
+   "family": "off_exchange"
+  }
+ },
+ "AIXA.DE": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Volumes hors bourse FINRA — tickers US sans séparateur uniquement. AIXA.DE porte une classe d'actions ou un suffixe de place, non résolu par cette version.",
+   "symbol": "AIXA.DE"
+  }
+ },
+ "EOG_FINRA_MUET": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": {
+    "label": "volume échangé hors bourse, déclaré à FINRA",
+    "status": null,
+    "tier": null,
+    "latest": null,
+    "series": [],
+    "participants": null
+   },
+   "symbol": "EOG",
+   "family": "off_exchange"
+  }
+ }
+}
