@@ -53,6 +53,7 @@
     "check:shelf": "node scripts/check-shelf.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",
+    "check:listing": "node scripts/check-listing.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

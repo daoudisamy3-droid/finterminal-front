@@ -1,0 +1,27 @@
+{
+  "_provenance": "corps de production de /api/v1/ticker/EOG/profile lu au MCP FinTerminal (ticker_profile) le 2026-11-17 vers 09:25 UTC, apres le deploiement de back #337 ; data reduit a sept cles FMP, sec_entity retire (sans rapport avec ce bloc)",
+  "EOG": {
+    "source": "fmp",
+    "data": [
+      {
+        "symbol": "EOG",
+        "companyName": "EOG Resources, Inc.",
+        "currency": "USD",
+        "exchange": "NYSE",
+        "exchangeFullName": "New York Stock Exchange",
+        "ipoDate": "1989-10-04",
+        "isActivelyTrading": true
+      }
+    ],
+    "symbol": "EOG",
+    "family": "profile",
+    "listing": {
+      "source": "yfinance_info",
+      "exchange": "NYSE",
+      "exchange_timezone": "America/New_York",
+      "first_trade_date": "1989-10-04",
+      "first_trade_date_basis": "exchange_local_date"
+    },
+    "listing_unavailable_reason": null
+  }
+}
