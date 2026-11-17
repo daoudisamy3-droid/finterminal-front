@@ -8,6 +8,7 @@ import RecentNewsCard from '../../components/overview/RecentNewsCard';
 import PeersCard from '../../components/overview/PeersCard';
 import FilingAlertsBanner from '../../components/overview/FilingAlertsBanner';
 import SecEntityCard from '../../components/overview/SecEntityCard';
+import TearSheetCard from '../../components/overview/TearSheetCard';
 
 export default function OverviewTab() {
   const { symbol } = useParams();
@@ -31,6 +32,10 @@ export default function OverviewTab() {
       <PriceChart symbol={upperSymbol} currency={currency} />
 
       <OverviewKPIs symbol={upperSymbol} currency={currency} />
+
+      {/* Fiche synthèse (R31-2) : sa propre requête, sa propre devise (lue
+          dans la fiche), et une panne qui ne retire que ce bloc. */}
+      <TearSheetCard symbol={upperSymbol} />
 
       <div className="grid grid-cols-2 gap-4">
         <AnalystTargetCard symbol={upperSymbol} currency={currency} />

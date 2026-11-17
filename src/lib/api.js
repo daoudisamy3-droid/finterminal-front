@@ -741,6 +741,11 @@ export const TICKER_FAMILIES = {
   // `/volatility` n'est PAS hérité : chaque fenêtre porte le sien, et un refus
   // PARTIEL arrive en 200 avec ses lignes vides et leurs comptes.
   VOLATILITY_CONES: 'volatility-cones',
+  // Back #331 (R31-1). Fiche synthèse : 26 chiffres relus dans huit routes,
+  // sans recalcul. Toujours 200 pour un symbole connu (un outil muet ne fait
+  // tomber que ses chiffres, avec leur raison) ; symbole inconnu → 404 NU,
+  // qui remonte en erreur — il n'y a pas d'`out_of_coverage` ici.
+  TEAR_SHEET: 'tear-sheet',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
