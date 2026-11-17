@@ -39,6 +39,10 @@ export const MACRO_SECTIONS = [
   { id: 'liquidite', label: 'Liquidité Fed', short: 'Liquidité', group: 'liquidity' },
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
+  // GDPNow (R24-2) suit le cycle : une autre route (`/macro/us/gdpnow`), une
+  // ESTIMATION DE MODÈLE et non une série du registre — d'où une section d'une
+  // requête, sans groupe étendu.
+  { id: 'pib-temps-reel', label: 'PIB en temps réel (GDPNow)', short: 'GDPNow', group: null },
   { id: 'stress', label: 'Stress financier', short: 'Stress', group: 'stress' },
   // Les deux axes du RÉGIME (back lots 10a et 10c) suivent les indices de
   // stress dont le premier est tiré : deux routes, donc deux sections d'une

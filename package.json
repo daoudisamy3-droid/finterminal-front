@@ -42,6 +42,7 @@
     "check:exclusions": "node scripts/check-exclusions.mjs",
     "check:macro-regime": "node scripts/check-macro-regime.mjs",
     "check:macro-eu-curve": "node scripts/check-macro-eu-curve.mjs",
+    "check:macro-gdpnow": "node scripts/check-macro-gdpnow.mjs",
     "check:order-ticket": "node scripts/check-order-ticket.mjs",
     "check:sizing": "node scripts/check-sizing.mjs",
     "check:solvency": "node scripts/check-solvency.mjs",

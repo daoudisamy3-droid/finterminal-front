@@ -758,15 +758,20 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // Puis 16 → 17 avec la courbe des taux ZONE EURO (F10, 2026-11-16) : une route
 // `/macro/eu/curve` (BCE, pas FRED), une section d'une requête, aucun groupe
 // étendu. Logique propre vérifiée par `npm run check:macro-eu-curve`.
-check('dix-sept sections', MACRO_SECTIONS.length, 17);
+// Puis 17 → 18 avec GDPNow (R24-2, 2026-11-17) : une route `/macro/us/gdpnow`,
+// une ESTIMATION DE MODÈLE (deux appels FRED cachés 1 h et le classeur de la
+// Fed d'Atlanta, aucun groupe étendu). Logique propre vérifiée par
+// `npm run check:macro-gdpnow`.
+check('dix-huit sections', MACRO_SECTIONS.length, 18);
 check(
-  'dix sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'onze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
     'courbe-euro',
     'inflation',
     'activite',
+    'pib-temps-reel',
     'regime-stress',
     'regime-inflation',
     'petrole',

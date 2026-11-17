@@ -7,6 +7,7 @@ import InflationSection from '../components/macro/InflationSection';
 import ActivitySection from '../components/macro/ActivitySection';
 import CurveSection from '../components/macro/CurveSection';
 import EuCurveSection from '../components/macro/EuCurveSection';
+import GdpnowSection from '../components/macro/GdpnowSection';
 import ExtendedGroupSection from '../components/macro/ExtendedGroupSection';
 import LiquiditySection from '../components/macro/LiquiditySection';
 import CalendarSection from '../components/macro/CalendarSection';
@@ -34,7 +35,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — DIX-SEPT SECTIONS (dont les deux axes du régime, F8, et la courbe zone euro, F10), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — DIX-HUIT SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, et GDPNow, R24-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -171,6 +172,14 @@ export default function MacroPage() {
                       visible={visible}
                       columns={4}
                     />
+                  )}
+                </LazySection>
+
+                {/* GDPNow (R24-2) : une estimation de MODÈLE, une autre route,
+                    donc une section à part sous le cycle. */}
+                <LazySection id="pib-temps-reel">
+                  {(visible) => (
+                    <GdpnowSection id="pib-temps-reel" title="PIB en temps réel (GDPNow)" visible={visible} />
                   )}
                 </LazySection>
 

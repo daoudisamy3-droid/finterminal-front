@@ -324,6 +324,14 @@ export async function fetchMacroEuCurve() {
   return data;
 }
 
+// GDPNow (Fed d'Atlanta, back #315) : une ESTIMATION DE MODÈLE, deux blocs
+// avec leur `status`. Répond toujours 200 (`source: none` quand rien n'a
+// répondu) — rien à intercepter ici.
+export async function fetchMacroGdpnow() {
+  const { data } = await apiClient.get('/api/v1/macro/us/gdpnow');
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.
