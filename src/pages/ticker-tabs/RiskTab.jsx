@@ -4,6 +4,8 @@ import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../../componen
 import VolatilityCard from '../../components/prices/VolatilityCard';
 import ImpliedVolatilityCard from '../../components/risk/ImpliedVolatilityCard';
 import VolatilityConesCard from '../../components/risk/VolatilityConesCard';
+import IntradayVolatilityCard from '../../components/risk/IntradayVolatilityCard';
+import LazySection from '../../components/macro/LazySection';
 import {
   BenchmarkStrip,
   DrawdownBlock,
@@ -124,6 +126,12 @@ export default function RiskTab() {
           aujourd'hui. L'intercaler entre les deux mesures du passé inviterait
           à la lire comme une troisième version de la même chose. */}
       <VolatilityConesCard symbol={upperSymbol} />
+      {/* Amplitude par heure de séance (R48-2) : une mesure du passé, donc
+          avant la volatilité implicite, qui reste la dernière. Montée au
+          défilement : la route relit cinq mois de barres horaires. */}
+      <LazySection id="risk-intraday-volatility">
+        {(visible) => <IntradayVolatilityCard symbol={upperSymbol} enabled={visible} />}
+      </LazySection>
       <ImpliedVolatilityCard symbol={upperSymbol} />
     </div>
   );

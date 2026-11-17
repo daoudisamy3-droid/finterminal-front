@@ -757,6 +757,11 @@ export const TICKER_FAMILIES = {
   // un ticker US (`status: "no_rows"` ou `source: "none"` nommés) ; hors US
   // 404 `out_of_coverage`, intercepté par `fetchTickerData`.
   OFF_EXCHANGE: 'off-exchange',
+  // Back #361 (R48-1). Amplitude moyenne par heure locale de séance, jamais un
+  // sens. 404 `out_of_coverage` quand aucune case n'atteint 40 observations
+  // (intercepté par `fetchTickerData`) ; 404 nu = titre inconnu, 503 = source
+  // de prix muette : deux erreurs qui remontent.
+  INTRADAY_VOLATILITY: 'intraday-volatility',
 };
 
 // `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne

@@ -1,0 +1,411 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/intraday-volatility du back (main apres #361), application montee dans le processus, vrai YFinanceService, reseau reel, lu le 2026-11-17 ; EOG_SOURCE_MUETTE : get_history remplace par une fonction qui leve SourceUnavailableError (SIMULE) ; EOG_SANS_CASE : get_history remplace par une fonction qui rend une liste vide (SIMULE) ; voir gen_intraday_volatility_2026_11_17.py",
+ "EOG": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "shape_version": "v1",
+    "statistic": "mean_abs_log_return",
+    "unit": "pourcentage par barre",
+    "timezone_basis": "heure locale de la place, lue sur le décalage servi",
+    "interval": "1h",
+    "period": "5mo",
+    "window": {
+     "first_session": "2026-06-18",
+     "last_session": "2026-11-17",
+     "sessions": 106
+    },
+    "min_observations": 40,
+    "opening_bucket": "09:30",
+    "session_last_bucket": "15:30",
+    "session_last_bucket_note": "La dernière case de la séance peut couvrir moins de 60 minutes (New York 15:30, Londres 16:00, Francfort 17:00 : 30 minutes). Elle est servie telle quelle, jamais renormalisée, et sa durée n'est pas lue sur la ligne.",
+    "buckets": [
+     {
+      "start": "09:30",
+      "n": 106,
+      "mean_abs_return_pct": 0.8247,
+      "is_opening": true,
+      "is_session_last": false
+     },
+     {
+      "start": "10:30",
+      "n": 106,
+      "mean_abs_return_pct": 0.4543,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "11:30",
+      "n": 106,
+      "mean_abs_return_pct": 0.3607,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "12:30",
+      "n": 104,
+      "mean_abs_return_pct": 0.2643,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "13:30",
+      "n": 105,
+      "mean_abs_return_pct": 0.2698,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "14:30",
+      "n": 105,
+      "mean_abs_return_pct": 0.265,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "15:30",
+      "n": 105,
+      "mean_abs_return_pct": 0.2435,
+      "is_opening": false,
+      "is_session_last": true
+     }
+    ],
+    "buckets_dropped": [],
+    "overnight_gap": {
+     "n": 105,
+     "mean_abs_return_pct": 1.0125,
+     "note": "Saut entre la clôture d'une séance et l'ouverture de la suivante (nuit ou week-end) : il n'entre dans aucune case."
+    },
+    "excluded": {
+     "in_progress_bar": 1,
+     "incomplete_first_session": {
+      "session": "2026-06-17",
+      "first_bucket": "12:30",
+      "bars": 4
+     },
+     "unreadable_timestamp_bars": 0,
+     "bars_without_return": 0
+    },
+    "method": "Rendement d'une barre : ln(clôture / clôture de la barre précédente de la même séance), et ln(clôture / ouverture) pour la première barre de la séance. Case : l'heure LOCALE de début de la barre, lue sur le décalage servi. Valeur d'une case : la moyenne de |r|, en pourcentage par barre. Une amplitude, jamais un sens : aucune moyenne signée n'est servie, la direction par case ne tient pas hors échantillon (Phase 0 R48-0 : 1 cotation sur 10). Barres horaires de prix, NON ajustées des dividendes : un détachement tombe dans le saut entre deux séances, servi à part."
+   },
+   "symbol": "EOG",
+   "family": "intraday_volatility"
+  }
+ },
+ "RIO.L": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "shape_version": "v1",
+    "statistic": "mean_abs_log_return",
+    "unit": "pourcentage par barre",
+    "timezone_basis": "heure locale de la place, lue sur le décalage servi",
+    "interval": "1h",
+    "period": "5mo",
+    "window": {
+     "first_session": "2026-06-18",
+     "last_session": "2026-11-17",
+     "sessions": 108
+    },
+    "min_observations": 40,
+    "opening_bucket": "08:00",
+    "session_last_bucket": "16:00",
+    "session_last_bucket_note": "La dernière case de la séance peut couvrir moins de 60 minutes (New York 15:30, Londres 16:00, Francfort 17:00 : 30 minutes). Elle est servie telle quelle, jamais renormalisée, et sa durée n'est pas lue sur la ligne.",
+    "buckets": [
+     {
+      "start": "08:00",
+      "n": 108,
+      "mean_abs_return_pct": 1.4423,
+      "is_opening": true,
+      "is_session_last": false
+     },
+     {
+      "start": "09:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.3221,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "10:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.2448,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "11:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.2405,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "12:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.2433,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "13:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.3428,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "14:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.4422,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "15:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.3843,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "16:00",
+      "n": 108,
+      "mean_abs_return_pct": 0.2681,
+      "is_opening": false,
+      "is_session_last": true
+     }
+    ],
+    "buckets_dropped": [],
+    "overnight_gap": {
+     "n": 107,
+     "mean_abs_return_pct": 1.8651,
+     "note": "Saut entre la clôture d'une séance et l'ouverture de la suivante (nuit ou week-end) : il n'entre dans aucune case."
+    },
+    "excluded": {
+     "in_progress_bar": 0,
+     "incomplete_first_session": null,
+     "unreadable_timestamp_bars": 0,
+     "bars_without_return": 0
+    },
+    "method": "Rendement d'une barre : ln(clôture / clôture de la barre précédente de la même séance), et ln(clôture / ouverture) pour la première barre de la séance. Case : l'heure LOCALE de début de la barre, lue sur le décalage servi. Valeur d'une case : la moyenne de |r|, en pourcentage par barre. Une amplitude, jamais un sens : aucune moyenne signée n'est servie, la direction par case ne tient pas hors échantillon (Phase 0 R48-0 : 1 cotation sur 10). Barres horaires de prix, NON ajustées des dividendes : un détachement tombe dans le saut entre deux séances, servi à part."
+   },
+   "symbol": "RIO.L",
+   "family": "intraday_volatility"
+  }
+ },
+ "AIXA.DE": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "shape_version": "v1",
+    "statistic": "mean_abs_log_return",
+    "unit": "pourcentage par barre",
+    "timezone_basis": "heure locale de la place, lue sur le décalage servi",
+    "interval": "1h",
+    "period": "5mo",
+    "window": {
+     "first_session": "2026-06-18",
+     "last_session": "2026-11-17",
+     "sessions": 109
+    },
+    "min_observations": 40,
+    "opening_bucket": "09:00",
+    "session_last_bucket": "17:00",
+    "session_last_bucket_note": "La dernière case de la séance peut couvrir moins de 60 minutes (New York 15:30, Londres 16:00, Francfort 17:00 : 30 minutes). Elle est servie telle quelle, jamais renormalisée, et sa durée n'est pas lue sur la ligne.",
+    "buckets": [
+     {
+      "start": "09:00",
+      "n": 109,
+      "mean_abs_return_pct": 1.2848,
+      "is_opening": true,
+      "is_session_last": false
+     },
+     {
+      "start": "10:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.7492,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "11:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.5551,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "12:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.5712,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "13:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.6365,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "14:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.6469,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "15:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.9837,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "16:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.9728,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "17:00",
+      "n": 109,
+      "mean_abs_return_pct": 0.5467,
+      "is_opening": false,
+      "is_session_last": true
+     }
+    ],
+    "buckets_dropped": [],
+    "overnight_gap": {
+     "n": 108,
+     "mean_abs_return_pct": 1.9092,
+     "note": "Saut entre la clôture d'une séance et l'ouverture de la suivante (nuit ou week-end) : il n'entre dans aucune case."
+    },
+    "excluded": {
+     "in_progress_bar": 0,
+     "incomplete_first_session": null,
+     "unreadable_timestamp_bars": 0,
+     "bars_without_return": 0
+    },
+    "method": "Rendement d'une barre : ln(clôture / clôture de la barre précédente de la même séance), et ln(clôture / ouverture) pour la première barre de la séance. Case : l'heure LOCALE de début de la barre, lue sur le décalage servi. Valeur d'une case : la moyenne de |r|, en pourcentage par barre. Une amplitude, jamais un sens : aucune moyenne signée n'est servie, la direction par case ne tient pas hors échantillon (Phase 0 R48-0 : 1 cotation sur 10). Barres horaires de prix, NON ajustées des dividendes : un détachement tombe dans le saut entre deux séances, servi à part."
+   },
+   "symbol": "AIXA.DE",
+   "family": "intraday_volatility"
+  }
+ },
+ "6525.T": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "shape_version": "v1",
+    "statistic": "mean_abs_log_return",
+    "unit": "pourcentage par barre",
+    "timezone_basis": "heure locale de la place, lue sur le décalage servi",
+    "interval": "1h",
+    "period": "5mo",
+    "window": {
+     "first_session": "2026-06-18",
+     "last_session": "2026-11-17",
+     "sessions": 101
+    },
+    "min_observations": 40,
+    "opening_bucket": "09:00",
+    "session_last_bucket": "15:00",
+    "session_last_bucket_note": "La dernière case de la séance peut couvrir moins de 60 minutes (New York 15:30, Londres 16:00, Francfort 17:00 : 30 minutes). Elle est servie telle quelle, jamais renormalisée, et sa durée n'est pas lue sur la ligne.",
+    "buckets": [
+     {
+      "start": "09:00",
+      "n": 101,
+      "mean_abs_return_pct": 2.2432,
+      "is_opening": true,
+      "is_session_last": false
+     },
+     {
+      "start": "10:00",
+      "n": 101,
+      "mean_abs_return_pct": 1.4718,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "11:00",
+      "n": 100,
+      "mean_abs_return_pct": 0.7616,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "12:00",
+      "n": 100,
+      "mean_abs_return_pct": 1.0817,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "13:00",
+      "n": 100,
+      "mean_abs_return_pct": 0.8117,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "14:00",
+      "n": 100,
+      "mean_abs_return_pct": 0.9462,
+      "is_opening": false,
+      "is_session_last": false
+     },
+     {
+      "start": "15:00",
+      "n": 99,
+      "mean_abs_return_pct": 0.5376,
+      "is_opening": false,
+      "is_session_last": true
+     }
+    ],
+    "buckets_dropped": [],
+    "overnight_gap": {
+     "n": 100,
+     "mean_abs_return_pct": 3.2894,
+     "note": "Saut entre la clôture d'une séance et l'ouverture de la suivante (nuit ou week-end) : il n'entre dans aucune case."
+    },
+    "excluded": {
+     "in_progress_bar": 0,
+     "incomplete_first_session": null,
+     "unreadable_timestamp_bars": 0,
+     "bars_without_return": 0
+    },
+    "method": "Rendement d'une barre : ln(clôture / clôture de la barre précédente de la même séance), et ln(clôture / ouverture) pour la première barre de la séance. Case : l'heure LOCALE de début de la barre, lue sur le décalage servi. Valeur d'une case : la moyenne de |r|, en pourcentage par barre. Une amplitude, jamais un sens : aucune moyenne signée n'est servie, la direction par case ne tient pas hors échantillon (Phase 0 R48-0 : 1 cotation sur 10). Barres horaires de prix, NON ajustées des dividendes : un détachement tombe dans le saut entre deux séances, servi à part."
+   },
+   "symbol": "6525.T",
+   "family": "intraday_volatility"
+  }
+ },
+ "ZZQXW": {
+  "http_status": 404,
+  "body": {
+   "detail": "Ticker ZZQXW introuvable"
+  }
+ },
+ "EOG_SOURCE_MUETTE": {
+  "http_status": 503,
+  "body": {
+   "detail": "Données temporairement indisponibles pour ce ticker (toutes les sources ont échoué)"
+  }
+ },
+ "EOG_SANS_CASE": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "0 barres horaires servies sur 0 séances : aucune case n'atteint 40 observations",
+   "symbol": "EOG"
+  }
+ }
+}
