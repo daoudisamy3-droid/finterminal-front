@@ -6,6 +6,7 @@ import IndicesTab from '../components/markets/indices/IndicesTab';
 import ForexTab from '../components/markets/forex/ForexTab';
 import CommoditiesTab from '../components/markets/commodities/CommoditiesTab';
 import IpoTab from '../components/markets/ipo/IpoTab';
+import SplitsCalendarBlock from '../components/markets/ipo/SplitsCalendarBlock';
 import VolatilityTab from '../components/markets/volatility/VolatilityTab';
 import MoversTab from '../components/markets/movers/MoversTab';
 import SectorsPane from '../components/discovery/SectorsPane';
@@ -31,6 +32,7 @@ export default function MarketsPage() {
               </h1>
               <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
                 Indices, devises et matières premières — données yfinance, cache 5 min · IPO — Finnhub, cache 1 h ·
+                Splits à venir — calendrier interne de Yahoo, non officiel ·
                 Secteurs — source non officielle, univers US, cache 24 h · Valorisation — page scrapée, cache 24 h ·
                 Volatilité — Cboe, cotation différée · Mouvements du jour — source non officielle, univers US,
                 cache 15 min
@@ -59,7 +61,14 @@ export default function MarketsPage() {
               {active === 'valuation' && <MarketValuationPane />}
               {active === 'forex' && <ForexTab />}
               {active === 'commodities' && <CommoditiesTab />}
-              {active === 'ipo' && <IpoTab />}
+              {/* Deux blocs, deux requêtes, deux sources : une panne de Finnhub
+                  ne retire pas les splits de Yahoo, et inversement. */}
+              {active === 'ipo' && (
+                <>
+                  <IpoTab />
+                  <SplitsCalendarBlock />
+                </>
+              )}
               {active === 'volatility' && <VolatilityTab />}
               {active === 'movers' && <MoversTab />}
             </div>

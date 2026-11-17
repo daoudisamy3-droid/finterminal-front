@@ -1510,6 +1510,14 @@ Carte montée au défilement (`LazySection id="risk-intraday-volatility"`) entre
 - **Nommés, jamais cachés** : dernière case (non renormalisée, phrase servie), saut entre séances à part (« — » s'il est absent, jamais 0), barre en cours et première séance coupée par la fenêtre écartées et comptées, case retirée avec son compte.
 - Refus `out_of_coverage` = une réponse, avant l'erreur ; titre inconnu (404 nu) et 503 restent des erreurs qui se retentent ; forme ou statistique inconnue = code gardé, rien affiché.
 
+### Marchés › IPO & splits — splits à venir (R57-2)
+
+Bloc sous le calendrier des IPO (même sous-onglet, renommé « IPO & splits » ; **deux requêtes, deux sources** : une panne de Finnhub ne retire pas Yahoo), sur `GET /api/v1/markets/splits-calendar?days=7..31` (back `#369`, enveloppe `{source, data}`, toujours 200, 422 hors bornes). Logique pure dans `utils/marketsSplits.js`, rendu dans `components/markets/ipo/SplitsCalendarBlock.jsx`, hook `useMarketsSplits.js` (1 h), `npm run check:markets-splits` (58 vérifications). Fixture : `splits_calendar_2026_11_17.json`, sortie de la **vraie route** avec le vrai `YahooSplitsClient` (réseau réel : 266 lignes, 81 divisions, 174 regroupements, 11 rapports nuls, 37 places, comme le gel de R57-0) ; lecture incomplète, Yahoo muet et forme changée SIMULÉS dans le client, service absent et `days=6` par la vraie route — `gen_splits_calendar_2026_11_17.py`. Pas de recoupement avec la production : l'outil MCP `markets_splits_calendar` n'était pas encore exposé au client le 2026-11-17. Règles :
+- **Source non officielle et réserve du témoin AVANT le tableau**, phrases servies rendues telles quelles (`source_note`, `witness_caveat`, `date_meaning` : la date est « Payable On » de Yahoo à New York, pas l'annonce).
+- **Le sens est servi, jamais déduit** (« Division » / « Regroupement ») ; les quantités avant → après sont celles servies, rien n'est calculé.
+- **Un rapport `null` porte sa raison** (0 ; 1 pour 1 ; non numérique), jamais un zéro ni un « 1 pour 1 » affiché comme split. La place est le suffixe de cotation servi, non traduit.
+- **Une liste vide dans un 200 est `failed`, jamais « aucun split »** (le back sert `yahoo_empty_response`) ; `complete: false` et les doublons écartés sont dits ; une déclaration de Yahoo absente n'est pas 0. Ordre servi, aucun tri, aucune couleur de gain.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
