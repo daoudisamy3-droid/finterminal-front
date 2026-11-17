@@ -1439,6 +1439,15 @@ Septième sous-onglet de `MarketsPage`, sur `GET /api/v1/markets/volatility` (ba
 - **Deux dates de SKEW** : la cotation du jour et `history_last_date`, qui peut la précéder ; les deux sont montrées.
 - **Heures** : New York telle que Cboe l'écrit (sans fuseau) et UTC converti par le back ; `as_of` n'est jamais l'heure d'une donnée. L'axe de la courbe est en jours réels jusqu'à l'échéance.
 
+### Fiche synthèse (Vue d'ensemble, R31-2)
+
+Bloc pleine largeur juste sous les KPI, sur `GET /ticker/{s}/tear-sheet` (back `#331`, `shape_version` 1, enveloppe `{source: "composition", data}`) : 26 chiffres en six rubriques, que le back RELIT dans huit routes sans recalcul. Logique pure dans `utils/tearSheet.js`, libellés dans `components/overview/tearSheetLabels.js`, rendu dans `TearSheetCard.jsx`, hook `useTickerTearSheet.js` (5 min, `retry: 0` : 7,5 s au pire à froid côté back), `npm run check:tear-sheet` (77 vérifications). Fixture : `tear_sheet_2026_11_17.json`, sortie de la **vraie route** avec l'application entière montée dans le processus et le vrai `YFinanceService` (AIXA.DE, NVO, RIO.L, TTAN, EOG, un symbole inconnu) — `gen_tear_sheet_2026_11_17.py` ; le poste n'a ni FMP ni SEC, donc `/quality` d'un émetteur US y est muet (EOG), cas réel et non simulé. Règles :
+- **Le formateur suit `unit`, jamais le nom du champ** : `insiders_pct` est une fraction (0,01598 → 1,60 %), `institutions_pct` un pourcentage (62,259 → 62,26 %, et 106,60 % sur TTAN, jamais borné), `roic` une fraction, `dividend_yield` et `max_drawdown` des pourcentages. Sans `unit`, un nombre nu.
+- **`volatility` est libellée GARCH(1,1) à un jour, annualisée** — jamais « volatilité 1 an » (un check le cherche) ; une autre `nature` servie s'affiche telle quelle.
+- **Deux devises** : cours, plus haut/bas et objectif dans la devise de cotation de la fiche (`identity.currency`) ; la capitalisation par `aggregateSymbol` (sans unité sur GBp) ; les chiffres de qualité disent leur exercice et la devise des COMPTES (RIO.L : GBp contre USD).
+- **Un `null` montre sa raison servie** (table de la fiche, puis celle de l'onglet Qualité, puis le code tel quel) ; `tool_unavailable` ajoute la phrase servie de l'outil muet (TTAN : 482 séances pour 1 000). Les outils muets sont nommés en tête avec leur statut ; ils ne retirent que leurs chiffres. Le zéro de TTAN (rendement 0,0) reste « 0,00 % ».
+- Piotroski « score / critères évalués » (RIO.L 3 / 7), bêta avec son indice et sa fréquence, heure du cours tranchée dans l'ISO. Provenance (outil · source · chemin) au survol. Aucune note globale, aucune couleur de jugement.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
