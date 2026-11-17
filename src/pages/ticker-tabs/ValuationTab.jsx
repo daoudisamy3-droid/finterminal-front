@@ -12,6 +12,8 @@ import { useTickerShareholderReturns } from '../../hooks/useTickerShareholderRet
 import { useTickerQuality } from '../../hooks/useTickerQuality';
 import SolvencyBlock from '../../components/valuation/SolvencyBlock';
 import InfoAmountsBlock from '../../components/valuation/InfoAmountsBlock';
+import AlsoViewedBlock from '../../components/valuation/AlsoViewedBlock';
+import { useTickerAlsoViewed } from '../../hooks/useTickerAlsoViewed';
 import { SOLVENCY_YEARS } from '../../components/valuation/solvencyLabels';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import LazySection from '../../components/macro/LazySection';
@@ -394,6 +396,12 @@ export default function ValuationTab() {
         {(visible) => <RelativeSection symbol={upperSymbol} visible={visible} />}
       </LazySection>
 
+      {/* À côté des pairs, jamais dedans (R37-2) : un comportement de lecteurs,
+          pas une industrie — aucune de ces lignes n'entre dans une médiane. */}
+      <LazySection id="valuation-also-viewed">
+        {(visible) => <AlsoViewedSection symbol={upperSymbol} visible={visible} />}
+      </LazySection>
+
       {/* ===================== RENDEMENT ACTIONNAIRE ===================== */}
       <h2 className="text-xxs uppercase tracking-wider text-text-tertiary pt-2">
         Rendement pour l’actionnaire
@@ -438,6 +446,12 @@ function RelativeSection({ symbol, visible }) {
       )}
     </Section>
   );
+}
+
+function AlsoViewedSection({ symbol, visible }) {
+  const query = useTickerAlsoViewed(symbol, visible);
+  if (!visible) return <LoadingSkeleton className="h-48" />;
+  return <AlsoViewedBlock query={query} />;
 }
 
 function ShareholderReturnsSection({ symbol, years, visible }) {

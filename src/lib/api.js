@@ -750,7 +750,29 @@ export const TICKER_FAMILIES = {
   // Toujours 200 pour un symbole connu ; symbole inconnu → 404 NU, qui
   // remonte en erreur ; 503 si yfinance tombe (pas de repli côté back).
   TECHNICALS: 'technicals',
+  // Back #345 (R37-1). « Consultés aussi par les lecteurs de Yahoo » — PAS des
+  // pairs. Lu par `fetchTickerAlsoViewed`, qui traduit son 404 propre.
+  ALSO_VIEWED: 'also-viewed',
 };
+
+// `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne
+// connaît pas le symbole (sa réponse `result: []`), pas que la route manque.
+// C'est une réponse, rendue en valeur `{unknown, detail}` ; le 503 (Yahoo
+// muet) reste une erreur qui se retente, comme toute autre.
+export async function fetchTickerAlsoViewed(symbol) {
+  try {
+    const { data } = await apiClient.get(
+      `/api/v1/ticker/${symbol}/${TICKER_FAMILIES.ALSO_VIEWED}`
+    );
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'data_unavailable') {
+      return { unknown: true, detail: body.detail ?? null };
+    }
+    throw error;
+  }
+}
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
 //
