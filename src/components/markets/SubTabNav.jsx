@@ -2,7 +2,10 @@ import { SEMANTIC_COLORS } from './colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-// Sept onglets (le septième, `volatility`, lit Cboe : R23-2). Six à l'origine. `sectors` et `valuation` viennent du chantier de découverte :
+// Huit onglets (le huitième, `movers`, lit les écrans Yahoo : R56-2 ; le
+// septième, `volatility`, lit Cboe : R23-2). Six à l'origine. À huit, la barre
+// prend `overflow-x-auto` et des boutons `shrink-0`, le même filet que
+// `TickerTabs` et la barre du Portefeuille. `sectors` et `valuation` viennent du chantier de découverte :
 // ils entrent ici et pas dans une page à part parce qu'ils répondent à la
 // même question que les trois premiers — « où en est le marché » — et non à
 // « que vaut ce titre ». Les sous-onglets restent du `useState` local et non
@@ -15,12 +18,13 @@ const TABS = [
   { key: 'commodities', label: 'Matières premières' },
   { key: 'ipo', label: 'IPO' },
   { key: 'volatility', label: 'Volatilité' },
+  { key: 'movers', label: 'Mouvements du jour' },
 ];
 
 export default function SubTabNav({ active, onChange }) {
   return (
     <nav
-      className="flex items-center gap-1"
+      className="flex items-center gap-1 overflow-x-auto"
       style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, fontFamily: SANS }}
     >
       {TABS.map((tab) => {
@@ -30,7 +34,7 @@ export default function SubTabNav({ active, onChange }) {
             key={tab.key}
             type="button"
             onClick={() => onChange(tab.key)}
-            className="relative h-9 transition-colors"
+            className="relative h-9 shrink-0 whitespace-nowrap transition-colors"
             style={{
               padding: '0 16px',
               fontSize: '13px',
