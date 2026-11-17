@@ -1448,6 +1448,14 @@ Bloc pleine largeur juste sous les KPI, sur `GET /ticker/{s}/tear-sheet` (back `
 - **Un `null` montre sa raison servie** (table de la fiche, puis celle de l'onglet Qualité, puis le code tel quel) ; `tool_unavailable` ajoute la phrase servie de l'outil muet (TTAN : 482 séances pour 1 000). Les outils muets sont nommés en tête avec leur statut ; ils ne retirent que leurs chiffres. Le zéro de TTAN (rendement 0,0) reste « 0,00 % ».
 - Piotroski « score / critères évalués » (RIO.L 3 / 7), bêta avec son indice et sa fréquence, heure du cours tranchée dans l'ISO. Provenance (outil · source · chemin) au survol. Aucune note globale, aucune couleur de jugement.
 
+### Indicateurs techniques servis (Prix & Graphique, R32-2)
+
+`PricesChart` et `TechnicalStats` LISENT `GET /ticker/{s}/technicals?series=true&sessions=504` (back `#334`, `shape_version` 1) au lieu de calculer SMA, Bollinger, RSI, MACD et ATR sur la fenêtre affichée — mesuré au back (Phase 0 R32-0, 6 titres sur 6) : sur 1M la SMA 50/200 et le MACD manquaient et le RSI d'une même séance bougeait de −4 à +7 points selon le bouton. Une seule requête pour les deux composants (même clé). Logique pure dans `utils/technicals.js`, libellés dans `components/prices/technicalsLabels.js`, hook `useTickerTechnicals.js`, `npm run check:technicals` (58 vérifications). Fixture : `technicals_2026_11_17.json`, sortie de la **vraie route** avec le vrai `YFinanceService` (RIO, TTAN, AIXA.DE, RIO.L, WLTH, un symbole inconnu) — `gen_technicals_2026_11_17.py` ; RIO et TTAN recoupés à la production lue au MCP. Règles :
+- **Les séries sont COUPÉES à la fenêtre, jamais recalculées**, et jointes par NOM de colonne. Un `null` n'est pas un point : la SMA 200 de TTAN commence à sa 200ᵉ séance. Sur 5A et MAX, au-delà des 504 séances servies, une phrase dit où les courbes commencent.
+- **Base rendement total** (`close_basis: source_adj_close`) : la moyenne mobile est plus basse que sur les bougies (cours de prix) et l'écran le dit. D'où la suppression des lignes « vs MA » (cours de prix contre moyennes de `/quote`, en vert/rouge) : un écart entre deux bases n'est plus écrit.
+- **Bollinger : deux bandes servies, pas de médiane** (la SMA 20 n'est pas servie) ; histogramme MACD d'une seule teinte.
+- Un `null` porte sa raison servie (`insufficient_history` avec `min_sessions` et le compte servi, `high_low_missing`, code inconnu tel quel) ; la séance en cours exclue (`excluded_partial`) et la dernière séance complète (`as_of`) sont dites. Une panne de la route laisse les bougies et le dit en une phrase. `utils/technicalIndicators.js` ne sert plus qu'à `PerformanceTable`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

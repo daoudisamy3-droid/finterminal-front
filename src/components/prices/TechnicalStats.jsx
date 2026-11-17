@@ -1,14 +1,26 @@
 import { useTickerQuote } from '../../hooks/useTickerQuote';
-import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
+import { useTickerTechnicals } from '../../hooks/useTickerTechnicals';
 import { LoadingSkeleton, DataUnavailable, MetricRow } from '../ui';
-import { calculateATR } from '../../utils/technicalIndicators';
-import { formatCurrency, formatPercent } from '../../utils/format';
+import { formatCurrency } from '../../utils/format';
+import {
+  basisNotes,
+  closeBasisText,
+  statsRows,
+  technicalsView,
+} from '../../utils/technicals';
+import { TECHNICALS_ERROR, TECHNICALS_MALFORMED } from './technicalsLabels';
 
+// Les moyennes, le RSI, le MACD et l'ATR sont LUS dans `/technicals` (back
+// #334), plus calculés ici : l'ancien bloc prenait les moyennes de `/quote`
+// (cours de prix) et un ATR calculé dans le navigateur, et les comparait au
+// cours en vert ou rouge. Les valeurs servies sont en rendement total : un
+// écart au cours affiché mélangerait deux bases, il n'est donc plus écrit.
 export default function TechnicalStats({ symbol, currency = null }) {
   const { data: quote, isLoading: quoteLoading } = useTickerQuote(symbol);
-  const { data: ohlcv, isLoading: ohlcvLoading } = useTickerOHLCV(symbol);
+  const tech = useTickerTechnicals(symbol);
+  const view = technicalsView(tech.data, tech);
 
-  if (quoteLoading || ohlcvLoading) {
+  if (quoteLoading || view.state === 'loading') {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4">
         <LoadingSkeleton className="h-48" />
@@ -16,91 +28,47 @@ export default function TechnicalStats({ symbol, currency = null }) {
     );
   }
 
-  if (!quote || !ohlcv) {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4">
-        <DataUnavailable reason="Stats indisponibles" />
-      </div>
-    );
-  }
-
-  const atr14 = calculateATR(ohlcv, 14);
-  const vsMa50 =
-    quote.price && quote.priceAvg50
-      ? (quote.price - quote.priceAvg50) / quote.priceAvg50
-      : null;
-  const vsMa200 =
-    quote.price && quote.priceAvg200
-      ? (quote.price - quote.priceAvg200) / quote.priceAvg200
-      : null;
+  const rows = statsRows(view, currency);
+  const notes = basisNotes(view);
+  const basis = closeBasisText(view);
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
       <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
         Stats techniques
       </div>
-      <MetricRow
-        label="Plus haut 52S"
-        value={formatCurrency(quote.yearHigh, currency)}
-      />
-      <MetricRow
-        label="Plus bas 52S"
-        value={formatCurrency(quote.yearLow, currency)}
-      />
-      <MetricRow
-        label="MA 50"
-        value={formatCurrency(quote.priceAvg50, currency)}
-      />
-      <MetricRow
-        label="MA 200"
-        value={formatCurrency(quote.priceAvg200, currency)}
-      />
-      <MetricRow
-        label="vs MA 50"
-        value={
-          vsMa50 !== null ? (
-            <span
-              className={
-                vsMa50 >= 0
-                  ? 'text-semantic-positive'
-                  : 'text-semantic-negative'
-              }
-            >
-              {formatPercent(vsMa50, {
-                alreadyPercent: false,
-                withSign: true,
-              })}
-            </span>
-          ) : (
-            '—'
-          )
-        }
-      />
-      <MetricRow
-        label="vs MA 200"
-        value={
-          vsMa200 !== null ? (
-            <span
-              className={
-                vsMa200 >= 0
-                  ? 'text-semantic-positive'
-                  : 'text-semantic-negative'
-              }
-            >
-              {formatPercent(vsMa200, {
-                alreadyPercent: false,
-                withSign: true,
-              })}
-            </span>
-          ) : (
-            '—'
-          )
-        }
-      />
-      <MetricRow
-        label="ATR 14"
-        value={atr14 !== null ? formatCurrency(atr14, currency) : '—'}
-      />
+      {quote ? (
+        <>
+          <MetricRow label="Plus haut 52S" value={formatCurrency(quote.yearHigh, currency)} />
+          <MetricRow label="Plus bas 52S" value={formatCurrency(quote.yearLow, currency)} />
+        </>
+      ) : null}
+
+      {view.state === 'unavailable' && <DataUnavailable reason={view.detail ?? TECHNICALS_ERROR} />}
+      {view.state === 'error' && <DataUnavailable reason={TECHNICALS_ERROR} />}
+      {view.state === 'malformed' && <DataUnavailable reason={TECHNICALS_MALFORMED} />}
+
+      {view.state === 'ready' && (
+        <>
+          {rows.map((r) => (
+            <div key={r.key} className="py-2 border-b border-border last:border-b-0">
+              <div className="flex justify-between items-center">
+                <span className="text-text-secondary text-sm">{r.label}</span>
+                <span className="font-mono text-text-primary font-tabular">{r.text}</span>
+              </div>
+              {r.reasonText && (
+                <div className="text-xxs text-text-tertiary mt-1 text-right">{r.reasonText}</div>
+              )}
+            </div>
+          ))}
+          <div className="mt-3 space-y-1 text-xxs text-text-tertiary">
+            {notes.map((n) => (
+              <div key={n}>{n}</div>
+            ))}
+            {basis && <div>{basis}</div>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

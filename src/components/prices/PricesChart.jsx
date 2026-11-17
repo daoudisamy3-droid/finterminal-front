@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { createChart, LineStyle, CrosshairMode } from 'lightweight-charts';
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
+import { useTickerTechnicals } from '../../hooks/useTickerTechnicals';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
-import {
-  calculateSMA,
-  calculateBollingerBands,
-  calculateRSI,
-  calculateMACD,
-} from '../../utils/technicalIndicators';
+// Les courbes (moyennes, Bollinger, RSI, MACD) sont LUES dans `/technicals`
+// (back #334), calculées sur toute l'histoire, et seulement COUPÉES ici à la
+// fenêtre affichée : calculées sur la fenêtre, la même séance changeait de RSI
+// selon le bouton (Phase 0 R32-0, six titres sur six).
+import { chartNotes, seriesLine, technicalsView } from '../../utils/technicals';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -48,7 +48,6 @@ const COLORS = {
   ma200: '#2D7FF9',
   bbUpper: '#8B5CF6',
   bbLower: '#8B5CF6',
-  bbMid: '#5A6478',
   tooltipBg: '#131820',
 };
 
@@ -89,6 +88,15 @@ export default function PricesChart({ symbol }) {
   const seriesRef = useRef({});
 
   const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+  const techQuery = useTickerTechnicals(symbol);
+  const tech = useMemo(
+    () =>
+      technicalsView(techQuery.data, {
+        isLoading: techQuery.isLoading,
+        isError: techQuery.isError,
+      }),
+    [techQuery.data, techQuery.isLoading, techQuery.isError]
+  );
 
   const filteredData = useMemo(() => {
     if (!ohlcv || ohlcv.length === 0) return [];
@@ -119,6 +127,9 @@ export default function PricesChart({ symbol }) {
         (p) => p.close !== null && p.close !== undefined && !isNaN(p.close)
       );
   }, [filteredData]);
+
+  // Première séance de la fenêtre : les séries servies y sont coupées.
+  const firstTime = chartData.length > 0 ? chartData[0].time : null;
 
   // Mount main chart once
   useEffect(() => {
@@ -267,7 +278,7 @@ export default function PricesChart({ symbol }) {
     const chart = chartsRef.current.main;
     if (!chart || chartData.length === 0) return;
 
-    ['ma50', 'ma200', 'bbUpper', 'bbMid', 'bbLower'].forEach((key) => {
+    ['ma50', 'ma200', 'bbUpper', 'bbLower'].forEach((key) => {
       if (seriesRef.current[key]) {
         chart.removeSeries(seriesRef.current[key]);
         delete seriesRef.current[key];
@@ -281,7 +292,7 @@ export default function PricesChart({ symbol }) {
         priceLineVisible: false,
         lastValueVisible: false,
       });
-      s.setData(calculateSMA(chartData, 50));
+      s.setData(seriesLine(tech, 'sma_50', firstTime));
       seriesRef.current.ma50 = s;
     }
     if (activeOverlays.has('ma200')) {
@@ -291,11 +302,14 @@ export default function PricesChart({ symbol }) {
         priceLineVisible: false,
         lastValueVisible: false,
       });
-      s.setData(calculateSMA(chartData, 200));
+      s.setData(seriesLine(tech, 'sma_200', firstTime));
       seriesRef.current.ma200 = s;
     }
     if (activeOverlays.has('bollinger')) {
-      const { upper, middle, lower } = calculateBollingerBands(chartData, 20, 2);
+      // Deux bandes servies ; la ligne médiane (SMA 20) ne l'est pas, elle
+      // n'est donc plus tracée plutôt que recalculée ici.
+      const upper = seriesLine(tech, 'bb_upper', firstTime);
+      const lower = seriesLine(tech, 'bb_lower', firstTime);
       const sUp = chart.addLineSeries({
         color: COLORS.bbUpper,
         lineWidth: 1,
@@ -305,14 +319,6 @@ export default function PricesChart({ symbol }) {
       });
       sUp.setData(upper);
       seriesRef.current.bbUpper = sUp;
-      const sMid = chart.addLineSeries({
-        color: COLORS.bbMid,
-        lineWidth: 1,
-        priceLineVisible: false,
-        lastValueVisible: false,
-      });
-      sMid.setData(middle);
-      seriesRef.current.bbMid = sMid;
       const sLow = chart.addLineSeries({
         color: COLORS.bbLower,
         lineWidth: 1,
@@ -323,7 +329,7 @@ export default function PricesChart({ symbol }) {
       sLow.setData(lower);
       seriesRef.current.bbLower = sLow;
     }
-  }, [chartData, activeOverlays]);
+  }, [chartData, activeOverlays, tech, firstTime]);
 
   // Volume panel
   useEffect(() => {
@@ -375,7 +381,7 @@ export default function PricesChart({ symbol }) {
     }
     if (!rsiContainerRef.current) return;
 
-    const rsiData = calculateRSI(chartData, 14);
+    const rsiData = seriesLine(tech, 'rsi_14', firstTime);
 
     if (chartsRef.current.rsi) {
       seriesRef.current.rsi?.setData(rsiData);
@@ -407,7 +413,7 @@ export default function PricesChart({ symbol }) {
     });
     chartsRef.current.rsi = chart;
     seriesRef.current.rsi = series;
-  }, [activeIndicators, chartData]);
+  }, [activeIndicators, chartData, tech, firstTime]);
 
   // MACD panel
   useEffect(() => {
@@ -423,7 +429,13 @@ export default function PricesChart({ symbol }) {
     }
     if (!macdContainerRef.current) return;
 
-    const { macdLine, signalLine, histogram } = calculateMACD(chartData);
+    const macdLine = seriesLine(tech, 'macd', firstTime);
+    const signalLine = seriesLine(tech, 'macd_signal', firstTime);
+    // Barres d'une seule teinte : l'histogramme est un écart, pas un jugement.
+    const histogram = seriesLine(tech, 'macd_hist', firstTime).map((p) => ({
+      ...p,
+      color: COLORS.textTertiary,
+    }));
 
     if (chartsRef.current.macd) {
       seriesRef.current.macdLine?.setData(macdLine);
@@ -454,7 +466,7 @@ export default function PricesChart({ symbol }) {
     seriesRef.current.macdLine = macdSeries;
     seriesRef.current.macdSignal = signalSeries;
     seriesRef.current.macdHist = histSeries;
-  }, [activeIndicators, chartData]);
+  }, [activeIndicators, chartData, tech, firstTime]);
 
   const toggleOverlay = (val) => {
     setActiveOverlays((prev) => {
@@ -489,6 +501,9 @@ export default function PricesChart({ symbol }) {
       </div>
     );
   }
+
+  // Les bougies restent si les indicateurs tombent : la panne est dite à part.
+  const techNotes = chartNotes(tech, firstTime);
 
   const mainHeight = 360;
   const subHeight = 100;
@@ -558,6 +573,14 @@ export default function PricesChart({ symbol }) {
           onChange={setTimeframe}
         />
       </div>
+
+      {techNotes.length > 0 && (
+        <div className="space-y-0.5 text-xxs text-text-tertiary">
+          {techNotes.map((n) => (
+            <div key={n}>{n}</div>
+          ))}
+        </div>
+      )}
 
       <div
         ref={mainContainerRef}

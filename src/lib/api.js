@@ -746,6 +746,10 @@ export const TICKER_FAMILIES = {
   // tomber que ses chiffres, avec leur raison) ; symbole inconnu → 404 NU,
   // qui remonte en erreur — il n'y a pas d'`out_of_coverage` ici.
   TEAR_SHEET: 'tear-sheet',
+  // Back #334 (R32-1). Indicateurs calculés sur la série `1day` ENTIÈRE.
+  // Toujours 200 pour un symbole connu ; symbole inconnu → 404 NU, qui
+  // remonte en erreur ; 503 si yfinance tombe (pas de repli côté back).
+  TECHNICALS: 'technicals',
 };
 
 // --- Portefeuille : le PREMIER chemin d'écriture du front ---------------------
