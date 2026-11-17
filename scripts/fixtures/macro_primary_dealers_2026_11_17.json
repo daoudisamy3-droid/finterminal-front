@@ -1,0 +1,3870 @@
+{
+  "_provenance": "route reelle du back (primary_dealers_positions, #365) avec le vrai NyFedClient, reseau reel le 2026-11-17 ; variantes rejouees sur les 19 series lues, une modification chacune : PDPOSTIPS-G11 muette, PDPOSGS-B +100 M$ sur la derniere semaine, PDPOSABS-TOT sans valeur numerique, semaine d'avant retiree de PDPOSMBS-TOT, 19 series muettes, client absent ; voir gen_macro_primary_dealers_2026_11_17.py",
+  "latest": {
+    "source": "nyfed",
+    "data": {
+      "as_of": "2026-11-04",
+      "data_age_days": 13,
+      "units": "millions de dollars, position nette (long − short)",
+      "window": {
+        "series_break": "SBN2024",
+        "from": "2024-07-03",
+        "to": "2026-11-04",
+        "weeks": 123,
+        "note": "Percentile sur la rupture SBN2024 seule : la NY Fed coupe ses séries à chaque révision du formulaire, les semaines antérieures ne sont pas raboutées."
+      },
+      "treasury_total": {
+        "label": "Trésor, total y compris TIPS",
+        "nyfed_label": "U.S. Treasury securities (excluding TIPS) — libellé de la NY Fed, contredit par la mesure : le total contient les TIPS (R55-0 §5.1)",
+        "identity": {
+          "rule": "bills + 7 tranches de coupons + taux variable + 4 tranches de TIPS",
+          "tolerance_musd": 2.0,
+          "week": "2026-11-04",
+          "status": "holds",
+          "decomposes_total": true,
+          "components_sum_musd": 467271.0,
+          "gap_musd": 0.0
+        },
+        "history": [
+          [
+            "2024-07-03",
+            312736.0
+          ],
+          [
+            "2024-07-10",
+            323122.0
+          ],
+          [
+            "2024-07-17",
+            318224.0
+          ],
+          [
+            "2024-07-24",
+            359135.0
+          ],
+          [
+            "2024-07-31",
+            315169.0
+          ],
+          [
+            "2024-08-07",
+            360644.0
+          ],
+          [
+            "2024-08-14",
+            327550.0
+          ],
+          [
+            "2024-08-21",
+            348669.0
+          ],
+          [
+            "2024-08-28",
+            329744.0
+          ],
+          [
+            "2024-09-04",
+            322765.0
+          ],
+          [
+            "2024-09-11",
+            322898.0
+          ],
+          [
+            "2024-09-18",
+            320076.0
+          ],
+          [
+            "2024-09-25",
+            310931.0
+          ],
+          [
+            "2024-10-02",
+            299774.0
+          ],
+          [
+            "2024-10-09",
+            289246.0
+          ],
+          [
+            "2024-10-16",
+            280638.0
+          ],
+          [
+            "2024-10-23",
+            253768.0
+          ],
+          [
+            "2024-10-30",
+            263516.0
+          ],
+          [
+            "2024-11-06",
+            256528.0
+          ],
+          [
+            "2024-11-13",
+            255332.0
+          ],
+          [
+            "2024-11-20",
+            275223.0
+          ],
+          [
+            "2024-11-27",
+            355891.0
+          ],
+          [
+            "2024-12-04",
+            341786.0
+          ],
+          [
+            "2024-12-11",
+            368815.0
+          ],
+          [
+            "2024-12-18",
+            394021.0
+          ],
+          [
+            "2024-12-25",
+            398063.0
+          ],
+          [
+            "2025-01-01",
+            374634.0
+          ],
+          [
+            "2025-01-08",
+            369505.0
+          ],
+          [
+            "2025-01-15",
+            357155.0
+          ],
+          [
+            "2025-01-22",
+            376285.0
+          ],
+          [
+            "2025-01-29",
+            394474.0
+          ],
+          [
+            "2025-02-05",
+            391418.0
+          ],
+          [
+            "2025-02-12",
+            408948.0
+          ],
+          [
+            "2025-02-19",
+            432230.0
+          ],
+          [
+            "2025-02-26",
+            455320.0
+          ],
+          [
+            "2025-03-05",
+            408204.0
+          ],
+          [
+            "2025-03-12",
+            405830.0
+          ],
+          [
+            "2025-03-19",
+            406699.0
+          ],
+          [
+            "2025-03-26",
+            418039.0
+          ],
+          [
+            "2025-04-02",
+            408663.0
+          ],
+          [
+            "2025-04-09",
+            406950.0
+          ],
+          [
+            "2025-04-16",
+            391786.0
+          ],
+          [
+            "2025-04-23",
+            394658.0
+          ],
+          [
+            "2025-04-30",
+            383227.0
+          ],
+          [
+            "2025-05-07",
+            370349.0
+          ],
+          [
+            "2025-05-14",
+            380221.0
+          ],
+          [
+            "2025-05-21",
+            350192.0
+          ],
+          [
+            "2025-05-28",
+            403729.0
+          ],
+          [
+            "2025-06-04",
+            384391.0
+          ],
+          [
+            "2025-06-11",
+            398656.0
+          ],
+          [
+            "2025-06-18",
+            411353.0
+          ],
+          [
+            "2025-06-25",
+            417439.0
+          ],
+          [
+            "2025-07-02",
+            393699.0
+          ],
+          [
+            "2025-07-09",
+            368234.0
+          ],
+          [
+            "2025-07-16",
+            341681.0
+          ],
+          [
+            "2025-07-23",
+            348983.0
+          ],
+          [
+            "2025-07-30",
+            362953.0
+          ],
+          [
+            "2025-08-06",
+            373746.0
+          ],
+          [
+            "2025-08-13",
+            376744.0
+          ],
+          [
+            "2025-08-20",
+            388327.0
+          ],
+          [
+            "2025-08-27",
+            325528.0
+          ],
+          [
+            "2025-09-03",
+            372781.0
+          ],
+          [
+            "2025-09-10",
+            408194.0
+          ],
+          [
+            "2025-09-17",
+            391020.0
+          ],
+          [
+            "2025-09-24",
+            390364.0
+          ],
+          [
+            "2025-10-01",
+            378284.0
+          ],
+          [
+            "2025-10-08",
+            391049.0
+          ],
+          [
+            "2025-10-15",
+            396392.0
+          ],
+          [
+            "2025-10-22",
+            382110.0
+          ],
+          [
+            "2025-10-29",
+            413347.0
+          ],
+          [
+            "2025-11-05",
+            382887.0
+          ],
+          [
+            "2025-11-12",
+            427123.0
+          ],
+          [
+            "2025-11-19",
+            420612.0
+          ],
+          [
+            "2025-11-26",
+            473169.0
+          ],
+          [
+            "2025-12-03",
+            404773.0
+          ],
+          [
+            "2025-12-10",
+            425644.0
+          ],
+          [
+            "2025-12-17",
+            455392.0
+          ],
+          [
+            "2025-12-24",
+            483529.0
+          ],
+          [
+            "2025-12-31",
+            476669.0
+          ],
+          [
+            "2026-01-07",
+            458820.0
+          ],
+          [
+            "2026-01-14",
+            471327.0
+          ],
+          [
+            "2026-01-21",
+            481900.0
+          ],
+          [
+            "2026-01-28",
+            535390.0
+          ],
+          [
+            "2026-02-04",
+            487484.0
+          ],
+          [
+            "2026-02-11",
+            498718.0
+          ],
+          [
+            "2026-02-18",
+            516562.0
+          ],
+          [
+            "2026-02-25",
+            531105.0
+          ],
+          [
+            "2026-03-04",
+            511471.0
+          ],
+          [
+            "2026-03-11",
+            530523.0
+          ],
+          [
+            "2026-03-18",
+            540028.0
+          ],
+          [
+            "2026-03-25",
+            557087.0
+          ],
+          [
+            "2026-04-01",
+            539632.0
+          ],
+          [
+            "2026-04-08",
+            530718.0
+          ],
+          [
+            "2026-04-15",
+            546887.0
+          ],
+          [
+            "2026-04-22",
+            518390.0
+          ],
+          [
+            "2026-04-29",
+            507728.0
+          ],
+          [
+            "2026-05-06",
+            500420.0
+          ],
+          [
+            "2026-05-13",
+            487431.0
+          ],
+          [
+            "2026-05-20",
+            451696.0
+          ],
+          [
+            "2026-05-27",
+            516656.0
+          ],
+          [
+            "2026-06-03",
+            477881.0
+          ],
+          [
+            "2026-06-10",
+            498615.0
+          ],
+          [
+            "2026-06-17",
+            492413.0
+          ],
+          [
+            "2026-06-24",
+            515551.0
+          ],
+          [
+            "2026-07-01",
+            464081.0
+          ],
+          [
+            "2026-07-08",
+            482980.0
+          ],
+          [
+            "2026-07-15",
+            467223.0
+          ],
+          [
+            "2026-07-22",
+            461590.0
+          ],
+          [
+            "2026-07-29",
+            473171.0
+          ],
+          [
+            "2026-08-05",
+            460282.0
+          ],
+          [
+            "2026-08-12",
+            444670.0
+          ],
+          [
+            "2026-08-19",
+            436406.0
+          ],
+          [
+            "2026-08-26",
+            477607.0
+          ],
+          [
+            "2026-09-02",
+            455185.0
+          ],
+          [
+            "2026-09-09",
+            460449.0
+          ],
+          [
+            "2026-09-16",
+            454557.0
+          ],
+          [
+            "2026-09-23",
+            470836.0
+          ],
+          [
+            "2026-09-30",
+            432032.0
+          ],
+          [
+            "2026-10-07",
+            444683.0
+          ],
+          [
+            "2026-10-14",
+            443498.0
+          ],
+          [
+            "2026-10-21",
+            425643.0
+          ],
+          [
+            "2026-10-28",
+            452759.0
+          ],
+          [
+            "2026-11-04",
+            467271.0
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "key": "treasury_total_incl_tips",
+          "label": "Trésor, total y compris TIPS",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGST-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 467271.0,
+          "change_1w_musd": 14512.0,
+          "percentile_in_break": 75.6,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_bills",
+          "label": "Trésor, bills",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-B",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 92044.0,
+          "change_1w_musd": -7813.0,
+          "percentile_in_break": 81.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_le2y",
+          "label": "Trésor, coupons ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 74983.0,
+          "change_1w_musd": 14320.0,
+          "percentile_in_break": 59.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_2_3y",
+          "label": "Trésor, coupons 2 à 3 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G2L3",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 16578.0,
+          "change_1w_musd": -15522.0,
+          "percentile_in_break": 40.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_3_6y",
+          "label": "Trésor, coupons 3 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G3L6",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 58500.0,
+          "change_1w_musd": 13526.0,
+          "percentile_in_break": 13.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_6_7y",
+          "label": "Trésor, coupons 6 à 7 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G6L7",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 30371.0,
+          "change_1w_musd": 3038.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_7_11y",
+          "label": "Trésor, coupons 7 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G7L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 37315.0,
+          "change_1w_musd": -432.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_11_21y",
+          "label": "Trésor, coupons 11 à 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G11L21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 71419.0,
+          "change_1w_musd": 3685.0,
+          "percentile_in_break": 96.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_gt21y",
+          "label": "Trésor, coupons > 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 42026.0,
+          "change_1w_musd": 561.0,
+          "percentile_in_break": 45.5,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_frn",
+          "label": "Trésor, taux variable",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-BFRN",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 2890.0,
+          "change_1w_musd": -1893.0,
+          "percentile_in_break": 8.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_le2y",
+          "label": "TIPS ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 28492.0,
+          "change_1w_musd": 2886.0,
+          "percentile_in_break": 100.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_2_6y",
+          "label": "TIPS 2 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 8439.0,
+          "change_1w_musd": 1111.0,
+          "percentile_in_break": 91.1,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_6_11y",
+          "label": "TIPS 6 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G6L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 3267.0,
+          "change_1w_musd": 1143.0,
+          "percentile_in_break": 52.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_gt11y",
+          "label": "TIPS > 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 947.0,
+          "change_1w_musd": -98.0,
+          "percentile_in_break": 78.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_ex_mbs_total",
+          "label": "Agences hors MBS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSFGS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 14893.0,
+          "change_1w_musd": -2965.0,
+          "percentile_in_break": 47.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_mbs_total",
+          "label": "MBS d'agence, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSMBS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 115529.0,
+          "change_1w_musd": -612.0,
+          "percentile_in_break": 38.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "corporate_total",
+          "label": "Obligations d'entreprise, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSCS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 18316.0,
+          "change_1w_musd": 6039.0,
+          "percentile_in_break": 92.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "municipal_total",
+          "label": "Municipales, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSSMGO-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 13338.0,
+          "change_1w_musd": -1410.0,
+          "percentile_in_break": 29.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "abs_total",
+          "label": "ABS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSABS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 11739.0,
+          "change_1w_musd": -684.0,
+          "percentile_in_break": 87.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        }
+      ],
+      "unavailable_keyids": []
+    }
+  },
+  "tips_series_down": {
+    "source": "nyfed",
+    "data": {
+      "as_of": "2026-11-04",
+      "data_age_days": 13,
+      "units": "millions de dollars, position nette (long − short)",
+      "window": {
+        "series_break": "SBN2024",
+        "from": "2024-07-03",
+        "to": "2026-11-04",
+        "weeks": 123,
+        "note": "Percentile sur la rupture SBN2024 seule : la NY Fed coupe ses séries à chaque révision du formulaire, les semaines antérieures ne sont pas raboutées."
+      },
+      "treasury_total": {
+        "label": "Trésor, total y compris TIPS",
+        "nyfed_label": "U.S. Treasury securities (excluding TIPS) — libellé de la NY Fed, contredit par la mesure : le total contient les TIPS (R55-0 §5.1)",
+        "identity": {
+          "rule": "bills + 7 tranches de coupons + taux variable + 4 tranches de TIPS",
+          "tolerance_musd": 2.0,
+          "week": "2026-11-04",
+          "status": "not_checkable",
+          "decomposes_total": false,
+          "missing_keyids": [
+            "PDPOSTIPS-G11"
+          ],
+          "components_sum_musd": null,
+          "gap_musd": null
+        },
+        "history": [
+          [
+            "2024-07-03",
+            312736.0
+          ],
+          [
+            "2024-07-10",
+            323122.0
+          ],
+          [
+            "2024-07-17",
+            318224.0
+          ],
+          [
+            "2024-07-24",
+            359135.0
+          ],
+          [
+            "2024-07-31",
+            315169.0
+          ],
+          [
+            "2024-08-07",
+            360644.0
+          ],
+          [
+            "2024-08-14",
+            327550.0
+          ],
+          [
+            "2024-08-21",
+            348669.0
+          ],
+          [
+            "2024-08-28",
+            329744.0
+          ],
+          [
+            "2024-09-04",
+            322765.0
+          ],
+          [
+            "2024-09-11",
+            322898.0
+          ],
+          [
+            "2024-09-18",
+            320076.0
+          ],
+          [
+            "2024-09-25",
+            310931.0
+          ],
+          [
+            "2024-10-02",
+            299774.0
+          ],
+          [
+            "2024-10-09",
+            289246.0
+          ],
+          [
+            "2024-10-16",
+            280638.0
+          ],
+          [
+            "2024-10-23",
+            253768.0
+          ],
+          [
+            "2024-10-30",
+            263516.0
+          ],
+          [
+            "2024-11-06",
+            256528.0
+          ],
+          [
+            "2024-11-13",
+            255332.0
+          ],
+          [
+            "2024-11-20",
+            275223.0
+          ],
+          [
+            "2024-11-27",
+            355891.0
+          ],
+          [
+            "2024-12-04",
+            341786.0
+          ],
+          [
+            "2024-12-11",
+            368815.0
+          ],
+          [
+            "2024-12-18",
+            394021.0
+          ],
+          [
+            "2024-12-25",
+            398063.0
+          ],
+          [
+            "2025-01-01",
+            374634.0
+          ],
+          [
+            "2025-01-08",
+            369505.0
+          ],
+          [
+            "2025-01-15",
+            357155.0
+          ],
+          [
+            "2025-01-22",
+            376285.0
+          ],
+          [
+            "2025-01-29",
+            394474.0
+          ],
+          [
+            "2025-02-05",
+            391418.0
+          ],
+          [
+            "2025-02-12",
+            408948.0
+          ],
+          [
+            "2025-02-19",
+            432230.0
+          ],
+          [
+            "2025-02-26",
+            455320.0
+          ],
+          [
+            "2025-03-05",
+            408204.0
+          ],
+          [
+            "2025-03-12",
+            405830.0
+          ],
+          [
+            "2025-03-19",
+            406699.0
+          ],
+          [
+            "2025-03-26",
+            418039.0
+          ],
+          [
+            "2025-04-02",
+            408663.0
+          ],
+          [
+            "2025-04-09",
+            406950.0
+          ],
+          [
+            "2025-04-16",
+            391786.0
+          ],
+          [
+            "2025-04-23",
+            394658.0
+          ],
+          [
+            "2025-04-30",
+            383227.0
+          ],
+          [
+            "2025-05-07",
+            370349.0
+          ],
+          [
+            "2025-05-14",
+            380221.0
+          ],
+          [
+            "2025-05-21",
+            350192.0
+          ],
+          [
+            "2025-05-28",
+            403729.0
+          ],
+          [
+            "2025-06-04",
+            384391.0
+          ],
+          [
+            "2025-06-11",
+            398656.0
+          ],
+          [
+            "2025-06-18",
+            411353.0
+          ],
+          [
+            "2025-06-25",
+            417439.0
+          ],
+          [
+            "2025-07-02",
+            393699.0
+          ],
+          [
+            "2025-07-09",
+            368234.0
+          ],
+          [
+            "2025-07-16",
+            341681.0
+          ],
+          [
+            "2025-07-23",
+            348983.0
+          ],
+          [
+            "2025-07-30",
+            362953.0
+          ],
+          [
+            "2025-08-06",
+            373746.0
+          ],
+          [
+            "2025-08-13",
+            376744.0
+          ],
+          [
+            "2025-08-20",
+            388327.0
+          ],
+          [
+            "2025-08-27",
+            325528.0
+          ],
+          [
+            "2025-09-03",
+            372781.0
+          ],
+          [
+            "2025-09-10",
+            408194.0
+          ],
+          [
+            "2025-09-17",
+            391020.0
+          ],
+          [
+            "2025-09-24",
+            390364.0
+          ],
+          [
+            "2025-10-01",
+            378284.0
+          ],
+          [
+            "2025-10-08",
+            391049.0
+          ],
+          [
+            "2025-10-15",
+            396392.0
+          ],
+          [
+            "2025-10-22",
+            382110.0
+          ],
+          [
+            "2025-10-29",
+            413347.0
+          ],
+          [
+            "2025-11-05",
+            382887.0
+          ],
+          [
+            "2025-11-12",
+            427123.0
+          ],
+          [
+            "2025-11-19",
+            420612.0
+          ],
+          [
+            "2025-11-26",
+            473169.0
+          ],
+          [
+            "2025-12-03",
+            404773.0
+          ],
+          [
+            "2025-12-10",
+            425644.0
+          ],
+          [
+            "2025-12-17",
+            455392.0
+          ],
+          [
+            "2025-12-24",
+            483529.0
+          ],
+          [
+            "2025-12-31",
+            476669.0
+          ],
+          [
+            "2026-01-07",
+            458820.0
+          ],
+          [
+            "2026-01-14",
+            471327.0
+          ],
+          [
+            "2026-01-21",
+            481900.0
+          ],
+          [
+            "2026-01-28",
+            535390.0
+          ],
+          [
+            "2026-02-04",
+            487484.0
+          ],
+          [
+            "2026-02-11",
+            498718.0
+          ],
+          [
+            "2026-02-18",
+            516562.0
+          ],
+          [
+            "2026-02-25",
+            531105.0
+          ],
+          [
+            "2026-03-04",
+            511471.0
+          ],
+          [
+            "2026-03-11",
+            530523.0
+          ],
+          [
+            "2026-03-18",
+            540028.0
+          ],
+          [
+            "2026-03-25",
+            557087.0
+          ],
+          [
+            "2026-04-01",
+            539632.0
+          ],
+          [
+            "2026-04-08",
+            530718.0
+          ],
+          [
+            "2026-04-15",
+            546887.0
+          ],
+          [
+            "2026-04-22",
+            518390.0
+          ],
+          [
+            "2026-04-29",
+            507728.0
+          ],
+          [
+            "2026-05-06",
+            500420.0
+          ],
+          [
+            "2026-05-13",
+            487431.0
+          ],
+          [
+            "2026-05-20",
+            451696.0
+          ],
+          [
+            "2026-05-27",
+            516656.0
+          ],
+          [
+            "2026-06-03",
+            477881.0
+          ],
+          [
+            "2026-06-10",
+            498615.0
+          ],
+          [
+            "2026-06-17",
+            492413.0
+          ],
+          [
+            "2026-06-24",
+            515551.0
+          ],
+          [
+            "2026-07-01",
+            464081.0
+          ],
+          [
+            "2026-07-08",
+            482980.0
+          ],
+          [
+            "2026-07-15",
+            467223.0
+          ],
+          [
+            "2026-07-22",
+            461590.0
+          ],
+          [
+            "2026-07-29",
+            473171.0
+          ],
+          [
+            "2026-08-05",
+            460282.0
+          ],
+          [
+            "2026-08-12",
+            444670.0
+          ],
+          [
+            "2026-08-19",
+            436406.0
+          ],
+          [
+            "2026-08-26",
+            477607.0
+          ],
+          [
+            "2026-09-02",
+            455185.0
+          ],
+          [
+            "2026-09-09",
+            460449.0
+          ],
+          [
+            "2026-09-16",
+            454557.0
+          ],
+          [
+            "2026-09-23",
+            470836.0
+          ],
+          [
+            "2026-09-30",
+            432032.0
+          ],
+          [
+            "2026-10-07",
+            444683.0
+          ],
+          [
+            "2026-10-14",
+            443498.0
+          ],
+          [
+            "2026-10-21",
+            425643.0
+          ],
+          [
+            "2026-10-28",
+            452759.0
+          ],
+          [
+            "2026-11-04",
+            467271.0
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "key": "treasury_total_incl_tips",
+          "label": "Trésor, total y compris TIPS",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGST-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 467271.0,
+          "change_1w_musd": 14512.0,
+          "percentile_in_break": 75.6,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_bills",
+          "label": "Trésor, bills",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-B",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 92044.0,
+          "change_1w_musd": -7813.0,
+          "percentile_in_break": 81.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_le2y",
+          "label": "Trésor, coupons ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 74983.0,
+          "change_1w_musd": 14320.0,
+          "percentile_in_break": 59.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_2_3y",
+          "label": "Trésor, coupons 2 à 3 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G2L3",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 16578.0,
+          "change_1w_musd": -15522.0,
+          "percentile_in_break": 40.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_3_6y",
+          "label": "Trésor, coupons 3 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G3L6",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 58500.0,
+          "change_1w_musd": 13526.0,
+          "percentile_in_break": 13.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_6_7y",
+          "label": "Trésor, coupons 6 à 7 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G6L7",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 30371.0,
+          "change_1w_musd": 3038.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_7_11y",
+          "label": "Trésor, coupons 7 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G7L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 37315.0,
+          "change_1w_musd": -432.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_11_21y",
+          "label": "Trésor, coupons 11 à 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G11L21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 71419.0,
+          "change_1w_musd": 3685.0,
+          "percentile_in_break": 96.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_gt21y",
+          "label": "Trésor, coupons > 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 42026.0,
+          "change_1w_musd": 561.0,
+          "percentile_in_break": 45.5,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_frn",
+          "label": "Trésor, taux variable",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-BFRN",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 2890.0,
+          "change_1w_musd": -1893.0,
+          "percentile_in_break": 8.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_le2y",
+          "label": "TIPS ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 28492.0,
+          "change_1w_musd": 2886.0,
+          "percentile_in_break": 100.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_2_6y",
+          "label": "TIPS 2 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 8439.0,
+          "change_1w_musd": 1111.0,
+          "percentile_in_break": 91.1,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_6_11y",
+          "label": "TIPS 6 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G6L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 3267.0,
+          "change_1w_musd": 1143.0,
+          "percentile_in_break": 52.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_gt11y",
+          "label": "TIPS > 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G11",
+          "status": "unavailable",
+          "unavailable_reason": "series_unreachable"
+        },
+        {
+          "key": "agency_ex_mbs_total",
+          "label": "Agences hors MBS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSFGS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 14893.0,
+          "change_1w_musd": -2965.0,
+          "percentile_in_break": 47.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_mbs_total",
+          "label": "MBS d'agence, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSMBS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 115529.0,
+          "change_1w_musd": -612.0,
+          "percentile_in_break": 38.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "corporate_total",
+          "label": "Obligations d'entreprise, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSCS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 18316.0,
+          "change_1w_musd": 6039.0,
+          "percentile_in_break": 92.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "municipal_total",
+          "label": "Municipales, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSSMGO-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 13338.0,
+          "change_1w_musd": -1410.0,
+          "percentile_in_break": 29.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "abs_total",
+          "label": "ABS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSABS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 11739.0,
+          "change_1w_musd": -684.0,
+          "percentile_in_break": 87.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        }
+      ],
+      "unavailable_keyids": [
+        "PDPOSTIPS-G11"
+      ]
+    }
+  },
+  "identity_broken": {
+    "source": "nyfed",
+    "data": {
+      "as_of": "2026-11-04",
+      "data_age_days": 13,
+      "units": "millions de dollars, position nette (long − short)",
+      "window": {
+        "series_break": "SBN2024",
+        "from": "2024-07-03",
+        "to": "2026-11-04",
+        "weeks": 123,
+        "note": "Percentile sur la rupture SBN2024 seule : la NY Fed coupe ses séries à chaque révision du formulaire, les semaines antérieures ne sont pas raboutées."
+      },
+      "treasury_total": {
+        "label": "Trésor, total y compris TIPS",
+        "nyfed_label": "U.S. Treasury securities (excluding TIPS) — libellé de la NY Fed, contredit par la mesure : le total contient les TIPS (R55-0 §5.1)",
+        "identity": {
+          "rule": "bills + 7 tranches de coupons + taux variable + 4 tranches de TIPS",
+          "tolerance_musd": 2.0,
+          "week": "2026-11-04",
+          "status": "broken",
+          "decomposes_total": false,
+          "components_sum_musd": 467371.0,
+          "gap_musd": -100.0
+        },
+        "history": [
+          [
+            "2024-07-03",
+            312736.0
+          ],
+          [
+            "2024-07-10",
+            323122.0
+          ],
+          [
+            "2024-07-17",
+            318224.0
+          ],
+          [
+            "2024-07-24",
+            359135.0
+          ],
+          [
+            "2024-07-31",
+            315169.0
+          ],
+          [
+            "2024-08-07",
+            360644.0
+          ],
+          [
+            "2024-08-14",
+            327550.0
+          ],
+          [
+            "2024-08-21",
+            348669.0
+          ],
+          [
+            "2024-08-28",
+            329744.0
+          ],
+          [
+            "2024-09-04",
+            322765.0
+          ],
+          [
+            "2024-09-11",
+            322898.0
+          ],
+          [
+            "2024-09-18",
+            320076.0
+          ],
+          [
+            "2024-09-25",
+            310931.0
+          ],
+          [
+            "2024-10-02",
+            299774.0
+          ],
+          [
+            "2024-10-09",
+            289246.0
+          ],
+          [
+            "2024-10-16",
+            280638.0
+          ],
+          [
+            "2024-10-23",
+            253768.0
+          ],
+          [
+            "2024-10-30",
+            263516.0
+          ],
+          [
+            "2024-11-06",
+            256528.0
+          ],
+          [
+            "2024-11-13",
+            255332.0
+          ],
+          [
+            "2024-11-20",
+            275223.0
+          ],
+          [
+            "2024-11-27",
+            355891.0
+          ],
+          [
+            "2024-12-04",
+            341786.0
+          ],
+          [
+            "2024-12-11",
+            368815.0
+          ],
+          [
+            "2024-12-18",
+            394021.0
+          ],
+          [
+            "2024-12-25",
+            398063.0
+          ],
+          [
+            "2025-01-01",
+            374634.0
+          ],
+          [
+            "2025-01-08",
+            369505.0
+          ],
+          [
+            "2025-01-15",
+            357155.0
+          ],
+          [
+            "2025-01-22",
+            376285.0
+          ],
+          [
+            "2025-01-29",
+            394474.0
+          ],
+          [
+            "2025-02-05",
+            391418.0
+          ],
+          [
+            "2025-02-12",
+            408948.0
+          ],
+          [
+            "2025-02-19",
+            432230.0
+          ],
+          [
+            "2025-02-26",
+            455320.0
+          ],
+          [
+            "2025-03-05",
+            408204.0
+          ],
+          [
+            "2025-03-12",
+            405830.0
+          ],
+          [
+            "2025-03-19",
+            406699.0
+          ],
+          [
+            "2025-03-26",
+            418039.0
+          ],
+          [
+            "2025-04-02",
+            408663.0
+          ],
+          [
+            "2025-04-09",
+            406950.0
+          ],
+          [
+            "2025-04-16",
+            391786.0
+          ],
+          [
+            "2025-04-23",
+            394658.0
+          ],
+          [
+            "2025-04-30",
+            383227.0
+          ],
+          [
+            "2025-05-07",
+            370349.0
+          ],
+          [
+            "2025-05-14",
+            380221.0
+          ],
+          [
+            "2025-05-21",
+            350192.0
+          ],
+          [
+            "2025-05-28",
+            403729.0
+          ],
+          [
+            "2025-06-04",
+            384391.0
+          ],
+          [
+            "2025-06-11",
+            398656.0
+          ],
+          [
+            "2025-06-18",
+            411353.0
+          ],
+          [
+            "2025-06-25",
+            417439.0
+          ],
+          [
+            "2025-07-02",
+            393699.0
+          ],
+          [
+            "2025-07-09",
+            368234.0
+          ],
+          [
+            "2025-07-16",
+            341681.0
+          ],
+          [
+            "2025-07-23",
+            348983.0
+          ],
+          [
+            "2025-07-30",
+            362953.0
+          ],
+          [
+            "2025-08-06",
+            373746.0
+          ],
+          [
+            "2025-08-13",
+            376744.0
+          ],
+          [
+            "2025-08-20",
+            388327.0
+          ],
+          [
+            "2025-08-27",
+            325528.0
+          ],
+          [
+            "2025-09-03",
+            372781.0
+          ],
+          [
+            "2025-09-10",
+            408194.0
+          ],
+          [
+            "2025-09-17",
+            391020.0
+          ],
+          [
+            "2025-09-24",
+            390364.0
+          ],
+          [
+            "2025-10-01",
+            378284.0
+          ],
+          [
+            "2025-10-08",
+            391049.0
+          ],
+          [
+            "2025-10-15",
+            396392.0
+          ],
+          [
+            "2025-10-22",
+            382110.0
+          ],
+          [
+            "2025-10-29",
+            413347.0
+          ],
+          [
+            "2025-11-05",
+            382887.0
+          ],
+          [
+            "2025-11-12",
+            427123.0
+          ],
+          [
+            "2025-11-19",
+            420612.0
+          ],
+          [
+            "2025-11-26",
+            473169.0
+          ],
+          [
+            "2025-12-03",
+            404773.0
+          ],
+          [
+            "2025-12-10",
+            425644.0
+          ],
+          [
+            "2025-12-17",
+            455392.0
+          ],
+          [
+            "2025-12-24",
+            483529.0
+          ],
+          [
+            "2025-12-31",
+            476669.0
+          ],
+          [
+            "2026-01-07",
+            458820.0
+          ],
+          [
+            "2026-01-14",
+            471327.0
+          ],
+          [
+            "2026-01-21",
+            481900.0
+          ],
+          [
+            "2026-01-28",
+            535390.0
+          ],
+          [
+            "2026-02-04",
+            487484.0
+          ],
+          [
+            "2026-02-11",
+            498718.0
+          ],
+          [
+            "2026-02-18",
+            516562.0
+          ],
+          [
+            "2026-02-25",
+            531105.0
+          ],
+          [
+            "2026-03-04",
+            511471.0
+          ],
+          [
+            "2026-03-11",
+            530523.0
+          ],
+          [
+            "2026-03-18",
+            540028.0
+          ],
+          [
+            "2026-03-25",
+            557087.0
+          ],
+          [
+            "2026-04-01",
+            539632.0
+          ],
+          [
+            "2026-04-08",
+            530718.0
+          ],
+          [
+            "2026-04-15",
+            546887.0
+          ],
+          [
+            "2026-04-22",
+            518390.0
+          ],
+          [
+            "2026-04-29",
+            507728.0
+          ],
+          [
+            "2026-05-06",
+            500420.0
+          ],
+          [
+            "2026-05-13",
+            487431.0
+          ],
+          [
+            "2026-05-20",
+            451696.0
+          ],
+          [
+            "2026-05-27",
+            516656.0
+          ],
+          [
+            "2026-06-03",
+            477881.0
+          ],
+          [
+            "2026-06-10",
+            498615.0
+          ],
+          [
+            "2026-06-17",
+            492413.0
+          ],
+          [
+            "2026-06-24",
+            515551.0
+          ],
+          [
+            "2026-07-01",
+            464081.0
+          ],
+          [
+            "2026-07-08",
+            482980.0
+          ],
+          [
+            "2026-07-15",
+            467223.0
+          ],
+          [
+            "2026-07-22",
+            461590.0
+          ],
+          [
+            "2026-07-29",
+            473171.0
+          ],
+          [
+            "2026-08-05",
+            460282.0
+          ],
+          [
+            "2026-08-12",
+            444670.0
+          ],
+          [
+            "2026-08-19",
+            436406.0
+          ],
+          [
+            "2026-08-26",
+            477607.0
+          ],
+          [
+            "2026-09-02",
+            455185.0
+          ],
+          [
+            "2026-09-09",
+            460449.0
+          ],
+          [
+            "2026-09-16",
+            454557.0
+          ],
+          [
+            "2026-09-23",
+            470836.0
+          ],
+          [
+            "2026-09-30",
+            432032.0
+          ],
+          [
+            "2026-10-07",
+            444683.0
+          ],
+          [
+            "2026-10-14",
+            443498.0
+          ],
+          [
+            "2026-10-21",
+            425643.0
+          ],
+          [
+            "2026-10-28",
+            452759.0
+          ],
+          [
+            "2026-11-04",
+            467271.0
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "key": "treasury_total_incl_tips",
+          "label": "Trésor, total y compris TIPS",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGST-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 467271.0,
+          "change_1w_musd": 14512.0,
+          "percentile_in_break": 75.6,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_bills",
+          "label": "Trésor, bills",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-B",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 92144.0,
+          "change_1w_musd": -7713.0,
+          "percentile_in_break": 81.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_le2y",
+          "label": "Trésor, coupons ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 74983.0,
+          "change_1w_musd": 14320.0,
+          "percentile_in_break": 59.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_2_3y",
+          "label": "Trésor, coupons 2 à 3 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G2L3",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 16578.0,
+          "change_1w_musd": -15522.0,
+          "percentile_in_break": 40.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_3_6y",
+          "label": "Trésor, coupons 3 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G3L6",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 58500.0,
+          "change_1w_musd": 13526.0,
+          "percentile_in_break": 13.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_6_7y",
+          "label": "Trésor, coupons 6 à 7 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G6L7",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 30371.0,
+          "change_1w_musd": 3038.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_7_11y",
+          "label": "Trésor, coupons 7 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G7L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 37315.0,
+          "change_1w_musd": -432.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_11_21y",
+          "label": "Trésor, coupons 11 à 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G11L21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 71419.0,
+          "change_1w_musd": 3685.0,
+          "percentile_in_break": 96.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_gt21y",
+          "label": "Trésor, coupons > 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 42026.0,
+          "change_1w_musd": 561.0,
+          "percentile_in_break": 45.5,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_frn",
+          "label": "Trésor, taux variable",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-BFRN",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 2890.0,
+          "change_1w_musd": -1893.0,
+          "percentile_in_break": 8.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_le2y",
+          "label": "TIPS ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 28492.0,
+          "change_1w_musd": 2886.0,
+          "percentile_in_break": 100.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_2_6y",
+          "label": "TIPS 2 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 8439.0,
+          "change_1w_musd": 1111.0,
+          "percentile_in_break": 91.1,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_6_11y",
+          "label": "TIPS 6 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G6L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 3267.0,
+          "change_1w_musd": 1143.0,
+          "percentile_in_break": 52.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_gt11y",
+          "label": "TIPS > 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 947.0,
+          "change_1w_musd": -98.0,
+          "percentile_in_break": 78.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_ex_mbs_total",
+          "label": "Agences hors MBS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSFGS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 14893.0,
+          "change_1w_musd": -2965.0,
+          "percentile_in_break": 47.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_mbs_total",
+          "label": "MBS d'agence, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSMBS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 115529.0,
+          "change_1w_musd": -612.0,
+          "percentile_in_break": 38.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "corporate_total",
+          "label": "Obligations d'entreprise, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSCS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 18316.0,
+          "change_1w_musd": 6039.0,
+          "percentile_in_break": 92.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "municipal_total",
+          "label": "Municipales, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSSMGO-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 13338.0,
+          "change_1w_musd": -1410.0,
+          "percentile_in_break": 29.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "abs_total",
+          "label": "ABS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSABS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 11739.0,
+          "change_1w_musd": -684.0,
+          "percentile_in_break": 87.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        }
+      ],
+      "unavailable_keyids": []
+    }
+  },
+  "no_numeric": {
+    "source": "nyfed",
+    "data": {
+      "as_of": "2026-11-04",
+      "data_age_days": 13,
+      "units": "millions de dollars, position nette (long − short)",
+      "window": {
+        "series_break": "SBN2024",
+        "from": "2024-07-03",
+        "to": "2026-11-04",
+        "weeks": 123,
+        "note": "Percentile sur la rupture SBN2024 seule : la NY Fed coupe ses séries à chaque révision du formulaire, les semaines antérieures ne sont pas raboutées."
+      },
+      "treasury_total": {
+        "label": "Trésor, total y compris TIPS",
+        "nyfed_label": "U.S. Treasury securities (excluding TIPS) — libellé de la NY Fed, contredit par la mesure : le total contient les TIPS (R55-0 §5.1)",
+        "identity": {
+          "rule": "bills + 7 tranches de coupons + taux variable + 4 tranches de TIPS",
+          "tolerance_musd": 2.0,
+          "week": "2026-11-04",
+          "status": "holds",
+          "decomposes_total": true,
+          "components_sum_musd": 467271.0,
+          "gap_musd": 0.0
+        },
+        "history": [
+          [
+            "2024-07-03",
+            312736.0
+          ],
+          [
+            "2024-07-10",
+            323122.0
+          ],
+          [
+            "2024-07-17",
+            318224.0
+          ],
+          [
+            "2024-07-24",
+            359135.0
+          ],
+          [
+            "2024-07-31",
+            315169.0
+          ],
+          [
+            "2024-08-07",
+            360644.0
+          ],
+          [
+            "2024-08-14",
+            327550.0
+          ],
+          [
+            "2024-08-21",
+            348669.0
+          ],
+          [
+            "2024-08-28",
+            329744.0
+          ],
+          [
+            "2024-09-04",
+            322765.0
+          ],
+          [
+            "2024-09-11",
+            322898.0
+          ],
+          [
+            "2024-09-18",
+            320076.0
+          ],
+          [
+            "2024-09-25",
+            310931.0
+          ],
+          [
+            "2024-10-02",
+            299774.0
+          ],
+          [
+            "2024-10-09",
+            289246.0
+          ],
+          [
+            "2024-10-16",
+            280638.0
+          ],
+          [
+            "2024-10-23",
+            253768.0
+          ],
+          [
+            "2024-10-30",
+            263516.0
+          ],
+          [
+            "2024-11-06",
+            256528.0
+          ],
+          [
+            "2024-11-13",
+            255332.0
+          ],
+          [
+            "2024-11-20",
+            275223.0
+          ],
+          [
+            "2024-11-27",
+            355891.0
+          ],
+          [
+            "2024-12-04",
+            341786.0
+          ],
+          [
+            "2024-12-11",
+            368815.0
+          ],
+          [
+            "2024-12-18",
+            394021.0
+          ],
+          [
+            "2024-12-25",
+            398063.0
+          ],
+          [
+            "2025-01-01",
+            374634.0
+          ],
+          [
+            "2025-01-08",
+            369505.0
+          ],
+          [
+            "2025-01-15",
+            357155.0
+          ],
+          [
+            "2025-01-22",
+            376285.0
+          ],
+          [
+            "2025-01-29",
+            394474.0
+          ],
+          [
+            "2025-02-05",
+            391418.0
+          ],
+          [
+            "2025-02-12",
+            408948.0
+          ],
+          [
+            "2025-02-19",
+            432230.0
+          ],
+          [
+            "2025-02-26",
+            455320.0
+          ],
+          [
+            "2025-03-05",
+            408204.0
+          ],
+          [
+            "2025-03-12",
+            405830.0
+          ],
+          [
+            "2025-03-19",
+            406699.0
+          ],
+          [
+            "2025-03-26",
+            418039.0
+          ],
+          [
+            "2025-04-02",
+            408663.0
+          ],
+          [
+            "2025-04-09",
+            406950.0
+          ],
+          [
+            "2025-04-16",
+            391786.0
+          ],
+          [
+            "2025-04-23",
+            394658.0
+          ],
+          [
+            "2025-04-30",
+            383227.0
+          ],
+          [
+            "2025-05-07",
+            370349.0
+          ],
+          [
+            "2025-05-14",
+            380221.0
+          ],
+          [
+            "2025-05-21",
+            350192.0
+          ],
+          [
+            "2025-05-28",
+            403729.0
+          ],
+          [
+            "2025-06-04",
+            384391.0
+          ],
+          [
+            "2025-06-11",
+            398656.0
+          ],
+          [
+            "2025-06-18",
+            411353.0
+          ],
+          [
+            "2025-06-25",
+            417439.0
+          ],
+          [
+            "2025-07-02",
+            393699.0
+          ],
+          [
+            "2025-07-09",
+            368234.0
+          ],
+          [
+            "2025-07-16",
+            341681.0
+          ],
+          [
+            "2025-07-23",
+            348983.0
+          ],
+          [
+            "2025-07-30",
+            362953.0
+          ],
+          [
+            "2025-08-06",
+            373746.0
+          ],
+          [
+            "2025-08-13",
+            376744.0
+          ],
+          [
+            "2025-08-20",
+            388327.0
+          ],
+          [
+            "2025-08-27",
+            325528.0
+          ],
+          [
+            "2025-09-03",
+            372781.0
+          ],
+          [
+            "2025-09-10",
+            408194.0
+          ],
+          [
+            "2025-09-17",
+            391020.0
+          ],
+          [
+            "2025-09-24",
+            390364.0
+          ],
+          [
+            "2025-10-01",
+            378284.0
+          ],
+          [
+            "2025-10-08",
+            391049.0
+          ],
+          [
+            "2025-10-15",
+            396392.0
+          ],
+          [
+            "2025-10-22",
+            382110.0
+          ],
+          [
+            "2025-10-29",
+            413347.0
+          ],
+          [
+            "2025-11-05",
+            382887.0
+          ],
+          [
+            "2025-11-12",
+            427123.0
+          ],
+          [
+            "2025-11-19",
+            420612.0
+          ],
+          [
+            "2025-11-26",
+            473169.0
+          ],
+          [
+            "2025-12-03",
+            404773.0
+          ],
+          [
+            "2025-12-10",
+            425644.0
+          ],
+          [
+            "2025-12-17",
+            455392.0
+          ],
+          [
+            "2025-12-24",
+            483529.0
+          ],
+          [
+            "2025-12-31",
+            476669.0
+          ],
+          [
+            "2026-01-07",
+            458820.0
+          ],
+          [
+            "2026-01-14",
+            471327.0
+          ],
+          [
+            "2026-01-21",
+            481900.0
+          ],
+          [
+            "2026-01-28",
+            535390.0
+          ],
+          [
+            "2026-02-04",
+            487484.0
+          ],
+          [
+            "2026-02-11",
+            498718.0
+          ],
+          [
+            "2026-02-18",
+            516562.0
+          ],
+          [
+            "2026-02-25",
+            531105.0
+          ],
+          [
+            "2026-03-04",
+            511471.0
+          ],
+          [
+            "2026-03-11",
+            530523.0
+          ],
+          [
+            "2026-03-18",
+            540028.0
+          ],
+          [
+            "2026-03-25",
+            557087.0
+          ],
+          [
+            "2026-04-01",
+            539632.0
+          ],
+          [
+            "2026-04-08",
+            530718.0
+          ],
+          [
+            "2026-04-15",
+            546887.0
+          ],
+          [
+            "2026-04-22",
+            518390.0
+          ],
+          [
+            "2026-04-29",
+            507728.0
+          ],
+          [
+            "2026-05-06",
+            500420.0
+          ],
+          [
+            "2026-05-13",
+            487431.0
+          ],
+          [
+            "2026-05-20",
+            451696.0
+          ],
+          [
+            "2026-05-27",
+            516656.0
+          ],
+          [
+            "2026-06-03",
+            477881.0
+          ],
+          [
+            "2026-06-10",
+            498615.0
+          ],
+          [
+            "2026-06-17",
+            492413.0
+          ],
+          [
+            "2026-06-24",
+            515551.0
+          ],
+          [
+            "2026-07-01",
+            464081.0
+          ],
+          [
+            "2026-07-08",
+            482980.0
+          ],
+          [
+            "2026-07-15",
+            467223.0
+          ],
+          [
+            "2026-07-22",
+            461590.0
+          ],
+          [
+            "2026-07-29",
+            473171.0
+          ],
+          [
+            "2026-08-05",
+            460282.0
+          ],
+          [
+            "2026-08-12",
+            444670.0
+          ],
+          [
+            "2026-08-19",
+            436406.0
+          ],
+          [
+            "2026-08-26",
+            477607.0
+          ],
+          [
+            "2026-09-02",
+            455185.0
+          ],
+          [
+            "2026-09-09",
+            460449.0
+          ],
+          [
+            "2026-09-16",
+            454557.0
+          ],
+          [
+            "2026-09-23",
+            470836.0
+          ],
+          [
+            "2026-09-30",
+            432032.0
+          ],
+          [
+            "2026-10-07",
+            444683.0
+          ],
+          [
+            "2026-10-14",
+            443498.0
+          ],
+          [
+            "2026-10-21",
+            425643.0
+          ],
+          [
+            "2026-10-28",
+            452759.0
+          ],
+          [
+            "2026-11-04",
+            467271.0
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "key": "treasury_total_incl_tips",
+          "label": "Trésor, total y compris TIPS",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGST-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 467271.0,
+          "change_1w_musd": 14512.0,
+          "percentile_in_break": 75.6,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_bills",
+          "label": "Trésor, bills",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-B",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 92044.0,
+          "change_1w_musd": -7813.0,
+          "percentile_in_break": 81.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_le2y",
+          "label": "Trésor, coupons ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 74983.0,
+          "change_1w_musd": 14320.0,
+          "percentile_in_break": 59.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_2_3y",
+          "label": "Trésor, coupons 2 à 3 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G2L3",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 16578.0,
+          "change_1w_musd": -15522.0,
+          "percentile_in_break": 40.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_3_6y",
+          "label": "Trésor, coupons 3 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G3L6",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 58500.0,
+          "change_1w_musd": 13526.0,
+          "percentile_in_break": 13.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_6_7y",
+          "label": "Trésor, coupons 6 à 7 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G6L7",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 30371.0,
+          "change_1w_musd": 3038.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_7_11y",
+          "label": "Trésor, coupons 7 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G7L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 37315.0,
+          "change_1w_musd": -432.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_11_21y",
+          "label": "Trésor, coupons 11 à 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G11L21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 71419.0,
+          "change_1w_musd": 3685.0,
+          "percentile_in_break": 96.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_gt21y",
+          "label": "Trésor, coupons > 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 42026.0,
+          "change_1w_musd": 561.0,
+          "percentile_in_break": 45.5,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_frn",
+          "label": "Trésor, taux variable",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-BFRN",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 2890.0,
+          "change_1w_musd": -1893.0,
+          "percentile_in_break": 8.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_le2y",
+          "label": "TIPS ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 28492.0,
+          "change_1w_musd": 2886.0,
+          "percentile_in_break": 100.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_2_6y",
+          "label": "TIPS 2 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 8439.0,
+          "change_1w_musd": 1111.0,
+          "percentile_in_break": 91.1,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_6_11y",
+          "label": "TIPS 6 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G6L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 3267.0,
+          "change_1w_musd": 1143.0,
+          "percentile_in_break": 52.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_gt11y",
+          "label": "TIPS > 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 947.0,
+          "change_1w_musd": -98.0,
+          "percentile_in_break": 78.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_ex_mbs_total",
+          "label": "Agences hors MBS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSFGS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 14893.0,
+          "change_1w_musd": -2965.0,
+          "percentile_in_break": 47.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_mbs_total",
+          "label": "MBS d'agence, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSMBS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 115529.0,
+          "change_1w_musd": -612.0,
+          "percentile_in_break": 38.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "corporate_total",
+          "label": "Obligations d'entreprise, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSCS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 18316.0,
+          "change_1w_musd": 6039.0,
+          "percentile_in_break": 92.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "municipal_total",
+          "label": "Municipales, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSSMGO-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 13338.0,
+          "change_1w_musd": -1410.0,
+          "percentile_in_break": 29.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "abs_total",
+          "label": "ABS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSABS-TOT",
+          "status": "unavailable",
+          "unavailable_reason": "no_numeric_value_in_break"
+        }
+      ],
+      "unavailable_keyids": [
+        "PDPOSABS-TOT"
+      ]
+    }
+  },
+  "no_previous_week": {
+    "source": "nyfed",
+    "data": {
+      "as_of": "2026-11-04",
+      "data_age_days": 13,
+      "units": "millions de dollars, position nette (long − short)",
+      "window": {
+        "series_break": "SBN2024",
+        "from": "2024-07-03",
+        "to": "2026-11-04",
+        "weeks": 123,
+        "note": "Percentile sur la rupture SBN2024 seule : la NY Fed coupe ses séries à chaque révision du formulaire, les semaines antérieures ne sont pas raboutées."
+      },
+      "treasury_total": {
+        "label": "Trésor, total y compris TIPS",
+        "nyfed_label": "U.S. Treasury securities (excluding TIPS) — libellé de la NY Fed, contredit par la mesure : le total contient les TIPS (R55-0 §5.1)",
+        "identity": {
+          "rule": "bills + 7 tranches de coupons + taux variable + 4 tranches de TIPS",
+          "tolerance_musd": 2.0,
+          "week": "2026-11-04",
+          "status": "holds",
+          "decomposes_total": true,
+          "components_sum_musd": 467271.0,
+          "gap_musd": 0.0
+        },
+        "history": [
+          [
+            "2024-07-03",
+            312736.0
+          ],
+          [
+            "2024-07-10",
+            323122.0
+          ],
+          [
+            "2024-07-17",
+            318224.0
+          ],
+          [
+            "2024-07-24",
+            359135.0
+          ],
+          [
+            "2024-07-31",
+            315169.0
+          ],
+          [
+            "2024-08-07",
+            360644.0
+          ],
+          [
+            "2024-08-14",
+            327550.0
+          ],
+          [
+            "2024-08-21",
+            348669.0
+          ],
+          [
+            "2024-08-28",
+            329744.0
+          ],
+          [
+            "2024-09-04",
+            322765.0
+          ],
+          [
+            "2024-09-11",
+            322898.0
+          ],
+          [
+            "2024-09-18",
+            320076.0
+          ],
+          [
+            "2024-09-25",
+            310931.0
+          ],
+          [
+            "2024-10-02",
+            299774.0
+          ],
+          [
+            "2024-10-09",
+            289246.0
+          ],
+          [
+            "2024-10-16",
+            280638.0
+          ],
+          [
+            "2024-10-23",
+            253768.0
+          ],
+          [
+            "2024-10-30",
+            263516.0
+          ],
+          [
+            "2024-11-06",
+            256528.0
+          ],
+          [
+            "2024-11-13",
+            255332.0
+          ],
+          [
+            "2024-11-20",
+            275223.0
+          ],
+          [
+            "2024-11-27",
+            355891.0
+          ],
+          [
+            "2024-12-04",
+            341786.0
+          ],
+          [
+            "2024-12-11",
+            368815.0
+          ],
+          [
+            "2024-12-18",
+            394021.0
+          ],
+          [
+            "2024-12-25",
+            398063.0
+          ],
+          [
+            "2025-01-01",
+            374634.0
+          ],
+          [
+            "2025-01-08",
+            369505.0
+          ],
+          [
+            "2025-01-15",
+            357155.0
+          ],
+          [
+            "2025-01-22",
+            376285.0
+          ],
+          [
+            "2025-01-29",
+            394474.0
+          ],
+          [
+            "2025-02-05",
+            391418.0
+          ],
+          [
+            "2025-02-12",
+            408948.0
+          ],
+          [
+            "2025-02-19",
+            432230.0
+          ],
+          [
+            "2025-02-26",
+            455320.0
+          ],
+          [
+            "2025-03-05",
+            408204.0
+          ],
+          [
+            "2025-03-12",
+            405830.0
+          ],
+          [
+            "2025-03-19",
+            406699.0
+          ],
+          [
+            "2025-03-26",
+            418039.0
+          ],
+          [
+            "2025-04-02",
+            408663.0
+          ],
+          [
+            "2025-04-09",
+            406950.0
+          ],
+          [
+            "2025-04-16",
+            391786.0
+          ],
+          [
+            "2025-04-23",
+            394658.0
+          ],
+          [
+            "2025-04-30",
+            383227.0
+          ],
+          [
+            "2025-05-07",
+            370349.0
+          ],
+          [
+            "2025-05-14",
+            380221.0
+          ],
+          [
+            "2025-05-21",
+            350192.0
+          ],
+          [
+            "2025-05-28",
+            403729.0
+          ],
+          [
+            "2025-06-04",
+            384391.0
+          ],
+          [
+            "2025-06-11",
+            398656.0
+          ],
+          [
+            "2025-06-18",
+            411353.0
+          ],
+          [
+            "2025-06-25",
+            417439.0
+          ],
+          [
+            "2025-07-02",
+            393699.0
+          ],
+          [
+            "2025-07-09",
+            368234.0
+          ],
+          [
+            "2025-07-16",
+            341681.0
+          ],
+          [
+            "2025-07-23",
+            348983.0
+          ],
+          [
+            "2025-07-30",
+            362953.0
+          ],
+          [
+            "2025-08-06",
+            373746.0
+          ],
+          [
+            "2025-08-13",
+            376744.0
+          ],
+          [
+            "2025-08-20",
+            388327.0
+          ],
+          [
+            "2025-08-27",
+            325528.0
+          ],
+          [
+            "2025-09-03",
+            372781.0
+          ],
+          [
+            "2025-09-10",
+            408194.0
+          ],
+          [
+            "2025-09-17",
+            391020.0
+          ],
+          [
+            "2025-09-24",
+            390364.0
+          ],
+          [
+            "2025-10-01",
+            378284.0
+          ],
+          [
+            "2025-10-08",
+            391049.0
+          ],
+          [
+            "2025-10-15",
+            396392.0
+          ],
+          [
+            "2025-10-22",
+            382110.0
+          ],
+          [
+            "2025-10-29",
+            413347.0
+          ],
+          [
+            "2025-11-05",
+            382887.0
+          ],
+          [
+            "2025-11-12",
+            427123.0
+          ],
+          [
+            "2025-11-19",
+            420612.0
+          ],
+          [
+            "2025-11-26",
+            473169.0
+          ],
+          [
+            "2025-12-03",
+            404773.0
+          ],
+          [
+            "2025-12-10",
+            425644.0
+          ],
+          [
+            "2025-12-17",
+            455392.0
+          ],
+          [
+            "2025-12-24",
+            483529.0
+          ],
+          [
+            "2025-12-31",
+            476669.0
+          ],
+          [
+            "2026-01-07",
+            458820.0
+          ],
+          [
+            "2026-01-14",
+            471327.0
+          ],
+          [
+            "2026-01-21",
+            481900.0
+          ],
+          [
+            "2026-01-28",
+            535390.0
+          ],
+          [
+            "2026-02-04",
+            487484.0
+          ],
+          [
+            "2026-02-11",
+            498718.0
+          ],
+          [
+            "2026-02-18",
+            516562.0
+          ],
+          [
+            "2026-02-25",
+            531105.0
+          ],
+          [
+            "2026-03-04",
+            511471.0
+          ],
+          [
+            "2026-03-11",
+            530523.0
+          ],
+          [
+            "2026-03-18",
+            540028.0
+          ],
+          [
+            "2026-03-25",
+            557087.0
+          ],
+          [
+            "2026-04-01",
+            539632.0
+          ],
+          [
+            "2026-04-08",
+            530718.0
+          ],
+          [
+            "2026-04-15",
+            546887.0
+          ],
+          [
+            "2026-04-22",
+            518390.0
+          ],
+          [
+            "2026-04-29",
+            507728.0
+          ],
+          [
+            "2026-05-06",
+            500420.0
+          ],
+          [
+            "2026-05-13",
+            487431.0
+          ],
+          [
+            "2026-05-20",
+            451696.0
+          ],
+          [
+            "2026-05-27",
+            516656.0
+          ],
+          [
+            "2026-06-03",
+            477881.0
+          ],
+          [
+            "2026-06-10",
+            498615.0
+          ],
+          [
+            "2026-06-17",
+            492413.0
+          ],
+          [
+            "2026-06-24",
+            515551.0
+          ],
+          [
+            "2026-07-01",
+            464081.0
+          ],
+          [
+            "2026-07-08",
+            482980.0
+          ],
+          [
+            "2026-07-15",
+            467223.0
+          ],
+          [
+            "2026-07-22",
+            461590.0
+          ],
+          [
+            "2026-07-29",
+            473171.0
+          ],
+          [
+            "2026-08-05",
+            460282.0
+          ],
+          [
+            "2026-08-12",
+            444670.0
+          ],
+          [
+            "2026-08-19",
+            436406.0
+          ],
+          [
+            "2026-08-26",
+            477607.0
+          ],
+          [
+            "2026-09-02",
+            455185.0
+          ],
+          [
+            "2026-09-09",
+            460449.0
+          ],
+          [
+            "2026-09-16",
+            454557.0
+          ],
+          [
+            "2026-09-23",
+            470836.0
+          ],
+          [
+            "2026-09-30",
+            432032.0
+          ],
+          [
+            "2026-10-07",
+            444683.0
+          ],
+          [
+            "2026-10-14",
+            443498.0
+          ],
+          [
+            "2026-10-21",
+            425643.0
+          ],
+          [
+            "2026-10-28",
+            452759.0
+          ],
+          [
+            "2026-11-04",
+            467271.0
+          ]
+        ]
+      },
+      "lines": [
+        {
+          "key": "treasury_total_incl_tips",
+          "label": "Trésor, total y compris TIPS",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGST-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 467271.0,
+          "change_1w_musd": 14512.0,
+          "percentile_in_break": 75.6,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_bills",
+          "label": "Trésor, bills",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-B",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 92044.0,
+          "change_1w_musd": -7813.0,
+          "percentile_in_break": 81.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_le2y",
+          "label": "Trésor, coupons ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 74983.0,
+          "change_1w_musd": 14320.0,
+          "percentile_in_break": 59.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_2_3y",
+          "label": "Trésor, coupons 2 à 3 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G2L3",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 16578.0,
+          "change_1w_musd": -15522.0,
+          "percentile_in_break": 40.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_3_6y",
+          "label": "Trésor, coupons 3 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G3L6",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 58500.0,
+          "change_1w_musd": 13526.0,
+          "percentile_in_break": 13.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_6_7y",
+          "label": "Trésor, coupons 6 à 7 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G6L7",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 30371.0,
+          "change_1w_musd": 3038.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_7_11y",
+          "label": "Trésor, coupons 7 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G7L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 37315.0,
+          "change_1w_musd": -432.0,
+          "percentile_in_break": 53.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_11_21y",
+          "label": "Trésor, coupons 11 à 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G11L21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 71419.0,
+          "change_1w_musd": 3685.0,
+          "percentile_in_break": 96.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_coupons_gt21y",
+          "label": "Trésor, coupons > 21 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGSC-G21",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 42026.0,
+          "change_1w_musd": 561.0,
+          "percentile_in_break": 45.5,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "treasury_frn",
+          "label": "Trésor, taux variable",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSGS-BFRN",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 2890.0,
+          "change_1w_musd": -1893.0,
+          "percentile_in_break": 8.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_le2y",
+          "label": "TIPS ≤ 2 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-L2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 28492.0,
+          "change_1w_musd": 2886.0,
+          "percentile_in_break": 100.0,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_2_6y",
+          "label": "TIPS 2 à 6 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G2",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 8439.0,
+          "change_1w_musd": 1111.0,
+          "percentile_in_break": 91.1,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_6_11y",
+          "label": "TIPS 6 à 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G6L11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 3267.0,
+          "change_1w_musd": 1143.0,
+          "percentile_in_break": 52.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "tips_gt11y",
+          "label": "TIPS > 11 ans",
+          "group": "treasury",
+          "nyfed_keyid": "PDPOSTIPS-G11",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 947.0,
+          "change_1w_musd": -98.0,
+          "percentile_in_break": 78.9,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_ex_mbs_total",
+          "label": "Agences hors MBS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSFGS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 14893.0,
+          "change_1w_musd": -2965.0,
+          "percentile_in_break": 47.2,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "agency_mbs_total",
+          "label": "MBS d'agence, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSMBS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 115529.0,
+          "change_1w_musd": null,
+          "percentile_in_break": 38.5,
+          "weeks_in_break": 122,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "corporate_total",
+          "label": "Obligations d'entreprise, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSCS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 18316.0,
+          "change_1w_musd": 6039.0,
+          "percentile_in_break": 92.7,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "municipal_total",
+          "label": "Municipales, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSSMGO-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 13338.0,
+          "change_1w_musd": -1410.0,
+          "percentile_in_break": 29.3,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        },
+        {
+          "key": "abs_total",
+          "label": "ABS, total",
+          "group": "other",
+          "nyfed_keyid": "PDPOSABS-TOT",
+          "status": "ok",
+          "as_of": "2026-11-04",
+          "net_musd": 11739.0,
+          "change_1w_musd": -684.0,
+          "percentile_in_break": 87.8,
+          "weeks_in_break": 123,
+          "non_numeric_in_break": 0
+        }
+      ],
+      "unavailable_keyids": []
+    }
+  },
+  "nyfed_unreachable": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "nyfed_unreachable"
+  },
+  "client_missing": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "client_missing"
+  }
+}

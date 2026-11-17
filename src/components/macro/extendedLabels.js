@@ -63,6 +63,10 @@ export const MACRO_SECTIONS = [
   { id: 'gaz', label: 'Gaz naturel — stockage (EIA)', short: 'Gaz', group: null },
   { id: 'publications', label: 'Prochaines publications', short: 'Publications', group: null },
   { id: 'positionnement', label: 'Positionnement', short: 'Positions', group: null },
+  // Les primary dealers (R55-2) suivent le COT : une autre route (NY Fed), un
+  // autre déclarant (les teneurs de marché du Trésor) et une autre unité
+  // (millions de dollars, pas des contrats) — une section d'une requête.
+  { id: 'primary-dealers', label: 'Primary dealers — positions nettes', short: 'Dealers', group: null },
 ];
 
 /**

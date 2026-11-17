@@ -14,6 +14,7 @@ import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
 import PositioningSection from '../components/macro/PositioningSection';
+import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
 import LazySection from '../components/macro/LazySection';
@@ -35,7 +36,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — DIX-HUIT SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, et GDPNow, R24-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — DIX-NEUF SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, et les primary dealers, R55-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -90,7 +91,7 @@ export default function MacroPage() {
                 Macro Économique
               </h1>
               <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
-                Zone euro (BCE) et États-Unis (FRED, CFTC, EIA) · chaque section charge sa propre requête à l’affichage
+                Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed) · chaque section charge sa propre requête à l’affichage
               </p>
             </header>
 
@@ -251,6 +252,18 @@ export default function MacroPage() {
 
                 <LazySection id="positionnement">
                   {(visible) => <PositioningSection id="positionnement" title="Positionnement" visible={visible} />}
+                </LazySection>
+
+                {/* Primary dealers (R55-2) : une autre route (NY Fed), des
+                    millions de dollars et non des contrats — section à part. */}
+                <LazySection id="primary-dealers">
+                  {(visible) => (
+                    <PrimaryDealersSection
+                      id="primary-dealers"
+                      title="Primary dealers — positions nettes"
+                      visible={visible}
+                    />
+                  )}
                 </LazySection>
               </div>
             )}

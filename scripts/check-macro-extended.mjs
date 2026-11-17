@@ -762,9 +762,13 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // une ESTIMATION DE MODÈLE (deux appels FRED cachés 1 h et le classeur de la
 // Fed d'Atlanta, aucun groupe étendu). Logique propre vérifiée par
 // `npm run check:macro-gdpnow`.
-check('dix-huit sections', MACRO_SECTIONS.length, 18);
+// Puis 18 → 19 avec les primary dealers (R55-2, 2026-11-17) : une route
+// `/macro/primary-dealers/positions` (NY Fed, pas FRED), une section d'une
+// requête, aucun groupe étendu — la garde du budget FRED ci-dessous est
+// intacte. Logique propre vérifiée par `npm run check:macro-primary-dealers`.
+check('dix-neuf sections', MACRO_SECTIONS.length, 19);
 check(
-  'onze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'douze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -778,6 +782,7 @@ check(
     'gaz',
     'publications',
     'positionnement',
+    'primary-dealers',
   ]
 );
 check(
