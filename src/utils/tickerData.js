@@ -61,6 +61,12 @@ export function extractProfile(response) {
     secEntityServed: Object.prototype.hasOwnProperty.call(response, 'sec_entity'),
     secEntity: response.sec_entity ?? null,
     secEntityUnavailableReason: response.sec_entity_unavailable_reason ?? null,
+    // Place, fuseau et première séance (back #337) : sur l'ENVELOPPE aussi,
+    // lus dans `.info` quelle que soit la source de `data`. Même règle que
+    // `sec_entity` ; lu par `listingView`.
+    listingServed: Object.prototype.hasOwnProperty.call(response, 'listing'),
+    listing: response.listing ?? null,
+    listingUnavailableReason: response.listing_unavailable_reason ?? null,
   };
 }
 

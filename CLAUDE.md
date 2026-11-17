@@ -1456,6 +1456,13 @@ Bloc pleine largeur juste sous les KPI, sur `GET /ticker/{s}/tear-sheet` (back `
 - **Bollinger : deux bandes servies, pas de médiane** (la SMA 20 n'est pas servie) ; histogramme MACD d'une seule teinte.
 - Un `null` porte sa raison servie (`insufficient_history` avec `min_sessions` et le compte servi, `high_low_missing`, code inconnu tel quel) ; la séance en cours exclue (`excluded_partial`) et la dernière séance complète (`as_of`) sont dites. Une panne de la route laisse les bougies et le dit en une phrase. `utils/technicalIndicators.js` ne sert plus qu'à `PerformanceTable`.
 
+### Cotation (Prix & Graphique, R33-2)
+
+Bloc pleine largeur sous le graphique, sur l'enveloppe `listing` de `/profile` (back `#337`) : place, fuseau IANA et première séance de l'historique, lus dans `.info` quelle que soit la source de `data`. **Aucune requête de plus** : `extractProfile` recopie `listingServed`, `listing`, `listingUnavailableReason`, et la carte prend la requête du profil que l'onglet lisait déjà. Logique pure dans `utils/listing.js`, libellés dans `components/prices/listingLabels.js`, rendu dans `ListingCard.jsx`, `npm run check:listing` (65 vérifications). Fixtures : `profile_listing_2026_11_17.json`, sortie de la **vraie route** `get_profile` avec le vrai `YFinanceService` (EOG, BHP.AX, AIXA.DE, 6525.T, SPY, un symbole inconnu) ; la voie FMP de la production rejouée sur le corps FMP d'EOG lu au MCP (`EOGF`, `EOGM`) ; une panne Yahoo simulée et quatre `.info` d'EOG dérivés d'une clé, nommés dans `_provenance` — `gen_profile_listing_2026_11_17.py`. `profile_listing_prod_2026_11_17.json` : le corps d'EOG en production (bloc identique à la vraie route, épinglé ; AIXA.DE aussi identique au MCP le même jour). Règles :
+- **La première séance est une date du calendrier de la place** (`first_trade_date_basis`), écrite sans conversion de fuseau (construite et formatée en UTC) : BHP.AX reste au 29 janvier 1988, jamais au 28. Une forme inattendue s'écrit telle que servie.
+- **Ce n'est pas `ipoDate`** (FMP), qui n'est jamais lu dans le bloc (un check le cherche) ; la note de bas de bloc le dit.
+- **Trois refus du bloc, trois phrases** (`not_served_by_source`, `source_unavailable` seul réessayable, `not_found_by_source`), refus avant erreur ; **trois raisons de date `null`** (`no_exchange_timezone` : le fuseau n'est jamais déduit du symbole ; `unknown_timezone` ; `not_served_by_source`). Une raison ou une base inconnue garde son code. Un serveur d'avant `#337` ne rend rien.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
