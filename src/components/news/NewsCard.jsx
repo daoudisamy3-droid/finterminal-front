@@ -1,31 +1,32 @@
-import { Newspaper, ExternalLink } from 'lucide-react';
+import { Newspaper, ExternalLink, Tag } from 'lucide-react';
 import { formatRelativeTime } from '../../utils/date';
 
+/**
+ * Un article du fil de la fiche. Un vrai lien (clic du milieu, copie, lecteur
+ * d'écran), la date absolue À CÔTÉ de l'âge relatif, et — sur la recherche
+ * Yahoo par le nom — la façon dont l'article a été rattaché à la cotation.
+ */
 export default function NewsCard({ news }) {
   if (!news) return null;
 
-  const handleClick = () => {
-    if (news.link) {
-      window.open(news.link, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   let hostname = "Lire l'article";
   try {
-    if (news.link) hostname = new URL(news.link).hostname.replace(/^www\./, '');
+    hostname = new URL(news.url).hostname.replace(/^www\./, '');
   } catch {
-    /* keep default */
+    /* garder le libellé par défaut */
   }
 
   return (
-    <article
-      onClick={handleClick}
-      className="group bg-bg-card border border-border rounded-card p-4 hover:bg-bg-hover hover:border-text-tertiary transition-all cursor-pointer flex gap-4"
+    <a
+      href={news.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group bg-bg-card border border-border rounded-card p-4 hover:bg-bg-hover hover:border-text-tertiary transition-all flex flex-col sm:flex-row gap-4"
     >
-      <div className="flex-shrink-0 w-24 h-18 rounded overflow-hidden bg-bg-hover border border-border flex items-center justify-center">
-        {news.thumbnailUrl ? (
+      <div className="flex-shrink-0 w-full sm:w-24 h-18 rounded overflow-hidden bg-bg-hover border border-border flex items-center justify-center">
+        {news.image ? (
           <img
-            src={news.thumbnailUrl}
+            src={news.image}
             alt=""
             className="w-full h-full object-cover"
             loading="lazy"
@@ -34,27 +35,30 @@ export default function NewsCard({ news }) {
             }}
           />
         ) : (
-          <Newspaper
-            size={28}
-            strokeWidth={1.2}
-            className="text-text-tertiary"
-          />
+          <Newspaper size={28} strokeWidth={1.2} className="text-text-tertiary" />
         )}
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1.5">
-          {news.provider && (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1.5">
+          {news.site && (
             <span className="text-xxs uppercase tracking-wider text-semantic-info font-semibold">
-              {news.provider}
+              {news.site}
             </span>
           )}
-          {news.provider && news.pubDate && (
-            <span className="text-xxs text-text-tertiary">·</span>
-          )}
-          {news.pubDate && (
+          {news.published && (
             <span className="text-xxs text-text-tertiary">
-              {formatRelativeTime(news.pubDate)}
+              {formatRelativeTime(news.published)}
+              {news.publishedText && <span className="font-mono"> · {news.publishedText}</span>}
+            </span>
+          )}
+          {news.attachmentLabel && (
+            <span
+              className="inline-flex items-center gap-1 text-xxs text-text-secondary border border-border rounded px-1.5"
+              title="Comment l'article a été rattaché à cette cotation"
+            >
+              <Tag size={10} strokeWidth={1.5} />
+              {news.attachmentLabel}
             </span>
           )}
         </div>
@@ -64,9 +68,7 @@ export default function NewsCard({ news }) {
         </h3>
 
         {news.summary && (
-          <p className="text-sm text-text-secondary line-clamp-2 mb-2">
-            {news.summary}
-          </p>
+          <p className="text-sm text-text-secondary line-clamp-2 mb-2">{news.summary}</p>
         )}
 
         <div className="flex items-center gap-1 text-xxs text-text-tertiary">
@@ -74,6 +76,6 @@ export default function NewsCard({ news }) {
           <span className="font-mono truncate">{hostname}</span>
         </div>
       </div>
-    </article>
+    </a>
   );
 }

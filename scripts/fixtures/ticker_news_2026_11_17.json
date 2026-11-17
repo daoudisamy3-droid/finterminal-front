@@ -1,0 +1,978 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/news du back (main apres #358), application montee dans le processus, vrai YFinanceService (recherche Yahoo, reseau reel), ni Finnhub ni FMP sur le poste, lu le 2026-11-17 ; AIXA_YAHOO_MUET, AIXA_SANS_NOM et AIXA_LECTURE_VIDE : une methode de YFinanceService remplacee (SIMULE) ; voir gen_ticker_news_2026_11_17.py",
+ "AIXA.DE": {
+  "http_status": 200,
+  "body": {
+   "source": "yahoo_search",
+   "data": [
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-11-16T17:28:23+00:00",
+     "title": "European stocks ease as tech and miners drag",
+     "image": null,
+     "site": "Reuters",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-hover-near-record-082850163.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-11-12T21:30:00+00:00",
+     "title": "Aeluma Announces First Quarter Fiscal 2027 Financial Results",
+     "image": null,
+     "site": "GlobeNewswire",
+     "text": null,
+     "url": "https://finance.yahoo.com/technology/ai/articles/aeluma-announces-first-quarter-fiscal-213000942.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-11-05T17:24:55+00:00",
+     "title": "Tech selloff, defence weakness weigh on European shares",
+     "image": null,
+     "site": "Reuters",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/tech-drag-defence-weakness-weigh-164047028.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-31T21:06:35+00:00",
+     "title": "Aixtron SE (AIXXF) (Q3 2026) Earnings Call Highlights: Record Orders and Surging Margins Signal ...",
+     "image": null,
+     "site": "GuruFocus.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-se-aixxf-q3-2026-210635415.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-30T21:13:32+00:00",
+     "title": "AIXTRON (XTRA:AIXA) Q3 Earnings Highlight AI Led Margin Strength",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-xtra-aixa-q3-earnings-211332458.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-29T17:14:45+00:00",
+     "title": "What Aixtron (AIXA) Said on Its Q3 Earnings Call",
+     "image": null,
+     "site": "MarketBeat",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-aixa-said-q3-earnings-171445149.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-26T09:08:54+00:00",
+     "title": "What AIXTRON Doubters Got Wrong Before A 114% Rally",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-doubters-got-wrong-114-090854325.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-20T08:05:19+00:00",
+     "title": "Global chip stocks tumble on AI investment worries",
+     "image": null,
+     "site": "Investing.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/technology/ai/articles/global-chip-stocks-tumble-ai-080519366.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-17T09:15:32+00:00",
+     "title": "Is AIXTRON (XTRA:AIXA) Undervalued On Strong Preliminary Q3 Results?",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-xtra-aixa-undervalued-strong-091532733.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-16T16:34:04+00:00",
+     "title": "European shares close out best week since June as earnings soften blow from tech selloff",
+     "image": null,
+     "site": "Reuters",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/european-stocks-gain-schneider-lifts-071956174.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-16T11:50:57+00:00",
+     "title": "Earnings Season, Steady Bond Yields Lift European Bourses Midday",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/earnings-season-steady-bond-yields-115057824.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-16T07:54:08+00:00",
+     "title": "Aixtron shares rally as third-quarter orders top estimates",
+     "image": null,
+     "site": "Investing.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-shares-rally-third-quarter-075408300.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-15T21:13:57+00:00",
+     "title": "AIXTRON Q3 2026: Order Intake and Operating Profitability Significantly Exceed Market Expectations",
+     "image": null,
+     "site": "NewMediaWire",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/aixtron-q3-2026-order-intake-211357986.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-15T08:22:42+00:00",
+     "title": "Global chipmakers sink as inflation data fuels rate-hike fears, AI rout",
+     "image": null,
+     "site": "Investing.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/global-chipmakers-sink-inflation-data-082242323.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-10-13T08:56:57+00:00",
+     "title": "Global chip selloff deepens as AI worries, China competition weigh",
+     "image": null,
+     "site": "Investing.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/technology/articles/global-chip-selloff-deepens-ai-085657296.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-09-29T09:40:58+00:00",
+     "title": "Global chip stocks rise as Anthropic spending outlook lifts AI demand hopes",
+     "image": null,
+     "site": "Investing.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/technology/ai/articles/european-chip-stocks-rise-anthropic-094058464.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-09-29T07:37:42+00:00",
+     "title": "European equities give up gains despite oil decline and Anthropic’s outlook",
+     "image": null,
+     "site": "Investing.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-edge-yield-spike-073742746.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-09-17T07:00:35+00:00",
+     "title": "Aeluma Inc (ALMU) (Q4 2026) Earnings Call Highlights: Strategic Shift to AI Datacom and $30 ...",
+     "image": null,
+     "site": "GuruFocus.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/technology/ai/articles/aeluma-inc-almu-q4-2026-070035992.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-09-14T20:53:00+00:00",
+     "title": "Tech, Media & Telecom Roundup: Market Talk",
+     "image": null,
+     "site": "The Wall Street Journal",
+     "text": null,
+     "url": "https://finance.yahoo.com/m/82b362c8-7342-3edc-bebe-262a1810d88c/tech%2C-media-%26-telecom.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    },
+    {
+     "symbol": "AIXA.DE",
+     "publishedDate": "2026-09-14T08:30:11+00:00",
+     "title": "European Chip Stocks Follow Asia Lower Amid AI Worries",
+     "image": null,
+     "site": "Barrons.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/m/500df232-08a1-343e-bfe7-e634a5e59858/european-chip-stocks-follow.html",
+     "attached_by": {
+      "listing_tag": true,
+      "name_in_title": false
+     }
+    }
+   ],
+   "symbol": "AIXA.DE",
+   "family": "news",
+   "name_search": {
+    "query": "aixtron",
+    "name_field": "longName",
+    "status": "read",
+    "read": 20,
+    "attached": 20,
+    "discarded": 0
+   },
+   "name_search_unavailable_reason": null
+  }
+ },
+ "RIO.L": {
+  "http_status": 200,
+  "body": {
+   "source": "yahoo_search",
+   "data": [
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-17T13:45:00+00:00",
+     "title": "Rio Tinto disposal plans could unlock more than US$5bn, UBS says",
+     "image": null,
+     "site": "Proactive",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-disposal-plans-could-134500353.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-17T11:31:36+00:00",
+     "title": "Rio Tinto to restart Tiwai Point Line 4 in New Zealand",
+     "image": null,
+     "site": "Mining Technology",
+     "text": null,
+     "url": "https://finance.yahoo.com/news/rio-tinto-restart-tiwai-point-113136872.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-16T20:20:10+00:00",
+     "title": "Rio Tinto Signs 50 MW Power Deal to Restart New Zealand Smelter Line",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-signs-50-mw-202010542.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-16T19:30:00+00:00",
+     "title": "Rio Tinto signs 50MW electricity contract to support Line 4 restart in New Zealand",
+     "image": null,
+     "site": "Business Wire",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-signs-50mw-electricity-193000661.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-16T08:33:55+00:00",
+     "title": "Rio Tinto to Contribute $250 Million to Fund Addressing Panguna Mine Legacy Impacts",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-contribute-250-million-083355389.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-16T07:29:00+00:00",
+     "title": "Rio Tinto, BCL and ABG to establish fund to support Panguna mine legacy impact response",
+     "image": null,
+     "site": "Business Wire",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-bcl-abg-establish-072900268.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-10T16:18:16+00:00",
+     "title": "Rio Tinto Group (RIO) Rejoined an Investment Portfolio After a Copper Boost: Is the Stock Undervalued?",
+     "image": null,
+     "site": "Insider Monkey",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/rio-tinto-group-rio-rejoined-161816363.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-09T19:13:35+00:00",
+     "title": "Where Is Rio Tinto’s (RIO) Copper Growth Coming From?",
+     "image": null,
+     "site": "Insider Monkey",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/commodities/articles/where-rio-tinto-rio-copper-191532813.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-06T09:05:59+00:00",
+     "title": "Rio Tinto approves $144m for copper project in Arizona, US",
+     "image": null,
+     "site": "Mining Technology",
+     "text": null,
+     "url": "https://finance.yahoo.com/news/rio-tinto-approves-144m-copper-090559090.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-05T16:00:48+00:00",
+     "title": "Rio Tinto Says $144 Million Investment Approved for Arizona Copper Project",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-says-144-million-160048653.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-05T13:00:00+00:00",
+     "title": "Rio Tinto approves $144 million investment to advance Resolution Copper project",
+     "image": null,
+     "site": "Business Wire",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-approves-144-million-130000309.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-11-02T13:22:56+00:00",
+     "title": "RBC Cuts Price Target on Rio Tinto to GBP64 From GBP65, Keeps Sector Perform Rating",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/rbc-cuts-price-target-rio-132256578.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-30T18:33:23+00:00",
+     "title": "Rio Tinto Restarts Oyu Tolgoi Underground Operations After Seismic Event",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/rio-tinto-restarts-oyu-tolgoi-183323109.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-30T12:55:27+00:00",
+     "title": "Rio Tinto inaugurates $985m Argentine lithium operations",
+     "image": null,
+     "site": "Mining Technology",
+     "text": null,
+     "url": "https://finance.yahoo.com/news/rio-tinto-inaugurates-985m-argentine-125527864.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-30T07:21:43+00:00",
+     "title": "Rio Tinto Mine in Mongolia Struck by Earthquake, No Fatalities",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-mine-mongolia-struck-072143643.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-29T18:34:55+00:00",
+     "title": "Market Chatter: Rio Tinto Suspends Underground Operations of Oyu Tolgoi Copper Mine After Rockfall",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/commodities/articles/market-chatter-rio-tinto-suspends-183455603.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-29T08:39:51+00:00",
+     "title": "Rio Tinto Opens $1.4 Billion Lithium Projects in Argentina",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-opens-1-4-083951192.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-28T19:07:00+00:00",
+     "title": "Rio Tinto celebrates opening of $1.4 billion lithium projects in Argentina",
+     "image": null,
+     "site": "Business Wire",
+     "text": null,
+     "url": "https://finance.yahoo.com/energy/articles/rio-tinto-celebrates-opening-1-190700832.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-28T08:39:39+00:00",
+     "title": "Market Chatter: Rio Tinto Seeks 56% Boost in CEO Target Compensation",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-rio-tinto-seeks-083939694.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "RIO.L",
+     "publishedDate": "2026-10-26T13:20:22+00:00",
+     "title": "Rio Tinto, LCL agree farm-in on PNG’s Liamu copper-gold project",
+     "image": null,
+     "site": "Mining Technology",
+     "text": null,
+     "url": "https://finance.yahoo.com/news/rio-tinto-lcl-agree-farm-132022794.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    }
+   ],
+   "symbol": "RIO.L",
+   "family": "news",
+   "name_search": {
+    "query": "rio tinto",
+    "name_field": "longName",
+    "status": "read",
+    "read": 49,
+    "attached": 25,
+    "discarded": 24
+   },
+   "name_search_unavailable_reason": null
+  }
+ },
+ "NOVO-B.CO": {
+  "http_status": 200,
+  "body": {
+   "source": "yahoo_search",
+   "data": [
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-17T13:40:40+00:00",
+     "title": "Novo Nordisk Relaunches Novocare Membership Experience",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-relaunches-novocare-membership-134040268.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-17T11:45:10+00:00",
+     "title": "Johnson & Johnson vs. Novo Nordisk: Steady Uptrend vs. Flat Revenue",
+     "image": null,
+     "site": "Motley Fool",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-vs-novo-nordisk-114510230.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T16:06:31+00:00",
+     "title": "Novo Nordisk vs. Amgen: 1 Has the Blockbuster Weight-Loss Drugs, the Other Has a Promising Rival",
+     "image": null,
+     "site": "Barchart",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-vs-amgen-1-160631261.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T15:00:00+00:00",
+     "title": "Anti-Obesity Drugs Market Companies Analysis 2027: Eli Lilly and Novo Nordisk Lead as Pfizer, Roche and Amgen Invest Billions to Challenge Them in a Market Headed for USD 64.96 Billion by 2035",
+     "image": null,
+     "site": "GlobeNewswire",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/anti-obesity-drugs-market-companies-150000656.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T13:24:00+00:00",
+     "title": "Novo Nordisk A/S - share repurchase programme",
+     "image": null,
+     "site": "GlobeNewswire",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/novo-nordisk-share-repurchase-programme-132400809.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T13:15:00+00:00",
+     "title": "Novo Nordisk Shares Rise on Positive Weight-Loss Data, Hemophilia Drug Approval",
+     "image": null,
+     "site": "The Wall Street Journal",
+     "text": null,
+     "url": "https://finance.yahoo.com/m/308fac40-7c42-3a5d-b3b8-ff203fdafdd9/novo-nordisk-shares-rise-on.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T13:11:09+00:00",
+     "title": "Novo Nordisk (CPSE:NOVO B) Scores Phase 3 Win And EU Approval Across New Therapies",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-cpse-novo-b-131109220.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T11:26:27+00:00",
+     "title": "Novo Nordisk Says Investigational Weight Loss Drug Shows 25% Mean Weight Loss in Phase 3 Study Analyses",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-says-investigational-weight-112627677.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T11:13:13+00:00",
+     "title": "Novo Nordisk Stock in Focus as New Obesity Drug Shows Promise",
+     "image": null,
+     "site": "GuruFocus.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-stock-focus-obesity-111313228.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T11:09:23+00:00",
+     "title": "Novo Nordisk Shares Gain 2.4% Following Additional CagriSema Weight-Loss Trial Analyses",
+     "image": null,
+     "site": "InvestorsHub",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-shares-gain-2-110923533.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-16T11:06:46+00:00",
+     "title": "Novo Nordisk Stock Rises on Obesity Drug Breakthrough",
+     "image": null,
+     "site": "GuruFocus.com",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-stock-rises-obesity-110646629.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-15T23:50:01+00:00",
+     "title": "Prediction: $10,000 Equally Split Between Eli Lilly and Novo Nordisk Will Be Worth This Much by the End of 2027",
+     "image": null,
+     "site": "Motley Fool",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-equally-split-235001525.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-14T17:32:01+00:00",
+     "title": "Novo Nordisk vs. Pfizer: Does a Weight Loss or Cancer Focused Pharma Stock Make a Better Buy for 2027?",
+     "image": null,
+     "site": "Motley Fool",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-vs-pfizer-does-173201982.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-13T13:52:12+00:00",
+     "title": "Novo Nordisk Submits Sickle Cell Disease Treatment Etavopivat for US and European Regulatory Approval",
+     "image": null,
+     "site": "InvestorsHub",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-submits-sickle-cell-135212129.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-13T12:54:44+00:00",
+     "title": "Novo Nordisk Seeks FDA, EMA Approval For Sickle Cell Disease Treatment – Here Are The Key Takeaways",
+     "image": null,
+     "site": "Stocktwits",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-seeks-fda-ema-125444296.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-13T12:16:01+00:00",
+     "title": "Novo Nordisk (CPSE:NOVO B) Taps DJ Khaled As Oral Weight Loss Race Heats Up",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-cpse-novo-b-121601383.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "NOVO-B.CO",
+     "publishedDate": "2026-11-13T11:39:17+00:00",
+     "title": "Novo Nordisk Seeks Approval of Sickle Cell Disease Drug",
+     "image": null,
+     "site": "MT Newswires",
+     "text": null,
+     "url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-seeks-approval-sickle-113917523.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    }
+   ],
+   "symbol": "NOVO-B.CO",
+   "family": "news",
+   "name_search": {
+    "query": "novo nordisk",
+    "name_field": "longName",
+    "status": "read",
+    "read": 50,
+    "attached": 17,
+    "discarded": 33
+   },
+   "name_search_unavailable_reason": null
+  }
+ },
+ "7203.T": {
+  "http_status": 200,
+  "body": {
+   "source": "yahoo_search",
+   "data": [
+    {
+     "symbol": "7203.T",
+     "publishedDate": "2026-11-17T13:30:04+00:00",
+     "title": "Toyota Motor (TM) Is Considered a Good Investment by Brokers: Is That True?",
+     "image": null,
+     "site": "Zacks",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/toyota-motor-tm-considered-good-133004779.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "7203.T",
+     "publishedDate": "2026-11-15T20:05:49+00:00",
+     "title": "Toyota Motor (TSE:7203) Plans 400,000 Robots Across Its Global Factories",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/technology/articles/toyota-motor-tse-7203-plans-200549244.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "7203.T",
+     "publishedDate": "2026-11-11T12:16:27+00:00",
+     "title": "Toyota Motor (TSE:7203) Revives Scion With KEI 01 U.S. Truck Plan for 2027",
+     "image": null,
+     "site": "Simply Wall St.",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/toyota-motor-tse-7203-revives-121627350.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "7203.T",
+     "publishedDate": "2026-11-08T12:14:05+00:00",
+     "title": "What Toyota Motor (TM) Said on Its Q2 Earnings Call",
+     "image": null,
+     "site": "MarketBeat",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/toyota-motor-tm-said-q2-121405915.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "7203.T",
+     "publishedDate": "2026-11-06T16:08:00+00:00",
+     "title": "Toyota Motor North America names CEO",
+     "image": null,
+     "site": "Wards Auto",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/toyota-motor-north-america-names-160800116.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    },
+    {
+     "symbol": "7203.T",
+     "publishedDate": "2026-11-05T19:19:27+00:00",
+     "title": "Toyota Motor (TM) Q2 2027 Earnings Call Transcript",
+     "image": null,
+     "site": "Motley Fool",
+     "text": null,
+     "url": "https://finance.yahoo.com/markets/stocks/articles/toyota-motor-tm-q2-2027-191927775.html",
+     "attached_by": {
+      "listing_tag": false,
+      "name_in_title": true
+     }
+    }
+   ],
+   "symbol": "7203.T",
+   "family": "news",
+   "name_search": {
+    "query": "toyota motor",
+    "name_field": "longName",
+    "status": "read",
+    "read": 50,
+    "attached": 6,
+    "discarded": 44
+   },
+   "name_search_unavailable_reason": null
+  }
+ },
+ "MC.PA": {
+  "http_status": 200,
+  "body": {
+   "source": "yahoo_search",
+   "data": [],
+   "symbol": "MC.PA",
+   "family": "news",
+   "name_search": {
+    "query": "lvmh moët hennessy - louis vuitton, société européenne",
+    "name_field": "longName",
+    "status": "empty_read",
+    "read": 0,
+    "attached": 0,
+    "discarded": 0
+   },
+   "name_search_unavailable_reason": null
+  }
+ },
+ "EOG": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "symbol": "EOG",
+   "family": "news",
+   "name_search": null,
+   "name_search_unavailable_reason": "not_attempted"
+  }
+ },
+ "ZZQXW.DE": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "symbol": "ZZQXW.DE",
+   "family": "news",
+   "name_search": null,
+   "name_search_unavailable_reason": "not_found_by_source"
+  }
+ },
+ "AIXA_YAHOO_MUET": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "symbol": "AIXA.DE",
+   "family": "news",
+   "name_search": null,
+   "name_search_unavailable_reason": "source_unavailable"
+  }
+ },
+ "AIXA_SANS_NOM": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "symbol": "AIXA.DE",
+   "family": "news",
+   "name_search": null,
+   "name_search_unavailable_reason": "name_unavailable"
+  }
+ },
+ "AIXA_LECTURE_VIDE": {
+  "http_status": 200,
+  "body": {
+   "source": "yahoo_search",
+   "data": [],
+   "symbol": "AIXA.DE",
+   "family": "news",
+   "name_search": {
+    "query": "aixtron",
+    "name_field": "longName",
+    "status": "empty_read",
+    "read": 0,
+    "attached": 0,
+    "discarded": 0
+   },
+   "name_search_unavailable_reason": null
+  }
+ }
+}
