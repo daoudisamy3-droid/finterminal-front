@@ -1463,6 +1463,14 @@ Bloc pleine largeur sous le graphique, sur l'enveloppe `listing` de `/profile` (
 - **Ce n'est pas `ipoDate`** (FMP), qui n'est jamais lu dans le bloc (un check le cherche) ; la note de bas de bloc le dit.
 - **Trois refus du bloc, trois phrases** (`not_served_by_source`, `source_unavailable` seul réessayable, `not_found_by_source`), refus avant erreur ; **trois raisons de date `null`** (`no_exchange_timezone` : le fuseau n'est jamais déduit du symbole ; `unknown_timezone` ; `not_served_by_source`). Une raison ou une base inconnue garde son code. Un serveur d'avant `#337` ne rend rien.
 
+### Consultés aussi par les lecteurs de Yahoo (Valorisation, R37-2)
+
+Bloc à part, monté au défilement juste après « Comparaison aux pairs », sur `GET /ticker/{s}/also-viewed` (back `#345`, API interne de Yahoo non documentée, cache d'une heure). Logique pure dans `utils/alsoViewed.js`, libellés dans `components/valuation/alsoViewedLabels.js`, rendu dans `AlsoViewedBlock.jsx`, hook `useTickerAlsoViewed.js` (1 h), fetcher `fetchTickerAlsoViewed`, `npm run check:also-viewed` (65 vérifications). Fixtures : `also_viewed_2026_11_17.json` sort de la **vraie route** avec le vrai `YahooDiscoveryService` (réseau réel), la table `universe` en SQLite mémoire recopiée des corps de production ; une ligne retirée, une liste vide et une panne nommées dans `_provenance` — `gen_also_viewed_2026_11_17.py`. `also_viewed_prod_2026_11_17.json` : cinq corps de production lus au MCP, identiques à la vraie route (heure de lecture exceptée, épinglé). Règles :
+- **Ce n'est pas une liste de pairs** (mesuré au back : XOM → JNJ, WMT, PG ; NVO → LLY, UNH, ASML, SMCI, HIMS) : le sous-titre le dit, le mot « pairs » n'apparaît que dans cette négation, aucun mot de concurrence ou de ressemblance (un check les cherche, textes servis compris), et aucune ligne n'entre dans un calcul du bloc des pairs.
+- **Le rang est l'ordre servi**, jamais retrié ; le score n'est pas servi et l'écran dit pourquoi.
+- **Hors de notre base (`in_universe: false`)** : une cellule « hors de notre base de titres », aucun champ deviné, même si un secteur était servi par erreur. Secteur traduit par `SECTOR_LABELS` ; industrie et pays tels que servis.
+- **Trois états à part** : 404 `data_unavailable` = Yahoo ne connaît pas le symbole (une réponse, avant l'erreur) ; liste vide d'un titre connu = `no_recommendation` ; 503 = erreur qui se retente. Heure de lecture tranchée dans l'ISO, en UTC.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -54,6 +54,7 @@
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",
     "check:listing": "node scripts/check-listing.mjs",
+    "check:also-viewed": "node scripts/check-also-viewed.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },
