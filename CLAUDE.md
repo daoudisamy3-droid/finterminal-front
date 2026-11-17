@@ -1488,6 +1488,14 @@ Vue « Actualités » de l'onglet News & Filings, sur `GET /ticker/{s}/news` (ba
 - **Quatre raisons sans source, quatre phrases** (`not_attempted`, `name_unavailable`, `not_found_by_source`, `source_unavailable`, seule réessayable) ; une raison ou un statut inconnu garde son code ; un corps d'avant #358 dit seulement qu'aucune source n'a servi.
 - Ordre servi, jamais retrié ; un vrai `<a target="_blank" rel="noopener noreferrer">` ; date absolue tranchée dans l'ISO (« 17/11/2026 13:45 UTC ») à côté de l'âge relatif ; un article sans titre ou sans lien est écarté ET compté.
 
+### Amplitude par heure de séance (Risque, R48-2)
+
+Carte montée au défilement (`LazySection id="risk-intraday-volatility"`) entre le cône de volatilité et la volatilité implicite, sur `GET /ticker/{s}/intraday-volatility` (back `#361`, `shape_version` v1, enveloppe `{source, data}`). Logique pure dans `utils/intradayVolatility.js`, libellés dans `components/risk/intradayVolatilityLabels.js`, rendu dans `IntradayVolatilityCard.jsx`, hook `useTickerIntradayVolatility.js` (1 h), `npm run check:intraday-volatility` (65 vérifications). Fixture : `intraday_volatility_2026_11_17.json`, sortie de la **vraie route** avec le vrai `YFinanceService` (EOG, RIO.L, AIXA.DE, 6525.T, un symbole inconnu) ; la panne 503 et la série vide (404 `out_of_coverage`) sont SIMULÉES en remplaçant `get_history`, nommées dans `_provenance` — `gen_intraday_volatility_2026_11_17.py`. Pas de recoupement avec la production : l'outil MCP `ticker_intraday_volatility` n'était pas encore exposé au client le 2026-11-17. Règles :
+- **Une amplitude, jamais un sens** : moyenne de |r| en % par barre, aucun signe ; aucune heure n'est désignée (un check cherche les mots de jugement, textes servis compris).
+- **Heure de la place telle que servie** (« 09:30 »), jamais convertie ; ordre servi, aucun tri ni somme ; aucune jauge ni borne (une amplitude n'est pas bornée).
+- **Nommés, jamais cachés** : dernière case (non renormalisée, phrase servie), saut entre séances à part (« — » s'il est absent, jamais 0), barre en cours et première séance coupée par la fenêtre écartées et comptées, case retirée avec son compte.
+- Refus `out_of_coverage` = une réponse, avant l'erreur ; titre inconnu (404 nu) et 503 restent des erreurs qui se retentent ; forme ou statistique inconnue = code gardé, rien affiché.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
