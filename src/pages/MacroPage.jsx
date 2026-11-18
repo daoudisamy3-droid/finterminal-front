@@ -10,6 +10,7 @@ import EuCurveSection from '../components/macro/EuCurveSection';
 import GdpnowSection from '../components/macro/GdpnowSection';
 import ExtendedGroupSection from '../components/macro/ExtendedGroupSection';
 import LiquiditySection from '../components/macro/LiquiditySection';
+import FedHoldingsSection from '../components/macro/FedHoldingsSection';
 import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
@@ -38,7 +39,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — VINGT ET UNE SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, et les détroits, R60-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT-DEUX SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -159,6 +160,14 @@ export default function MacroPage() {
 
                 <LazySection id="liquidite">
                   {(visible) => <LiquiditySection id="liquidite" title="Liquidité Fed" visible={visible} />}
+                </LazySection>
+
+                {/* Titres de la Fed (R59-2) : une autre route (NY Fed), le
+                    stock de titres derrière le bilan — section à part. */}
+                <LazySection id="titres-fed">
+                  {(visible) => (
+                    <FedHoldingsSection id="titres-fed" title="Titres détenus par la Fed (SOMA)" visible={visible} />
+                  )}
                 </LazySection>
 
                 <div id="activite" style={{ scrollMarginTop: '84px' }}>

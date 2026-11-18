@@ -774,14 +774,19 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // une route `/macro/us/revisions/{clé}` (UN appel FRED par série choisie, en
 // temps réel), aucun groupe étendu — la garde du budget FRED ci-dessous est
 // intacte. Logique propre vérifiée par `npm run check:macro-revisions`.
-check('vingt et une sections', MACRO_SECTIONS.length, 21);
+// Puis 21 → 22 avec les titres détenus par la Fed (R59-2, 2026-11-18) : une
+// route `/macro/soma/holdings` (NY Fed, pas FRED), une section d'une requête,
+// aucun groupe étendu — la garde du budget FRED ci-dessous est intacte.
+// Logique propre vérifiée par `npm run check:macro-fed-holdings`.
+check('vingt-deux sections', MACRO_SECTIONS.length, 22);
 check(
-  'quatorze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'quinze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
     'courbe-euro',
     'inflation',
+    'titres-fed',
     'activite',
     'pib-temps-reel',
     'revisions',
