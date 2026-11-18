@@ -498,6 +498,24 @@ export async function fetchOrderTicket(params = {}) {
   }
 }
 
+// Simulateur d'objectif (back #394). Calcul pur, toujours 200 sur une saisie
+// recevable. Le 422 est une RÉPONSE (paramètre manquant ou hors borne) et
+// revient comme valeur `{refused, detail}` sous ses DEUX formes : chaîne quand
+// le module refuse, liste quand FastAPI valide (`months=1201`). Toute autre
+// erreur lève.
+export async function fetchGoalSimulation(params) {
+  try {
+    const { data } = await apiClient.get('/api/v1/goal/simulate', { params });
+    return data;
+  } catch (err) {
+    const detail = err?.response?.data?.detail;
+    if (err?.response?.status === 422 && (typeof detail === 'string' || Array.isArray(detail))) {
+      return { refused: true, detail };
+    }
+    throw err;
+  }
+}
+
 // Taille selon la volatilité (lot 9b du back). La route lit `/portfolio/risk`
 // par le même appel, donc elle hérite de son contrat : 404 `out_of_coverage`
 // quand le portefeuille est vide, traduit en valeur comme `fetchPortfolioRisk`
