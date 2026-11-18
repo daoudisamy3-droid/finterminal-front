@@ -34,6 +34,8 @@ import {
   toParamValue,
 } from '../utils/discovery';
 import { financialFiltersView } from '../utils/nonUsCoverage';
+import { ff48Industries, ff48Served } from '../utils/famaFrench';
+import { FF48_COLUMN } from '../components/screener/famaFrenchLabels';
 
 // Les bornes du back, nommées par leur libellé de saisie. Les deux panneaux
 // partagent un seul espace de paramètres côté API : `financial_filters.applied`
@@ -59,6 +61,8 @@ const EMPTY_DISCOVERY_FILTERS = {
   ...Object.fromEntries(DISCOVERY_FILTER_PARAMS.map((param) => [param, ''])),
   sic: '',
   sic_division: '',
+  // Code court de la source (« Oil »), tel que servi par `ff48_industries`.
+  ff48: '',
 };
 
 // Colonnes que l'utilisateur peut ajouter ou retirer. Les huit filtres de
@@ -133,6 +137,7 @@ export default function ScreenerPage() {
       if (converted !== null) next[param] = converted;
     });
     if (discoveryFilters.sic_division) next.sic_division = discoveryFilters.sic_division;
+    if (discoveryFilters.ff48) next.ff48 = discoveryFilters.ff48;
     if (discoveryFilters.sic !== '') {
       const sic = Number(discoveryFilters.sic);
       if (Number.isFinite(sic)) next.sic = sic;
@@ -201,7 +206,8 @@ export default function ScreenerPage() {
   const activeDiscoveryCount =
     activeDiscoveryParams.length +
     (discoveryFilters.sic ? 1 : 0) +
-    (discoveryFilters.sic_division ? 1 : 0);
+    (discoveryFilters.sic_division ? 1 : 0) +
+    (discoveryFilters.ff48 ? 1 : 0);
 
   // Les colonnes par défaut, plus toute métrique effectivement filtrée :
   // filtrer sur une donnée qu'on ne voit pas serait absurde. Une colonne triée
@@ -225,6 +231,11 @@ export default function ScreenerPage() {
   const showSicDivision = Boolean(
     discoveryFilters.sic || discoveryFilters.sic_division || extraColumns.includes('sic')
   );
+
+  // Filtrer sur une industrie qu'on ne voit pas serait absurde : la colonne
+  // suit le filtre, comme la division SIC.
+  const showFf48 = Boolean(discoveryFilters.ff48 || extraColumns.includes('ff48'));
+  const ff48Options = useMemo(() => ff48Industries(options), [options]);
 
   // Le maillon faible : la métrique la MOINS couverte parmi les filtres
   // actifs. C'est elle qui explique la chute du total, et c'est le seul levier
@@ -369,6 +380,9 @@ export default function ScreenerPage() {
                     handleFiltersChange({ ...filters, market_cap: value })
                   }
                   marketCapCategories={options?.market_cap ?? []}
+                  ff48Available={ff48Served(options)}
+                  ff48Options={ff48Options}
+                  ff48Source={options?.ff48_source ?? null}
                 />
 
                 <ScreenerMetricFilters
@@ -454,6 +468,25 @@ export default function ScreenerPage() {
                       >
                         Division SIC
                       </button>
+                      {ff48Served(options) && (
+                        <button
+                          type="button"
+                          disabled={Boolean(discoveryFilters.ff48)}
+                          onClick={() => toggleColumn('ff48')}
+                          title={
+                            discoveryFilters.ff48
+                              ? 'Affichée parce qu’un filtre porte dessus — filtrer sur une donnée qu’on ne voit pas serait absurde'
+                              : undefined
+                          }
+                          className={`px-2 py-0.5 rounded-badge text-xxs transition-colors ${
+                            showFf48
+                              ? 'bg-bg-hover text-text-primary'
+                              : 'text-text-tertiary hover:text-text-secondary'
+                          } ${discoveryFilters.ff48 ? 'cursor-default' : ''}`}
+                        >
+                          {FF48_COLUMN}
+                        </button>
+                      )}
                     </div>
 
                     <ScreenerTable
@@ -461,6 +494,8 @@ export default function ScreenerPage() {
                       metricColumns={metricColumns}
                       discoveryColumns={discoveryColumns}
                       showSicDivision={showSicDivision}
+                      showFf48={showFf48}
+                      ff48Options={ff48Options}
                       sort={sorting.sort}
                       order={sorting.order}
                       onSort={handleSort}

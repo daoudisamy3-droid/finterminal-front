@@ -9,6 +9,7 @@ import {
   DISCOVERY_FILTER_GROUPS,
   sicDivisionLabel,
 } from './discoveryLabels';
+import FamaFrenchFilter from './FamaFrenchFilter';
 
 const INPUT_CLASS =
   'w-full bg-bg border border-border rounded-btn px-2.5 py-1.5 text-sm ' +
@@ -87,6 +88,9 @@ export default function ScreenerDiscoveryFilters({
   marketCapCategory,
   onMarketCapCategoryChange,
   marketCapCategories = [],
+  ff48Available = false,
+  ff48Options = [],
+  ff48Source = null,
 }) {
   const weakest = coverage?.weakest ?? null;
   const rows = coverage?.rows ?? [];
@@ -114,7 +118,7 @@ export default function ScreenerDiscoveryFilters({
             </span>
           )}
           <span className="text-xxs text-text-tertiary hidden sm:inline">
-            Capitalisation en montant, rendement, qualité, SIC
+            Capitalisation en montant, rendement, qualité, SIC, Fama-French
           </span>
         </span>
       </button>
@@ -255,6 +259,14 @@ export default function ScreenerDiscoveryFilters({
               </label>
             </div>
           </div>
+
+          <FamaFrenchFilter
+            served={ff48Available}
+            industries={ff48Options}
+            source={ff48Source}
+            value={values.ff48}
+            onChange={onChange}
+          />
 
           {activeCount > 0 && (
             <div className="flex justify-end pt-1">
