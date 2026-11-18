@@ -61,6 +61,9 @@ export const MACRO_SECTIONS = [
   // ce qui casse l'invariant « une section, une requête » de cette page.
   { id: 'petrole', label: 'Pétrole — stocks et offre (EIA)', short: 'Pétrole', group: null },
   { id: 'gaz', label: 'Gaz naturel — stockage (EIA)', short: 'Gaz', group: null },
+  // Les détroits (R60-2) suivent l'énergie : une autre route (FMI PortWatch),
+  // des comptes de navires et non des stocks — une section d'une requête.
+  { id: 'detroits', label: 'Détroits et canaux — passages (FMI)', short: 'Détroits', group: null },
   { id: 'publications', label: 'Prochaines publications', short: 'Publications', group: null },
   { id: 'positionnement', label: 'Positionnement', short: 'Positions', group: null },
   // Les primary dealers (R55-2) suivent le COT : une autre route (NY Fed), un

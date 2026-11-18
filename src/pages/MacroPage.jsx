@@ -13,6 +13,7 @@ import LiquiditySection from '../components/macro/LiquiditySection';
 import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
+import ChokepointsSection from '../components/macro/ChokepointsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
@@ -36,7 +37,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — DIX-NEUF SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, et les primary dealers, R55-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les primary dealers, R55-2, et les détroits, R60-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -91,7 +92,7 @@ export default function MacroPage() {
                 Macro Économique
               </h1>
               <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
-                Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed) · chaque section charge sa propre requête à l’affichage
+                Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
               </p>
             </header>
 
@@ -241,6 +242,19 @@ export default function MacroPage() {
                 <LazySection id="gaz">
                   {(visible) => (
                     <GasStorageSection id="gaz" title="Gaz naturel — stockage" visible={visible} />
+                  )}
+                </LazySection>
+
+                {/* Détroits (R60-2) : une autre route (FMI PortWatch), des
+                    comptes de navires et non des stocks — section à part,
+                    après l'énergie qu'ils acheminent. */}
+                <LazySection id="detroits">
+                  {(visible) => (
+                    <ChokepointsSection
+                      id="detroits"
+                      title="Détroits et canaux — passages de navires"
+                      visible={visible}
+                    />
                   )}
                 </LazySection>
 

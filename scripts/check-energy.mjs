@@ -534,7 +534,14 @@ check(
   true
 );
 check('elles suivent les matières premières', MACRO_SECTIONS.findIndex((s) => s.id === 'petrole') - MACRO_SECTIONS.findIndex((s) => s.id === 'matieres'), 1);
-check('et précèdent les publications', MACRO_SECTIONS.findIndex((s) => s.id === 'publications') - MACRO_SECTIONS.findIndex((s) => s.id === 'gaz'), 1);
+// R60-2 (2026-11-18) range les DÉTROITS entre le gaz et les publications : les
+// routes par lesquelles l'énergie passe suivent ses stocks. Ce qui est gardé
+// ici reste vrai : les deux sections énergie sont contiguës et viennent avant
+// les publications, et seule la section des détroits s'intercale.
+check('et précèdent les détroits puis les publications', [
+  MACRO_SECTIONS.findIndex((s) => s.id === 'detroits') - MACRO_SECTIONS.findIndex((s) => s.id === 'gaz'),
+  MACRO_SECTIONS.findIndex((s) => s.id === 'publications') - MACRO_SECTIONS.findIndex((s) => s.id === 'gaz'),
+], [1, 2]);
 
 /**
  * UNE SECTION, UNE REQUÊTE — vérifié sur le source, pas sur une intention.

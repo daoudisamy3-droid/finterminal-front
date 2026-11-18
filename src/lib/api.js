@@ -362,6 +362,15 @@ export async function fetchMacroPrimaryDealers() {
   return data;
 }
 
+// Passages des 28 détroits et canaux (FMI PortWatch, back #378). Répond
+// toujours 200 (`source: none` et sa raison quand rien n'a répondu) — rien à
+// intercepter ici. La route d'un port (`/macro/portwatch/ports/{id}`) n'est
+// pas branchée : aucune liste de ports n'est servie pour en choisir un.
+export async function fetchMacroChokepoints() {
+  const { data } = await apiClient.get('/api/v1/macro/portwatch/chokepoints');
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.
