@@ -14,6 +14,7 @@ import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
 import ChokepointsSection from '../components/macro/ChokepointsSection';
+import RevisionsSection from '../components/macro/RevisionsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
@@ -37,7 +38,7 @@ function Skeleton() {
 }
 
 /**
- * Page Macro — VINGT SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les primary dealers, R55-2, et les détroits, R60-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT ET UNE SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, et les détroits, R60-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -182,6 +183,19 @@ export default function MacroPage() {
                 <LazySection id="pib-temps-reel">
                   {(visible) => (
                     <GdpnowSection id="pib-temps-reel" title="PIB en temps réel (GDPNow)" visible={visible} />
+                  )}
+                </LazySection>
+
+                {/* Révisions (R61-2) : une autre route (millésimes ALFRED),
+                    une série à la fois — section à part, après l'estimation
+                    du PIB, pour voir ce que valent les premiers chiffres. */}
+                <LazySection id="revisions">
+                  {(visible) => (
+                    <RevisionsSection
+                      id="revisions"
+                      title="Chiffres publiés et révisions (ALFRED)"
+                      visible={visible}
+                    />
                   )}
                 </LazySection>
 

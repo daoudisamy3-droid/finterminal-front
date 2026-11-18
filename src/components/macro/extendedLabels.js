@@ -43,6 +43,10 @@ export const MACRO_SECTIONS = [
   // ESTIMATION DE MODÈLE et non une série du registre — d'où une section d'une
   // requête, sans groupe étendu.
   { id: 'pib-temps-reel', label: 'PIB en temps réel (GDPNow)', short: 'GDPNow', group: null },
+  // Les révisions (R61-2) suivent GDPNow : l'estimation du PIB, puis ce que
+  // valent les PREMIERS chiffres publiés (PIB, emplois…) une fois révisés.
+  // Une autre route (`/macro/us/revisions/{clé}`), une série à la fois.
+  { id: 'revisions', label: 'Chiffres publiés et révisions (ALFRED)', short: 'Révisions', group: null },
   { id: 'stress', label: 'Stress financier', short: 'Stress', group: 'stress' },
   // Les deux axes du RÉGIME (back lots 10a et 10c) suivent les indices de
   // stress dont le premier est tiré : deux routes, donc deux sections d'une

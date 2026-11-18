@@ -770,9 +770,13 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // `/macro/portwatch/chokepoints` (FMI PortWatch, pas FRED), une section d'une
 // requête, aucun groupe étendu — la garde du budget FRED ci-dessous est
 // intacte. Logique propre vérifiée par `npm run check:macro-chokepoints`.
-check('vingt sections', MACRO_SECTIONS.length, 20);
+// Puis 20 → 21 avec les révisions des chiffres publiés (R61-2, 2026-11-18) :
+// une route `/macro/us/revisions/{clé}` (UN appel FRED par série choisie, en
+// temps réel), aucun groupe étendu — la garde du budget FRED ci-dessous est
+// intacte. Logique propre vérifiée par `npm run check:macro-revisions`.
+check('vingt et une sections', MACRO_SECTIONS.length, 21);
 check(
-  'treize sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'quatorze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -780,6 +784,7 @@ check(
     'inflation',
     'activite',
     'pib-temps-reel',
+    'revisions',
     'regime-stress',
     'regime-inflation',
     'petrole',
