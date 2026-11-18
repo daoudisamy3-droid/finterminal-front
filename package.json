@@ -46,6 +46,7 @@
     "check:macro-eu-curve": "node scripts/check-macro-eu-curve.mjs",
     "check:macro-gdpnow": "node scripts/check-macro-gdpnow.mjs",
     "check:macro-primary-dealers": "node scripts/check-macro-primary-dealers.mjs",
+    "check:macro-fed-holdings": "node scripts/check-macro-fed-holdings.mjs",
     "check:macro-chokepoints": "node scripts/check-macro-chokepoints.mjs",
     "check:macro-revisions": "node scripts/check-macro-revisions.mjs",
     "check:macro-term-premium": "node scripts/check-macro-term-premium.mjs",

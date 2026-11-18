@@ -37,6 +37,10 @@ export const MACRO_SECTIONS = [
   { id: 'inflation', label: 'Inflation', short: 'Inflation', group: null },
   { id: 'credit', label: 'Crédit', short: 'Crédit', group: 'credit' },
   { id: 'liquidite', label: 'Liquidité Fed', short: 'Liquidité', group: 'liquidity' },
+  // Les titres de la Fed (R59-2) suivent la liquidité : une autre route (NY Fed,
+  // `/macro/soma/holdings`), le STOCK de titres derrière le bilan dont la
+  // liquidité nette est tirée — une section d'une requête, sans groupe étendu.
+  { id: 'titres-fed', label: 'Titres détenus par la Fed (SOMA)', short: 'Titres Fed', group: null },
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
   // GDPNow (R24-2) suit le cycle : une autre route (`/macro/us/gdpnow`), une

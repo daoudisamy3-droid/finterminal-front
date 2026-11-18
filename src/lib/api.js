@@ -362,6 +362,14 @@ export async function fetchMacroPrimaryDealers() {
   return data;
 }
 
+// Portefeuille de titres détenus par la Fed (SOMA, NY Fed, back #386) : total,
+// sept postes et profil d'échéances du Trésor, en dollars. Répond toujours 200
+// (`source: none` et sa raison quand rien n'a répondu) — rien à intercepter ici.
+export async function fetchMacroFedHoldings() {
+  const { data } = await apiClient.get('/api/v1/macro/soma/holdings');
+  return data;
+}
+
 // Première publication, dernière valeur et révision d'une série (millésimes
 // ALFRED via FRED, back #382). Répond 200 (`source: none` et sa raison quand
 // rien n'a été lu) ; une clé hors des six du panel est un 422, jamais envoyée
