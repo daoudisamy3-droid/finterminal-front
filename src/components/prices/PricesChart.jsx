@@ -8,6 +8,17 @@ import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
 // fenêtre affichée : calculées sur la fenêtre, la même séance changeait de RSI
 // selon le bouton (Phase 0 R32-0, six titres sur six).
 import { chartNotes, seriesLine, technicalsView } from '../../utils/technicals';
+// Profil de volume (F15) : estimé ici sur les bougies servies, sa méthode et
+// ses écarts sont dits sous le graphique.
+import { useTickerOHLCVEnvelope } from '../../hooks/useTickerOHLCV';
+import {
+  partialDay,
+  pocText,
+  profileBars,
+  profileNotes,
+  volumeProfile,
+} from '../../utils/volumeProfile';
+import { PROFILE_LABELS } from './volumeProfileLabels';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -29,6 +40,7 @@ const OVERLAYS = [
   { value: 'ma50', label: 'MA50' },
   { value: 'ma200', label: 'MA200' },
   { value: 'bollinger', label: 'Bollinger' },
+  { value: 'vprofile', label: PROFILE_LABELS.toggle },
 ];
 
 const INDICATORS = [
@@ -76,7 +88,8 @@ const BASE_CHART_OPTIONS = {
 export default function PricesChart({ symbol }) {
   const [timeframe, setTimeframe] = useState('1A');
   const [chartType, setChartType] = useState('candle');
-  const [activeOverlays, setActiveOverlays] = useState(new Set(['ma50']));
+  const [activeOverlays, setActiveOverlays] = useState(new Set(['ma50', 'vprofile']));
+  const [profileGeom, setProfileGeom] = useState({ bars: [], plotWidth: 0 });
   const [activeIndicators, setActiveIndicators] = useState(new Set(['volume']));
 
   const mainContainerRef = useRef(null);
@@ -127,6 +140,14 @@ export default function PricesChart({ symbol }) {
         (p) => p.close !== null && p.close !== undefined && !isNaN(p.close)
       );
   }, [filteredData]);
+
+  // Même requête que les bougies, lue avec son enveloppe : séance en cours et
+  // règle d'ajustement des prix.
+  const { data: ohlcvEnvelope } = useTickerOHLCVEnvelope(symbol);
+  const profile = useMemo(
+    () => volumeProfile(filteredData, { partial: partialDay(ohlcvEnvelope) }),
+    [filteredData, ohlcvEnvelope]
+  );
 
   // Première séance de la fenêtre : les séries servies y sont coupées.
   const firstTime = chartData.length > 0 ? chartData[0].time : null;
@@ -272,6 +293,39 @@ export default function PricesChart({ symbol }) {
     seriesRef.current.main = series;
     chart.timeScale().fitContent();
   }, [chartData, chartType]);
+
+  // Profil de volume : barres posées par-dessus le tracé, alignées sur
+  // l'échelle de prix de la série principale. L'échelle bouge au défilement
+  // et au zoom (mise à l'échelle automatique) : la géométrie suit, le profil
+  // lui-même reste celui de la fenêtre choisie.
+  useEffect(() => {
+    const chart = chartsRef.current.main;
+    if (!chart || !seriesRef.current.main || !activeOverlays.has('vprofile')) {
+      setProfileGeom({ bars: [], plotWidth: 0 });
+      return undefined;
+    }
+    let raf = 0;
+    const update = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const series = seriesRef.current.main;
+        if (!series || !chartsRef.current.main) return;
+        const plotWidth = chart.timeScale().width();
+        setProfileGeom({
+          bars: profileBars(profile, (p) => series.priceToCoordinate(p), plotWidth),
+          plotWidth,
+        });
+      });
+    };
+    update();
+    chart.timeScale().subscribeVisibleLogicalRangeChange(update);
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(raf);
+      chart.timeScale().unsubscribeVisibleLogicalRangeChange(update);
+      window.removeEventListener('resize', update);
+    };
+  }, [profile, chartData, chartType, activeOverlays]);
 
   // Overlays (MA50, MA200, Bollinger)
   useEffect(() => {
@@ -582,11 +636,44 @@ export default function PricesChart({ symbol }) {
         </div>
       )}
 
-      <div
-        ref={mainContainerRef}
-        style={{ height: `${mainHeight}px` }}
-        className="w-full"
-      />
+      <div className="relative w-full">
+        <div
+          ref={mainContainerRef}
+          style={{ height: `${mainHeight}px` }}
+          className="w-full"
+        />
+        {activeOverlays.has('vprofile') && profileGeom.bars.length > 0 && (
+          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+            {profileGeom.bars.map((b) => (
+              <div
+                key={b.low}
+                style={{
+                  position: 'absolute',
+                  top: `${b.top}px`,
+                  height: `${b.height}px`,
+                  width: `${b.width}px`,
+                  left: `${profileGeom.plotWidth - b.width}px`,
+                  // Une seule teinte neutre ; la tranche au plus fort volume
+                  // est seulement plus opaque.
+                  background: COLORS.textSecondary + (b.isPoc ? '59' : '2E'),
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {activeOverlays.has('vprofile') && (
+        <div className="space-y-0.5 text-xxs text-text-tertiary">
+          <div className="uppercase tracking-wider">{PROFILE_LABELS.title}</div>
+          {profileNotes(profile, ohlcvEnvelope, timeframe).map((n) => (
+            <div key={n}>{n}</div>
+          ))}
+          {pocText(profile) && (
+            <div className="font-mono font-tabular text-text-secondary">{pocText(profile)}</div>
+          )}
+        </div>
+      )}
 
       {activeIndicators.has('volume') && (
         <div className="border-t border-border pt-2">
