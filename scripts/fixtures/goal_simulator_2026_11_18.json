@@ -1,0 +1,498 @@
+{
+  "_provenance": "route reelle du back (GET /api/v1/goal/simulate, #394) montee dans FastAPI et appelee par TestClient le 2026-11-18 ; calcul sans source, chaque cas est un jeu de parametres nomme ; fv_daoudi identique au corps de production lu au MCP le meme jour ; voir gen_goal_simulator_2026_11_18.py",
+  "fv_daoudi": {
+    "_params": {
+      "solve": "fv",
+      "annual_rate_pct": 7,
+      "present_value": 327.92,
+      "monthly_contribution": 150,
+      "months": 240
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "fv",
+        "inputs": {
+          "annual_rate_pct": 7.0,
+          "present_value_eur": 327.92,
+          "monthly_contribution_eur": 150.0,
+          "target_value_eur": null,
+          "months": 240,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.5654145387405277,
+          "future_value_eur": 77399.40341344432,
+          "total_paid_in_eur": 36327.92,
+          "growth_eur": 41071.48341344432
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.5833333333333334,
+          "future_value_eur": 79463.3822171853,
+          "gap_eur": 2063.9788037409744,
+          "gap_pct": 2.666659835497466
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "fv_begin": {
+    "_params": {
+      "solve": "fv",
+      "annual_rate_pct": 7,
+      "present_value": 327.92,
+      "monthly_contribution": 150,
+      "months": 240,
+      "timing": "begin"
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "fv",
+        "inputs": {
+          "annual_rate_pct": 7.0,
+          "present_value_eur": 327.92,
+          "monthly_contribution_eur": 150.0,
+          "target_value_eur": null,
+          "months": 240,
+          "timing": "begin"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.5654145387405277,
+          "future_value_eur": 77829.85608281725,
+          "total_paid_in_eur": 36327.92,
+          "growth_eur": 41501.93608281725
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.5833333333333334,
+          "future_value_eur": 79919.19304453263,
+          "gap_eur": 2089.3369617153803,
+          "gap_pct": 2.6844929014029746
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "fv_zero_rate": {
+    "_params": {
+      "solve": "fv",
+      "annual_rate_pct": 0,
+      "present_value": 327.92,
+      "monthly_contribution": 150,
+      "months": 240
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "fv",
+        "inputs": {
+          "annual_rate_pct": 0.0,
+          "present_value_eur": 327.92,
+          "monthly_contribution_eur": 150.0,
+          "target_value_eur": null,
+          "months": 240,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.0,
+          "future_value_eur": 36327.92,
+          "total_paid_in_eur": 36327.92,
+          "growth_eur": 0.0
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.0,
+          "future_value_eur": 36327.92,
+          "gap_eur": 0.0,
+          "gap_pct": 0.0
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "pmt_target": {
+    "_params": {
+      "solve": "pmt",
+      "annual_rate_pct": 7,
+      "present_value": 327.92,
+      "target_value": 100000,
+      "months": 240
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "pmt",
+        "inputs": {
+          "annual_rate_pct": 7.0,
+          "present_value_eur": 327.92,
+          "monthly_contribution_eur": null,
+          "target_value_eur": 100000.0,
+          "months": 240,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.5654145387405277,
+          "monthly_contribution_eur": 194.53000342475693,
+          "start_alone_reaches_target": false
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.5833333333333334,
+          "monthly_contribution_eur": 189.42324201585978,
+          "gap_eur": -5.1067614088971425,
+          "gap_pct": -2.625179313725971
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "pmt_start_alone": {
+    "_params": {
+      "solve": "pmt",
+      "annual_rate_pct": 15,
+      "present_value": 1000,
+      "target_value": 1000000,
+      "months": 1200
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "pmt",
+        "inputs": {
+          "annual_rate_pct": 15.0,
+          "present_value_eur": 1000.0,
+          "monthly_contribution_eur": null,
+          "target_value_eur": 1000000.0,
+          "months": 1200,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 1.1714916919853287,
+          "monthly_contribution_eur": -11.704950916345485,
+          "start_alone_reaches_target": true
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 1.25,
+          "monthly_contribution_eur": -12.495807844505942,
+          "gap_eur": -0.7908569281604567,
+          "gap_pct": 6.756601832956492
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "nper_target": {
+    "_params": {
+      "solve": "nper",
+      "annual_rate_pct": 7,
+      "present_value": 327.92,
+      "monthly_contribution": 150,
+      "target_value": 50000
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "nper",
+        "inputs": {
+          "annual_rate_pct": 7.0,
+          "present_value_eur": 327.92,
+          "monthly_contribution_eur": 150.0,
+          "target_value_eur": 50000.0,
+          "months": null,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.5654145387405277,
+          "months_exact": 185.7219257268454,
+          "months_whole": 186,
+          "unavailable_reason": null
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.5833333333333334,
+          "months_whole": 184,
+          "months_exact": 183.4899649708668,
+          "unavailable_reason": null,
+          "gap_months": -2
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "nper_already": {
+    "_params": {
+      "solve": "nper",
+      "annual_rate_pct": 7,
+      "present_value": 1000,
+      "monthly_contribution": 150,
+      "target_value": 500
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "nper",
+        "inputs": {
+          "annual_rate_pct": 7.0,
+          "present_value_eur": 1000.0,
+          "monthly_contribution_eur": 150.0,
+          "target_value_eur": 500.0,
+          "months": null,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.5654145387405277,
+          "months_exact": null,
+          "months_whole": null,
+          "unavailable_reason": "goal_already_reached"
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.5833333333333334,
+          "months_whole": null,
+          "months_exact": null,
+          "unavailable_reason": "goal_already_reached",
+          "gap_months": null
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "nper_unreachable": {
+    "_params": {
+      "solve": "nper",
+      "annual_rate_pct": -20,
+      "present_value": 0,
+      "monthly_contribution": 10,
+      "target_value": 100000
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "nper",
+        "inputs": {
+          "annual_rate_pct": -20.0,
+          "present_value_eur": 0.0,
+          "monthly_contribution_eur": 10.0,
+          "target_value_eur": 100000.0,
+          "months": null,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": -1.8423470126248325,
+          "months_exact": null,
+          "months_whole": null,
+          "unavailable_reason": "goal_unreachable"
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": -1.6666666666666667,
+          "months_whole": null,
+          "months_exact": null,
+          "unavailable_reason": "goal_unreachable",
+          "gap_months": null
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "nper_beyond": {
+    "_params": {
+      "solve": "nper",
+      "annual_rate_pct": 1,
+      "present_value": 0,
+      "monthly_contribution": 1,
+      "target_value": 10000000
+    },
+    "_http_status": 200,
+    "body": {
+      "source": "computed",
+      "data": {
+        "solve": "nper",
+        "inputs": {
+          "annual_rate_pct": 1.0,
+          "present_value_eur": 0.0,
+          "monthly_contribution_eur": 1.0,
+          "target_value_eur": 10000000.0,
+          "months": null,
+          "timing": "end"
+        },
+        "result": {
+          "convention": "effective",
+          "monthly_rate_pct": 0.08295381143462362,
+          "months_exact": null,
+          "months_whole": null,
+          "unavailable_reason": "beyond_max_months"
+        },
+        "witness": {
+          "convention": "exceljet",
+          "monthly_rate_pct": 0.08333333333333334,
+          "months_whole": null,
+          "months_exact": null,
+          "unavailable_reason": "beyond_max_months",
+          "gap_months": null
+        },
+        "conventions": {
+          "effective": "taux annuel effectif saisi, converti en taux mensuel équivalent (1+a)^(1/12) − 1",
+          "exceljet": "taux annuel divisé par 12, la convention des exemples d'Exceljet : sert de témoin"
+        },
+        "not_included": [
+          "impôt",
+          "frais",
+          "inflation"
+        ],
+        "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ni un taux proposé",
+        "shape_version": 1
+      }
+    }
+  },
+  "refused_missing": {
+    "_params": {
+      "solve": "fv",
+      "annual_rate_pct": 7,
+      "present_value": 327.92,
+      "monthly_contribution": 150
+    },
+    "_http_status": 422,
+    "body": {
+      "detail": "solve=fv exige months"
+    }
+  },
+  "refused_rate": {
+    "_params": {
+      "solve": "fv",
+      "annual_rate_pct": -99,
+      "present_value": 0,
+      "monthly_contribution": 150,
+      "months": 240
+    },
+    "_http_status": 422,
+    "body": {
+      "detail": "annual_rate_pct doit être dans ]-99 ; 100]"
+    }
+  },
+  "refused_months": {
+    "_params": {
+      "solve": "fv",
+      "annual_rate_pct": 7,
+      "present_value": 327.92,
+      "monthly_contribution": 150,
+      "months": 1201
+    },
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "query",
+            "months"
+          ],
+          "msg": "Input should be less than or equal to 1200",
+          "input": "1201",
+          "ctx": {
+            "le": 1200
+          }
+        }
+      ]
+    }
+  }
+}
