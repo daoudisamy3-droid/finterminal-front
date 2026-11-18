@@ -14,6 +14,7 @@ import { SECTION_INDICATORS } from './extendedLabels';
 import CurveChart from './CurveChart';
 import IndicatorTile from './IndicatorTile';
 import SectionShell, { Card, SectionFooter, SectionSkeleton } from './SectionShell';
+import TermPremiumBlock from './TermPremiumBlock';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -175,6 +176,11 @@ export default function CurveSection({ id, title, visible }) {
               />
             </>
           )}
+
+          {/* Prime de terme (R58-2) : une ligne du MÊME groupe `rates`, aucune
+              requête de plus. Bloc à part, avec ses propres états : une série
+              muette ne retire pas les taux directeurs, et l'inverse. */}
+          <TermPremiumBlock query={ratesQuery} />
         </div>
       )}
     </SectionShell>
