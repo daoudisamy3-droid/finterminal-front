@@ -766,9 +766,13 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // `/macro/primary-dealers/positions` (NY Fed, pas FRED), une section d'une
 // requête, aucun groupe étendu — la garde du budget FRED ci-dessous est
 // intacte. Logique propre vérifiée par `npm run check:macro-primary-dealers`.
-check('dix-neuf sections', MACRO_SECTIONS.length, 19);
+// Puis 19 → 20 avec les détroits (R60-2, 2026-11-18) : une route
+// `/macro/portwatch/chokepoints` (FMI PortWatch, pas FRED), une section d'une
+// requête, aucun groupe étendu — la garde du budget FRED ci-dessous est
+// intacte. Logique propre vérifiée par `npm run check:macro-chokepoints`.
+check('vingt sections', MACRO_SECTIONS.length, 20);
 check(
-  'douze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'treize sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -780,6 +784,7 @@ check(
     'regime-inflation',
     'petrole',
     'gaz',
+    'detroits',
     'publications',
     'positionnement',
     'primary-dealers',
