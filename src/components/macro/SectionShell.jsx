@@ -109,6 +109,7 @@ export default function SectionShell({
   view,
   skeletonHeight = 220,
   emptyReason = 'Aucun indicateur servi pour cette section.',
+  toolbar = null,
   children,
 }) {
   let body;
@@ -155,6 +156,9 @@ export default function SectionShell({
           </span>
         )}
       </div>
+      {/* Un sélecteur reste à l'écran dans les cinq états : une série muette
+          ne doit pas empêcher d'en choisir une autre. */}
+      {toolbar && <div className="mb-2.5">{toolbar}</div>}
       {body}
     </section>
   );

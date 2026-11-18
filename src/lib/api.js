@@ -362,6 +362,15 @@ export async function fetchMacroPrimaryDealers() {
   return data;
 }
 
+// Première publication, dernière valeur et révision d'une série (millésimes
+// ALFRED via FRED, back #382). Répond 200 (`source: none` et sa raison quand
+// rien n'a été lu) ; une clé hors des six du panel est un 422, jamais envoyée
+// par la section — rien à intercepter ici.
+export async function fetchMacroRevisions(seriesKey) {
+  const { data } = await apiClient.get(`/api/v1/macro/us/revisions/${encodeURIComponent(seriesKey)}`);
+  return data;
+}
+
 // Passages des 28 détroits et canaux (FMI PortWatch, back #378). Répond
 // toujours 200 (`source: none` et sa raison quand rien n'a répondu) — rien à
 // intercepter ici. La route d'un port (`/macro/portwatch/ports/{id}`) n'est
