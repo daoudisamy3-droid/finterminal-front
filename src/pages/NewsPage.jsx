@@ -3,6 +3,7 @@ import { ExternalLink, Newspaper } from 'lucide-react';
 import Sidebar from '../components/layout/Sidebar';
 import TopBar from '../components/layout/TopBar';
 import { LoadingSkeleton } from '../components/ui';
+import FomcSection from '../components/news/FomcSection';
 import {
   MARKET_NEWS_MALFORMED,
   MARKET_NEWS_NETWORK,
@@ -76,6 +77,10 @@ export default function NewsPage() {
                 {MARKET_NEWS_SOURCE_LINE}
               </p>
             </header>
+
+            {/* Les réunions de la Fed d'abord : une liste courte et datée,
+                indépendante du fil (sa panne ne retire pas les articles). */}
+            <FomcSection />
 
             {isLoading && <FeedSkeleton />}
 

@@ -370,6 +370,31 @@ export async function fetchMacroFedHoldings() {
   return data;
 }
 
+// Réunions du FOMC et leurs liens (site du Board, back #391). Répond toujours
+// 200 (`source: none` et sa raison quand la page n'a pas été lue) — rien à
+// intercepter ici.
+export async function fetchFomcMeetings() {
+  const { data } = await apiClient.get('/api/v1/macro/fomc/meetings');
+  return data;
+}
+
+// Texte du communiqué et des minutes d'UNE réunion (son dernier jour). Le 404
+// `data_unavailable` dit qu'aucune réunion ne finit ce jour-là sur la page de
+// la Fed : c'est une réponse, rendue en valeur `{notFound, detail}`. Tout autre
+// statut (422 compris, la section n'envoie que des dates servies) remonte.
+export async function fetchFomcDocuments(meetingDate) {
+  try {
+    const { data } = await apiClient.get(`/api/v1/macro/fomc/meetings/${encodeURIComponent(meetingDate)}`);
+    return data;
+  } catch (error) {
+    const body = error.response?.data;
+    if (error.response?.status === 404 && body?.error === 'data_unavailable') {
+      return { notFound: true, detail: body.detail ?? null };
+    }
+    throw error;
+  }
+}
+
 // Première publication, dernière valeur et révision d'une série (millésimes
 // ALFRED via FRED, back #382). Répond 200 (`source: none` et sa raison quand
 // rien n'a été lu) ; une clé hors des six du panel est un 422, jamais envoyée
