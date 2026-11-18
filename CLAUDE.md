@@ -1563,6 +1563,14 @@ Nouvelle page `/outils` (branche « Outils » de l'arborescence, entrée `Calcul
 - **Taux effectif d'abord, témoin `taux/12` à côté, écart signé tel que servi** ; les phrases de convention, `not_included` et `hypothesis` sont servies et rendues telles quelles. Une durée `null` porte sa raison (trois phrases, code inconnu gardé), jamais 0 ; un versement négatif garde son signe, phrase seulement si `start_alone_reaches_target === true`.
 - Aucun mot de jugement ni de prévision, aucune couleur de gain ou de perte.
 
+### Profil de volume (Prix & Graphique, F15)
+
+Barres horizontales posées sur le tracé des bougies, à droite, alignées sur l'échelle de prix de la série principale (`priceToCoordinate`, recalculé au défilement, au zoom et au redimensionnement), bouton « Profil vol. » des overlays, actif par défaut. **Aucune requête de plus** : `useTickerOHLCVEnvelope` lit la MÊME clé que `useTickerOHLCV`, sans `select`, pour garder `partial_candles` et `adjustment_rule`. Logique pure dans `utils/volumeProfile.js`, libellés dans `components/prices/volumeProfileLabels.js`, `npm run check:volume-profile` (58 vérifications). Fixture : `volume_profile_2026_11_18.json`, sortie de la **vraie route** `/ohlcv?period=2y` (branche `1day`) avec le vrai `YFinanceService` (EOG, AIXA.DE, RIO.L, un symbole inconnu) — `gen_volume_profile_2026_11_18.py` ; EOG au 17/11 et AIXA.DE au 23/06 recoupés au MCP de production, épinglés. Règles :
+- **C'est une ESTIMATION calculée ici, et la méthode passe avant tout chiffre** : aucune route ne sert de profil, la source ne sert pas les échanges prix par prix ; le volume d'une séance est étalé à parts égales entre son plus bas et son plus haut, 24 tranches de la fenêtre choisie (le zoom ne recalcule pas). Le check vérifie que le volume réparti égale celui des séances.
+- **Prix ajustés des dividendes** (`source_adj_close`, servi) : le volume d'une séance ancienne tombe au prix ajusté, et l'écran le dit ; bloc absent ou code inconnu → phrase propre, code gardé.
+- **Séance en cours écartée** (`partial_candles.last`), volume absent écarté et compté, **volume 0 sur une séance qui a coté nommé avec sa date** — mesuré sur AIXA.DE le 23/06/2026 (55,42 → 57,86, volume 0, identique en production) : compté pour zéro, jamais réécrit.
+- Une seule teinte neutre, la tranche au plus fort volume seulement plus opaque et dite comme une coordonnée ; aucun mot de niveau ou de zone (le check les cherche), aucune couleur de gain ou de perte.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -63,6 +63,7 @@
     "check:shelf": "node scripts/check-shelf.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",
+    "check:volume-profile": "node scripts/check-volume-profile.mjs",
     "check:listing": "node scripts/check-listing.mjs",
     "check:also-viewed": "node scripts/check-also-viewed.mjs",
     "check:off-exchange": "node scripts/check-off-exchange.mjs",
