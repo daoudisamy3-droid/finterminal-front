@@ -1539,6 +1539,14 @@ Bloc sous le calendrier des IPO (même sous-onglet, renommé « IPO & splits » 
 - **Un rapport `null` porte sa raison** (0 ; 1 pour 1 ; non numérique), jamais un zéro ni un « 1 pour 1 » affiché comme split. La place est le suffixe de cotation servi, non traduit.
 - **Une liste vide dans un 200 est `failed`, jamais « aucun split »** (le back sert `yahoo_empty_response`) ; `complete: false` et les doublons écartés sont dits ; une déclaration de Yahoo absente n'est pas 0. Ordre servi, aucun tri, aucune couleur de gain.
 
+### Screener › Industrie Fama-French (48) (R62-2)
+
+Un bloc de plus dans « Filtres de découverte », après le classement SIC, et une colonne « Industrie FF48 » à bascule (forcée quand le filtre est actif), sur `ff48` / `ff48_number` de chaque ligne de `/screener` et `ff48_industries` / `ff48_source` de `/screener/options` (back `#387`). **Aucune requête de plus** : la liste vient de `/options`, déjà chargé. Logique pure dans `utils/famaFrench.js`, phrases dans `components/screener/famaFrenchLabels.js`, rendu dans `FamaFrenchFilter.jsx` et `Ff48Cell` de `ScreenerTable.jsx`, `npm run check:screener-ff48` (43 vérifications). Fixture : `screener_ff48_2026_11_18.json`, sortie des **vraies routes** sur une base SQLite en mémoire dont les lignes sont RECOPIÉES des corps de production lus au MCP (`screener_ff48_prod_2026_11_18.json`) ; PESI sans SIC est DÉRIVÉ et nommé ; l'ordre « C » de Postgres est enregistré sous ce nom dans SQLite (ordre binaire) — `gen_screener_ff48_2026_11_18.py`. Règles :
+- **Le menu n'offre que les industries servies**, dans l'ordre servi, la valeur envoyée est le **code** de la source (« Oil ») ; le fourre-tout « Other » n'est jamais servi, donc jamais proposé (la route le refuse en 422). Libellés **en anglais, tels que publiés** : aucune traduction mesurée, aucune table recopiée dans le front (le check la cherche).
+- **L'effectif entre parenthèses compte toute la base**, avant le périmètre par défaut : « Petroleum and Natural Gas (138) » pour 99 résultats en production, et l'écran le dit.
+- **La cellule lit le libellé par le CODE de la ligne, jamais par le secteur** : AM est « Energy » au GICS et « Utilities » chez Fama-French. Trois absences, trois phrases au survol : pas de SIC, SIC hors des industries nommées (fourre-tout compris), champ non servi (serveur d'avant `#387`). Un code absent de la liste garde son code brut.
+- **La source servie est citée** sous le menu (nom, lien `https` en `noopener`, copyright, date de lecture) ; bloc absent → rien écrit à sa place. Aucun mot de jugement, aucun chiffre en dur.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

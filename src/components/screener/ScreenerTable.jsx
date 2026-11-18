@@ -10,6 +10,8 @@ import {
   piotroskiLabel,
 } from '../../utils/discovery';
 import { sicDivisionLabel } from './discoveryLabels';
+import { ff48CellView } from '../../utils/famaFrench';
+import { FF48_COLUMN, FF48_COLUMN_TITLE } from './famaFrenchLabels';
 
 const HEAD_CLASS =
   'text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3';
@@ -131,6 +133,25 @@ function DiscoveryCell({ metric, item }) {
   );
 }
 
+/**
+ * Cellule « Industrie FF48 » : le libellé PUBLIÉ, lu dans la liste servie par
+ * le code de la ligne. Une ligne sans industrie porte sa raison au survol
+ * (pas de code SIC, ou code hors des industries nommées), jamais un « Other ».
+ */
+function Ff48Cell({ item, industries }) {
+  const cell = ff48CellView(item, industries);
+  return (
+    <td
+      className={`py-2 px-3 text-sm max-w-[220px] truncate ${
+        cell.state === 'classified' ? 'text-text-secondary' : 'text-text-tertiary'
+      }`}
+      title={cell.title}
+    >
+      {cell.text}
+    </td>
+  );
+}
+
 // `DataTable` (components/ui) impose la police mono sur toutes les cellules et
 // n'expose pas de clic ligne : on écrit la table à la main, comme HoldersTable
 // et IndicesTable. Texte en sans-serif, colonnes courtes en mono tabulaire.
@@ -139,6 +160,8 @@ export default function ScreenerTable({
   metricColumns = [],
   discoveryColumns = [],
   showSicDivision = false,
+  showFf48 = false,
+  ff48Options = [],
   sort,
   order,
   onSort,
@@ -168,6 +191,11 @@ export default function ScreenerTable({
                   title="Division SIC — le classement de la SEC, distinct du secteur GICS approximé"
                 >
                   Division SIC
+                </th>
+              )}
+              {showFf48 && (
+                <th className={`text-left ${HEAD_CLASS}`} title={FF48_COLUMN_TITLE}>
+                  {FF48_COLUMN}
                 </th>
               )}
               {discoveryColumns.map((metric) => (
@@ -250,6 +278,7 @@ export default function ScreenerTable({
                     {sicDivisionLabel(item.sic_division) ?? '—'}
                   </td>
                 )}
+                {showFf48 && <Ff48Cell item={item} industries={ff48Options} />}
                 {discoveryColumns.map((metric) => (
                   <DiscoveryCell key={metric} metric={metric} item={item} />
                 ))}
