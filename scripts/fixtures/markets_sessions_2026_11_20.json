@@ -1,0 +1,1265 @@
+{
+  "_provenance": "corps par la vraie route /api/v1/markets/sessions du back (main apres #399), exchange_calendars du back, instant `at` fixe par cas ; THANKSGIVING recoupe au corps de production lu au MCP le 2026-11-20 (calendar_bounds excepte)",
+  "THANKSGIVING": {
+    "source": "computed",
+    "data": {
+      "as_of": "2026-11-26T16:00:00+00:00",
+      "exchanges": [
+        {
+          "exchange": "XNYS",
+          "name": "New York (NYSE)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-26T11:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "holiday",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-27T18:00:00+00:00",
+              "local": "2026-11-27T13:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": true,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XNAS",
+          "name": "New York (Nasdaq)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-26T11:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "holiday",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-27T18:00:00+00:00",
+              "local": "2026-11-27T13:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": true,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTSE",
+          "name": "Toronto",
+          "timezone": "America/Toronto",
+          "local_time": "2026-11-26T11:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-26T21:00:00+00:00",
+              "local": "2026-11-26T16:00:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-26",
+            "open": {
+              "utc": "2026-11-26T14:30:00+00:00",
+              "local": "2026-11-26T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-26T21:00:00+00:00",
+              "local": "2026-11-26T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XLON",
+          "name": "Londres",
+          "timezone": "Europe/London",
+          "local_time": "2026-11-26T16:00:00+00:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-26T16:30:00+00:00",
+              "local": "2026-11-26T16:30:00+00:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-26",
+            "open": {
+              "utc": "2026-11-26T08:00:00+00:00",
+              "local": "2026-11-26T08:00:00+00:00"
+            },
+            "close": {
+              "utc": "2026-11-26T16:30:00+00:00",
+              "local": "2026-11-26T16:30:00+00:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTKS",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "local_time": "2026-11-27T01:00:00+09:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "before_open",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T00:00:00+00:00",
+              "local": "2026-11-27T09:00:00+09:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T00:00:00+00:00",
+              "local": "2026-11-27T09:00:00+09:00"
+            },
+            "close": {
+              "utc": "2026-11-27T06:30:00+00:00",
+              "local": "2026-11-27T15:30:00+09:00"
+            },
+            "break_start": {
+              "utc": "2026-11-27T02:30:00+00:00",
+              "local": "2026-11-27T11:30:00+09:00"
+            },
+            "break_end": {
+              "utc": "2026-11-27T03:30:00+00:00",
+              "local": "2026-11-27T12:30:00+09:00"
+            },
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        }
+      ],
+      "not_served": [
+        {
+          "exchange": "XPAR",
+          "name": "Paris (Euronext)",
+          "reason": "hours_not_published",
+          "reason_text": "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."
+        },
+        {
+          "exchange": "XETR",
+          "name": "Francfort (Xetra)",
+          "reason": "special_close_unverified",
+          "reason_text": "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."
+        },
+        {
+          "exchange": "XASX",
+          "name": "Sydney",
+          "reason": "randomised_open",
+          "reason_text": "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."
+        },
+        {
+          "exchange": "XHKG",
+          "name": "Hong Kong",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."
+        },
+        {
+          "exchange": "XKRX",
+          "name": "Séoul",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."
+        }
+      ],
+      "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+      "unscheduled_closures": "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun calendrier publié d'avance : l'état servi est celui du calendrier, pas une observation de la place.",
+      "calendar": {
+        "library": "exchange_calendars",
+        "version": "4.13.2",
+        "verified_in": "docs/phase0/seances-places.md"
+      }
+    }
+  },
+  "PAUSE_TOKYO": {
+    "source": "computed",
+    "data": {
+      "as_of": "2026-11-27T03:00:00+00:00",
+      "exchanges": [
+        {
+          "exchange": "XNYS",
+          "name": "New York (NYSE)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-26T22:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "holiday",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-27T18:00:00+00:00",
+              "local": "2026-11-27T13:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": true,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XNAS",
+          "name": "New York (Nasdaq)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-26T22:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "holiday",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-27T18:00:00+00:00",
+              "local": "2026-11-27T13:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": true,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTSE",
+          "name": "Toronto",
+          "timezone": "America/Toronto",
+          "local_time": "2026-11-26T22:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "after_close",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-27T21:00:00+00:00",
+              "local": "2026-11-27T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XLON",
+          "name": "Londres",
+          "timezone": "Europe/London",
+          "local_time": "2026-11-27T03:00:00+00:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "before_open",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T08:00:00+00:00",
+              "local": "2026-11-27T08:00:00+00:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T08:00:00+00:00",
+              "local": "2026-11-27T08:00:00+00:00"
+            },
+            "close": {
+              "utc": "2026-11-27T16:30:00+00:00",
+              "local": "2026-11-27T16:30:00+00:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTKS",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "local_time": "2026-11-27T12:00:00+09:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "break",
+          "closed_reason": null,
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-27T03:30:00+00:00",
+              "local": "2026-11-27T12:30:00+09:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T00:00:00+00:00",
+              "local": "2026-11-27T09:00:00+09:00"
+            },
+            "close": {
+              "utc": "2026-11-27T06:30:00+00:00",
+              "local": "2026-11-27T15:30:00+09:00"
+            },
+            "break_start": {
+              "utc": "2026-11-27T02:30:00+00:00",
+              "local": "2026-11-27T11:30:00+09:00"
+            },
+            "break_end": {
+              "utc": "2026-11-27T03:30:00+00:00",
+              "local": "2026-11-27T12:30:00+09:00"
+            },
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        }
+      ],
+      "not_served": [
+        {
+          "exchange": "XPAR",
+          "name": "Paris (Euronext)",
+          "reason": "hours_not_published",
+          "reason_text": "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."
+        },
+        {
+          "exchange": "XETR",
+          "name": "Francfort (Xetra)",
+          "reason": "special_close_unverified",
+          "reason_text": "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."
+        },
+        {
+          "exchange": "XASX",
+          "name": "Sydney",
+          "reason": "randomised_open",
+          "reason_text": "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."
+        },
+        {
+          "exchange": "XHKG",
+          "name": "Hong Kong",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."
+        },
+        {
+          "exchange": "XKRX",
+          "name": "Séoul",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."
+        }
+      ],
+      "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+      "unscheduled_closures": "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun calendrier publié d'avance : l'état servi est celui du calendrier, pas une observation de la place.",
+      "calendar": {
+        "library": "exchange_calendars",
+        "version": "4.13.2",
+        "verified_in": "docs/phase0/seances-places.md"
+      }
+    }
+  },
+  "SEANCE_COURTE": {
+    "source": "computed",
+    "data": {
+      "as_of": "2026-11-27T18:30:00+00:00",
+      "exchanges": [
+        {
+          "exchange": "XNYS",
+          "name": "New York (NYSE)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-27T13:30:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "after_close",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-30T21:00:00+00:00",
+              "local": "2026-11-30T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XNAS",
+          "name": "New York (Nasdaq)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-27T13:30:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "after_close",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-30T21:00:00+00:00",
+              "local": "2026-11-30T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTSE",
+          "name": "Toronto",
+          "timezone": "America/Toronto",
+          "local_time": "2026-11-27T13:30:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-27T21:00:00+00:00",
+              "local": "2026-11-27T16:00:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-27",
+            "open": {
+              "utc": "2026-11-27T14:30:00+00:00",
+              "local": "2026-11-27T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-27T21:00:00+00:00",
+              "local": "2026-11-27T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XLON",
+          "name": "Londres",
+          "timezone": "Europe/London",
+          "local_time": "2026-11-27T18:30:00+00:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "after_close",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T08:00:00+00:00",
+              "local": "2026-11-30T08:00:00+00:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T08:00:00+00:00",
+              "local": "2026-11-30T08:00:00+00:00"
+            },
+            "close": {
+              "utc": "2026-11-30T16:30:00+00:00",
+              "local": "2026-11-30T16:30:00+00:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTKS",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "local_time": "2026-11-28T03:30:00+09:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T00:00:00+00:00",
+              "local": "2026-11-30T09:00:00+09:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T00:00:00+00:00",
+              "local": "2026-11-30T09:00:00+09:00"
+            },
+            "close": {
+              "utc": "2026-11-30T06:30:00+00:00",
+              "local": "2026-11-30T15:30:00+09:00"
+            },
+            "break_start": {
+              "utc": "2026-11-30T02:30:00+00:00",
+              "local": "2026-11-30T11:30:00+09:00"
+            },
+            "break_end": {
+              "utc": "2026-11-30T03:30:00+00:00",
+              "local": "2026-11-30T12:30:00+09:00"
+            },
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        }
+      ],
+      "not_served": [
+        {
+          "exchange": "XPAR",
+          "name": "Paris (Euronext)",
+          "reason": "hours_not_published",
+          "reason_text": "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."
+        },
+        {
+          "exchange": "XETR",
+          "name": "Francfort (Xetra)",
+          "reason": "special_close_unverified",
+          "reason_text": "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."
+        },
+        {
+          "exchange": "XASX",
+          "name": "Sydney",
+          "reason": "randomised_open",
+          "reason_text": "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."
+        },
+        {
+          "exchange": "XHKG",
+          "name": "Hong Kong",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."
+        },
+        {
+          "exchange": "XKRX",
+          "name": "Séoul",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."
+        }
+      ],
+      "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+      "unscheduled_closures": "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun calendrier publié d'avance : l'état servi est celui du calendrier, pas une observation de la place.",
+      "calendar": {
+        "library": "exchange_calendars",
+        "version": "4.13.2",
+        "verified_in": "docs/phase0/seances-places.md"
+      }
+    }
+  },
+  "OUVERTES": {
+    "source": "computed",
+    "data": {
+      "as_of": "2026-11-20T15:00:00+00:00",
+      "exchanges": [
+        {
+          "exchange": "XNYS",
+          "name": "New York (NYSE)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-20T10:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-20T21:00:00+00:00",
+              "local": "2026-11-20T16:00:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-20",
+            "open": {
+              "utc": "2026-11-20T14:30:00+00:00",
+              "local": "2026-11-20T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-20T21:00:00+00:00",
+              "local": "2026-11-20T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XNAS",
+          "name": "New York (Nasdaq)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-20T10:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-20T21:00:00+00:00",
+              "local": "2026-11-20T16:00:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-20",
+            "open": {
+              "utc": "2026-11-20T14:30:00+00:00",
+              "local": "2026-11-20T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-20T21:00:00+00:00",
+              "local": "2026-11-20T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTSE",
+          "name": "Toronto",
+          "timezone": "America/Toronto",
+          "local_time": "2026-11-20T10:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-20T21:00:00+00:00",
+              "local": "2026-11-20T16:00:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-20",
+            "open": {
+              "utc": "2026-11-20T14:30:00+00:00",
+              "local": "2026-11-20T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-20T21:00:00+00:00",
+              "local": "2026-11-20T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XLON",
+          "name": "Londres",
+          "timezone": "Europe/London",
+          "local_time": "2026-11-20T15:00:00+00:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "open",
+          "closed_reason": null,
+          "next_change": {
+            "to": "closed",
+            "at": {
+              "utc": "2026-11-20T16:30:00+00:00",
+              "local": "2026-11-20T16:30:00+00:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-20",
+            "open": {
+              "utc": "2026-11-20T08:00:00+00:00",
+              "local": "2026-11-20T08:00:00+00:00"
+            },
+            "close": {
+              "utc": "2026-11-20T16:30:00+00:00",
+              "local": "2026-11-20T16:30:00+00:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTKS",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "local_time": "2026-11-21T00:00:00+09:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-24T00:00:00+00:00",
+              "local": "2026-11-24T09:00:00+09:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-24",
+            "open": {
+              "utc": "2026-11-24T00:00:00+00:00",
+              "local": "2026-11-24T09:00:00+09:00"
+            },
+            "close": {
+              "utc": "2026-11-24T06:30:00+00:00",
+              "local": "2026-11-24T15:30:00+09:00"
+            },
+            "break_start": {
+              "utc": "2026-11-24T02:30:00+00:00",
+              "local": "2026-11-24T11:30:00+09:00"
+            },
+            "break_end": {
+              "utc": "2026-11-24T03:30:00+00:00",
+              "local": "2026-11-24T12:30:00+09:00"
+            },
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        }
+      ],
+      "not_served": [
+        {
+          "exchange": "XPAR",
+          "name": "Paris (Euronext)",
+          "reason": "hours_not_published",
+          "reason_text": "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."
+        },
+        {
+          "exchange": "XETR",
+          "name": "Francfort (Xetra)",
+          "reason": "special_close_unverified",
+          "reason_text": "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."
+        },
+        {
+          "exchange": "XASX",
+          "name": "Sydney",
+          "reason": "randomised_open",
+          "reason_text": "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."
+        },
+        {
+          "exchange": "XHKG",
+          "name": "Hong Kong",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."
+        },
+        {
+          "exchange": "XKRX",
+          "name": "Séoul",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."
+        }
+      ],
+      "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+      "unscheduled_closures": "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun calendrier publié d'avance : l'état servi est celui du calendrier, pas une observation de la place.",
+      "calendar": {
+        "library": "exchange_calendars",
+        "version": "4.13.2",
+        "verified_in": "docs/phase0/seances-places.md"
+      }
+    }
+  },
+  "WEEKEND": {
+    "source": "computed",
+    "data": {
+      "as_of": "2026-11-28T12:00:00+00:00",
+      "exchanges": [
+        {
+          "exchange": "XNYS",
+          "name": "New York (NYSE)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-28T07:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-30T21:00:00+00:00",
+              "local": "2026-11-30T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XNAS",
+          "name": "New York (Nasdaq)",
+          "timezone": "America/New_York",
+          "local_time": "2026-11-28T07:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-30T21:00:00+00:00",
+              "local": "2026-11-30T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTSE",
+          "name": "Toronto",
+          "timezone": "America/Toronto",
+          "local_time": "2026-11-28T07:00:00-05:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T14:30:00+00:00",
+              "local": "2026-11-30T09:30:00-05:00"
+            },
+            "close": {
+              "utc": "2026-11-30T21:00:00+00:00",
+              "local": "2026-11-30T16:00:00-05:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XLON",
+          "name": "Londres",
+          "timezone": "Europe/London",
+          "local_time": "2026-11-28T12:00:00+00:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T08:00:00+00:00",
+              "local": "2026-11-30T08:00:00+00:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T08:00:00+00:00",
+              "local": "2026-11-30T08:00:00+00:00"
+            },
+            "close": {
+              "utc": "2026-11-30T16:30:00+00:00",
+              "local": "2026-11-30T16:30:00+00:00"
+            },
+            "break_start": null,
+            "break_end": null,
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        },
+        {
+          "exchange": "XTKS",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "local_time": "2026-11-28T21:00:00+09:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": "closed",
+          "closed_reason": "weekend",
+          "next_change": {
+            "to": "open",
+            "at": {
+              "utc": "2026-11-30T00:00:00+00:00",
+              "local": "2026-11-30T09:00:00+09:00"
+            }
+          },
+          "session": {
+            "date": "2026-11-30",
+            "open": {
+              "utc": "2026-11-30T00:00:00+00:00",
+              "local": "2026-11-30T09:00:00+09:00"
+            },
+            "close": {
+              "utc": "2026-11-30T06:30:00+00:00",
+              "local": "2026-11-30T15:30:00+09:00"
+            },
+            "break_start": {
+              "utc": "2026-11-30T02:30:00+00:00",
+              "local": "2026-11-30T11:30:00+09:00"
+            },
+            "break_end": {
+              "utc": "2026-11-30T03:30:00+00:00",
+              "local": "2026-11-30T12:30:00+09:00"
+            },
+            "early_close": false,
+            "late_open": false
+          },
+          "unavailable_reason": null
+        }
+      ],
+      "not_served": [
+        {
+          "exchange": "XPAR",
+          "name": "Paris (Euronext)",
+          "reason": "hours_not_published",
+          "reason_text": "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."
+        },
+        {
+          "exchange": "XETR",
+          "name": "Francfort (Xetra)",
+          "reason": "special_close_unverified",
+          "reason_text": "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."
+        },
+        {
+          "exchange": "XASX",
+          "name": "Sydney",
+          "reason": "randomised_open",
+          "reason_text": "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."
+        },
+        {
+          "exchange": "XHKG",
+          "name": "Hong Kong",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."
+        },
+        {
+          "exchange": "XKRX",
+          "name": "Séoul",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."
+        }
+      ],
+      "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+      "unscheduled_closures": "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun calendrier publié d'avance : l'état servi est celui du calendrier, pas une observation de la place.",
+      "calendar": {
+        "library": "exchange_calendars",
+        "version": "4.13.2",
+        "verified_in": "docs/phase0/seances-places.md"
+      }
+    }
+  },
+  "HORS_BORNES": {
+    "source": "computed",
+    "data": {
+      "as_of": "2028-06-01T15:00:00+00:00",
+      "exchanges": [
+        {
+          "exchange": "XNYS",
+          "name": "New York (NYSE)",
+          "timezone": "America/New_York",
+          "local_time": "2028-06-01T11:00:00-04:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": null,
+          "closed_reason": null,
+          "next_change": null,
+          "session": null,
+          "unavailable_reason": "outside_calendar_bounds"
+        },
+        {
+          "exchange": "XNAS",
+          "name": "New York (Nasdaq)",
+          "timezone": "America/New_York",
+          "local_time": "2028-06-01T11:00:00-04:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": null,
+          "closed_reason": null,
+          "next_change": null,
+          "session": null,
+          "unavailable_reason": "outside_calendar_bounds"
+        },
+        {
+          "exchange": "XTSE",
+          "name": "Toronto",
+          "timezone": "America/Toronto",
+          "local_time": "2028-06-01T11:00:00-04:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": null,
+          "closed_reason": null,
+          "next_change": null,
+          "session": null,
+          "unavailable_reason": "outside_calendar_bounds"
+        },
+        {
+          "exchange": "XLON",
+          "name": "Londres",
+          "timezone": "Europe/London",
+          "local_time": "2028-06-01T16:00:00+01:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": null,
+          "closed_reason": null,
+          "next_change": null,
+          "session": null,
+          "unavailable_reason": "outside_calendar_bounds"
+        },
+        {
+          "exchange": "XTKS",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "local_time": "2028-06-02T00:00:00+09:00",
+          "calendar_bounds": {
+            "first_session": "2006-11-20",
+            "last_session": "2027-11-19"
+          },
+          "status": null,
+          "closed_reason": null,
+          "next_change": null,
+          "session": null,
+          "unavailable_reason": "outside_calendar_bounds"
+        }
+      ],
+      "not_served": [
+        {
+          "exchange": "XPAR",
+          "name": "Paris (Euronext)",
+          "reason": "hours_not_published",
+          "reason_text": "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."
+        },
+        {
+          "exchange": "XETR",
+          "name": "Francfort (Xetra)",
+          "reason": "special_close_unverified",
+          "reason_text": "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."
+        },
+        {
+          "exchange": "XASX",
+          "name": "Sydney",
+          "reason": "randomised_open",
+          "reason_text": "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."
+        },
+        {
+          "exchange": "XHKG",
+          "name": "Hong Kong",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."
+        },
+        {
+          "exchange": "XKRX",
+          "name": "Séoul",
+          "reason": "holiday_list_unreadable",
+          "reason_text": "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."
+        }
+      ],
+      "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+      "unscheduled_closures": "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun calendrier publié d'avance : l'état servi est celui du calendrier, pas une observation de la place.",
+      "calendar": {
+        "library": "exchange_calendars",
+        "version": "4.13.2",
+        "verified_in": "docs/phase0/seances-places.md"
+      }
+    }
+  }
+}

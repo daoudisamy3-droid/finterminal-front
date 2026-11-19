@@ -9,6 +9,7 @@ import IpoTab from '../components/markets/ipo/IpoTab';
 import SplitsCalendarBlock from '../components/markets/ipo/SplitsCalendarBlock';
 import VolatilityTab from '../components/markets/volatility/VolatilityTab';
 import MoversTab from '../components/markets/movers/MoversTab';
+import SessionsTab from '../components/markets/sessions/SessionsTab';
 import SectorsPane from '../components/discovery/SectorsPane';
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
@@ -35,7 +36,7 @@ export default function MarketsPage() {
                 Splits à venir — calendrier interne de Yahoo, non officiel ·
                 Secteurs — source non officielle, univers US, cache 24 h · Valorisation — page scrapée, cache 24 h ·
                 Volatilité — Cboe, cotation différée · Mouvements du jour — source non officielle, univers US,
-                cache 15 min
+                cache 15 min · Séances — calendrier publié des places, relu chaque minute
               </p>
             </header>
 
@@ -71,6 +72,7 @@ export default function MarketsPage() {
               )}
               {active === 'volatility' && <VolatilityTab />}
               {active === 'movers' && <MoversTab />}
+              {active === 'sessions' && <SessionsTab />}
             </div>
           </div>
         </main>
