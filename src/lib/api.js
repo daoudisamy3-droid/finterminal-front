@@ -278,6 +278,15 @@ export async function fetchMarketsVolatility() {
   return data;
 }
 
+// Séances des places : ouverte, en pause ou fermée (back #399, F13).
+//
+// Aucune interception : sans `at`, la route rend toujours 200 (calcul local,
+// sans réseau). Seul un `at` sans fuseau rend 422, et le front n'en envoie pas.
+export async function fetchMarketsSessions() {
+  const { data } = await apiClient.get('/api/v1/markets/sessions');
+  return data;
+}
+
 // Hausses, baisses, plus actifs, plus shortés (back #114, R56-2).
 //
 // Aucune interception : sur les quatre écrans acceptés, la route rend toujours

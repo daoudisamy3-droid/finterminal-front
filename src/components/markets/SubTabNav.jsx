@@ -2,7 +2,8 @@ import { SEMANTIC_COLORS } from './colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-// Huit onglets (le huitième, `movers`, lit les écrans Yahoo : R56-2 ; le
+// Neuf onglets (le neuvième, `sessions`, lit le calendrier des places : F13 ;
+// le huitième, `movers`, lit les écrans Yahoo : R56-2 ; le
 // septième, `volatility`, lit Cboe : R23-2). Six à l'origine. À huit, la barre
 // prend `overflow-x-auto` et des boutons `shrink-0`, le même filet que
 // `TickerTabs` et la barre du Portefeuille. `sectors` et `valuation` viennent du chantier de découverte :
@@ -19,6 +20,7 @@ const TABS = [
   { key: 'ipo', label: 'IPO & splits' },
   { key: 'volatility', label: 'Volatilité' },
   { key: 'movers', label: 'Mouvements du jour' },
+  { key: 'sessions', label: 'Séances' },
 ];
 
 export default function SubTabNav({ active, onChange }) {
