@@ -5,6 +5,7 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/600.css';
+@import './theme/tokens.css';
 
 @tailwind base;
 @tailwind components;
@@ -23,8 +24,9 @@
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
-    color: #E5E9F0;
-    background: #0A0E14;
+    color: var(--ft-text-primary);
+    background: var(--ft-bg);
+    font-feature-settings: "tnum", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

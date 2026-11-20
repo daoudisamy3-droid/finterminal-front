@@ -457,9 +457,21 @@ check(
   compo.sectors.find((s) => s.key === 'Health Care').color
 );
 // AUCUN VERDICT : les deux teintes du gain et de la perte sont hors palette,
-// pour qu'aucune tranche n'emprunte leur vocabulaire.
-check('ni le vert du gain', palette.includes('#00D395'), false);
-check('ni le rouge de la perte', palette.includes('#FF3B5C'), false);
+// pour qu'aucune tranche n'emprunte leur vocabulaire. Depuis F1-a elles sont
+// LUES dans src/theme/tokens.css (#2FC580 / #F0544F) : épinglées en dur, la
+// garde serait restée verte sur des teintes que l'écran n'affiche plus.
+// Les deux anciennes restent interdites aussi.
+const TOKENS_CSS = readFileSync(join(HERE, '../src/theme/tokens.css'), 'utf8');
+const tokenHex = (name) => (TOKENS_CSS.match(new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`)) || [])[1];
+const GAIN = tokenHex('--ft-positive');
+const LOSS = tokenHex('--ft-negative');
+check('la teinte du gain se lit dans tokens.css', GAIN, '#2FC580');
+check('la teinte de la perte se lit dans tokens.css', LOSS, '#F0544F');
+const paletteUp = palette.map((c) => String(c).toUpperCase());
+check('ni le vert du gain', paletteUp.includes(GAIN), false);
+check('ni le rouge de la perte', paletteUp.includes(LOSS), false);
+check('ni l’ancien vert du gain', paletteUp.includes('#00D395'), false);
+check('ni l’ancien rouge de la perte', paletteUp.includes('#FF3B5C'), false);
 
 // =============================================================================
 // 9. AUCUN VERDICT, AUCUN HHI SECTORIEL

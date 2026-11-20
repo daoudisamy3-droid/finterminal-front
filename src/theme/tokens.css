@@ -1,0 +1,33 @@
+/* Palette « Bloomberg épuré » (Radix Colors sombre), portée du labo (lot 1,
+   F1-a). Source unique des couleurs de Tailwind : tailwind.config.js lit ces
+   variables, aucun composant ne change de classe. Les variantes *-rgb (canaux
+   séparés par des espaces) servent aux jetons qui reçoivent un modificateur
+   d'opacité Tailwind (border-semantic-warning/40). */
+:root {
+  --ft-bg: #0A0D12;
+  --ft-bg-card: #10141B;
+  --ft-bg-hover: #151A23;
+  --ft-border: #1F2632;
+  --ft-border-hover: #2B3443;
+  --ft-text-primary: #E6E9EF;
+  --ft-text-secondary: #97A1B0;
+  --ft-text-tertiary: #5C6677;
+  --ft-text-disabled: #3A4252;
+
+  --ft-positive: #2FC580;
+  --ft-negative: #F0544F;
+  --ft-warning: #FFB800;
+  --ft-info: #4DA3FF;
+  --ft-premium: #8B5CF6;
+  --ft-accent: #F5A524;
+  --ft-accent-bg: rgba(245,165,36,.10);
+  --ft-select: #4DA3FF;
+  --ft-select-bg: rgba(77,163,255,.12);
+
+  /* Canaux RGB des jetons à opacité (identiques aux hex ci-dessus). */
+  --ft-positive-rgb: 47 197 128;
+  --ft-negative-rgb: 240 84 79;
+  --ft-warning-rgb: 255 184 0;
+  --ft-info-rgb: 77 163 255;
+  --ft-premium-rgb: 139 92 246;
+}

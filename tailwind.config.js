@@ -4,30 +4,41 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Valeurs dans src/theme/tokens.css (F1-a, palette du labo).
         bg: {
-          DEFAULT: '#0A0E14',
-          card: '#131820',
-          hover: '#1C2330',
+          DEFAULT: 'var(--ft-bg)',
+          card: 'var(--ft-bg-card)',
+          hover: 'var(--ft-bg-hover)',
         },
         border: {
-          DEFAULT: '#1F2937',
-          hover: '#2D3548',
+          DEFAULT: 'var(--ft-border)',
+          hover: 'var(--ft-border-hover)',
         },
         text: {
-          primary: '#E5E9F0',
-          secondary: '#8B95A7',
-          tertiary: '#5A6478',
-          disabled: '#3A4252',
+          primary: 'var(--ft-text-primary)',
+          secondary: 'var(--ft-text-secondary)',
+          tertiary: 'var(--ft-text-tertiary)',
+          disabled: 'var(--ft-text-disabled)',
         },
+        // Les jetons sémantiques reçoivent des modificateurs d'opacité (/40, /10…) :
+        // le motif rgb(var(--x-rgb) / <alpha-value>) les garde fonctionnels.
         semantic: {
-          positive: '#00D395',
+          positive: 'rgb(var(--ft-positive-rgb) / <alpha-value>)',
           'positive-bg': '#003D2B',
-          negative: '#FF3B5C',
+          negative: 'rgb(var(--ft-negative-rgb) / <alpha-value>)',
           'negative-bg': '#3D0F1A',
-          warning: '#FFB800',
-          info: '#2D7FF9',
+          warning: 'rgb(var(--ft-warning-rgb) / <alpha-value>)',
+          info: 'rgb(var(--ft-info-rgb) / <alpha-value>)',
           'info-bg': '#0F2A4D',
-          premium: '#8B5CF6',
+          premium: 'rgb(var(--ft-premium-rgb) / <alpha-value>)',
+        },
+        accent: {
+          DEFAULT: 'var(--ft-accent)',
+          bg: 'var(--ft-accent-bg)',
+        },
+        select: {
+          DEFAULT: 'var(--ft-select)',
+          bg: 'var(--ft-select-bg)',
         },
         sunset: {
           orange: '#FA8000',
