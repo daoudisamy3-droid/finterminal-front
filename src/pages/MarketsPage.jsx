@@ -11,6 +11,7 @@ import VolatilityTab from '../components/markets/volatility/VolatilityTab';
 import MoversTab from '../components/markets/movers/MoversTab';
 import SessionsTab from '../components/markets/sessions/SessionsTab';
 import SectorsPane from '../components/discovery/SectorsPane';
+import SectorPerformanceMap from '../components/markets/sectorPerformance/SectorPerformanceMap';
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
 import { SEMANTIC_COLORS } from '../components/markets/colors';
@@ -34,7 +35,8 @@ export default function MarketsPage() {
               <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
                 Indices, devises et matières premières — données yfinance, cache 5 min · IPO — Finnhub, cache 1 h ·
                 Splits à venir — calendrier interne de Yahoo, non officiel ·
-                Secteurs — source non officielle, univers US, cache 24 h · Valorisation — page scrapée, cache 24 h ·
+                Secteurs — source non officielle, univers US, cache 24 h ; performances sur les fonds SPDR,
+                relues toutes les 15 min · Valorisation — page scrapée, cache 24 h ·
                 Volatilité — Cboe, cotation différée · Mouvements du jour — source non officielle, univers US,
                 cache 15 min · Séances — calendrier publié des places, relu chaque minute
               </p>
@@ -55,6 +57,9 @@ export default function MarketsPage() {
                   inutilisable pendant huit secondes. */}
               {active === 'sectors' && (
                 <div className="space-y-6">
+                  {/* Carte des performances (F14) en tête : une requête de
+                      plus à l'ouverture de l'onglet, cachée 15 min. */}
+                  <SectorPerformanceMap />
                   <SectorsPane />
                   <SectorFundamentalsPane />
                 </div>

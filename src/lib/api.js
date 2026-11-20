@@ -287,6 +287,16 @@ export async function fetchMarketsSessions() {
   return data;
 }
 
+// Performances des onze secteurs, lues sur les ETF SPDR (back #401, F14).
+//
+// Aucune interception : la route rend toujours 200. Service de cours absent ou
+// aucune série lue → `source: "none"` et `unavailable_reason` ; un fonds muet
+// reste une ligne `served: false` avec sa raison.
+export async function fetchMarketsSectorPerformance() {
+  const { data } = await apiClient.get('/api/v1/markets/sector-performance');
+  return data;
+}
+
 // Hausses, baisses, plus actifs, plus shortés (back #114, R56-2).
 //
 // Aucune interception : sur les quatre écrans acceptés, la route rend toujours
