@@ -1,0 +1,422 @@
+{
+  "_provenance": "route reelle get_dca_projection du back (main 67b8ae0, R50-2 #427), vrais RiskService, YFinanceService et EcbClient (reseau reel), sur une base SQLite d'exemple (titres publics, jamais le vrai portefeuille) ; voir gen_dca_projection_2026_11_20.py",
+  "sample_36": {
+    "_http_status": 200,
+    "_params": {
+      "annual_rate_pct": 7,
+      "monthly_contribution": 500,
+      "months": 36
+    },
+    "body": {
+      "as_of": "2026-11-19",
+      "account_currency": "EUR",
+      "lines": 6,
+      "present_value_basis": "valeur du portefeuille en euros aux clôtures de as_of, celle des poids du bloc portfolio_eur",
+      "inputs": {
+        "annual_rate_pct": 7.0,
+        "present_value_eur": 4959.688839086452,
+        "monthly_contribution_eur": 500.0,
+        "months": 36,
+        "timing": "end"
+      },
+      "paid_in_eur": 22959.68883908645,
+      "goal_simulator_fv_eur": 25976.540741053286,
+      "window": {
+        "first_session": "2021-11-23",
+        "last_session": "2026-11-19",
+        "sessions": 1241,
+        "blocks": 1221,
+        "block_sessions": 21,
+        "min_sessions": 250
+      },
+      "law": "replay",
+      "laws": {
+        "replay": "rejeu des blocs de 21 séances consécutives de la série du portefeuille, recentrés sur le taux saisi",
+        "normal": "log-normale mensuelle d'écart-type σ/√12, σ de la même série, centrée sur le taux saisi : sert de témoin"
+      },
+      "draws": 100000,
+      "seed": 20261120,
+      "replay": {
+        "p10_eur": 22191.41677559042,
+        "p50_eur": 25817.54613836138,
+        "p90_eur": 30013.69843872582,
+        "mean_eur": 25989.83791871341,
+        "below_paid_in_pct": 16.028000000000002
+      },
+      "witness_normal": {
+        "sigma_annualized_pct": 14.876357152552425,
+        "p10_eur": 20638.566355095263,
+        "p50_eur": 25539.922533643665,
+        "p90_eur": 31800.96963292677,
+        "mean_eur": 25962.14163959781,
+        "below_paid_in_pct": 26.188,
+        "p10_gap_pct": -6.997527179982599,
+        "p50_gap_pct": -1.07532917044042,
+        "p90_gap_pct": 5.954851575022446,
+        "below_paid_in_gap_pt": 10.159999999999997
+      },
+      "sensitivity": {
+        "rolling_sessions": 126,
+        "windows": 1116,
+        "law": "normal",
+        "sigma_min": {
+          "window_first_session": "2025-05-30",
+          "window_last_session": "2025-11-26",
+          "sigma_annualized_pct": 10.037846812585096,
+          "p10_eur": 22293.020921813153,
+          "p50_eur": 25778.60882931156,
+          "p90_eur": 29872.460256389426,
+          "mean_eur": 25966.92939170884,
+          "below_paid_in_pct": 15.232000000000001,
+          "p10_gap_pct": 8.016325059852992,
+          "p50_gap_pct": 0.9345615490942594,
+          "p90_gap_pct": -6.064309984248295,
+          "below_paid_in_gap_pt": -10.955999999999998
+        },
+        "sigma_max": {
+          "window_first_session": "2022-08-22",
+          "window_last_session": "2023-02-21",
+          "sigma_annualized_pct": 22.255551762285744,
+          "p10_eur": 18280.114259721086,
+          "p50_eur": 25010.677147309358,
+          "p90_eur": 34771.50122622024,
+          "mean_eur": 25954.472013318868,
+          "below_paid_in_pct": 36.537,
+          "p10_gap_pct": -11.42740273135261,
+          "p50_gap_pct": -2.072227845002794,
+          "p90_gap_pct": 9.34100949619403,
+          "below_paid_in_gap_pt": 10.349
+        }
+      },
+      "unavailable_reason": null,
+      "composition": "volatilité de la composition du jour, sur la fenêtre de séances datée ; chaque versement la déplace",
+      "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ; seul l'aléa vient de l'historique",
+      "not_included": [
+        "impôt",
+        "frais",
+        "inflation"
+      ],
+      "shape_version": 1
+    }
+  },
+  "sample_rate0_120": {
+    "_http_status": 200,
+    "_params": {
+      "annual_rate_pct": 0,
+      "monthly_contribution": 200,
+      "months": 120
+    },
+    "body": {
+      "as_of": "2026-11-19",
+      "account_currency": "EUR",
+      "lines": 6,
+      "present_value_basis": "valeur du portefeuille en euros aux clôtures de as_of, celle des poids du bloc portfolio_eur",
+      "inputs": {
+        "annual_rate_pct": 0.0,
+        "present_value_eur": 4959.688839086452,
+        "monthly_contribution_eur": 200.0,
+        "months": 120,
+        "timing": "end"
+      },
+      "paid_in_eur": 28959.68883908645,
+      "goal_simulator_fv_eur": 28959.68883908645,
+      "window": {
+        "first_session": "2021-11-23",
+        "last_session": "2026-11-19",
+        "sessions": 1241,
+        "blocks": 1221,
+        "block_sessions": 21,
+        "min_sessions": 250
+      },
+      "law": "replay",
+      "laws": {
+        "replay": "rejeu des blocs de 21 séances consécutives de la série du portefeuille, recentrés sur le taux saisi",
+        "normal": "log-normale mensuelle d'écart-type σ/√12, σ de la même série, centrée sur le taux saisi : sert de témoin"
+      },
+      "draws": 100000,
+      "seed": 20261120,
+      "replay": {
+        "p10_eur": 21815.83476463979,
+        "p50_eur": 28250.591947797875,
+        "p90_eur": 36952.58219236925,
+        "mean_eur": 28948.91932561664,
+        "below_paid_in_pct": 54.769
+      },
+      "witness_normal": {
+        "sigma_annualized_pct": 14.876360000801581,
+        "p10_eur": 19188.515327571742,
+        "p50_eur": 27489.45469550998,
+        "p90_eur": 40389.3368588932,
+        "mean_eur": 28924.785285234364,
+        "below_paid_in_pct": 57.086999999999996,
+        "p10_gap_pct": -12.043176277290746,
+        "p50_gap_pct": -2.694234703804943,
+        "p90_gap_pct": 9.300445226351851,
+        "below_paid_in_gap_pt": 2.317999999999998
+      },
+      "sensitivity": {
+        "rolling_sessions": 126,
+        "windows": 1116,
+        "law": "normal",
+        "sigma_min": {
+          "window_first_session": "2025-05-30",
+          "window_last_session": "2025-11-26",
+          "sigma_annualized_pct": 10.037857384185429,
+          "p10_eur": 22061.688043786184,
+          "p50_eur": 28275.61838558776,
+          "p90_eur": 36628.62458670045,
+          "mean_eur": 28935.318643775336,
+          "below_paid_in_pct": 54.716,
+          "p10_gap_pct": 14.973397718196658,
+          "p50_gap_pct": 2.8598737180704825,
+          "p90_gap_pct": -9.311151320288868,
+          "below_paid_in_gap_pt": -2.370999999999995
+        },
+        "sigma_max": {
+          "window_first_session": "2022-08-22",
+          "window_last_session": "2023-02-21",
+          "sigma_annualized_pct": 22.255544090955052,
+          "p10_eur": 15396.189815505726,
+          "p50_eur": 25823.28736922217,
+          "p90_eur": 45876.703630957556,
+          "mean_eur": 28911.42351803975,
+          "below_paid_in_pct": 60.511,
+          "p10_gap_pct": -19.76351712118587,
+          "p50_gap_pct": -6.061114506429099,
+          "p90_gap_pct": 13.586176943769534,
+          "below_paid_in_gap_pt": 3.4240000000000066
+        }
+      },
+      "unavailable_reason": null,
+      "composition": "volatilité de la composition du jour, sur la fenêtre de séances datée ; chaque versement la déplace",
+      "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ; seul l'aléa vient de l'historique",
+      "not_included": [
+        "impôt",
+        "frais",
+        "inflation"
+      ],
+      "shape_version": 1
+    }
+  },
+  "sample_no_contribution": {
+    "_http_status": 200,
+    "_params": {
+      "annual_rate_pct": 5,
+      "monthly_contribution": 0,
+      "months": 12
+    },
+    "body": {
+      "as_of": "2026-11-19",
+      "account_currency": "EUR",
+      "lines": 6,
+      "present_value_basis": "valeur du portefeuille en euros aux clôtures de as_of, celle des poids du bloc portfolio_eur",
+      "inputs": {
+        "annual_rate_pct": 5.0,
+        "present_value_eur": 4959.688839086452,
+        "monthly_contribution_eur": 0.0,
+        "months": 12,
+        "timing": "end"
+      },
+      "paid_in_eur": 4959.688839086452,
+      "goal_simulator_fv_eur": 5207.673281040775,
+      "window": {
+        "first_session": "2021-11-23",
+        "last_session": "2026-11-19",
+        "sessions": 1241,
+        "blocks": 1221,
+        "block_sessions": 21,
+        "min_sessions": 250
+      },
+      "law": "replay",
+      "laws": {
+        "replay": "rejeu des blocs de 21 séances consécutives de la série du portefeuille, recentrés sur le taux saisi",
+        "normal": "log-normale mensuelle d'écart-type σ/√12, σ de la même série, centrée sur le taux saisi : sert de témoin"
+      },
+      "draws": 100000,
+      "seed": 20261120,
+      "replay": {
+        "p10_eur": 4531.37415384172,
+        "p50_eur": 5192.213900587294,
+        "p90_eur": 5909.440658503704,
+        "mean_eur": 5208.628525726397,
+        "below_paid_in_pct": 33.174
+      },
+      "witness_normal": {
+        "sigma_annualized_pct": 14.876358205206078,
+        "p10_eur": 4249.519085414058,
+        "p50_eur": 5144.465383697345,
+        "p90_eur": 6223.979904626581,
+        "mean_eur": 5201.789648820284,
+        "below_paid_in_pct": 40.344,
+        "p10_gap_pct": -6.2200793591212005,
+        "p50_gap_pct": -0.9196176776258835,
+        "p90_gap_pct": 5.322656818124627,
+        "below_paid_in_gap_pt": 7.170000000000002
+      },
+      "sensitivity": {
+        "rolling_sessions": 126,
+        "windows": 1116,
+        "law": "normal",
+        "sigma_min": {
+          "window_first_session": "2025-05-30",
+          "window_last_session": "2025-11-26",
+          "sigma_annualized_pct": 10.03785072160623,
+          "p10_eur": 4551.086829727617,
+          "p50_eur": 5177.496830207544,
+          "p90_eur": 5887.632174858226,
+          "mean_eur": 5203.71860462,
+          "below_paid_in_pct": 33.494,
+          "p10_gap_pct": 7.096514646766794,
+          "p50_gap_pct": 0.642077340336944,
+          "p90_gap_pct": -5.4040619494663105,
+          "below_paid_in_gap_pt": -6.850000000000001
+        },
+        "sigma_max": {
+          "window_first_session": "2022-08-22",
+          "window_last_session": "2023-02-21",
+          "sigma_annualized_pct": 22.255548713270336,
+          "p10_eur": 3810.4107603856464,
+          "p50_eur": 5071.5810972302115,
+          "p90_eur": 6743.8396538987745,
+          "mean_eur": 5198.814196964755,
+          "below_paid_in_pct": 46.089999999999996,
+          "p10_gap_pct": -10.33312984840087,
+          "p50_gap_pct": -1.416751421792073,
+          "p90_gap_pct": 8.352529366069405,
+          "below_paid_in_gap_pt": 5.745999999999995
+        }
+      },
+      "unavailable_reason": null,
+      "composition": "volatilité de la composition du jour, sur la fenêtre de séances datée ; chaque versement la déplace",
+      "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ; seul l'aléa vient de l'historique",
+      "not_included": [
+        "impôt",
+        "frais",
+        "inflation"
+      ],
+      "shape_version": 1
+    }
+  },
+  "refused_rate": {
+    "_http_status": 422,
+    "_params": {
+      "annual_rate_pct": 150,
+      "monthly_contribution": 500,
+      "months": 36
+    },
+    "body": {
+      "detail": "annual_rate_pct doit être dans ]-99 ; 100]"
+    }
+  },
+  "refused_months": {
+    "_http_status": 422,
+    "_params": {
+      "annual_rate_pct": 7,
+      "monthly_contribution": 500,
+      "months": 121
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "query",
+            "months"
+          ],
+          "msg": "Input should be less than or equal to 120",
+          "input": "121",
+          "ctx": {
+            "le": 120
+          }
+        }
+      ]
+    }
+  },
+  "refused_contribution": {
+    "_http_status": 422,
+    "_params": {
+      "annual_rate_pct": 7,
+      "monthly_contribution": -10,
+      "months": 36
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "query",
+            "monthly_contribution"
+          ],
+          "msg": "Input should be greater than or equal to 0",
+          "input": "-10",
+          "ctx": {
+            "ge": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "single_line": {
+    "_http_status": 200,
+    "_params": {
+      "annual_rate_pct": 7,
+      "monthly_contribution": 500,
+      "months": 36
+    },
+    "body": {
+      "as_of": "2026-11-19",
+      "account_currency": "EUR",
+      "lines": 1,
+      "present_value_basis": "valeur du portefeuille en euros aux clôtures de as_of, celle des poids du bloc portfolio_eur",
+      "inputs": {
+        "annual_rate_pct": 7.0,
+        "present_value_eur": 874.1811893912903,
+        "monthly_contribution_eur": 500.0,
+        "months": 36,
+        "timing": "end"
+      },
+      "paid_in_eur": 18874.18118939129,
+      "goal_simulator_fv_eur": 20971.61819334778,
+      "window": {
+        "first_session": null,
+        "last_session": null,
+        "sessions": 0,
+        "blocks": 0,
+        "block_sessions": 21,
+        "min_sessions": 250
+      },
+      "law": "replay",
+      "laws": {
+        "replay": "rejeu des blocs de 21 séances consécutives de la série du portefeuille, recentrés sur le taux saisi",
+        "normal": "log-normale mensuelle d'écart-type σ/√12, σ de la même série, centrée sur le taux saisi : sert de témoin"
+      },
+      "draws": 100000,
+      "seed": 20261120,
+      "replay": null,
+      "witness_normal": null,
+      "sensitivity": null,
+      "unavailable_reason": "insufficient_positions",
+      "composition": "volatilité de la composition du jour, sur la fenêtre de séances datée ; chaque versement la déplace",
+      "hypothesis": "le rendement est une hypothèse saisie, jamais une prévision ; seul l'aléa vient de l'historique",
+      "not_included": [
+        "impôt",
+        "frais",
+        "inflation"
+      ],
+      "shape_version": 1
+    }
+  },
+  "empty_book": {
+    "_http_status": 404,
+    "_params": {
+      "annual_rate_pct": 7,
+      "monthly_contribution": 500,
+      "months": 36
+    },
+    "body": {
+      "error": "out_of_coverage",
+      "detail": "aucune position ouverte : il n'y a rien à mesurer",
+      "symbol": "portfolio"
+    }
+  }
+}
