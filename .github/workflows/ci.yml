@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24 # jsdom 30 (check:unit) exige Node 22.22 ou 24.15+ : en Node 20, undici plante au chargement
           cache: npm
       - run: npm ci
       - name: Build
