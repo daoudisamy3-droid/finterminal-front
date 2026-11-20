@@ -1,0 +1,1957 @@
+{
+  "_provenance": {
+    "script": "scripts/measure-route-coverage.mjs",
+    "back_routes_file": "docs/phase0/routes-back-2026-11-20.json",
+    "back_commit": "f45f8418c45fb77b2b21d1c55f35afba7728aaa7",
+    "front_files_parsed": 443
+  },
+  "back": {
+    "api_routes": 130,
+    "api_paths": 126,
+    "mcp_tools": 116,
+    "non_api_routes": [
+      "GET /",
+      "GET /authorize/consent",
+      "POST /authorize/consent",
+      "GET /health"
+    ]
+  },
+  "front": {
+    "route_elements": 24,
+    "pages_with_component": 23,
+    "api_functions": 80,
+    "api_functions_unused": [],
+    "ticker_families_declared": 42,
+    "ticker_families_unused": [
+      "cost-of-capital"
+    ]
+  },
+  "counts": {
+    "reached_by_page": 114,
+    "called_not_reached": 0,
+    "declared_not_called": 0,
+    "absent": 16
+  },
+  "failures": [],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/exclusions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchExclusions"
+      ],
+      "pages": [
+        "/exclusions"
+      ],
+      "call_sites": [
+        "src/hooks/useExclusions.js:36"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/exclusions/check",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchExclusionsCheck"
+      ],
+      "pages": [
+        "/exclusions"
+      ],
+      "call_sites": [
+        "src/hooks/useExclusions.js:19"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/exclusions/sources",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchExclusionSources"
+      ],
+      "pages": [
+        "/exclusions"
+      ],
+      "call_sites": [
+        "src/hooks/useExclusions.js:28"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/book",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFundBook"
+      ],
+      "pages": [
+        "/fonds"
+      ],
+      "call_sites": [
+        "src/hooks/useFundBook.js:26"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/committee",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFundCommittee"
+      ],
+      "pages": [
+        "/fonds"
+      ],
+      "call_sites": [
+        "src/hooks/useFundBook.js:49"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/committee/ranking",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFundCommitteeRanking"
+      ],
+      "pages": [
+        "/fonds"
+      ],
+      "call_sites": [
+        "src/hooks/useFundBook.js:65"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/committee/scores",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFundCommitteeScores"
+      ],
+      "pages": [
+        "/fonds"
+      ],
+      "call_sites": [
+        "src/hooks/useFundBook.js:57"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/proposals",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFundProposals"
+      ],
+      "pages": [
+        "/fonds"
+      ],
+      "call_sites": [
+        "src/hooks/useFundBook.js:35"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/fund/scorecard",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFundScorecard"
+      ],
+      "pages": [
+        "/fonds"
+      ],
+      "call_sites": [
+        "src/hooks/useFundBook.js:73"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/goal/simulate",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchGoalSimulation"
+      ],
+      "pages": [
+        "/outils"
+      ],
+      "call_sites": [
+        "src/hooks/useGoalSimulation.js:14"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/cftc/positioning",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchCftcPositioning"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroExtended.js:80"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/energy/gas-storage",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchEnergyGasStorage"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useEnergy.js:52"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/energy/petroleum",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchEnergyPetroleum"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useEnergy.js:38"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/curve",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroEuCurve"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroEuCurve.js:18"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/dashboard",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroEu"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroEu.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/series/{series_key}",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/fomc/meetings",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFomcMeetings"
+      ],
+      "pages": [
+        "/news"
+      ],
+      "call_sites": [
+        "src/hooks/useFomc.js:19"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/fomc/meetings/{meeting_date}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchFomcDocuments"
+      ],
+      "pages": [
+        "/news"
+      ],
+      "call_sites": [
+        "src/hooks/useFomc.js:28"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/portwatch/chokepoints",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroChokepoints"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroChokepoints.js:18"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/portwatch/ports/{port_id}",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/primary-dealers/positions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroPrimaryDealers"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroPrimaryDealers.js:19"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/soma/holdings",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroFedHoldings"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroFedHoldings.js:19"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/calendar",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroCalendar"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroExtended.js:67"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/curve",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroCurve"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroExtended.js:44"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/dashboard",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroUs"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroUs.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/extended",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroExtendedGroup"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroExtended.js:34"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/gdpnow",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroGdpnow"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroGdpnow.js:19"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/net-liquidity",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroNetLiquidity"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroExtended.js:56"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/regime/inflation-liquidity",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroRegimeInflationLiquidity"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroRegime.js:34"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/regime/stress",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroRegimeStress"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroRegime.js:24"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/revisions/{series_key}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMacroRevisions"
+      ],
+      "pages": [
+        "/macro"
+      ],
+      "call_sites": [
+        "src/hooks/useMacroRevisions.js:19"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/series/{series_key}",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/commodities",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsCommodities"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsCommodities.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/forex",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsForex"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsForex.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/indices",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsIndices"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsIndices.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/industries/{key}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchIndustry"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:64"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/ipo-calendar",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsIpoCalendar"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsIpoCalendar.js:13"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/movers",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsMovers"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsMovers.js:14"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/news",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketNews"
+      ],
+      "pages": [
+        "/news"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketNews.js:29"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sector-fundamentals",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchSectorFundamentals"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:92"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sector-performance",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsSectorPerformance"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsSectorPerformance.js:13"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sectors",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchSectors"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:46"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sectors/{key}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchSector"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:55"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sessions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsSessions"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsSessions.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/splits-calendar",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsSplitsCalendar"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsSplits.js:14"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/valuation-history",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketValuationHistory"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:73"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/volatility",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchMarketsVolatility"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/useMarketsVolatility.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/benchmark",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioBenchmark"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioBenchmark.js:12"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/benchmark/composition",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchBenchmarkComposition"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useBenchmarkComposition.js:31"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/benchmark/sector-gaps",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchBenchmarkSectorGaps"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useBenchmarkComposition.js:42"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dca",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/portfolio/dca/target",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dividends/calendar",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/fx/eurusd",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/history",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioHistory"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioHistory.js:18"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/import",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/macro-context",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioMacroContext"
+      ],
+      "pages": [
+        "/markets"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioMacroContext.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/order-ticket",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchOrderTicket"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useOrderTicket.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/performance",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioPerformance"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioPerformance.js:11"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/risk",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioRisk"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioRisk.js:10"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/sizing",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioSizing"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioSizing.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/stress/historical",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioHistoricalStress"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioHistoricalStress.js:24"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/summary",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchPortfolioSummary"
+      ],
+      "pages": [
+        "/",
+        "/markets",
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/usePortfolioSummary.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/transactions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTransactions"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useTransactions.js:29"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/transactions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "createTransaction"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useTransactions.js:43"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/transactions/bulk",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/portfolio/transactions/{tx_id}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "deleteTransaction"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useTransactions.js:51"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/transactions/{tx_id}",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/portfolio/transactions/{tx_id}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "updateTransaction"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useTransactions.js:47"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchWatchlist"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlist.js:22"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/watchlist",
+      "status": "reached_by_page",
+      "api_functions": [
+        "addToWatchlist"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlist.js:43"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/calendar",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchWatchlistCalendar"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlistCalendar.js:31"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/chart",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchWatchlistChart"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlistChart.js:33"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/filings",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchWatchlistFilings"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlistFilings.js:20"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/watchlist/metrics",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchWatchlistMetrics"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlistMetrics.js:38"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/portfolio/watchlist/{symbol}",
+      "status": "reached_by_page",
+      "api_functions": [
+        "removeFromWatchlist"
+      ],
+      "pages": [
+        "/portfolio"
+      ],
+      "call_sites": [
+        "src/hooks/useWatchlist.js:52"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchScreener",
+        "searchUniverse"
+      ],
+      "pages": [
+        "/portfolio",
+        "/screener"
+      ],
+      "call_sites": [
+        "src/hooks/useScreener.js:7",
+        "src/hooks/useSymbolSearch.js:57"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/global",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchGlobalScreener"
+      ],
+      "pages": [
+        "/screener"
+      ],
+      "call_sites": [
+        "src/hooks/useGlobalScreener.js:23"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/global/options",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchGlobalScreenerOptions"
+      ],
+      "pages": [
+        "/screener"
+      ],
+      "call_sites": [
+        "src/hooks/useGlobalScreener.js:44"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/insider-cluster-buys",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchInsiderClusterBuys"
+      ],
+      "pages": [
+        "/screener"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:36"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/screener/options",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchScreenerOptions"
+      ],
+      "pages": [
+        "/screener"
+      ],
+      "call_sites": [
+        "src/hooks/useScreenerOptions.js:7"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/search",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchSymbolSearch"
+      ],
+      "pages": [
+        "/",
+        "/exclusions",
+        "/fonds",
+        "/macro",
+        "/markets",
+        "/monde",
+        "/news",
+        "/outils",
+        "/portfolio",
+        "/screener",
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useDiscovery.js:83"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/all",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/also-viewed",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerAlsoViewed"
+      ],
+      "pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerAlsoViewed.js:10"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/analyst-actions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerAnalystActions.js:25"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/analyst-estimates",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerAnalystEstimates"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerAnalystEstimates.js:20"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/analyst-grades",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerAnalystGrades.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/calendar-dates",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/comment-letters",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/cost-of-capital",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/dcf",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerDcf.js:34"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/dividends-splits",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerDividendStats.js:8",
+        "src/hooks/useTickerDividends.js:8",
+        "src/hooks/useTickerDividendsList.js:8",
+        "src/hooks/useTickerSplitsList.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/earnings-calendar",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerEarningsCalendar.js:8",
+        "src/hooks/useTickerNextEarnings.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/earnings-surprises",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerEarningsSurprises.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/equity-valuation",
+      "status": "absent",
+      "api_functions": [],
+      "pages": [],
+      "call_sites": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/estimate-revisions",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerEstimateRevisions.js:23"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/filing-alerts",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerFilingAlerts.js:24"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/filings",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/news"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerFilings.js:20"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/filings/search",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/news"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerFilingsSearch.js:18"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerFundamentals.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/long",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerFundamentalsLong.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/ttm",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerFundamentalsTtm"
+      ],
+      "pages": [
+        "/ticker/:symbol/fundamentals"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerFundamentalsTtm.js:22"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/governance",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/governance"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerGovernance.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/growth-estimates",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerGrowthEstimates.js:14"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/halal",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/halal"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerHalal.js:25"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/holders",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerHolders.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/implied-volatility",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerImpliedVolatility"
+      ],
+      "pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerImpliedVolatility.js:23"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/insiders",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerInsiders.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/intraday-volatility",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerIntradayVolatility.js:11"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/news",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerNews.js:8",
+        "src/hooks/useTickerNewsFull.js:11"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/off-exchange",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerOffExchange.js:12"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/ohlcv",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerOHLCV.js:21",
+        "src/hooks/useTickerOHLCV.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/ownership-filings",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerOwnershipFilings.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/peers",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerPeers"
+      ],
+      "pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerPeers.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/price-target",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerPriceTarget.js:33"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/profile",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerProfile.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/quality",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerQuality.js:16"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/quote",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerQuote.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/ratios",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol",
+        "/ticker/:symbol/analysts",
+        "/ticker/:symbol/calendar",
+        "/ticker/:symbol/fundamentals",
+        "/ticker/:symbol/governance",
+        "/ticker/:symbol/halal",
+        "/ticker/:symbol/news",
+        "/ticker/:symbol/overview",
+        "/ticker/:symbol/prices",
+        "/ticker/:symbol/quality",
+        "/ticker/:symbol/risk",
+        "/ticker/:symbol/smart-money",
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerRatios.js:8"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/recommendations",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/analysts"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerRecommendations.js:18"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/relative-valuation",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerRelativeValuation.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/risk-metrics",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerRiskMetrics.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/shareholder-returns",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerShareholderReturns.js:16"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/short-interest",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/smart-money"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerShortInterest.js:11"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/tear-sheet",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/overview"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerTearSheet.js:12"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/technicals",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/prices"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerTechnicals.js:15"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/valuation-bands",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/valuation"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerValuationBands.js:20"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/volatility",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerData"
+      ],
+      "pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerVolatility.js:10"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/volatility-cones",
+      "status": "reached_by_page",
+      "api_functions": [
+        "fetchTickerVolatilityCones"
+      ],
+      "pages": [
+        "/ticker/:symbol/risk"
+      ],
+      "call_sites": [
+        "src/hooks/useTickerVolatilityCones.js:21"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "component": "DashboardHome",
+      "routes": 2
+    },
+    {
+      "path": "/portfolio",
+      "component": "PortfolioPage",
+      "routes": 23
+    },
+    {
+      "path": "/markets",
+      "component": "MarketsPage",
+      "routes": 17
+    },
+    {
+      "path": "/screener",
+      "component": "ScreenerPage",
+      "routes": 6
+    },
+    {
+      "path": "/macro",
+      "component": "MacroPage",
+      "routes": 18
+    },
+    {
+      "path": "/monde",
+      "component": "Monde",
+      "routes": 1
+    },
+    {
+      "path": "/news",
+      "component": "NewsPage",
+      "routes": 4
+    },
+    {
+      "path": "/fonds",
+      "component": "FundPage",
+      "routes": 7
+    },
+    {
+      "path": "/exclusions",
+      "component": "ExclusionsPage",
+      "routes": 4
+    },
+    {
+      "path": "/outils",
+      "component": "ToolsPage",
+      "routes": 2
+    },
+    {
+      "path": "/ticker/:symbol",
+      "component": "TickerPage",
+      "routes": 4
+    },
+    {
+      "path": "/ticker/:symbol/overview",
+      "component": "OverviewTab",
+      "routes": 13
+    },
+    {
+      "path": "/ticker/:symbol/prices",
+      "component": "PricesTab",
+      "routes": 6
+    },
+    {
+      "path": "/ticker/:symbol/risk",
+      "component": "RiskTab",
+      "routes": 9
+    },
+    {
+      "path": "/ticker/:symbol/fundamentals",
+      "component": "FundamentalsTab",
+      "routes": 7
+    },
+    {
+      "path": "/ticker/:symbol/quality",
+      "component": "QualityTab",
+      "routes": 5
+    },
+    {
+      "path": "/ticker/:symbol/valuation",
+      "component": "ValuationTab",
+      "routes": 11
+    },
+    {
+      "path": "/ticker/:symbol/smart-money",
+      "component": "SmartMoneyTab",
+      "routes": 9
+    },
+    {
+      "path": "/ticker/:symbol/governance",
+      "component": "GovernanceTab",
+      "routes": 5
+    },
+    {
+      "path": "/ticker/:symbol/halal",
+      "component": "HalalTab",
+      "routes": 5
+    },
+    {
+      "path": "/ticker/:symbol/analysts",
+      "component": "AnalystsTab",
+      "routes": 12
+    },
+    {
+      "path": "/ticker/:symbol/calendar",
+      "component": "CalendarTab",
+      "routes": 6
+    },
+    {
+      "path": "/ticker/:symbol/news",
+      "component": "NewsTab",
+      "routes": 8
+    }
+  ]
+}
