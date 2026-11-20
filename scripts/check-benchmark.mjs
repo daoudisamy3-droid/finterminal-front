@@ -691,7 +691,15 @@ check('et le portefeuille aussi', fs.portfolioDisplay, '0,00 %');
 check('donc un écart de zéro point, affiché', fs.gapDisplay, '0,00 pt');
 check('ce n’est PAS un écart incomplet', fs.gapIncomplete, false);
 check('chaque ligne porte la teinte GICS de l’autre écran', it.color, SECTOR_COLORS['Information Technology']);
-check('et aucune teinte sémantique de gain ou de perte', gaps.rows.some((r) => ['#00D395', '#FF3B5C'].includes(r.color)), false);
+// Teintes du gain et de la perte LUES dans tokens.css (F1-a), plus les deux
+// anciennes : épinglées en dur, la garde serait restée verte sur des teintes
+// que l'écran n'affiche plus.
+const TOKENS_CSS = readFileSync(join(HERE, '../src/theme/tokens.css'), 'utf8');
+const SEMANTIC_HUES = ['--ft-positive', '--ft-negative']
+  .map((n) => (TOKENS_CSS.match(new RegExp(`${n}:\\s*(#[0-9A-Fa-f]{6})`)) || [])[1])
+  .concat(['#00D395', '#FF3B5C']);
+check('les deux teintes sémantiques se lisent dans tokens.css', SEMANTIC_HUES.slice(0, 2), ['#2FC580', '#F0544F']);
+check('et aucune teinte sémantique de gain ou de perte', gaps.rows.some((r) => SEMANTIC_HUES.includes(String(r.color).toUpperCase())), false);
 
 console.log('\nLa barre d’écart : UNE teinte, la position portant le signe');
 

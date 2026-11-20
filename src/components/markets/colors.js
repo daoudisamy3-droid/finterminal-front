@@ -1,12 +1,12 @@
 export const SEMANTIC_COLORS = {
   greenStrong: '#16A34A',
-  greenMid: '#22C55E',
+  greenMid: '#2FC580',
   greenSoft: '#86EFAC',
   greenStrongFill: '#4ADE80',
   greenSoftFill: '#86EFAC',
 
   redStrong: '#DC2626',
-  redMid: '#EF4444',
+  redMid: '#F0544F',
   redSoft: '#FCA5A5',
   redStrongFill: '#F87171',
   redSoftFill: '#FCA5A5',
@@ -16,17 +16,19 @@ export const SEMANTIC_COLORS = {
   redText: '#450A0A',
   redTextSoft: '#7F1D1D',
 
-  amber: '#F59E0B',
-  amberSoft: 'rgba(245,158,11,0.15)',
+  // Alignées sur src/theme/tokens.css (F1-a) : ce sous-arbre garde ses hex,
+  // les styles en ligne ne lisent pas les variables Tailwind.
+  amber: '#F5A524',
+  amberSoft: 'rgba(245,165,36,0.15)',
 
-  textPrimary: '#FAFAFA',
-  textSecondary: '#A3A3A3',
-  textTertiary: '#737373',
-  textMuted: '#525252',
+  textPrimary: '#E6E9EF',
+  textSecondary: '#97A1B0',
+  textTertiary: '#5C6677',
+  textMuted: '#3A4252',
 
-  cardBg: 'rgba(250,250,250,0.03)',
-  cardBgHover: 'rgba(250,250,250,0.05)',
-  cardBorder: 'rgba(250,250,250,0.08)',
+  cardBg: 'rgba(230,233,239,0.03)',
+  cardBgHover: 'rgba(230,233,239,0.05)',
+  cardBorder: 'rgba(230,233,239,0.08)',
 };
 
 /**
@@ -66,7 +68,7 @@ export function pnlTextHex(value, { strongThreshold = 2 } = {}) {
 
 export function heatmapColors(pct) {
   if (pct === null || pct === undefined || Number.isNaN(pct)) {
-    return { bg: 'rgba(250,250,250,0.04)', fg: SEMANTIC_COLORS.textTertiary };
+    return { bg: 'rgba(230,233,239,0.04)', fg: SEMANTIC_COLORS.textTertiary };
   }
   if (pct >= 2) return { bg: SEMANTIC_COLORS.greenStrong, fg: SEMANTIC_COLORS.textPrimary };
   if (pct >= 1) return { bg: SEMANTIC_COLORS.greenStrongFill, fg: SEMANTIC_COLORS.greenText };
