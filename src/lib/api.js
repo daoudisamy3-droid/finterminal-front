@@ -535,6 +535,28 @@ export async function fetchGoalSimulation(params) {
   }
 }
 
+// Fourchette d'un plan de versements (back #427, R50-2). Deux réponses qui ne
+// sont pas des pannes et reviennent comme valeurs : le 422 d'une saisie hors
+// borne (`{refused, detail}`, chaîne du module ou liste de FastAPI) et le 404
+// `out_of_coverage` d'un portefeuille vide, hérité de `/risk`
+// (`{unavailable, detail}`). Le 503 d'une source de prix remonte : il se retente.
+export async function fetchDcaProjection(params) {
+  try {
+    const { data } = await apiClient.get('/api/v1/portfolio/dca/projection', { params });
+    return data;
+  } catch (err) {
+    const status = err?.response?.status;
+    const body = err?.response?.data;
+    if (status === 422 && (typeof body?.detail === 'string' || Array.isArray(body?.detail))) {
+      return { refused: true, detail: body.detail };
+    }
+    if (status === 404 && body?.error === 'out_of_coverage') {
+      return { unavailable: true, detail: body.detail ?? null };
+    }
+    throw err;
+  }
+}
+
 // Taille selon la volatilité (lot 9b du back). La route lit `/portfolio/risk`
 // par le même appel, donc elle hérite de son contrat : 404 `out_of_coverage`
 // quand le portefeuille est vide, traduit en valeur comme `fetchPortfolioRisk`
