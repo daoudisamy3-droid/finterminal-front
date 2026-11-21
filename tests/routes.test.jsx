@@ -1,7 +1,7 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Outlet, matchRoutes, useLocation, useRoutes } from 'react-router-dom';
+import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter, Outlet, matchRoutes, useLocation, useNavigate, useRoutes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NAV } from '../src/navigation/manifest.js';
 import { legacyToNew } from '../src/navigation/legacyRedirects.js';
@@ -105,6 +105,38 @@ describe('table déduite du manifeste', () => {
   it('un sous-onglet local passe à la page : Marchés › Secteurs', () => {
     at('/marches/secteurs');
     expect(shown()).toEqual(['/markets#sectors']);
+  });
+
+  it('changer de sous-onglet sur le même écran ne le remonte pas : les filtres du Screener survivent', () => {
+    // F1-f : la page lit sa vue dans l'adresse ; ce qu'elle a saisi (un
+    // `useState`) doit survivre à /screener/us -> /screener/monde -> /screener/us.
+    let mounts = 0;
+    const Stateful = ({ panel }) => {
+      const [n] = useState(() => ++mounts);
+      return <p data-testid="ecran">{`instance ${n} #${panel}`}</p>;
+    };
+    const table = buildRoutes({ ...SCREENS, '/screener': Stateful });
+    function Nav() {
+      const go = useNavigate();
+      return ['/screener/monde', '/screener/us', '/marches/devises'].map((to) => (
+        <button key={to} type="button" onClick={() => go(to)}>{to}</button>
+      ));
+    }
+    function Table() {
+      return <>{useRoutes(table)}<Nav /></>;
+    }
+    render(
+      <MemoryRouter initialEntries={['/screener/us']}>
+        <Suspense fallback={null}><Table /></Suspense>
+      </MemoryRouter>
+    );
+    expect(shown()).toEqual(['instance 1 #filters']);
+    act(() => screen.getByText('/screener/monde').click());
+    expect(shown()).toEqual(['instance 1 #global']);
+    act(() => screen.getByText('/screener/us').click());
+    expect(shown()).toEqual(['instance 1 #filters']);
+    act(() => screen.getByText('/marches/devises').click());
+    expect(shown()).toEqual(['/markets#forex']);
   });
 
   it('un écran absent du registre fait échouer la construction', () => {

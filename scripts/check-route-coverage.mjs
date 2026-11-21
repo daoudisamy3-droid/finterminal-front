@@ -57,10 +57,11 @@ const strict = process.argv.includes('--strict');
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = 'scripts/fixtures/back_routes_2026_11_21.json';
 
-// Où vit la liste des sous-onglets locaux d'une page d'aujourd'hui.
+// Où vit la liste des panneaux d'une page d'aujourd'hui (F1-f : la barre
+// `SubTabNav` de Marchés est retirée, ses clés vivent dans `PANELS`).
 const PANEL_SOURCES = {
   '/portfolio': 'src/pages/PortfolioPage.jsx',
-  '/markets': 'src/components/markets/SubTabNav.jsx',
+  '/markets': 'src/pages/MarketsPage.jsx',
   '/screener': 'src/pages/ScreenerPage.jsx',
 };
 

@@ -85,13 +85,16 @@ const COLUMN_TOGGLES = [
 // la source en met 72 587 sous `region=de` — et leurs totaux ne s'additionnent
 // jamais. En faire un filtre de plus du premier panneau aurait fondu les deux
 // listes sous un seul nom, ce que `metrics_source` existe pour empêcher.
-const VIEWS = [
-  { key: 'filters', label: 'Filtres' },
-  { key: 'insiders', label: 'Achats groupés d’initiés' },
-  { key: 'global', label: 'Présélection mondiale' },
-];
+//
+// Depuis F1-f, la vue vient de l'ADRESSE (`/screener/us`, `/screener/monde`,
+// `/screener/inities` → `panel`, manifest.js) et la barre de trois boutons qui
+// était ici est retirée : la coquille porte la seule barre, et un clic y change
+// l'adresse. La page reste UNE instance d'une vue à l'autre (`routes.jsx` ne la
+// remonte pas), donc les filtres saisis survivent à un aller-retour par
+// « Monde ». `check:route-coverage` lit les clés ci-dessous.
+const VIEWS = [{ key: 'filters' }, { key: 'insiders' }, { key: 'global' }];
 
-// `panel` : la vue qu'ouvre l'adresse (`/screener/monde`, F1-c).
+// `panel` : la vue qu'ouvre l'adresse.
 export default function ScreenerPage({ panel = 'filters' }) {
   // Deux vues, et la seconde est une VUE À PART et pas un filtre de plus.
   // `min_insider_buyers` existe aussi sur `/screener` et suffirait si la seule
@@ -99,7 +102,10 @@ export default function ScreenerPage({ panel = 'filters' }) {
   // et un JEU nommés, qu'un tableau de screener générique ne mettrait nulle
   // part en évidence — et laisser croire que « récemment » veut dire cette
   // semaine serait faux de cinq mois.
-  const [view, setView] = useState(panel);
+  const view = VIEWS.some((v) => v.key === panel) ? panel : 'filters';
+  // Une vue ne lance que SES requêtes (règle de F1-e) : « Monde » et
+  // « Initiés » ont les leurs, ils ne lisent ni `/screener` ni ses options.
+  const filtersOpen = view === 'filters';
 
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [metricFilters, setMetricFilters] = useState(EMPTY_METRIC_FILTERS);
@@ -149,8 +155,8 @@ export default function ScreenerPage({ panel = 'filters' }) {
     return next;
   }, [filters, metricFilters, discoveryFilters, sorting, offset]);
 
-  const { data, isLoading, isError, isFetching } = useScreener(params);
-  const { data: options } = useScreenerOptions();
+  const { data, isLoading, isError, isFetching } = useScreener(params, filtersOpen);
+  const { data: options } = useScreenerOptions(filtersOpen);
 
   const handleFiltersChange = (next) => {
     setFilters(next);
@@ -298,32 +304,6 @@ export default function ScreenerPage({ panel = 'filters' }) {
             </p>
           )}
         </header>
-
-        <nav className="flex items-center gap-1 border-b border-border">
-          {VIEWS.map((tab) => {
-            const isActive = view === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setView(tab.key)}
-                className={`relative h-9 px-4 text-[13px] transition-colors ${
-                  isActive
-                    ? 'text-text-primary font-semibold'
-                    : 'text-text-secondary font-medium hover:text-text-primary'
-                }`}
-              >
-                {tab.label}
-                {isActive && (
-                  <span
-                    className="absolute left-0 right-0 -bottom-px h-0.5 bg-semantic-premium"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </nav>
 
         {view === 'insiders' ? (
           <InsiderClusterView />

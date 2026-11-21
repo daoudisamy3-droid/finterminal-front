@@ -92,6 +92,15 @@ const PORTFOLIO_TABS = [
 export default function PortfolioPage({ panel = 'portefeuille' }) {
   const { data, isLoading, isError } = usePortfolioSummary();
   const [tab, setTab] = useState(panel);
+  // Depuis F1-f la route ne remonte plus la page d'un sous-onglet à l'autre
+  // (`routes.jsx`) : quand l'adresse change de `panel`, la page le suit. Sa
+  // barre locale, qui ne change pas encore l'adresse, part avec le découpage
+  // du Portefeuille (F1-f-2).
+  const [panelSeen, setPanelSeen] = useState(panel);
+  if (panel !== panelSeen) {
+    setPanelSeen(panel);
+    setTab(panel);
+  }
 
   return (
     <div className="p-6">
