@@ -1,0 +1,152 @@
+import { describe, it, expect } from 'vitest';
+import {
+  NAV,
+  SHELL,
+  TICKER_HEADER,
+  EXCLUDED_ROUTES,
+  REMOVED_SCREENS,
+  resolveLocation,
+  defaultPath,
+} from '../src/navigation/manifest.js';
+import { MACRO_SECTIONS } from '../src/components/macro/extendedLabels.js';
+
+const KEY = /^[a-z0-9-]+$/;
+const ROUTE = /^(GET|POST|PUT|DELETE) \/api\/v1\//;
+const allSubs = NAV.flatMap((t) => [...t.subs, ...(t.tickerSubs ?? [])]);
+
+describe('onglets', () => {
+  // Arbitrage #442 (Daoudi, 2026-11-21) : 7 Fonds, 8 Exclusions, 9 pour la page Outils.
+  it('neuf onglets, numérotés 1 à 9 dans cet ordre', () => {
+    expect(NAV.map((t) => [t.num, t.key, t.label])).toEqual([
+      [1, 'actions', 'ACTIONS'],
+      [2, 'screener', 'SCREENER'],
+      [3, 'portefeuille', 'PORTEFEUILLE'],
+      [4, 'marches', 'MARCHÉS'],
+      [5, 'macro', 'MACRO'],
+      [6, 'actualites', 'ACTUALITÉS'],
+      [7, 'fonds', 'FONDS'],
+      [8, 'exclusions', 'EXCLUSIONS'],
+      [9, 'outils', 'OUTILS'],
+    ]);
+  });
+
+  it('chaque onglet a son chemin et au moins un sous-onglet', () => {
+    for (const t of NAV) {
+      expect(t.path).toBe(`/${t.key}`);
+      expect(t.subs.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('la fiche a les huit sous-onglets du lot 1', () => {
+    const actions = NAV.find((t) => t.key === 'actions');
+    expect(actions.ticker).toBe(true);
+    expect(actions.tickerSubs.map((s) => s.key)).toEqual([
+      'synthese', 'cours', 'financiers', 'valorisation', 'risque', 'analystes', 'detention', 'evenements',
+    ]);
+    expect(actions.subs.map((s) => s.key)).toEqual(['recherche']);
+  });
+});
+
+describe('clés et libellés', () => {
+  it('aucune clé avec accent, majuscule ou espace, à chaque niveau', () => {
+    const keys = [
+      ...NAV.map((t) => t.key),
+      ...allSubs.map((s) => s.key),
+      ...allSubs.flatMap((s) => (s.views ?? []).map((v) => v.key)),
+    ];
+    for (const k of keys) expect(k).toMatch(KEY);
+  });
+
+  it('clés uniques dans chaque niveau', () => {
+    const uniq = (arr) => new Set(arr).size === arr.length;
+    expect(uniq(NAV.map((t) => t.key))).toBe(true);
+    for (const t of NAV) {
+      expect(uniq(t.subs.map((s) => s.key))).toBe(true);
+      if (t.tickerSubs) expect(uniq(t.tickerSubs.map((s) => s.key))).toBe(true);
+    }
+    for (const s of allSubs) if (s.views) expect(uniq(s.views.map((v) => v.key))).toBe(true);
+  });
+
+  it('chaque libellé est une chaîne non vide', () => {
+    for (const s of allSubs) {
+      expect(s.label.trim()).not.toBe('');
+      for (const v of s.views ?? []) expect(v.label.trim()).not.toBe('');
+    }
+  });
+
+  it('chaque route déclarée porte sa méthode et son chemin complet', () => {
+    const routes = [...SHELL.backRoutes, ...TICKER_HEADER.backRoutes, ...allSubs.flatMap((s) => s.backRoutes)];
+    for (const r of routes) expect(r).toMatch(ROUTE);
+  });
+
+  it('exclusions et suppressions ont un motif', () => {
+    for (const m of [...Object.values(EXCLUDED_ROUTES), ...Object.values(REMOVED_SCREENS)]) {
+      expect(m.trim().length).toBeGreaterThan(10);
+    }
+  });
+});
+
+describe('sections de la page Macro', () => {
+  // La page compte vingt-deux sections : chacune trouve UN sous-onglet.
+  it('chaque id de MACRO_SECTIONS est placé exactement une fois', () => {
+    const macro = NAV.find((t) => t.key === 'macro');
+    const placed = macro.subs.flatMap((s) => s.sections);
+    expect([...placed].sort()).toEqual(MACRO_SECTIONS.map((s) => s.id).sort());
+    expect(placed.length).toBe(MACRO_SECTIONS.length);
+  });
+});
+
+describe('resolveLocation', () => {
+  it('fiche avec vue, symbole mis en capitales', () => {
+    expect(resolveLocation('/actions/aixa.de/financiers/qualite')).toEqual({
+      tab: 'actions', symbol: 'AIXA.DE', sub: 'financiers', view: 'qualite',
+    });
+  });
+
+  it('sous-onglet sans vue', () => {
+    expect(resolveLocation('/macro/taux')).toEqual({ tab: 'macro', sub: 'taux', view: null, symbol: null });
+    expect(resolveLocation('/outils/versements')).toEqual({ tab: 'outils', sub: 'versements', view: null, symbol: null });
+  });
+
+  it('accueil de la recherche et fiche nue', () => {
+    expect(resolveLocation('/actions/recherche')).toEqual({ tab: 'actions', sub: 'recherche', view: null, symbol: null });
+    expect(resolveLocation('/actions/RIO')).toEqual({ tab: 'actions', sub: null, view: null, symbol: 'RIO' });
+  });
+
+  it('onglet nu : sous-onglet à null, la coquille redirigera', () => {
+    expect(resolveLocation('/fonds')).toEqual({ tab: 'fonds', sub: null, view: null, symbol: null });
+  });
+
+  it('requête et ancre ignorées', () => {
+    expect(resolveLocation('/marches/seances?at=x#haut')).toEqual({ tab: 'marches', sub: 'seances', view: null, symbol: null });
+  });
+
+  it.each([
+    '/', '', '/foo', '/actions/RIO/inexistant', '/actions/RIO/cours/vue', '/macro/taux/courbe',
+    '/marches/indices/x/y', '/portfolio', '/ticker/RIO/overview',
+  ])('adresse inconnue du manifeste : %s', (p) => {
+    expect(resolveLocation(p)).toBeNull();
+  });
+});
+
+describe('defaultPath', () => {
+  it('premier sous-onglet de chaque onglet', () => {
+    expect(defaultPath('marches')).toBe('/marches/indices');
+    expect(defaultPath('portefeuille')).toBe('/portefeuille/synthese');
+    expect(defaultPath('fonds')).toBe('/fonds/livre');
+    expect(defaultPath('outils')).toBe('/outils/objectif');
+  });
+
+  it('ACTIONS : l’accueil, ou la synthèse de la fiche', () => {
+    expect(defaultPath('actions')).toBe('/actions');
+    expect(defaultPath('actions', 'RIO')).toBe('/actions/RIO/synthese');
+  });
+
+  it('chaque chemin par défaut se résout', () => {
+    for (const t of NAV) expect(resolveLocation(defaultPath(t.key, t.ticker ? 'EOG' : undefined))).not.toBeNull();
+  });
+
+  it('onglet inconnu : la racine', () => {
+    expect(defaultPath('inconnu')).toBe('/');
+  });
+});
