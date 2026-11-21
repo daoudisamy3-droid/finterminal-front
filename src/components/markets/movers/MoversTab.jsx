@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ListOrdered } from 'lucide-react';
 import { EmptyState, ExpandableNote, LoadingSkeleton } from '../../ui';
 import { useMarketsMovers } from '../../../hooks/useMarketsMovers';
 import { formatCurrency, formatLargeNumber, formatNumber, formatPercent } from '../../../utils/format';
-import { countLine, MOVER_SCREENS, moversView } from '../../../utils/marketsMovers';
+import { countLine, MOVER_SCREENS, moversView, SCREEN_PARAM, screenFromParam } from '../../../utils/marketsMovers';
+import SymbolLink from './SymbolLink';
 
 const HEADS = ['Rang', 'Titre', 'Place', 'Cours', 'Variation du jour', 'Volume du jour', 'Volume moyen 3 mois', 'Capitalisation'];
 
@@ -93,7 +95,7 @@ function MoversTable({ rows }) {
             <tr key={`${r.rank}-${r.symbol}`} className="border-b border-border last:border-b-0 align-top">
               <td className="py-2 px-3 font-mono font-tabular text-[13px] text-text-tertiary">{r.rank}</td>
               <td className="py-2 px-3 text-xs text-text-primary">
-                <span className="font-mono font-semibold">{r.symbol ?? '—'}</span>
+                <SymbolLink symbol={r.symbol} />
                 {r.name && <span className="block text-xxs text-text-tertiary">{r.name}</span>}
               </td>
               <td className="py-2 px-3 text-xxs text-text-secondary whitespace-nowrap">{r.exchange ?? '—'}</td>
@@ -126,7 +128,20 @@ function MoversTable({ rows }) {
  * filtre servi passe avant le classement, l'ordre est celui de Yahoo.
  */
 export default function MoversTab() {
-  const [screen, setScreen] = useState('day_gainers');
+  // L'écran vit dans l'adresse (F2-b) : avant, un `useState` le perdait au
+  // rechargement et un lien copié rouvrait toujours les hausses. `replace` : un
+  // changement d'écran ne remplit pas l'historique du navigateur.
+  const [params, setParams] = useSearchParams();
+  const screen = screenFromParam(params.get(SCREEN_PARAM));
+  const setScreen = (key) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set(SCREEN_PARAM, key);
+        return next;
+      },
+      { replace: true }
+    );
   const query = useMarketsMovers(screen);
   const view = useMemo(
     () => moversView(query.data, { isLoading: query.isLoading, isError: query.isError }),

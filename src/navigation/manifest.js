@@ -327,9 +327,16 @@ export const NAV = [
     num: 4,
     label: 'MARCHÉS',
     path: '/marches',
-    // Les neuf sous-onglets locaux d'aujourd'hui, un pour un. L'« Aperçu » du
-    // labo est un écran du lot 2 (F2) : pas de place vide ici.
+    // L'« Aperçu » du labo (F2-b) : les indices puis la bande hausses/baisses
+    // du jour, en tête — c'est lui qu'ouvre `/marches`. Puis les neuf
+    // sous-onglets d'avant, un pour un.
     subs: [
+      {
+        key: 'apercu',
+        label: 'Aperçu',
+        screens: [{ path: '/markets', panel: 'apercu' }],
+        backRoutes: [get(`${M}/indices`), get(`${P}/macro-context`), get(`${M}/movers`)],
+      },
       {
         key: 'indices',
         label: 'Indices',
