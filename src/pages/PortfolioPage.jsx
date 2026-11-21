@@ -16,14 +16,13 @@ import CashCard from '../components/portfolio/CashCard';
 import SectorExposureCard from '../components/portfolio/SectorExposureCard';
 import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
-import PortfolioTabs from '../components/portfolio/PortfolioTabs';
 import WatchlistSection from '../components/portfolio/WatchlistSection';
 import BenchmarkSection from '../components/portfolio/BenchmarkSection';
 import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
-import { GitCompare, Plus, Receipt, Scale, Star, Wallet } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -68,76 +67,66 @@ function PriceStamp({ row }) {
   );
 }
 
-// Les QUATRE onglets de la page. L'ordre est celui de la lecture : on vient ici
-// pour son portefeuille, le benchmark est ce contre quoi on le lit, la
-// watchlist est ce qu'on consulte ensuite.
+// Les HUIT sous-onglets de 3 PORTEFEUILLE, dans l'ordre du manifeste : la clé
+// est le `panel` que l'adresse passe (`/portefeuille/risque` → `risque`). La
+// barre est celle de la coquille (F1-f-2) ; la page n'en a plus, et ne garde
+// aucune copie du sous-onglet dans un état local : elle lit `panel` à chaque
+// rendu, la route ne la remontant pas d'un sous-onglet à l'autre.
 //
-// « Benchmark » se place donc en DEUXIÈME et pas en dernier : ses deux
-// panneaux décrivent le fonds contre lequel les cartes de performance de
-// l'onglet Portefeuille se mesurent déjà (`PerformanceHeader`,
-// `PortfolioValueChart`). La watchlist, elle, ne parle pas du portefeuille.
-// La fiche d'ordre (F9a) vient en dernier : elle ne décrit pas le
-// portefeuille, elle calcule le coût d'un ordre à partir de son historique.
-// La taille selon la volatilité (F9b) la suit : elle répartit un montant sur
-// les lignes actuelles, et son panier se lit à côté du coût d'un ordre.
-const PORTFOLIO_TABS = [
-  { id: 'portefeuille', label: 'Portefeuille', icon: Wallet },
-  { id: 'benchmark', label: 'Benchmark', icon: GitCompare },
-  { id: 'watchlist', label: 'Watchlist', icon: Star },
-  { id: 'fiche-ordre', label: 'Fiche d’ordre', icon: Receipt },
-  { id: 'taille', label: 'Taille selon la volatilité', icon: Scale },
+// Chaque panneau ne monte QUE ses blocs, donc que leurs requêtes. Avant, les
+// cinq premiers étaient une seule page : ouvrir le portefeuille lançait
+// /summary, /history, /benchmark, /performance, /risk, /stress/historical et
+// /transactions d'un coup, et une panne de /summary cachait aussi le
+// formulaire de saisie et le registre, qui n'en dépendent pas. Désormais seuls
+// Synthèse, Transactions (positions clôturées) et DCA lisent /summary.
+const PANELS = [
+  { id: 'synthese', Panel: SynthesePanel },
+  { id: 'performance', Panel: PerformancePanel },
+  { id: 'risque', Panel: RisquePanel },
+  { id: 'transactions', Panel: TransactionsPanel },
+  { id: 'dca', Panel: DcaPanel },
+  // La watchlist, le benchmark, la fiche d'ordre et la taille sont HORS de la
+  // garde de `/summary`, à dessein : chacun a son propre hook. `active` câble
+  // le `enabled` des hooks du benchmark, de la fiche et de la taille.
+  { id: 'watchlist', Panel: WatchlistSection },
+  { id: 'fiche-ordre', Panel: () => <OrderTicketSection active /> },
+  { id: 'taille', Panel: () => <SizingSection active /> },
 ];
 
-// `panel` : le sous-onglet local qu'ouvre l'adresse (`/portefeuille/watchlist`, F1-c).
-export default function PortfolioPage({ panel = 'portefeuille' }) {
-  const { data, isLoading, isError } = usePortfolioSummary();
-  const [tab, setTab] = useState(panel);
-  // Depuis F1-f la route ne remonte plus la page d'un sous-onglet à l'autre
-  // (`routes.jsx`) : quand l'adresse change de `panel`, la page le suit. Sa
-  // barre locale, qui ne change pas encore l'adresse, part avec le découpage
-  // du Portefeuille (F1-f-2).
-  const [panelSeen, setPanelSeen] = useState(panel);
-  if (panel !== panelSeen) {
-    setPanelSeen(panel);
-    setTab(panel);
-  }
-
+// `panel` : le sous-onglet qu'ouvre l'adresse ; inconnu ou absent → Synthèse.
+export default function PortfolioPage({ panel = 'synthese' }) {
+  const { Panel } = PANELS.find((p) => p.id === panel) ?? PANELS[0];
   return (
     <div className="p-6">
-      <div className="mb-4">
-        <PortfolioTabs
-          tabs={PORTFOLIO_TABS}
-          active={tab}
-          onChange={setTab}
-        />
-      </div>
+      <Panel />
+    </div>
+  );
+}
 
-      {/* La watchlist est HORS de la garde de `/summary`, à dessein : elle
-          a son propre hook et son propre endpoint. Une panne de la
-          valorisation ne doit pas emporter une liste qui n'en dépend pas —
-          c'est la même règle que `RiskSection`, qui porte déjà ses propres
-          états.
+/**
+ * La garde de `/summary` pour les panneaux qui le lisent : chargement, panne,
+ * puis le contenu. Les panneaux qui ne le lisent pas ne l'appellent pas.
+ */
+function SummaryGate({ children, skeleton = <PortfolioSkeleton />, reason = 'Impossible de charger le portefeuille' }) {
+  const { data, isLoading, isError } = usePortfolioSummary();
+  if (isLoading) return skeleton;
+  if (isError || !data) return <DataUnavailable reason={reason} />;
+  return children(data);
+}
 
-          Le benchmark est hors de cette garde pour la MÊME raison, et une
-          de plus : `/benchmark/composition` ne touche pas la base côté
-          back, donc il décrit le fonds même quand `/summary` est muet.
-          `active` câble le `enabled` de ses deux hooks : ouvrir la page
-          Portefeuille ne coûte aucun des deux appels. */}
-      {tab === 'benchmark' ? (
-        <BenchmarkSection active={tab === 'benchmark'} />
-      ) : tab === 'watchlist' ? (
-        <WatchlistSection />
-      ) : tab === 'fiche-ordre' ? (
-        <OrderTicketSection active={tab === 'fiche-ordre'} />
-      ) : tab === 'taille' ? (
-        <SizingSection active={tab === 'taille'} />
-      ) : isLoading ? (
-        <PortfolioSkeleton />
-      ) : isError || !data ? (
-        <DataUnavailable reason="Impossible de charger le portefeuille" />
-      ) : (
-        <PortfolioContent data={data} />
-      )}
+function SynthesePanel() {
+  return <SummaryGate>{(data) => <SyntheseContent data={data} />}</SummaryGate>;
+}
+
+// La carte de performance, puis le fonds contre lequel on la lit. Deux blocs
+// AUTONOMES (leurs propres hooks, leurs propres états), donc hors de la garde.
+// La carte dit elle-même que la courbe de valeur de la Synthèse n'est PAS une
+// performance (versements compris).
+function PerformancePanel() {
+  return (
+    <div className="space-y-6">
+      <PerformanceCard />
+      <BenchmarkSection active />
     </div>
   );
 }
@@ -155,14 +144,12 @@ function PortfolioSkeleton() {
   );
 }
 
-function PortfolioContent({ data }) {
-  // Ouvert d'emblee si l'URL porte l'ancre `#nouvelle` — c'est celle que le
-  // bouton du tableau de bord vise depuis la PR front #38, qui l'avait
-  // preparee sans que rien ne la serve encore.
-  const [creating, setCreating] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#nouvelle'
-  );
-
+/**
+ * Portefeuille › Synthèse : l'en-tête (taux, provenance), la performance et la
+ * courbe de valeur, les totaux, l'exposition sectorielle, les positions
+ * ouvertes. La saisie, le risque et les clôturées ont leur sous-onglet.
+ */
+function SyntheseContent({ data }) {
   const {
     base_currency,
     fx_rate_eurusd,
@@ -170,7 +157,6 @@ function PortfolioContent({ data }) {
     fx_as_of,
     pricing,
     open_positions,
-    closed_positions,
     totals,
   } = data;
 
@@ -367,36 +353,12 @@ function PortfolioContent({ data }) {
       </div>
 
       {/* PERFORMANCE — les deux taux, leur écart, et les deux courbes.
-          EN TÊTE DE PAGE, avant la saisie et avant les totaux : c'est la
-          question qu'on vient poser à cette page. Les deux blocs sont
-          AUTONOMES — leurs propres hooks, leurs propres états — donc une panne
-          de /history ou de /benchmark ne peut pas emporter le portefeuille
-          lui-même, exactement comme <RiskSection/> plus bas. */}
+          EN TÊTE DE LA SYNTHÈSE, avant les totaux : c'est la question qu'on
+          vient poser à cette page. Les deux blocs sont AUTONOMES — leurs
+          propres hooks, leurs propres états — donc une panne de /history ou
+          de /benchmark ne peut pas emporter le portefeuille lui-même. */}
       <PerformanceHeader />
       <PortfolioValueChart />
-      {/* Juste sous la courbe de valeur : c'est elle que la carte dit ne PAS
-          être une performance (versements compris). Autonome, comme les deux
-          blocs au-dessus. */}
-      <PerformanceCard />
-
-      {/* SAISIE — le premier chemin d'écriture de l'application.
-          Le formulaire n'est pas une page à part : la saisie se fait en
-          regardant le portefeuille qu'elle modifie, et le tableau se
-          rafraîchit sous les yeux (toute mutation invalide `['portfolio']`). */}
-      <div id="nouvelle">
-        {creating ? (
-          <TransactionForm onDone={() => setCreating(false)} />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setCreating(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-btn bg-bg-hover border border-border text-sm text-text-primary hover:border-border-hover transition-colors"
-          >
-            <Plus size={14} strokeWidth={1.5} />
-            Ajouter une transaction
-          </button>
-        )}
-      </div>
 
       {/* BLOC RÉSUMÉ GLOBAL
 
@@ -526,8 +488,15 @@ function PortfolioContent({ data }) {
         )}
       </div>
 
-      {/* RISQUE — section autonome : son propre hook, ses propres états.
-          Une panne de /risk ne peut pas emporter la page. */}
+    </div>
+  );
+}
+
+/** Portefeuille › Risque : deux sections autonomes, sans /summary. */
+function RisquePanel() {
+  return (
+    <div className="space-y-6">
+      {/* RISQUE — section autonome : son propre hook, ses propres états. */}
       <RiskSection />
 
       {/* STRESS TESTS HISTORIQUES — juste après le risque, et c'est le même
@@ -540,47 +509,134 @@ function PortfolioContent({ data }) {
 
           Section AUTONOME, comme le risque au-dessus : son propre hook, ses
           propres états, et c'est la route la plus chère de la page à froid
-          côté back. Une panne n'emporte pas le portefeuille. */}
+          côté back. Une panne n'emporte pas le risque. */}
       <StressHistoricalSection />
+    </div>
+  );
+}
 
-      {/* TRANSACTIONS — la source de vérité, jamais affichée jusqu'ici.
-          Placée APRÈS le risque et AVANT les clôturées : c'est de la donnée
-          brute, on la consulte pour vérifier ou corriger, pas pour lire son
-          portefeuille. */}
+/**
+ * Portefeuille › Transactions : la saisie, le registre, puis les positions
+ * clôturées. Le formulaire et le registre ont leurs propres hooks : seules les
+ * clôturées lisent /summary, et sa panne n'emporte plus la saisie.
+ */
+function TransactionsPanel() {
+  // Ouvert d'emblée si l'URL porte l'ancre `#nouvelle` — celle que le bouton
+  // de l'accueil vise (PR front #38), et vers laquelle `/portfolio#nouvelle`
+  // redirige depuis F1-f-2.
+  const [creating, setCreating] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#nouvelle'
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* SAISIE — le premier chemin d'écriture de l'application. Le registre
+          se rafraîchit juste dessous (toute mutation invalide `['portfolio']`). */}
+      <div id="nouvelle">
+        {creating ? (
+          <TransactionForm onDone={() => setCreating(false)} />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setCreating(true)}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-btn bg-bg-hover border border-border text-sm text-text-primary hover:border-border-hover transition-colors"
+          >
+            <Plus size={14} strokeWidth={1.5} />
+            Ajouter une transaction
+          </button>
+        )}
+      </div>
+
+      {/* TRANSACTIONS — la source de vérité : de la donnée brute, qu'on
+          consulte pour vérifier ou corriger. */}
       <TransactionsTable />
 
-      {/* POSITIONS CLÔTURÉES */}
-      {closed_positions && closed_positions.length > 0 && (
-        <div>
-          <SectionHeader title="Positions clôturées (P&L réalisé)" />
-          <div className="bg-bg-card border border-border rounded-card divide-y divide-border">
-            {closed_positions.map((pos, idx) => (
-              <div
-                key={`${pos.ticker}-${idx}`}
-                className="flex items-center justify-between px-4 py-3 hover:bg-bg-hover transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-text-primary font-mono font-semibold">
-                    {pos.ticker}
+      <SummaryGate
+        skeleton={<LoadingSkeleton className="h-24" />}
+        reason="Impossible de charger les positions clôturées"
+      >
+        {(data) => <ClosedPositions positions={data.closed_positions} />}
+      </SummaryGate>
+    </div>
+  );
+}
+
+function ClosedPositions({ positions }) {
+  if (!positions || positions.length === 0) return null;
+  return (
+    <div>
+      <SectionHeader title="Positions clôturées (P&L réalisé)" />
+      <div className="bg-bg-card border border-border rounded-card divide-y divide-border">
+        {positions.map((pos, idx) => (
+          <div
+            key={`${pos.ticker}-${idx}`}
+            className="flex items-center justify-between px-4 py-3 hover:bg-bg-hover transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-text-primary font-mono font-semibold">
+                {pos.ticker}
+              </span>
+              <span className="text-xs text-text-secondary">{pos.company}</span>
+              <span className="inline-block px-1.5 py-0.5 rounded-badge bg-bg-hover text-text-tertiary text-xxs">
+                {pos.currency || '—'}
+              </span>
+            </div>
+            <span
+              className={`font-mono font-tabular text-sm ${pnlColor(
+                pos.realized_pnl_eur
+              )}`}
+            >
+              {pos.realized_pnl_eur > 0 ? '+' : ''}
+              {formatCurrency(pos.realized_pnl_eur, 'EUR')}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Portefeuille › DCA, lot 1 : les dividendes perçus, lus dans /summary — le
+ * total, puis les lignes ouvertes qui en ont perçu. L'objectif et les
+ * versements (routes DCA du back) arrivent avec F2.
+ *
+ * Même règle que la colonne Dividendes de la Synthèse : le back ne distingue
+ * pas encore « aucun dividende perçu » de « zéro », donc une ligne à 0 n'est
+ * pas listée plutôt que montrée à « 0,00 % du prix de revient ».
+ */
+function DcaPanel() {
+  return (
+    <SummaryGate skeleton={<LoadingSkeleton className="h-40" />}>
+      {(data) => {
+        const lines = (data.open_positions ?? []).filter((p) => p.dividends_native > 0);
+        return (
+          <div className="bg-bg-card border border-border rounded-card p-4 max-w-xl">
+            <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
+              Dividendes
+            </div>
+            <MetricRow
+              label="Dividendes perçus"
+              value={formatCurrency(data.totals?.dividends_eur, 'EUR')}
+            />
+            {lines.map((row) => (
+              <MetricRow
+                key={row.ticker}
+                label={row.ticker}
+                value={
+                  <span className="flex flex-col items-end">
+                    <span>{formatCurrency(row.dividends_native, row.currency)}</span>
+                    <span className="text-xxs text-text-tertiary font-sans normal-case">
+                      {formatPercent(row.dividend_yield_on_cost_pct, { withSign: false })} du
+                      prix de revient
+                    </span>
                   </span>
-                  <span className="text-xs text-text-secondary">{pos.company}</span>
-                  <span className="inline-block px-1.5 py-0.5 rounded-badge bg-bg-hover text-text-tertiary text-xxs">
-                    {pos.currency || '—'}
-                  </span>
-                </div>
-                <span
-                  className={`font-mono font-tabular text-sm ${pnlColor(
-                    pos.realized_pnl_eur
-                  )}`}
-                >
-                  {pos.realized_pnl_eur > 0 ? '+' : ''}
-                  {formatCurrency(pos.realized_pnl_eur, 'EUR')}
-                </span>
-              </div>
+                }
+              />
             ))}
           </div>
-        </div>
-      )}
-    </div>
+        );
+      }}
+    </SummaryGate>
   );
 }

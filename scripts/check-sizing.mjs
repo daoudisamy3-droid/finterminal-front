@@ -213,8 +213,10 @@ check('le lecteur ne divise ni ne multiplie aucune valeur servie', /[\w)\]]\s+[*
 check('… et le contrôle trouverait une division', /[\w)\]]\s+[*/]\s+[\w(]/.test('const r = spent / amount;'), true);
 check('aucun « || 0 » : une absence n’est pas zéro', FILES.some((f) => /\|\|\s*0\b/.test(stripComments(read(f)))), false);
 const page = read('src/pages/PortfolioPage.jsx');
-check('sous-onglet déclaré dans PORTFOLIO_TABS', /id: 'taille'/.test(page), true);
-check('… et rendu par SizingSection', /<SizingSection active=\{tab === 'taille'\}/.test(page), true);
+// F1-f-2 : la barre locale est partie, le sous-onglet vient de l'adresse et
+// `PANELS` associe sa clé à son panneau ; `active` câble toujours le hook.
+check('sous-onglet déclaré dans PANELS', /id: 'taille'/.test(page), true);
+check('… et rendu par SizingSection, hook ouvert', /id: 'taille', Panel: \(\) => <SizingSection active \/>/.test(page), true);
 const api = read('src/lib/api.js');
 check('fetchPortfolioSizing intercepte le SEUL 404 out_of_coverage', /portfolio\/sizing[\s\S]{0,300}status === 404 && body\?\.error === 'out_of_coverage'/.test(api), true);
 const pkg = JSON.parse(read('package.json'));

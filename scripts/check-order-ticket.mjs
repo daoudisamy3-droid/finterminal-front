@@ -249,7 +249,7 @@ check('… et le contrôle trouverait une division', /[\w)\]]\s+[*/]\s+[\w(]/.te
 check('aucun toLocaleString (l’heure du lecteur n’est jamais la bonne)', servedCode.some(({ src }) => src.includes('toLocaleString')), false);
 check('aucun « || 0 » : un compte absent n’est pas zéro', servedCode.some(({ src }) => /\|\|\s*0\b/.test(src)), false);
 const page = read('src/pages/PortfolioPage.jsx');
-check('sous-onglet déclaré dans PORTFOLIO_TABS', /id: 'fiche-ordre'/.test(page), true);
+check('sous-onglet déclaré dans PANELS', /id: 'fiche-ordre', Panel: \(\) => <OrderTicketSection active \/>/.test(page), true);
 const pkg = JSON.parse(read('package.json'));
 check('check:order-ticket déclaré dans package.json', pkg.scripts['check:order-ticket'], 'node scripts/check-order-ticket.mjs');
 

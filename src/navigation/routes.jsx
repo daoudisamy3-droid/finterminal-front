@@ -13,7 +13,8 @@
 //     tous les siens, l'un sous l'autre (Synthèse = Vue d'ensemble puis Halal) ;
 //   - un écran à sous-onglets reçoit le sien (`panel`) : `/marches/secteurs`
 //     ouvre Marchés sur Secteurs. Depuis F1-f, Marchés et Screener n'ont plus
-//     de barre à eux : la coquille porte la seule, et un clic change l'adresse.
+//     de barre à eux, le Portefeuille non plus depuis F1-f-2 : la coquille
+//     porte la seule, et un clic change l'adresse.
 //     D'un sous-onglet à l'autre, un écran identique n'est PAS remonté ;
 //   - un onglet nu mène à son premier sous-onglet, un sous-onglet nu à sa
 //     première vue, une fiche nue à sa Synthèse ;
@@ -118,10 +119,10 @@ function tabRoute(screens, tab) {
 
 // Ancienne adresse -> nouvelle, en gardant la requête et l'ancre que
 // `legacyToNew` laisse tomber (`/portfolio#nouvelle` ouvre toujours le
-// formulaire). Sinon : « Page introuvable ».
+// formulaire, sous Transactions depuis F1-f-2). Sinon : « Page introuvable ».
 export function LegacyOrNotFound() {
   const { pathname, search, hash } = useLocation();
-  const target = legacyToNew(pathname);
+  const target = legacyToNew(pathname, hash);
   if (target) return <Navigate to={`${target}${search}${hash}`} replace />;
   return <NotFound />;
 }

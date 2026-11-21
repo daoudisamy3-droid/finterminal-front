@@ -181,9 +181,13 @@ describe('anciennes adresses', () => {
     expect(shown()).toContain(`${TICKER_LAYOUT}/${t}`);
   });
 
-  it('la requête et l’ancre suivent la redirection (formulaire #nouvelle)', () => {
-    at('/portfolio?x=1#nouvelle');
-    expect(address()).toBe('/portefeuille/synthese?x=1#nouvelle');
+  // F1-f-2 : le formulaire #nouvelle vit sous Transactions, son ancre y mène.
+  it.each([
+    ['/portfolio?x=1#nouvelle', '/portefeuille/transactions?x=1#nouvelle'],
+    ['/portfolio?x=1#haut', '/portefeuille/synthese?x=1#haut'],
+  ])('la requête et l’ancre suivent la redirection : %s', (from, to) => {
+    at(from);
+    expect(address()).toBe(to);
   });
 
   it('`matchRoutes` laisse une ancienne adresse à la route « * »', () => {

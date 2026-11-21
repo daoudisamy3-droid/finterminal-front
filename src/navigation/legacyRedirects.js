@@ -31,16 +31,25 @@ const TICKER_TABS = {
   news: 'evenements/actualites',
 };
 
+// Une ancre qui désigne un bloc parti dans un autre sous-onglet (F1-f-2) :
+// `/portfolio#nouvelle` ouvrait le formulaire de saisie, qui vit désormais sous
+// Transactions et non plus dans la Synthèse.
+const ANCHORED = {
+  '/portfolio#nouvelle': '/portefeuille/transactions',
+};
+
 const has = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
 
 /**
  * Nouvelle adresse d'une ancienne, ou null si `pathname` n'est pas une ancienne
  * adresse (déjà nouvelle, comme `/screener` ou `/fonds`, ou inconnue). Le
- * symbole est repris tel quel ; la requête et l'ancre ne sont pas reportées.
+ * symbole est repris tel quel ; la requête et l'ancre ne sont pas reportées,
+ * mais l'ancre (`hash`, facultatif) peut choisir la place (`ANCHORED`).
  */
-export function legacyToNew(pathname) {
+export function legacyToNew(pathname, hash = '') {
   const seg = String(pathname ?? '').split(/[?#]/)[0].split('/').filter(Boolean);
   const top = `/${seg.join('/')}`;
+  if (hash && has(ANCHORED, `${top}${hash}`)) return ANCHORED[`${top}${hash}`];
   if (has(TOP_LEVEL, top)) return TOP_LEVEL[top];
 
   if (seg[0] === 'ticker' && seg.length >= 2 && seg.length <= 3) {
