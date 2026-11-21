@@ -79,6 +79,15 @@ export async function fetchPortfolioSummary() {
   return data;
 }
 
+// Voyant de la barre d'état (F1-d). Sans `deep` : la version profonde
+// interroge réellement chaque source amont, ce qu'un voyant relu chaque minute
+// n'a pas à faire. Délai court : un back qui ne répond pas en 8 s se lit
+// « injoignable » sans attendre les 20 s des autres appels.
+export async function fetchHealth() {
+  const { data } = await apiClient.get('/api/v1/health', { timeout: 8000 });
+  return data;
+}
+
 // Portefeuille vide => le back rend 404 `out_of_coverage` : il n'y a aucune
 // position à mesurer, et il n'y en aura pas tant qu'aucune transaction n'est
 // saisie. Même interception étroite que `fetchTickerData` — SEUL un 404 dont le

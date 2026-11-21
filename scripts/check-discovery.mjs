@@ -821,7 +821,8 @@ section('16. Aucun verdict — le vocabulaire est la garantie');
     ['src/components/discovery', 'SectorFundamentalsPane.jsx'],
     ['src/components/discovery', 'SourceBanner.jsx'],
     ['src/components/discovery', 'WeightsSumControl.jsx'],
-    ['src/components/search', 'SymbolSearchBox.jsx'],
+    // F1-d : la recherche par nom est passée de la barre du haut à la ligne de commande.
+    ['src/components/shell', 'CommandLine.jsx'],
   ]
     .map(([dir, file]) => read(...dir.split('/'), file))
     .join('\n');

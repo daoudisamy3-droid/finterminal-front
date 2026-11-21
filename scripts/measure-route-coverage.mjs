@@ -386,10 +386,30 @@ for (const { path, comp } of registry) {
   const entry = resolveExport(mainImports[comp], 'default');
   ownFiles.set(path, reachSymbols(entry.file, entry.local));
 }
+// F1-d : la coquille terminal n'est importée par AUCUNE page, elle est passée à
+// la table de routes (`buildRoutes(SCREENS, AppShell)`) et englobe chaque
+// adresse. Ce qu'elle lit (santé, recherche, rail) est donc lu sur chaque page :
+// sa fermeture s'ajoute à celle de chaque écran. Sans cette branche, la
+// recherche de la barre d'adresse, lue jusque-là par la barre du haut que
+// chaque page importait, serait sortie « non atteinte » partout.
+let shellFiles = new Set();
+let shellComponent = null;
+walk(mainAst, (n) => {
+  if (n.type !== 'CallExpression' || n.callee?.name !== 'buildRoutes') return;
+  const arg = n.arguments[1];
+  if (arg?.type === 'Identifier') shellComponent = arg.name;
+});
+if (shellComponent) {
+  if (!mainImports[shellComponent]) failures.push(`main.jsx : la coquille ${shellComponent} n'est pas importée`);
+  else {
+    const entry = resolveExport(mainImports[shellComponent], 'default');
+    shellFiles = reachSymbols(entry.file, entry.local);
+  }
+}
 const isParentOf = (parent, child) => parent !== '/' && child.startsWith(`${parent}/`);
 for (const { path, comp } of registry) {
   if (!ownFiles.has(path)) continue;
-  const files = new Set(ownFiles.get(path));
+  const files = new Set([...ownFiles.get(path), ...shellFiles]);
   for (const [p, f] of ownFiles) if (isParentOf(p, path)) for (const x of f) files.add(x);
   pages.push({ path, component: comp, files });
 }
@@ -473,6 +493,7 @@ const result = {
   front: {
     route_elements: routeElements,
     pages_with_component: pages.length,
+    shell_component: shellComponent,
     api_functions: Object.keys(apiFns).length,
     api_functions_unused: Object.keys(apiFns).filter((f) => apiFns[f].length && !uses.some((u) => u.fn === f)).sort(),
     ticker_families_declared: Object.keys(families).length,

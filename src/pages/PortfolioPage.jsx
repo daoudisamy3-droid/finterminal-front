@@ -1,5 +1,3 @@
-import Sidebar from '../components/layout/Sidebar';
-import TopBar from '../components/layout/TopBar';
 import {
   KPICard,
   TrendBadge,
@@ -96,47 +94,41 @@ export default function PortfolioPage({ panel = 'portefeuille' }) {
   const [tab, setTab] = useState(panel);
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex">
-      <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar />
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="mb-4">
-            <PortfolioTabs
-              tabs={PORTFOLIO_TABS}
-              active={tab}
-              onChange={setTab}
-            />
-          </div>
-
-          {/* La watchlist est HORS de la garde de `/summary`, à dessein : elle
-              a son propre hook et son propre endpoint. Une panne de la
-              valorisation ne doit pas emporter une liste qui n'en dépend pas —
-              c'est la même règle que `RiskSection`, qui porte déjà ses propres
-              états.
-
-              Le benchmark est hors de cette garde pour la MÊME raison, et une
-              de plus : `/benchmark/composition` ne touche pas la base côté
-              back, donc il décrit le fonds même quand `/summary` est muet.
-              `active` câble le `enabled` de ses deux hooks : ouvrir la page
-              Portefeuille ne coûte aucun des deux appels. */}
-          {tab === 'benchmark' ? (
-            <BenchmarkSection active={tab === 'benchmark'} />
-          ) : tab === 'watchlist' ? (
-            <WatchlistSection />
-          ) : tab === 'fiche-ordre' ? (
-            <OrderTicketSection active={tab === 'fiche-ordre'} />
-          ) : tab === 'taille' ? (
-            <SizingSection active={tab === 'taille'} />
-          ) : isLoading ? (
-            <PortfolioSkeleton />
-          ) : isError || !data ? (
-            <DataUnavailable reason="Impossible de charger le portefeuille" />
-          ) : (
-            <PortfolioContent data={data} />
-          )}
-        </main>
+    <div className="p-6">
+      <div className="mb-4">
+        <PortfolioTabs
+          tabs={PORTFOLIO_TABS}
+          active={tab}
+          onChange={setTab}
+        />
       </div>
+
+      {/* La watchlist est HORS de la garde de `/summary`, à dessein : elle
+          a son propre hook et son propre endpoint. Une panne de la
+          valorisation ne doit pas emporter une liste qui n'en dépend pas —
+          c'est la même règle que `RiskSection`, qui porte déjà ses propres
+          états.
+
+          Le benchmark est hors de cette garde pour la MÊME raison, et une
+          de plus : `/benchmark/composition` ne touche pas la base côté
+          back, donc il décrit le fonds même quand `/summary` est muet.
+          `active` câble le `enabled` de ses deux hooks : ouvrir la page
+          Portefeuille ne coûte aucun des deux appels. */}
+      {tab === 'benchmark' ? (
+        <BenchmarkSection active={tab === 'benchmark'} />
+      ) : tab === 'watchlist' ? (
+        <WatchlistSection />
+      ) : tab === 'fiche-ordre' ? (
+        <OrderTicketSection active={tab === 'fiche-ordre'} />
+      ) : tab === 'taille' ? (
+        <SizingSection active={tab === 'taille'} />
+      ) : isLoading ? (
+        <PortfolioSkeleton />
+      ) : isError || !data ? (
+        <DataUnavailable reason="Impossible de charger le portefeuille" />
+      ) : (
+        <PortfolioContent data={data} />
+      )}
     </div>
   );
 }

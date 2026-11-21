@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 import { SearchX, Globe } from 'lucide-react';
-import Sidebar from '../components/layout/Sidebar';
-import TopBar from '../components/layout/TopBar';
 import ScreenerFilters from '../components/screener/ScreenerFilters';
 import ScreenerMetricFilters from '../components/screener/ScreenerMetricFilters';
 import ScreenerDiscoveryFilters from '../components/screener/ScreenerDiscoveryFilters';
@@ -282,245 +280,237 @@ export default function ScreenerPage({ panel = 'filters' }) {
     );
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex">
-      <Sidebar />
+    <div className="p-6">
+      <div className="max-w-7xl mx-auto space-y-4">
+        <header className="flex items-baseline justify-between gap-4 flex-wrap">
+          <div>
+            <h1 className="text-base font-semibold text-text-primary">
+              Screener
+            </h1>
+            <p className="text-xs text-text-tertiary mt-0.5">
+              Chercher des titres que le portefeuille ne détient pas
+            </p>
+          </div>
+          {view === 'filters' && !isLoading && !isError && (
+            <p className="text-sm text-text-secondary font-mono font-tabular">
+              {formatNumber(total, 0)}{' '}
+              {total > 1 ? 'résultats' : 'résultat'}
+            </p>
+          )}
+        </header>
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar />
-
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-4">
-            <header className="flex items-baseline justify-between gap-4 flex-wrap">
-              <div>
-                <h1 className="text-base font-semibold text-text-primary">
-                  Screener
-                </h1>
-                <p className="text-xs text-text-tertiary mt-0.5">
-                  Chercher des titres que le portefeuille ne détient pas
-                </p>
-              </div>
-              {view === 'filters' && !isLoading && !isError && (
-                <p className="text-sm text-text-secondary font-mono font-tabular">
-                  {formatNumber(total, 0)}{' '}
-                  {total > 1 ? 'résultats' : 'résultat'}
-                </p>
-              )}
-            </header>
-
-            <nav className="flex items-center gap-1 border-b border-border">
-              {VIEWS.map((tab) => {
-                const isActive = view === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setView(tab.key)}
-                    className={`relative h-9 px-4 text-[13px] transition-colors ${
-                      isActive
-                        ? 'text-text-primary font-semibold'
-                        : 'text-text-secondary font-medium hover:text-text-primary'
-                    }`}
-                  >
-                    {tab.label}
-                    {isActive && (
-                      <span
-                        className="absolute left-0 right-0 -bottom-px h-0.5 bg-semantic-premium"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
-
-            {view === 'insiders' ? (
-              <InsiderClusterView />
-            ) : view === 'global' ? (
-              <GlobalScreenerPanel />
-            ) : (
-              <>
-                {isDefaultScope && (
-                  <div className="flex items-center gap-2 text-xs text-text-tertiary flex-wrap">
-                    <Globe size={12} strokeWidth={1.5} />
-                    <span>
-                      Périmètre par défaut : sociétés américaines cotées sur les
-                      places américaines.
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleFiltersChange({ ...filters, country: 'all', mic: 'all' })
-                      }
-                      className="text-semantic-info hover:underline"
-                    >
-                      Élargir au monde entier
-                    </button>
-                  </div>
+        <nav className="flex items-center gap-1 border-b border-border">
+          {VIEWS.map((tab) => {
+            const isActive = view === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setView(tab.key)}
+                className={`relative h-9 px-4 text-[13px] transition-colors ${
+                  isActive
+                    ? 'text-text-primary font-semibold'
+                    : 'text-text-secondary font-medium hover:text-text-primary'
+                }`}
+              >
+                {tab.label}
+                {isActive && (
+                  <span
+                    className="absolute left-0 right-0 -bottom-px h-0.5 bg-semantic-premium"
+                    aria-hidden="true"
+                  />
                 )}
+              </button>
+            );
+          })}
+        </nav>
 
-                <ScreenerFilters
-                  options={options}
-                  filters={filters}
-                  onChange={handleFiltersChange}
-                  onReset={handleReset}
-                  hasActiveFilters={hasActiveFilters}
-                />
-
-                <ScreenerDiscoveryFilters
-                  open={discoveryOpen}
-                  onToggle={() => setDiscoveryOpen((value) => !value)}
-                  values={discoveryFilters}
-                  bounds={options?.metrics}
-                  sicDivisions={options?.sic_divisions ?? []}
-                  onChange={handleDiscoveryChange}
-                  onReset={handleDiscoveryReset}
-                  activeCount={activeDiscoveryCount}
-                  coverage={discoveryCoverage}
-                  marketCapCategory={filters.market_cap}
-                  onMarketCapCategoryChange={(value) =>
-                    handleFiltersChange({ ...filters, market_cap: value })
+        {view === 'insiders' ? (
+          <InsiderClusterView />
+        ) : view === 'global' ? (
+          <GlobalScreenerPanel />
+        ) : (
+          <>
+            {isDefaultScope && (
+              <div className="flex items-center gap-2 text-xs text-text-tertiary flex-wrap">
+                <Globe size={12} strokeWidth={1.5} />
+                <span>
+                  Périmètre par défaut : sociétés américaines cotées sur les
+                  places américaines.
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleFiltersChange({ ...filters, country: 'all', mic: 'all' })
                   }
-                  marketCapCategories={options?.market_cap ?? []}
-                  ff48Available={ff48Served(options)}
-                  ff48Options={ff48Options}
-                  ff48Source={options?.ff48_source ?? null}
-                />
+                  className="text-semantic-info hover:underline"
+                >
+                  Élargir au monde entier
+                </button>
+              </div>
+            )}
 
-                <ScreenerMetricFilters
-                  open={metricsOpen}
-                  onToggle={() => setMetricsOpen((value) => !value)}
-                  values={metricFilters}
-                  bounds={options?.metrics}
-                  onChange={handleMetricChange}
-                  onReset={handleMetricReset}
-                  activeCount={activeMetricParams.length}
-                  coverage={weakestCoverage}
-                />
+            <ScreenerFilters
+              options={options}
+              filters={filters}
+              onChange={handleFiltersChange}
+              onReset={handleReset}
+              hasActiveFilters={hasActiveFilters}
+            />
 
-                {/* Avant les résultats, jamais après : un « 0 résultat » lu
-                    sans son univers se lit comme un verdict sur les sociétés
-                    filtrées, alors qu'il porte sur la couverture de la borne. */}
-                <FinancialUniverseNotice
-                  view={financialFilters}
-                  filterLabels={FILTER_PARAM_LABELS}
-                />
+            <ScreenerDiscoveryFilters
+              open={discoveryOpen}
+              onToggle={() => setDiscoveryOpen((value) => !value)}
+              values={discoveryFilters}
+              bounds={options?.metrics}
+              sicDivisions={options?.sic_divisions ?? []}
+              onChange={handleDiscoveryChange}
+              onReset={handleDiscoveryReset}
+              activeCount={activeDiscoveryCount}
+              coverage={discoveryCoverage}
+              marketCapCategory={filters.market_cap}
+              onMarketCapCategoryChange={(value) =>
+                handleFiltersChange({ ...filters, market_cap: value })
+              }
+              marketCapCategories={options?.market_cap ?? []}
+              ff48Available={ff48Served(options)}
+              ff48Options={ff48Options}
+              ff48Source={options?.ff48_source ?? null}
+            />
 
-                {isLoading ? (
-                  <div className="space-y-2">
-                    <LoadingSkeleton className="h-10" />
-                    <LoadingSkeleton className="h-[520px]" />
-                  </div>
-                ) : isError ? (
-                  <DataUnavailable reason="Le screener n’a pas pu être chargé" />
-                ) : items.length === 0 ? (
-                  <div className="bg-bg-card border border-border rounded-card">
-                    <EmptyState
-                      icon={SearchX}
-                      title="Aucune société ne correspond à ces filtres"
-                      description="Ce croisement de critères est vide dans l’univers. Élargissez un filtre — ou retirez celui dont la donnée est la moins répandue."
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className={`space-y-3 transition-opacity ${
-                      isFetching ? 'opacity-60' : 'opacity-100'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xxs uppercase tracking-wider text-text-tertiary font-medium">
-                        Colonnes
-                      </span>
-                      {COLUMN_TOGGLES.map((column) => {
-                        const forced =
-                          DEFAULT_DISCOVERY_COLUMNS.includes(column.key) ||
-                          activeDiscoveryParams.some(
-                            (param) => DISCOVERY_PARAM_TO_METRIC[param] === column.key
-                          );
-                        const shown = discoveryColumns.includes(column.key);
-                        return (
-                          <button
-                            key={column.key}
-                            type="button"
-                            disabled={forced}
-                            onClick={() => toggleColumn(column.key)}
-                            title={
-                              forced
-                                ? 'Affichée parce qu’un filtre porte dessus — filtrer sur une donnée qu’on ne voit pas serait absurde'
-                                : undefined
-                            }
-                            className={`px-2 py-0.5 rounded-badge text-xxs transition-colors ${
-                              shown
-                                ? 'bg-bg-hover text-text-primary'
-                                : 'text-text-tertiary hover:text-text-secondary'
-                            } ${forced ? 'cursor-default' : ''}`}
-                          >
-                            {column.label}
-                          </button>
-                        );
-                      })}
+            <ScreenerMetricFilters
+              open={metricsOpen}
+              onToggle={() => setMetricsOpen((value) => !value)}
+              values={metricFilters}
+              bounds={options?.metrics}
+              onChange={handleMetricChange}
+              onReset={handleMetricReset}
+              activeCount={activeMetricParams.length}
+              coverage={weakestCoverage}
+            />
+
+            {/* Avant les résultats, jamais après : un « 0 résultat » lu
+                sans son univers se lit comme un verdict sur les sociétés
+                filtrées, alors qu'il porte sur la couverture de la borne. */}
+            <FinancialUniverseNotice
+              view={financialFilters}
+              filterLabels={FILTER_PARAM_LABELS}
+            />
+
+            {isLoading ? (
+              <div className="space-y-2">
+                <LoadingSkeleton className="h-10" />
+                <LoadingSkeleton className="h-[520px]" />
+              </div>
+            ) : isError ? (
+              <DataUnavailable reason="Le screener n’a pas pu être chargé" />
+            ) : items.length === 0 ? (
+              <div className="bg-bg-card border border-border rounded-card">
+                <EmptyState
+                  icon={SearchX}
+                  title="Aucune société ne correspond à ces filtres"
+                  description="Ce croisement de critères est vide dans l’univers. Élargissez un filtre — ou retirez celui dont la donnée est la moins répandue."
+                />
+              </div>
+            ) : (
+              <div
+                className={`space-y-3 transition-opacity ${
+                  isFetching ? 'opacity-60' : 'opacity-100'
+                }`}
+              >
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xxs uppercase tracking-wider text-text-tertiary font-medium">
+                    Colonnes
+                  </span>
+                  {COLUMN_TOGGLES.map((column) => {
+                    const forced =
+                      DEFAULT_DISCOVERY_COLUMNS.includes(column.key) ||
+                      activeDiscoveryParams.some(
+                        (param) => DISCOVERY_PARAM_TO_METRIC[param] === column.key
+                      );
+                    const shown = discoveryColumns.includes(column.key);
+                    return (
                       <button
+                        key={column.key}
                         type="button"
-                        onClick={() => toggleColumn('sic')}
+                        disabled={forced}
+                        onClick={() => toggleColumn(column.key)}
+                        title={
+                          forced
+                            ? 'Affichée parce qu’un filtre porte dessus — filtrer sur une donnée qu’on ne voit pas serait absurde'
+                            : undefined
+                        }
                         className={`px-2 py-0.5 rounded-badge text-xxs transition-colors ${
-                          showSicDivision
+                          shown
                             ? 'bg-bg-hover text-text-primary'
                             : 'text-text-tertiary hover:text-text-secondary'
-                        }`}
+                        } ${forced ? 'cursor-default' : ''}`}
                       >
-                        Division SIC
+                        {column.label}
                       </button>
-                      {ff48Served(options) && (
-                        <button
-                          type="button"
-                          disabled={Boolean(discoveryFilters.ff48)}
-                          onClick={() => toggleColumn('ff48')}
-                          title={
-                            discoveryFilters.ff48
-                              ? 'Affichée parce qu’un filtre porte dessus — filtrer sur une donnée qu’on ne voit pas serait absurde'
-                              : undefined
-                          }
-                          className={`px-2 py-0.5 rounded-badge text-xxs transition-colors ${
-                            showFf48
-                              ? 'bg-bg-hover text-text-primary'
-                              : 'text-text-tertiary hover:text-text-secondary'
-                          } ${discoveryFilters.ff48 ? 'cursor-default' : ''}`}
-                        >
-                          {FF48_COLUMN}
-                        </button>
-                      )}
-                    </div>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => toggleColumn('sic')}
+                    className={`px-2 py-0.5 rounded-badge text-xxs transition-colors ${
+                      showSicDivision
+                        ? 'bg-bg-hover text-text-primary'
+                        : 'text-text-tertiary hover:text-text-secondary'
+                    }`}
+                  >
+                    Division SIC
+                  </button>
+                  {ff48Served(options) && (
+                    <button
+                      type="button"
+                      disabled={Boolean(discoveryFilters.ff48)}
+                      onClick={() => toggleColumn('ff48')}
+                      title={
+                        discoveryFilters.ff48
+                          ? 'Affichée parce qu’un filtre porte dessus — filtrer sur une donnée qu’on ne voit pas serait absurde'
+                          : undefined
+                      }
+                      className={`px-2 py-0.5 rounded-badge text-xxs transition-colors ${
+                        showFf48
+                          ? 'bg-bg-hover text-text-primary'
+                          : 'text-text-tertiary hover:text-text-secondary'
+                      } ${discoveryFilters.ff48 ? 'cursor-default' : ''}`}
+                    >
+                      {FF48_COLUMN}
+                    </button>
+                  )}
+                </div>
 
-                    <ScreenerTable
-                      items={items}
-                      metricColumns={metricColumns}
-                      discoveryColumns={discoveryColumns}
-                      showSicDivision={showSicDivision}
-                      showFf48={showFf48}
-                      ff48Options={ff48Options}
-                      sort={sorting.sort}
-                      order={sorting.order}
-                      onSort={handleSort}
-                    />
-                    <ScreenerPagination
-                      total={total}
-                      limit={limit}
-                      offset={data?.offset ?? 0}
-                      onOffsetChange={setOffset}
-                    />
-                  </div>
-                )}
-
-                <ScreenerFooter
-                  source={data?.source}
-                  snapshotDate={data?.snapshot_date}
-                  snapshotDateSource={data?.snapshot_date_source}
-                  metricsSnapshotDate={data?.metrics_snapshot_date}
-                  payload={data}
+                <ScreenerTable
+                  items={items}
+                  metricColumns={metricColumns}
+                  discoveryColumns={discoveryColumns}
+                  showSicDivision={showSicDivision}
+                  showFf48={showFf48}
+                  ff48Options={ff48Options}
+                  sort={sorting.sort}
+                  order={sorting.order}
+                  onSort={handleSort}
                 />
-              </>
+                <ScreenerPagination
+                  total={total}
+                  limit={limit}
+                  offset={data?.offset ?? 0}
+                  onOffsetChange={setOffset}
+                />
+              </div>
             )}
-          </div>
-        </main>
+
+            <ScreenerFooter
+              source={data?.source}
+              snapshotDate={data?.snapshot_date}
+              snapshotDateSource={data?.snapshot_date_source}
+              metricsSnapshotDate={data?.metrics_snapshot_date}
+              payload={data}
+            />
+          </>
+        )}
       </div>
     </div>
   );

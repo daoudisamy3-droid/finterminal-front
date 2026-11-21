@@ -43,7 +43,11 @@ const registre = bloc ? [...bloc[1].matchAll(/^\s*'([^']+)':\s*(\w+),$/gm)].map(
 const montes = registre.map((e) => e.nom);
 for (const n of new Set(montes)) verifie(noms.includes(n), `le registre monte ${n}, qui n'est pas déclaré par lazy`);
 for (const n of noms) verifie(montes.includes(n), `${n} est déclaré par lazy mais n'est pas au registre`);
-verifie(/const routes = buildRoutes\(SCREENS\);/.test(main) && /useRoutes\(routes\)/.test(main), 'main.jsx : les routes ne sont pas déduites du registre');
+// F1-d : la coquille terminal est passée à la table et englobe chaque adresse.
+verifie(/const routes = buildRoutes\(SCREENS, AppShell\);/.test(main) && /useRoutes\(routes\)/.test(main), 'main.jsx : les routes ne sont pas déduites du registre');
+verifie(/^import AppShell from '\.\/components\/shell\/AppShell';$/m.test(main), 'main.jsx : la coquille n\'est pas importée');
+// L'attente d'un écran reste dans la zone de contenu de la coquille.
+verifie(/<Suspense\s+fallback=\{<RouteFallback \/>\}>\s*<Outlet \/>/.test(readFileSync('src/components/shell/AppShell.jsx', 'utf8')), 'AppShell : l\'écran n\'est pas dans un Suspense à lui');
 
 // La table de routes ne charge aucune page elle-même : elle reçoit le registre.
 verifie(!/from '\.\.\/pages\//.test(table), 'routes.jsx : import statique d\'une page');

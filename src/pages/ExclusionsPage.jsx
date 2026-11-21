@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { ShieldBan } from 'lucide-react';
 
-import Sidebar from '../components/layout/Sidebar';
-import TopBar from '../components/layout/TopBar';
 import { LoadingSkeleton } from '../components/ui';
 import {
   EXCLUSION_REFUSALS,
@@ -56,87 +54,81 @@ export default function ExclusionsPage() {
   const entriesV = entriesView(entries.data, entries, { source, q });
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex">
-      <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar />
-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:p-6">
-          <div className="max-w-6xl mx-auto space-y-6">
-            <header>
-              <h1 className="text-[24px] font-semibold tracking-tight">{EXCLUSIONS_PAGE_TITLE}</h1>
-              <p className="text-sm text-text-secondary mt-2 border border-border rounded-card bg-bg-card p-3">
-                {EXCLUSIONS_WHAT_IT_IS}
-              </p>
-            </header>
+    <div className="px-4 py-6 sm:p-6">
+      <div className="max-w-6xl mx-auto space-y-6">
+        <header>
+          <h1 className="text-[24px] font-semibold tracking-tight">{EXCLUSIONS_PAGE_TITLE}</h1>
+          <p className="text-sm text-text-secondary mt-2 border border-border rounded-card bg-bg-card p-3">
+            {EXCLUSIONS_WHAT_IT_IS}
+          </p>
+        </header>
 
-            <section className="space-y-3">
-              <h2 className="text-base font-semibold">Vérifier des titres</h2>
-              <form
-                className="flex flex-col sm:flex-row gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setAsked(parseSymbols(input));
-                }}
-              >
-                <input
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Symboles, ex. : AAPL, MSFT"
-                  aria-label="Symboles à vérifier"
-                  className="flex-1 min-w-0 bg-bg-card border border-border rounded-btn px-3 py-2 text-sm font-mono"
-                />
-                <button type="submit" className="border border-border rounded-btn px-4 py-2 text-sm hover:bg-bg-hover">
-                  Vérifier
-                </button>
-              </form>
-              {asked.dropped > 0 && (
-                <p className="text-xs text-text-primary">
-                  {asked.dropped} symbole(s) au-delà des 50 premiers n’ont pas été envoyés : le serveur n’en vérifie que 50 à la fois.
-                </p>
-              )}
-              <Check view={checkV} />
-            </section>
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold">Vérifier des titres</h2>
+          <form
+            className="flex flex-col sm:flex-row gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setAsked(parseSymbols(input));
+            }}
+          >
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Symboles, ex. : AAPL, MSFT"
+              aria-label="Symboles à vérifier"
+              className="flex-1 min-w-0 bg-bg-card border border-border rounded-btn px-3 py-2 text-sm font-mono"
+            />
+            <button type="submit" className="border border-border rounded-btn px-4 py-2 text-sm hover:bg-bg-hover">
+              Vérifier
+            </button>
+          </form>
+          {asked.dropped > 0 && (
+            <p className="text-xs text-text-primary">
+              {asked.dropped} symbole(s) au-delà des 50 premiers n’ont pas été envoyés : le serveur n’en vérifie que 50 à la fois.
+            </p>
+          )}
+          <Check view={checkV} />
+        </section>
 
-            <section className="space-y-3">
-              <h2 className="text-base font-semibold">Les sources</h2>
-              <Sources view={sourcesV} />
-            </section>
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold">Les sources</h2>
+          <Sources view={sourcesV} />
+        </section>
 
-            <section className="space-y-3">
-              <h2 className="text-base font-semibold">Les entrées des listes</h2>
-              <form
-                className="flex flex-col sm:flex-row gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setQ(qInput.trim());
-                }}
-              >
-                <select
-                  value={source}
-                  onChange={(e) => setSource(e.target.value)}
-                  aria-label="Source"
-                  className="bg-bg-card border border-border rounded-btn px-3 py-2 text-sm"
-                >
-                  <option value="">Toutes les sources</option>
-                  {Object.entries(EXCLUSION_SOURCES).map(([key, label]) => (
-                    <option key={key} value={key}>{label}</option>
-                  ))}
-                </select>
-                <input
-                  value={qInput}
-                  onChange={(e) => setQInput(e.target.value)}
-                  placeholder="Nom publié contient…"
-                  aria-label="Nom publié"
-                  className="flex-1 min-w-0 bg-bg-card border border-border rounded-btn px-3 py-2 text-sm"
-                />
-                <button type="submit" className="border border-border rounded-btn px-4 py-2 text-sm hover:bg-bg-hover">
-                  Chercher
-                </button>
-              </form>
-              <Entries view={entriesV} />
-            </section>
-          </div>
-        </main>
+        <section className="space-y-3">
+          <h2 className="text-base font-semibold">Les entrées des listes</h2>
+          <form
+            className="flex flex-col sm:flex-row gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setQ(qInput.trim());
+            }}
+          >
+            <select
+              value={source}
+              onChange={(e) => setSource(e.target.value)}
+              aria-label="Source"
+              className="bg-bg-card border border-border rounded-btn px-3 py-2 text-sm"
+            >
+              <option value="">Toutes les sources</option>
+              {Object.entries(EXCLUSION_SOURCES).map(([key, label]) => (
+                <option key={key} value={key}>{label}</option>
+              ))}
+            </select>
+            <input
+              value={qInput}
+              onChange={(e) => setQInput(e.target.value)}
+              placeholder="Nom publié contient…"
+              aria-label="Nom publié"
+              className="flex-1 min-w-0 bg-bg-card border border-border rounded-btn px-3 py-2 text-sm"
+            />
+            <button type="submit" className="border border-border rounded-btn px-4 py-2 text-sm hover:bg-bg-hover">
+              Chercher
+            </button>
+          </form>
+          <Entries view={entriesV} />
+        </section>
       </div>
     </div>
   );

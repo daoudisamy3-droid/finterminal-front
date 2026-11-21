@@ -1,5 +1,3 @@
-import Sidebar from '../components/layout/Sidebar';
-import TopBar from '../components/layout/TopBar';
 import MacroSituationBanner from '../components/macro/MacroSituationBanner';
 import MacroNav from '../components/macro/MacroNav';
 import PolicySection from '../components/macro/PolicySection';
@@ -80,232 +78,226 @@ export default function MacroPage() {
   const usData = us.data?.data || null;
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex" style={{ scrollBehavior: 'smooth' }}>
-      <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar />
-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:p-6">
-          <div className="max-w-7xl mx-auto" style={{ fontFamily: SANS }}>
-            <header style={{ marginBottom: '16px' }}>
-              <h1
-                className="text-[24px] font-semibold"
-                style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.015em' }}
-              >
-                Macro Économique
-              </h1>
-              <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
-                Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
-              </p>
-            </header>
+    <div className="px-4 py-6 sm:p-6">
+      <div className="max-w-7xl mx-auto" style={{ fontFamily: SANS }}>
+        <header style={{ marginBottom: '16px' }}>
+          <h1
+            className="text-[24px] font-semibold"
+            style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.015em' }}
+          >
+            Macro Économique
+          </h1>
+          <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
+          </p>
+        </header>
 
-            <MacroNav />
+        <MacroNav />
 
-            {bothLoading ? (
-              <div className="mt-6">
-                <Skeleton />
-              </div>
-            ) : bothFailed ? (
-              <div className="mt-6">
-                <DataUnavailable reason="Impossible de charger les indicateurs macro" />
-              </div>
-            ) : (
-              <div className="mt-6 space-y-7">
-                <MacroSituationBanner euData={euData} usData={usData} />
-
-                <div id="politique" style={{ scrollMarginTop: '84px' }}>
-                  <PolicySection euData={euData} usData={usData} />
-                </div>
-
-                <LazySection id="courbe">
-                  {(visible) => <CurveSection id="courbe" title="Courbe des taux" visible={visible} />}
-                </LazySection>
-
-                {/* Courbe zone euro (F10) : une autre route (BCE), un modèle
-                    ajusté et non des points cotés — d'où une section à part. */}
-                <LazySection id="courbe-euro">
-                  {(visible) => (
-                    <EuCurveSection id="courbe-euro" title="Courbe des taux zone euro" visible={visible} />
-                  )}
-                </LazySection>
-
-                <LazySection id="taux-reels">
-                  {(visible) => (
-                    <ExtendedGroupSection
-                      id="taux-reels"
-                      group="real_rates"
-                      title="Taux réels et points morts d’inflation"
-                      hint="TIPS, points morts et anticipation 5 ans dans 5 ans"
-                      visible={visible}
-                      columns={3}
-                    />
-                  )}
-                </LazySection>
-
-                <div id="inflation" style={{ scrollMarginTop: '84px' }}>
-                  <InflationSection euData={euData} usData={usData} />
-                </div>
-
-                <LazySection id="credit">
-                  {(visible) => (
-                    <ExtendedGroupSection
-                      id="credit"
-                      group="credit"
-                      title="Crédit"
-                      hint="Spreads ajustés de l’option (OAS) et enquête SLOOS"
-                      visible={visible}
-                      columns={4}
-                    />
-                  )}
-                </LazySection>
-
-                <LazySection id="liquidite">
-                  {(visible) => <LiquiditySection id="liquidite" title="Liquidité Fed" visible={visible} />}
-                </LazySection>
-
-                {/* Titres de la Fed (R59-2) : une autre route (NY Fed), le
-                    stock de titres derrière le bilan — section à part. */}
-                <LazySection id="titres-fed">
-                  {(visible) => (
-                    <FedHoldingsSection id="titres-fed" title="Titres détenus par la Fed (SOMA)" visible={visible} />
-                  )}
-                </LazySection>
-
-                <div id="activite" style={{ scrollMarginTop: '84px' }}>
-                  <ActivitySection euData={euData} usData={usData} />
-                </div>
-
-                <LazySection id="cycle">
-                  {(visible) => (
-                    <ExtendedGroupSection
-                      id="cycle"
-                      group="cycle"
-                      title="Cycle et récession"
-                      hint="Emploi, production, confiance — aucune prévision"
-                      visible={visible}
-                      columns={4}
-                    />
-                  )}
-                </LazySection>
-
-                {/* GDPNow (R24-2) : une estimation de MODÈLE, une autre route,
-                    donc une section à part sous le cycle. */}
-                <LazySection id="pib-temps-reel">
-                  {(visible) => (
-                    <GdpnowSection id="pib-temps-reel" title="PIB en temps réel (GDPNow)" visible={visible} />
-                  )}
-                </LazySection>
-
-                {/* Révisions (R61-2) : une autre route (millésimes ALFRED),
-                    une série à la fois — section à part, après l'estimation
-                    du PIB, pour voir ce que valent les premiers chiffres. */}
-                <LazySection id="revisions">
-                  {(visible) => (
-                    <RevisionsSection
-                      id="revisions"
-                      title="Chiffres publiés et révisions (ALFRED)"
-                      visible={visible}
-                    />
-                  )}
-                </LazySection>
-
-                <LazySection id="stress">
-                  {(visible) => (
-                    <ExtendedGroupSection
-                      id="stress"
-                      group="stress"
-                      title="Stress financier"
-                      hint="Indices de conditions financières et volatilité implicite"
-                      visible={visible}
-                      columns={4}
-                    />
-                  )}
-                </LazySection>
-
-                {/* Les deux axes du régime macro : une route chacun, émise à
-                    l'affichage. L'axe stress est tiré de NFCI, tuilé juste au-dessus. */}
-                <LazySection id="regime-stress">
-                  {(visible) => (
-                    <RegimeStressSection id="regime-stress" title="Régime de stress" visible={visible} />
-                  )}
-                </LazySection>
-
-                <LazySection id="regime-inflation">
-                  {(visible) => (
-                    <RegimeInflationLiquiditySection
-                      id="regime-inflation"
-                      title="Inflation et liquidité — positions historiques"
-                      visible={visible}
-                    />
-                  )}
-                </LazySection>
-
-                <LazySection id="matieres">
-                  {(visible) => (
-                    <ExtendedGroupSection
-                      id="matieres"
-                      group="commodities"
-                      title="Matières premières"
-                      hint="Prix spot officiels — EIA, LME, FMI via FRED"
-                      visible={visible}
-                      columns={3}
-                    />
-                  )}
-                </LazySection>
-
-                {/* Énergie EIA — DEUX sections, une requête chacune, émises à
-                    l'affichage comme toutes les autres. Elles suivent les
-                    matières premières : le groupe `commodities` sert les PRIX
-                    spot, celles-ci servent la donnée PHYSIQUE qui les explique. */}
-                <LazySection id="petrole">
-                  {(visible) => (
-                    <PetroleumSection id="petrole" title="Pétrole — stocks et offre" visible={visible} />
-                  )}
-                </LazySection>
-
-                <LazySection id="gaz">
-                  {(visible) => (
-                    <GasStorageSection id="gaz" title="Gaz naturel — stockage" visible={visible} />
-                  )}
-                </LazySection>
-
-                {/* Détroits (R60-2) : une autre route (FMI PortWatch), des
-                    comptes de navires et non des stocks — section à part,
-                    après l'énergie qu'ils acheminent. */}
-                <LazySection id="detroits">
-                  {(visible) => (
-                    <ChokepointsSection
-                      id="detroits"
-                      title="Détroits et canaux — passages de navires"
-                      visible={visible}
-                    />
-                  )}
-                </LazySection>
-
-                <LazySection id="publications">
-                  {(visible) => (
-                    <CalendarSection id="publications" title="Prochaines publications" visible={visible} />
-                  )}
-                </LazySection>
-
-                <LazySection id="positionnement">
-                  {(visible) => <PositioningSection id="positionnement" title="Positionnement" visible={visible} />}
-                </LazySection>
-
-                {/* Primary dealers (R55-2) : une autre route (NY Fed), des
-                    millions de dollars et non des contrats — section à part. */}
-                <LazySection id="primary-dealers">
-                  {(visible) => (
-                    <PrimaryDealersSection
-                      id="primary-dealers"
-                      title="Primary dealers — positions nettes"
-                      visible={visible}
-                    />
-                  )}
-                </LazySection>
-              </div>
-            )}
+        {bothLoading ? (
+          <div className="mt-6">
+            <Skeleton />
           </div>
-        </main>
+        ) : bothFailed ? (
+          <div className="mt-6">
+            <DataUnavailable reason="Impossible de charger les indicateurs macro" />
+          </div>
+        ) : (
+          <div className="mt-6 space-y-7">
+            <MacroSituationBanner euData={euData} usData={usData} />
+
+            <div id="politique" style={{ scrollMarginTop: '84px' }}>
+              <PolicySection euData={euData} usData={usData} />
+            </div>
+
+            <LazySection id="courbe">
+              {(visible) => <CurveSection id="courbe" title="Courbe des taux" visible={visible} />}
+            </LazySection>
+
+            {/* Courbe zone euro (F10) : une autre route (BCE), un modèle
+                ajusté et non des points cotés — d'où une section à part. */}
+            <LazySection id="courbe-euro">
+              {(visible) => (
+                <EuCurveSection id="courbe-euro" title="Courbe des taux zone euro" visible={visible} />
+              )}
+            </LazySection>
+
+            <LazySection id="taux-reels">
+              {(visible) => (
+                <ExtendedGroupSection
+                  id="taux-reels"
+                  group="real_rates"
+                  title="Taux réels et points morts d’inflation"
+                  hint="TIPS, points morts et anticipation 5 ans dans 5 ans"
+                  visible={visible}
+                  columns={3}
+                />
+              )}
+            </LazySection>
+
+            <div id="inflation" style={{ scrollMarginTop: '84px' }}>
+              <InflationSection euData={euData} usData={usData} />
+            </div>
+
+            <LazySection id="credit">
+              {(visible) => (
+                <ExtendedGroupSection
+                  id="credit"
+                  group="credit"
+                  title="Crédit"
+                  hint="Spreads ajustés de l’option (OAS) et enquête SLOOS"
+                  visible={visible}
+                  columns={4}
+                />
+              )}
+            </LazySection>
+
+            <LazySection id="liquidite">
+              {(visible) => <LiquiditySection id="liquidite" title="Liquidité Fed" visible={visible} />}
+            </LazySection>
+
+            {/* Titres de la Fed (R59-2) : une autre route (NY Fed), le
+                stock de titres derrière le bilan — section à part. */}
+            <LazySection id="titres-fed">
+              {(visible) => (
+                <FedHoldingsSection id="titres-fed" title="Titres détenus par la Fed (SOMA)" visible={visible} />
+              )}
+            </LazySection>
+
+            <div id="activite" style={{ scrollMarginTop: '84px' }}>
+              <ActivitySection euData={euData} usData={usData} />
+            </div>
+
+            <LazySection id="cycle">
+              {(visible) => (
+                <ExtendedGroupSection
+                  id="cycle"
+                  group="cycle"
+                  title="Cycle et récession"
+                  hint="Emploi, production, confiance — aucune prévision"
+                  visible={visible}
+                  columns={4}
+                />
+              )}
+            </LazySection>
+
+            {/* GDPNow (R24-2) : une estimation de MODÈLE, une autre route,
+                donc une section à part sous le cycle. */}
+            <LazySection id="pib-temps-reel">
+              {(visible) => (
+                <GdpnowSection id="pib-temps-reel" title="PIB en temps réel (GDPNow)" visible={visible} />
+              )}
+            </LazySection>
+
+            {/* Révisions (R61-2) : une autre route (millésimes ALFRED),
+                une série à la fois — section à part, après l'estimation
+                du PIB, pour voir ce que valent les premiers chiffres. */}
+            <LazySection id="revisions">
+              {(visible) => (
+                <RevisionsSection
+                  id="revisions"
+                  title="Chiffres publiés et révisions (ALFRED)"
+                  visible={visible}
+                />
+              )}
+            </LazySection>
+
+            <LazySection id="stress">
+              {(visible) => (
+                <ExtendedGroupSection
+                  id="stress"
+                  group="stress"
+                  title="Stress financier"
+                  hint="Indices de conditions financières et volatilité implicite"
+                  visible={visible}
+                  columns={4}
+                />
+              )}
+            </LazySection>
+
+            {/* Les deux axes du régime macro : une route chacun, émise à
+                l'affichage. L'axe stress est tiré de NFCI, tuilé juste au-dessus. */}
+            <LazySection id="regime-stress">
+              {(visible) => (
+                <RegimeStressSection id="regime-stress" title="Régime de stress" visible={visible} />
+              )}
+            </LazySection>
+
+            <LazySection id="regime-inflation">
+              {(visible) => (
+                <RegimeInflationLiquiditySection
+                  id="regime-inflation"
+                  title="Inflation et liquidité — positions historiques"
+                  visible={visible}
+                />
+              )}
+            </LazySection>
+
+            <LazySection id="matieres">
+              {(visible) => (
+                <ExtendedGroupSection
+                  id="matieres"
+                  group="commodities"
+                  title="Matières premières"
+                  hint="Prix spot officiels — EIA, LME, FMI via FRED"
+                  visible={visible}
+                  columns={3}
+                />
+              )}
+            </LazySection>
+
+            {/* Énergie EIA — DEUX sections, une requête chacune, émises à
+                l'affichage comme toutes les autres. Elles suivent les
+                matières premières : le groupe `commodities` sert les PRIX
+                spot, celles-ci servent la donnée PHYSIQUE qui les explique. */}
+            <LazySection id="petrole">
+              {(visible) => (
+                <PetroleumSection id="petrole" title="Pétrole — stocks et offre" visible={visible} />
+              )}
+            </LazySection>
+
+            <LazySection id="gaz">
+              {(visible) => (
+                <GasStorageSection id="gaz" title="Gaz naturel — stockage" visible={visible} />
+              )}
+            </LazySection>
+
+            {/* Détroits (R60-2) : une autre route (FMI PortWatch), des
+                comptes de navires et non des stocks — section à part,
+                après l'énergie qu'ils acheminent. */}
+            <LazySection id="detroits">
+              {(visible) => (
+                <ChokepointsSection
+                  id="detroits"
+                  title="Détroits et canaux — passages de navires"
+                  visible={visible}
+                />
+              )}
+            </LazySection>
+
+            <LazySection id="publications">
+              {(visible) => (
+                <CalendarSection id="publications" title="Prochaines publications" visible={visible} />
+              )}
+            </LazySection>
+
+            <LazySection id="positionnement">
+              {(visible) => <PositioningSection id="positionnement" title="Positionnement" visible={visible} />}
+            </LazySection>
+
+            {/* Primary dealers (R55-2) : une autre route (NY Fed), des
+                millions de dollars et non des contrats — section à part. */}
+            <LazySection id="primary-dealers">
+              {(visible) => (
+                <PrimaryDealersSection
+                  id="primary-dealers"
+                  title="Primary dealers — positions nettes"
+                  visible={visible}
+                />
+              )}
+            </LazySection>
+          </div>
+        )}
       </div>
     </div>
   );

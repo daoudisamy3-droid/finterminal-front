@@ -1,7 +1,5 @@
 import { ExternalLink, Newspaper } from 'lucide-react';
 
-import Sidebar from '../components/layout/Sidebar';
-import TopBar from '../components/layout/TopBar';
 import { LoadingSkeleton } from '../components/ui';
 import FomcSection from '../components/news/FomcSection';
 import {
@@ -63,46 +61,40 @@ export default function NewsPage() {
   const feed = isError ? null : readMarketNews(data);
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex">
-      <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar />
-        <main className="flex-1 overflow-y-auto px-4 py-6 sm:p-6">
-          <div className="max-w-4xl mx-auto">
-            <header className="mb-4">
-              <h1 className="text-[24px] font-semibold tracking-tight">
-                {MARKET_NEWS_TITLE}
-              </h1>
-              <p className="text-sm text-text-secondary mt-1">
-                {MARKET_NEWS_SOURCE_LINE}
-              </p>
-            </header>
+    <div className="px-4 py-6 sm:p-6">
+      <div className="max-w-4xl mx-auto">
+        <header className="mb-4">
+          <h1 className="text-[24px] font-semibold tracking-tight">
+            {MARKET_NEWS_TITLE}
+          </h1>
+          <p className="text-sm text-text-secondary mt-1">
+            {MARKET_NEWS_SOURCE_LINE}
+          </p>
+        </header>
 
-            {/* Les réunions de la Fed d'abord : une liste courte et datée,
-                indépendante du fil (sa panne ne retire pas les articles). */}
-            <FomcSection />
+        {/* Les réunions de la Fed d'abord : une liste courte et datée,
+            indépendante du fil (sa panne ne retire pas les articles). */}
+        <FomcSection />
 
-            {isLoading && <FeedSkeleton />}
+        {isLoading && <FeedSkeleton />}
 
-            {!isLoading && isError && <Refusal {...MARKET_NEWS_NETWORK} />}
+        {!isLoading && isError && <Refusal {...MARKET_NEWS_NETWORK} />}
 
-            {!isLoading && !isError && feed.status === FEED_MALFORMED && (
-              <Refusal {...MARKET_NEWS_MALFORMED} />
-            )}
+        {!isLoading && !isError && feed.status === FEED_MALFORMED && (
+          <Refusal {...MARKET_NEWS_MALFORMED} />
+        )}
 
-            {!isLoading && !isError && feed.status === FEED_REFUSED && (
-              <Refusal
-                {...(MARKET_NEWS_UNAVAILABLE[feed.reason] ||
-                  MARKET_NEWS_UNAVAILABLE.unknown_reason)}
-                code={feed.servedReason}
-              />
-            )}
+        {!isLoading && !isError && feed.status === FEED_REFUSED && (
+          <Refusal
+            {...(MARKET_NEWS_UNAVAILABLE[feed.reason] ||
+              MARKET_NEWS_UNAVAILABLE.unknown_reason)}
+            code={feed.servedReason}
+          />
+        )}
 
-            {!isLoading && !isError && feed.status === FEED_OK && (
-              <Feed feed={feed} />
-            )}
-          </div>
-        </main>
+        {!isLoading && !isError && feed.status === FEED_OK && (
+          <Feed feed={feed} />
+        )}
       </div>
     </div>
   );
