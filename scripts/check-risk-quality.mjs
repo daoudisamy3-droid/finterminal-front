@@ -54,6 +54,7 @@ import {
 import { horizonWarningText, portfolioPerformanceView } from '../src/utils/portfolioPerformance.js';
 import * as qualityLabels from '../src/components/quality/labels.js';
 import * as riskLabels from '../src/components/risk/labels.js';
+import { NAV } from '../src/navigation/manifest.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const load = (name) => JSON.parse(readFileSync(join(HERE, 'fixtures', `${name}_2026_09_17.json`), 'utf-8'));
@@ -91,25 +92,48 @@ const API_SOURCE = readFileSync(join(HERE, '..', 'src', 'lib', 'api.js'), 'utf-8
 check('TICKER_FAMILIES.RISK_METRICS', API_SOURCE.includes("RISK_METRICS: 'risk-metrics'"), true);
 check('TICKER_FAMILIES.QUALITY', API_SOURCE.includes("QUALITY: 'quality'"), true);
 check('fetchPortfolioPerformance', API_SOURCE.includes("'/api/v1/portfolio/performance'"), true);
-const TABS_SOURCE = readFileSync(join(HERE, '..', 'src', 'components', 'ticker', 'TickerTabs.jsx'), 'utf-8');
-const slugs = [...TABS_SOURCE.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-// F1-c : onze onglets, Halal monté par la Synthèse (manifeste), plus d'onglet à lui.
-check('onze onglets, Risque après Prix, Qualité après Fondamentaux', slugs, [
-  'overview',
-  'prices',
-  'risk',
-  'fundamentals',
-  'quality',
-  'valuation',
-  'smart-money',
-  'governance',
+// F1-e : la barre `TickerTabs` est supprimée ; l'ordre de la fiche se lit dans
+// le manifeste, seule description de l'arborescence. Migré, pas retiré : la
+// garde « Risque et Qualité ont leur place » porte sur ses sous-onglets et vues.
+const ACTIONS = NAV.find((t) => t.key === 'actions');
+check('huit sous-onglets de fiche, Risque juste après Valorisation', ACTIONS.tickerSubs.map((s) => s.key), [
+  'synthese',
+  'cours',
+  'financiers',
+  'valorisation',
+  'risque',
+  'analystes',
+  'detention',
+  'evenements',
+]);
+const FINANCIERS = ACTIONS.tickerSubs.find((s) => s.key === 'financiers');
+check('Qualité est la vue qui suit les états, dans Financiers', FINANCIERS.views.map((v) => v.key), [
+  'etats',
+  'historique-long',
+  'qualite',
+]);
+// Les douze écrans de fiche d'avant ont chacun une place : aucun n'est perdu.
+const tickerScreens = new Set(
+  ACTIONS.tickerSubs.flatMap((s) => [...(s.screens ?? []).map((x) => x.path), ...(s.views ?? []).map((v) => v.screen)])
+);
+const slugs = [...tickerScreens].map((p) => p.replace('/ticker/:symbol/', '')).sort();
+check('les douze écrans de fiche sont montés par une place', slugs, [
   'analysts',
   'calendar',
+  'fundamentals',
+  'governance',
+  'halal',
   'news',
+  'overview',
+  'prices',
+  'quality',
+  'risk',
+  'smart-money',
+  'valuation',
 ]);
-// Chaque onglet est un écran du registre de main.jsx (les adresses viennent du manifeste).
+// Chaque écran est au registre de main.jsx (les adresses viennent du manifeste).
 const MAIN_SOURCE = readFileSync(join(HERE, '..', 'src', 'main.jsx'), 'utf-8');
-for (const slug of [...slugs, 'halal']) {
+for (const slug of slugs) {
   check(`écran ${slug}`, MAIN_SOURCE.includes(`'/ticker/:symbol/${slug}':`), true);
 }
 const PRICES_SOURCE = readFileSync(join(HERE, '..', 'src', 'pages', 'ticker-tabs', 'PricesTab.jsx'), 'utf-8');

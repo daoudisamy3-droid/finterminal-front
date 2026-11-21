@@ -61,10 +61,10 @@ export default function FilingAlertsBanner({ symbol }) {
           </span>
         </div>
         <Link
-          to={`/ticker/${symbol}/news`}
+          to={`/actions/${symbol}/evenements/alertes`}
           className="text-xxs text-text-tertiary hover:text-text-primary"
         >
-          détail dans News &amp; Filings →
+          détail dans Événements › Alertes →
         </Link>
       </div>
 
