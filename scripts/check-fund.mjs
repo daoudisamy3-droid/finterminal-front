@@ -256,7 +256,8 @@ section('Ce que l’écran s’interdit');
   // F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
   check('route déclarée', /'\/fonds': FundPage,/.test(read('src/main.jsx')), true);
   check('route dans le test navigateur', /'\/fonds'/.test(read('scripts/smoke-pages.mjs')), true);
-  check('entrée de navigation', /to: '\/fonds'/.test(read('src/components/layout/Sidebar.jsx')), true);
+  // F1-d : la barre latérale est partie ; l'onglet vient du manifeste, que la coquille lit.
+  check('entrée de navigation', /key: 'fonds',\s*num: 7,/.test(read('src/navigation/manifest.js')) && read('src/components/shell/MainTabs.jsx').includes('NAV.map'), true);
   check('trois états de ligne traduits', Object.keys(FUND_LINE_STATUS), ['PENDING_ENTRY', 'OPEN', 'CLOSED']);
   check('deux actes du journal traduits', Object.keys(FUND_PROPOSAL_ACTIONS), ['BUY', 'EXIT']);
   check('aucun mot de marché dans les actes', /achat|vente|ordre/i.test(Object.values(FUND_PROPOSAL_ACTIONS).join(' ')), false);

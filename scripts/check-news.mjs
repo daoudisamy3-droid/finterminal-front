@@ -684,13 +684,15 @@ console.log('\nLa page est atteignable');
 const MAIN = code('main.jsx');
 // F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
 check('la route /news existe', /'\/news': NewsPage,/.test(MAIN), true);
-check('et rend NewsPage', /useRoutes\(routes\)/.test(MAIN) && /const routes = buildRoutes\(SCREENS\);/.test(MAIN), true);
+check('et rend NewsPage', /useRoutes\(routes\)/.test(MAIN) && /const routes = buildRoutes\(SCREENS, AppShell\);/.test(MAIN), true);
 // F16 : les écrans se chargent à la demande ; l'import statique a laissé la place à `lazy`.
 check('NewsPage est importée (à la demande)', /const NewsPage = lazy\(\(\) => import\('\.\/pages\/NewsPage'\)\)/.test(MAIN), true);
 
-const SIDEBAR = code('components/layout/Sidebar.jsx');
-check('la navigation porte une entrée', /to: '\/news'/.test(SIDEBAR), true);
-check('elle est activée', /label: 'Actualités', to: '\/news', enabled: true/.test(SIDEBAR), true);
+// F1-d : la barre latérale est partie ; l'onglet vient du manifeste, que la
+// coquille lit (MainTabs), et il monte NewsPage.
+const MANIFEST = code('navigation/manifest.js');
+check('la navigation porte une entrée', /key: 'actualites',\s*num: 6,/.test(MANIFEST), true);
+check('elle monte NewsPage', /screens: \[\{ path: '\/news'/.test(MANIFEST) && /NAV\.map/.test(code('components/shell/MainTabs.jsx')), true);
 
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {

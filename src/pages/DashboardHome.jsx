@@ -1,7 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import Sidebar from '../components/layout/Sidebar';
-import TopBar from '../components/layout/TopBar';
 import {
   SectionHeader,
   TrendBadge,
@@ -24,19 +22,13 @@ export default function DashboardHome() {
   const { data, isLoading, isError } = usePortfolioSummary();
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary flex">
-      <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopBar />
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto space-y-8">
-            {isLoading ? (
-              <DashboardSkeleton />
-            ) : (
-              <DashboardContent data={isError ? null : data} />
-            )}
-          </div>
-        </main>
+    <div className="p-6">
+      <div className="max-w-7xl mx-auto space-y-8">
+        {isLoading ? (
+          <DashboardSkeleton />
+        ) : (
+          <DashboardContent data={isError ? null : data} />
+        )}
       </div>
     </div>
   );

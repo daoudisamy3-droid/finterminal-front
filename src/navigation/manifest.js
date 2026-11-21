@@ -41,8 +41,9 @@ export const NAV = [
     path: '/actions',
     ticker: true,
     // Accueil Recherche. F1-c : il monte l'accueil d'aujourd'hui (`/`) tel quel,
-    // comme le labo (`ActionsHome`) ; ses cartes de positions rejoindront
-    // 3 PORTEFEUILLE › Synthèse quand la coquille (F1-d) portera la recherche.
+    // comme le labo (`ActionsHome`). Depuis F1-d la recherche est dans la ligne
+    // de commande de la coquille ; ses cartes de positions rejoindront
+    // 3 PORTEFEUILLE › Synthèse avec F1-f.
     subs: [
       { key: 'recherche', label: 'Recherche', screens: [{ path: '/' }], backRoutes: [get(`${P}/summary`)] },
     ],
@@ -537,13 +538,19 @@ export const NAV = [
   },
 ];
 
-// La coquille, lue sur TOUS les écrans : aujourd'hui la recherche de la barre
-// du haut. Le voyant de santé et le rail (positions, watchlist) s'y ajoutent
-// avec la coquille terminal (F1-d).
+// La coquille terminal (F1-d), lue sur TOUS les écrans : la recherche de la
+// ligne de commande, le voyant de santé de la barre d'état, et le rail
+// (positions, liste de suivi). `check:route-coverage` exige que chaque page
+// les atteigne : la mesure ajoute la coquille à chaque écran qu'elle englobe.
 export const SHELL = {
   key: 'coquille',
   label: 'Coquille',
-  backRoutes: [get('/api/v1/search')],
+  backRoutes: [
+    get('/api/v1/search'),
+    get('/api/v1/health'),
+    get(`${P}/summary`),
+    get(`${P}/watchlist`),
+  ],
 };
 
 // L'en-tête de la fiche, lu sur chacun de ses sous-onglets (`TickerPage`).

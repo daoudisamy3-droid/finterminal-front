@@ -118,11 +118,17 @@ export function LegacyOrNotFound() {
   return <NotFound />;
 }
 
-/** Table de routes de l'application, pour `useRoutes`. */
-export function buildRoutes(screens) {
-  return [
+/**
+ * Table de routes de l'application, pour `useRoutes`. `Shell` (F1-d) est la
+ * coquille terminal : une route de mise en page sans chemin qui englobe TOUTES
+ * les adresses, « Page introuvable » comprise, et rend chacune dans son
+ * `<Outlet/>`. Sans `Shell` (les tests de la table), les routes sont à plat.
+ */
+export function buildRoutes(screens, Shell = null) {
+  const routes = [
     { path: '/', element: <LegacyOrNotFound /> },
     ...NAV.map((tab) => tabRoute(screens, tab)),
     { path: '*', element: <LegacyOrNotFound /> },
   ];
+  return Shell ? [{ element: <Shell />, children: routes }] : routes;
 }

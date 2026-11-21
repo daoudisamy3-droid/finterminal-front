@@ -5,6 +5,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
 import RouteFallback from './components/layout/RouteFallback';
 import RouteErrorBoundary from './components/layout/RouteErrorBoundary';
+import AppShell from './components/shell/AppShell';
 import { buildRoutes } from './navigation/routes';
 import './index.css';
 
@@ -66,7 +67,9 @@ const SCREENS = {
   '/ticker/:symbol/news': NewsTab,
 };
 
-const routes = buildRoutes(SCREENS);
+// F1-d : la coquille terminal englobe chaque adresse. Importée sans `lazy` :
+// elle est sur tous les écrans, la charger à part ferait clignoter la page.
+const routes = buildRoutes(SCREENS, AppShell);
 
 function AppRoutes() {
   return useRoutes(routes);

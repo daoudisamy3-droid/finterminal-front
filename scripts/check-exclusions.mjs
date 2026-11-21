@@ -235,7 +235,8 @@ section('Ce que l’écran s’interdit');
     (read('src/pages/ExclusionsPage.jsx').match(/rel="noopener noreferrer"/g) || []).length);
   // F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
   check('page routée', read('src/main.jsx').includes("'/exclusions': ExclusionsPage,"), true);
-  check('page dans la barre latérale', read('src/components/layout/Sidebar.jsx').includes("to: '/exclusions'"), true);
+  // F1-d : la barre latérale est partie ; l'onglet vient du manifeste, que la coquille lit.
+  check('page dans les onglets de la coquille', /key: 'exclusions',\s*num: 8,/.test(read('src/navigation/manifest.js')) && read('src/components/shell/MainTabs.jsx').includes('NAV.map'), true);
   check('page dans le smoke', read('scripts/smoke-pages.mjs').includes("'/exclusions'"), true);
 }
 

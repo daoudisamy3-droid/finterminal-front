@@ -30,9 +30,8 @@ function Where() {
 function App() {
   return <>{useRoutes(routes)}<Where /></>;
 }
-// « Page introuvable » garde la coquille d'aujourd'hui (barre du haut et sa
-// recherche), d'où le client de requêtes.
-// Elle se charge à la demande : un `Suspense`, comme dans main.jsx.
+// Table à plat, sans la coquille (F1-d : elle se teste dans shell.test.jsx).
+// « Page introuvable » se charge à la demande : un `Suspense`, comme dans main.jsx.
 const at = (path) => render(
   <QueryClientProvider client={new QueryClient()}>
     <MemoryRouter initialEntries={[path]}>

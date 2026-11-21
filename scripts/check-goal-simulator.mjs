@@ -191,7 +191,8 @@ check('aucune couleur littérale', /#[0-9a-fA-F]{3,6}\b|rgb\(|hsl\(/.test(code),
 console.log('\nLa page est branchée');
 // F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
 check('route /outils', read('src/main.jsx').includes("'/outils': ToolsPage,"), true);
-check('page dans la barre latérale', read('src/components/layout/Sidebar.jsx').includes("to: '/outils'"), true);
+// F1-d : la barre latérale est partie ; l'onglet vient du manifeste, que la coquille lit.
+check('page dans les onglets de la coquille', /key: 'outils',\s*num: 9,/.test(read('src/navigation/manifest.js')) && read('src/components/shell/MainTabs.jsx').includes('NAV.map'), true);
 check('page dans le smoke', read('scripts/smoke-pages.mjs').includes("'/outils'"), true);
 check('pas de grille à douze colonnes', /grid-cols-12/.test(code), false);
 
