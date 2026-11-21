@@ -11,9 +11,10 @@
 //   - une vue monte SON écran (`view.screen`) et lui passe sa clé (`view`,
 //     F1-e), l'écran n'en rendant que le panneau ; un sous-onglet sans vue monte
 //     tous les siens, l'un sous l'autre (Synthèse = Vue d'ensemble puis Halal) ;
-//   - un écran à sous-onglets locaux reçoit le sien (`panel`) : `/marches/secteurs`
-//     ouvre Marchés sur Secteurs. Cliquer un sous-onglet local ne change pas
-//     encore l'adresse : c'est F1-f ;
+//   - un écran à sous-onglets reçoit le sien (`panel`) : `/marches/secteurs`
+//     ouvre Marchés sur Secteurs. Depuis F1-f, Marchés et Screener n'ont plus
+//     de barre à eux : la coquille porte la seule, et un clic change l'adresse.
+//     D'un sous-onglet à l'autre, un écran identique n'est PAS remonté ;
 //   - un onglet nu mène à son premier sous-onglet, un sous-onglet nu à sa
 //     première vue, une fiche nue à sa Synthèse ;
 //   - toute autre adresse passe par `legacyToNew` (les 23 adresses
@@ -46,9 +47,12 @@ function placeElement(screens, sub, view, address) {
   const missing = paths.filter((p) => !screens[p]);
   if (missing.length) throw new Error(`${address} : écran absent du registre : ${missing.join(', ')}`);
   return (
-    // La clé change avec l'adresse : passer de Secteurs à Indices remonte la
-    // page sur le bon sous-onglet local au lieu de garder l'ancien.
-    <Fragment key={address}>
+    // La clé est la liste des écrans montés, PAS l'adresse (F1-f) : passer de
+    // /screener/us à /screener/monde garde la même instance de la page, qui
+    // lit sa vue dans `panel` à chaque rendu — les filtres saisis survivent.
+    // Avant, la clé était l'adresse et remontait la page à chaque sous-onglet,
+    // parce que les pages copiaient `panel` dans un `useState`.
+    <Fragment key={paths.join('+')}>
       {paths.map((p) => {
         const Screen = screens[p];
         const panel = sub.screens.find((s) => s.path === p && s.panel)?.panel;

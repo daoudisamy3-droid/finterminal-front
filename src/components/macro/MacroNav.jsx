@@ -8,7 +8,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 /**
  * Navigation interne de la page Macro — DES ANCRES, PAS DES SOUS-ONGLETS.
  *
- * `SubTabNav` de la page Marchés a été pris comme modèle de STYLE (même barre,
+ * `SubTabNav` de la page Marchés (retirée en F1-f) a été pris comme modèle de STYLE (même barre,
  * même soulignement ambre, mêmes tokens) mais pas de MÉCANIQUE, et c'est un
  * arbitrage, pas un oubli :
  *

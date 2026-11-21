@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import SubTabNav from '../components/markets/SubTabNav';
 import IndicesTab from '../components/markets/indices/IndicesTab';
 import ForexTab from '../components/markets/forex/ForexTab';
 import CommoditiesTab from '../components/markets/commodities/CommoditiesTab';
@@ -16,9 +14,58 @@ import { SEMANTIC_COLORS } from '../components/markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-// `panel` : le sous-onglet local qu'ouvre l'adresse (`/marches/secteurs`, F1-c).
+function SectorsPanel() {
+  // Le panneau sectoriel et les distributions de cadres SEC partagent un
+  // sous-onglet, et les DEUX requêtes ne partent pas ensemble : la seconde est
+  // derrière un `LazySection`, parce qu'elle peut coûter douze cadres SEC à
+  // froid là où la première coûte un appel caché 24 h. Un sous-onglet qui
+  // demanderait les deux au montage rendrait le premier inutilisable pendant
+  // huit secondes. La carte des performances (F14) est en tête : une requête de
+  // plus à l'ouverture, cachée 15 min.
+  return (
+    <div className="space-y-6">
+      <SectorPerformanceMap />
+      <SectorsPane />
+      <SectorFundamentalsPane />
+    </div>
+  );
+}
+
+function IpoPanel() {
+  // Deux blocs, deux requêtes, deux sources : une panne de Finnhub ne retire
+  // pas les splits de Yahoo, et inversement.
+  return (
+    <>
+      <IpoTab />
+      <SplitsCalendarBlock />
+    </>
+  );
+}
+
+// Les neuf panneaux de la page, dans l'ordre du manifeste (4 MARCHÉS). Depuis
+// F1-f, la page n'a plus de barre à elle : c'est l'ADRESSE qui choisit le
+// panneau (`/marches/secteurs` → `panel: 'sectors'`, manifest.js), et la
+// coquille porte la seule barre de sous-onglets. Avant, un `useState` local
+// changeait le panneau sans changer l'adresse : un lien copié ou un
+// rechargement rouvrait le mauvais. `check:route-coverage` lit les clés
+// ci-dessous pour vérifier que chaque `panel` du manifeste existe ici.
+const PANELS = [
+  { key: 'indices', Panel: IndicesTab },
+  { key: 'sectors', Panel: SectorsPanel },
+  { key: 'valuation', Panel: MarketValuationPane },
+  { key: 'forex', Panel: ForexTab },
+  { key: 'commodities', Panel: CommoditiesTab },
+  { key: 'ipo', Panel: IpoPanel },
+  { key: 'volatility', Panel: VolatilityTab },
+  { key: 'movers', Panel: MoversTab },
+  { key: 'sessions', Panel: SessionsTab },
+];
+
+// `panel` : le sous-onglet qu'ouvre l'adresse. La page n'en garde aucune copie :
+// la route ne la remonte pas d'un sous-onglet à l'autre (`routes.jsx`), elle
+// lit donc le panneau à chaque rendu.
 export default function MarketsPage({ panel = 'indices' }) {
-  const [active, setActive] = useState(panel);
+  const { Panel } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
 
   return (
     <div className="p-6">
@@ -37,43 +84,7 @@ export default function MarketsPage({ panel = 'indices' }) {
           </p>
         </header>
 
-        <div style={{ marginBottom: '20px' }}>
-          <SubTabNav active={active} onChange={setActive} />
-        </div>
-
-        <div>
-          {active === 'indices' && <IndicesTab />}
-          {/* Le panneau sectoriel et les distributions de cadres SEC
-              partagent un onglet, et les DEUX requêtes ne partent pas
-              ensemble : la seconde est derrière un `LazySection`, parce
-              qu'elle peut coûter douze cadres SEC à froid là où la
-              première coûte un appel caché 24 h. Un onglet qui
-              demanderait les deux au montage rendrait le premier
-              inutilisable pendant huit secondes. */}
-          {active === 'sectors' && (
-            <div className="space-y-6">
-              {/* Carte des performances (F14) en tête : une requête de
-                  plus à l'ouverture de l'onglet, cachée 15 min. */}
-              <SectorPerformanceMap />
-              <SectorsPane />
-              <SectorFundamentalsPane />
-            </div>
-          )}
-          {active === 'valuation' && <MarketValuationPane />}
-          {active === 'forex' && <ForexTab />}
-          {active === 'commodities' && <CommoditiesTab />}
-          {/* Deux blocs, deux requêtes, deux sources : une panne de Finnhub
-              ne retire pas les splits de Yahoo, et inversement. */}
-          {active === 'ipo' && (
-            <>
-              <IpoTab />
-              <SplitsCalendarBlock />
-            </>
-          )}
-          {active === 'volatility' && <VolatilityTab />}
-          {active === 'movers' && <MoversTab />}
-          {active === 'sessions' && <SessionsTab />}
-        </div>
+        <Panel />
       </div>
     </div>
   );
