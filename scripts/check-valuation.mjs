@@ -70,6 +70,7 @@ import {
 import { depthLine, filingAlertsView, truncations } from '../src/utils/filingAlerts.js';
 import * as labels from '../src/components/valuation/labels.js';
 import * as alertLabels from '../src/components/filings/alertLabels.js';
+import { NAV } from '../src/navigation/manifest.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const load = (name) => JSON.parse(readFileSync(join(HERE, 'fixtures', `${name}_2026_09_18.json`), 'utf-8'));
@@ -136,33 +137,38 @@ const HOOK_SOURCES = [
 check('aucun hook n’appelle /cost-of-capital', HOOK_SOURCES.includes('COST_OF_CAPITAL'), false);
 check('le DCF lit bien la famille dcf', HOOK_SOURCES.includes('TICKER_FAMILIES.DCF'), true);
 
-const TABS_SOURCE = readFileSync(join(HERE, '..', 'src', 'components', 'ticker', 'TickerTabs.jsx'), 'utf-8');
-const slugs = [...TABS_SOURCE.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-// F1-c : onze, Halal ayant rejoint la Synthèse ; aucun onglet ajouté par ce chantier.
-check('onze onglets : aucun onglet ajouté par ce chantier', slugs, [
-  'overview',
-  'prices',
-  'risk',
-  'fundamentals',
-  'quality',
-  'valuation',
-  'smart-money',
-  'governance',
-  'analysts',
-  'calendar',
-  'news',
+// F1-e : `TickerTabs` est supprimée, la garde se lit dans le manifeste (migrée,
+// pas retirée) : aucun sous-onglet de fiche ajouté par ce chantier.
+const ACTIONS = NAV.find((t) => t.key === 'actions');
+check('huit sous-onglets de fiche : aucun ajouté par ce chantier', ACTIONS.tickerSubs.map((s) => s.key), [
+  'synthese',
+  'cours',
+  'financiers',
+  'valorisation',
+  'risque',
+  'analystes',
+  'detention',
+  'evenements',
 ]);
 
-// Le bandeau d'alertes est en Vue d'ensemble, le détail dans News & Filings.
+// Le bandeau d'alertes est en Vue d'ensemble, le détail dans Événements.
 const OVERVIEW_SOURCE = readFileSync(join(HERE, '..', 'src', 'pages', 'ticker-tabs', 'OverviewTab.jsx'), 'utf-8');
 const NEWS_SOURCE = readFileSync(join(HERE, '..', 'src', 'pages', 'ticker-tabs', 'NewsTab.jsx'), 'utf-8');
+const BANNER_SOURCE = readFileSync(join(HERE, '..', 'src', 'components', 'overview', 'FilingAlertsBanner.jsx'), 'utf-8');
 check('bandeau d’alertes en Vue d’ensemble', OVERVIEW_SOURCE.includes('<FilingAlertsBanner'), true);
-check('détail des alertes dans News & Filings', NEWS_SOURCE.includes('<FilingAlertsPane'), true);
-check('trois vues sous News & Filings', [...NEWS_SOURCE.matchAll(/id: '([a-z]+)'/g)].map((m) => m[1]), [
-  'news',
-  'alerts',
-  'filings',
+check('détail des alertes dans l’écran des actualités de la fiche', NEWS_SOURCE.includes('<FilingAlertsPane'), true);
+const EVENEMENTS = ACTIONS.tickerSubs.find((s) => s.key === 'evenements');
+check('quatre vues sous Événements (calendrier, puis les trois de l’écran)', EVENEMENTS.views.map((v) => v.key), [
+  'calendrier',
+  'actualites',
+  'alertes',
+  'depots-sec',
 ]);
+check('l’écran choisit son panneau par la clé de vue de l’adresse',
+  NEWS_SOURCE.includes("view === 'alertes'") && NEWS_SOURCE.includes("view === 'depots-sec'"), true);
+check('aucun état local de vue ne double la barre de la coquille', NEWS_SOURCE.includes('useState'), false);
+check('le lien du bandeau mène à la vue Alertes, sans détour par une ancienne adresse',
+  BANNER_SOURCE.includes('/evenements/alertes`'), true);
 
 // Les blocs lourds ne partent qu'au défilement : leur hook reçoit `visible`.
 const TAB_SOURCE = readFileSync(join(HERE, '..', 'src', 'pages', 'ticker-tabs', 'ValuationTab.jsx'), 'utf-8');

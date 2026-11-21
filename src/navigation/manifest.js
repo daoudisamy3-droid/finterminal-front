@@ -81,8 +81,9 @@ export const NAV = [
       {
         key: 'financiers',
         label: 'Financiers',
-        // `etats` et `historique-long` montent tous deux l'onglet Fondamentaux,
-        // ancré en haut ou sur sa section longue.
+        // `etats` et `historique-long` montent tous deux l'écran Fondamentaux,
+        // qui n'en rend que la part de la vue (F1-e) : états annuels et
+        // agrégat glissant, ou la section longue seule.
         views: [
           { key: 'etats', label: 'États', screen: tick('fundamentals').path },
           { key: 'historique-long', label: 'Historique long', screen: tick('fundamentals').path },

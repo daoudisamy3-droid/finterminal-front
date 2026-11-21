@@ -14,8 +14,8 @@ const KEYS = [
   ...['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valuation', 'smart-money', 'governance',
     'halal', 'analysts', 'calendar', 'news'].map((t) => `${TICKER_LAYOUT}/${t}`),
 ];
-const fake = (name) => function Fake({ panel }) {
-  return <p data-testid="ecran">{panel ? `${name}#${panel}` : name}</p>;
+const fake = (name) => function Fake({ panel, view }) {
+  return <p data-testid="ecran" data-vue={view ?? ''}>{panel ? `${name}#${panel}` : name}</p>;
 };
 const SCREENS = Object.fromEntries(KEYS.map((k) => [k, fake(k)]));
 SCREENS[TICKER_LAYOUT] = function Layout() {
@@ -74,6 +74,21 @@ describe('table déduite du manifeste', () => {
     });
     expect(shown()).toEqual(expected);
     expect(address()).toBe(path);
+    // F1-e : une vue passe SA clé à son écran, qui ne monte que ce panneau ;
+    // un sous-onglet sans vue n'en passe aucune.
+    const vues = screen.queryAllByTestId('ecran').map((e) => e.dataset.vue);
+    expect(vues).toEqual(expected.map(() => view?.key ?? ''));
+  });
+
+  it('les cinq vues Smart Money de Détention donnent cinq clés distinctes au même écran', () => {
+    const detention = NAV[0].tickerSubs.find((s) => s.key === 'detention');
+    const keys = detention.views.filter((v) => v.screen === `${TICKER_LAYOUT}/smart-money`).map((v) => v.key);
+    expect(keys).toEqual(['inities', 'institutions', 'vente-a-decouvert', 'hors-bourse', 'blocs']);
+    for (const k of keys) {
+      at(`/actions/RIO/detention/${k}`);
+      expect(screen.getByTestId('ecran').dataset.vue).toBe(k);
+      document.body.innerHTML = '';
+    }
   });
 
   it('la Synthèse d’une fiche monte la Vue d’ensemble puis Halal', () => {

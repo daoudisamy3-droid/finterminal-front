@@ -8,7 +8,8 @@
 // des écrans factices.
 //
 // Ce que la règle décide :
-//   - une vue monte SON écran (`view.screen`) ; un sous-onglet sans vue monte
+//   - une vue monte SON écran (`view.screen`) et lui passe sa clé (`view`,
+//     F1-e), l'écran n'en rendant que le panneau ; un sous-onglet sans vue monte
 //     tous les siens, l'un sous l'autre (Synthèse = Vue d'ensemble puis Halal) ;
 //   - un écran à sous-onglets locaux reçoit le sien (`panel`) : `/marches/secteurs`
 //     ouvre Marchés sur Secteurs. Cliquer un sous-onglet local ne change pas
@@ -51,7 +52,10 @@ function placeElement(screens, sub, view, address) {
       {paths.map((p) => {
         const Screen = screens[p];
         const panel = sub.screens.find((s) => s.path === p && s.panel)?.panel;
-        return panel ? <Screen key={p} panel={panel} /> : <Screen key={p} />;
+        // F1-e : une vue passe sa clé, l'écran n'en monte que le panneau (et ses
+        // seules requêtes) — Détention › Initiés n'appelle plus que /insiders.
+        const extra = { ...(panel ? { panel } : {}), ...(view ? { view: view.key } : {}) };
+        return <Screen key={p} {...extra} />;
       })}
     </Fragment>
   );
