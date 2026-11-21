@@ -4,7 +4,7 @@
 // écrans factices.
 import { Suspense } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Outlet, useLocation, useRoutes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -17,9 +17,13 @@ vi.mock('../src/lib/api', async (importOriginal) => ({
 }));
 
 import * as api from '../src/lib/api';
+import SEARCH_RIO_TINTO from '../scripts/fixtures/search_rio_tinto_2026_09_18.json';
 import AppShell, { shortcutFor } from '../src/components/shell/AppShell';
 import { commandTarget, promptFor } from '../src/components/shell/CommandLine';
-import { findCommand, normalizeCommand } from '../src/components/shell/navCommands';
+import { findCommand, matchEntries, navEntries, normalizeCommand } from '../src/components/shell/navCommands';
+import {
+  RAIL_MAX_PX, RAIL_MIN_PX, RAIL_STORAGE_KEY, clampRailWidth, defaultRailWidth, railKeyAction, readRailPrefs, writeRailPrefs,
+} from '../src/components/shell/railWidth';
 import { shellLocation } from '../src/components/shell/useShellLocation';
 import { healthFailureReason, healthLight } from '../src/hooks/useHealth';
 import { buildRoutes, TICKER_LAYOUT } from '../src/navigation/routes.jsx';
@@ -51,7 +55,18 @@ const address = () => screen.getByTestId('adresse').textContent;
 // Corps servis en production, relus au MCP le 2026-11-21 (champs lus par la coquille).
 const HEALTH_OK = { status: 'ok', db: { postgres_connected: true }, cache: { redis_connected: true }, timestamp: '2026-11-21T14:00:31.338399+00:00' };
 
+// cmdk mesure sa liste et fait défiler l'élément surligné : jsdom n'a ni l'un ni l'autre.
+globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+Element.prototype.scrollIntoView ??= function scrollIntoView() {};
+
+// Fenêtre large (le rail n'est monté qu'au-dessus de 900 px) ; jsdom n'a pas de matchMedia.
+const wideWindow = () => {
+  window.matchMedia = vi.fn(() => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+};
+
 beforeEach(() => {
+  delete window.matchMedia;
+  window.localStorage.clear();
   vi.mocked(api.fetchHealth).mockReset().mockResolvedValue(HEALTH_OK);
   vi.mocked(api.fetchPortfolioSummary).mockReset().mockResolvedValue({ open_positions: [] });
   vi.mocked(api.fetchWatchlist).mockReset().mockResolvedValue({ items: [], total: 0, count: 0 });
@@ -126,6 +141,129 @@ describe('la coquille montée', () => {
   });
 });
 
+describe('la palette Ctrl+K (F1-d2)', () => {
+  it('Ctrl+K l’ouvre depuis un champ, une commande filtrée mène à sa place, et la palette se referme', async () => {
+    at('/actions');
+    const input = screen.getByRole('combobox', { name: 'Ligne de commande' });
+    fireEvent.keyDown(input, { key: 'k', code: 'KeyK', ctrlKey: true });
+    const dialog = await screen.findByRole('dialog', { name: 'Palette de commandes' });
+    const search = within(dialog).getByPlaceholderText(/Aller à/);
+    fireEvent.change(search, { target: { value: 'macro taux' } });
+    const option = await within(dialog).findByRole('option', { name: /MACRO › Taux/ });
+    expect(within(dialog).getAllByRole('option')).toHaveLength(1);
+    await act(async () => {
+      fireEvent.click(option);
+    });
+    expect(address()).toBe('/macro/taux');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('les titres viennent de /search, groupés, et Entrée ouvre celui que le lecteur a surligné', async () => {
+    // Corps réel de `/search?q=Rio Tinto` (fixture du dépôt) : l'ADR RIO y arrive avant RIO.L.
+    vi.mocked(api.fetchSymbolSearch).mockResolvedValue(SEARCH_RIO_TINTO);
+    at('/actions');
+    fireEvent.keyDown(document.body, { key: 'k', code: 'KeyK', ctrlKey: true });
+    const dialog = await screen.findByRole('dialog', { name: 'Palette de commandes' });
+    fireEvent.change(within(dialog).getByPlaceholderText(/Aller à/), { target: { value: 'rio tinto' } });
+    const search = within(dialog).getByPlaceholderText(/Aller à/);
+    const london = await within(dialog).findByRole('option', { name: /RIO\.L/ }, { timeout: 2000 });
+    expect(within(dialog).getByText(/arrive avant la cotation d’origine/)).toBeInTheDocument();
+    // Aucune commande ne répond à « rio tinto » : la première ligne est l'ADR, surligné et visible.
+    expect(within(dialog).getByRole('option', { name: 'RIO · Rio Tinto Group · NYSE' })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(search, { key: 'ArrowDown' });
+    expect(london).toHaveAttribute('aria-selected', 'true');
+    await act(async () => {
+      fireEvent.keyDown(search, { key: 'Enter' });
+    });
+    expect(address()).toBe('/actions/RIO.L/synthese');
+  });
+
+  it('Échap referme sans naviguer', async () => {
+    at('/macro/taux');
+    fireEvent.keyDown(document.body, { key: 'k', code: 'KeyK', metaKey: true });
+    const dialog = await screen.findByRole('dialog', { name: 'Palette de commandes' });
+    fireEvent.keyDown(within(dialog).getByPlaceholderText(/Aller à/), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(address()).toBe('/macro/taux');
+  });
+});
+
+describe('le rail réglable (F1-d2)', () => {
+  it('flèches au clavier par pas de 16 px, bornées, et la largeur est mémorisée', () => {
+    wideWindow();
+    at('/macro/taux');
+    const sep = screen.getByRole('separator', { name: 'Largeur du rail Univers' });
+    expect(sep).toHaveAttribute('aria-valuenow', '150'); // jsdom : 1 024 px × 14 % = 143, ramené à 150
+    fireEvent.keyDown(sep, { key: 'ArrowRight' });
+    expect(sep).toHaveAttribute('aria-valuenow', '166');
+    expect(JSON.parse(window.localStorage.getItem(RAIL_STORAGE_KEY))).toEqual({ width: 166, collapsed: false });
+    fireEvent.keyDown(sep, { key: 'ArrowLeft' });
+    fireEvent.keyDown(sep, { key: 'ArrowLeft' });
+    expect(sep).toHaveAttribute('aria-valuenow', String(RAIL_MIN_PX));
+    fireEvent.keyDown(sep, { key: 'End' });
+    expect(sep).toHaveAttribute('aria-valuenow', String(RAIL_MAX_PX));
+  });
+
+  it('« [ » replie le rail (il n’est plus monté), le bouton le déplie, et le choix revient au rechargement', async () => {
+    wideWindow();
+    window.localStorage.setItem(RAIL_STORAGE_KEY, JSON.stringify({ width: 240, collapsed: false }));
+    const first = at('/macro/taux');
+    expect(screen.getByRole('separator')).toHaveAttribute('aria-valuenow', '240');
+    expect(screen.getByRole('complementary', { name: 'Univers' })).toBeInTheDocument();
+    fireEvent.keyDown(document.body, { key: '[', code: 'BracketLeft' });
+    expect(screen.queryByRole('complementary', { name: 'Univers' })).not.toBeInTheDocument();
+    first.unmount();
+    at('/macro/taux');
+    const unfold = screen.getByRole('button', { name: 'Déplier le rail Univers' });
+    fireEvent.click(unfold);
+    expect(screen.getByRole('separator')).toHaveAttribute('aria-valuenow', '240');
+  });
+
+  it('sous 900 px, « [ » ne fait rien et suit son cours', () => {
+    at('/macro/taux');
+    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+    const event = new KeyboardEvent('keydown', { key: '[', code: 'BracketLeft', cancelable: true });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+  });
+});
+
+describe('la largeur du rail, en fonction pure', () => {
+  const memory = (initial = {}) => {
+    const m = new Map(Object.entries(initial));
+    return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v) };
+  };
+  it('par défaut, celle de F1-d : 14 % de la fenêtre entre 150 et 260 px', () => {
+    expect(defaultRailWidth(1440)).toBe(202);
+    expect(defaultRailWidth(900)).toBe(150);
+    expect(defaultRailWidth(2560)).toBe(260);
+    expect(defaultRailWidth(null)).toBe(RAIL_MIN_PX);
+  });
+  it('bornée, et une valeur illisible n’est jamais une largeur', () => {
+    expect(clampRailWidth(10)).toBe(RAIL_MIN_PX);
+    expect(clampRailWidth(9999)).toBe(RAIL_MAX_PX);
+    expect(clampRailWidth(200.4)).toBe(200);
+    expect(clampRailWidth('abc')).toBeNull();
+  });
+  it('relue : absente, illisible ou hors bornes, rien n’est inventé', () => {
+    expect(readRailPrefs(memory(), 1440)).toEqual({ width: 202, collapsed: false });
+    expect(readRailPrefs(memory({ [RAIL_STORAGE_KEY]: '{pas du json' }), 1440)).toEqual({ width: 202, collapsed: false });
+    expect(readRailPrefs(memory({ [RAIL_STORAGE_KEY]: '{"width":"x","collapsed":"oui"}' }), 1440)).toEqual({ width: 202, collapsed: false });
+    expect(readRailPrefs(memory({ [RAIL_STORAGE_KEY]: '{"width":900,"collapsed":true}' }), 1440)).toEqual({ width: RAIL_MAX_PX, collapsed: true });
+    const refused = { getItem: () => { throw new Error('SecurityError'); }, setItem: () => { throw new Error('QuotaExceededError'); } };
+    expect(readRailPrefs(refused, 1440)).toEqual({ width: 202, collapsed: false });
+    expect(writeRailPrefs(refused, { width: 200, collapsed: false })).toBe(false);
+  });
+  it('au clavier : pas de 16 px, Début et Fin aux bornes, Entrée replie, le reste ne fait rien', () => {
+    expect(railKeyAction('ArrowRight', 200)).toEqual({ width: 216 });
+    expect(railKeyAction('ArrowLeft', 155)).toEqual({ width: RAIL_MIN_PX });
+    expect(railKeyAction('Home', 300)).toEqual({ width: RAIL_MIN_PX });
+    expect(railKeyAction('End', 200)).toEqual({ width: RAIL_MAX_PX });
+    expect(railKeyAction('Enter', 200)).toEqual({ toggle: true });
+    expect(railKeyAction('a', 200)).toBeNull();
+  });
+});
+
 describe('les raccourcis, en fonction pure', () => {
   const ev = (o) => ({ getModifierState: () => false, ctrlKey: false, metaKey: false, altKey: false, target: document.body, ...o });
   it('Alt+chiffre : par la touche physique, 1 à 9', () => {
@@ -142,6 +280,19 @@ describe('les raccourcis, en fonction pure', () => {
     expect(shortcutFor(ev({ key: '/', target: input }))).toBeNull();
     expect(shortcutFor(ev({ key: '/', target: document.createElement('textarea') }))).toBeNull();
     expect(shortcutFor(ev({ key: '/' }))).toEqual({ type: 'focus' });
+  });
+  it('Ctrl+K et Cmd+K ouvrent la palette, même depuis un champ ; AltGr+K non', () => {
+    const input = document.createElement('input');
+    expect(shortcutFor(ev({ key: 'k', code: 'KeyK', ctrlKey: true, target: input }))).toEqual({ type: 'palette' });
+    expect(shortcutFor(ev({ key: 'K', code: 'KeyK', metaKey: true }))).toEqual({ type: 'palette' });
+    expect(shortcutFor(ev({ key: 'k', code: 'KeyK', ctrlKey: true, altKey: true }))).toBeNull();
+    expect(shortcutFor(ev({ key: 'k', code: 'KeyK' }))).toBeNull();
+  });
+  it('« [ » replie le rail hors d’un champ, y compris par AltGr+5 (AZERTY)', () => {
+    expect(shortcutFor(ev({ key: '[', code: 'BracketLeft' }))).toEqual({ type: 'rail' });
+    expect(shortcutFor(ev({ key: '[', code: 'Digit5', ctrlKey: true, altKey: true }))).toEqual({ type: 'rail' });
+    expect(shortcutFor(ev({ key: '[', target: document.createElement('input') }))).toBeNull();
+    expect(shortcutFor(ev({ key: '[', ctrlKey: true }))).toBeNull();
   });
   it('les touches F1-F12 ne sont jamais prises', () => {
     for (let i = 1; i <= 12; i += 1) {
@@ -163,6 +314,15 @@ describe('la ligne de commande, en fonction pure', () => {
     expect(findCommand('Marchés › Séances')).toBe('/marches/seances');
     expect(findCommand('rio cours', 'RIO')).toBe('/actions/RIO/cours');
     expect(findCommand('rio cours')).toBeNull();
+  });
+  it('la palette filtre mot par mot, dans n’importe quel ordre, et le numéro d’onglet compte', () => {
+    const entries = navEntries('RIO');
+    expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length);
+    expect(matchEntries(entries, 'taux mac').map((e) => e.path)).toEqual(['/macro/taux']);
+    expect(matchEntries(entries, '5').map((e) => e.path)).toContain(findCommand('macro'));
+    expect(matchEntries(entries, 'rio cours').map((e) => e.path)).toEqual(['/actions/RIO/cours']);
+    expect(matchEntries(entries, '  ')).toBe(entries);
+    expect(matchEntries(entries, 'zzz')).toEqual([]);
   });
   it('Entrée ne prend jamais la première cotation trouvée', () => {
     const fresh = [{ symbol: 'RIO' }, { symbol: 'RIO.L' }];
