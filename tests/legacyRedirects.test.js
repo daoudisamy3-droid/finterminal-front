@@ -22,6 +22,14 @@ describe('legacyToNew — pages', () => {
   it('requête et ancre ignorées', () => {
     expect(legacyToNew('/portfolio?onglet=taille#haut')).toBe('/portefeuille/synthese');
   });
+
+  // F1-f-2 : le formulaire de saisie a quitté la Synthèse pour Transactions.
+  // L'ancre qui l'ouvre mène donc là, et nulle part ailleurs.
+  it('/portfolio#nouvelle → Transactions, où vit le formulaire', () => {
+    expect(legacyToNew('/portfolio', '#nouvelle')).toBe('/portefeuille/transactions');
+    expect(legacyToNew('/portfolio', '#haut')).toBe('/portefeuille/synthese');
+    expect(legacyToNew('/markets', '#nouvelle')).toBe('/marches/indices');
+  });
 });
 
 describe('legacyToNew — onglets de la fiche', () => {

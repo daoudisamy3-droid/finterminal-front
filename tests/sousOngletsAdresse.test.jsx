@@ -29,9 +29,36 @@ vi.mock('../src/components/portfolio/WatchlistSection', () => pane('watchlist'))
 vi.mock('../src/components/portfolio/BenchmarkSection', () => pane('benchmark'));
 vi.mock('../src/components/portfolio/OrderTicketSection', () => pane('fiche-ordre'));
 vi.mock('../src/components/portfolio/SizingSection', () => pane('taille'));
-vi.mock('../src/hooks/usePortfolioSummary', () => ({
-  usePortfolioSummary: () => ({ isLoading: true, isError: false, data: undefined }),
+vi.mock('../src/components/portfolio/PerformanceHeader', () => pane('entete-performance'));
+vi.mock('../src/components/portfolio/PortfolioValueChart', () => pane('courbe-valeur'));
+vi.mock('../src/components/portfolio/PerformanceCard', () => pane('carte-performance'));
+vi.mock('../src/components/portfolio/CashCard', () => pane('liquidites'));
+vi.mock('../src/components/portfolio/SectorExposureCard', () => pane('exposition-sectorielle'));
+vi.mock('../src/components/portfolio/RiskSection', () => pane('risque'));
+vi.mock('../src/components/portfolio/StressHistoricalSection', () => pane('stress'));
+vi.mock('../src/components/portfolio/TransactionsTable', () => pane('transactions'));
+vi.mock('../src/components/portfolio/TransactionForm', () => pane('formulaire'));
+
+// `/summary` : chargé par défaut ; un test peut le passer en chargement.
+const { summary } = vi.hoisted(() => ({
+  summary: { state: null, calls: 0 },
 }));
+vi.mock('../src/hooks/usePortfolioSummary', () => ({
+  usePortfolioSummary: () => {
+    summary.calls += 1;
+    return summary.state;
+  },
+}));
+const SUMMARY = {
+  base_currency: 'EUR',
+  fx_rate_eurusd: 1.16,
+  open_positions: [
+    { ticker: 'EXA', company: 'Exemple A', currency: 'USD', dividends_native: 12.5, dividend_yield_on_cost_pct: 1.25 },
+    { ticker: 'EXB', company: 'Exemple B', currency: 'EUR', dividends_native: 0 },
+  ],
+  closed_positions: [{ ticker: 'EXC', company: 'Exemple C', currency: 'EUR', realized_pnl_eur: 40 }],
+  totals: { dividends_eur: 10.78 },
+};
 
 // Le réseau est remplacé par deux promesses qui ne se résolvent jamais : on
 // compte les appels, on ne rend aucune donnée.
@@ -58,6 +85,9 @@ const subsOf = (key) => NAV.find((t) => t.key === key).subs;
 beforeEach(() => {
   cleanup();
   vi.clearAllMocks();
+  summary.state = { isLoading: false, isError: false, data: SUMMARY };
+  summary.calls = 0;
+  window.location.hash = '';
 });
 
 describe('Marchés : l’adresse choisit le panneau, la page n’a plus de barre', () => {
@@ -126,11 +156,88 @@ describe('Screener : la vue vient de l’adresse, et elle seule lance ses requê
   });
 });
 
-describe('Portefeuille : la page suit l’adresse même sans être remontée', () => {
-  it('passer de Watchlist à Fiche d’ordre change le panneau', () => {
+// F1-f-2 : l'ancien sous-onglet local « Portefeuille » (toute la page d'un
+// bloc) se découpe en cinq, et chaque adresse ne monte que SON panneau — donc
+// que ses requêtes : Risque n'attend plus /summary, Performance non plus.
+describe('Portefeuille : huit sous-onglets dans l’adresse, un panneau chacun', () => {
+  const expected = {
+    synthese: ['entete-performance', 'courbe-valeur', 'liquidites', 'exposition-sectorielle'],
+    performance: ['carte-performance', 'benchmark'],
+    risque: ['risque', 'stress'],
+    transactions: ['transactions'],
+    dca: [],
+    watchlist: ['watchlist'],
+    'fiche-ordre': ['fiche-ordre'],
+    taille: ['taille'],
+  };
+  // Les panneaux qui lisent /summary ; les autres ne l'appellent pas du tout.
+  const readsSummary = ['synthese', 'transactions', 'dca'];
+
+  it('chaque sous-onglet du manifeste a son panneau, et rien que lui', () => {
+    const panels = subsOf('portefeuille').map((s) => s.screens[0].panel);
+    expect(panels).toEqual(Object.keys(expected));
+    expect(subsOf('portefeuille').every((s) => s.screens.length === 1)).toBe(true);
+    for (const panel of panels) {
+      summary.calls = 0;
+      render(wrap(<PortfolioPage panel={panel} />));
+      expect(panes(), panel).toEqual(expected[panel]);
+      expect(summary.calls > 0, `${panel} lit /summary`).toBe(readsSummary.includes(panel));
+      cleanup();
+    }
+  });
+
+  it('aucune barre locale : la coquille porte la seule', () => {
+    render(wrap(<PortfolioPage panel="synthese" />));
+    expect(screen.queryByRole('button', { name: /Benchmark/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Watchlist/ })).toBeNull();
+  });
+
+  it('Synthèse : les totaux et les positions ouvertes, sans saisie ni risque', () => {
+    render(wrap(<PortfolioPage panel="synthese" />));
+    expect(screen.getByText('Positions ouvertes')).toBeTruthy();
+    expect(screen.queryByText('Ajouter une transaction')).toBeNull();
+    expect(screen.queryByText('Positions clôturées (P&L réalisé)')).toBeNull();
+  });
+
+  it('Transactions : la saisie, le registre et les positions clôturées', () => {
+    render(wrap(<PortfolioPage panel="transactions" />));
+    expect(screen.getByText('Ajouter une transaction')).toBeTruthy();
+    expect(screen.getByText('Positions clôturées (P&L réalisé)')).toBeTruthy();
+    expect(screen.getByText('EXC')).toBeTruthy();
+  });
+
+  it('Transactions : l’ancre #nouvelle ouvre le formulaire', () => {
+    window.location.hash = '#nouvelle';
+    render(wrap(<PortfolioPage panel="transactions" />));
+    expect(panes()).toEqual(['formulaire', 'transactions']);
+  });
+
+  it('Transactions : une panne de /summary n’emporte ni la saisie ni le registre', () => {
+    summary.state = { isLoading: false, isError: true, data: undefined };
+    render(wrap(<PortfolioPage panel="transactions" />));
+    expect(screen.getByText('Ajouter une transaction')).toBeTruthy();
+    expect(panes()).toEqual(['transactions']);
+  });
+
+  it('DCA : les dividendes perçus, au total et par ligne qui en a perçu', () => {
+    render(wrap(<PortfolioPage panel="dca" />));
+    expect(screen.getByText('Dividendes perçus')).toBeTruthy();
+    expect(screen.getByText('EXA')).toBeTruthy();
+    // EXB n'a rien perçu : même règle que la colonne Dividendes, pas de ligne à 0.
+    expect(screen.queryByText('EXB')).toBeNull();
+  });
+
+  it('une adresse inconnue ouvre la Synthèse', () => {
+    render(wrap(<PortfolioPage panel="inconnu" />));
+    expect(panes()).toEqual(expected.synthese);
+  });
+
+  it('le panneau suit l’adresse sans remonter la page', () => {
     const { rerender } = render(wrap(<PortfolioPage panel="watchlist" />));
     expect(panes()).toEqual(['watchlist']);
     rerender(wrap(<PortfolioPage panel="fiche-ordre" />));
     expect(panes()).toEqual(['fiche-ordre']);
+    rerender(wrap(<PortfolioPage panel="risque" />));
+    expect(panes()).toEqual(['risque', 'stress']);
   });
 });

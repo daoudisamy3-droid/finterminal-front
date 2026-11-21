@@ -215,25 +215,24 @@ export const NAV = [
     num: 3,
     label: 'PORTEFEUILLE',
     path: '/portefeuille',
-    // Le sous-onglet local « Portefeuille » d'aujourd'hui se découpe en cinq
-    // (labo, tâche 8) ; Benchmark rejoint Performance ; Fiche d'ordre et Taille
-    // (F9a, F9b) sont nés après le labo et gardent leur place.
+    // L'ancien sous-onglet local « Portefeuille » (toute la page d'un bloc) est
+    // découpé en cinq (labo, tâche 8 ; F1-f-2) ; Benchmark rejoint Performance ;
+    // Fiche d'ordre et Taille (F9a, F9b) sont nés après le labo et gardent leur
+    // place. Chaque `panel` est une clé de `PANELS` dans `PortfolioPage.jsx`, qui
+    // ne monte que ce panneau-là — et donc que ses requêtes.
     subs: [
       {
         key: 'synthese',
         label: 'Synthèse',
         // L'accueil `/` d'aujourd'hui (cartes de positions) viendra ici ; en
         // attendant (F1-c), il est monté par 1 ACTIONS › Recherche.
-        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
+        screens: [{ path: '/portfolio', panel: 'synthese' }],
         backRoutes: [get(`${P}/summary`), get(`${P}/history`), get(`${P}/benchmark`)],
       },
       {
         key: 'performance',
         label: 'Performance',
-        screens: [
-          { path: '/portfolio', panel: 'portefeuille' },
-          { path: '/portfolio', panel: 'benchmark' },
-        ],
+        screens: [{ path: '/portfolio', panel: 'performance' }],
         backRoutes: [
           get(`${P}/performance`),
           get(`${P}/benchmark/composition`),
@@ -243,20 +242,22 @@ export const NAV = [
       {
         key: 'risque',
         label: 'Risque',
-        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
+        screens: [{ path: '/portfolio', panel: 'risque' }],
         backRoutes: [get(`${P}/risk`), get(`${P}/stress/historical`)],
       },
       {
         key: 'transactions',
         label: 'Transactions',
-        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
-        // `GET /screener` : l'autocomplétion du symbole dans le formulaire.
+        screens: [{ path: '/portfolio', panel: 'transactions' }],
+        // `GET /screener` : l'autocomplétion du symbole dans le formulaire ;
+        // `/summary` : les positions clôturées, sous le registre.
         backRoutes: [
           get(`${P}/transactions`),
           `POST ${P}/transactions`,
           `PUT ${P}/transactions/{tx_id}`,
           `DELETE ${P}/transactions/{tx_id}`,
           get('/api/v1/screener'),
+          get(`${P}/summary`),
         ],
       },
       {
@@ -264,7 +265,7 @@ export const NAV = [
         label: 'DCA',
         // Lot 1 : les dividendes perçus seuls, lus dans /summary. Les routes DCA
         // du back (objectif, versements) arrivent avec F2.
-        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
+        screens: [{ path: '/portfolio', panel: 'dca' }],
         backRoutes: [get(`${P}/summary`)],
       },
       {

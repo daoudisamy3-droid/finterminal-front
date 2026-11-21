@@ -167,9 +167,10 @@ function EmptyHero({ hasError }) {
             supprimer ce que personne ne voit ne corrige rien de visible. Et
             il apparaît exactement dans l'état où le bouton de saisie devra se
             trouver : le retirer maintenant obligerait à le recréer.
-            L'ancre `#nouvelle` est celle que l'écran de saisie ouvrira. */}
+            L'ancre `#nouvelle` ouvre le formulaire, qui vit sous
+            Portefeuille › Transactions depuis F1-f-2. */}
         <Link
-          to="/portfolio#nouvelle"
+          to="/portefeuille/transactions#nouvelle"
           className="mt-2 inline-flex items-center gap-1.5 h-9 px-4 rounded-btn bg-bg-hover border border-border text-sm text-text-primary hover:border-border-hover transition-colors"
         >
           Ajouter une transaction
