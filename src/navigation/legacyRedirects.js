@@ -15,16 +15,17 @@ const TOP_LEVEL = {
 };
 
 // Ancien onglet de fiche -> emplacement dans /actions/:symbol/...
-// Valorisation, Risque et Analystes n'ont qu'une vue au lot 1.
+// Valorisation, Risque et Analystes ont leurs vues depuis F2-a : l'ancien
+// onglet, qui montrait tout, mène à la première (même règle que Financiers).
 const TICKER_TABS = {
   overview: 'synthese',
   halal: 'synthese',
   prices: 'cours',
   fundamentals: 'financiers/etats',
   quality: 'financiers/qualite',
-  valuation: 'valorisation',
-  risk: 'risque',
-  analysts: 'analystes',
+  valuation: 'valorisation/multiples',
+  risk: 'risque/mesures',
+  analysts: 'analystes/consensus',
   'smart-money': 'detention/inities',
   governance: 'detention/gouvernance',
   calendar: 'evenements/calendrier',

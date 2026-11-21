@@ -45,6 +45,16 @@ describe('onglets', () => {
     ]);
     expect(actions.subs.map((s) => s.key)).toEqual(['recherche']);
   });
+
+  it('les vues de la fiche : lot 1 (F1-e) et lot 2 (F2-a)', () => {
+    const actions = NAV.find((t) => t.key === 'actions');
+    const viewsOf = (key) => actions.tickerSubs.find((s) => s.key === key).views?.map((v) => v.key);
+    expect(viewsOf('valorisation')).toEqual(['multiples', 'intrinseque', 'bandes', 'pairs', 'rendement-actionnaire']);
+    expect(viewsOf('risque')).toEqual(['mesures', 'volatilite']);
+    expect(viewsOf('analystes')).toEqual(['consensus', 'estimations', 'historique']);
+    expect(viewsOf('synthese')).toBeUndefined();
+    expect(viewsOf('cours')).toBeUndefined();
+  });
 });
 
 describe('clés et libellés', () => {

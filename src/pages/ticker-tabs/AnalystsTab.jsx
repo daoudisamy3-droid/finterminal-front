@@ -24,7 +24,14 @@ import { estimatesUnavailableReason } from '../../utils/analysts';
 //
 // Les trois blocs ajoutés (croissance, révisions, historique des notes) ont
 // chacun leurs propres états et ne bloquent pas le squelette de l'onglet.
-export default function AnalystsTab() {
+//
+// Trois vues depuis F2-a (tâche 1 du lot 2 du labo), lues dans l'adresse :
+// `consensus` (objectif de cours, recommandations et leur tendance),
+// `estimations` (estimations à venir, croissance, révisions), `historique`
+// (actions des analystes, surprises de résultats). Chacune ne lance que ses
+// requêtes et n'attend que les siennes ; une clé absente ou inconnue ouvre le
+// consensus.
+export default function AnalystsTab({ view }) {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);
@@ -34,22 +41,28 @@ export default function AnalystsTab() {
   // `ForwardEstimatesTable`, qui lit déjà le `reportedCurrency` de sa ligne.
   const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
 
-  const { data: estimates, isLoading: estimatesLoading } =
-    useTickerAnalystEstimates(upperSymbol);
-  const { data: grades, isLoading: gradesLoading } =
-    useTickerAnalystGrades(upperSymbol);
+  switch (view) {
+    case 'estimations':
+      return <EstimatesView symbol={upperSymbol} quoteCurrency={quoteCurrency} />;
+    case 'historique':
+      return (
+        <HistoryView
+          symbol={upperSymbol}
+          quoteCurrency={quoteCurrency}
+          reportingCurrency={reportingCurrency}
+        />
+      );
+    default:
+      return <ConsensusView symbol={upperSymbol} quoteCurrency={quoteCurrency} />;
+  }
+}
+
+function ConsensusView({ symbol, quoteCurrency }) {
+  const { data: grades, isLoading: gradesLoading } = useTickerAnalystGrades(symbol);
   const { data: recommendations, isLoading: recommendationsLoading } =
-    useTickerRecommendations(upperSymbol);
-  const { data: surprises, isLoading: surprisesLoading } =
-    useTickerEarningsSurprises(upperSymbol);
+    useTickerRecommendations(symbol);
 
-  const isLoading =
-    estimatesLoading ||
-    gradesLoading ||
-    recommendationsLoading ||
-    surprisesLoading;
-
-  if (isLoading) {
+  if (gradesLoading || recommendationsLoading) {
     return (
       <div className="p-6 space-y-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -61,13 +74,10 @@ export default function AnalystsTab() {
     );
   }
 
-  const hasForwardEstimates =
-    estimates?.type === 'forward' && estimates.rows.length > 0;
-
   return (
     <div className="p-4 sm:p-6 space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <PriceTargetCard symbol={upperSymbol} currency={quoteCurrency} />
+        <PriceTargetCard symbol={symbol} currency={quoteCurrency} />
         <RecommendationsGauge
           recommendations={recommendations}
           gradesData={grades}
@@ -75,7 +85,26 @@ export default function AnalystsTab() {
       </div>
 
       <RecommendationsTrend recommendations={recommendations} />
+    </div>
+  );
+}
 
+function EstimatesView({ symbol, quoteCurrency }) {
+  const { data: estimates, isLoading } = useTickerAnalystEstimates(symbol);
+
+  if (isLoading) {
+    return (
+      <div className="p-6 space-y-4">
+        <LoadingSkeleton className="h-64" />
+      </div>
+    );
+  }
+
+  const hasForwardEstimates =
+    estimates?.type === 'forward' && estimates.rows.length > 0;
+
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
       {hasForwardEstimates ? (
         <ForwardEstimatesTable estimates={estimates} fallbackCurrency={quoteCurrency} />
       ) : (
@@ -84,13 +113,25 @@ export default function AnalystsTab() {
         </div>
       )}
 
-      <GrowthEstimatesTable symbol={upperSymbol} />
+      <GrowthEstimatesTable symbol={symbol} />
 
-      <EstimateRevisionsChart symbol={upperSymbol} />
+      <EstimateRevisionsChart symbol={symbol} />
+    </div>
+  );
+}
 
-      <AnalystActionsTable symbol={upperSymbol} currency={quoteCurrency} />
+function HistoryView({ symbol, quoteCurrency, reportingCurrency }) {
+  const { data: surprises, isLoading } = useTickerEarningsSurprises(symbol);
 
-      <EarningsSurprisesTable surprises={surprises} currency={reportingCurrency} />
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
+      <AnalystActionsTable symbol={symbol} currency={quoteCurrency} />
+
+      {isLoading ? (
+        <LoadingSkeleton className="h-64" />
+      ) : (
+        <EarningsSurprisesTable surprises={surprises} currency={reportingCurrency} />
+      )}
     </div>
   );
 }

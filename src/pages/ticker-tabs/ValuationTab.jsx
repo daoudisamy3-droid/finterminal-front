@@ -109,27 +109,48 @@ function Section({ query, title, skeletonClass = 'h-72', children }) {
  * valorisation, pas des grandeurs comptables — l'onglet Fondamentaux sert des
  * séries publiées, sans prix. Et la carte « Dividendes » ci-dessus sert déjà un
  * taux de distribution TTM venu d'une autre source : les mettre sur le même
- * écran est ce qui les rend comparables plutôt que concurrentes.
+ * écran est ce qui les rend comparables plutôt que concurrentes. Depuis F2-a,
+ * il a sa propre vue, et c'est la carte « Dividendes » des multiples qu'on
+ * ouvre à côté.
+ *
+ * ## UNE VUE, SES SEULES REQUÊTES (F2-a, tâche 1 du lot 2 du labo)
+ *
+ * La vue vient de l'adresse (`view`, clé du manifeste) : `multiples` (les
+ * quatre cartes, les montants des comptes, la solidité), `intrinseque` (DCF
+ * inversé, coût du capital, DCF direct), `bandes`, `pairs` (et les
+ * « consultés aussi », juste après), `rendement-actionnaire`. Chacune est un
+ * composant à part, avec ses hooks : ouvrir les bandes ne lit plus ni
+ * `/ratios`, ni `/dcf`, ni `/quality`. Une clé absente ou inconnue ouvre les
+ * multiples. Les blocs lourds gardent leur `LazySection`.
  */
-export default function ValuationTab() {
+export default function ValuationTab({ view }) {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
+  switch (view) {
+    case 'intrinseque':
+      return <IntrinsicView symbol={upperSymbol} />;
+    case 'bandes':
+      return <BandsView symbol={upperSymbol} />;
+    case 'pairs':
+      return <PeersView symbol={upperSymbol} />;
+    case 'rendement-actionnaire':
+      return <ShareholderReturnsView symbol={upperSymbol} />;
+    default:
+      return <MultiplesView upperSymbol={upperSymbol} />;
+  }
+}
+
+function MultiplesView({ upperSymbol }) {
   const { data: profile } = useTickerProfile(upperSymbol);
   // Devise de COTATION : ces cartes portent des prix. Plus de dollar par
   // défaut — une devise absente rend un montant nu, pas un montant en $.
   const currency = profile?.currency ?? null;
-
-  const [horizonYears, setHorizonYears] = useState(DEFAULT_HORIZON);
-  const [terminalGrowth, setTerminalGrowth] = useState(DEFAULT_TERMINAL_GROWTH);
-  const [equityRiskPremium, setEquityRiskPremium] = useState(null);
-  const [years, setYears] = useState(VALUATION_DEFAULT_YEARS);
 
   const ratiosQuery = useTickerRatios(upperSymbol);
   const { data: ratios, isLoading: ratiosLoading, isError: ratiosError } = ratiosQuery;
   const { data: quote } = useTickerQuote(upperSymbol);
   const { data: divStats } = useTickerDividendStats(upperSymbol);
 
-  const dcfQuery = useTickerDcf(upperSymbol, { horizonYears, terminalGrowth, equityRiskPremium });
   // Dernier exercice seul : le bloc de solidité ne lit que lui (R3-2).
   const solvencyQuery = useTickerQuality(upperSymbol, SOLVENCY_YEARS);
 
@@ -325,9 +346,20 @@ export default function ValuationTab() {
       {/* Hors de la branche des ratios : une panne de `/ratios` n'éteint pas
           les comptes publiés, et inversement. */}
       <SolvencyBlock query={solvencyQuery} />
+    </div>
+  );
+}
 
+function IntrinsicView({ symbol }) {
+  const [horizonYears, setHorizonYears] = useState(DEFAULT_HORIZON);
+  const [terminalGrowth, setTerminalGrowth] = useState(DEFAULT_TERMINAL_GROWTH);
+  const [equityRiskPremium, setEquityRiskPremium] = useState(null);
+  const dcfQuery = useTickerDcf(symbol, { horizonYears, terminalGrowth, equityRiskPremium });
+
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
       {/* ===================== VALEUR INTRINSÈQUE ===================== */}
-      <h2 className="text-xxs uppercase tracking-wider text-text-tertiary pt-2">
+      <h2 className="text-xxs uppercase tracking-wider text-text-tertiary">
         Valeur intrinsèque — modèle sous hypothèses servies
       </h2>
 
@@ -377,39 +409,70 @@ export default function ValuationTab() {
           </div>
         )}
       </Section>
+    </div>
+  );
+}
 
-      {/* ===================== VALORISATION RELATIVE ===================== */}
-      <div className="flex items-center justify-between gap-3 flex-wrap pt-2">
-        <h2 className="text-xxs uppercase tracking-wider text-text-tertiary">
-          Valorisation relative — coordonnées, sans hypothèse
-        </h2>
+// ===================== VALORISATION RELATIVE =====================
+// Deux vues, et chacune son propre `years` : la profondeur choisie pour les
+// bandes ne règle plus en silence celle du rendement pour l'actionnaire.
+function RelativeHeading({ children }) {
+  return (
+    <div className="flex items-center justify-between gap-3 flex-wrap">
+      <h2 className="text-xxs uppercase tracking-wider text-text-tertiary">
+        Valorisation relative — coordonnées, sans hypothèse
+      </h2>
+      {children}
+    </div>
+  );
+}
+
+function BandsView({ symbol }) {
+  const [years, setYears] = useState(VALUATION_DEFAULT_YEARS);
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
+      <RelativeHeading>
         <YearsSelector years={years} onYears={setYears} />
-      </div>
-
+      </RelativeHeading>
       <LazySection id="valuation-bands">
-        {(visible) => (
-          <BandsSection symbol={upperSymbol} years={years} visible={visible} />
-        )}
+        {(visible) => <BandsSection symbol={symbol} years={years} visible={visible} />}
       </LazySection>
+    </div>
+  );
+}
 
+function PeersView({ symbol }) {
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
+      <RelativeHeading />
       <LazySection id="valuation-relative">
-        {(visible) => <RelativeSection symbol={upperSymbol} visible={visible} />}
+        {(visible) => <RelativeSection symbol={symbol} visible={visible} />}
       </LazySection>
 
       {/* À côté des pairs, jamais dedans (R37-2) : un comportement de lecteurs,
           pas une industrie — aucune de ces lignes n'entre dans une médiane. */}
       <LazySection id="valuation-also-viewed">
-        {(visible) => <AlsoViewedSection symbol={upperSymbol} visible={visible} />}
+        {(visible) => <AlsoViewedSection symbol={symbol} visible={visible} />}
       </LazySection>
+    </div>
+  );
+}
 
+function ShareholderReturnsView({ symbol }) {
+  const [years, setYears] = useState(VALUATION_DEFAULT_YEARS);
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
       {/* ===================== RENDEMENT ACTIONNAIRE ===================== */}
-      <h2 className="text-xxs uppercase tracking-wider text-text-tertiary pt-2">
-        Rendement pour l’actionnaire
-      </h2>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <h2 className="text-xxs uppercase tracking-wider text-text-tertiary">
+          Rendement pour l’actionnaire
+        </h2>
+        <YearsSelector years={years} onYears={setYears} />
+      </div>
 
       <LazySection id="valuation-shareholder-returns">
         {(visible) => (
-          <ShareholderReturnsSection symbol={upperSymbol} years={years} visible={visible} />
+          <ShareholderReturnsSection symbol={symbol} years={years} visible={visible} />
         )}
       </LazySection>
     </div>
