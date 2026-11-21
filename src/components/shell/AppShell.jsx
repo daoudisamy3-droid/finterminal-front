@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { NAV, defaultPath } from '../../navigation/manifest';
 import RouteFallback from '../layout/RouteFallback';
@@ -7,7 +7,12 @@ import CommandLine from './CommandLine';
 import MainTabs from './MainTabs';
 import SubTabs from './SubTabs';
 import ViewTabs from './ViewTabs';
-import UniverseRail from './UniverseRail';
+import ResizableRail from './ResizableRail';
+import { readRailPrefs, writeRailPrefs } from './railWidth';
+
+// La palette (cmdk + Radix Dialog) se charge à la première ouverture : le
+// fichier d'entrée ne porte ni l'une ni l'autre.
+const CommandPalette = lazy(() => import('./CommandPalette'));
 
 // Sous 900 px, le rail n'est pas monté : la largeur va à l'écran, et ses deux
 // lectures ne partent pas.
@@ -27,6 +32,16 @@ function useMediaQuery(query) {
   return matches;
 }
 
+// Le stockage peut être refusé par le navigateur (navigation privée) : le choix
+// du rail vaut alors pour la session seulement.
+const railStorage = () => {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+};
+
 const isTyping = (el) =>
   !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
@@ -37,9 +52,12 @@ const isTyping = (el) =>
  *    y reste). Lu sur la TOUCHE physique (`code`) : sur un clavier AZERTY, le
  *    chiffre est la touche majuscule de « & é " ' ( … ». AltGr (Ctrl+Alt sous
  *    Windows) est une frappe de caractère, pas un raccourci.
+ *  - Ctrl+K (Cmd+K sur Mac) : la palette, y compris depuis un champ.
  *  - « / » : focus de la ligne de commande, SAUF dans un champ de saisie où le
  *    caractère doit s'écrire. Lu sur le caractère produit (`key`) : sur un
  *    clavier AZERTY « / » est Maj+« : ».
+ *  - « [ » : replie ou déplie le rail, hors d'un champ. Sur un clavier AZERTY
+ *    « [ » est AltGr+5 : AltGr est donc admis ici, et seulement ici.
  */
 export function shortcutFor(event) {
   const altGr = event.getModifierState?.('AltGraph') === true || (event.ctrlKey && event.altKey);
@@ -48,35 +66,56 @@ export function shortcutFor(event) {
     const tab = m ? NAV.find((t) => t.num === Number(m[1])) : null;
     if (tab) return { type: 'tab', path: defaultPath(tab.key) };
   }
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !altGr && String(event.key ?? '').toLowerCase() === 'k') {
+    return { type: 'palette' };
+  }
   if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !isTyping(event.target)) {
     return { type: 'focus' };
+  }
+  if (event.key === '[' && !event.metaKey && (altGr || (!event.ctrlKey && !event.altKey)) && !isTyping(event.target)) {
+    return { type: 'rail' };
   }
   return null;
 }
 
 /**
- * Coquille du terminal (F1-d, portée de la tâche 6 du labo), de haut en bas :
- * barre d'état, ligne de commande, onglets 1 à 9, sous-onglets, vues ; puis le
- * rail UNIVERS (masqué sous 900 px) à côté de l'écran courant. Elle remplace
- * la barre latérale et la barre du haut que chaque page répétait : les écrans
- * ne portent plus aucun décor, ils rendent leur contenu et la coquille défile.
+ * Coquille du terminal (F1-d, portée de la tâche 6 du labo ; palette et rail
+ * réglable en F1-d2), de haut en bas : barre d'état, ligne de commande, onglets
+ * 1 à 9, sous-onglets, vues ; puis le rail UNIVERS (masqué sous 900 px, largeur
+ * réglable et mémorisée, repliable) à côté de l'écran courant. Les écrans ne
+ * portent aucun décor : ils rendent leur contenu et la coquille défile.
  */
 export default function AppShell() {
   const commandRef = useRef(null);
   const navigate = useNavigate();
   const wide = useMediaQuery(WIDE_QUERY);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteLoaded, setPaletteLoaded] = useState(false);
+  const [rail, setRail] = useState(() => readRailPrefs(railStorage(), typeof window !== 'undefined' ? window.innerWidth : null));
+
+  useEffect(() => {
+    writeRailPrefs(railStorage(), rail);
+  }, [rail]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
       const action = shortcutFor(event);
       if (!action) return;
+      if (action.type === 'rail' && !wide) return; // rail masqué : la touche suit son cours
       event.preventDefault();
-      if (action.type === 'tab') navigate(action.path);
-      else commandRef.current?.focus();
+      if (action.type === 'tab') {
+        setPaletteOpen(false);
+        navigate(action.path);
+      } else if (action.type === 'palette') {
+        setPaletteLoaded(true);
+        setPaletteOpen((open) => !open);
+      } else if (action.type === 'rail') {
+        setRail((r) => ({ ...r, collapsed: !r.collapsed }));
+      } else commandRef.current?.focus();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [navigate]);
+  }, [navigate, wide]);
 
   return (
     <div data-testid="app-shell" className="flex h-screen flex-col overflow-hidden bg-bg text-text-primary">
@@ -90,9 +129,12 @@ export default function AppShell() {
 
       <div className="flex min-h-0 flex-1">
         {wide && (
-          <div className="w-[14%] min-w-[150px] max-w-[260px] shrink-0">
-            <UniverseRail />
-          </div>
+          <ResizableRail
+            width={rail.width}
+            collapsed={rail.collapsed}
+            onResize={(width) => width !== null && setRail((r) => ({ ...r, width }))}
+            onToggle={() => setRail((r) => ({ ...r, collapsed: !r.collapsed }))}
+          />
         )}
         <main id="contenu" className="h-full min-w-0 flex-1 overflow-y-auto scroll-smooth">
           {/* L'attente d'un écran chargé à la demande (F16) reste dans la zone de
@@ -102,6 +144,12 @@ export default function AppShell() {
           </Suspense>
         </main>
       </div>
+
+      {paletteLoaded && (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Suspense>
+      )}
     </div>
   );
 }

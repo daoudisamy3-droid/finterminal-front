@@ -12,24 +12,35 @@ export const normalizeCommand = (text) =>
     .trim();
 
 /**
- * L'UNIQUE dérivation des commandes de navigation depuis le manifeste. Chaque
- * entrée porte `label` (ce qu'on affiche, « MACRO › Taux »), `command` (la
- * forme exacte qu'on peut taper, « MACRO TAUX ») et `path`. Les sous-onglets de
- * la fiche ouverte s'ajoutent quand un symbole est donné (« RIO COURS »).
+ * L'UNIQUE dérivation des commandes de navigation depuis le manifeste,
+ * partagée par la ligne de commande et la palette Ctrl+K. Chaque entrée porte
+ * `id` (unique), `label` (ce qu'on affiche, « MACRO › Taux »), `command` (la
+ * forme exacte qu'on peut taper, « MACRO TAUX »), `search` (ce sur quoi la
+ * palette filtre : la commande, plus le numéro d'un onglet), `path` et `hint`.
+ * Les sous-onglets de la fiche ouverte s'ajoutent quand un symbole est donné
+ * (« RIO COURS »).
  */
 export function navEntries(symbol = null) {
   const out = [];
-  const add = (label, command, path) => out.push({ label, command: normalizeCommand(command), path });
+  const add = (id, label, command, path, hint = null, extra = '') =>
+    out.push({ id, label, command: normalizeCommand(command), search: normalizeCommand(`${extra} ${command}`), path, hint });
   for (const tab of NAV) {
-    add(`${tab.num} ${tab.label}`, tab.label, defaultPath(tab.key));
-    for (const sub of tab.subs) add(`${tab.label} › ${sub.label}`, `${tab.label} ${sub.label}`, `${tab.path}/${sub.key}`);
+    add(tab.key, `${tab.num} ${tab.label}`, tab.label, defaultPath(tab.key), 'onglet', String(tab.num));
+    for (const sub of tab.subs) add(`${tab.key}/${sub.key}`, `${tab.label} › ${sub.label}`, `${tab.label} ${sub.label}`, `${tab.path}/${sub.key}`);
     if (tab.ticker && symbol) {
       for (const sub of tab.tickerSubs) {
-        add(`${symbol} › ${sub.label}`, `${symbol} ${sub.label}`, `${tab.path}/${symbol}/${sub.key}`);
+        add(`${tab.key}/${symbol}/${sub.key}`, `${symbol} › ${sub.label}`, `${symbol} ${sub.label}`, `${tab.path}/${symbol}/${sub.key}`, 'fiche');
       }
     }
   }
   return out;
+}
+
+/** Filtre de la palette : chaque mot tapé doit apparaître dans l'entrée, dans n'importe quel ordre. */
+export function matchEntries(entries, query) {
+  const words = normalizeCommand(query).split(' ').filter(Boolean);
+  if (words.length === 0) return entries;
+  return entries.filter((e) => words.every((w) => e.search.includes(w)));
 }
 
 /** Commande tapée en entier (« MACRO TAUX ») → son adresse, ou `null`. */

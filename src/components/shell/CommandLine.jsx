@@ -153,6 +153,8 @@ const CommandLine = forwardRef(function CommandLine(_props, inputRef) {
         <span>saisir</span>
         <kbd className="ml-2 rounded-badge border border-border-hover px-1 py-px">ALT+1…9</kbd>
         <span>onglets</span>
+        <kbd className="ml-2 rounded-badge border border-border-hover px-1 py-px">CTRL+K</kbd>
+        <span>palette</span>
       </span>
 
       {showList && (
