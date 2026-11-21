@@ -1,0 +1,625 @@
+// Manifeste de navigation (F1-b) : l'UNIQUE description de l'arborescence à
+// neuf onglets que la coquille terminal affichera (F1-c à F1-f). Porté de la
+// tâche 4 du labo (lot 1), adapté au front d'aujourd'hui. Module pur : rien ne
+// le lit encore à l'écran.
+//
+// Neuf onglets et non six : arbitrage `#442` du back, tranché par Daoudi le
+// 2026-11-21 (« 7: fonds, 8: exclusions, 9: équipes »). Aucune page « Équipes »
+// n'existe ; la troisième page sans place est Outils (simulateur d'objectif,
+// fourchette de versements), d'où le libellé OUTILS — une chaîne à changer ici
+// si c'était autre chose.
+//
+// Chaque sous-onglet dit QUEL ÉCRAN D'AUJOURD'HUI il montera (`screens` : le
+// chemin tel qu'écrit dans `main.jsx`, et le sous-onglet local de la page quand
+// il y en a un), et QUELLES ROUTES DU BACK cet écran lit (`backRoutes`, chemin
+// complet, préfixe /api/v1 compris : le retirer ferait entrer `/api/v1/health`
+// en collision avec la sonde `/health`). `npm run check:route-coverage` relance
+// la mesure de F0 sur le code et refuse une route déclarée qu'aucun de ces
+// écrans n'atteint : la déclaration ne peut pas mentir. Une route atteinte mais
+// pas déclarée est listée (« non placée ») et ne fait échouer qu'en `--strict`.
+//
+// Limite assumée : la mesure est par PAGE. Deux sous-onglets montés sur la même
+// page (les huit de `/portfolio`, les sept de `/macro`) ne sont pas départagés
+// par elle : la répartition entre eux est lue dans le code, à la main.
+//
+// Clés d'adresse en minuscules, sans accents (`/^[a-z0-9-]+$/`).
+
+const T = '/api/v1/ticker/{symbol}';
+const P = '/api/v1/portfolio';
+const M = '/api/v1/markets';
+const MA = '/api/v1/macro';
+
+const get = (path) => `GET ${path}`;
+const tick = (tab) => ({ path: `/ticker/:symbol/${tab}` });
+
+export const NAV = [
+  {
+    key: 'actions',
+    num: 1,
+    label: 'ACTIONS',
+    path: '/actions',
+    ticker: true,
+    // Accueil Recherche : écran neuf du lot 1 (F1-c), aucun écran d'aujourd'hui.
+    // La recherche de titre qu'il portera est celle de la coquille (`SHELL`).
+    subs: [{ key: 'recherche', label: 'Recherche', screens: [], backRoutes: [] }],
+    // Sous-onglets d'une fiche `/actions/<SYMBOLE>/<sous-onglet>[/<vue>]`. Les
+    // douze onglets d'aujourd'hui y ont chacun une place (cf. legacyRedirects).
+    // Vues du lot 1 du labo : seuls Financiers, Détention et Événements sont
+    // découpés ; Valorisation, Risque et Analystes en ont une seule (lot 2).
+    tickerSubs: [
+      {
+        key: 'synthese',
+        label: 'Synthèse',
+        // Vue d'ensemble puis la carte halal (labo : `SyntheseView`).
+        screens: [tick('overview'), tick('halal')],
+        backRoutes: [
+          get(`${T}/tear-sheet`),
+          get(`${T}/ohlcv`),
+          get(`${T}/fundamentals`),
+          get(`${T}/price-target`),
+          get(`${T}/earnings-calendar`),
+          get(`${T}/dividends-splits`),
+          get(`${T}/news`),
+          get(`${T}/peers`),
+          get(`${T}/filing-alerts`),
+          get(`${T}/halal`),
+        ],
+      },
+      {
+        key: 'cours',
+        label: 'Cours',
+        screens: [tick('prices')],
+        backRoutes: [get(`${T}/ohlcv`), get(`${T}/technicals`)],
+      },
+      {
+        key: 'financiers',
+        label: 'Financiers',
+        // `etats` et `historique-long` montent tous deux l'onglet Fondamentaux,
+        // ancré en haut ou sur sa section longue.
+        views: [
+          { key: 'etats', label: 'États' },
+          { key: 'historique-long', label: 'Historique long' },
+          { key: 'qualite', label: 'Qualité' },
+        ],
+        screens: [tick('fundamentals'), tick('quality')],
+        backRoutes: [
+          get(`${T}/fundamentals`),
+          get(`${T}/fundamentals/ttm`),
+          get(`${T}/fundamentals/long`),
+          get(`${T}/quality`),
+        ],
+      },
+      {
+        key: 'valorisation',
+        label: 'Valorisation',
+        screens: [tick('valuation')],
+        // `/cost-of-capital` n'est pas lue : `/dcf` l'embarque (EXCLUDED_ROUTES).
+        // `/quality` sert le bloc ROIC − WACC.
+        backRoutes: [
+          get(`${T}/dcf`),
+          get(`${T}/relative-valuation`),
+          get(`${T}/valuation-bands`),
+          get(`${T}/shareholder-returns`),
+          get(`${T}/dividends-splits`),
+          get(`${T}/quality`),
+          get(`${T}/also-viewed`),
+        ],
+      },
+      {
+        key: 'risque',
+        label: 'Risque',
+        screens: [tick('risk')],
+        backRoutes: [
+          get(`${T}/risk-metrics`),
+          get(`${T}/volatility`),
+          get(`${T}/volatility-cones`),
+          get(`${T}/intraday-volatility`),
+          get(`${T}/implied-volatility`),
+        ],
+      },
+      {
+        key: 'analystes',
+        label: 'Analystes',
+        screens: [tick('analysts')],
+        backRoutes: [
+          get(`${T}/price-target`),
+          get(`${T}/recommendations`),
+          get(`${T}/analyst-estimates`),
+          get(`${T}/analyst-grades`),
+          get(`${T}/analyst-actions`),
+          get(`${T}/growth-estimates`),
+          get(`${T}/estimate-revisions`),
+          get(`${T}/earnings-surprises`),
+        ],
+      },
+      {
+        key: 'detention',
+        label: 'Détention',
+        // `hors-bourse` (R41-2) est né après le labo : sa vue s'ajoute aux cinq.
+        views: [
+          { key: 'inities', label: 'Initiés' },
+          { key: 'institutions', label: 'Institutions' },
+          { key: 'vente-a-decouvert', label: 'Vente à découvert' },
+          { key: 'hors-bourse', label: 'Hors bourse' },
+          { key: 'blocs', label: 'Blocs' },
+          { key: 'gouvernance', label: 'Gouvernance' },
+        ],
+        screens: [tick('smart-money'), tick('governance')],
+        backRoutes: [
+          get(`${T}/insiders`),
+          get(`${T}/holders`),
+          get(`${T}/short-interest`),
+          get(`${T}/off-exchange`),
+          get(`${T}/ownership-filings`),
+          get(`${T}/governance`),
+        ],
+      },
+      {
+        key: 'evenements',
+        label: 'Événements',
+        views: [
+          { key: 'calendrier', label: 'Calendrier' },
+          { key: 'actualites', label: 'Actualités' },
+          { key: 'alertes', label: 'Alertes' },
+          { key: 'depots-sec', label: 'Dépôts SEC' },
+        ],
+        screens: [tick('calendar'), tick('news')],
+        backRoutes: [
+          get(`${T}/earnings-calendar`),
+          get(`${T}/dividends-splits`),
+          get(`${T}/news`),
+          get(`${T}/filing-alerts`),
+          get(`${T}/filings`),
+          get(`${T}/filings/search`),
+        ],
+      },
+    ],
+  },
+  {
+    key: 'screener',
+    num: 2,
+    label: 'SCREENER',
+    path: '/screener',
+    // Les trois vues d'aujourd'hui (`filters`, `global`, `insiders`), passées à l'adresse.
+    subs: [
+      {
+        key: 'us',
+        label: 'US',
+        screens: [{ path: '/screener', panel: 'filters' }],
+        backRoutes: [get('/api/v1/screener'), get('/api/v1/screener/options')],
+      },
+      {
+        key: 'monde',
+        label: 'Monde',
+        screens: [{ path: '/screener', panel: 'global' }],
+        backRoutes: [get('/api/v1/screener/global'), get('/api/v1/screener/global/options')],
+      },
+      {
+        key: 'inities',
+        label: 'Initiés',
+        screens: [{ path: '/screener', panel: 'insiders' }],
+        backRoutes: [get('/api/v1/screener/insider-cluster-buys')],
+      },
+    ],
+  },
+  {
+    key: 'portefeuille',
+    num: 3,
+    label: 'PORTEFEUILLE',
+    path: '/portefeuille',
+    // Le sous-onglet local « Portefeuille » d'aujourd'hui se découpe en cinq
+    // (labo, tâche 8) ; Benchmark rejoint Performance ; Fiche d'ordre et Taille
+    // (F9a, F9b) sont nés après le labo et gardent leur place.
+    subs: [
+      {
+        key: 'synthese',
+        label: 'Synthèse',
+        // L'accueil `/` d'aujourd'hui (cartes de positions) vient ici.
+        screens: [{ path: '/' }, { path: '/portfolio', panel: 'portefeuille' }],
+        backRoutes: [get(`${P}/summary`), get(`${P}/history`), get(`${P}/benchmark`)],
+      },
+      {
+        key: 'performance',
+        label: 'Performance',
+        screens: [
+          { path: '/portfolio', panel: 'portefeuille' },
+          { path: '/portfolio', panel: 'benchmark' },
+        ],
+        backRoutes: [
+          get(`${P}/performance`),
+          get(`${P}/benchmark/composition`),
+          get(`${P}/benchmark/sector-gaps`),
+        ],
+      },
+      {
+        key: 'risque',
+        label: 'Risque',
+        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
+        backRoutes: [get(`${P}/risk`), get(`${P}/stress/historical`)],
+      },
+      {
+        key: 'transactions',
+        label: 'Transactions',
+        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
+        // `GET /screener` : l'autocomplétion du symbole dans le formulaire.
+        backRoutes: [
+          get(`${P}/transactions`),
+          `POST ${P}/transactions`,
+          `PUT ${P}/transactions/{tx_id}`,
+          `DELETE ${P}/transactions/{tx_id}`,
+          get('/api/v1/screener'),
+        ],
+      },
+      {
+        key: 'dca',
+        label: 'DCA',
+        // Lot 1 : les dividendes perçus seuls, lus dans /summary. Les routes DCA
+        // du back (objectif, versements) arrivent avec F2.
+        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
+        backRoutes: [get(`${P}/summary`)],
+      },
+      {
+        key: 'watchlist',
+        label: 'Watchlist',
+        screens: [{ path: '/portfolio', panel: 'watchlist' }],
+        backRoutes: [
+          get(`${P}/watchlist`),
+          `POST ${P}/watchlist`,
+          `DELETE ${P}/watchlist/{symbol}`,
+          get(`${P}/watchlist/metrics`),
+          get(`${P}/watchlist/chart`),
+          get(`${P}/watchlist/calendar`),
+          get(`${P}/watchlist/filings`),
+          get('/api/v1/screener'),
+        ],
+      },
+      {
+        key: 'fiche-ordre',
+        label: 'Fiche d’ordre',
+        screens: [{ path: '/portfolio', panel: 'fiche-ordre' }],
+        backRoutes: [get(`${P}/order-ticket`)],
+      },
+      {
+        key: 'taille',
+        label: 'Taille selon la volatilité',
+        screens: [{ path: '/portfolio', panel: 'taille' }],
+        backRoutes: [get(`${P}/sizing`)],
+      },
+    ],
+  },
+  {
+    key: 'marches',
+    num: 4,
+    label: 'MARCHÉS',
+    path: '/marches',
+    // Les neuf sous-onglets locaux d'aujourd'hui, un pour un. L'« Aperçu » du
+    // labo est un écran du lot 2 (F2) : pas de place vide ici.
+    subs: [
+      {
+        key: 'indices',
+        label: 'Indices',
+        screens: [{ path: '/markets', panel: 'indices' }],
+        backRoutes: [get(`${M}/indices`), get(`${P}/macro-context`)],
+      },
+      {
+        key: 'secteurs',
+        label: 'Secteurs',
+        screens: [{ path: '/markets', panel: 'sectors' }],
+        backRoutes: [
+          get(`${M}/sector-performance`),
+          get(`${M}/sectors`),
+          get(`${M}/sectors/{key}`),
+          get(`${M}/industries/{key}`),
+          get(`${M}/sector-fundamentals`),
+        ],
+      },
+      {
+        key: 'valorisation',
+        label: 'Valorisation',
+        screens: [{ path: '/markets', panel: 'valuation' }],
+        backRoutes: [get(`${M}/valuation-history`)],
+      },
+      {
+        key: 'devises',
+        label: 'Devises',
+        // /summary : l'exposition du portefeuille aux devises.
+        screens: [{ path: '/markets', panel: 'forex' }],
+        backRoutes: [get(`${M}/forex`), get(`${P}/summary`)],
+      },
+      {
+        key: 'matieres',
+        label: 'Matières premières',
+        screens: [{ path: '/markets', panel: 'commodities' }],
+        backRoutes: [get(`${M}/commodities`), get(`${P}/macro-context`)],
+      },
+      {
+        key: 'ipo',
+        label: 'IPO & splits',
+        screens: [{ path: '/markets', panel: 'ipo' }],
+        backRoutes: [get(`${M}/ipo-calendar`), get(`${M}/splits-calendar`)],
+      },
+      {
+        key: 'volatilite',
+        label: 'Volatilité',
+        screens: [{ path: '/markets', panel: 'volatility' }],
+        backRoutes: [get(`${M}/volatility`)],
+      },
+      {
+        key: 'mouvements',
+        label: 'Mouvements du jour',
+        screens: [{ path: '/markets', panel: 'movers' }],
+        backRoutes: [get(`${M}/movers`)],
+      },
+      {
+        key: 'seances',
+        label: 'Séances',
+        screens: [{ path: '/markets', panel: 'sessions' }],
+        backRoutes: [get(`${M}/sessions`)],
+      },
+    ],
+  },
+  {
+    key: 'macro',
+    num: 5,
+    label: 'MACRO',
+    path: '/macro',
+    // Sept sous-onglets (labo, tâche 8), chacun avec les `id` de MACRO_SECTIONS
+    // qu'il montera : les vingt-deux sections d'aujourd'hui, chacune une fois
+    // (tests/manifest.test.js). Les deux tableaux de bord sont lus par la page
+    // entière (bandeau de situation, politique, inflation, activité).
+    // L'explorateur de séries du labo (`series`) arrive avec F2.
+    subs: [
+      {
+        key: 'situation',
+        label: 'Situation',
+        sections: ['politique'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [get(`${MA}/us/dashboard`), get(`${MA}/eu/dashboard`)],
+      },
+      {
+        key: 'taux',
+        label: 'Taux',
+        sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [get(`${MA}/us/curve`), get(`${MA}/us/extended`), get(`${MA}/eu/curve`)],
+      },
+      {
+        key: 'inflation-activite',
+        label: 'Inflation et activité',
+        sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [
+          get(`${MA}/us/dashboard`),
+          get(`${MA}/eu/dashboard`),
+          get(`${MA}/us/extended`),
+          get(`${MA}/us/gdpnow`),
+          get(`${MA}/us/revisions/{series_key}`),
+        ],
+      },
+      {
+        key: 'liquidite-stress',
+        label: 'Liquidité et stress',
+        sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [
+          get(`${MA}/us/net-liquidity`),
+          get(`${MA}/us/extended`),
+          get(`${MA}/soma/holdings`),
+          get(`${MA}/us/regime/stress`),
+          get(`${MA}/us/regime/inflation-liquidity`),
+        ],
+      },
+      {
+        key: 'energie-matieres',
+        label: 'Énergie et matières',
+        sections: ['matieres', 'petrole', 'gaz', 'detroits'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [
+          get(`${MA}/us/extended`),
+          get(`${MA}/energy/petroleum`),
+          get(`${MA}/energy/gas-storage`),
+          get(`${MA}/portwatch/chokepoints`),
+        ],
+      },
+      {
+        key: 'positionnement',
+        label: 'Positionnement',
+        sections: ['positionnement', 'primary-dealers'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [get(`${MA}/cftc/positioning`), get(`${MA}/primary-dealers/positions`)],
+      },
+      {
+        key: 'agenda',
+        label: 'Agenda',
+        sections: ['publications'],
+        screens: [{ path: '/macro' }],
+        backRoutes: [get(`${MA}/us/calendar`)],
+      },
+    ],
+  },
+  {
+    key: 'actualites',
+    num: 6,
+    label: 'ACTUALITÉS',
+    path: '/actualites',
+    // Les deux blocs indépendants de la page `/news` d'aujourd'hui.
+    subs: [
+      {
+        key: 'marche',
+        label: 'Marché',
+        screens: [{ path: '/news' }],
+        backRoutes: [get(`${M}/news`)],
+      },
+      {
+        key: 'fomc',
+        label: 'Réunions du FOMC',
+        screens: [{ path: '/news' }],
+        backRoutes: [get(`${MA}/fomc/meetings`), get(`${MA}/fomc/meetings/{meeting_date}`)],
+      },
+    ],
+  },
+  {
+    key: 'fonds',
+    num: 7,
+    label: 'FONDS',
+    path: '/fonds',
+    // Les trois blocs de la page Fonds (F6a, F6b, F6c). Le livre est fictif :
+    // il ne se mélange jamais avec le vrai portefeuille.
+    subs: [
+      {
+        key: 'livre',
+        label: 'Livre fictif',
+        screens: [{ path: '/fonds' }],
+        backRoutes: [get('/api/v1/fund/book'), get('/api/v1/fund/scorecard')],
+      },
+      {
+        key: 'propositions',
+        label: 'Propositions',
+        screens: [{ path: '/fonds' }],
+        backRoutes: [get('/api/v1/fund/proposals')],
+      },
+      {
+        key: 'comite',
+        label: 'Comité',
+        screens: [{ path: '/fonds' }],
+        backRoutes: [
+          get('/api/v1/fund/committee'),
+          get('/api/v1/fund/committee/scores'),
+          get('/api/v1/fund/committee/ranking'),
+        ],
+      },
+    ],
+  },
+  {
+    key: 'exclusions',
+    num: 8,
+    label: 'EXCLUSIONS',
+    path: '/exclusions',
+    subs: [
+      {
+        key: 'listes',
+        label: 'Listes publiées',
+        screens: [{ path: '/exclusions' }],
+        backRoutes: [
+          get('/api/v1/exclusions'),
+          get('/api/v1/exclusions/check'),
+          get('/api/v1/exclusions/sources'),
+        ],
+      },
+    ],
+  },
+  {
+    key: 'outils',
+    num: 9,
+    label: 'OUTILS',
+    path: '/outils',
+    subs: [
+      {
+        key: 'objectif',
+        label: 'Simulateur d’objectif',
+        screens: [{ path: '/outils' }],
+        backRoutes: [get('/api/v1/goal/simulate')],
+      },
+      {
+        key: 'versements',
+        label: 'Fourchette de versements',
+        screens: [{ path: '/outils' }],
+        backRoutes: [get(`${P}/dca/projection`)],
+      },
+    ],
+  },
+];
+
+// La coquille, lue sur TOUS les écrans : aujourd'hui la recherche de la barre
+// du haut. Le voyant de santé et le rail (positions, watchlist) s'y ajoutent
+// avec la coquille terminal (F1-d).
+export const SHELL = {
+  key: 'coquille',
+  label: 'Coquille',
+  backRoutes: [get('/api/v1/search')],
+};
+
+// L'en-tête de la fiche, lu sur chacun de ses sous-onglets (`TickerPage`).
+export const TICKER_HEADER = {
+  key: 'en-tete-fiche',
+  label: 'En-tête de la fiche',
+  screens: [{ path: '/ticker/:symbol' }],
+  backRoutes: [get(`${T}/profile`), get(`${T}/quote`), get(`${T}/ratios`)],
+};
+
+// Écrans d'aujourd'hui qui n'auront pas de place, avec leur motif.
+export const REMOVED_SCREENS = {
+  '/monde':
+    "Carte WorldMonitor dans un cadre externe : supprimée par la spec du labo (2026-10-19), suppression rappelée dans l'arbitrage #442 sans objection. L'adresse renvoie vers 1 ACTIONS.",
+};
+
+// Routes du back volontairement SANS écran, avec leur motif. Les autres routes
+// sans écran sont « orphelines » : un lot à venir peut les brancher.
+export const EXCLUDED_ROUTES = {
+  'GET /': 'Page technique du service.',
+  'GET /health': 'Sonde de Railway, distincte de /api/v1/health.',
+  'GET /authorize/consent': 'Écran de consentement du connecteur (OAuth), servi par le back lui-même.',
+  'POST /authorize/consent': 'Écran de consentement du connecteur (OAuth), servi par le back lui-même.',
+  [get(`${T}/cost-of-capital`)]:
+    '/dcf en embarque le payload complet : deux appels pourraient afficher un WACC et une valeur par action calculés sur deux cours (api.js, commentaire de COST_OF_CAPITAL).',
+  [get(`${MA}/portwatch/ports/{port_id}`)]:
+    "Aucune liste de ports n'est servie pour en choisir un (api.js, au-dessus de fetchMacroChokepoints).",
+  [get(`${P}/transactions/{tx_id}`)]:
+    "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
+  [`POST ${P}/transactions/bulk`]: "Restauration complète, qui peut écraser l'historique.",
+  [get(`${T}/all`)]: 'Agrégat redondant avec les routes unitaires.',
+};
+
+const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
+
+function cleanPath(pathname) {
+  const bare = String(pathname ?? '').split(/[?#]/)[0];
+  return bare.split('/').filter(Boolean);
+}
+
+/**
+ * Lit une adresse : { tab, sub, view, symbol }, ou null si elle n'existe pas au
+ * manifeste. Un onglet nu (`/marches`) rend sub/view à null : c'est à la
+ * coquille de rediriger vers `defaultPath`. Le symbole est mis en capitales.
+ */
+export function resolveLocation(pathname) {
+  const seg = cleanPath(pathname);
+  if (seg.length === 0) return null;
+  const tab = byKey(seg[0]);
+  if (!tab) return null;
+
+  let symbol = null;
+  let rest = seg.slice(1);
+  let subs = tab.subs;
+
+  if (tab.ticker && rest.length > 0 && !tab.subs.some((s) => s.key === rest[0])) {
+    symbol = rest[0].toUpperCase();
+    rest = rest.slice(1);
+    subs = tab.tickerSubs;
+  }
+
+  const [subKey, viewKey, ...extra] = rest;
+  if (extra.length > 0) return null;
+  if (subKey === undefined) return { tab: tab.key, sub: null, view: null, symbol };
+
+  const sub = subs.find((s) => s.key === subKey);
+  if (!sub) return null;
+  if (viewKey === undefined) return { tab: tab.key, sub: sub.key, view: null, symbol };
+
+  const view = (sub.views ?? []).find((v) => v.key === viewKey);
+  if (!view) return null;
+  return { tab: tab.key, sub: sub.key, view: view.key, symbol };
+}
+
+/**
+ * Adresse d'arrivée d'un onglet : son premier sous-onglet. Pour ACTIONS, la
+ * Synthèse de la fiche quand un symbole est donné, l'accueil sinon.
+ */
+export function defaultPath(tabKey, symbol) {
+  const tab = byKey(tabKey);
+  if (!tab) return '/';
+  if (tab.ticker) {
+    return symbol ? `${tab.path}/${symbol}/${tab.tickerSubs[0].key}` : tab.path;
+  }
+  return `${tab.path}/${tab.subs[0].key}`;
+}

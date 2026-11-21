@@ -343,6 +343,19 @@ for (const stmt of mainAst.program.body) {
     const r = resolveImport(MAIN, stmt.source.value);
     if (r) mainImports[stmt.specifiers[0].local.name] = r;
   }
+  // F16 : `const X = lazy(() => import('./pages/X'))`. Mesuré le 2026-11-21 (F1-b) :
+  // sans cette branche, la mesure ne voyait plus AUCUNE page (« 0 pages a
+  // composant ») depuis que toutes les routes sont chargées à la demande.
+  if (stmt.type === 'VariableDeclaration') {
+    for (const v of stmt.declarations) {
+      const init = v.init;
+      if (v.id.type !== 'Identifier' || init?.type !== 'CallExpression' || init.callee.name !== 'lazy') continue;
+      const body = init.arguments[0]?.body;
+      if (body?.type !== 'CallExpression' || body.callee.type !== 'Import') continue;
+      const r = resolveImport(MAIN, body.arguments[0].value);
+      if (r) mainImports[v.id.name] = r;
+    }
+  }
 }
 const pages = []; // {path, component, files:Set}
 let routeElements = 0;
