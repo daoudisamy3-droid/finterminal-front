@@ -200,8 +200,9 @@ check('aucune couleur sémantique positive/négative, aucun badge de tendance',
 check('aucune couleur littérale', /#[0-9a-fA-F]{3,6}\b|rgb\(|hsl\(/.test(code), false);
 
 console.log('\nLa page est branchée');
+// F1-f-3 : chaque outil est un sous-onglet ; l'ordre se lit dans `PANELS`.
 check('section montée sur la page Outils, après le simulateur',
-  /<GoalSimulatorSection \/>\s*<DcaProjectionSection \/>/.test(read('src/pages/ToolsPage.jsx')), true);
+  /\{ key: 'objectif', Panel: GoalSimulatorSection \},\s*\{ key: 'versements', Panel: DcaProjectionSection \}/.test(read('src/pages/ToolsPage.jsx')), true);
 check('page /outils dans le smoke', read('scripts/smoke-pages.mjs').includes("'/outils'"), true);
 check('pas de grille à douze colonnes', /grid-cols-12/.test(code), false);
 

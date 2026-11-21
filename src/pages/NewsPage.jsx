@@ -55,10 +55,23 @@ import {
  * Une actualité est une actualité. Aucun mot de jugement, aucune couleur
  * sémantique (ni `semantic-positive`, ni `semantic-negative`), aucune flèche,
  * aucun score. `npm run check:news` le vérifie mécaniquement sur ce fichier.
+ *
+ * ## DEUX SOUS-ONGLETS, DEUX REQUÊTES SÉPARÉES (F1-f-3)
+ *
+ * C'est l'ADRESSE qui choisit le bloc (`/actualites/fomc` → `panel: 'fomc'`,
+ * manifest.js). Avant, les deux sous-onglets montaient la page entière : ouvrir
+ * « Réunions du FOMC » lisait aussi le fil Finnhub, dont le quota est de 60
+ * appels par minute. Le fil n'est plus demandé que sous « Marché ».
+ * `check:route-coverage` lit les clés ci-dessous.
  */
-export default function NewsPage() {
-  const { data, isLoading, isError } = useMarketNews();
-  const feed = isError ? null : readMarketNews(data);
+const PANELS = [
+  { key: 'marche', Panel: MarketFeed },
+  { key: 'fomc', Panel: FomcSection },
+];
+
+// `panel` : le bloc qu'ouvre l'adresse ; absent ou inconnu, le fil du marché.
+export default function NewsPage({ panel = 'marche' }) {
+  const { Panel } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
 
   return (
     <div className="px-4 py-6 sm:p-6">
@@ -72,31 +85,39 @@ export default function NewsPage() {
           </p>
         </header>
 
-        {/* Les réunions de la Fed d'abord : une liste courte et datée,
-            indépendante du fil (sa panne ne retire pas les articles). */}
-        <FomcSection />
-
-        {isLoading && <FeedSkeleton />}
-
-        {!isLoading && isError && <Refusal {...MARKET_NEWS_NETWORK} />}
-
-        {!isLoading && !isError && feed.status === FEED_MALFORMED && (
-          <Refusal {...MARKET_NEWS_MALFORMED} />
-        )}
-
-        {!isLoading && !isError && feed.status === FEED_REFUSED && (
-          <Refusal
-            {...(MARKET_NEWS_UNAVAILABLE[feed.reason] ||
-              MARKET_NEWS_UNAVAILABLE.unknown_reason)}
-            code={feed.servedReason}
-          />
-        )}
-
-        {!isLoading && !isError && feed.status === FEED_OK && (
-          <Feed feed={feed} />
-        )}
+        <Panel />
       </div>
     </div>
+  );
+}
+
+/** Le fil Finnhub et ses quatre états : sa seule requête vit ici. */
+function MarketFeed() {
+  const { data, isLoading, isError } = useMarketNews();
+  const feed = isError ? null : readMarketNews(data);
+
+  return (
+    <>
+      {isLoading && <FeedSkeleton />}
+
+      {!isLoading && isError && <Refusal {...MARKET_NEWS_NETWORK} />}
+
+      {!isLoading && !isError && feed.status === FEED_MALFORMED && (
+        <Refusal {...MARKET_NEWS_MALFORMED} />
+      )}
+
+      {!isLoading && !isError && feed.status === FEED_REFUSED && (
+        <Refusal
+          {...(MARKET_NEWS_UNAVAILABLE[feed.reason] ||
+            MARKET_NEWS_UNAVAILABLE.unknown_reason)}
+          code={feed.servedReason}
+        />
+      )}
+
+      {!isLoading && !isError && feed.status === FEED_OK && (
+        <Feed feed={feed} />
+      )}
+    </>
   );
 }
 

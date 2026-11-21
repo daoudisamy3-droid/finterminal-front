@@ -375,29 +375,31 @@ export const NAV = [
     path: '/macro',
     // Sept sous-onglets (labo, tâche 8), chacun avec les `id` de MACRO_SECTIONS
     // qu'il montera : les vingt-deux sections d'aujourd'hui, chacune une fois
-    // (tests/manifest.test.js). Les deux tableaux de bord sont lus par la page
-    // entière (bandeau de situation, politique, inflation, activité).
+    // (tests/manifest.test.js). Depuis F1-f-3 chaque `panel` est une clé de
+    // `PANELS` dans `MacroPage.jsx`, qui ne monte que ces sections ; les deux
+    // tableaux de bord ne sont lus que par les blocs qui en dépendent (bandeau
+    // de situation, politique, inflation, activité).
     // L'explorateur de séries du labo (`series`) arrive avec F2.
     subs: [
       {
         key: 'situation',
         label: 'Situation',
         sections: ['politique'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'situation' }],
         backRoutes: [get(`${MA}/us/dashboard`), get(`${MA}/eu/dashboard`)],
       },
       {
         key: 'taux',
         label: 'Taux',
         sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'taux' }],
         backRoutes: [get(`${MA}/us/curve`), get(`${MA}/us/extended`), get(`${MA}/eu/curve`)],
       },
       {
         key: 'inflation-activite',
         label: 'Inflation et activité',
         sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'inflation-activite' }],
         backRoutes: [
           get(`${MA}/us/dashboard`),
           get(`${MA}/eu/dashboard`),
@@ -410,7 +412,7 @@ export const NAV = [
         key: 'liquidite-stress',
         label: 'Liquidité et stress',
         sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'liquidite-stress' }],
         backRoutes: [
           get(`${MA}/us/net-liquidity`),
           get(`${MA}/us/extended`),
@@ -423,7 +425,7 @@ export const NAV = [
         key: 'energie-matieres',
         label: 'Énergie et matières',
         sections: ['matieres', 'petrole', 'gaz', 'detroits'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'energie-matieres' }],
         backRoutes: [
           get(`${MA}/us/extended`),
           get(`${MA}/energy/petroleum`),
@@ -435,14 +437,14 @@ export const NAV = [
         key: 'positionnement',
         label: 'Positionnement',
         sections: ['positionnement', 'primary-dealers'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'positionnement' }],
         backRoutes: [get(`${MA}/cftc/positioning`), get(`${MA}/primary-dealers/positions`)],
       },
       {
         key: 'agenda',
         label: 'Agenda',
         sections: ['publications'],
-        screens: [{ path: '/macro' }],
+        screens: [{ path: '/macro', panel: 'agenda' }],
         backRoutes: [get(`${MA}/us/calendar`)],
       },
     ],
@@ -452,18 +454,19 @@ export const NAV = [
     num: 6,
     label: 'ACTUALITÉS',
     path: '/actualites',
-    // Les deux blocs indépendants de la page `/news` d'aujourd'hui.
+    // Les deux blocs indépendants de la page `/news`, un par sous-onglet
+    // depuis F1-f-3 (`PANELS` de `NewsPage.jsx`).
     subs: [
       {
         key: 'marche',
         label: 'Marché',
-        screens: [{ path: '/news' }],
+        screens: [{ path: '/news', panel: 'marche' }],
         backRoutes: [get(`${M}/news`)],
       },
       {
         key: 'fomc',
         label: 'Réunions du FOMC',
-        screens: [{ path: '/news' }],
+        screens: [{ path: '/news', panel: 'fomc' }],
         backRoutes: [get(`${MA}/fomc/meetings`), get(`${MA}/fomc/meetings/{meeting_date}`)],
       },
     ],
@@ -473,25 +476,26 @@ export const NAV = [
     num: 7,
     label: 'FONDS',
     path: '/fonds',
-    // Les trois blocs de la page Fonds (F6a, F6b, F6c). Le livre est fictif :
-    // il ne se mélange jamais avec le vrai portefeuille.
+    // Les trois blocs de la page Fonds (F6a, F6b, F6c), un par sous-onglet
+    // depuis F1-f-3 (`PANELS` de `FundPage.jsx`). Le livre est fictif : il ne
+    // se mélange jamais avec le vrai portefeuille.
     subs: [
       {
         key: 'livre',
         label: 'Livre fictif',
-        screens: [{ path: '/fonds' }],
+        screens: [{ path: '/fonds', panel: 'livre' }],
         backRoutes: [get('/api/v1/fund/book'), get('/api/v1/fund/scorecard')],
       },
       {
         key: 'propositions',
         label: 'Propositions',
-        screens: [{ path: '/fonds' }],
+        screens: [{ path: '/fonds', panel: 'propositions' }],
         backRoutes: [get('/api/v1/fund/proposals')],
       },
       {
         key: 'comite',
         label: 'Comité',
-        screens: [{ path: '/fonds' }],
+        screens: [{ path: '/fonds', panel: 'comite' }],
         backRoutes: [
           get('/api/v1/fund/committee'),
           get('/api/v1/fund/committee/scores'),
@@ -527,13 +531,13 @@ export const NAV = [
       {
         key: 'objectif',
         label: 'Simulateur d’objectif',
-        screens: [{ path: '/outils' }],
+        screens: [{ path: '/outils', panel: 'objectif' }],
         backRoutes: [get('/api/v1/goal/simulate')],
       },
       {
         key: 'versements',
         label: 'Fourchette de versements',
-        screens: [{ path: '/outils' }],
+        screens: [{ path: '/outils', panel: 'versements' }],
         backRoutes: [get(`${P}/dca/projection`)],
       },
     ],

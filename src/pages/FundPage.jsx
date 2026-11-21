@@ -48,20 +48,24 @@ import {
  * - retrier les postes ou les lignes : l'ordre servi est gardé, un tri par
  *   résultat serait un classement que le back ne fait pas ;
  * - combler un `null` : chaque mesure à seuil dit son compte et son seuil.
+ *
+ * ## Trois sous-onglets, chacun ses requêtes (F1-f-3)
+ *
+ * C'est l'ADRESSE qui choisit le bloc (`/fonds/comite` → `panel: 'comite'`,
+ * manifest.js). Avant, les trois sous-onglets montaient la page entière et
+ * chacun lançait les SIX routes. Le bandeau « livre fictif » reste au-dessus de
+ * chaque bloc : il doit précéder toute ligne, quel que soit le sous-onglet.
+ * `check:route-coverage` lit les clés ci-dessous.
  */
-export default function FundPage() {
-  const book = useFundBook();
-  const score = useFundScorecard();
-  const journal = useFundProposals();
-  const bookV = bookView(book.data, book);
-  const scoreV = scorecardView(score.data, score);
-  const journalV = proposalsView(journal.data, journal);
-  const committee = useFundCommittee();
-  const scores = useFundCommitteeScores();
-  const ranking = useFundCommitteeRanking();
-  const committeeV = committeeView(committee.data, committee);
-  const scoresV = scoresView(scores.data, scores);
-  const rankingV = rankingView(ranking.data, ranking);
+const PANELS = [
+  { key: 'livre', Panel: BookPanel },
+  { key: 'propositions', Panel: ProposalsPanel },
+  { key: 'comite', Panel: CommitteePanel },
+];
+
+// `panel` : le bloc qu'ouvre l'adresse ; absent ou inconnu, le livre.
+export default function FundPage({ panel = 'livre' }) {
+  const { Panel } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
 
   return (
     <div className="px-4 py-6 sm:p-6">
@@ -73,41 +77,72 @@ export default function FundPage() {
           </p>
         </header>
 
-        <section>
-          <h2 className="text-base font-semibold mb-3">Tableau de bord</h2>
-          <Scorecard view={scoreV} />
-        </section>
-
-        <section>
-          <h2 className="text-base font-semibold mb-3">Lignes du livre</h2>
-          <Book view={bookV} />
-        </section>
-
-        <section>
-          <h2 className="text-base font-semibold mb-3">Journal des propositions</h2>
-          <Journal view={journalV} />
-        </section>
-
-        <section className="space-y-4">
-          <div>
-            <h2 className="text-base font-semibold">Comité noté</h2>
-            <p className="text-xs text-text-secondary mt-1">{COMMITTEE_INTRO}</p>
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold mb-2">Taux de réussite</h3>
-            <Scores view={scoresV} />
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold mb-2">Classement par parties tirées au sort</h3>
-            <Ranking view={rankingV} />
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold mb-2">Affirmations</h3>
-            <Committee view={committeeV} />
-          </div>
-        </section>
+        <Panel />
       </div>
     </div>
+  );
+}
+
+/** Livre fictif : `/fund/scorecard` et `/fund/book`, et elles seules. */
+function BookPanel() {
+  const book = useFundBook();
+  const score = useFundScorecard();
+  const bookV = bookView(book.data, book);
+  const scoreV = scorecardView(score.data, score);
+  return (
+    <>
+      <section>
+        <h2 className="text-base font-semibold mb-3">Tableau de bord</h2>
+        <Scorecard view={scoreV} />
+      </section>
+
+      <section>
+        <h2 className="text-base font-semibold mb-3">Lignes du livre</h2>
+        <Book view={bookV} />
+      </section>
+    </>
+  );
+}
+
+/** Propositions : `/fund/proposals` seule. */
+function ProposalsPanel() {
+  const journal = useFundProposals();
+  const journalV = proposalsView(journal.data, journal);
+  return (
+    <section>
+      <h2 className="text-base font-semibold mb-3">Journal des propositions</h2>
+      <Journal view={journalV} />
+    </section>
+  );
+}
+
+/** Comité : `/fund/committee`, `/scores` et `/ranking`, et elles seules. */
+function CommitteePanel() {
+  const committee = useFundCommittee();
+  const scores = useFundCommitteeScores();
+  const ranking = useFundCommitteeRanking();
+  const committeeV = committeeView(committee.data, committee);
+  const scoresV = scoresView(scores.data, scores);
+  const rankingV = rankingView(ranking.data, ranking);
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-base font-semibold">Comité noté</h2>
+        <p className="text-xs text-text-secondary mt-1">{COMMITTEE_INTRO}</p>
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold mb-2">Taux de réussite</h3>
+        <Scores view={scoresV} />
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold mb-2">Classement par parties tirées au sort</h3>
+        <Ranking view={rankingV} />
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold mb-2">Affirmations</h3>
+        <Committee view={committeeV} />
+      </div>
+    </section>
   );
 }
 
