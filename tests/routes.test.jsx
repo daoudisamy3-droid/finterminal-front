@@ -1,0 +1,154 @@
+import { Suspense } from 'react';
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter, Outlet, matchRoutes, useLocation, useRoutes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { NAV } from '../src/navigation/manifest.js';
+import { legacyToNew } from '../src/navigation/legacyRedirects.js';
+import { buildRoutes, mountedScreens, TICKER_LAYOUT } from '../src/navigation/routes.jsx';
+
+// Registre factice : un écran par adresse d'aujourd'hui, qui s'affiche par son
+// nom et son sous-onglet local. Les vraies pages ne sont pas chargées ici.
+const KEYS = [
+  '/', '/portfolio', '/markets', '/screener', '/macro', '/news', '/fonds', '/exclusions', '/outils',
+  ...['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valuation', 'smart-money', 'governance',
+    'halal', 'analysts', 'calendar', 'news'].map((t) => `${TICKER_LAYOUT}/${t}`),
+];
+const fake = (name) => function Fake({ panel }) {
+  return <p data-testid="ecran">{panel ? `${name}#${panel}` : name}</p>;
+};
+const SCREENS = Object.fromEntries(KEYS.map((k) => [k, fake(k)]));
+SCREENS[TICKER_LAYOUT] = function Layout() {
+  return <div data-testid="fiche"><Outlet /></div>;
+};
+const routes = buildRoutes(SCREENS);
+
+function Where() {
+  const { pathname, search, hash } = useLocation();
+  return <output data-testid="adresse">{`${pathname}${search}${hash}`}</output>;
+}
+function App() {
+  return <>{useRoutes(routes)}<Where /></>;
+}
+// « Page introuvable » garde la coquille d'aujourd'hui (barre du haut et sa
+// recherche), d'où le client de requêtes.
+// Elle se charge à la demande : un `Suspense`, comme dans main.jsx.
+const at = (path) => render(
+  <QueryClientProvider client={new QueryClient()}>
+    <MemoryRouter initialEntries={[path]}>
+      <Suspense fallback={<p>attente</p>}><App /></Suspense>
+    </MemoryRouter>
+  </QueryClientProvider>
+);
+const shown = () => screen.queryAllByTestId('ecran').map((e) => e.textContent);
+const address = () => screen.getByTestId('adresse').textContent;
+
+// Toutes les adresses du manifeste, la fiche sur RIO.
+const addresses = [];
+for (const tab of NAV) {
+  const groups = [[tab.path, tab.subs]];
+  if (tab.ticker) groups.push([`${tab.path}/RIO`, tab.tickerSubs]);
+  for (const [base, subs] of groups) {
+    for (const sub of subs) {
+      if (sub.views?.length) for (const v of sub.views) addresses.push([`${base}/${sub.key}/${v.key}`, sub, v]);
+      else addresses.push([`${base}/${sub.key}`, sub, null]);
+    }
+  }
+}
+
+describe('table déduite du manifeste', () => {
+  it('chaque adresse du manifeste a sa route, jamais la route « * »', () => {
+    // 1 accueil Recherche + 18 places de fiche + 35 sous-onglets des huit autres onglets.
+    expect(addresses.length).toBe(54);
+    for (const [path] of addresses) {
+      const m = matchRoutes(routes, path);
+      expect(m, path).not.toBeNull();
+      expect(m.at(-1).route.path, path).not.toBe('*');
+    }
+  });
+
+  it.each(addresses.map(([p, sub, view]) => [p, sub, view]))('%s monte les écrans de sa place', (path, sub, view) => {
+    at(path);
+    const expected = mountedScreens(sub, view).map((p) => {
+      const panel = sub.screens.find((s) => s.path === p && s.panel)?.panel;
+      return panel ? `${p}#${panel}` : p;
+    });
+    expect(shown()).toEqual(expected);
+    expect(address()).toBe(path);
+  });
+
+  it('la Synthèse d’une fiche monte la Vue d’ensemble puis Halal', () => {
+    at('/actions/RIO/synthese');
+    expect(shown()).toEqual([`${TICKER_LAYOUT}/overview`, `${TICKER_LAYOUT}/halal`]);
+    expect(screen.getByTestId('fiche')).toBeTruthy();
+  });
+
+  it('Détention › Gouvernance monte la gouvernance, pas Smart Money', () => {
+    at('/actions/RIO/detention/gouvernance');
+    expect(shown()).toEqual([`${TICKER_LAYOUT}/governance`]);
+  });
+
+  it('un sous-onglet local passe à la page : Marchés › Secteurs', () => {
+    at('/marches/secteurs');
+    expect(shown()).toEqual(['/markets#sectors']);
+  });
+
+  it('un écran absent du registre fait échouer la construction', () => {
+    const { ['/macro']: _omis, ...incomplet } = SCREENS;
+    expect(() => buildRoutes(incomplet)).toThrow(/\/macro/);
+  });
+});
+
+describe('adresses nues', () => {
+  it.each([
+    ['/marches', '/marches/indices'],
+    ['/fonds', '/fonds/livre'],
+    ['/screener', '/screener/us'],
+    ['/actions/RIO', '/actions/RIO/synthese'],
+    ['/actions/RIO/financiers', '/actions/RIO/financiers/etats'],
+    ['/actions/aixa.de/detention', '/actions/aixa.de/detention/inities'],
+  ])('%s → %s', (from, to) => {
+    at(from);
+    expect(address()).toBe(to);
+  });
+
+  it('/actions est l’accueil Recherche, sans redirection', () => {
+    at('/actions');
+    expect(address()).toBe('/actions');
+    expect(shown()).toEqual(['/']);
+  });
+});
+
+describe('anciennes adresses', () => {
+  it.each([
+    '/', '/portfolio', '/markets', '/news', '/monde', '/ticker/RIO',
+    ...['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valuation', 'smart-money', 'governance',
+      'halal', 'analysts', 'calendar', 'news'].map((t) => `/ticker/RIO/${t}`),
+  ])('%s mène à legacyToNew', (old) => {
+    at(old);
+    expect(address()).toBe(legacyToNew(old));
+  });
+
+  it.each(['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valuation', 'smart-money', 'governance',
+    'halal', 'analysts', 'calendar', 'news'])('l’ancien onglet %s monte CET écran à sa nouvelle place', (t) => {
+    at(`/ticker/RIO/${t}`);
+    expect(shown()).toContain(`${TICKER_LAYOUT}/${t}`);
+  });
+
+  it('la requête et l’ancre suivent la redirection (formulaire #nouvelle)', () => {
+    at('/portfolio?x=1#nouvelle');
+    expect(address()).toBe('/portefeuille/synthese?x=1#nouvelle');
+  });
+
+  it('`matchRoutes` laisse une ancienne adresse à la route « * »', () => {
+    expect(matchRoutes(routes, '/ticker/RIO/valuation').at(-1).route.path).toBe('*');
+  });
+});
+
+describe('adresse inconnue', () => {
+  it.each(['/actions/RIO/inexistant/xx', '/inexistant', '/marches/indices/x'])('%s : Page introuvable', async (p) => {
+    at(p);
+    expect(await screen.findByText('Page introuvable', {}, { timeout: 5000 })).toBeTruthy();
+    expect(shown()).toEqual([]);
+  });
+});

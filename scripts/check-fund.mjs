@@ -253,7 +253,8 @@ section('Ce que l’écran s’interdit');
   check('aucun appel d’écriture', /apiClient\.(post|put|patch|delete)\(['"`]\/api\/v1\/fund/.test(read('src/lib/api.js')), false);
   check('aucun seuil écrit en dur (25, 17, 378, 756)', /\b(378|756)\b/.test(served), false);
   check('bandeau « aucun ordre » présent', /Aucun ordre n’a jamais été passé/.test(read('src/components/fund/fundLabels.js')), true);
-  check('route déclarée', /path="\/fonds"/.test(read('src/main.jsx')), true);
+  // F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
+  check('route déclarée', /'\/fonds': FundPage,/.test(read('src/main.jsx')), true);
   check('route dans le test navigateur', /'\/fonds'/.test(read('scripts/smoke-pages.mjs')), true);
   check('entrée de navigation', /to: '\/fonds'/.test(read('src/components/layout/Sidebar.jsx')), true);
   check('trois états de ligne traduits', Object.keys(FUND_LINE_STATUS), ['PENDING_ENTRY', 'OPEN', 'CLOSED']);

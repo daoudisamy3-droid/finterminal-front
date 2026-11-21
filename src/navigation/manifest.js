@@ -1,7 +1,8 @@
 // Manifeste de navigation (F1-b) : l'UNIQUE description de l'arborescence à
 // neuf onglets que la coquille terminal affichera (F1-c à F1-f). Porté de la
-// tâche 4 du labo (lot 1), adapté au front d'aujourd'hui. Module pur : rien ne
-// le lit encore à l'écran.
+// tâche 4 du labo (lot 1), adapté au front d'aujourd'hui. Module pur. Depuis
+// F1-c, la table de routes en est DÉDUITE (`routes.jsx`) : chaque adresse monte
+// les `screens` de sa place, et rien d'autre.
 //
 // Neuf onglets et non six : arbitrage `#442` du back, tranché par Daoudi le
 // 2026-11-21 (« 7: fonds, 8: exclusions, 9: équipes »). Aucune page « Équipes »
@@ -39,13 +40,18 @@ export const NAV = [
     label: 'ACTIONS',
     path: '/actions',
     ticker: true,
-    // Accueil Recherche : écran neuf du lot 1 (F1-c), aucun écran d'aujourd'hui.
-    // La recherche de titre qu'il portera est celle de la coquille (`SHELL`).
-    subs: [{ key: 'recherche', label: 'Recherche', screens: [], backRoutes: [] }],
+    // Accueil Recherche. F1-c : il monte l'accueil d'aujourd'hui (`/`) tel quel,
+    // comme le labo (`ActionsHome`) ; ses cartes de positions rejoindront
+    // 3 PORTEFEUILLE › Synthèse quand la coquille (F1-d) portera la recherche.
+    subs: [
+      { key: 'recherche', label: 'Recherche', screens: [{ path: '/' }], backRoutes: [get(`${P}/summary`)] },
+    ],
     // Sous-onglets d'une fiche `/actions/<SYMBOLE>/<sous-onglet>[/<vue>]`. Les
     // douze onglets d'aujourd'hui y ont chacun une place (cf. legacyRedirects).
     // Vues du lot 1 du labo : seuls Financiers, Détention et Événements sont
     // découpés ; Valorisation, Risque et Analystes en ont une seule (lot 2).
+    // Une vue nomme l'écran qu'elle monte (`screen`, un des `screens` de son
+    // sous-onglet) ; un sous-onglet sans vue les monte tous, l'un sous l'autre.
     tickerSubs: [
       {
         key: 'synthese',
@@ -77,9 +83,9 @@ export const NAV = [
         // `etats` et `historique-long` montent tous deux l'onglet Fondamentaux,
         // ancré en haut ou sur sa section longue.
         views: [
-          { key: 'etats', label: 'États' },
-          { key: 'historique-long', label: 'Historique long' },
-          { key: 'qualite', label: 'Qualité' },
+          { key: 'etats', label: 'États', screen: tick('fundamentals').path },
+          { key: 'historique-long', label: 'Historique long', screen: tick('fundamentals').path },
+          { key: 'qualite', label: 'Qualité', screen: tick('quality').path },
         ],
         screens: [tick('fundamentals'), tick('quality')],
         backRoutes: [
@@ -137,12 +143,12 @@ export const NAV = [
         label: 'Détention',
         // `hors-bourse` (R41-2) est né après le labo : sa vue s'ajoute aux cinq.
         views: [
-          { key: 'inities', label: 'Initiés' },
-          { key: 'institutions', label: 'Institutions' },
-          { key: 'vente-a-decouvert', label: 'Vente à découvert' },
-          { key: 'hors-bourse', label: 'Hors bourse' },
-          { key: 'blocs', label: 'Blocs' },
-          { key: 'gouvernance', label: 'Gouvernance' },
+          { key: 'inities', label: 'Initiés', screen: tick('smart-money').path },
+          { key: 'institutions', label: 'Institutions', screen: tick('smart-money').path },
+          { key: 'vente-a-decouvert', label: 'Vente à découvert', screen: tick('smart-money').path },
+          { key: 'hors-bourse', label: 'Hors bourse', screen: tick('smart-money').path },
+          { key: 'blocs', label: 'Blocs', screen: tick('smart-money').path },
+          { key: 'gouvernance', label: 'Gouvernance', screen: tick('governance').path },
         ],
         screens: [tick('smart-money'), tick('governance')],
         backRoutes: [
@@ -158,10 +164,10 @@ export const NAV = [
         key: 'evenements',
         label: 'Événements',
         views: [
-          { key: 'calendrier', label: 'Calendrier' },
-          { key: 'actualites', label: 'Actualités' },
-          { key: 'alertes', label: 'Alertes' },
-          { key: 'depots-sec', label: 'Dépôts SEC' },
+          { key: 'calendrier', label: 'Calendrier', screen: tick('calendar').path },
+          { key: 'actualites', label: 'Actualités', screen: tick('news').path },
+          { key: 'alertes', label: 'Alertes', screen: tick('news').path },
+          { key: 'depots-sec', label: 'Dépôts SEC', screen: tick('news').path },
         ],
         screens: [tick('calendar'), tick('news')],
         backRoutes: [
@@ -214,8 +220,9 @@ export const NAV = [
       {
         key: 'synthese',
         label: 'Synthèse',
-        // L'accueil `/` d'aujourd'hui (cartes de positions) vient ici.
-        screens: [{ path: '/' }, { path: '/portfolio', panel: 'portefeuille' }],
+        // L'accueil `/` d'aujourd'hui (cartes de positions) viendra ici ; en
+        // attendant (F1-c), il est monté par 1 ACTIONS › Recherche.
+        screens: [{ path: '/portfolio', panel: 'portefeuille' }],
         backRoutes: [get(`${P}/summary`), get(`${P}/history`), get(`${P}/benchmark`)],
       },
       {
@@ -550,7 +557,7 @@ export const TICKER_HEADER = {
 // Écrans d'aujourd'hui qui n'auront pas de place, avec leur motif.
 export const REMOVED_SCREENS = {
   '/monde':
-    "Carte WorldMonitor dans un cadre externe : supprimée par la spec du labo (2026-10-19), suppression rappelée dans l'arbitrage #442 sans objection. L'adresse renvoie vers 1 ACTIONS.",
+    "Carte WorldMonitor dans un cadre externe : supprimée par la spec du labo (2026-10-19), suppression rappelée dans l'arbitrage #442 sans objection. Page retirée du code en F1-c ; l'adresse renvoie vers 1 ACTIONS.",
 };
 
 // Routes du back volontairement SANS écran, avec leur motif. Les autres routes

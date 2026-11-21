@@ -682,8 +682,9 @@ check(
 console.log('\nLa page est atteignable');
 
 const MAIN = code('main.jsx');
-check('la route /news existe', /path="\/news"/.test(MAIN), true);
-check('et rend NewsPage', /element=\{<NewsPage\s*\/>\}/.test(MAIN), true);
+// F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
+check('la route /news existe', /'\/news': NewsPage,/.test(MAIN), true);
+check('et rend NewsPage', /useRoutes\(routes\)/.test(MAIN) && /const routes = buildRoutes\(SCREENS\);/.test(MAIN), true);
 // F16 : les écrans se chargent à la demande ; l'import statique a laissé la place à `lazy`.
 check('NewsPage est importée (à la demande)', /const NewsPage = lazy\(\(\) => import\('\.\/pages\/NewsPage'\)\)/.test(MAIN), true);
 

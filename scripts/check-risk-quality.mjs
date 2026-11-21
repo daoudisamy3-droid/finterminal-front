@@ -93,7 +93,8 @@ check('TICKER_FAMILIES.QUALITY', API_SOURCE.includes("QUALITY: 'quality'"), true
 check('fetchPortfolioPerformance', API_SOURCE.includes("'/api/v1/portfolio/performance'"), true);
 const TABS_SOURCE = readFileSync(join(HERE, '..', 'src', 'components', 'ticker', 'TickerTabs.jsx'), 'utf-8');
 const slugs = [...TABS_SOURCE.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-check('douze onglets, Risque après Prix, Qualité après Fondamentaux', slugs, [
+// F1-c : onze onglets, Halal monté par la Synthèse (manifeste), plus d'onglet à lui.
+check('onze onglets, Risque après Prix, Qualité après Fondamentaux', slugs, [
   'overview',
   'prices',
   'risk',
@@ -102,14 +103,14 @@ check('douze onglets, Risque après Prix, Qualité après Fondamentaux', slugs, 
   'valuation',
   'smart-money',
   'governance',
-  'halal',
   'analysts',
   'calendar',
   'news',
 ]);
+// Chaque onglet est un écran du registre de main.jsx (les adresses viennent du manifeste).
 const MAIN_SOURCE = readFileSync(join(HERE, '..', 'src', 'main.jsx'), 'utf-8');
-for (const slug of slugs) {
-  check(`route ${slug}`, MAIN_SOURCE.includes(`path="${slug}"`), true);
+for (const slug of [...slugs, 'halal']) {
+  check(`écran ${slug}`, MAIN_SOURCE.includes(`'/ticker/:symbol/${slug}':`), true);
 }
 const PRICES_SOURCE = readFileSync(join(HERE, '..', 'src', 'pages', 'ticker-tabs', 'PricesTab.jsx'), 'utf-8');
 check('la carte GARCH a quitté l’onglet Prix', PRICES_SOURCE.includes('<VolatilityCard'), false);

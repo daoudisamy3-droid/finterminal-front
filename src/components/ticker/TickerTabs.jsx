@@ -1,4 +1,5 @@
 import { NavLink, useParams } from 'react-router-dom';
+import { legacyToNew } from '../../navigation/legacyRedirects';
 import {
   LayoutGrid,
   CandlestickChart,
@@ -6,7 +7,6 @@ import {
   Calculator,
   Users,
   Scale,
-  ShieldCheck,
   TrendingUp,
   Calendar,
   Newspaper,
@@ -31,6 +31,14 @@ import {
 // les 300 px de barre d'un écran de 400 px ; elles en débordaient de 8.
 //
 // `overflow-x-auto` reste en dernier filet, pour un écran encore plus étroit.
+//
+// F1-c : onze onglets. Chaque `slug` garde le nom de l'onglet d'aujourd'hui et
+// le lien mène à SA place du manifeste (`legacyToNew`) : Fondamentaux vers
+// Financiers › États, Smart Money vers Détention › Initiés… Halal n'a plus
+// d'onglet : la Synthèse le monte sous la Vue d'ensemble (manifeste), et deux
+// onglets allumés pour une même adresse auraient menti. Paliers inchangés :
+// mesurés à douze, ils tiennent à onze. La barre à huit sous-onglets et ses
+// vues sont F1-e.
 const TABS = [
   { slug: 'overview', label: "Vue d'ensemble", short: 'Synthèse', icon: LayoutGrid },
   { slug: 'prices', label: 'Prix & Graphique', short: 'Prix', icon: CandlestickChart },
@@ -40,7 +48,6 @@ const TABS = [
   { slug: 'valuation', label: 'Valorisation', short: 'Valorisation', icon: Calculator },
   { slug: 'smart-money', label: 'Smart Money', short: 'Smart Money', icon: Users },
   { slug: 'governance', label: 'Gouvernance', short: 'Gouvernance', icon: Scale },
-  { slug: 'halal', label: 'Halal', short: 'Halal', icon: ShieldCheck },
   { slug: 'analysts', label: 'Analystes', short: 'Analystes', icon: TrendingUp },
   { slug: 'calendar', label: 'Calendrier', short: 'Calendrier', icon: Calendar },
   { slug: 'news', label: 'News & Filings', short: 'News', icon: Newspaper },
@@ -54,7 +61,7 @@ export default function TickerTabs() {
       {TABS.map(({ slug, label, short, icon: Icon }) => (
         <NavLink
           key={slug}
-          to={`/ticker/${symbol}/${slug}`}
+          to={legacyToNew(`/ticker/${symbol}/${slug}`)}
           title={label}
           aria-label={label}
           className={({ isActive }) =>

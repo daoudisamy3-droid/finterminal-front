@@ -90,9 +90,10 @@ const PORTFOLIO_TABS = [
   { id: 'taille', label: 'Taille selon la volatilité', icon: Scale },
 ];
 
-export default function PortfolioPage() {
+// `panel` : le sous-onglet local qu'ouvre l'adresse (`/portefeuille/watchlist`, F1-c).
+export default function PortfolioPage({ panel = 'portefeuille' }) {
   const { data, isLoading, isError } = usePortfolioSummary();
-  const [tab, setTab] = useState('portefeuille');
+  const [tab, setTab] = useState(panel);
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex">

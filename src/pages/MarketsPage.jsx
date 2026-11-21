@@ -18,8 +18,9 @@ import { SEMANTIC_COLORS } from '../components/markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-export default function MarketsPage() {
-  const [active, setActive] = useState('indices');
+// `panel` : le sous-onglet local qu'ouvre l'adresse (`/marches/secteurs`, F1-c).
+export default function MarketsPage({ panel = 'indices' }) {
+  const [active, setActive] = useState(panel);
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex" style={{ scrollBehavior: 'smooth' }}>

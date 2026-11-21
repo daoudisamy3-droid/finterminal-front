@@ -138,7 +138,8 @@ check('le DCF lit bien la famille dcf', HOOK_SOURCES.includes('TICKER_FAMILIES.D
 
 const TABS_SOURCE = readFileSync(join(HERE, '..', 'src', 'components', 'ticker', 'TickerTabs.jsx'), 'utf-8');
 const slugs = [...TABS_SOURCE.matchAll(/slug: '([a-z-]+)'/g)].map((m) => m[1]);
-check('douze onglets, inchangés : aucun onglet ajouté par ce chantier', slugs, [
+// F1-c : onze, Halal ayant rejoint la Synthèse ; aucun onglet ajouté par ce chantier.
+check('onze onglets : aucun onglet ajouté par ce chantier', slugs, [
   'overview',
   'prices',
   'risk',
@@ -147,7 +148,6 @@ check('douze onglets, inchangés : aucun onglet ajouté par ce chantier', slugs,
   'valuation',
   'smart-money',
   'governance',
-  'halal',
   'analysts',
   'calendar',
   'news',

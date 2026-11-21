@@ -93,14 +93,15 @@ const VIEWS = [
   { key: 'global', label: 'Présélection mondiale' },
 ];
 
-export default function ScreenerPage() {
+// `panel` : la vue qu'ouvre l'adresse (`/screener/monde`, F1-c).
+export default function ScreenerPage({ panel = 'filters' }) {
   // Deux vues, et la seconde est une VUE À PART et pas un filtre de plus.
   // `min_insider_buyers` existe aussi sur `/screener` et suffirait si la seule
   // question était de filtrer. Elle ne l'est pas : la donnée porte une FENÊTRE
   // et un JEU nommés, qu'un tableau de screener générique ne mettrait nulle
   // part en évidence — et laisser croire que « récemment » veut dire cette
   // semaine serait faux de cinq mois.
-  const [view, setView] = useState('filters');
+  const [view, setView] = useState(panel);
 
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [metricFilters, setMetricFilters] = useState(EMPTY_METRIC_FILTERS);

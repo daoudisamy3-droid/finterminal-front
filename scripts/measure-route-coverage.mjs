@@ -357,31 +357,42 @@ for (const stmt of mainAst.program.body) {
     }
   }
 }
+// F1-c : les adresses servies sont déduites du manifeste (`navigation/routes.jsx`),
+// et main.jsx ne porte plus d'arbre `<Routes>` mais le REGISTRE des écrans,
+// `const SCREENS = { '<adresse d'aujourd'hui>': Composant, … }`. Une « page »
+// de cette mesure est une entrée du registre ; une entrée dont l'adresse
+// prolonge une autre (`/ticker/:symbol/risk` sous `/ticker/:symbol`) hérite de
+// ce que lit la mise en page, comme une route enfant héritait de son parent.
 const pages = []; // {path, component, files:Set}
 let routeElements = 0;
-function readRoute(el, parentPath, parentFiles) {
-  routeElements += 1;
-  const attrs = Object.fromEntries(
-    el.openingElement.attributes.filter((a) => a.type === 'JSXAttribute').map((a) => [a.name.name, a.value])
-  );
-  const path = attrs.path?.value ?? null;
-  const elementExpr = attrs.element?.expression;
-  const comp = elementExpr?.type === 'JSXElement' ? elementExpr.openingElement.name.name : null;
-  const full = path == null ? parentPath : path.startsWith('/') ? path : `${parentPath}/${path}`;
-  let filesHere = parentFiles;
-  if (comp && mainImports[comp]) {
-    const entry = resolveExport(mainImports[comp], 'default');
-    filesHere = new Set([...parentFiles, ...reachSymbols(entry.file, entry.local)]);
-    if (path != null) pages.push({ path: full, component: comp, files: filesHere });
+const registry = []; // [{path, comp}]
+walk(mainAst, (n) => {
+  if (n.type !== 'VariableDeclarator' || n.id?.name !== 'SCREENS' || n.init?.type !== 'ObjectExpression') return;
+  for (const prop of n.init.properties) {
+    const path = prop.key?.type === 'StringLiteral' ? prop.key.value : null;
+    const comp = prop.value?.type === 'Identifier' ? prop.value.name : null;
+    if (path == null || comp == null) failures.push('main.jsx : entrée de SCREENS illisible (clé chaîne, valeur composant attendues)');
+    else registry.push({ path, comp });
   }
-  for (const child of el.children.filter((c) => c.type === 'JSXElement')) {
-    if (child.openingElement.name.name === 'Route') readRoute(child, full, filesHere);
-  }
-}
-walk(mainAst, (n, anc) => {
-  if (n.type !== 'JSXElement' || n.openingElement.name.name !== 'Routes') return;
-  for (const child of n.children.filter((c) => c.type === 'JSXElement')) readRoute(child, '', new Set());
 });
+if (registry.length === 0) failures.push('main.jsx : registre SCREENS introuvable');
+const ownFiles = new Map();
+for (const { path, comp } of registry) {
+  routeElements += 1;
+  if (!mainImports[comp]) {
+    failures.push(`main.jsx : ${comp} (SCREENS['${path}']) n'est pas importé`);
+    continue;
+  }
+  const entry = resolveExport(mainImports[comp], 'default');
+  ownFiles.set(path, reachSymbols(entry.file, entry.local));
+}
+const isParentOf = (parent, child) => parent !== '/' && child.startsWith(`${parent}/`);
+for (const { path, comp } of registry) {
+  if (!ownFiles.has(path)) continue;
+  const files = new Set(ownFiles.get(path));
+  for (const [p, f] of ownFiles) if (isParentOf(p, path)) for (const x of f) files.add(x);
+  pages.push({ path, component: comp, files });
+}
 for (const u of unresolvedRefs) failures.push(`symbole importe introuvable : ${u}`);
 
 // --- 5. Rapprochement avec le back -----------------------------------------
@@ -484,7 +495,7 @@ const result = {
 
 if (OUT_PATH) writeFileSync(resolve(ROOT, OUT_PATH), `${JSON.stringify(result, null, 2)}\n`);
 console.log(`back: ${result.back.api_routes} routes API (${result.back.api_paths} chemins), ${result.back.mcp_tools} outils MCP`);
-console.log(`front: ${files.length} fichiers, ${routeElements} <Route>, ${pages.length} pages a composant`);
+console.log(`front: ${files.length} fichiers, ${routeElements} ecrans au registre,${pages.length} pages a composant`);
 console.log(`atteintes par une page ${result.counts.reached_by_page} | appelees hors page ${result.counts.called_not_reached} | declarees non appelees ${result.counts.declared_not_called} | absentes ${result.counts.absent}`);
 for (const f of failures) console.log(`ECHEC ${f}`);
 process.exit(failures.length ? 1 : 0);

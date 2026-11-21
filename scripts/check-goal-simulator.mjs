@@ -189,7 +189,8 @@ check('aucune couleur sémantique positive/négative, aucun badge de tendance',
 check('aucune couleur littérale', /#[0-9a-fA-F]{3,6}\b|rgb\(|hsl\(/.test(code), false);
 
 console.log('\nLa page est branchée');
-check('route /outils', read('src/main.jsx').includes('path="/outils"'), true);
+// F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
+check('route /outils', read('src/main.jsx').includes("'/outils': ToolsPage,"), true);
 check('page dans la barre latérale', read('src/components/layout/Sidebar.jsx').includes("to: '/outils'"), true);
 check('page dans le smoke', read('scripts/smoke-pages.mjs').includes("'/outils'"), true);
 check('pas de grille à douze colonnes', /grid-cols-12/.test(code), false);

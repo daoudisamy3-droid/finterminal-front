@@ -14,11 +14,16 @@
 //   - une route déclarée par un sous-onglet n'est atteinte par AUCUN des écrans
 //     qu'il monte (une déclaration qui ment) ; idem pour la coquille et
 //     l'en-tête de fiche, qui doivent être atteints par CHAQUE écran qu'ils couvrent ;
-//   - un écran de `main.jsx` n'a ni place au manifeste ni motif de suppression ;
-//   - un écran nommé au manifeste n'existe pas dans `main.jsx` ;
+//   - un écran du registre de `main.jsx` (SCREENS, F1-c) n'a ni place au
+//     manifeste ni motif de suppression ;
+//   - un écran nommé au manifeste n'existe pas au registre ;
+//   - une vue nomme un écran (`screen`) que son sous-onglet ne déclare pas ;
 //   - un sous-onglet local nommé (`panel`) n'existe pas dans sa page ;
-//   - une adresse de `main.jsx` ne mène pas, par redirection, à un emplacement
-//     du manifeste qui monte son écran ;
+//   - l'adresse d'aujourd'hui d'un écran (sa clé au registre) ne mène pas, par
+//     redirection, à un emplacement du manifeste qui monte CET écran — depuis
+//     F1-c c'est ce que le routeur fait réellement, puisqu'il monte les écrans
+//     de chaque place (`navigation/routes.jsx`) ;
+//   - un écran supprimé est encore au registre, ou son adresse ne redirige pas ;
 //   - une exclusion n'a pas de motif, vise une route absente du back, ou une
 //     route aussi déclarée affichée ; ou les comptes ne bouclent pas.
 // Une route atteinte par un écran mais déclarée par aucun de ses sous-onglets
@@ -98,7 +103,7 @@ const places = []; // {where, screens:[{path,panel}], backRoutes}
 for (const tab of NAV) {
   for (const sub of [...tab.subs, ...(tab.tickerSubs ?? [])]) {
     const kind = (tab.tickerSubs ?? []).includes(sub) ? `${tab.key}/:symbol/${sub.key}` : `${tab.key}/${sub.key}`;
-    places.push({ where: kind, screens: sub.screens ?? [], backRoutes: sub.backRoutes ?? [] });
+    places.push({ where: kind, screens: sub.screens ?? [], views: sub.views, backRoutes: sub.backRoutes ?? [] });
   }
 }
 places.push({ where: TICKER_HEADER.key, screens: TICKER_HEADER.screens, backRoutes: TICKER_HEADER.backRoutes, every: true });
@@ -117,13 +122,18 @@ const coveredBy = (pl) => (pl.every ? tickerPages : [...new Set(pl.screens.map((
 // 3a. Aucune déclaration ne ment.
 for (const pl of places) {
   for (const s of pl.screens) {
-    if (!reached.has(s.path)) errors.push(`${pl.where} : écran ${s.path} absent de main.jsx`);
+    if (!reached.has(s.path)) errors.push(`${pl.where} : écran ${s.path} absent du registre de main.jsx`);
     if (s.panel) {
       const src = PANEL_SOURCES[s.path];
       const text = src ? readFileSync(join(ROOT, src), 'utf8') : '';
       if (!new RegExp(`(?:id|key): '${s.panel}'`).test(text)) {
         errors.push(`${pl.where} : sous-onglet local « ${s.panel} » introuvable pour ${s.path}`);
       }
+    }
+  }
+  for (const v of pl.views ?? []) {
+    if (!pl.screens.some((s) => s.path === v.screen)) {
+      errors.push(`${pl.where}/${v.key} : la vue monte ${v.screen}, que son sous-onglet ne déclare pas`);
     }
   }
   if (pl.screens.length === 0 && pl.backRoutes.length > 0) {
@@ -158,8 +168,11 @@ for (const page of pagePaths) {
   for (const pl of places) if (coveredBy(pl).includes(page)) for (const r of pl.backRoutes) declared.add(r);
   for (const r of reached.get(page)) if (!declared.has(r)) unplaced.push(`${r} (${page})`);
 }
+// F1-c : un écran supprimé a quitté le code ; son adresse, elle, redirige.
 for (const page of Object.keys(REMOVED_SCREENS)) {
-  if (!reached.has(page)) errors.push(`écran supprimé absent de main.jsx : ${page}`);
+  if (reached.has(page)) errors.push(`écran supprimé encore au registre de main.jsx : ${page}`);
+  const target = legacyToNew(page);
+  if (!target || !resolveLocation(target)) errors.push(`écran supprimé ${page} : son adresse ne mène à aucune place`);
 }
 
 // 3c. Chaque adresse d'aujourd'hui mène à la place de son écran.
@@ -170,7 +183,11 @@ const sameScreen = (loc, page) => {
   const subs = loc.symbol ? tab.tickerSubs : tab.subs;
   const subKey = loc.sub ?? resolveLocation(defaultPath(loc.tab, loc.symbol))?.sub;
   const sub = subs.find((s) => s.key === subKey);
-  const screens = (sub?.screens ?? []).map((s) => s.path);
+  // Une vue ne monte que SON écran : Détention › Gouvernance, pas Smart Money.
+  // (Sous-onglet nu : le routeur mène à sa première vue.)
+  const viewKey = loc.view ?? sub?.views?.[0]?.key;
+  const view = sub?.views?.find((v) => v.key === viewKey);
+  const screens = view ? [view.screen] : (sub?.screens ?? []).map((s) => s.path);
   return page === '/ticker/:symbol' ? screens.length > 0 : screens.includes(page);
 };
 let redirects = 0;
@@ -199,7 +216,7 @@ const shown = back.filter((r) => displayed.has(r));
 const orphans = back.filter((r) => !displayed.has(r) && !has(EXCLUDED_ROUTES, r));
 
 console.log(`gel du back : ${back.length} routes (${fixture._provenance.back_commit.slice(0, 7)})`);
-console.log(`ecrans de main.jsx : ${pagePaths.length}, dont ${redirects} rediriges et ${Object.keys(REMOVED_SCREENS).length} supprime(s)`);
+console.log(`ecrans du registre de main.jsx : ${pagePaths.length}, dont ${redirects} rediriges et ${Object.keys(REMOVED_SCREENS).length} supprime(s)`);
 console.log(`affichees : ${shown.length} / exclues : ${excluded.length} / orphelines : ${orphans.length}`);
 if (orphans.length) {
   console.log('orphelines :');
