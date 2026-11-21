@@ -93,49 +93,59 @@ function HoldersPane({ result, currency }) {
   );
 }
 
-export default function SmartMoneyTab() {
+// Devise de COTATION : ces écrans portent des prix. Plus de dollar par
+// défaut — une devise absente rend un montant nu, pas un montant en $.
+function useQuoteCurrency(symbol) {
+  const { data: profile } = useTickerProfile(symbol);
+  return profile?.currency ?? null;
+}
+
+// F1-e (tâche 7 du labo) : une vue de 1 ACTIONS › Détention = UN panneau, et
+// un panneau = ses seules requêtes. L'onglet empilé d'avant lançait /insiders,
+// /holders, /ownership-filings et /short-interest à chaque ouverture ; ouvrir
+// « Initiés » n'appelle plus que /insiders (et le profil, pour la devise).
+// Chaque vue est un composant à part pour que seul SON hook soit monté.
+function InsidersView({ symbol }) {
+  const currency = useQuoteCurrency(symbol);
+  return <InsidersPane result={useTickerInsiders(symbol)} currency={currency} />;
+}
+
+function HoldersView({ symbol }) {
+  const currency = useQuoteCurrency(symbol);
+  return <HoldersPane result={useTickerHolders(symbol)} currency={currency} />;
+}
+
+function ShortInterestView({ symbol }) {
+  return <ShortInterestPane result={useTickerShortInterest(symbol)} />;
+}
+
+function OwnershipView({ symbol }) {
+  const currency = useQuoteCurrency(symbol);
+  return <OwnershipPane result={useTickerOwnershipFilings(symbol)} currency={currency} />;
+}
+
+// Clé de vue (manifeste, `detention.views`) -> panneau, dans l'ordre du
+// manifeste : positions courtes, puis volumes hors bourse (même source FINRA,
+// même donnée datée et publiée avec retard), puis dépôts de propriété. Une clé
+// absente ou inconnue ouvre la première vue, Initiés, comme l'adresse nue.
+export default function SmartMoneyTab({ view }) {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
-  const { data: profile } = useTickerProfile(upperSymbol);
-  // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
-  // défaut — une devise absente rend un montant nu, pas un montant en $.
-  const currency = profile?.currency ?? null;
 
-  const insidersResult = useTickerInsiders(upperSymbol);
-  const holdersResult = useTickerHolders(upperSymbol);
-  const ownershipResult = useTickerOwnershipFilings(upperSymbol);
-  const shortInterestResult = useTickerShortInterest(upperSymbol);
-
-  return (
-    <div className="p-6 space-y-4">
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-4">
-          <InsidersPane result={insidersResult} currency={currency} />
-        </div>
-
-        <div className="space-y-4">
-          <HoldersPane result={holdersResult} currency={currency} />
-        </div>
-      </div>
-
-      {/* Rangée pleine largeur : le bloc porte une série temporelle, qu'une
-          demi-colonne écraserait. Placé avant les dépôts de propriété parce
-          qu'il est de même nature que la rangée du haut — un signal daté — et
-          non une table documentaire. */}
-      <ShortInterestPane result={shortInterestResult} />
-
-      {/* Rangée pleine largeur, juste après les positions courtes : même
-          source (FINRA), même nature de donnée datée et publiée avec retard.
-          Montée au défilement : la route lit FINRA puis Yahoo à froid (R41-2). */}
+  let pane;
+  if (view === 'institutions') pane = <HoldersView symbol={upperSymbol} />;
+  else if (view === 'vente-a-decouvert') pane = <ShortInterestView symbol={upperSymbol} />;
+  else if (view === 'hors-bourse') {
+    // Monté au défilement, comme avant : la route lit FINRA puis Yahoo à froid (R41-2).
+    pane = (
       <LazySection id="smart-money-off-exchange">
         {(visible) => <OffExchangeSection symbol={upperSymbol} visible={visible} />}
       </LazySection>
+    );
+  } else if (view === 'blocs') pane = <OwnershipView symbol={upperSymbol} />;
+  else pane = <InsidersView symbol={upperSymbol} />;
 
-      {/* Rangée pleine largeur : deux tables larges qui ne tiendraient pas
-          dans une colonne de la grille. */}
-      <OwnershipPane result={ownershipResult} currency={currency} />
-    </div>
-  );
+  return <div className="p-6 space-y-4">{pane}</div>;
 }
 
 

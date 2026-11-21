@@ -15,21 +15,45 @@ import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import TtmSection from '../../components/fundamentals/TtmSection';
 import EurEquivalentNote from '../../components/fundamentals/EurEquivalentNote';
 
-export default function FundamentalsTab() {
+// DEVISE DE PUBLICATION, PAS DE COTATION. Cet onglet n'affiche que des
+// comptes publiés. Sur RIO.L, la devise de cotation est `GBp` et les
+// comptes sont en `USD` : étiqueter un chiffre publié en dollars avec la
+// devise de cotation serait faux d'une devise ET d'un facteur cent.
+function useAccountsCurrency(symbol) {
+  const { data: profile } = useTickerProfile(symbol);
+  return profile?.financialCurrency ?? profile?.currency ?? null;
+}
+
+// F1-e (tâche 7 du labo) : deux vues de 1 ACTIONS › Financiers montent cet
+// écran, chacune sa part et ses seules requêtes. `etats` = l'agrégat glissant
+// puis les trois états annuels (/fundamentals, /fundamentals/ttm) ;
+// `historique-long` = la section longue seule (/fundamentals/long). L'onglet
+// empilé d'avant lançait les trois à chaque ouverture. Clé absente ou
+// inconnue : les états, la première vue.
+export default function FundamentalsTab({ view }) {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
-  const { data: profile } = useTickerProfile(upperSymbol);
-  // DEVISE DE PUBLICATION, PAS DE COTATION. Cet onglet n'affiche que des
-  // comptes publiés. Sur RIO.L, la devise de cotation est `GBp` et les
-  // comptes sont en `USD` : étiqueter un chiffre publié en dollars avec la
-  // devise de cotation serait faux d'une devise ET d'un facteur cent.
-  const currency = profile?.financialCurrency ?? profile?.currency ?? null;
+  if (view === 'historique-long') return <LongHistoryView symbol={upperSymbol} />;
+  return <StatementsView symbol={upperSymbol} />;
+}
+
+function LongHistoryView({ symbol }) {
+  const currency = useAccountsCurrency(symbol);
+  const longResult = useTickerFundamentalsLong(symbol);
+  return (
+    <div className="p-6 space-y-6">
+      <LongHistorySection result={longResult} currency={currency} />
+    </div>
+  );
+}
+
+function StatementsView({ symbol: upperSymbol }) {
+  const currency = useAccountsCurrency(upperSymbol);
   const {
     data: fundamentals,
     isLoading,
     isError,
   } = useTickerFundamentals(upperSymbol);
-  const longResult = useTickerFundamentalsLong(upperSymbol);
   const ttmResult = useTickerFundamentalsTtm(upperSymbol);
 
   if (isLoading) {
@@ -94,8 +118,6 @@ export default function FundamentalsTab() {
           currency={currency}
         />
       </section>
-
-      <LongHistorySection result={longResult} currency={currency} />
     </div>
   );
 }

@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import { offExchangeView, dayText, shareText, sharesText } from '../src/utils/offExchange.js';
+import { NAV } from '../src/navigation/manifest.js';
 import {
   FORBIDDEN_OFF_EXCHANGE_WORDS,
   OFF_EXCHANGE_NO_ROWS,
@@ -162,9 +163,15 @@ section('L’onglet : après les positions courtes, monté au défilement');
 const code = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, '');
 const tab = code(read('src/pages/ticker-tabs/SmartMoneyTab.jsx'));
 check('section montée au défilement', tab.includes('<LazySection id="smart-money-off-exchange">'), true);
+// F1-e : l'onglet empilé est découpé en vues ; l'ordre se lit dans le manifeste
+// (migré, pas retiré) : la vue hors bourse suit les positions courtes et précède
+// les dépôts de propriété.
+const detentionViews = NAV.find((t) => t.key === 'actions').tickerSubs
+  .find((s) => s.key === 'detention').views.map((v) => v.key);
 check('après les positions courtes, avant les dépôts de propriété',
-  tab.indexOf('<ShortInterestPane') < tab.indexOf('smart-money-off-exchange')
-  && tab.indexOf('smart-money-off-exchange') < tab.indexOf('<OwnershipPane'), true);
+  detentionViews.indexOf('vente-a-decouvert') + 1 === detentionViews.indexOf('hors-bourse')
+  && detentionViews.indexOf('hors-bourse') + 1 === detentionViews.indexOf('blocs'), true);
+check('la vue hors bourse monte ce bloc', tab.includes("view === 'hors-bourse'"), true);
 check('hook appelé avec `visible`', tab.includes('useTickerOffExchange(symbol, visible)'), true);
 const card = read('src/components/smart-money/OffExchangeVolumeCard.jsx');
 check('chargement d’abord', card.indexOf('isLoading') < card.indexOf("'refused'"), true);
