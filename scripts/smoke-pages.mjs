@@ -27,12 +27,46 @@
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { NAV, defaultPath } from '../src/navigation/manifest.js';
+import { legacyToNew } from '../src/navigation/legacyRedirects.js';
 
+// F1-c : les adresses viennent du MANIFESTE (chaque onglet nu, chaque
+// sous-onglet, chaque vue ; la fiche sur AAPL), plus les anciennes adresses,
+// qui doivent rediriger sans planter. `check:lazy-routes` vérifie que chaque
+// écran du registre de main.jsx y a son ancienne adresse.
+const SYMBOLE = 'AAPL';
+export function manifestAddresses() {
+  const out = [];
+  for (const tab of NAV) {
+    out.push(tab.path);
+    const groups = [[tab.path, tab.subs]];
+    if (tab.ticker) groups.push([`${tab.path}/${SYMBOLE}`, tab.tickerSubs]);
+    for (const [base, subs] of groups) {
+      for (const sub of subs) {
+        if (sub.views?.length) for (const v of sub.views) out.push(`${base}/${sub.key}/${v.key}`);
+        else out.push(`${base}/${sub.key}`);
+      }
+    }
+  }
+  return out;
+}
 const ONGLETS = ['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valuation',
   'smart-money', 'governance', 'halal', 'analysts', 'calendar', 'news'];
-const PAGES = ['/', '/portfolio', '/markets', '/screener', '/macro', '/monde', '/news', '/fonds', '/exclusions', '/outils',
-  ...ONGLETS.map((o) => `/ticker/AAPL/${o}`)];
+const ANCIENNES = ['/', '/portfolio', '/markets', '/screener', '/macro', '/monde', '/news', '/fonds', '/exclusions', '/outils',
+  `/ticker/${SYMBOLE}`, ...ONGLETS.map((o) => `/ticker/${SYMBOLE}/${o}`)];
+const INCONNUE = '/adresse-inexistante';
+export const PAGES = [...new Set([...manifestAddresses(), ...ANCIENNES, INCONNUE])];
+
+// Où une adresse doit aboutir après redirection (préfixe du chemin final).
+function attendu(chemin) {
+  if (chemin === INCONNUE) return null;
+  const ancienne = legacyToNew(chemin);
+  if (ancienne) return ancienne;
+  const tab = NAV.find((t) => t.path === chemin);
+  return tab ? defaultPath(tab.key) : chemin;
+}
 
 function arg(nom) {
   const i = process.argv.indexOf(`--${nom}`);
@@ -62,8 +96,11 @@ async function main() {
 
   const navigateur = await chromium.launch();
   const echecs = [];
-  try {
-    for (const chemin of pages) {
+  // F1-c : quatre onglets de navigateur à la fois, la liste ayant passé de 22 à
+  // plus de 80 adresses. Chacun a sa page, donc ses erreurs à lui.
+  const file = [...pages];
+  async function ouvrier() {
+    for (let chemin = file.shift(); chemin !== undefined; chemin = file.shift()) {
       const page = await navigateur.newPage({ viewport: { width: 1440, height: 900 } });
       const erreurs = [];
       page.on('pageerror', (e) => erreurs.push(e.message));
@@ -75,6 +112,11 @@ async function main() {
         // l'écran blanc se reconnaît à une racine React sans éléments, pas à un texte court.
         const elements = await page.locator('#root *').count();
         if (elements < 10) erreurs.push(`écran blanc (racine : ${elements} éléments)`);
+        // F1-c : la redirection a mené à sa place, et l'inconnue le dit.
+        const fin = decodeURIComponent(new URL(page.url()).pathname);
+        const vise = attendu(chemin);
+        if (vise && !fin.startsWith(vise)) erreurs.push(`aboutit à ${fin} au lieu de ${vise}`);
+        if (!vise && (await page.getByText('Page introuvable').count()) === 0) erreurs.push('adresse inconnue sans « Page introuvable »');
         if (captures) {
           const nom = chemin.replace(/^\//, '').replace(/\//g, '_') || 'accueil';
           await page.screenshot({ path: join(captures, `${nom}.png`), fullPage: true });
@@ -86,6 +128,9 @@ async function main() {
       if (erreurs.length) echecs.push(chemin);
       await page.close();
     }
+  }
+  try {
+    await Promise.all([ouvrier(), ouvrier(), ouvrier(), ouvrier()]);
   } finally {
     await navigateur.close();
     if (serveur) serveur.kill();
@@ -94,4 +139,7 @@ async function main() {
   process.exit(echecs.length ? 1 : 0);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// Lancé directement : le smoke. Importé (`check:lazy-routes`) : la liste seule.
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

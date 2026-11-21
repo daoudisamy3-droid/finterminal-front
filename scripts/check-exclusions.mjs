@@ -233,7 +233,8 @@ section('Ce que l’écran s’interdit');
   check('trois routes branchées', ["/api/v1/exclusions/check'", "/api/v1/exclusions/sources'", "/api/v1/exclusions'"].every((p) => read('src/lib/api.js').includes(p)), true);
   check('chaque lien externe porte rel noopener', (read('src/pages/ExclusionsPage.jsx').match(/target="_blank"/g) || []).length,
     (read('src/pages/ExclusionsPage.jsx').match(/rel="noopener noreferrer"/g) || []).length);
-  check('page routée', read('src/main.jsx').includes('path="/exclusions"'), true);
+  // F1-c : l'écran est au registre de main.jsx, l'adresse vient du manifeste.
+  check('page routée', read('src/main.jsx').includes("'/exclusions': ExclusionsPage,"), true);
   check('page dans la barre latérale', read('src/components/layout/Sidebar.jsx').includes("to: '/exclusions'"), true);
   check('page dans le smoke', read('scripts/smoke-pages.mjs').includes("'/exclusions'"), true);
 }
