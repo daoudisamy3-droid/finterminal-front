@@ -49,8 +49,8 @@ export const NAV = [
     ],
     // Sous-onglets d'une fiche `/actions/<SYMBOLE>/<sous-onglet>[/<vue>]`. Les
     // douze onglets d'aujourd'hui y ont chacun une place (cf. legacyRedirects).
-    // Vues du lot 1 du labo : seuls Financiers, Détention et Événements sont
-    // découpés ; Valorisation, Risque et Analystes en ont une seule (lot 2).
+    // Vues : Financiers, Détention et Événements depuis le lot 1 du labo (F1-e),
+    // Valorisation, Risque et Analystes depuis le lot 2 (F2-a).
     // Une vue nomme l'écran qu'elle monte (`screen`, un des `screens` de son
     // sous-onglet) ; un sous-onglet sans vue les monte tous, l'un sous l'autre.
     tickerSubs: [
@@ -100,6 +100,17 @@ export const NAV = [
       {
         key: 'valorisation',
         label: 'Valorisation',
+        // F2-a (tâche 1 du lot 2 du labo) : cinq vues sur le même écran, qui
+        // n'en rend que la part de la vue. Les quatre cartes, les montants et
+        // la solidité vont avec les multiples ; les « consultés aussi » restent
+        // juste après les pairs, jamais dedans (R37-2).
+        views: [
+          { key: 'multiples', label: 'Multiples', screen: tick('valuation').path },
+          { key: 'intrinseque', label: 'Intrinsèque', screen: tick('valuation').path },
+          { key: 'bandes', label: 'Bandes', screen: tick('valuation').path },
+          { key: 'pairs', label: 'Pairs', screen: tick('valuation').path },
+          { key: 'rendement-actionnaire', label: 'Rendement actionnaire', screen: tick('valuation').path },
+        ],
         screens: [tick('valuation')],
         // `/cost-of-capital` n'est pas lue : `/dcf` l'embarque (EXCLUDED_ROUTES).
         // `/quality` sert le bloc ROIC − WACC.
@@ -116,6 +127,13 @@ export const NAV = [
       {
         key: 'risque',
         label: 'Risque',
+        // F2-a : les mesures de `/risk-metrics` et la GARCH d'un côté, les trois
+        // volatilités qui ont leur propre hook (cône, amplitude horaire,
+        // implicite) de l'autre.
+        views: [
+          { key: 'mesures', label: 'Mesures', screen: tick('risk').path },
+          { key: 'volatilite', label: 'Volatilité', screen: tick('risk').path },
+        ],
         screens: [tick('risk')],
         backRoutes: [
           get(`${T}/risk-metrics`),
@@ -128,6 +146,13 @@ export const NAV = [
       {
         key: 'analystes',
         label: 'Analystes',
+        // F2-a : objectifs et recommandations, estimations, puis l'historique
+        // (actions des analystes, surprises de résultats).
+        views: [
+          { key: 'consensus', label: 'Consensus', screen: tick('analysts').path },
+          { key: 'estimations', label: 'Estimations', screen: tick('analysts').path },
+          { key: 'historique', label: 'Historique', screen: tick('analysts').path },
+        ],
         screens: [tick('analysts')],
         backRoutes: [
           get(`${T}/price-target`),

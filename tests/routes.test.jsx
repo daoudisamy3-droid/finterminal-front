@@ -57,8 +57,9 @@ for (const tab of NAV) {
 
 describe('table déduite du manifeste', () => {
   it('chaque adresse du manifeste a sa route, jamais la route « * »', () => {
-    // 1 accueil Recherche + 18 places de fiche + 35 sous-onglets des huit autres onglets.
-    expect(addresses.length).toBe(54);
+    // 1 accueil Recherche + 25 places de fiche + 35 sous-onglets des huit autres
+    // onglets. F2-a : Valorisation 1 → 5 vues, Risque 1 → 2, Analystes 1 → 3.
+    expect(addresses.length).toBe(61);
     for (const [path] of addresses) {
       const m = matchRoutes(routes, path);
       expect(m, path).not.toBeNull();

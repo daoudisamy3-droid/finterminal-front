@@ -35,10 +35,21 @@ import { formatNumber } from '../../utils/format';
  * États, dans l'ordre maison : chargement → `unavailable` (404
  * `out_of_coverage`, moins de deux séances) → erreur (503 : source de prix en
  * panne, à retenter) → contenu.
+ *
+ * ## Deux vues (F2-a, tâche 1 du lot 2 du labo)
+ *
+ * La vue vient de l'adresse : `mesures` (`/risk-metrics` et la GARCH) ou
+ * `volatilite` (cône, amplitude par heure, implicite). La seconde ne lit plus
+ * `/risk-metrics` ; une clé absente ou inconnue ouvre les mesures.
  */
-export default function RiskTab() {
+export default function RiskTab({ view }) {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
+  if (view === 'volatilite') return <VolatilityView upperSymbol={upperSymbol} />;
+  return <MeasuresView upperSymbol={upperSymbol} />;
+}
+
+function MeasuresView({ upperSymbol }) {
   const { data: view, isLoading, isError } = useTickerRiskMetrics(upperSymbol);
 
   let body;
@@ -110,11 +121,19 @@ export default function RiskTab() {
           <VolatilityCard symbol={upperSymbol} />
         </div>
       )}
+    </div>
+  );
+}
+
+function VolatilityView({ upperSymbol }) {
+  return (
+    <div className="p-4 sm:p-6 space-y-4">
       {/* LES DEUX CASES DE FRONT #72, HORS DE `body` ET DANS CET ORDRE.
           Chacune a son propre hook : une panne de `/risk-metrics` ne les
           emporte pas, et inversement — même arbitrage que `VolatilityCard`.
           Elles sont donc rendues dans les quatre états de l'onglet, et pas
-          seulement dans la branche « contenu ».
+          seulement dans la branche « contenu » ; depuis F2-a elles forment
+          leur propre vue, qui ne lit pas `/risk-metrics` du tout.
 
           L'ORDRE EST UNE DÉCISION. Le cône vient d'abord : il décrit la même
           grandeur que la carte GARCH juste au-dessus — une volatilité calculée
