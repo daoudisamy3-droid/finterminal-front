@@ -6,7 +6,8 @@ describe('legacyToNew — pages', () => {
   it.each([
     ['/', '/actions'],
     ['/portfolio', '/portefeuille/synthese'],
-    ['/markets', '/marches/indices'],
+    // F2-b : l'Aperçu monte les indices que l'ancienne page ouvrait, en tête.
+    ['/markets', '/marches/apercu'],
     ['/news', '/actualites/marche'],
     ['/monde', '/actions'],
   ])('%s → %s', (from, to) => {
@@ -28,7 +29,7 @@ describe('legacyToNew — pages', () => {
   it('/portfolio#nouvelle → Transactions, où vit le formulaire', () => {
     expect(legacyToNew('/portfolio', '#nouvelle')).toBe('/portefeuille/transactions');
     expect(legacyToNew('/portfolio', '#haut')).toBe('/portefeuille/synthese');
-    expect(legacyToNew('/markets', '#nouvelle')).toBe('/marches/indices');
+    expect(legacyToNew('/markets', '#nouvelle')).toBe('/marches/apercu');
   });
 });
 

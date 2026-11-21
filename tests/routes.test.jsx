@@ -59,7 +59,8 @@ describe('table déduite du manifeste', () => {
   it('chaque adresse du manifeste a sa route, jamais la route « * »', () => {
     // 1 accueil Recherche + 25 places de fiche + 35 sous-onglets des huit autres
     // onglets. F2-a : Valorisation 1 → 5 vues, Risque 1 → 2, Analystes 1 → 3.
-    expect(addresses.length).toBe(61);
+    // F2-b : + Marchés › Aperçu (une place de plus, aucune retirée).
+    expect(addresses.length).toBe(62);
     for (const [path] of addresses) {
       const m = matchRoutes(routes, path);
       expect(m, path).not.toBeNull();
@@ -148,7 +149,8 @@ describe('table déduite du manifeste', () => {
 
 describe('adresses nues', () => {
   it.each([
-    ['/marches', '/marches/indices'],
+    // F2-b : l'Aperçu (indices puis mouvements du jour) est le premier sous-onglet.
+    ['/marches', '/marches/apercu'],
     ['/fonds', '/fonds/livre'],
     ['/screener', '/screener/us'],
     ['/actions/RIO', '/actions/RIO/synthese'],

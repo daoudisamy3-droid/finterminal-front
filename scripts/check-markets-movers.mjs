@@ -17,11 +17,19 @@ import { dirname, join } from 'node:path';
 
 import {
   countLine,
+  DEFAULT_SCREEN,
   filtersView,
   MOVER_SCREENS,
+  moversPath,
   moversReasonLabel,
   moversView,
+  SCREEN_PARAM,
+  screenFromParam,
+  STRIP_SCREENS,
+  STRIP_SIZE,
+  stripView,
 } from '../src/utils/marketsMovers.js';
+import { NAV } from '../src/navigation/manifest.js';
 import { formatCurrency, formatLargeNumber, formatPercent } from '../src/utils/format.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -30,6 +38,9 @@ const FILES = [
   'src/utils/marketsMovers.js',
   'src/components/markets/movers/MoversTab.jsx',
   'src/hooks/useMarketsMovers.js',
+  'src/components/markets/movers/MoversStrip.jsx',
+  'src/components/markets/movers/SymbolLink.jsx',
+  'src/pages/MarketsPage.jsx',
 ];
 const SRC = FILES.map((p) => readFileSync(join(HERE, '..', p), 'utf-8'));
 
@@ -134,6 +145,47 @@ check('volume null reste null', derived.rows[0].volume, null);
 check('capitalisation null → « — »', formatLargeNumber(derived.rows[0].marketCapUsd, '$'), '—');
 check('total null : dit non servi, jamais 0',
   countLine(derived), '1 ligne affichée · nombre total de lignes qui passent le filtre non servi');
+
+console.log('\nL’écran vit dans l’adresse (F2-b)');
+check('paramètre « classement »', SCREEN_PARAM, 'classement');
+check('écran par défaut : le premier de la liste', DEFAULT_SCREEN, 'day_gainers');
+for (const s of SCREENS) check(`« ${s} » lu tel quel`, screenFromParam(s), s);
+check('paramètre absent → premier écran', screenFromParam(null), 'day_gainers');
+check('paramètre inconnu → premier écran, jamais envoyé au back', screenFromParam('top_gainers'), 'day_gainers');
+check('lien vers l’onglet sur un écran', moversPath('day_losers'), '/marches/mouvements?classement=day_losers');
+check('lien vers l’onglet : un écran inconnu n’y entre pas', moversPath('x'), '/marches/mouvements?classement=day_gainers');
+check('l’onglet lit l’adresse, plus aucun useState d’écran',
+  [/useSearchParams/.test(SRC[1]), /useState\('day_gainers'\)/.test(SRC[1])], [true, false]);
+check('le symbole ouvre la fiche', /\/actions\/\$\{encodeURIComponent\(symbol\)\}\/synthese/.test(SRC[4]), true);
+const marches = NAV.find((t) => t.key === 'marches');
+check('Marchés › Aperçu en tête du manifeste', marches.subs[0].key, 'apercu');
+check('l’Aperçu déclare la route des mouvements',
+  marches.subs[0].backRoutes.some((r) => /\/markets\/movers$/.test(r)), true);
+check('la sous-adresse de l’onglet existe dans le manifeste', marches.subs.some((s) => s.key === 'mouvements'), true);
+
+console.log('\nLa bande de l’Aperçu : cinq lignes coupées, jamais retriées');
+check('deux écrans : hausses et baisses', STRIP_SCREENS, ['day_gainers', 'day_losers']);
+check('cinq lignes', STRIP_SIZE, 5);
+for (const s of STRIP_SCREENS) {
+  const full = view(s);
+  const strip = stripView(full);
+  check(`${s} : cinq premières lignes servies, dans l’ordre`,
+    strip.rows.map((r) => r.symbol), FX[s].data.quotes.slice(0, 5).map((q) => q.symbol));
+  check(`${s} : rangs 1 à 5, la position servie`, strip.rows.map((r) => r.rank), [1, 2, 3, 4, 5]);
+  check(`${s} : même filtre que l’onglet`, strip.filters, full.filters);
+  check(`${s} : même total servi`, strip.matchesTotal, full.matchesTotal);
+}
+check('hausses : le compte dit la coupe', countLine(stripView(g)), '5 lignes affichées sur 37 qui passent le filtre');
+check('baisses : le compte dit la coupe', countLine(stripView(l)), '5 lignes affichées sur 388 qui passent le filtre');
+check('hausses : SLS, +156,36 %, en tête de la bande',
+  [stripView(g).rows[0].symbol, formatPercent(stripView(g).rows[0].changePercent, { alreadyPercent: true })], ['SLS', '+156,36 %']);
+check('écran vide, muet, en chargement : la bande ne touche pas l’état',
+  [stripView(e).state, stripView(m).state, stripView({ state: 'pending' }).state], ['empty', 'none', 'pending']);
+check('la bande lit la même requête que l’onglet (même limite, même clé)',
+  [/useMarketsMovers\(screen, \{ enabled \}\)/.test(SRC[3]), /limit/.test(SRC[3])], [true, false]);
+check('la bande est montée au défilement, sous les indices',
+  /<IndicesTab \/>\s*<LazySection id="apercu-mouvements">/.test(SRC[5]), true);
+check('le filtre est montré dans la bande', /Filtre de Yahoo/.test(SRC[3]), true);
 
 console.log('\nAucun verdict, aucune couleur de gain ou de perte, aucun tri');
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');

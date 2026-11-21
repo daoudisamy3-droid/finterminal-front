@@ -8,7 +8,9 @@ const TOP_LEVEL = {
   // positions de l'accueil d'aujourd'hui passent dans 3 PORTEFEUILLE › Synthèse.
   '/': '/actions',
   '/portfolio': '/portefeuille/synthese',
-  '/markets': '/marches/indices',
+  // L'ancienne page Marchés ouvrait les indices ; l'Aperçu (F2-b) les monte en
+  // tête, suivis des mouvements du jour.
+  '/markets': '/marches/apercu',
   '/news': '/actualites/marche',
   // Page supprimée (REMOVED_SCREENS du manifeste).
   '/monde': '/actions',

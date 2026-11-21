@@ -5,6 +5,8 @@ import IpoTab from '../components/markets/ipo/IpoTab';
 import SplitsCalendarBlock from '../components/markets/ipo/SplitsCalendarBlock';
 import VolatilityTab from '../components/markets/volatility/VolatilityTab';
 import MoversTab from '../components/markets/movers/MoversTab';
+import MoversStrip from '../components/markets/movers/MoversStrip';
+import LazySection from '../components/macro/LazySection';
 import SessionsTab from '../components/markets/sessions/SessionsTab';
 import SectorsPane from '../components/discovery/SectorsPane';
 import SectorPerformanceMap from '../components/markets/sectorPerformance/SectorPerformanceMap';
@@ -31,6 +33,20 @@ function SectorsPanel() {
   );
 }
 
+function OverviewPanel() {
+  // L'Aperçu (F2-b, lot 2 du labo, tâche 2) : les indices, puis hausses et
+  // baisses du jour. La bande est derrière un `LazySection` : ses deux requêtes
+  // ne partent que quand elle arrive à l'écran, sous les indices, et sa panne ne
+  // retire pas les indices. Les deux requêtes ont la clé de l'onglet Mouvements
+  // (25 lignes) : l'ouvrir ensuite ne relit rien.
+  return (
+    <div className="space-y-6">
+      <IndicesTab />
+      <LazySection id="apercu-mouvements">{(visible) => <MoversStrip enabled={visible} />}</LazySection>
+    </div>
+  );
+}
+
 function IpoPanel() {
   // Deux blocs, deux requêtes, deux sources : une panne de Finnhub ne retire
   // pas les splits de Yahoo, et inversement.
@@ -42,7 +58,7 @@ function IpoPanel() {
   );
 }
 
-// Les neuf panneaux de la page, dans l'ordre du manifeste (4 MARCHÉS). Depuis
+// Les dix panneaux de la page, dans l'ordre du manifeste (4 MARCHÉS). Depuis
 // F1-f, la page n'a plus de barre à elle : c'est l'ADRESSE qui choisit le
 // panneau (`/marches/secteurs` → `panel: 'sectors'`, manifest.js), et la
 // coquille porte la seule barre de sous-onglets. Avant, un `useState` local
@@ -50,6 +66,7 @@ function IpoPanel() {
 // rechargement rouvrait le mauvais. `check:route-coverage` lit les clés
 // ci-dessous pour vérifier que chaque `panel` du manifeste existe ici.
 const PANELS = [
+  { key: 'apercu', Panel: OverviewPanel },
   { key: 'indices', Panel: IndicesTab },
   { key: 'sectors', Panel: SectorsPanel },
   { key: 'valuation', Panel: MarketValuationPane },
@@ -64,7 +81,7 @@ const PANELS = [
 // `panel` : le sous-onglet qu'ouvre l'adresse. La page n'en garde aucune copie :
 // la route ne la remonte pas d'un sous-onglet à l'autre (`routes.jsx`), elle
 // lit donc le panneau à chaque rendu.
-export default function MarketsPage({ panel = 'indices' }) {
+export default function MarketsPage({ panel = 'apercu' }) {
   const { Panel } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
 
   return (

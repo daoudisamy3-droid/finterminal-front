@@ -141,7 +141,7 @@ describe('resolveLocation', () => {
 
 describe('defaultPath', () => {
   it('premier sous-onglet de chaque onglet', () => {
-    expect(defaultPath('marches')).toBe('/marches/indices');
+    expect(defaultPath('marches')).toBe('/marches/apercu');
     expect(defaultPath('portefeuille')).toBe('/portefeuille/synthese');
     expect(defaultPath('fonds')).toBe('/fonds/livre');
     expect(defaultPath('outils')).toBe('/outils/objectif');

@@ -18,6 +18,7 @@ vi.mock('../src/components/markets/ipo/IpoTab', () => pane('ipo'));
 vi.mock('../src/components/markets/ipo/SplitsCalendarBlock', () => pane('splits'));
 vi.mock('../src/components/markets/volatility/VolatilityTab', () => pane('volatilite'));
 vi.mock('../src/components/markets/movers/MoversTab', () => pane('mouvements'));
+vi.mock('../src/components/markets/movers/MoversStrip', () => pane('bande-mouvements'));
 vi.mock('../src/components/markets/sessions/SessionsTab', () => pane('seances'));
 vi.mock('../src/components/discovery/SectorsPane', () => pane('secteurs'));
 vi.mock('../src/components/markets/sectorPerformance/SectorPerformanceMap', () => pane('carte-secteurs'));
@@ -91,7 +92,9 @@ beforeEach(() => {
 });
 
 describe('Marchés : l’adresse choisit le panneau, la page n’a plus de barre', () => {
+  // F2-b : l'Aperçu monte les indices puis la bande des mouvements du jour.
   const expected = {
+    apercu: ['indices', 'bande-mouvements'],
     indices: ['indices'],
     sectors: ['carte-secteurs', 'secteurs', 'cadres-sec'],
     valuation: ['valorisation'],

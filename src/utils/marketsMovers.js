@@ -160,3 +160,37 @@ export function countLine(view) {
   if (view.matchesTotal === null) return `${shown} · nombre total de lignes qui passent le filtre non servi`;
   return `${shown} sur ${formatNumber(view.matchesTotal, 0)} qui passent le filtre`;
 }
+
+/**
+ * L'écran choisi vit dans l'ADRESSE (`?classement=day_losers`, F2-b) : un lien
+ * copié ou un rechargement rouvre le même classement. Paramètre absent ou
+ * inconnu → le premier écran, sans phrase : une adresse mal tapée n'est pas une
+ * panne, et aucun écran hors des quatre n'est jamais demandé au back (il
+ * répondrait 422).
+ */
+export const SCREEN_PARAM = 'classement';
+export const DEFAULT_SCREEN = MOVER_SCREENS[0].key;
+
+export function screenFromParam(value) {
+  return typeof value === 'string' && SCREEN_LABELS[value] ? value : DEFAULT_SCREEN;
+}
+
+/** L'adresse de l'onglet complet, sur un écran donné. */
+export function moversPath(screen) {
+  return `/marches/mouvements?${SCREEN_PARAM}=${encodeURIComponent(screenFromParam(screen))}`;
+}
+
+/**
+ * La bande de l'Aperçu : hausses et baisses, cinq lignes chacune. Elle lit la
+ * MÊME requête que l'onglet (25 lignes, même clé de cache) et n'en garde que les
+ * cinq premières dans l'ordre servi : ouvrir ensuite l'onglet ne relit rien.
+ * Couper n'est pas trier — le rang reste la position servie.
+ */
+export const STRIP_SCREENS = ['day_gainers', 'day_losers'];
+export const STRIP_SIZE = 5;
+
+export function stripView(view) {
+  if (!view || view.state !== 'ready') return view;
+  const rows = view.rows.slice(0, STRIP_SIZE);
+  return { ...view, rows, shown: rows.length };
+}
