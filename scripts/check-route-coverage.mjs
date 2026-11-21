@@ -63,6 +63,12 @@ const PANEL_SOURCES = {
   '/portfolio': 'src/pages/PortfolioPage.jsx',
   '/markets': 'src/pages/MarketsPage.jsx',
   '/screener': 'src/pages/ScreenerPage.jsx',
+  // F1-f-3 : Macro, Actualités, Fonds et Outils lisent aussi leur sous-onglet
+  // dans l'adresse.
+  '/macro': 'src/pages/MacroPage.jsx',
+  '/news': 'src/pages/NewsPage.jsx',
+  '/fonds': 'src/pages/FundPage.jsx',
+  '/outils': 'src/pages/ToolsPage.jsx',
 };
 
 const errors = [];

@@ -38,13 +38,19 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * À 640 et 400 px la barre défile horizontalement plutôt que de passer à la
  * ligne sur trois rangs, ce qui repousserait le contenu sous la ligne de
  * flottaison.
+ *
+ * DEPUIS F1-f-3, LA BARRE NE NOMME QUE LES SECTIONS DU SOUS-ONGLET OUVERT
+ * (`sections`, passé par la page) : les sept sous-onglets de la coquille
+ * partagent les vingt-deux sections, et une ancre vers une section d'un autre
+ * sous-onglet ne mènerait nulle part. Sans `sections`, toutes.
  */
-export default function MacroNav() {
-  const [active, setActive] = useState(MACRO_SECTIONS[0]?.id ?? null);
+export default function MacroNav({ sections = MACRO_SECTIONS }) {
+  const [active, setActive] = useState(sections[0]?.id ?? null);
+  const ids = sections.map((section) => section.id).join(' ');
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined;
-    const nodes = MACRO_SECTIONS.map((section) => document.getElementById(section.id)).filter(Boolean);
+    const nodes = ids.split(' ').map((id) => document.getElementById(id)).filter(Boolean);
     if (!nodes.length) return undefined;
 
     // Le seuil est haut dans la fenêtre : la section « active » est celle qu'on
@@ -61,7 +67,7 @@ export default function MacroNav() {
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, []);
+  }, [ids]);
 
   return (
     <nav
@@ -79,7 +85,7 @@ export default function MacroNav() {
         className="flex items-center gap-0.5 overflow-x-auto"
         style={{ scrollbarWidth: 'thin', overflowY: 'hidden' }}
       >
-        {MACRO_SECTIONS.map((section) => {
+        {sections.map((section) => {
           const isActive = active === section.id;
           return (
             <li key={section.id} className="shrink-0">

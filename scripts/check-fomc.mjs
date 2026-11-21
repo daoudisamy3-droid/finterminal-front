@@ -191,8 +191,13 @@ check('un lien non https n’est jamais rendu', meetingView({ meeting_date: '202
 section('Page Actualités : une requête au chargement, le texte au clic');
 
 const page = read('src/pages/NewsPage.jsx');
-check('la section est montée sur la page Actualités', page.includes('<FomcSection />'), true);
-check('… avant le fil d’articles', page.indexOf('<FomcSection />') < page.indexOf('<FeedSkeleton />'), true);
+// F1-f-3 : la section est un sous-onglet à part (`/actualites/fomc`), le fil
+// d'articles l'autre ; « avant le fil » devient « indépendante du fil » : ouvrir
+// les réunions ne lit plus le fil, et la panne du fil ne les retire pas.
+check('la section est montée sur la page Actualités', /\{ key: 'fomc', Panel: FomcSection \}/.test(page), true);
+check('… à part du fil d’articles, qui porte seul sa requête',
+  /\{ key: 'marche', Panel: MarketFeed \}/.test(page) && /function MarketFeed\(\) \{\s*const \{ data, isLoading, isError \} = useMarketNews\(\);/.test(page)
+    && (page.match(/useMarketNews\(\)/g) || []).length === 1, true);
 const hook = read('src/hooks/useFomc.js');
 check('documents : requête seulement pour une réunion choisie', /enabled:\s*!!meetingDate/.test(hook), true);
 check('aucun rafraîchissement automatique', /refetchInterval/.test(hook), false);
