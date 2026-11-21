@@ -5,7 +5,10 @@
  * Le back CONSTATE un calendrier publié (`exchange_calendars`) ; il n'observe
  * pas la place. Le front ne calcule aucune heure : chaque heure est TRANCHÉE
  * dans l'ISO servi (`local` puis `utc`), jamais convertie au fuseau du lecteur.
- * Cinq places ont un état ; les cinq de `not_served` n'ont QUE leur cause.
+ * Les neuf places de `exchanges` ont un état (F22 : `#430`, `#432`, `#433`,
+ * `#440`) ; celles de `not_served` (Séoul) n'ont QUE leur cause. Deux mentions
+ * servies, `opening_note` (Sydney) et `closing_note` (Paris), se rendent telles
+ * quelles : jamais une heure corrigée par le front.
  */
 
 import {
@@ -66,6 +69,11 @@ export function nextChangeLabel(status, to) {
   return label(NEXT_CHANGE_LABELS, to);
 }
 
+/** Mention servie, rendue telle quelle ; absente ou vide → `null`. */
+function noteText(value) {
+  return typeof value === 'string' && value.trim() !== '' ? value : null;
+}
+
 function timePair(block) {
   if (!block || typeof block !== 'object') return null;
   return { local: localDisplay(block.local), utc: utcDisplay(block.utc) };
@@ -110,6 +118,8 @@ function exchangeView(e) {
         }
       : null,
     session: sessionView(e.session, status),
+    openingNote: noteText(e.opening_note),
+    closingNote: noteText(e.closing_note),
     unavailableReason: e.unavailable_reason ?? null,
     unavailableLabel: label(UNAVAILABLE_REASON_LABELS, e.unavailable_reason),
     lastSession: dateDisplay(e.calendar_bounds?.last_session ?? null),

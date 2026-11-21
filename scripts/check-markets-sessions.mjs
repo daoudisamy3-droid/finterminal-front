@@ -1,11 +1,12 @@
 /**
- * Marchés › Séances (F13) — sur le payload RÉEL.
+ * Marchés › Séances (F13, étendu en F22) — sur le payload RÉEL.
  *
- * Fixture : `fixtures/markets_sessions_2026_11_20.json`, produite par la vraie
- * route `GET /api/v1/markets/sessions` du back (`#399`) et la vraie
- * bibliothèque `exchange_calendars`, à six instants `at` fixés
- * (`gen_markets_sessions_2026_11_20.py`). Rien n'est écrit à la main.
- * THANKSGIVING est recoupé au corps de production lu au MCP le 2026-11-20
+ * Fixture : `fixtures/markets_sessions_2026_11_21.json`, produite par la vraie
+ * route `GET /api/v1/markets/sessions` du back (`#399`, neuf places depuis
+ * `#430`, `#432`, `#433`, `#440`) et la vraie bibliothèque `exchange_calendars`,
+ * à sept instants `at` fixés (`gen_markets_sessions_2026_11_21.py`). Rien n'est
+ * écrit à la main. Pour les cinq places de F13, THANKSGIVING est recoupé au
+ * corps de production lu au MCP le 2026-11-20
  * (`markets_sessions(at="2026-11-26T16:00:00Z")`) : les valeurs épinglées
  * ci-dessous sont celles de ce corps.
  *
@@ -30,7 +31,7 @@ import {
 } from '../src/components/markets/sessions/sessionsLabels.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_sessions_2026_11_20.json'), 'utf-8'));
+const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_sessions_2026_11_21.json'), 'utf-8'));
 const FILES = [
   'src/utils/marketsSessions.js',
   'src/components/markets/sessions/sessionsLabels.js',
@@ -60,7 +61,8 @@ console.log('Thanksgiving (26/11/2026 16:00 UTC), recoupé à la production');
 const tg = view('THANKSGIVING');
 const t = byMic(tg);
 check('état ready', tg.state, 'ready');
-check('cinq places servies, dans l’ordre servi', tg.exchanges.map((e) => e.mic), ['XNYS', 'XNAS', 'XTSE', 'XLON', 'XTKS']);
+check('neuf places servies, dans l’ordre servi', tg.exchanges.map((e) => e.mic),
+  ['XNYS', 'XNAS', 'XTSE', 'XLON', 'XETR', 'XTKS', 'XASX', 'XHKG', 'XPAR']);
 check('instant de la réponse tranché en UTC', tg.asOf, '26/11 16:00 UTC');
 check('NYSE : fermée, jour férié', [t.XNYS.statusLabel, t.XNYS.closedReasonLabel], ['Fermée', 'jour férié']);
 check('NYSE : heure locale 11:00, UTC-05:00', [t.XNYS.localTime, t.XNYS.offset], ['26/11 11:00', 'UTC-05:00']);
@@ -103,28 +105,67 @@ check('Tokyo : samedi, week-end', [sc.XTKS.closedReasonLabel, sc.XTKS.localTime]
 
 console.log('\nOuvertes (20/11 15:00 UTC) et week-end (28/11 12:00 UTC)');
 const ov = view('OUVERTES');
-check('quatre places ouvertes, Tokyo en week-end (samedi 00:00)',
-  ov.exchanges.map((e) => e.closedReason ?? e.status), ['open', 'open', 'open', 'open', 'weekend']);
+check('cinq places ouvertes, Tokyo et Sydney en week-end, Hong Kong après sa clôture',
+  ov.exchanges.map((e) => e.closedReason ?? e.status),
+  ['open', 'open', 'open', 'open', 'open', 'weekend', 'weekend', 'after_close', 'open']);
 const we = view('WEEKEND');
-check('week-end : les cinq fermées pour la même cause',
-  we.exchanges.map((e) => e.closedReason), ['weekend', 'weekend', 'weekend', 'weekend', 'weekend']);
+check('week-end : les neuf fermées pour la même cause',
+  we.exchanges.map((e) => e.closedReason), Array(9).fill('weekend'));
 
 console.log('\nAu-delà du calendrier (2028-06-01)');
 const hb = view('HORS_BORNES');
-check('aucun état affirmé', hb.exchanges.map((e) => e.status), [null, null, null, null, null]);
+check('aucun état affirmé sur les neuf places', hb.exchanges.map((e) => e.status), Array(9).fill(null));
 check('raison nommée avec sa phrase', [hb.exchanges[0].unavailableReason, typeof hb.exchanges[0].unavailableLabel],
   ['outside_calendar_bounds', 'string']);
 check('aucun prochain changement ni séance inventés', [hb.exchanges[0].next, hb.exchanges[0].session], [null, null]);
 check('heure locale toujours servie', hb.exchanges[0].localTime, '01/06 11:00');
 
 console.log('\nPlaces sans état : la cause, jamais une heure');
-check('cinq places dans not_served', tg.notServed.map((n) => n.mic), ['XPAR', 'XETR', 'XASX', 'XHKG', 'XKRX']);
+check('not_served ne garde que Séoul', tg.notServed.map((n) => n.mic), ['XKRX']);
 check('phrase servie rendue telle quelle', tg.notServed[0].reasonText, FX.THANKSGIVING.data.not_served[0].reason_text);
 check('aucun champ d’heure ni d’état sur ces places',
   tg.notServed.every((n) => !('status' in n) && !('localTime' in n) && !('next' in n)), true);
 check('fermeture imprévue : phrase servie', tg.unscheduledClosures, FX.THANKSGIVING.data.unscheduled_closures);
 check('périmètre servi', tg.scope, FX.THANKSGIVING.data.scope);
 check('calendrier nommé avec sa version', tg.calendar, { library: 'exchange_calendars', version: FX.THANKSGIVING.data.calendar.version });
+
+console.log('\nF22 : Francfort, Sydney, Hong Kong, Paris');
+check('Francfort ouverte, clôture 17:30 locale (16:30 UTC)',
+  [t.XETR.statusLabel, t.XETR.next.label, t.XETR.next.at.local, t.XETR.next.at.utc, t.XETR.offset],
+  ['Ouverte', 'Clôture', '26/11 17:30', '26/11 16:30 UTC', 'UTC+01:00']);
+check('Sydney : fermée avant l’ouverture, ouverture 10:00 locale = 23:00 UTC la veille',
+  [t.XASX.closedReasonLabel, t.XASX.offset, t.XASX.next.at.local, t.XASX.next.at.utc],
+  ['avant l’ouverture', 'UTC+11:00', '27/11 10:00', '26/11 23:00 UTC']);
+check('Hong Kong : avant l’ouverture, 09:30 locale = 01:30 UTC, pause 12:00 → 13:00 dans la séance',
+  [t.XHKG.closedReasonLabel, t.XHKG.next.at.local, t.XHKG.next.at.utc, t.XHKG.session.break.start.local, t.XHKG.session.break.end.local],
+  ['avant l’ouverture', '27/11 09:30', '27/11 01:30 UTC', '27/11 12:00', '27/11 13:00']);
+check('Paris ouverte, clôture 17:30 locale', [t.XPAR.status, t.XPAR.next.at.local], ['open', '26/11 17:30']);
+const hk = byMic(view('PAUSE_HONGKONG'));
+check('Hong Kong en pause de midi : le même état que Tokyo, sortie « Reprise » à 13:00',
+  [hk.XHKG.status, hk.XHKG.statusLabel, hk.XHKG.closedReason, hk.XHKG.next.label, hk.XHKG.next.at.local, hk.XHKG.next.at.utc],
+  ['break', 'Pause de midi', null, 'Reprise', '27/11 13:00', '27/11 05:00 UTC']);
+check('Hong Kong en pause : séance du jour comptée en cours', [hk.XHKG.session.current, hk.XHKG.session.date], [true, '27/11/2026']);
+check('Sydney ouverte pendant cette pause, clôture 16:00 locale', [hk.XASX.status, hk.XASX.next.at.local], ['open', '27/11 16:00']);
+
+console.log('\nF22 : les deux mentions servies, rendues telles quelles');
+const SERVED = FX.THANKSGIVING.data.exchanges;
+const noteOf = (mic, field) => SERVED.find((e) => e.exchange === mic)[field];
+check('Sydney : opening_note servie, mot pour mot', t.XASX.openingNote, noteOf('XASX', 'opening_note'));
+check('Paris : closing_note servie, mot pour mot', t.XPAR.closingNote, noteOf('XPAR', 'closing_note'));
+check('la mention de Sydney nomme la fenêtre et l’heure servie', /09:59:45/.test(t.XASX.openingNote) && /10:00:00/.test(t.XASX.openingNote), true);
+check('la mention de Paris dit que 14:05 n’est pas recoupée', /14:05/.test(t.XPAR.closingNote) && /pas recoupée/.test(t.XPAR.closingNote), true);
+check('aucune mention ailleurs : null, jamais une chaîne vide',
+  tg.exchanges.filter((e) => !['XASX', 'XPAR'].includes(e.mic)).map((e) => [e.openingNote, e.closingNote]),
+  Array(7).fill([null, null]));
+check('Sydney n’a pas de mention de clôture, Paris pas d’ouverture', [t.XASX.closingNote, t.XPAR.openingNote], [null, null]);
+const we0 = view('WEEKEND');
+const hb0 = view('HORS_BORNES');
+check('les mentions suivent la place sur tous les instants (week-end, hors bornes)',
+  [we0.exchanges.find((e) => e.mic === 'XASX').openingNote === t.XASX.openingNote,
+    hb0.exchanges.find((e) => e.mic === 'XPAR').closingNote === t.XPAR.closingNote], [true, true]);
+const odd = sessionsView({ source: 'computed', data: { ...FX.THANKSGIVING.data,
+  exchanges: [{ ...FX.THANKSGIVING.data.exchanges[0], opening_note: '', closing_note: 42 }] } }, ok);
+check('mention vide ou non textuelle → null', [odd.exchanges[0].openingNote, odd.exchanges[0].closingNote], [null, null]);
 
 console.log('\nCodes inconnus, heures, états de requête');
 const unknown = sessionsView({ source: 'computed', data: { ...FX.THANKSGIVING.data,
@@ -152,6 +193,8 @@ check('aucun mot de jugement',
   JUDGMENT.filter((w) => new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, 'iu').test(code)), []);
 check('contrôle du contrôle : le motif accentué trouve « opportunité »',
   new RegExp('(^|[^\\p{L}])opportunité($|[^\\p{L}])', 'iu').test('une opportunité ici'), true);
+check('le rendu lit les deux mentions du modèle et ne code aucune heure en dur',
+  [/ex\.openingNote/.test(SRC[2]), /ex\.closingNote/.test(SRC[2]), /\b(09:59|10:00|14:05)\b/.test(code)], [true, true, false]);
 check('aucun repli numérique « || 0 » ni « ?? 0 »', /\|\|\s*0\b|\?\?\s*0\b/.test(code), false);
 
 console.log(`\n${failures === 0 ? 'OK' : 'ÉCHEC'} — ${checks - failures}/${checks} vérifications passent`);

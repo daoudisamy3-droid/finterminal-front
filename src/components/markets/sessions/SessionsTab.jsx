@@ -39,7 +39,19 @@ function StatusCell({ ex }) {
   );
 }
 
-function SessionCell({ s }) {
+// Une mention servie se rend telle quelle, sous l'heure qu'elle concerne : le
+// front ne corrige aucune heure et ne résume pas la phrase.
+function Note({ label, text }) {
+  if (!text) return null;
+  return (
+    <p className="text-text-tertiary font-sans normal-case max-w-xs whitespace-normal">
+      <span className="text-text-secondary">{label} : </span>
+      {text}
+    </p>
+  );
+}
+
+function SessionCell({ s, openingNote, closingNote }) {
   if (!s) return <span className="text-text-tertiary">—</span>;
   return (
     <div className="text-xxs text-text-secondary space-y-0.5">
@@ -50,6 +62,8 @@ function SessionCell({ s }) {
       <div className="font-mono font-tabular">
         {s.open?.local ?? '—'} → {s.close?.local ?? '—'}
       </div>
+      <Note label="Ouverture" text={openingNote} />
+      <Note label="Clôture" text={closingNote} />
       {s.break && (
         <div>
           Pause <span className="font-mono font-tabular">{s.break.start?.local ?? '—'} → {s.break.end?.local ?? '—'}</span>
@@ -105,7 +119,7 @@ function ExchangesTable({ exchanges }) {
                 )}
               </td>
               <td className="py-2 px-3">
-                <SessionCell s={ex.session} />
+                <SessionCell s={ex.session} openingNote={ex.openingNote} closingNote={ex.closingNote} />
               </td>
             </tr>
           ))}
@@ -120,10 +134,12 @@ function NotServedBlock({ items }) {
   return (
     <section className="bg-bg-card border border-border rounded-card overflow-hidden">
       <div className="px-4 py-3 border-b border-border">
-        <h3 className="text-sm font-semibold text-text-primary">Places sans état servi</h3>
+        <h3 className="text-sm font-semibold text-text-primary">
+          {items.length > 1 ? 'Places sans état servi' : 'Place sans état servi'}
+        </h3>
         <p className="text-xxs text-text-tertiary mt-0.5">
-          Leur calendrier n’a pas pu être recoupé avec la page de l’opérateur : aucune heure ni aucun
-          état n’est affiché, seulement la cause.
+          {items.length > 1 ? 'Leur calendrier n’a' : 'Son calendrier n’a'} pas pu être recoupé avec la page de
+          l’opérateur : aucune heure ni aucun état n’est affiché, seulement la cause.
         </p>
       </div>
       <ul className="divide-y divide-border">
@@ -179,6 +195,8 @@ export default function SessionsTab() {
           'Chaque heure est donnée à l’heure de la place, telle que servie, puis en UTC : rien n’est converti à votre fuseau.',
           'La pause de midi de Tokyo est un état à part : la séance reprend le même jour.',
           'Une place fermée dit pourquoi : avant l’ouverture, après la clôture, week-end ou jour férié.',
+          'La pause de midi de Hong Kong (12:00 → 13:00) est le même état que celle de Tokyo.',
+          'Une mention sous l’heure d’ouverture ou de clôture (Sydney, Paris) est la phrase servie, rendue telle quelle : l’heure affichée est celle du calendrier, pas une heure corrigée.',
           view.calendar?.library
             ? `Calendrier : ${view.calendar.library}${view.calendar.version ? ` ${view.calendar.version}` : ''}.`
             : 'Calendrier non nommé par la réponse.',
