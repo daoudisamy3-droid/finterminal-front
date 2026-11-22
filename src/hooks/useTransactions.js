@@ -3,6 +3,7 @@ import {
   createTransaction,
   deleteTransaction,
   fetchTransactions,
+  importTransactions,
   updateTransaction,
 } from '../lib/api';
 
@@ -49,4 +50,22 @@ export function useUpdateTransaction() {
 
 export function useDeleteTransaction() {
   return usePortfolioMutation(deleteTransaction);
+}
+
+/**
+ * L'import Excel (F2-g). Invalide `['portfolio']` quand des lignes sont
+ * entrées, ET quand la requête a levé : sans réponse, l'issue est inconnue
+ * (le back a pu valider), donc le registre se relit plutôt que de rester
+ * figé sur l'avant. Un refus (avertissement, 400, 0 ligne) n'a rien écrit.
+ */
+export function useImportTransactions() {
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey: PORTFOLIO_KEY });
+  return useMutation({
+    mutationFn: importTransactions,
+    onSuccess: ({ status, body }) => {
+      if (status === 200 && typeof body?.imported === 'number' && body.imported > 0) refresh();
+    },
+    onError: refresh,
+  });
 }
