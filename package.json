@@ -56,6 +56,7 @@
     "check:dca": "node scripts/check-dca.mjs",
     "check:calendar-dates": "node scripts/check-calendar-dates.mjs",
     "check:dividends-calendar": "node scripts/check-dividends-calendar.mjs",
+    "check:fx-macro": "node scripts/check-fx-macro.mjs",
     "check:macro-chokepoints": "node scripts/check-macro-chokepoints.mjs",
     "check:macro-revisions": "node scripts/check-macro-revisions.mjs",
     "check:macro-series": "node scripts/check-macro-series.mjs",

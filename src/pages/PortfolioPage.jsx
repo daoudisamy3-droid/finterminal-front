@@ -22,6 +22,8 @@ import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
+import EurUsdCard from '../components/portfolio/EurUsdCard';
+import MacroContextCard from '../components/portfolio/MacroContextCard';
 import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
@@ -514,6 +516,13 @@ function RisquePanel() {
           propres états, et c'est la route la plus chère de la page à froid
           côté back. Une panne n'emporte pas le risque. */}
       <StressHistoricalSection />
+
+      {/* MES TITRES FACE AUX INDICES ET MATIÈRES (F2-f) — la variation du jour
+          de ce à quoi chaque ligne est rattachée. Au défilement : c'est une
+          requête de plus, après les deux plus chères de la page. */}
+      <LazySection id="risque-indices-matieres">
+        {(visible) => <MacroContextCard enabled={visible} />}
+      </LazySection>
     </div>
   );
 }
@@ -549,6 +558,12 @@ function TransactionsPanel() {
           </button>
         )}
       </div>
+
+      {/* TAUX EUR/USD DU JOUR (F2-f) — aide à la saisie, à côté du formulaire.
+          Pas en Synthèse : la route ne sert ni source ni date. */}
+      <LazySection id="transactions-taux-eurusd">
+        {(visible) => <EurUsdCard enabled={visible} />}
+      </LazySection>
 
       {/* TRANSACTIONS — la source de vérité : de la donnée brute, qu'on
           consulte pour vérifier ou corriger. */}
