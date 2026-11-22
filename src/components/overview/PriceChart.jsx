@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { createChart, LineStyle } from 'lightweight-charts';
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
+import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 
 const TIMEFRAMES = ['1S', '1M', '3M', '1A', '5A', 'MAX'];
 
@@ -14,19 +15,33 @@ const TIMEFRAME_DAYS = {
   MAX: Infinity,
 };
 
-const COLORS = {
-  textTertiary: '#5A6478',
-  positive: '#00D395',
-  negative: '#FF3B5C',
-  grid: '#1A1F2A',
-  tooltipBg: '#131820',
-};
+// Couleurs lues dans le thème (F3-b) : axes et texte en tertiaire, grille en
+// bordure, étiquettes du réticule sur le fond de carte.
+function themeOptions(c) {
+  return {
+    layout: { textColor: c.textTertiary },
+    grid: {
+      vertLines: { color: c.border },
+      horzLines: { color: c.border },
+    },
+    rightPriceScale: { textColor: c.textTertiary },
+    crosshair: {
+      vertLine: { color: c.textTertiary, labelBackgroundColor: c.bgCard },
+      horzLine: { color: c.textTertiary, labelBackgroundColor: c.bgCard },
+    },
+  };
+}
 
 export default function PriceChart({ symbol }) {
   const [timeframe, setTimeframe] = useState('1A');
   const containerRef = useRef(null);
   const chartRef = useRef(null);
   const seriesRef = useRef(null);
+  const colors = useThemeColors();
+  // Le graphique est créé une fois : il lit les couleurs du moment par ce
+  // ref, puis le troisième effet les réapplique à chaque changement de thème.
+  const colorsRef = useRef(colors);
+  colorsRef.current = colors;
 
   const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
 
@@ -56,17 +71,15 @@ export default function PriceChart({ symbol }) {
       height: containerRef.current.clientHeight,
       layout: {
         background: { color: 'transparent' },
-        textColor: COLORS.textTertiary,
         fontSize: 10,
         fontFamily: "'JetBrains Mono', monospace",
       },
       grid: {
-        vertLines: { color: COLORS.grid, style: LineStyle.Solid, visible: true },
-        horzLines: { color: COLORS.grid, style: LineStyle.Solid, visible: true },
+        vertLines: { style: LineStyle.Solid, visible: true },
+        horzLines: { style: LineStyle.Solid, visible: true },
       },
       rightPriceScale: {
         borderColor: 'transparent',
-        textColor: COLORS.textTertiary,
       },
       timeScale: {
         borderColor: 'transparent',
@@ -75,22 +88,13 @@ export default function PriceChart({ symbol }) {
         rightOffset: 5,
       },
       crosshair: {
-        vertLine: {
-          color: COLORS.textTertiary,
-          width: 1,
-          style: LineStyle.Dashed,
-          labelBackgroundColor: COLORS.tooltipBg,
-        },
-        horzLine: {
-          color: COLORS.textTertiary,
-          width: 1,
-          style: LineStyle.Dashed,
-          labelBackgroundColor: COLORS.tooltipBg,
-        },
+        vertLine: { width: 1, style: LineStyle.Dashed },
+        horzLine: { width: 1, style: LineStyle.Dashed },
       },
       handleScroll: true,
       handleScale: true,
     });
+    chart.applyOptions(themeOptions(colorsRef.current));
 
     chartRef.current = chart;
 
@@ -133,13 +137,13 @@ export default function PriceChart({ symbol }) {
       seriesRef.current = null;
     }
 
-    const lineColor = isPositive ? COLORS.positive : COLORS.negative;
+    const lineColor = isPositive ? colors.positive : colors.negative;
 
     const lineSeries = chartRef.current.addAreaSeries({
       lineColor,
       lineWidth: 2,
-      topColor: lineColor + '40',
-      bottomColor: lineColor + '00',
+      topColor: withAlpha(lineColor, '40'),
+      bottomColor: withAlpha(lineColor, '00'),
       priceLineVisible: false,
       lastValueVisible: true,
       priceFormat: {
@@ -165,7 +169,13 @@ export default function PriceChart({ symbol }) {
     seriesRef.current = lineSeries;
 
     chartRef.current.timeScale().fitContent();
-  }, [filteredData, isPositive]);
+  }, [filteredData, isPositive, colors]);
+
+  // Troisième effet : le thème change, le graphique garde sa création et ses
+  // données, seules ses couleurs sont réappliquées.
+  useEffect(() => {
+    chartRef.current?.applyOptions(themeOptions(colors));
+  }, [colors]);
 
   if (isError && (!filteredData || filteredData.length === 0)) {
     return (

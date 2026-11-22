@@ -1,6 +1,7 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import PositionBar from '../shared/PositionBar';
 import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { veil } from '../../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -108,7 +109,7 @@ export default function EurUsdHero({ data }) {
           </div>
           <div
             className="relative h-1.5 rounded-full overflow-hidden"
-            style={{ backgroundColor: 'rgba(250,250,250,0.06)', width: '100%', maxWidth: '260px' }}
+            style={{ backgroundColor: veil(6), width: '100%', maxWidth: '260px' }}
           >
             <div
               className="absolute inset-y-0 left-0"

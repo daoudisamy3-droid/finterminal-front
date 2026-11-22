@@ -11,14 +11,17 @@ import {
 
 import { SEMANTIC_COLORS } from '../markets/colors';
 import { formatNumber } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-const COLORS = {
-  asOf: '#60A5FA',
-  m1: '#A78BFA',
+// Teintes des courbes lues dans le thème (F3-b) ; le reste de la carte suit
+// encore la palette des marchés (F3-b2).
+const paletteOf = (c) => ({
+  asOf: c.info,
+  m1: c.premium,
   y1: SEMANTIC_COLORS.textMuted,
-  real: '#34D399',
-  grid: 'rgba(250,250,250,0.06)',
-};
+  real: c.positive,
+  grid: c.border,
+});
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -27,7 +30,7 @@ function CurveTooltip({ active, payload, label }) {
   return (
     <div
       style={{
-        backgroundColor: '#12161D',
+        backgroundColor: 'var(--ft-bg-card)',
         border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
@@ -76,6 +79,7 @@ function CurveTooltip({ active, payload, label }) {
  * l'épingler à zéro sur une plage de 3,9 à 5,4 % la rendrait plate.
  */
 export default function CurveChart({ rows, curves, hasReal, height = 300 }) {
+  const COLORS = paletteOf(useThemeColors());
   if (!Array.isArray(rows) || rows.length < 2) return null;
 
   const nominalSeries = (curves ?? []).filter((curve) => curve.field);

@@ -1,5 +1,6 @@
 import { SEMANTIC_COLORS, heatmapColors } from '../markets/colors';
 import { formatNumber } from '../../utils/format';
+import { veil } from '../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -82,7 +83,7 @@ export default function CorrelationMatrix({ portfolio }) {
                       className="py-2 px-3 text-right font-mono font-tabular text-[12px]"
                       style={{
                         color: SEMANTIC_COLORS.textMuted,
-                        backgroundColor: 'rgba(250,250,250,0.04)',
+                        backgroundColor: veil(4),
                       }}
                     >
                       1,00

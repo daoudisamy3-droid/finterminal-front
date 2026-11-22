@@ -11,9 +11,7 @@ import { LineChart as ChartIcon } from 'lucide-react';
 import { EmptyState, LoadingSkeleton } from '../ui';
 import { useWatchlistChart } from '../../hooks/useWatchlistChart';
 import {
-  AXIS_COLOR,
-  CARRIED_COLOR,
-  GRID_COLOR,
+  CARRIED_TOKEN,
   chartReasonLabel,
   chartView,
   footnote,
@@ -22,6 +20,7 @@ import {
 } from '../../utils/watchlistChart';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 
 /**
  * Le marqueur d'un point REPORTÉ — même forme et même teinte que
@@ -32,14 +31,15 @@ import { formatNumber } from '../../utils/format';
  * `carried_forward_dates` servi par le back. Rien n'est redérivé ici.
  */
 function CarriedDot({ cx, cy, payload, flag }) {
+  const theme = useThemeColors();
   if (!payload?.[flag] || cx === undefined || cy === undefined) return null;
   return (
     <circle
       cx={cx}
       cy={cy}
       r={2.5}
-      fill={CARRIED_COLOR}
-      stroke={GRID_COLOR}
+      fill={theme[CARRIED_TOKEN]}
+      stroke={theme.border}
       strokeWidth={0.5}
     />
   );
@@ -53,6 +53,7 @@ function CarriedDot({ cx, cy, payload, flag }) {
  * ce qu'on lit.
  */
 function ChartTooltip({ active, payload, metas, hidden }) {
+  const theme = useThemeColors();
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload;
   if (!row) return null;
@@ -87,7 +88,7 @@ function ChartTooltip({ active, payload, metas, hidden }) {
                   plate se lit comme un marché calme là où la place était
                   fermée. */}
               {carried && (
-                <div className="text-xxs" style={{ color: CARRIED_COLOR }}>
+                <div className="text-xxs" style={{ color: theme[CARRIED_TOKEN] }}>
                   clôture reportée
                 </div>
               )}
@@ -117,6 +118,7 @@ function Shell({ children, subtitle }) {
 }
 
 export default function WatchlistChart() {
+  const theme = useThemeColors();
   const query = useWatchlistChart();
   const [hidden, setHidden] = useState(() => new Set());
 
@@ -208,11 +210,11 @@ export default function WatchlistChart() {
               <span
                 className="inline-block w-3 h-0.5 shrink-0 self-center"
                 style={{
-                  backgroundColor: off || !meta.hasValues ? '#3A4252' : meta.color,
+                  backgroundColor: off || !meta.hasValues ? theme.textDisabled : meta.color,
                   // La référence est visuellement distincte : trait pointillé,
                   // choisi sur `kind === "index"` et jamais sur le symbole.
                   ...(meta.isIndex
-                    ? { backgroundImage: 'none', borderTop: `2px dotted ${off ? '#3A4252' : meta.color}`, height: 0 }
+                    ? { backgroundImage: 'none', borderTop: `2px dotted ${off ? theme.textDisabled : meta.color}`, height: 0 }
                     : {}),
                 }}
               />
@@ -239,8 +241,8 @@ export default function WatchlistChart() {
           <LineChart data={view.rows} margin={{ top: 4, right: 8, left: 8, bottom: 0 }}>
             <XAxis
               dataKey="date"
-              tick={{ fill: AXIS_COLOR, fontSize: 10 }}
-              axisLine={{ stroke: GRID_COLOR }}
+              tick={{ fill: theme.textTertiary, fontSize: 10 }}
+              axisLine={{ stroke: theme.border }}
               tickLine={false}
               interval="preserveStartEnd"
               minTickGap={44}
@@ -252,7 +254,7 @@ export default function WatchlistChart() {
                 un « $ » ici mentirait sur l'unité. */}
             <YAxis
               domain={['auto', 'auto']}
-              tick={{ fill: AXIS_COLOR, fontSize: 10 }}
+              tick={{ fill: theme.textTertiary, fontSize: 10 }}
               axisLine={false}
               tickLine={false}
               width={48}
@@ -260,7 +262,7 @@ export default function WatchlistChart() {
             />
             <Tooltip
               content={<ChartTooltip metas={view.metas} hidden={hidden} />}
-              cursor={{ stroke: GRID_COLOR }}
+              cursor={{ stroke: theme.border }}
             />
 
             {traceables

@@ -17,16 +17,17 @@ import {
 } from '../../utils/marketDiscovery';
 import { useMarketValuationHistory } from '../../hooks/useDiscovery';
 import SourceBanner from './SourceBanner';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-// Les couleurs sont locales : recharts veut du hex, pas des classes. Même
-// convention que les autres composants de graphique du dépôt.
-const COLORS = {
-  line: '#2D7FF9',
-  estimate: '#FFB800',
-  median: '#5A5A5A',
-  grid: '#232323',
-  axis: '#6E6E6E',
-};
+// recharts veut des couleurs résolues, pas des classes : elles sont lues dans
+// le thème (F3-b), comme les autres composants de graphique du dépôt.
+const paletteOf = (c) => ({
+  line: c.info,
+  estimate: c.warning,
+  median: c.textTertiary,
+  grid: c.border,
+  axis: c.textTertiary,
+});
 
 /**
  * Fenêtres proposées, et le CHOIX A UN COÛT MESURÉ.
@@ -78,6 +79,7 @@ function SeriesTooltip({ active, payload, label }) {
  * appartient aux barres. C'est la leçon du bloc short interest.
  */
 function SeriesCard({ block }) {
+  const COLORS = paletteOf(useThemeColors());
   if (!block) return null;
   const current = block.current;
   const percentile = percentileLabel(block.position);

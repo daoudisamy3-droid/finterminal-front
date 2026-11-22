@@ -1,5 +1,6 @@
 import { formatNumber } from '../../../utils/format';
 import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { tintOf } from '../../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -14,7 +15,7 @@ function KpiCard({ label, price, currency, change, borderColor, accent = false }
     <div
       className="rounded-card p-3.5 px-4 flex flex-col gap-1 transition-colors"
       style={{
-        backgroundColor: accent ? 'rgba(34,197,94,0.08)' : SEMANTIC_COLORS.cardBg,
+        backgroundColor: accent ? tintOf('positive', 8) : SEMANTIC_COLORS.cardBg,
         border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
         borderLeft: `3px solid ${borderColor}`,
       }}

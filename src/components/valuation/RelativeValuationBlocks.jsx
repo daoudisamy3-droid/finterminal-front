@@ -13,21 +13,23 @@ import { RiskCard } from '../risk/RiskCard';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { StatusNote } from './IntrinsicValueBlocks';
+import { useThemeColors } from '../../theme/useThemeColors';
 
 const SOURCE = 'SEC EDGAR (XBRL) et yfinance — calcul FinTerminal';
 
-// Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
-// l'exception documentée dans CLAUDE.md.
-const COLORS = {
-  line: '#2D7FF9',
-  band: '#1B4F91',
-  median: '#FFB800',
-  axis: '#5A6478',
-  grid: '#1F2937',
-  tooltipBg: '#131820',
-  tooltipBorder: '#1F2937',
-  tooltipText: '#E5E9F0',
-};
+// Les libs de graphique veulent des couleurs résolues, pas des classes
+// Tailwind : elles sont lues dans le thème (F3-b). La bande reprend le bleu de
+// la ligne, posé à 22 % d'opacité (`fillOpacity`) : lisible sur les deux fonds.
+const paletteOf = (c) => ({
+  line: c.info,
+  band: c.info,
+  median: c.warning,
+  axis: c.textTertiary,
+  grid: c.border,
+  tooltipBg: c.bgCard,
+  tooltipBorder: c.border,
+  tooltipText: c.textPrimary,
+});
 
 /**
  * UN GRAPHIQUE PAR MULTIPLE, et pas un graphique commun.
@@ -44,6 +46,7 @@ const COLORS = {
  * favorable ni défavorable.
  */
 function BandChart({ band, history }) {
+  const COLORS = paletteOf(useThemeColors());
   const d = band.distribution;
   if (!d || d.n === 0) return null;
   const points = history

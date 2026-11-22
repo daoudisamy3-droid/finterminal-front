@@ -10,9 +10,9 @@ import { groupView, netLiquidityHeadline, netLiquidityView } from '../../utils/m
 import { SECTION_INDICATORS } from './extendedLabels';
 import IndicatorTile from './IndicatorTile';
 import SectionShell, { Card, SectionFooter, SectionSkeleton } from './SectionShell';
+import { useThemeColors } from '../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
-const LINE = '#60A5FA';
 
 function LongSeriesTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
@@ -20,7 +20,7 @@ function LongSeriesTooltip({ active, payload }) {
   return (
     <div
       style={{
-        backgroundColor: '#12161D',
+        backgroundColor: 'var(--ft-bg-card)',
         border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
@@ -69,6 +69,8 @@ function LongSeriesTooltip({ active, payload }) {
  * requête part à ce moment-là.
  */
 export default function LiquiditySection({ id, title, visible }) {
+  // Ligne et grille lues dans le thème (F3-b).
+  const theme = useThemeColors();
   const query = useMacroExtendedGroup('liquidity', { enabled: visible });
   const [longOpen, setLongOpen] = useState(false);
   const longQuery = useMacroNetLiquidity(undefined, { enabled: visible && longOpen });
@@ -177,7 +179,7 @@ export default function LiquiditySection({ id, title, visible }) {
                       <div style={{ height: '220px' }}>
                         <ResponsiveContainer width="100%" height="100%">
                           <LineChart data={longSeries.points} margin={{ top: 6, right: 10, bottom: 0, left: -6 }}>
-                            <CartesianGrid stroke="rgba(250,250,250,0.06)" strokeDasharray="2 4" vertical={false} />
+                            <CartesianGrid stroke={theme.border} strokeDasharray="2 4" vertical={false} />
                             <XAxis
                               dataKey="date"
                               tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
@@ -198,7 +200,7 @@ export default function LiquiditySection({ id, title, visible }) {
                             <Line
                               type="monotone"
                               dataKey="trillions"
-                              stroke={LINE}
+                              stroke={theme.info}
                               strokeWidth={1.6}
                               dot={false}
                               isAnimationActive={false}

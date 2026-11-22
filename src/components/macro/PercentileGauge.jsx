@@ -1,4 +1,5 @@
 import { SEMANTIC_COLORS } from '../markets/colors';
+import { veil } from '../../theme/useThemeColors';
 
 /**
  * Jauge 0-100 du centile sur trois ans.
@@ -40,7 +41,7 @@ export default function PercentileGauge({ gauge, label = 'Centile sur 3 ans' }) 
             style={{
               height: '6px',
               borderRadius: '3px',
-              backgroundColor: 'rgba(250,250,250,0.07)',
+              backgroundColor: veil(7),
             }}
             role="meter"
             aria-valuenow={gauge.percentile}

@@ -10,19 +10,23 @@ import {
   Legend,
 } from 'recharts';
 import { formatLargeNumber, formatPercent, currencySymbol as symbolFor } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-const COLORS = {
-  textTertiary: '#5A6478',
-  textSecondary: '#8B95A7',
-  bar: '#2D7FF9',
-  grossMargin: '#00D395',
-  opMargin: '#FFB800',
-  netMargin: '#8B5CF6',
-  tooltipBg: '#131820',
-  tooltipBorder: '#1F2937',
-};
+// Couleurs lues dans le thème (F3-b).
+const paletteOf = (c) => ({
+  textTertiary: c.textTertiary,
+  textSecondary: c.textSecondary,
+  textPrimary: c.textPrimary,
+  bar: c.info,
+  grossMargin: c.positive,
+  opMargin: c.warning,
+  netMargin: c.premium,
+  tooltipBg: c.bgCard,
+  tooltipBorder: c.border,
+});
 
 export default function RevenueMarginsChart({ incomeRows, years, currency = null }) {
+  const COLORS = paletteOf(useThemeColors());
   const currencySymbol = symbolFor(currency);
 
   const chartData = useMemo(() => {
@@ -91,7 +95,7 @@ export default function RevenueMarginsChart({ incomeRows, years, currency = null
                 fontFamily: 'JetBrains Mono',
               }}
               labelStyle={{ color: COLORS.textSecondary }}
-              itemStyle={{ color: '#E5E9F0' }}
+              itemStyle={{ color: COLORS.textPrimary }}
               formatter={(value, name) => {
                 if (name === "Chiffre d'affaires")
                   return [formatLargeNumber(value, currencySymbol), name];

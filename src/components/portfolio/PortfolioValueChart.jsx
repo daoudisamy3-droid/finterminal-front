@@ -20,21 +20,24 @@ import {
   seriesUnavailableReasonLabel,
   stalePricePolicyLabel,
 } from './labels';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-// Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
-// l'exception documentée dans CLAUDE.md.
-const COLORS = {
+// Les libs de graphique veulent des couleurs résolues, pas des classes
+// Tailwind : elles sont lues dans le thème (F3-b), par chaque composant qui
+// dessine (la courbe, son point de report, son infobulle).
+const paletteOf = (c) => ({
   // Le portefeuille est le sujet : la teinte pleine du dépôt.
-  portfolio: '#2D7FF9',
+  portfolio: c.info,
   // Le benchmark est une référence, pas un concurrent à égalité d'attention :
   // une teinte neutre plus sourde, qui se distingue sans réclamer l'œil.
-  benchmark: '#8B95A7',
+  benchmark: c.textSecondary,
   // Le report est un défaut de la donnée, pas une valeur : la teinte
   // d'avertissement du dépôt, la même sur les deux courbes.
-  carried: '#FFB800',
-  axis: '#5A6478',
-  grid: '#1F2937',
-};
+  carried: c.warning,
+  axis: c.textTertiary,
+  grid: c.border,
+});
+const usePalette = () => paletteOf(useThemeColors());
 
 const isMissing = (value) =>
   value === null || value === undefined || Number.isNaN(value);
@@ -53,6 +56,7 @@ const isMissing = (value) =>
  * portefeuille et pas pour Londres, le 04/05 l'inverse.
  */
 function CarriedDot({ cx, cy, payload, flag }) {
+  const COLORS = usePalette();
   if (!payload?.[flag] || cx === undefined || cy === undefined) return null;
   return (
     <circle
@@ -67,6 +71,7 @@ function CarriedDot({ cx, cy, payload, flag }) {
 }
 
 function ValueTooltip({ active, payload }) {
+  const COLORS = usePalette();
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload;
   if (!row) return null;
@@ -166,6 +171,7 @@ function Shell({ children, title }) {
  * rendement se lit dans l'en-tête au-dessus.
  */
 export default function PortfolioValueChart() {
+  const COLORS = usePalette();
   const history = usePortfolioHistory();
   const benchmark = usePortfolioBenchmark();
 

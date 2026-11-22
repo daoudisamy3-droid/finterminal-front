@@ -13,9 +13,14 @@ import { EmptyState, ExpandableNote, LoadingSkeleton } from '../../ui';
 import { useMarketsVolatility } from '../../../hooks/useMarketsVolatility';
 import { formatNumber, formatPercent } from '../../../utils/format';
 import { signedNumber, volatilityView } from '../../../utils/marketsVolatility';
+import { useThemeColors } from '../../../theme/useThemeColors';
 
-// recharts veut du hex, pas des classes : même convention que les autres graphiques.
-const COLORS = { line: '#2D7FF9', grid: '#232323', axis: '#6E6E6E' };
+// recharts veut des couleurs résolues, pas des classes : elles sont lues dans
+// le thème (F3-b), comme les autres graphiques.
+const usePalette = () => {
+  const c = useThemeColors();
+  return { line: c.info, grid: c.border, axis: c.textTertiary };
+};
 
 function Block({ title, subtitle, children }) {
   return (
@@ -54,6 +59,7 @@ function CurveTooltip({ active, payload }) {
 }
 
 function CurveBlock({ curve }) {
+  const COLORS = usePalette();
   if (curve.status !== 'ok') {
     return (
       <Block title="Courbe des futures VIX">
@@ -235,6 +241,7 @@ function SkewTooltip({ active, payload }) {
 }
 
 function SkewBlock({ skew, quoteDay }) {
+  const COLORS = usePalette();
   if (skew.status !== 'ok') {
     return (
       <Block title="SKEW sur un an">

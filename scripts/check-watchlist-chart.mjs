@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import {
-  CARRIED_COLOR,
+  CARRIED_TOKEN,
   INDEX_COLOR,
   SERIES_COLORS,
   chartReasonLabel,
@@ -366,7 +366,15 @@ check('le payload confirme l’absence de conversion', view.fxConverted, false);
 check('et le périmètre du rebasage', view.rebaseScope, 'native_currency');
 check('la base servie est 100', view.baseValue, 100);
 check('le back sert trois décimales', view.valueDecimals, 3);
-check('la teinte du report est celle du dépôt', CARRIED_COLOR, '#FFB800');
+// F3-b : la teinte n'est plus un hex figé mais le jeton d'avertissement du
+// thème, le même que celui de la valeur du portefeuille (sombre #FFB800,
+// clair #AB6400). La garde vérifie le jeton, et que l'autre écran le lit aussi.
+check('la teinte du report est le jeton d’avertissement du thème', CARRIED_TOKEN, 'warning');
+check(
+  'et la valeur du portefeuille lit le même jeton',
+  /carried:\s*c\.warning/.test(readFileSync(new URL('../src/components/portfolio/PortfolioValueChart.jsx', import.meta.url), 'utf8')),
+  true
+);
 
 // =============================================================================
 

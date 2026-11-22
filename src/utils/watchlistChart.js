@@ -91,11 +91,13 @@ export const SERIES_COLORS = [
  */
 export const INDEX_COLOR = '#8B95A7';
 
-/** La teinte d'un point reporté — la même que `PortfolioValueChart`. */
-export const CARRIED_COLOR = '#FFB800';
-
-export const AXIS_COLOR = '#5A6478';
-export const GRID_COLOR = '#1F2937';
+/**
+ * La teinte d'un point reporté — la même que `PortfolioValueChart` : le jeton
+ * d'avertissement du THÈME (clé de `useThemeColors`), donc `#FFB800` en
+ * sombre et `#AB6400` en clair (F3-b). Axes et grille suivent le thème aussi :
+ * ils ne vivent plus ici.
+ */
+export const CARRIED_TOKEN = 'warning';
 
 const isMissing = (value) =>
   value === null || value === undefined || Number.isNaN(value);

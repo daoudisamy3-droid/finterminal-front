@@ -10,19 +10,21 @@ import {
 } from 'recharts';
 import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { CHART_CONCEPTS, CONCEPT_LABELS } from './longHistoryLabels';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-// Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
-// l'exception documentée dans CLAUDE.md, et elle vaut aussi ici.
-const COLORS = {
-  bar: '#2D7FF9',
-  barNegative: '#FF3B5C',
-  axis: '#5A6478',
-  tooltipBg: '#131820',
-  tooltipBorder: '#1F2937',
-  tooltipText: '#E5E9F0',
-};
+// Les libs de graphique veulent des couleurs résolues, pas des classes
+// Tailwind : elles sont lues dans le thème (F3-b).
+const paletteOf = (c) => ({
+  bar: c.info,
+  barNegative: c.negative,
+  axis: c.textTertiary,
+  tooltipBg: c.bgCard,
+  tooltipBorder: c.border,
+  tooltipText: c.textPrimary,
+});
 
 export default function LongHistoryChart({ data, currency = null }) {
+  const COLORS = paletteOf(useThemeColors());
   const currencySymbol = symbolFor(currency);
   const depth = data?.depth ?? null;
   const byKey = useMemo(
