@@ -79,7 +79,9 @@ function listSources(dir) {
 }
 
 function resolveImport(fromFile, spec) {
-  if (!spec.startsWith('.')) return null;
+  // Un fichier de données (`.json`, F2-e : les clés de séries figées) n'appelle
+  // aucune route : il n'entre pas dans la fermeture des imports.
+  if (!spec.startsWith('.') || spec.endsWith('.json')) return null;
   const base = resolve(dirname(fromFile), spec);
   for (const cand of [base, `${base}.js`, `${base}.jsx`, join(base, 'index.js'), join(base, 'index.jsx')]) {
     if (existsSync(cand) && statSync(cand).isFile()) return cand;

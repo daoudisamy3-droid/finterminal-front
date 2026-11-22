@@ -21,6 +21,7 @@ import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
 import LazySection from '../components/macro/LazySection';
+import SeriesExplorer from '../components/macro/series/SeriesExplorer';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
 import { useMacroEu } from '../hooks/useMacroEu';
 import { useMacroUs } from '../hooks/useMacroUs';
@@ -29,7 +30,7 @@ import { MACRO_SECTIONS } from '../components/macro/extendedLabels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-// Les sept sous-onglets, dans l'ordre du manifeste (5 MACRO), et les sections
+// Les huit sous-onglets (Séries depuis F2-e), dans l'ordre du manifeste (5 MACRO), et les sections
 // que chacun monte — les mêmes que `sections` au manifeste, ce que
 // `tests/sousOngletsAdresse.test.jsx` épingle. Depuis F1-f-3 c'est l'ADRESSE qui
 // choisit le sous-onglet (`/macro/taux` → `panel: 'taux'`) ; avant, chacun
@@ -43,6 +44,9 @@ const PANELS = [
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers'] },
   { key: 'agenda', sections: ['publications'] },
+  // F2-e : l'explorateur n'est pas une section de la page (aucune ancre, aucune
+  // `LazySection`) mais tout le sous-onglet, une requête à l'affichage.
+  { key: 'series', sections: [], explorer: true },
 ];
 
 export const MACRO_PANELS = PANELS;
@@ -313,7 +317,8 @@ const SECTIONS = {
  * ne sont plus lus au montage de la page mais par les quatre blocs qui en
  * dépendent (bandeau, politique monétaire, inflation, activité), donc sous
  * « Situation » et « Inflation et activité » seulement. Ils n'itèrent PAS sur
- * les 72 clés — le back a gardé `CORE_SERIES` séparé exactement pour ça.
+ * les 75 clés — le back a gardé `CORE_SERIES` séparé exactement pour ça. Les
+ * 75 clés FRED et les 7 clés BCE se lisent une à une sous « Séries » (F2-e).
  *
  * `panel` : le sous-onglet qu'ouvre l'adresse ; absent ou inconnu, Situation.
  */
@@ -352,6 +357,8 @@ export default function MacroPage({ panel = 'situation' }) {
           {sections.map((s) => (
             <Fragment key={s.id}>{SECTIONS[s.id]()}</Fragment>
           ))}
+
+          {current.explorer && <SeriesExplorer />}
         </div>
       </div>
     </div>

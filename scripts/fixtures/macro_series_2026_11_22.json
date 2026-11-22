@@ -1,0 +1,1719 @@
+{
+  "_provenance": "routes reelles du back (macro_series, macro_series_eu) le 2026-11-22 : vrai EcbClient (reseau reel) ; vrai FredClient dont seul _get relit l'export public fredgraph.csv (pas de cle FRED sur le poste) ; refus par HTTP sur le vrai routeur ; voir gen_macro_series_2026_11_22.py",
+  "us_cpi_default": {
+    "source": "fred",
+    "series": "CPI",
+    "series_id": "CPIAUCSL",
+    "label": "Indice des prix à la consommation (CPI-U), niveau",
+    "unit": null,
+    "frequency": null,
+    "note": null,
+    "params": {
+      "observation_start": null,
+      "observation_end": null,
+      "units": "lin",
+      "frequency": null,
+      "aggregation_method": null,
+      "limit": 120,
+      "sort_order": "desc"
+    },
+    "count": 120,
+    "data": [
+      {
+        "date": "2026-10-01",
+        "value": "337.476"
+      },
+      {
+        "date": "2026-09-01",
+        "value": "336.298"
+      },
+      {
+        "date": "2026-08-01",
+        "value": "334.131"
+      },
+      {
+        "date": "2026-07-01",
+        "value": "332.813"
+      },
+      {
+        "date": "2026-06-01",
+        "value": "332.568"
+      },
+      {
+        "date": "2026-05-01",
+        "value": "333.979"
+      },
+      {
+        "date": "2026-04-01",
+        "value": "332.407"
+      },
+      {
+        "date": "2026-03-01",
+        "value": "330.293"
+      },
+      {
+        "date": "2026-02-01",
+        "value": "327.460"
+      },
+      {
+        "date": "2026-01-01",
+        "value": "326.588"
+      },
+      {
+        "date": "2025-12-01",
+        "value": "326.031"
+      },
+      {
+        "date": "2025-11-01",
+        "value": "325.063"
+      },
+      {
+        "date": "2025-10-01",
+        "value": "."
+      },
+      {
+        "date": "2025-09-01",
+        "value": "324.245"
+      },
+      {
+        "date": "2025-08-01",
+        "value": "323.291"
+      },
+      {
+        "date": "2025-07-01",
+        "value": "322.169"
+      },
+      {
+        "date": "2025-06-01",
+        "value": "321.435"
+      },
+      {
+        "date": "2025-05-01",
+        "value": "320.620"
+      },
+      {
+        "date": "2025-04-01",
+        "value": "320.302"
+      },
+      {
+        "date": "2025-03-01",
+        "value": "319.785"
+      },
+      {
+        "date": "2025-02-01",
+        "value": "319.679"
+      },
+      {
+        "date": "2025-01-01",
+        "value": "318.961"
+      },
+      {
+        "date": "2024-12-01",
+        "value": "317.604"
+      },
+      {
+        "date": "2024-11-01",
+        "value": "316.528"
+      },
+      {
+        "date": "2024-10-01",
+        "value": "315.631"
+      },
+      {
+        "date": "2024-09-01",
+        "value": "314.732"
+      },
+      {
+        "date": "2024-08-01",
+        "value": "314.062"
+      },
+      {
+        "date": "2024-07-01",
+        "value": "313.569"
+      },
+      {
+        "date": "2024-06-01",
+        "value": "313.044"
+      },
+      {
+        "date": "2024-05-01",
+        "value": "313.175"
+      },
+      {
+        "date": "2024-04-01",
+        "value": "313.023"
+      },
+      {
+        "date": "2024-03-01",
+        "value": "312.345"
+      },
+      {
+        "date": "2024-02-01",
+        "value": "310.967"
+      },
+      {
+        "date": "2024-01-01",
+        "value": "309.698"
+      },
+      {
+        "date": "2023-12-01",
+        "value": "308.741"
+      },
+      {
+        "date": "2023-11-01",
+        "value": "308.148"
+      },
+      {
+        "date": "2023-10-01",
+        "value": "307.696"
+      },
+      {
+        "date": "2023-09-01",
+        "value": "307.276"
+      },
+      {
+        "date": "2023-08-01",
+        "value": "306.082"
+      },
+      {
+        "date": "2023-07-01",
+        "value": "304.609"
+      },
+      {
+        "date": "2023-06-01",
+        "value": "304.014"
+      },
+      {
+        "date": "2023-05-01",
+        "value": "303.334"
+      },
+      {
+        "date": "2023-04-01",
+        "value": "302.845"
+      },
+      {
+        "date": "2023-03-01",
+        "value": "301.821"
+      },
+      {
+        "date": "2023-02-01",
+        "value": "301.450"
+      },
+      {
+        "date": "2023-01-01",
+        "value": "300.420"
+      },
+      {
+        "date": "2022-12-01",
+        "value": "298.832"
+      },
+      {
+        "date": "2022-11-01",
+        "value": "298.786"
+      },
+      {
+        "date": "2022-10-01",
+        "value": "298.007"
+      },
+      {
+        "date": "2022-09-01",
+        "value": "296.349"
+      },
+      {
+        "date": "2022-08-01",
+        "value": "295.097"
+      },
+      {
+        "date": "2022-07-01",
+        "value": "294.913"
+      },
+      {
+        "date": "2022-06-01",
+        "value": "294.957"
+      },
+      {
+        "date": "2022-05-01",
+        "value": "291.298"
+      },
+      {
+        "date": "2022-04-01",
+        "value": "288.561"
+      },
+      {
+        "date": "2022-03-01",
+        "value": "287.674"
+      },
+      {
+        "date": "2022-02-01",
+        "value": "284.500"
+      },
+      {
+        "date": "2022-01-01",
+        "value": "282.543"
+      },
+      {
+        "date": "2021-12-01",
+        "value": "280.845"
+      },
+      {
+        "date": "2021-11-01",
+        "value": "278.919"
+      },
+      {
+        "date": "2021-10-01",
+        "value": "276.550"
+      },
+      {
+        "date": "2021-09-01",
+        "value": "273.910"
+      },
+      {
+        "date": "2021-08-01",
+        "value": "272.676"
+      },
+      {
+        "date": "2021-07-01",
+        "value": "271.903"
+      },
+      {
+        "date": "2021-06-01",
+        "value": "270.654"
+      },
+      {
+        "date": "2021-05-01",
+        "value": "268.383"
+      },
+      {
+        "date": "2021-04-01",
+        "value": "266.614"
+      },
+      {
+        "date": "2021-03-01",
+        "value": "264.961"
+      },
+      {
+        "date": "2021-02-01",
+        "value": "263.579"
+      },
+      {
+        "date": "2021-01-01",
+        "value": "262.687"
+      },
+      {
+        "date": "2020-12-01",
+        "value": "262.045"
+      },
+      {
+        "date": "2020-11-01",
+        "value": "260.911"
+      },
+      {
+        "date": "2020-10-01",
+        "value": "260.319"
+      },
+      {
+        "date": "2020-09-01",
+        "value": "259.997"
+      },
+      {
+        "date": "2020-08-01",
+        "value": "259.316"
+      },
+      {
+        "date": "2020-07-01",
+        "value": "258.352"
+      },
+      {
+        "date": "2020-06-01",
+        "value": "257.042"
+      },
+      {
+        "date": "2020-05-01",
+        "value": "255.802"
+      },
+      {
+        "date": "2020-04-01",
+        "value": "256.032"
+      },
+      {
+        "date": "2020-03-01",
+        "value": "258.076"
+      },
+      {
+        "date": "2020-02-01",
+        "value": "259.250"
+      },
+      {
+        "date": "2020-01-01",
+        "value": "259.127"
+      },
+      {
+        "date": "2019-12-01",
+        "value": "258.630"
+      },
+      {
+        "date": "2019-11-01",
+        "value": "257.879"
+      },
+      {
+        "date": "2019-10-01",
+        "value": "257.155"
+      },
+      {
+        "date": "2019-09-01",
+        "value": "256.430"
+      },
+      {
+        "date": "2019-08-01",
+        "value": "256.036"
+      },
+      {
+        "date": "2019-07-01",
+        "value": "255.802"
+      },
+      {
+        "date": "2019-06-01",
+        "value": "255.213"
+      },
+      {
+        "date": "2019-05-01",
+        "value": "255.296"
+      },
+      {
+        "date": "2019-04-01",
+        "value": "255.233"
+      },
+      {
+        "date": "2019-03-01",
+        "value": "254.277"
+      },
+      {
+        "date": "2019-02-01",
+        "value": "253.319"
+      },
+      {
+        "date": "2019-01-01",
+        "value": "252.561"
+      },
+      {
+        "date": "2018-12-01",
+        "value": "252.767"
+      },
+      {
+        "date": "2018-11-01",
+        "value": "252.594"
+      },
+      {
+        "date": "2018-10-01",
+        "value": "252.772"
+      },
+      {
+        "date": "2018-09-01",
+        "value": "252.182"
+      },
+      {
+        "date": "2018-08-01",
+        "value": "251.663"
+      },
+      {
+        "date": "2018-07-01",
+        "value": "251.214"
+      },
+      {
+        "date": "2018-06-01",
+        "value": "251.018"
+      },
+      {
+        "date": "2018-05-01",
+        "value": "250.792"
+      },
+      {
+        "date": "2018-04-01",
+        "value": "250.227"
+      },
+      {
+        "date": "2018-03-01",
+        "value": "249.577"
+      },
+      {
+        "date": "2018-02-01",
+        "value": "249.529"
+      },
+      {
+        "date": "2018-01-01",
+        "value": "248.859"
+      },
+      {
+        "date": "2017-12-01",
+        "value": "247.805"
+      },
+      {
+        "date": "2017-11-01",
+        "value": "247.284"
+      },
+      {
+        "date": "2017-10-01",
+        "value": "246.626"
+      },
+      {
+        "date": "2017-09-01",
+        "value": "246.435"
+      },
+      {
+        "date": "2017-08-01",
+        "value": "245.183"
+      },
+      {
+        "date": "2017-07-01",
+        "value": "244.243"
+      },
+      {
+        "date": "2017-06-01",
+        "value": "244.163"
+      },
+      {
+        "date": "2017-05-01",
+        "value": "244.004"
+      },
+      {
+        "date": "2017-04-01",
+        "value": "244.193"
+      },
+      {
+        "date": "2017-03-01",
+        "value": "243.892"
+      },
+      {
+        "date": "2017-02-01",
+        "value": "244.006"
+      },
+      {
+        "date": "2017-01-01",
+        "value": "243.618"
+      },
+      {
+        "date": "2016-12-01",
+        "value": "242.637"
+      },
+      {
+        "date": "2016-11-01",
+        "value": "242.026"
+      }
+    ]
+  },
+  "us_breakeven_10y": {
+    "source": "fred",
+    "series": "BREAKEVEN_10Y",
+    "series_id": "T10YIE",
+    "label": "Point mort d'inflation 10 ans",
+    "unit": "percent",
+    "frequency": "daily",
+    "note": null,
+    "params": {
+      "observation_start": "2026-10-01",
+      "observation_end": null,
+      "units": "lin",
+      "frequency": null,
+      "aggregation_method": null,
+      "limit": 100000,
+      "sort_order": "desc"
+    },
+    "count": 37,
+    "data": [
+      {
+        "date": "2026-11-20",
+        "value": "2.15"
+      },
+      {
+        "date": "2026-11-19",
+        "value": "2.16"
+      },
+      {
+        "date": "2026-11-18",
+        "value": "2.19"
+      },
+      {
+        "date": "2026-11-17",
+        "value": "2.21"
+      },
+      {
+        "date": "2026-11-16",
+        "value": "2.20"
+      },
+      {
+        "date": "2026-11-13",
+        "value": "2.24"
+      },
+      {
+        "date": "2026-11-12",
+        "value": "2.24"
+      },
+      {
+        "date": "2026-11-11",
+        "value": "."
+      },
+      {
+        "date": "2026-11-10",
+        "value": "2.20"
+      },
+      {
+        "date": "2026-11-09",
+        "value": "2.22"
+      },
+      {
+        "date": "2026-11-06",
+        "value": "2.23"
+      },
+      {
+        "date": "2026-11-05",
+        "value": "2.24"
+      },
+      {
+        "date": "2026-11-04",
+        "value": "2.26"
+      },
+      {
+        "date": "2026-11-03",
+        "value": "2.30"
+      },
+      {
+        "date": "2026-11-02",
+        "value": "2.29"
+      },
+      {
+        "date": "2026-10-30",
+        "value": "2.34"
+      },
+      {
+        "date": "2026-10-29",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-28",
+        "value": "2.38"
+      },
+      {
+        "date": "2026-10-27",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-26",
+        "value": "2.34"
+      },
+      {
+        "date": "2026-10-23",
+        "value": "2.34"
+      },
+      {
+        "date": "2026-10-22",
+        "value": "2.32"
+      },
+      {
+        "date": "2026-10-21",
+        "value": "2.37"
+      },
+      {
+        "date": "2026-10-20",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-19",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-16",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-15",
+        "value": "2.32"
+      },
+      {
+        "date": "2026-10-14",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-13",
+        "value": "2.33"
+      },
+      {
+        "date": "2026-10-12",
+        "value": "."
+      },
+      {
+        "date": "2026-10-09",
+        "value": "2.33"
+      },
+      {
+        "date": "2026-10-08",
+        "value": "2.35"
+      },
+      {
+        "date": "2026-10-07",
+        "value": "2.36"
+      },
+      {
+        "date": "2026-10-06",
+        "value": "2.36"
+      },
+      {
+        "date": "2026-10-05",
+        "value": "2.36"
+      },
+      {
+        "date": "2026-10-02",
+        "value": "2.36"
+      },
+      {
+        "date": "2026-10-01",
+        "value": "2.36"
+      }
+    ]
+  },
+  "us_ccc_oas": {
+    "source": "fred",
+    "series": "CCC_OAS",
+    "series_id": "BAMLH0A3HYC",
+    "label": "Spread ICE BofA US High Yield CCC et moins (OAS)",
+    "unit": "percent",
+    "frequency": "daily",
+    "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18.",
+    "params": {
+      "observation_start": null,
+      "observation_end": null,
+      "units": "lin",
+      "frequency": null,
+      "aggregation_method": null,
+      "limit": 30,
+      "sort_order": "desc"
+    },
+    "count": 30,
+    "data": [
+      {
+        "date": "2026-11-19",
+        "value": "13.61"
+      },
+      {
+        "date": "2026-11-18",
+        "value": "13.53"
+      },
+      {
+        "date": "2026-11-17",
+        "value": "13.29"
+      },
+      {
+        "date": "2026-11-16",
+        "value": "13.10"
+      },
+      {
+        "date": "2026-11-13",
+        "value": "13.16"
+      },
+      {
+        "date": "2026-11-12",
+        "value": "13.14"
+      },
+      {
+        "date": "2026-11-11",
+        "value": "13.30"
+      },
+      {
+        "date": "2026-11-10",
+        "value": "13.31"
+      },
+      {
+        "date": "2026-11-09",
+        "value": "13.11"
+      },
+      {
+        "date": "2026-11-06",
+        "value": "13.17"
+      },
+      {
+        "date": "2026-11-05",
+        "value": "13.20"
+      },
+      {
+        "date": "2026-11-04",
+        "value": "12.97"
+      },
+      {
+        "date": "2026-11-03",
+        "value": "13.16"
+      },
+      {
+        "date": "2026-11-02",
+        "value": "13.19"
+      },
+      {
+        "date": "2026-10-30",
+        "value": "13.27"
+      },
+      {
+        "date": "2026-10-29",
+        "value": "13.25"
+      },
+      {
+        "date": "2026-10-28",
+        "value": "13.07"
+      },
+      {
+        "date": "2026-10-27",
+        "value": "13.21"
+      },
+      {
+        "date": "2026-10-26",
+        "value": "13.45"
+      },
+      {
+        "date": "2026-10-23",
+        "value": "13.56"
+      },
+      {
+        "date": "2026-10-22",
+        "value": "13.40"
+      },
+      {
+        "date": "2026-10-21",
+        "value": "13.07"
+      },
+      {
+        "date": "2026-10-20",
+        "value": "13.27"
+      },
+      {
+        "date": "2026-10-19",
+        "value": "13.10"
+      },
+      {
+        "date": "2026-10-16",
+        "value": "12.97"
+      },
+      {
+        "date": "2026-10-15",
+        "value": "12.78"
+      },
+      {
+        "date": "2026-10-14",
+        "value": "12.82"
+      },
+      {
+        "date": "2026-10-13",
+        "value": "12.67"
+      },
+      {
+        "date": "2026-10-12",
+        "value": "12.53"
+      },
+      {
+        "date": "2026-10-09",
+        "value": "12.53"
+      }
+    ]
+  },
+  "us_unemployment_pc1_q": {
+    "source": "fred",
+    "series": "UNEMPLOYMENT",
+    "series_id": "UNRATE",
+    "label": "Taux de chômage US",
+    "unit": null,
+    "frequency": null,
+    "note": null,
+    "params": {
+      "observation_start": "2024-01-01",
+      "observation_end": null,
+      "units": "pc1",
+      "frequency": "q",
+      "aggregation_method": "avg",
+      "limit": 100000,
+      "sort_order": "desc"
+    },
+    "count": 12,
+    "data": [
+      {
+        "date": "2026-10-01",
+        "value": "."
+      },
+      {
+        "date": "2026-07-01",
+        "value": "-4.61538"
+      },
+      {
+        "date": "2026-04-01",
+        "value": "1.58730"
+      },
+      {
+        "date": "2026-01-01",
+        "value": "4.83871"
+      },
+      {
+        "date": "2025-10-01",
+        "value": "7.66129"
+      },
+      {
+        "date": "2025-07-01",
+        "value": "4.00000"
+      },
+      {
+        "date": "2025-04-01",
+        "value": "5.88235"
+      },
+      {
+        "date": "2025-01-01",
+        "value": "7.82609"
+      },
+      {
+        "date": "2024-10-01",
+        "value": "8.77193"
+      },
+      {
+        "date": "2024-07-01",
+        "value": "14.67890"
+      },
+      {
+        "date": "2024-04-01",
+        "value": "12.26415"
+      },
+      {
+        "date": "2024-01-01",
+        "value": "8.49057"
+      }
+    ]
+  },
+  "us_fred_key_missing": {
+    "source": "none",
+    "series": "CPI",
+    "series_id": "CPIAUCSL",
+    "label": "Indice des prix à la consommation (CPI-U), niveau",
+    "unit": null,
+    "frequency": null,
+    "note": null,
+    "params": {
+      "observation_start": null,
+      "observation_end": null,
+      "units": "lin",
+      "frequency": null,
+      "aggregation_method": null,
+      "limit": 120,
+      "sort_order": "desc"
+    },
+    "data": []
+  },
+  "us_no_client": {
+    "source": "none",
+    "series": "CPI",
+    "series_id": "CPIAUCSL",
+    "label": "Indice des prix à la consommation (CPI-U), niveau",
+    "unit": null,
+    "frequency": null,
+    "note": null,
+    "params": {
+      "observation_start": null,
+      "observation_end": null,
+      "units": "lin",
+      "frequency": null,
+      "aggregation_method": null,
+      "limit": 120,
+      "sort_order": "desc"
+    },
+    "data": []
+  },
+  "eu_hicp": {
+    "source": "ecb",
+    "series": "HICP",
+    "series_id": "HICP.M.U2.N.000000.4D0.ANR",
+    "label": "Inflation zone euro (IPCH), glissement annuel (flux HICP d'Eurostat)",
+    "params": {
+      "start_period": "2024-04-01",
+      "limit": null
+    },
+    "data": {
+      "header": {
+        "id": "4ef5f322-5bf5-490f-8b65-1bfd757f4642",
+        "test": false,
+        "prepared": "2026-11-22T14:16:44.823+00:00",
+        "sender": {
+          "id": "ECB"
+        }
+      },
+      "dataSets": [
+        {
+          "action": "Replace",
+          "validFrom": "2026-11-22T14:16:44.823+00:00",
+          "series": {
+            "0:0:0:0:0:0": {
+              "attributes": [
+                null,
+                null,
+                0,
+                null,
+                null,
+                0,
+                null,
+                0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                null,
+                0,
+                0,
+                0,
+                0
+              ],
+              "observations": {
+                "0": [
+                  2.4,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "1": [
+                  2.6,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "2": [
+                  2.5,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "3": [
+                  2.6,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "4": [
+                  2.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "5": [
+                  1.7,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "6": [
+                  2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "7": [
+                  2.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "8": [
+                  2.4,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "9": [
+                  2.5,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "10": [
+                  2.3,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "11": [
+                  2.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "12": [
+                  2.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "13": [
+                  1.9,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "14": [
+                  2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "15": [
+                  2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "16": [
+                  2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "17": [
+                  2.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "18": [
+                  2.1,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "19": [
+                  2.1,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "20": [
+                  2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "21": [
+                  1.7,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "22": [
+                  1.9,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "23": [
+                  2.6,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "24": [
+                  3,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "25": [
+                  3.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "26": [
+                  2.8,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "27": [
+                  2.9,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "28": [
+                  3.2,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "29": [
+                  3.8,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ],
+                "30": [
+                  4,
+                  null,
+                  null,
+                  null,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "structure": {
+        "links": [
+          {
+            "title": "Indices of Consumer Prices",
+            "rel": "dataflow",
+            "href": "https://data-api.ecb.europa.eu:443/service/dataflow/ECB/HICP/1.0"
+          }
+        ],
+        "name": "Indices of Consumer Prices",
+        "dimensions": {
+          "series": [
+            {
+              "id": "FREQ",
+              "name": "Frequency",
+              "values": [
+                {
+                  "id": "M",
+                  "name": "Monthly"
+                }
+              ]
+            },
+            {
+              "id": "REF_AREA",
+              "name": "Reference area",
+              "values": [
+                {
+                  "id": "U2",
+                  "name": "Euro area (Member States and Institutions of the Euro Area) changing composition"
+                }
+              ]
+            },
+            {
+              "id": "ADJUSTMENT",
+              "name": "Adjustment indicator",
+              "values": [
+                {
+                  "id": "N",
+                  "name": "Neither seasonally nor working day adjusted"
+                }
+              ]
+            },
+            {
+              "id": "ICP_ITEM",
+              "name": "Classification - ICP context",
+              "values": [
+                {
+                  "id": "000000",
+                  "name": "HICP - Total"
+                }
+              ]
+            },
+            {
+              "id": "DATA_PROVIDER",
+              "name": "Data provider",
+              "values": [
+                {
+                  "id": "4D0",
+                  "name": "Statistical Office of the European Commission (Eurostat)"
+                }
+              ]
+            },
+            {
+              "id": "ICP_SUFFIX",
+              "name": "Series variation - ICP context",
+              "values": [
+                {
+                  "id": "ANR",
+                  "name": "Annual rate of change"
+                }
+              ]
+            }
+          ],
+          "observation": [
+            {
+              "id": "TIME_PERIOD",
+              "name": "Time period or range",
+              "role": "time",
+              "values": [
+                {
+                  "id": "2024-04",
+                  "name": "2024-04",
+                  "start": "2024-04-01T00:00:00.000+00:00",
+                  "end": "2024-04-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-05",
+                  "name": "2024-05",
+                  "start": "2024-05-01T00:00:00.000+00:00",
+                  "end": "2024-05-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-06",
+                  "name": "2024-06",
+                  "start": "2024-06-01T00:00:00.000+00:00",
+                  "end": "2024-06-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-07",
+                  "name": "2024-07",
+                  "start": "2024-07-01T00:00:00.000+00:00",
+                  "end": "2024-07-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-08",
+                  "name": "2024-08",
+                  "start": "2024-08-01T00:00:00.000+00:00",
+                  "end": "2024-08-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-09",
+                  "name": "2024-09",
+                  "start": "2024-09-01T00:00:00.000+00:00",
+                  "end": "2024-09-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-10",
+                  "name": "2024-10",
+                  "start": "2024-10-01T00:00:00.000+00:00",
+                  "end": "2024-10-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-11",
+                  "name": "2024-11",
+                  "start": "2024-11-01T00:00:00.000+00:00",
+                  "end": "2024-11-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2024-12",
+                  "name": "2024-12",
+                  "start": "2024-12-01T00:00:00.000+00:00",
+                  "end": "2024-12-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-01",
+                  "name": "2025-01",
+                  "start": "2025-01-01T00:00:00.000+00:00",
+                  "end": "2025-01-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-02",
+                  "name": "2025-02",
+                  "start": "2025-02-01T00:00:00.000+00:00",
+                  "end": "2025-02-28T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-03",
+                  "name": "2025-03",
+                  "start": "2025-03-01T00:00:00.000+00:00",
+                  "end": "2025-03-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-04",
+                  "name": "2025-04",
+                  "start": "2025-04-01T00:00:00.000+00:00",
+                  "end": "2025-04-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-05",
+                  "name": "2025-05",
+                  "start": "2025-05-01T00:00:00.000+00:00",
+                  "end": "2025-05-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-06",
+                  "name": "2025-06",
+                  "start": "2025-06-01T00:00:00.000+00:00",
+                  "end": "2025-06-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-07",
+                  "name": "2025-07",
+                  "start": "2025-07-01T00:00:00.000+00:00",
+                  "end": "2025-07-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-08",
+                  "name": "2025-08",
+                  "start": "2025-08-01T00:00:00.000+00:00",
+                  "end": "2025-08-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-09",
+                  "name": "2025-09",
+                  "start": "2025-09-01T00:00:00.000+00:00",
+                  "end": "2025-09-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-10",
+                  "name": "2025-10",
+                  "start": "2025-10-01T00:00:00.000+00:00",
+                  "end": "2025-10-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-11",
+                  "name": "2025-11",
+                  "start": "2025-11-01T00:00:00.000+00:00",
+                  "end": "2025-11-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2025-12",
+                  "name": "2025-12",
+                  "start": "2025-12-01T00:00:00.000+00:00",
+                  "end": "2025-12-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-01",
+                  "name": "2026-01",
+                  "start": "2026-01-01T00:00:00.000+00:00",
+                  "end": "2026-01-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-02",
+                  "name": "2026-02",
+                  "start": "2026-02-01T00:00:00.000+00:00",
+                  "end": "2026-02-28T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-03",
+                  "name": "2026-03",
+                  "start": "2026-03-01T00:00:00.000+00:00",
+                  "end": "2026-03-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-04",
+                  "name": "2026-04",
+                  "start": "2026-04-01T00:00:00.000+00:00",
+                  "end": "2026-04-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-05",
+                  "name": "2026-05",
+                  "start": "2026-05-01T00:00:00.000+00:00",
+                  "end": "2026-05-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-06",
+                  "name": "2026-06",
+                  "start": "2026-06-01T00:00:00.000+00:00",
+                  "end": "2026-06-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-07",
+                  "name": "2026-07",
+                  "start": "2026-07-01T00:00:00.000+00:00",
+                  "end": "2026-07-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-08",
+                  "name": "2026-08",
+                  "start": "2026-08-01T00:00:00.000+00:00",
+                  "end": "2026-08-31T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-09",
+                  "name": "2026-09",
+                  "start": "2026-09-01T00:00:00.000+00:00",
+                  "end": "2026-09-30T23:59:59.999+00:00"
+                },
+                {
+                  "id": "2026-10",
+                  "name": "2026-10",
+                  "start": "2026-10-01T00:00:00.000+00:00",
+                  "end": "2026-10-31T23:59:59.999+00:00"
+                }
+              ]
+            }
+          ]
+        },
+        "attributes": {
+          "dataSet": [
+            {
+              "id": "COMMENT_DSET",
+              "name": "Comment Dataset",
+              "values": []
+            }
+          ],
+          "series": [
+            {
+              "id": "TRANSFORMATION",
+              "name": "Transformation",
+              "values": []
+            },
+            {
+              "id": "COMMENT_TS",
+              "name": "Series comment including brief description of the underlying statistic",
+              "values": []
+            },
+            {
+              "id": "TIME_PER_COLLECT",
+              "name": "Time period collection",
+              "values": [
+                {
+                  "id": "A",
+                  "name": "Average of observations through period"
+                }
+              ]
+            },
+            {
+              "id": "ADJU_DETAIL",
+              "name": "Adjustment detail",
+              "values": []
+            },
+            {
+              "id": "UPDATE_STATUS",
+              "name": "Update status",
+              "values": []
+            },
+            {
+              "id": "TIME_FORMAT",
+              "name": "Time format code",
+              "values": [
+                {
+                  "name": "P1M"
+                }
+              ]
+            },
+            {
+              "id": "BREAKS",
+              "name": "Breaks",
+              "values": []
+            },
+            {
+              "id": "COMPILING_ORG",
+              "name": "Compiling organisation",
+              "values": [
+                {
+                  "id": "4D0",
+                  "name": "Statistical Office of the European Commission (Eurostat)"
+                }
+              ]
+            },
+            {
+              "id": "DATA_COMP",
+              "name": "Underlying compilation",
+              "values": []
+            },
+            {
+              "id": "DISS_ORG",
+              "name": "Data dissemination organisation",
+              "values": []
+            },
+            {
+              "id": "DOM_SER_IDS",
+              "name": "Domestic series ids",
+              "values": []
+            },
+            {
+              "id": "UNIT_INDEX_BASE",
+              "name": "Unit index base",
+              "values": []
+            },
+            {
+              "id": "COVERAGE",
+              "name": "Coverage",
+              "values": []
+            },
+            {
+              "id": "DECIMALS",
+              "name": "Decimals",
+              "values": [
+                {
+                  "id": "1",
+                  "name": "One"
+                }
+              ]
+            },
+            {
+              "id": "SOURCE_AGENCY",
+              "name": "Source agency",
+              "values": []
+            },
+            {
+              "id": "TITLE",
+              "name": "Title",
+              "values": [
+                {
+                  "name": "HICP Inflation rate - Total - Annual rate of change"
+                }
+              ]
+            },
+            {
+              "id": "TITLE_COMPL",
+              "name": "Title complement",
+              "values": [
+                {
+                  "name": "Euro area (Member States and Institutions of the Euro Area) changing composition - HICP - Total, Annual rate of change, Statistical Office of the European Commission (Eurostat), Neither seasonally nor working day adjusted"
+                }
+              ]
+            },
+            {
+              "id": "UNIT",
+              "name": "Unit",
+              "values": [
+                {
+                  "id": "PCCH",
+                  "name": "Percentage change"
+                }
+              ]
+            },
+            {
+              "id": "UNIT_MULT",
+              "name": "Unit multiplier",
+              "values": [
+                {
+                  "id": "0",
+                  "name": "Units"
+                }
+              ]
+            }
+          ],
+          "observation": [
+            {
+              "id": "EMBARGO_TIME",
+              "name": "Embargo time",
+              "values": []
+            },
+            {
+              "id": "COMMENT_OBS",
+              "name": "Comments to the observation value",
+              "values": []
+            },
+            {
+              "id": "PRE_BREAK_VALUE",
+              "name": "Pre-break value",
+              "values": []
+            },
+            {
+              "id": "CONF_STATUS",
+              "name": "Confidentiality status",
+              "values": [
+                {
+                  "id": "F",
+                  "name": "Free (free for publication)"
+                }
+              ]
+            },
+            {
+              "id": "OBS_STATUS",
+              "name": "Observation status",
+              "values": [
+                {
+                  "id": "A",
+                  "name": "Normal value"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eu_no_client": {
+    "source": "none",
+    "series": "HICP",
+    "series_id": "HICP.M.U2.N.000000.4D0.ANR",
+    "label": "Inflation zone euro (IPCH), glissement annuel (flux HICP d'Eurostat)",
+    "params": {
+      "start_period": null,
+      "limit": 120
+    },
+    "data": null
+  },
+  "us_unknown_key": {
+    "status_code": 400,
+    "body": {
+      "detail": "Série inconnue : FOO. Clés valides : ['AAA_SPREAD_10Y', 'ANFCI', 'BAA_SPREAD_10Y', 'BBB_OAS', 'BREAKEVEN_10Y', 'BREAKEVEN_5Y', 'BRENT_SPOT', 'CAPACITY_UTILIZATION', 'CCC_OAS', 'CONSUMER_SENTIMENT', 'CONTINUING_CLAIMS', 'COPPER_PRICE', 'CORE_CAPEX_ORDERS', 'CORE_CPI', 'CORPORATE_PROFITS_ADJUSTED', 'CORPORATE_PROFITS_AFTER_TAX', 'CPI', 'DXY', 'EFFR', 'EM_CORP_OAS', 'EURO_HY_OAS', 'FED_BALANCE_SHEET', 'FED_FUNDS_RATE', 'FED_TARGET_LOWER', 'FED_TARGET_UPPER', 'FORWARD_INFLATION_5Y5Y', 'GDP', 'HENRY_HUB_SPOT', 'HIGH_YIELD_SPREAD', 'IG_OAS', 'INDUSTRIAL_PRODUCTION', 'INITIAL_CLAIMS', 'IORB', 'IRON_ORE_PRICE', 'JOB_OPENINGS', 'M2', 'MOODYS_AAA', 'MOODYS_BAA', 'NBER_RECESSION', 'NFCI', 'NONFARM_PAYROLLS', 'OECD_LEADING_INDICATOR', 'PCE', 'QUITS_RATE', 'RECESSION_PROBABILITY', 'RESERVES', 'RETAIL_SALES', 'RRP_ON', 'SAHM_RULE', 'SLOOS_CI_LARGE', 'SLOOS_CI_SMALL', 'SOFR', 'SPREAD_10Y_2Y', 'SPREAD_10Y_3M', 'STLFSI', 'TERM_PREMIUM_10Y', 'TGA_WEDNESDAY', 'TGA_WEEKLY_AVG', 'TIPS_10Y', 'TIPS_30Y', 'TIPS_5Y', 'TREASURY_10Y', 'TREASURY_1M', 'TREASURY_1Y', 'TREASURY_20Y', 'TREASURY_2Y', 'TREASURY_30Y', 'TREASURY_3M', 'TREASURY_3Y', 'TREASURY_5Y', 'TREASURY_6M', 'TREASURY_7Y', 'UNEMPLOYMENT', 'VIX', 'WTI_SPOT']"
+    }
+  },
+  "us_aggregation_without_frequency": {
+    "status_code": 422,
+    "body": {
+      "detail": "aggregation_method n'a d'effet qu'avec frequency"
+    }
+  },
+  "us_units_refused_by_fastapi": {
+    "status_code": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "literal_error",
+          "loc": [
+            "query",
+            "units"
+          ],
+          "msg": "Input should be 'lin', 'chg', 'ch1', 'pch', 'pc1', 'pca', 'cch', 'cca' or 'log'",
+          "input": "xx",
+          "ctx": {
+            "expected": "'lin', 'chg', 'ch1', 'pch', 'pc1', 'pca', 'cch', 'cca' or 'log'"
+          }
+        }
+      ]
+    }
+  },
+  "eu_unknown_key": {
+    "status_code": 400,
+    "body": {
+      "detail": "Série inconnue : FOO. Clés valides : ['ECB_MAIN_RATE', 'ECB_MRR', 'ESTR', 'EURIBOR_3M', 'GDP_EUR', 'HICP', 'UNEMPLOYMENT_EUR']"
+    }
+  }
+}
