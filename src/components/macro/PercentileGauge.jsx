@@ -1,4 +1,4 @@
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { veil } from '../../theme/useThemeColors';
 
 /**
@@ -16,22 +16,23 @@ import { veil } from '../../theme/useThemeColors';
  * est un nombre sans échelle.
  */
 export default function PercentileGauge({ gauge, label = 'Centile sur 3 ans' }) {
+  const C = useMarketColors();
   if (!gauge) return null;
   const { fraction, text, reasonLabel, windowText, rangeText } = gauge;
 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10px] uppercase tracking-[0.06em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <span className="text-[10px] uppercase tracking-[0.06em]" style={{ color: C.textSecondary }}>
           {label}
         </span>
-        <span className="font-mono font-tabular text-[12px]" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+        <span className="font-mono font-tabular text-[12px]" style={{ color: C.textPrimary }}>
           {text}
         </span>
       </div>
 
       {fraction === null ? (
-        <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
           {reasonLabel ?? 'Centile non servi.'}
         </div>
       ) : (
@@ -53,12 +54,12 @@ export default function PercentileGauge({ gauge, label = 'Centile sur 3 ans' }) 
               style={{
                 width: `${fraction * 100}%`,
                 height: '100%',
-                backgroundColor: SEMANTIC_COLORS.textSecondary,
+                backgroundColor: C.textSecondary,
                 borderRadius: '3px',
               }}
             />
           </div>
-          <div className="mt-1 flex flex-wrap justify-between gap-x-3 text-[9px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+          <div className="mt-1 flex flex-wrap justify-between gap-x-3 text-[9px]" style={{ color: C.textMuted }}>
             {rangeText && <span>{rangeText}</span>}
             {windowText && <span>{windowText}</span>}
           </div>

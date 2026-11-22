@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useCftcPositioning } from '../../hooks/useMacroExtended';
 import { positioningView } from '../../utils/macroExtended';
 import SectionShell, { Card, SectionFooter } from './SectionShell';
@@ -9,14 +9,15 @@ import PercentileGauge from './PercentileGauge';
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function Row({ label, value, title }) {
+  const C = useMarketColors();
   return (
     <div className="flex items-baseline justify-between gap-3 py-0.5">
-      <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <span className="text-[11px]" style={{ color: C.textSecondary }}>
         {label}
       </span>
       <span
         className="font-mono font-tabular text-[12px]"
-        style={{ color: SEMANTIC_COLORS.textPrimary }}
+        style={{ color: C.textPrimary }}
         title={title}
       >
         {value}
@@ -59,6 +60,7 @@ function Row({ label, value, title }) {
  * portefeuille et au bloc `commodities` de `/portfolio/macro-context`.
  */
 export default function PositioningSection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useCftcPositioning(undefined, { enabled: visible });
   const view = useMemo(() => (query.data ? positioningView(query.data) : null), [query.data]);
 
@@ -80,16 +82,16 @@ export default function PositioningSection({ id, title, visible }) {
               <Card key={contract.key} padding="14px">
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
-                    <div className="text-[13px] font-medium" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+                    <div className="text-[13px] font-medium" style={{ color: C.textPrimary }}>
                       {contract.label ?? contract.key}
                     </div>
-                    <div className="text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                    <div className="text-[10px]" style={{ color: C.textTertiary }}>
                       {contract.categoryLabel}
                     </div>
                   </div>
                   <span
                     className="font-mono text-[10px] shrink-0"
-                    style={{ color: SEMANTIC_COLORS.textMuted }}
+                    style={{ color: C.textMuted }}
                     title={contract.marketName ?? undefined}
                   >
                     {contract.key}
@@ -98,24 +100,24 @@ export default function PositioningSection({ id, title, visible }) {
                 </div>
 
                 {contract.status !== 'ok' ? (
-                  <div className="mt-3 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                  <div className="mt-3 text-[11px]" style={{ color: C.textSecondary }}>
                     {contract.unavailableReasonLabel ?? 'Contrat non servi par la CFTC pour cette semaine.'}
                   </div>
                 ) : (
                   <>
                     <div
                       className="mt-2.5 font-mono font-tabular text-[24px] font-semibold leading-none"
-                      style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+                      style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
                     >
                       {contract.netText}
                     </div>
-                    <div className="text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                    <div className="text-[10px]" style={{ color: C.textTertiary }}>
                       contrats nets · {contract.netPctOiText} de l’intérêt ouvert
                     </div>
 
                     <div
                       className="mt-2.5 pt-2.5"
-                      style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+                      style={{ borderTop: `0.5px solid ${C.cardBorder}` }}
                     >
                       <Row
                         label="Variation sur une semaine"
@@ -123,7 +125,7 @@ export default function PositioningSection({ id, title, visible }) {
                         title={contract.netChangeReasonLabel ?? undefined}
                       />
                       {contract.netChange === null && contract.netChangeReasonLabel && (
-                        <div className="text-[10px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+                        <div className="text-[10px]" style={{ color: C.textMuted }}>
                           {contract.netChangeReasonLabel}
                         </div>
                       )}
@@ -138,7 +140,7 @@ export default function PositioningSection({ id, title, visible }) {
                       )}
                     </div>
 
-                    <div className="mt-2.5 pt-2.5" style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+                    <div className="mt-2.5 pt-2.5" style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
                       <PercentileGauge gauge={contract.gauge} />
                     </div>
 
@@ -146,14 +148,14 @@ export default function PositioningSection({ id, title, visible }) {
                     <div
                       className="mt-2.5 pt-2 text-[10px] leading-relaxed"
                       style={{
-                        borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
-                        color: SEMANTIC_COLORS.textTertiary,
+                        borderTop: `0.5px solid ${C.cardBorder}`,
+                        color: C.textTertiary,
                         fontFamily: SANS,
                       }}
                     >
                       {contract.ageText}
                     </div>
-                    <div className="text-[9px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+                    <div className="text-[9px]" style={{ color: C.textMuted }}>
                       {contract.reportLabel}
                       {contract.contractUnits ? ` · ${contract.contractUnits}` : ''}
                     </div>
@@ -164,11 +166,11 @@ export default function PositioningSection({ id, title, visible }) {
           </div>
 
           <Card padding="12px 16px">
-            <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: C.textSecondary }}>
               Rapports lus
             </div>
             {view.reports.map((report) => (
-              <div key={report.key} className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <div key={report.key} className="mt-1 text-[11px]" style={{ color: C.textTertiary }}>
                 {report.label ?? report.key} — catégorie servie : {report.categoryLabel ?? report.category} · jeu Socrata{' '}
                 <span className="font-mono">{report.dataset}</span>
                 {report.lastModified ? ` · jeu modifié le ${report.lastModified}` : ''}

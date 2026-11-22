@@ -2,11 +2,12 @@ import { useState, useMemo } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { formatNumber } from '../../../utils/format';
 import { CURRENCY_KEYS, getRate, decimalsFor } from './forexUtils';
-import { SEMANTIC_COLORS } from '../colors';
+import { useMarketColors } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function ForexConverter({ data }) {
+  const C = useMarketColors();
   const [amount, setAmount] = useState('100');
   const [from, setFrom] = useState('EUR');
   const [to, setTo] = useState('USD');
@@ -24,20 +25,20 @@ export default function ForexConverter({ data }) {
 
   const selectStyle = {
     height: '34px',
-    backgroundColor: SEMANTIC_COLORS.cardBg,
-    border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+    backgroundColor: C.cardBg,
+    border: `0.5px solid ${C.cardBorder}`,
     borderRadius: '6px',
     padding: '0 8px',
     fontSize: '13px',
-    color: SEMANTIC_COLORS.textPrimary,
+    color: C.textPrimary,
     fontFamily: SANS,
   };
 
   return (
     <div
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '10px',
         padding: '14px 16px',
         fontFamily: SANS,
@@ -45,12 +46,12 @@ export default function ForexConverter({ data }) {
     >
       <div
         className="text-[10px] uppercase tracking-[0.08em] font-medium mb-3"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         Convertisseur
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[13px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <span className="text-[13px]" style={{ color: C.textSecondary }}>
           Je convertis
         </span>
         <input
@@ -63,7 +64,7 @@ export default function ForexConverter({ data }) {
             ...selectStyle,
             width: '120px',
             fontSize: '13px',
-            color: SEMANTIC_COLORS.textPrimary,
+            color: C.textPrimary,
           }}
         />
         <select
@@ -91,15 +92,15 @@ export default function ForexConverter({ data }) {
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: '6px',
-            backgroundColor: SEMANTIC_COLORS.cardBgHover,
-            border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
-            color: SEMANTIC_COLORS.textSecondary,
+            backgroundColor: C.cardBgHover,
+            border: `0.5px solid ${C.cardBorder}`,
+            color: C.textSecondary,
           }}
         >
           <ArrowLeftRight size={14} strokeWidth={1.5} />
         </button>
 
-        <span className="text-[13px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <span className="text-[13px]" style={{ color: C.textSecondary }}>
           =
         </span>
         <span
@@ -108,9 +109,9 @@ export default function ForexConverter({ data }) {
             height: '34px',
             padding: '0 12px',
             borderRadius: '6px',
-            backgroundColor: SEMANTIC_COLORS.cardBgHover,
-            border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
-            color: SEMANTIC_COLORS.textPrimary,
+            backgroundColor: C.cardBgHover,
+            border: `0.5px solid ${C.cardBorder}`,
+            color: C.textPrimary,
             fontSize: '13px',
           }}
         >
@@ -131,7 +132,7 @@ export default function ForexConverter({ data }) {
       </div>
       <div
         className="mt-2 text-[10px] font-mono"
-        style={{ color: SEMANTIC_COLORS.textTertiary }}
+        style={{ color: C.textTertiary }}
       >
         Taux : 1 {from} ={' '}
         {rate !== null ? formatNumber(rate, decimalsFor(rate)) : '—'} {to}

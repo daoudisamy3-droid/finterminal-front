@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { MACRO_SECTIONS } from './extendedLabels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -45,6 +45,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * sous-onglet ne mènerait nulle part. Sans `sections`, toutes.
  */
 export default function MacroNav({ sections = MACRO_SECTIONS }) {
+  const C = useMarketColors();
   const [active, setActive] = useState(sections[0]?.id ?? null);
   const ids = sections.map((section) => section.id).join(' ');
 
@@ -74,7 +75,7 @@ export default function MacroNav({ sections = MACRO_SECTIONS }) {
       aria-label="Sections de la page macro"
       className="sticky top-0 z-10 -mx-1 px-1 bg-bg"
       style={{
-        borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        borderBottom: `0.5px solid ${C.cardBorder}`,
         fontFamily: SANS,
       }}
     >
@@ -99,14 +100,14 @@ export default function MacroNav({ sections = MACRO_SECTIONS }) {
                   padding: '0 10px',
                   fontSize: '12px',
                   fontWeight: isActive ? 600 : 500,
-                  color: isActive ? SEMANTIC_COLORS.textPrimary : SEMANTIC_COLORS.textSecondary,
+                  color: isActive ? C.textPrimary : C.textSecondary,
                 }}
               >
                 {section.short}
                 {isActive && (
                   <span
                     className="absolute left-0 right-0 -bottom-px h-0.5"
-                    style={{ backgroundColor: SEMANTIC_COLORS.amber }}
+                    style={{ backgroundColor: C.amber }}
                     aria-hidden="true"
                   />
                 )}

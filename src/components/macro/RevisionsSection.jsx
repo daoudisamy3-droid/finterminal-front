@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroRevisions } from '../../hooks/useMacroRevisions';
 import { revisionsView, statText } from '../../utils/macroRevisions';
 import { REV_FLIPS_NULL, REV_SERIES_DEFAULT, REV_STATS, REVISION_SERIES } from './revisionsLabels';
@@ -53,6 +53,7 @@ export default function RevisionsSection({ id, title, visible }) {
 }
 
 function SeriesPicker({ value, onChange }) {
+  const MC = useMarketColors();
   return (
     <div className="flex flex-wrap gap-1.5" role="group" aria-label="Série">
       {REVISION_SERIES.map((s) => {
@@ -68,9 +69,9 @@ function SeriesPicker({ value, onChange }) {
               fontFamily: SANS,
               padding: '3px 10px',
               borderRadius: '999px',
-              border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
-              backgroundColor: active ? SEMANTIC_COLORS.cardBg : 'transparent',
-              color: active ? SEMANTIC_COLORS.textPrimary : SEMANTIC_COLORS.textTertiary,
+              border: `0.5px solid ${MC.cardBorder}`,
+              backgroundColor: active ? MC.cardBg : 'transparent',
+              color: active ? MC.textPrimary : MC.textTertiary,
               fontWeight: active ? 600 : 400,
             }}
           >
@@ -83,17 +84,18 @@ function SeriesPicker({ value, onChange }) {
 }
 
 function HeaderCard({ view }) {
+  const MC = useMarketColors();
   return (
     <Card padding="14px 16px">
-      <div className="text-[13px]" style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 500 }}>
+      <div className="text-[13px]" style={{ color: MC.textPrimary, fontWeight: 500 }}>
         {view.label ?? view.series}
         {view.seriesId && (
-          <span className="ml-2 font-mono text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <span className="ml-2 font-mono text-[11px]" style={{ color: MC.textTertiary }}>
             {view.seriesId}
           </span>
         )}
       </div>
-      <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="mt-1 text-[11px]" style={{ color: MC.textSecondary }}>
         Grandeur comparée : {view.quantityText ?? view.quantity ?? '—'}
         {!view.unitKnown && view.unit ? ` · unité servie : ${view.unit}` : ''}
       </div>
@@ -102,29 +104,29 @@ function HeaderCard({ view }) {
         <div
           className="mt-2 text-[11px] leading-relaxed"
           style={{
-            color: SEMANTIC_COLORS.textSecondary,
-            backgroundColor: SEMANTIC_COLORS.amberSoft,
-            border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+            color: MC.textSecondary,
+            backgroundColor: MC.amberSoft,
+            border: `0.5px solid ${MC.cardBorder}`,
             borderRadius: '8px',
             padding: '8px 10px',
           }}
         >
-          <span style={{ color: SEMANTIC_COLORS.amber, fontWeight: 600 }}>Ce que c’est · </span>
+          <span style={{ color: MC.amber, fontWeight: 600 }}>Ce que c’est · </span>
           {view.note}
         </div>
       )}
-      <div className="mt-2 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="mt-2 text-[11px] leading-relaxed" style={{ color: MC.textSecondary }}>
         Observations de {view.windowFromText} à {view.windowToText}, dont la première publication date d’au moins{' '}
         {view.minAgeDays ?? '—'} jours (publiées au plus tard le {view.cutoffText}) : plus jeunes, elles n’ont pas eu le temps
         d’être révisées. {view.completeCount ?? '—'} comparées sur {view.observationsCount ?? '—'}.
         {view.missing.length > 0 && (
-          <span style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <span style={{ color: MC.textTertiary }}>
             {' '}
             Sans première ou dernière valeur lisible : {view.missingText.join(', ')}.
           </span>
         )}
       </div>
-      <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[11px]" style={{ color: MC.textTertiary }}>
         Dernier millésime lu : {view.latestVintageText}
       </div>
     </Card>
@@ -132,22 +134,23 @@ function HeaderCard({ view }) {
 }
 
 function StatsCard({ view }) {
+  const MC = useMarketColors();
   const cols = [
     { stats: view.stats, maxText: view.maxDateText, title: 'Toute la fenêtre' },
     { stats: view.statsWithout2020, maxText: view.maxDateWithout2020Text, title: 'Sans l’année 2020' },
   ];
   return (
     <Card padding="12px 16px">
-      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: MC.textSecondary }}>
         Ampleur des révisions, dernière valeur moins première
       </div>
-      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: MC.textTertiary }}>
         L’année 2020 est servie à part : ses mouvements, hors d’échelle, pèsent sur les moyennes.
       </div>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-[11px]">
           <thead>
-            <tr style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <tr style={{ color: MC.textTertiary }}>
               <th className="text-left font-normal py-1 pr-3" />
               {cols.map((c) => (
                 <th key={c.title} className="text-right font-normal py-1 pr-3">
@@ -158,8 +161,8 @@ function StatsCard({ view }) {
           </thead>
           <tbody>
             {REV_STATS.map((row) => (
-              <tr key={row.key} style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
-                <td className="py-1 pr-3" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <tr key={row.key} style={{ borderTop: `0.5px solid ${MC.cardBorder}` }}>
+                <td className="py-1 pr-3" style={{ color: MC.textSecondary }}>
                   {row.label}
                 </td>
                 {cols.map((c) => {
@@ -168,11 +171,11 @@ function StatsCard({ view }) {
                     <td
                       key={c.title}
                       className="py-1 pr-3 text-right font-mono font-tabular"
-                      style={{ color: SEMANTIC_COLORS.textPrimary }}
+                      style={{ color: MC.textPrimary }}
                     >
-                      {text ?? <span className="font-sans text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>{REV_FLIPS_NULL}</span>}
+                      {text ?? <span className="font-sans text-[10px]" style={{ color: MC.textTertiary }}>{REV_FLIPS_NULL}</span>}
                       {row.kind === 'revision_max' && c.stats?.max_date && (
-                        <span className="font-sans text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                        <span className="font-sans text-[10px]" style={{ color: MC.textTertiary }}>
                           {' '}
                           ({c.maxText})
                         </span>
@@ -190,21 +193,22 @@ function StatsCard({ view }) {
 }
 
 function RevisionTooltip({ active, payload }) {
+  const MC = useMarketColors();
   if (!active || !payload?.length) return null;
   const o = payload[0].payload;
   return (
     <div
       className="bg-bg"
       style={{
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${MC.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
         fontFamily: SANS,
         fontSize: '11px',
-        color: SEMANTIC_COLORS.textSecondary,
+        color: MC.textSecondary,
       }}
     >
-      <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 600 }}>{o.periodText}</div>
+      <div style={{ color: MC.textPrimary, fontWeight: 600 }}>{o.periodText}</div>
       <div className="font-mono font-tabular">
         {o.firstText} → {o.latestText}
       </div>
@@ -215,39 +219,40 @@ function RevisionTooltip({ active, payload }) {
 }
 
 function ChartCard({ view }) {
+  const MC = useMarketColors();
   // Axe chronologique : l'ordre servi (les plus récentes d'abord) est
   // simplement lu à l'envers pour l'axe du temps — aucun classement.
   const points = useMemo(() => view.observations.slice().reverse(), [view.observations]);
   if (points.length < 2) return null;
   return (
     <Card padding="12px 16px">
-      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: MC.textSecondary }}>
         Révision par observation
       </div>
       <div className="mt-2" style={{ height: '200px' }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={points} margin={{ top: 6, right: 10, bottom: 0, left: 4 }}>
-            <CartesianGrid stroke={SEMANTIC_COLORS.cardBorder} strokeDasharray="2 4" vertical={false} />
+            <CartesianGrid stroke={MC.cardBorder} strokeDasharray="2 4" vertical={false} />
             <XAxis
               dataKey="periodText"
-              tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
-              axisLine={{ stroke: SEMANTIC_COLORS.cardBorder }}
+              tick={{ fill: MC.textTertiary, fontSize: 10, fontFamily: SANS }}
+              axisLine={{ stroke: MC.cardBorder }}
               tickLine={false}
               minTickGap={40}
             />
             <YAxis
-              tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+              tick={{ fill: MC.textTertiary, fontSize: 10, fontFamily: SANS }}
               axisLine={false}
               tickLine={false}
               width={52}
             />
-            <ReferenceLine y={0} stroke={SEMANTIC_COLORS.textTertiary} />
-            <Tooltip content={<RevisionTooltip />} cursor={{ fill: SEMANTIC_COLORS.cardBorder }} />
-            <Bar dataKey="revision" fill={SEMANTIC_COLORS.textSecondary} isAnimationActive={false} />
+            <ReferenceLine y={0} stroke={MC.textTertiary} />
+            <Tooltip content={<RevisionTooltip />} cursor={{ fill: MC.cardBorder }} />
+            <Bar dataKey="revision" fill={MC.textSecondary} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[10px]" style={{ color: MC.textTertiary }}>
         Au-dessus de zéro : la dernière valeur dépasse la première ; en dessous : elle lui est inférieure. Une seule teinte.
       </div>
     </Card>
@@ -255,20 +260,21 @@ function ChartCard({ view }) {
 }
 
 function TableCard({ view }) {
+  const MC = useMarketColors();
   const [all, setAll] = useState(false);
   const rows = all ? view.observations : view.observations.slice(0, FIRST_ROWS);
   return (
     <Card padding="12px 16px">
-      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: MC.textSecondary }}>
         Première publication et dernière valeur
       </div>
-      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: MC.textTertiary }}>
         Ordre servi, les plus récentes d’abord. Une révision de 0 est mesurée : la valeur n’a pas bougé.
       </div>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-[11px]">
           <thead>
-            <tr style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <tr style={{ color: MC.textTertiary }}>
               <th className="text-left font-normal py-1 pr-3">{view.quarterly ? 'Trimestre' : 'Mois'}</th>
               <th className="text-right font-normal py-1 pr-3">Publiée le</th>
               <th className="text-right font-normal py-1 pr-3">Première valeur</th>
@@ -278,20 +284,20 @@ function TableCard({ view }) {
           </thead>
           <tbody>
             {rows.map((o) => (
-              <tr key={o.date} style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
-                <td className="py-1 pr-3" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+              <tr key={o.date} style={{ borderTop: `0.5px solid ${MC.cardBorder}` }}>
+                <td className="py-1 pr-3" style={{ color: MC.textPrimary }}>
                   {o.periodText}
                 </td>
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textTertiary }}>
                   {o.firstReleaseText}
                 </td>
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textSecondary }}>
                   {o.firstText}
                 </td>
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textPrimary }}>
                   {o.latestText}
                 </td>
-                <td className="py-1 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <td className="py-1 text-right font-mono font-tabular" style={{ color: MC.textSecondary }}>
                   {o.revisionText}
                 </td>
               </tr>
@@ -304,7 +310,7 @@ function TableCard({ view }) {
           type="button"
           onClick={() => setAll((x) => !x)}
           className="mt-2 text-[11px]"
-          style={{ color: SEMANTIC_COLORS.textSecondary, textDecoration: 'underline', fontFamily: SANS }}
+          style={{ color: MC.textSecondary, textDecoration: 'underline', fontFamily: SANS }}
         >
           {all ? `Revenir aux ${FIRST_ROWS} plus récentes` : `Afficher les ${view.observations.length} observations`}
         </button>

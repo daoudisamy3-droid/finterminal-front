@@ -27,7 +27,7 @@ import {
   RESPONSE_REASON_LABELS,
   WEIGHT_REASON_LABELS,
 } from '../src/components/markets/sectorPerformance/sectorPerformanceLabels.js';
-import { divergingFill, DIVERGING } from '../src/components/markets/colors.js';
+import { divergingFill, DIVERGING } from '../src/components/markets/palette.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_sector_performance_2026_11_20.json'), 'utf-8'));

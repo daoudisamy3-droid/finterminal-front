@@ -1,7 +1,7 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import { COMMODITY_LABELS, USX_KEYS } from '../labels';
-import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -18,17 +18,18 @@ function normalize(key, item) {
 }
 
 export default function CommodityCard({ commodityKey, item }) {
+  const C = useMarketColors();
   const display = normalize(commodityKey, item || {});
   const label = COMMODITY_LABELS[commodityKey] || commodityKey;
   const hasPrice = display.price !== null && display.price !== undefined && !Number.isNaN(display.price);
-  const changeColor = pnlTextHex(display.change);
+  const changeColor = pnlTextHex(C, display.change);
 
   return (
     <div
       className="flex flex-col gap-2.5"
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '10px',
         padding: '14px 16px',
         fontFamily: SANS,
@@ -38,20 +39,20 @@ export default function CommodityCard({ commodityKey, item }) {
         <div className="min-w-0">
           <div
             className="text-[14px] font-medium"
-            style={{ color: SEMANTIC_COLORS.textPrimary }}
+            style={{ color: C.textPrimary }}
           >
             {label}
           </div>
           <div
             className="text-[10px] font-mono mt-0.5"
-            style={{ color: SEMANTIC_COLORS.textTertiary }}
+            style={{ color: C.textTertiary }}
           >
             {item?.symbol || '—'}
           </div>
         </div>
         <span
           className="text-[10px] font-medium uppercase tracking-[0.06em]"
-          style={{ color: SEMANTIC_COLORS.textTertiary }}
+          style={{ color: C.textTertiary }}
         >
           {display.displaySuffix || display.displayCurrency || '—'}
         </span>
@@ -63,7 +64,7 @@ export default function CommodityCard({ commodityKey, item }) {
           fontFamily: SANS,
           fontSize: '22px',
           letterSpacing: '-0.02em',
-          color: SEMANTIC_COLORS.textPrimary,
+          color: C.textPrimary,
         }}
       >
         {hasPrice ? formatNumber(display.price, 2) : '—'}
@@ -91,13 +92,13 @@ export default function CommodityCard({ commodityKey, item }) {
 
       <div
         className="grid grid-cols-2 gap-2 text-[11px]"
-        style={{ color: SEMANTIC_COLORS.textTertiary }}
+        style={{ color: C.textTertiary }}
       >
         <div>
           YTD :{' '}
           <span
             className="font-mono font-tabular"
-            style={{ color: pnlTextHex(item?.perf_ytd_pct) }}
+            style={{ color: pnlTextHex(C, item?.perf_ytd_pct) }}
           >
             {formatPercent(item?.perf_ytd_pct, { alreadyPercent: true })}
           </span>
@@ -106,7 +107,7 @@ export default function CommodityCard({ commodityKey, item }) {
           52 sem :{' '}
           <span
             className="font-mono font-tabular"
-            style={{ color: SEMANTIC_COLORS.textSecondary }}
+            style={{ color: C.textSecondary }}
           >
             {item?.position_in_52w_pct !== null && item?.position_in_52w_pct !== undefined
               ? `${formatNumber(item.position_in_52w_pct, 0)} %`

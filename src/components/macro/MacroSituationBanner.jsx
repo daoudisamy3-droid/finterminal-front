@@ -1,44 +1,45 @@
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { veil } from '../../theme/useThemeColors';
 import { formatMacroValue } from './labels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-function policyRegime(rate) {
+function policyRegime(C, rate) {
   if (rate === null || rate === undefined || Number.isNaN(rate)) {
-    return { label: '—', color: SEMANTIC_COLORS.textSecondary };
+    return { label: '—', color: C.textSecondary };
   }
-  if (rate >= 4.0) return { label: 'Restrictif', color: SEMANTIC_COLORS.redMid };
-  if (rate >= 2.0) return { label: 'Neutre', color: SEMANTIC_COLORS.textSecondary };
-  return { label: 'Accommodant', color: SEMANTIC_COLORS.greenMid };
+  if (rate >= 4.0) return { label: 'Restrictif', color: C.redMid };
+  if (rate >= 2.0) return { label: 'Neutre', color: C.textSecondary };
+  return { label: 'Accommodant', color: C.greenMid };
 }
 
-function inflationJudgement(hicp) {
+function inflationJudgement(C, hicp) {
   if (hicp === null || hicp === undefined || Number.isNaN(hicp)) {
-    return { tag: '', color: SEMANTIC_COLORS.textSecondary };
+    return { tag: '', color: C.textSecondary };
   }
-  if (hicp < 2.0) return { tag: 'sous cible', color: SEMANTIC_COLORS.greenMid };
-  if (hicp < 3.0) return { tag: 'proche cible', color: SEMANTIC_COLORS.greenMid };
-  if (hicp < 5.0) return { tag: 'au-dessus', color: SEMANTIC_COLORS.amber };
-  return { tag: 'élevée', color: SEMANTIC_COLORS.redMid };
+  if (hicp < 2.0) return { tag: 'sous cible', color: C.greenMid };
+  if (hicp < 3.0) return { tag: 'proche cible', color: C.greenMid };
+  if (hicp < 5.0) return { tag: 'au-dessus', color: C.amber };
+  return { tag: 'élevée', color: C.redMid };
 }
 
-function recessionSignal(spread) {
+function recessionSignal(C, spread) {
   if (spread === null || spread === undefined || Number.isNaN(spread)) {
-    return { label: '—', color: SEMANTIC_COLORS.textSecondary };
+    return { label: '—', color: C.textSecondary };
   }
-  if (spread >= 0) return { label: 'Spread normal', color: SEMANTIC_COLORS.greenMid };
-  return { label: 'Spread inversé', color: SEMANTIC_COLORS.redMid };
+  if (spread >= 0) return { label: 'Spread normal', color: C.greenMid };
+  return { label: 'Spread inversé', color: C.redMid };
 }
 
 function Kpi({ label, primary, primaryColor, secondary, borderColor }) {
+  const C = useMarketColors();
   return (
     <div
       className="flex flex-col gap-1"
       style={{
         padding: '14px 16px',
         backgroundColor: veil(3),
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${C.cardBorder}`,
         borderLeft: `3px solid ${borderColor}`,
         borderRadius: '10px',
         fontFamily: SANS,
@@ -46,18 +47,18 @@ function Kpi({ label, primary, primaryColor, secondary, borderColor }) {
     >
       <div
         className="text-[10px] uppercase tracking-[0.08em] font-medium"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         {label}
       </div>
       <div
         className="text-[18px] font-semibold leading-tight"
-        style={{ color: primaryColor || SEMANTIC_COLORS.textPrimary }}
+        style={{ color: primaryColor || C.textPrimary }}
       >
         {primary}
       </div>
       {secondary && (
-        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="text-[11px]" style={{ color: C.textTertiary }}>
           {secondary}
         </div>
       )}
@@ -66,21 +67,22 @@ function Kpi({ label, primary, primaryColor, secondary, borderColor }) {
 }
 
 export default function MacroSituationBanner({ euData, usData }) {
+  const C = useMarketColors();
   const ecb = euData?.ecb_main_rate;
   const fed = usData?.fed_funds_rate;
   const hicp = euData?.hicp;
   const spread = usData?.spread_10y_2y;
 
-  const ecbRegime = policyRegime(ecb?.value);
-  const fedRegime = policyRegime(fed?.value);
-  const hicpJ = inflationJudgement(hicp?.value);
-  const recSignal = recessionSignal(spread?.value);
+  const ecbRegime = policyRegime(C, ecb?.value);
+  const fedRegime = policyRegime(C, fed?.value);
+  const hicpJ = inflationJudgement(C, hicp?.value);
+  const recSignal = recessionSignal(C, spread?.value);
 
   return (
     <section
       style={{
         backgroundColor: veil(4),
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '12px',
         padding: '16px 18px',
         fontFamily: SANS,
@@ -88,7 +90,7 @@ export default function MacroSituationBanner({ euData, usData }) {
     >
       <div
         className="text-[10px] uppercase tracking-[0.08em] font-medium mb-3"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         Situation macro globale
       </div>

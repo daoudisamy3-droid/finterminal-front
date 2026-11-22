@@ -68,14 +68,8 @@ export function readThemeColors() {
   return out;
 }
 
-/**
- * Ajoute une opacité (deux chiffres hexadécimaux, `'40'`) à une couleur
- * `#RRGGBB`. Une couleur d'une autre forme est rendue telle quelle plutôt que
- * corrompue (`rgba(…)40` ne serait plus une couleur).
- */
-export function withAlpha(color, alphaHex) {
-  return /^#[0-9A-Fa-f]{6}$/.test(color) ? color + alphaHex : color;
-}
+// Pur, dans son module pour que les checks Node le lisent sans React (F3-b2).
+export { withAlpha } from './alpha.js';
 
 /**
  * Voile léger pour un STYLE HTML (fond de piste, de case, de bandeau) : le

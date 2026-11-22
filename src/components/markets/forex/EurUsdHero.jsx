@@ -1,11 +1,12 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import PositionBar from '../shared/PositionBar';
-import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { useMarketColors, pnlTextHex } from '../colors';
 import { veil } from '../../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function EurUsdHero({ data }) {
+  const C = useMarketColors();
   const candidates = ['EURUSD', 'EUR_USD', 'EUR/USD'];
   let pair = null;
   if (data) {
@@ -21,12 +22,12 @@ export default function EurUsdHero({ data }) {
     return (
       <div
         style={{
-          backgroundColor: SEMANTIC_COLORS.cardBg,
-          border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+          backgroundColor: C.cardBg,
+          border: `0.5px solid ${C.cardBorder}`,
           borderRadius: '12px',
           padding: '20px 24px',
           fontFamily: SANS,
-          color: SEMANTIC_COLORS.textSecondary,
+          color: C.textSecondary,
         }}
       >
         Paire EUR/USD indisponible
@@ -34,14 +35,14 @@ export default function EurUsdHero({ data }) {
     );
   }
 
-  const pctColor = pnlTextHex(pair.percent_change);
+  const pctColor = pnlTextHex(C, pair.percent_change);
   const changeArrow = pair.percent_change >= 0 ? '▲' : '▼';
 
   return (
     <div
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '12px',
         padding: '20px 24px',
         fontFamily: SANS,
@@ -49,7 +50,7 @@ export default function EurUsdHero({ data }) {
     >
       <div
         className="text-[10px] uppercase tracking-[0.08em] font-medium"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         Paire de référence · Euro
       </div>
@@ -58,7 +59,7 @@ export default function EurUsdHero({ data }) {
         <div>
           <div
             className="text-[18px] font-medium"
-            style={{ color: SEMANTIC_COLORS.textPrimary }}
+            style={{ color: C.textPrimary }}
           >
             EUR / USD
           </div>
@@ -68,7 +69,7 @@ export default function EurUsdHero({ data }) {
               fontFamily: SANS,
               fontSize: '38px',
               letterSpacing: '-0.025em',
-              color: SEMANTIC_COLORS.textPrimary,
+              color: C.textPrimary,
             }}
           >
             {pair.price !== null && pair.price !== undefined
@@ -98,12 +99,12 @@ export default function EurUsdHero({ data }) {
 
       <div
         className="mt-5 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-5"
-        style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+        style={{ borderTop: `0.5px solid ${C.cardBorder}` }}
       >
         <div>
           <div
             className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2"
-            style={{ color: SEMANTIC_COLORS.textSecondary }}
+            style={{ color: C.textSecondary }}
           >
             Plage 52 semaines
           </div>
@@ -115,20 +116,20 @@ export default function EurUsdHero({ data }) {
               className="absolute inset-y-0 left-0"
               style={{
                 width: `${Math.max(0, Math.min(100, pair.position_in_52w_pct ?? 0))}%`,
-                backgroundColor: SEMANTIC_COLORS.amber,
+                backgroundColor: C.amber,
               }}
             />
             <div
               className="absolute top-1/2 -translate-y-1/2 w-0.5 h-2.5"
               style={{
-                backgroundColor: SEMANTIC_COLORS.textPrimary,
+                backgroundColor: C.textPrimary,
                 left: `calc(${Math.max(0, Math.min(100, pair.position_in_52w_pct ?? 0))}% - 1px)`,
               }}
             />
           </div>
           <div
             className="mt-2 flex justify-between text-[10px] font-mono"
-            style={{ color: SEMANTIC_COLORS.textTertiary, maxWidth: '260px' }}
+            style={{ color: C.textTertiary, maxWidth: '260px' }}
           >
             <span>
               {pair.low_52w !== undefined && pair.low_52w !== null
@@ -145,13 +146,13 @@ export default function EurUsdHero({ data }) {
         <div>
           <div
             className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2"
-            style={{ color: SEMANTIC_COLORS.textSecondary }}
+            style={{ color: C.textSecondary }}
           >
             Position dans la plage
           </div>
           <div
             className="text-[14px] font-medium"
-            style={{ color: SEMANTIC_COLORS.textPrimary }}
+            style={{ color: C.textPrimary }}
           >
             {pair.position_in_52w_pct !== null && pair.position_in_52w_pct !== undefined
               ? `${formatNumber(pair.position_in_52w_pct, 0)} % du haut`

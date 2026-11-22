@@ -1,4 +1,4 @@
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { degradedLabel } from './riskLabels';
@@ -13,6 +13,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * ne porte pas.
  */
 export default function RiskVolatilityBanner({ portfolio, asOf }) {
+  const C = useMarketColors();
   const annualized = portfolio?.volatility?.annualized_pct ?? null;
   const daily = portfolio?.volatility?.daily_pct ?? null;
   const reason = degradedLabel(portfolio?.degraded_reason);
@@ -21,15 +22,15 @@ export default function RiskVolatilityBanner({ portfolio, asOf }) {
     <div
       className="rounded-card p-4 flex flex-col gap-1"
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
-        borderLeft: `3px solid ${SEMANTIC_COLORS.amber}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
+        borderLeft: `3px solid ${C.amber}`,
         fontFamily: SANS,
       }}
     >
       <div
         className="text-[10px] uppercase tracking-[0.08em] font-medium"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         Volatilité du portefeuille · annualisée
       </div>
@@ -37,14 +38,14 @@ export default function RiskVolatilityBanner({ portfolio, asOf }) {
       <div className="flex items-baseline gap-3">
         <span
           className="text-[26px] font-semibold leading-tight font-mono font-tabular"
-          style={{ color: SEMANTIC_COLORS.textPrimary }}
+          style={{ color: C.textPrimary }}
         >
           {annualized === null
             ? '—'
             : formatPercent(annualized, { alreadyPercent: true, withSign: false })}
         </span>
         {daily !== null && (
-          <span className="text-[12px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <span className="text-[12px]" style={{ color: C.textTertiary }}>
             soit{' '}
             <span className="font-mono font-tabular">
               {formatPercent(daily, { alreadyPercent: true, withSign: false })}
@@ -55,14 +56,14 @@ export default function RiskVolatilityBanner({ portfolio, asOf }) {
       </div>
 
       {reason ? (
-        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="text-[11px]" style={{ color: C.textTertiary }}>
           {reason}
           {portfolio?.n_sessions !== null && portfolio?.n_sessions !== undefined && (
             <> · {formatNumber(portfolio.n_sessions, 0)} séances communes</>
           )}
         </div>
       ) : (
-        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="text-[11px]" style={{ color: C.textTertiary }}>
           <span className="font-mono font-tabular">
             {formatNumber(portfolio?.n_sessions, 0)}
           </span>{' '}

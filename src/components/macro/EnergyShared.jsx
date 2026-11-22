@@ -1,4 +1,4 @@
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { Card } from './SectionShell';
 import { NEGATIVE_BASE_EXPLANATION } from './energyLabels';
 
@@ -17,14 +17,15 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 /** Une ligne libellé / valeur, alignée comme celles du positionnement COT. */
 export function Row({ label, value, title, dim = false }) {
+  const C = useMarketColors();
   return (
     <div className="flex items-baseline justify-between gap-3 py-0.5">
-      <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <span className="text-[11px]" style={{ color: C.textSecondary }}>
         {label}
       </span>
       <span
         className="font-mono font-tabular text-[12px] text-right"
-        style={{ color: dim ? SEMANTIC_COLORS.textMuted : SEMANTIC_COLORS.textPrimary }}
+        style={{ color: dim ? C.textMuted : C.textPrimary }}
         title={title}
       >
         {value}
@@ -46,6 +47,7 @@ export function Row({ label, value, title, dim = false }) {
  * la décision en la rendant invisible.
  */
 export function ChangeCell({ change, label }) {
+  const C = useMarketColors();
   if (!change) return <Row label={label} value="—" dim />;
 
   if (change.percentRefused) {
@@ -56,7 +58,7 @@ export function ChangeCell({ change, label }) {
           value={change.absoluteText}
           title={`${change.reasonLabel ?? change.reason} — ${NEGATIVE_BASE_EXPLANATION}`}
         />
-        <div className="text-[10px] leading-snug pl-0.5" style={{ color: SEMANTIC_COLORS.textMuted }}>
+        <div className="text-[10px] leading-snug pl-0.5" style={{ color: C.textMuted }}>
           en valeur absolue — base négative, un pourcentage s’y lirait à l’envers
         </div>
       </>
@@ -82,6 +84,7 @@ export function ChangeCell({ change, label }) {
  * en-tête qui dit 09:36 ET serait fabriquer une heure que personne n'a mesurée.
  */
 export function FreshnessCard({ freshness, kind }) {
+  const C = useMarketColors();
   if (!freshness) return null;
   const isGas = kind === 'gas';
 
@@ -89,7 +92,7 @@ export function FreshnessCard({ freshness, kind }) {
     <Card padding="12px 16px">
       <div
         className="text-[10px] uppercase tracking-[0.08em]"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         Fraîcheur de la donnée
       </div>
@@ -156,7 +159,7 @@ export function FreshnessCard({ freshness, kind }) {
       </div>
 
       {!isGas && (
-        <div className="mt-2 text-[10px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textMuted }}>
+        <div className="mt-2 text-[10px] leading-relaxed" style={{ color: C.textMuted }}>
           Le rapport pétrole n’écrit pas sa date : l’instant ci-dessus est l’en-tête HTTP du fichier, relayé tel quel
           et non converti. Il confirme le jour de publication, pas l’heure.
           {freshness.tablesRead?.length > 0 && (
@@ -168,7 +171,7 @@ export function FreshnessCard({ freshness, kind }) {
         </div>
       )}
       {isGas && freshness.fiveYearWindow && (
-        <div className="mt-2 text-[10px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textMuted }}>
+        <div className="mt-2 text-[10px] leading-relaxed" style={{ color: C.textMuted }}>
           Moyenne 5 ans publiée par l’EIA sur la fenêtre {freshness.fiveYearWindow}. La fenêtre est GLISSANTE : un
           écart à une moyenne dont on ne connaît pas les années est un écart à rien.
         </div>
@@ -187,6 +190,7 @@ export function FreshnessCard({ freshness, kind }) {
  * VERBATIM, comme `pricing.note` et `fx.approximation` du portefeuille.
  */
 export function PortfolioLinkCard({ links, noSignal }) {
+  const C = useMarketColors();
   if (!links?.length && !noSignal) return null;
   return (
     <Card padding="12px 16px">
@@ -194,13 +198,13 @@ export function PortfolioLinkCard({ links, noSignal }) {
         <>
           <div
             className="text-[10px] uppercase tracking-[0.08em]"
-            style={{ color: SEMANTIC_COLORS.textSecondary }}
+            style={{ color: C.textSecondary }}
           >
             Rattachement au portefeuille
           </div>
           {links.map((link) => (
-            <div key={link.ticker} className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
-              <span className="font-mono" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+            <div key={link.ticker} className="mt-1 text-[11px]" style={{ color: C.textTertiary }}>
+              <span className="font-mono" style={{ color: C.textPrimary }}>
                 {link.ticker}
               </span>{' '}
               — contrats rattachés : {link.text || '—'}
@@ -212,8 +216,8 @@ export function PortfolioLinkCard({ links, noSignal }) {
         <div
           className="mt-2 pt-2 text-[10px] leading-relaxed"
           style={{
-            borderTop: links?.length ? `0.5px solid ${SEMANTIC_COLORS.cardBorder}` : 'none',
-            color: SEMANTIC_COLORS.textMuted,
+            borderTop: links?.length ? `0.5px solid ${C.cardBorder}` : 'none',
+            color: C.textMuted,
             fontFamily: SANS,
           }}
         >
@@ -232,19 +236,20 @@ export function PortfolioLinkCard({ links, noSignal }) {
  * tuiles côte à côte invite à la somme ; la note est ce qui l'empêche.
  */
 export function NoSumNote({ children }) {
+  const C = useMarketColors();
   return (
     <div
       className="text-[11px] leading-relaxed"
       style={{
-        color: SEMANTIC_COLORS.textSecondary,
-        backgroundColor: SEMANTIC_COLORS.amberSoft,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        color: C.textSecondary,
+        backgroundColor: C.amberSoft,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
         fontFamily: SANS,
       }}
     >
-      <span style={{ color: SEMANTIC_COLORS.amber, fontWeight: 600 }}>Ne pas additionner · </span>
+      <span style={{ color: C.amber, fontWeight: 600 }}>Ne pas additionner · </span>
       {children}
     </div>
   );

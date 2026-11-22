@@ -12,7 +12,7 @@ import SectorsPane from '../components/discovery/SectorsPane';
 import SectorPerformanceMap from '../components/markets/sectorPerformance/SectorPerformanceMap';
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
-import { SEMANTIC_COLORS } from '../components/markets/colors';
+import { useMarketColors } from '../components/markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -82,16 +82,17 @@ const PANELS = [
 // la route ne la remonte pas d'un sous-onglet à l'autre (`routes.jsx`), elle
 // lit donc le panneau à chaque rendu.
 export default function MarketsPage({ panel = 'apercu' }) {
+  const C = useMarketColors();
   const { Panel } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
 
   return (
     <div className="p-6">
       <div className="max-w-7xl mx-auto">
         <header style={{ marginBottom: '20px', fontFamily: SANS }}>
-          <h1 className="text-[20px] font-semibold" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+          <h1 className="text-[20px] font-semibold" style={{ color: C.textPrimary }}>
             Marchés Globaux
           </h1>
-          <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+          <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
             Indices, devises et matières premières — données yfinance, cache 5 min · IPO — Finnhub, cache 1 h ·
             Splits à venir — calendrier interne de Yahoo, non officiel ·
             Secteurs — source non officielle, univers US, cache 24 h ; performances sur les fonds SPDR,

@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { formatNumber } from '../../utils/format';
 import { useThemeColors } from '../../theme/useThemeColors';
 
@@ -18,7 +18,7 @@ import { useThemeColors } from '../../theme/useThemeColors';
 const paletteOf = (c) => ({
   asOf: c.info,
   m1: c.premium,
-  y1: SEMANTIC_COLORS.textMuted,
+  y1: c.textDisabled,
   real: c.positive,
   grid: c.border,
 });
@@ -26,19 +26,20 @@ const paletteOf = (c) => ({
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function CurveTooltip({ active, payload, label }) {
+  const C = useMarketColors();
   if (!active || !payload?.length) return null;
   return (
     <div
       style={{
         backgroundColor: 'var(--ft-bg-card)',
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
         fontFamily: SANS,
         fontSize: '11px',
       }}
     >
-      <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 600, marginBottom: '4px' }}>
+      <div style={{ color: C.textPrimary, fontWeight: 600, marginBottom: '4px' }}>
         Maturité {label}
       </div>
       {payload.map((entry) => (
@@ -79,6 +80,7 @@ function CurveTooltip({ active, payload, label }) {
  * l'épingler à zéro sur une plage de 3,9 à 5,4 % la rendrait plate.
  */
 export default function CurveChart({ rows, curves, hasReal, height = 300 }) {
+  const C = useMarketColors();
   const COLORS = paletteOf(useThemeColors());
   if (!Array.isArray(rows) || rows.length < 2) return null;
 
@@ -91,15 +93,15 @@ export default function CurveChart({ rows, curves, hasReal, height = 300 }) {
           <CartesianGrid stroke={COLORS.grid} strokeDasharray="2 4" vertical={false} />
           <XAxis
             dataKey="tenor"
-            tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
-            axisLine={{ stroke: SEMANTIC_COLORS.cardBorder }}
+            tick={{ fill: C.textTertiary, fontSize: 10, fontFamily: SANS }}
+            axisLine={{ stroke: C.cardBorder }}
             tickLine={false}
             interval="preserveStartEnd"
             minTickGap={4}
           />
           <YAxis
             domain={['auto', 'auto']}
-            tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+            tick={{ fill: C.textTertiary, fontSize: 10, fontFamily: SANS }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => `${formatNumber(v, 1)} %`}
@@ -107,7 +109,7 @@ export default function CurveChart({ rows, curves, hasReal, height = 300 }) {
           />
           <Tooltip content={<CurveTooltip />} />
           <Legend
-            wrapperStyle={{ fontSize: '11px', fontFamily: SANS, color: SEMANTIC_COLORS.textSecondary }}
+            wrapperStyle={{ fontSize: '11px', fontFamily: SANS, color: C.textSecondary }}
             iconType="plainline"
             iconSize={16}
           />

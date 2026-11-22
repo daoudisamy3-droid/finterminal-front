@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroCalendar } from '../../hooks/useMacroExtended';
 import { calendarView } from '../../utils/macroExtended';
 import SectionShell, { Card, SectionFooter } from './SectionShell';
@@ -29,6 +29,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * inexploitable. Ne pas l'ajouter par une autre source sans la mesurer.
  */
 export default function CalendarSection({ id, title, visible, days = 30 }) {
+  const C = useMarketColors();
   const query = useMacroCalendar(days, { enabled: visible });
   const view = useMemo(() => (query.data ? calendarView(query.data) : null), [query.data]);
 
@@ -51,26 +52,26 @@ export default function CalendarSection({ id, title, visible, days = 30 }) {
                 key={`${row.date}-${row.releaseId}`}
                 className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2 sm:flex-nowrap"
                 style={{
-                  borderTop: index === 0 ? 'none' : `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+                  borderTop: index === 0 ? 'none' : `0.5px solid ${C.cardBorder}`,
                   fontFamily: SANS,
                 }}
               >
                 <span
                   className="font-mono font-tabular text-[12px] shrink-0"
-                  style={{ color: SEMANTIC_COLORS.textPrimary, minWidth: '82px' }}
+                  style={{ color: C.textPrimary, minWidth: '82px' }}
                 >
                   {row.dateText}
                 </span>
                 <span
                   className="text-[12px] flex-1 min-w-0"
-                  style={{ color: SEMANTIC_COLORS.textSecondary }}
+                  style={{ color: C.textSecondary }}
                   title={row.fredName ?? undefined}
                 >
                   {row.label}
                 </span>
                 <span
                   className="text-[11px] shrink-0 text-right"
-                  style={{ color: SEMANTIC_COLORS.textTertiary, minWidth: '92px' }}
+                  style={{ color: C.textTertiary, minWidth: '92px' }}
                 >
                   {row.daysAheadText}
                 </span>
@@ -79,7 +80,7 @@ export default function CalendarSection({ id, title, visible, days = 30 }) {
           </ul>
 
           {view.truncatedText && (
-            <div className="px-4 pt-2 text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+            <div className="px-4 pt-2 text-[11px]" style={{ color: C.amber }}>
               {view.truncatedText}
             </div>
           )}

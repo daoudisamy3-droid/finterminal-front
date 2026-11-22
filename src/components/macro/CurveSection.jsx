@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { DataUnavailable } from '../ui';
 import { useMacroCurve, useMacroExtendedGroup } from '../../hooks/useMacroExtended';
 import {
@@ -19,12 +19,13 @@ import TermPremiumBlock from './TermPremiumBlock';
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function Tile({ label, value, sub, mono = true }) {
+  const C = useMarketColors();
   return (
     <div
       className="flex flex-col"
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '10px',
         padding: '12px 14px',
         fontFamily: SANS,
@@ -32,18 +33,18 @@ function Tile({ label, value, sub, mono = true }) {
     >
       <div
         className="text-[10px] uppercase tracking-[0.06em] font-medium"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
       >
         {label}
       </div>
       <div
         className={`mt-1.5 text-[19px] font-semibold leading-none ${mono ? 'font-mono font-tabular' : ''}`}
-        style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+        style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
       >
         {value}
       </div>
       {sub && (
-        <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
           {sub}
         </div>
       )}
@@ -69,6 +70,7 @@ function Tile({ label, value, sub, mono = true }) {
  * T10Y2Y au 16/09. Ce n'est pas une incohérence, ce sont deux séances.
  */
 export default function CurveSection({ id, title, visible }) {
+  const C = useMarketColors();
   const curveQuery = useMacroCurve(undefined, { enabled: visible });
   const ratesQuery = useMacroExtendedGroup('rates', { enabled: visible });
 
@@ -97,9 +99,9 @@ export default function CurveSection({ id, title, visible }) {
         <div className="space-y-2.5">
           <Card>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <div className="text-[12px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <div className="text-[12px]" style={{ color: C.textSecondary }}>
                 Séance du {curve.asOfText}
-                <span style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                <span style={{ color: C.textTertiary }}>
                   {' '}
                   · date lue sur le {curve.referenceTenor === '10Y' ? '10 ans' : curve.referenceTenor}, puis chaque
                   maturité à cette date exacte
@@ -107,9 +109,9 @@ export default function CurveSection({ id, title, visible }) {
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1">
                 {spreadRows(curve.spreads).map((spread) => (
-                  <span key={spread.key} className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                  <span key={spread.key} className="text-[11px]" style={{ color: C.textTertiary }}>
                     {spread.label}{' '}
-                    <span className="font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+                    <span className="font-mono font-tabular" style={{ color: C.textPrimary }}>
                       {spread.text}
                     </span>
                   </span>
@@ -128,7 +130,7 @@ export default function CurveSection({ id, title, visible }) {
               const text = missingTenorsText(c);
               if (!text) return null;
               return (
-                <div key={c.key} className="mt-2 text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+                <div key={c.key} className="mt-2 text-[11px]" style={{ color: C.amber }}>
                   {text}
                 </div>
               );
@@ -137,7 +139,7 @@ export default function CurveSection({ id, title, visible }) {
             {/* Le back cale la séance sur le 10 ans : la date servie peut ne pas
                 être la date visée (2026-08-14 pour un −1 mois au 2026-08-15). */}
             {curve.curves.filter((c) => c.shifted).length > 0 && (
-              <div className="mt-2 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <div className="mt-2 text-[10px]" style={{ color: C.textTertiary }}>
                 {curve.curves
                   .filter((c) => c.shifted)
                   .map((c) => `${c.label} : séance du ${c.dateText} (la plus proche du ${c.targetDate})`)

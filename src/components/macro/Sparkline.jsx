@@ -1,6 +1,6 @@
 import { Line, LineChart, ResponsiveContainer, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useThemeColors } from '../../theme/useThemeColors';
 
 /**
@@ -23,9 +23,10 @@ import { useThemeColors } from '../../theme/useThemeColors';
  * dit jamais « quotidien » là.
  */
 export default function Sparkline({ points, height = 34, ariaLabel }) {
+  const C = useMarketColors();
   // La ligne suit le thème (F3-b) ; la teinte « plate » reste celle de la
   // palette des marchés jusqu'à F3-b2.
-  const COLORS = { line: useThemeColors().info, flat: SEMANTIC_COLORS.textMuted };
+  const COLORS = { line: useThemeColors().info, flat: C.textMuted };
   if (!Array.isArray(points) || points.length < 2) {
     return <div style={{ height: `${height}px` }} aria-hidden="true" />;
   }
