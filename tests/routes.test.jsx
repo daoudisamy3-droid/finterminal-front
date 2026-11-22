@@ -61,7 +61,8 @@ describe('table déduite du manifeste', () => {
     // onglets. F2-a : Valorisation 1 → 5 vues, Risque 1 → 2, Analystes 1 → 3.
     // F2-b : + Marchés › Aperçu (une place de plus, aucune retirée).
     // F2-e : + Macro › Séries (une place de plus, aucune retirée).
-    expect(addresses.length).toBe(63);
+    // F2-i : + Actualités › Mes titres et › Dépôts (deux places de plus, aucune retirée).
+    expect(addresses.length).toBe(65);
     for (const [path] of addresses) {
       const m = matchRoutes(routes, path);
       expect(m, path).not.toBeNull();

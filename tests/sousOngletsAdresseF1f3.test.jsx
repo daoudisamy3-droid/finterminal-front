@@ -147,7 +147,8 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
 
 describe('Actualités : le fil et les réunions, deux sous-onglets séparés', () => {
   it('les clés de la page sont celles du manifeste', () => {
-    expect(subsOf('actualites').map((s) => s.screens[0].panel)).toEqual(['marche', 'fomc']);
+    // F2-i : Mes titres et Dépôts s'ajoutent après les deux de F1-f-3.
+    expect(subsOf('actualites').map((s) => s.screens[0].panel)).toEqual(['marche', 'fomc', 'mes-titres', 'depots']);
   });
 
   it('Marché lit le fil, sans les réunions', () => {

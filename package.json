@@ -17,6 +17,7 @@
     "check:watchlist-filings": "node scripts/check-watchlist-filings.mjs",
     "check:markets-volatility": "node scripts/check-markets-volatility.mjs",
     "check:markets-movers": "node scripts/check-markets-movers.mjs",
+    "check:my-tickers": "node scripts/check-my-tickers.mjs",
     "check:markets-sessions": "node scripts/check-markets-sessions.mjs",
     "check:markets-sector-performance": "node scripts/check-markets-sector-performance.mjs",
     "check:markets-splits": "node scripts/check-markets-splits.mjs",

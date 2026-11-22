@@ -17,13 +17,22 @@ import { filingAlertsView } from '../utils/filingAlerts';
  * (une alerte de dépôt est faite pour être vue à l'ouverture, et l'appel ne
  * coûte aucune requête SEC de plus côté back), l'onglet News le laisse à sa
  * vue.
+ *
+ * `tickerFilingAlertsQuery` porte ces options seules : Actualités › Dépôts
+ * (F2-i) les reprend telles quelles, donc partage le cache de la fiche.
  */
-export function useTickerFilingAlerts(symbol, { months = 24, limit = 200 } = {}, enabled = true) {
-  return useQuery({
+export function tickerFilingAlertsQuery(symbol, { months = 24, limit = 200 } = {}) {
+  return {
     queryKey: ['ticker', symbol, 'filing-alerts', months, limit],
     queryFn: () => fetchTickerData(symbol, TICKER_FAMILIES.FILING_ALERTS, { months, limit }),
-    enabled: !!symbol && enabled,
     select: filingAlertsView,
     staleTime: 6 * 60 * 60 * 1000,
+  };
+}
+
+export function useTickerFilingAlerts(symbol, { months = 24, limit = 200 } = {}, enabled = true) {
+  return useQuery({
+    ...tickerFilingAlertsQuery(symbol, { months, limit }),
+    enabled: !!symbol && enabled,
   });
 }
