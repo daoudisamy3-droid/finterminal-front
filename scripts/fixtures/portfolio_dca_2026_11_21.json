@@ -1,0 +1,1117 @@
+{
+  "_provenance": "routes reelles get_dca, put_dca_target et get_dividends_calendar du back (main au 2026-11-21), appelees par HTTP sur une base SQLite d'exemple, le 2026-11-21 ; calendrier lu par le vrai YFinanceService (reseau reel) ; voir gen_portfolio_dca_2026_11_21.py",
+  "_today": "2026-11-21",
+  "dca_no_target": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "target": null,
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null
+        }
+      ],
+      "unavailable_reason": "no_target_set"
+    }
+  },
+  "put_ok": {
+    "_http_status": 200,
+    "body": {
+      "min_eur": 150.0,
+      "max_eur": 300.0,
+      "currency": "EUR",
+      "set_at": "2026-11-21T20:01:42.636896"
+    },
+    "_body_sent": {
+      "min_eur": 150,
+      "max_eur": 300
+    }
+  },
+  "dca_target": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": 300.0,
+        "currency": "EUR",
+        "set_at": "2026-11-21T20:01:42.636896"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 50.0,
+          "status": "above_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 20.0,
+          "status": "above_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "put_min_zero": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "min_eur"
+          ],
+          "msg": "Value error, min_eur doit être strictement positif",
+          "input": 0,
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "min_eur": 0,
+      "max_eur": null
+    }
+  },
+  "put_max_zero": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "max_eur"
+          ],
+          "msg": "Value error, max_eur doit être strictement positif, ou absent",
+          "input": 0,
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "min_eur": 150,
+      "max_eur": 0
+    }
+  },
+  "put_max_below_min": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body"
+          ],
+          "msg": "Value error, max_eur doit être supérieur ou égal à min_eur, ou absent",
+          "input": {
+            "min_eur": 200,
+            "max_eur": 100
+          },
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "min_eur": 200,
+      "max_eur": 100
+    }
+  },
+  "put_missing_min": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "min_eur"
+          ],
+          "msg": "Field required",
+          "input": {
+            "max_eur": 300
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "max_eur": 300
+    }
+  },
+  "put_single_bound": {
+    "_http_status": 200,
+    "body": {
+      "min_eur": 150.0,
+      "max_eur": null,
+      "currency": "EUR",
+      "set_at": "2026-11-21T20:01:42.691424"
+    },
+    "_body_sent": {
+      "min_eur": 150,
+      "max_eur": null
+    }
+  },
+  "dca_single_bound": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": null,
+        "currency": "EUR",
+        "set_at": "2026-11-21T20:01:42.691424"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "dca_fx_unknown": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": 300.0,
+        "currency": "EUR",
+        "set_at": "2026-11-21T20:01:43.081225"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 50.0,
+          "status": "above_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": null,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            },
+            {
+              "id": 13,
+              "date": "2026-09-18",
+              "currency": "USD",
+              "amount": 80.0,
+              "fx_rate_to_eur": null,
+              "amount_eur": null
+            }
+          ],
+          "degraded_reason": "fx_unknown"
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 20.0,
+          "status": "above_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "dca_no_deposit": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "target": null,
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": null,
+        "months_served": 0,
+        "record_completeness": null,
+        "purchases_before_first_deposit": null,
+        "purchases_before_first_deposit_eur": null
+      },
+      "months": [],
+      "unavailable_reason": "no_deposit_recorded"
+    }
+  },
+  "calendar": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "as_of": "2026-11-21",
+      "count": 7,
+      "upcoming_count": 3,
+      "statuses": [
+        "upcoming",
+        "past"
+      ],
+      "items": [
+        {
+          "ticker": "JNJ",
+          "quote_symbol": "JNJ",
+          "status": "upcoming",
+          "ex_dividend": {
+            "date": "2026-11-24",
+            "is_upcoming": true,
+            "days_until": 3
+          },
+          "dividend_payment": {
+            "date": "2026-12-08",
+            "is_upcoming": true,
+            "days_until": 17,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "KO",
+          "quote_symbol": "KO",
+          "status": "upcoming",
+          "ex_dividend": {
+            "date": "2026-12-01",
+            "is_upcoming": true,
+            "days_until": 10
+          },
+          "dividend_payment": {
+            "date": "2026-12-15",
+            "is_upcoming": true,
+            "days_until": 24,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "EOG",
+          "quote_symbol": "EOG",
+          "status": "upcoming",
+          "ex_dividend": {
+            "date": "2027-01-15",
+            "is_upcoming": true,
+            "days_until": 55
+          },
+          "dividend_payment": {
+            "date": "2027-01-29",
+            "is_upcoming": true,
+            "days_until": 69,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "RIO",
+          "quote_symbol": "RIO",
+          "status": "past",
+          "ex_dividend": {
+            "date": "2026-08-14",
+            "is_upcoming": false,
+            "days_until": -99
+          },
+          "dividend_payment": {
+            "date": "2026-09-24",
+            "is_upcoming": false,
+            "days_until": -58,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "AIXA",
+          "quote_symbol": "AIXA.DE",
+          "status": "past",
+          "ex_dividend": {
+            "date": "2026-05-14",
+            "is_upcoming": false,
+            "days_until": -191
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "AIXA.DE",
+          "quote_symbol": "AIXA.DE",
+          "status": "past",
+          "ex_dividend": {
+            "date": "2026-05-14",
+            "is_upcoming": false,
+            "days_until": -191
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "TMDX",
+          "quote_symbol": "TMDX",
+          "status": null,
+          "ex_dividend": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": "not_served_by_source"
+        }
+      ],
+      "note": "`upcoming_count` est le nombre de lignes dont le détachement est À VENIR, et il est presque toujours inférieur à `count` : deux tiers des dates servies par la source sont dans le PASSÉ (jusqu'à 1989 sur un titre mesuré), parce que le champ porte la dernière date connue et non la prochaine. Chaque ligne dit son `status` (`upcoming`/`past`) et son `days_until` signé. `status: null` distingue deux absences : `not_served_by_source` (la source a répondu, ce titre n'a pas de calendrier de dividende — un FAIT) et `source_unavailable` (la source est muette — rappeler peut servir). La date de paiement est ABSENTE sur la majorité des titres et reste alors `null` : elle n'est JAMAIS dérivée du détachement, les décalages réels mesurés allant de +5 à +41 jours. Deux lignes peuvent partager un `quote_symbol` (AIXA et AIXA.DE) : c'est une cotation commune, pas deux dividendes. Ce calendrier ne dit RIEN des dividendes déjà touchés — ils se lisent dans `dividends_reconciliation` de /portfolio/summary."
+    }
+  },
+  "calendar_silent": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "as_of": "2026-11-21",
+      "count": 7,
+      "upcoming_count": 2,
+      "statuses": [
+        "upcoming",
+        "past"
+      ],
+      "items": [
+        {
+          "ticker": "JNJ",
+          "quote_symbol": "JNJ",
+          "status": "upcoming",
+          "ex_dividend": {
+            "date": "2026-11-24",
+            "is_upcoming": true,
+            "days_until": 3
+          },
+          "dividend_payment": {
+            "date": "2026-12-08",
+            "is_upcoming": true,
+            "days_until": 17,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "EOG",
+          "quote_symbol": "EOG",
+          "status": "upcoming",
+          "ex_dividend": {
+            "date": "2027-01-15",
+            "is_upcoming": true,
+            "days_until": 55
+          },
+          "dividend_payment": {
+            "date": "2027-01-29",
+            "is_upcoming": true,
+            "days_until": 69,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "RIO",
+          "quote_symbol": "RIO",
+          "status": "past",
+          "ex_dividend": {
+            "date": "2026-08-14",
+            "is_upcoming": false,
+            "days_until": -99
+          },
+          "dividend_payment": {
+            "date": "2026-09-24",
+            "is_upcoming": false,
+            "days_until": -58,
+            "unavailable_reason": null
+          },
+          "pair_consistent": true,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "AIXA",
+          "quote_symbol": "AIXA.DE",
+          "status": "past",
+          "ex_dividend": {
+            "date": "2026-05-14",
+            "is_upcoming": false,
+            "days_until": -191
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "AIXA.DE",
+          "quote_symbol": "AIXA.DE",
+          "status": "past",
+          "ex_dividend": {
+            "date": "2026-05-14",
+            "is_upcoming": false,
+            "days_until": -191
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": null
+        },
+        {
+          "ticker": "KO",
+          "quote_symbol": "KO",
+          "status": null,
+          "ex_dividend": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": "source_unavailable"
+        },
+        {
+          "ticker": "TMDX",
+          "quote_symbol": "TMDX",
+          "status": null,
+          "ex_dividend": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null
+          },
+          "dividend_payment": {
+            "date": null,
+            "is_upcoming": null,
+            "days_until": null,
+            "unavailable_reason": "not_served_by_source"
+          },
+          "pair_consistent": null,
+          "unavailable_reason": "not_served_by_source"
+        }
+      ],
+      "note": "`upcoming_count` est le nombre de lignes dont le détachement est À VENIR, et il est presque toujours inférieur à `count` : deux tiers des dates servies par la source sont dans le PASSÉ (jusqu'à 1989 sur un titre mesuré), parce que le champ porte la dernière date connue et non la prochaine. Chaque ligne dit son `status` (`upcoming`/`past`) et son `days_until` signé. `status: null` distingue deux absences : `not_served_by_source` (la source a répondu, ce titre n'a pas de calendrier de dividende — un FAIT) et `source_unavailable` (la source est muette — rappeler peut servir). La date de paiement est ABSENTE sur la majorité des titres et reste alors `null` : elle n'est JAMAIS dérivée du détachement, les décalages réels mesurés allant de +5 à +41 jours. Deux lignes peuvent partager un `quote_symbol` (AIXA et AIXA.DE) : c'est une cotation commune, pas deux dividendes. Ce calendrier ne dit RIEN des dividendes déjà touchés — ils se lisent dans `dividends_reconciliation` de /portfolio/summary."
+    }
+  },
+  "calendar_empty": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v1",
+      "as_of": "2026-11-21",
+      "count": 0,
+      "upcoming_count": 0,
+      "statuses": [
+        "upcoming",
+        "past"
+      ],
+      "items": [],
+      "note": "`upcoming_count` est le nombre de lignes dont le détachement est À VENIR, et il est presque toujours inférieur à `count` : deux tiers des dates servies par la source sont dans le PASSÉ (jusqu'à 1989 sur un titre mesuré), parce que le champ porte la dernière date connue et non la prochaine. Chaque ligne dit son `status` (`upcoming`/`past`) et son `days_until` signé. `status: null` distingue deux absences : `not_served_by_source` (la source a répondu, ce titre n'a pas de calendrier de dividende — un FAIT) et `source_unavailable` (la source est muette — rappeler peut servir). La date de paiement est ABSENTE sur la majorité des titres et reste alors `null` : elle n'est JAMAIS dérivée du détachement, les décalages réels mesurés allant de +5 à +41 jours. Deux lignes peuvent partager un `quote_symbol` (AIXA et AIXA.DE) : c'est une cotation commune, pas deux dividendes. Ce calendrier ne dit RIEN des dividendes déjà touchés — ils se lisent dans `dividends_reconciliation` de /portfolio/summary."
+    }
+  }
+}

@@ -20,6 +20,9 @@ import WatchlistSection from '../components/portfolio/WatchlistSection';
 import BenchmarkSection from '../components/portfolio/BenchmarkSection';
 import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
+import DcaSection from '../components/portfolio/dca/DcaSection';
+import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
+import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
@@ -597,17 +600,35 @@ function ClosedPositions({ positions }) {
 }
 
 /**
- * Portefeuille › DCA, lot 1 : les dividendes perçus, lus dans /summary — le
- * total, puis les lignes ouvertes qui en ont perçu. L'objectif et les
- * versements (routes DCA du back) arrivent avec F2.
+ * Portefeuille › DCA (F2-c) : l'objectif contre les versements (`/dca`, son
+ * PUT), puis les dividendes perçus (`/summary`), puis les dividendes à venir
+ * (`/dividends/calendar`, monté au défilement). Trois blocs, trois requêtes
+ * indépendantes : une panne de l'une ne retire pas les deux autres — c'est
+ * pourquoi la garde de `/summary` n'enveloppe que son propre bloc.
+ */
+function DcaPanel() {
+  return (
+    <div className="space-y-6">
+      <DcaSection />
+      <ReceivedDividends />
+      <LazySection id="dca-dividendes-a-venir">
+        {(visible) => <DividendsCalendarCard enabled={visible} />}
+      </LazySection>
+    </div>
+  );
+}
+
+/**
+ * Les dividendes perçus, lus dans /summary — le total, puis les lignes
+ * ouvertes qui en ont perçu.
  *
  * Même règle que la colonne Dividendes de la Synthèse : le back ne distingue
  * pas encore « aucun dividende perçu » de « zéro », donc une ligne à 0 n'est
  * pas listée plutôt que montrée à « 0,00 % du prix de revient ».
  */
-function DcaPanel() {
+function ReceivedDividends() {
   return (
-    <SummaryGate skeleton={<LoadingSkeleton className="h-40" />}>
+    <SummaryGate skeleton={<LoadingSkeleton className="h-40" />} reason="Impossible de charger les dividendes perçus">
       {(data) => {
         const lines = (data.open_positions ?? []).filter((p) => p.dividends_native > 0);
         return (
