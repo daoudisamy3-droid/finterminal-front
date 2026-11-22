@@ -826,6 +826,9 @@ export const TICKER_FAMILIES = {
   HOLDERS: 'holders',
   DIVIDENDS_SPLITS: 'dividends-splits',
   EARNINGS_CALENDAR: 'earnings-calendar',
+  // Dates clés yfinance (F2-d) : détachement, paiement, résultats, chacune
+  // avec `is_upcoming` et `days_until` servis. Source unique, aucun repli.
+  CALENDAR_DATES: 'calendar-dates',
   NEWS: 'news',
   FILINGS: 'filings',
   FILINGS_SEARCH: 'filings/search',

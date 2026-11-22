@@ -3,6 +3,7 @@ import { useTickerProfile } from '../../hooks/useTickerProfile';
 import PriceChart from '../../components/overview/PriceChart';
 import OverviewKPIs from '../../components/overview/OverviewKPIs';
 import AnalystTargetCard from '../../components/overview/AnalystTargetCard';
+import KeyDatesCard from '../../components/calendar/KeyDatesCard';
 import UpcomingEventsCard from '../../components/overview/UpcomingEventsCard';
 import RecentNewsCard from '../../components/overview/RecentNewsCard';
 import PeersCard from '../../components/overview/PeersCard';
@@ -18,6 +19,8 @@ export default function OverviewTab() {
   // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
   // défaut — une devise absente rend un montant nu, pas un montant en $.
   const currency = profile?.currency ?? null;
+  // Le CA attendu est en devise de PUBLICATION, pas de cotation (RIO.L : GBp / USD).
+  const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
 
   return (
     <div className="p-6 space-y-4">
@@ -41,6 +44,10 @@ export default function OverviewTab() {
         <AnalystTargetCard symbol={upperSymbol} currency={currency} />
         <UpcomingEventsCard symbol={upperSymbol} currency={currency} />
       </div>
+
+      {/* Dates clés (F2-d) : autre source que « Prochains événements », donc
+          carte distincte, sans fusion. Sa propre requête, sa panne isolée. */}
+      <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="compact" />
 
       <RecentNewsCard symbol={upperSymbol} />
 
