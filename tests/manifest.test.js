@@ -1,15 +1,21 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   NAV,
   SHELL,
   TICKER_HEADER,
   EXCLUDED_ROUTES,
+  PENDING_ROUTES,
   REMOVED_SCREENS,
   resolveLocation,
   defaultPath,
 } from '../src/navigation/manifest.js';
 import { MACRO_SECTIONS } from '../src/components/macro/extendedLabels.js';
 
+// jsdom : `import.meta.url` n'y est pas une URL de fichier.
+const repo = join(__dirname, '..');
 const KEY = /^[a-z0-9-]+$/;
 const ROUTE = /^(GET|POST|PUT|DELETE) \/api\/v1\//;
 const allSubs = NAV.flatMap((t) => [...t.subs, ...(t.tickerSubs ?? [])]);
@@ -94,6 +100,54 @@ describe('clés et libellés', () => {
       expect(m.trim().length).toBeGreaterThan(10);
     }
   });
+});
+
+describe('couverture des routes (F2-k)', () => {
+  const declared = new Set([...SHELL.backRoutes, ...TICKER_HEADER.backRoutes, ...allSubs.flatMap((s) => s.backRoutes ?? [])]);
+
+  it('déclare chacune des routes branchées par le lot 2 du labo (F2-b à F2-j)', () => {
+    for (const r of [
+      'GET /api/v1/markets/movers',
+      'GET /api/v1/portfolio/dca',
+      'PUT /api/v1/portfolio/dca/target',
+      'GET /api/v1/portfolio/dividends/calendar',
+      'GET /api/v1/ticker/{symbol}/calendar-dates',
+      'GET /api/v1/macro/us/series/{series_key}',
+      'GET /api/v1/macro/eu/series/{series_key}',
+      'GET /api/v1/portfolio/fx/eurusd',
+      'GET /api/v1/portfolio/macro-context',
+      'POST /api/v1/portfolio/import',
+    ]) {
+      expect(declared.has(r), r).toBe(true);
+    }
+  });
+
+  it('une route en attente nomme sa ligne de file, et n’est ni affichée ni exclue', () => {
+    expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
+      'GET /api/v1/ticker/{symbol}/comment-letters',
+      'GET /api/v1/ticker/{symbol}/equity-valuation',
+    ]);
+    for (const [r, m] of Object.entries(PENDING_ROUTES)) {
+      expect(m).toMatch(/\bR\d+-\d+\b/);
+      expect(declared.has(r), r).toBe(false);
+      expect(Object.prototype.hasOwnProperty.call(EXCLUDED_ROUTES, r), r).toBe(false);
+    }
+  });
+
+  it('npm run check:route-coverage passe --strict', () => {
+    const pkg = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8'));
+    expect(pkg.scripts['check:route-coverage']).toBe('node scripts/check-route-coverage.mjs --strict');
+    expect(pkg.scripts['check:route-calls']).toBe('node scripts/check-route-calls.mjs');
+  });
+
+  it('le contrôle en mode strict sort à 0 et compte 0 orpheline', () => {
+    const out = execFileSync(process.execPath, [join(repo, 'scripts', 'check-route-coverage.mjs'), '--strict'], {
+      encoding: 'utf8',
+    });
+    expect(out).toContain('en attente : 2 / orphelines : 0');
+    expect(out).toContain('non placees : 0');
+    expect(out).toContain('OK (strict)');
+  }, 60000);
 });
 
 describe('sections de la page Macro', () => {

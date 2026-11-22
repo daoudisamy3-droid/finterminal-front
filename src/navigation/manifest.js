@@ -16,8 +16,13 @@
 // complet, préfixe /api/v1 compris : le retirer ferait entrer `/api/v1/health`
 // en collision avec la sonde `/health`). `npm run check:route-coverage` relance
 // la mesure de F0 sur le code et refuse une route déclarée qu'aucun de ces
-// écrans n'atteint : la déclaration ne peut pas mentir. Une route atteinte mais
-// pas déclarée est listée (« non placée ») et ne fait échouer qu'en `--strict`.
+// écrans n'atteint : la déclaration ne peut pas mentir. Depuis F2-k il tourne en
+// `--strict` : une route atteinte mais pas déclarée (« non placée ») fait
+// échouer, et chaque route du back est affichée, exclue (`EXCLUDED_ROUTES`) ou
+// en attente d'une ligne de file nommée (`PENDING_ROUTES`) — aucune orpheline.
+// `npm run check:route-calls` vérifie en plus que chaque route déclarée est
+// réellement APPELÉE (sa fonction de `lib/api.js` nommée hors commentaire et
+// hors import dans un hook, un composant ou une page).
 //
 // Limite assumée : la mesure est par PAGE. Deux sous-onglets montés sur la même
 // page (les huit de `/portfolio`, les sept de `/macro`) ne sont pas départagés
@@ -641,8 +646,9 @@ export const REMOVED_SCREENS = {
     "Carte WorldMonitor dans un cadre externe : supprimée par la spec du labo (2026-10-19), suppression rappelée dans l'arbitrage #442 sans objection. Page retirée du code en F1-c ; l'adresse renvoie vers 1 ACTIONS.",
 };
 
-// Routes du back volontairement SANS écran, avec leur motif. Les autres routes
-// sans écran sont « orphelines » : un lot à venir peut les brancher.
+// Routes du back volontairement SANS écran, avec leur motif. Une route sans
+// écran qui n'est ni ici ni dans `PENDING_ROUTES` est « orpheline », et
+// `check:route-coverage --strict` échoue dessus.
 export const EXCLUDED_ROUTES = {
   'GET /': 'Page technique du service.',
   'GET /health': 'Sonde de Railway, distincte de /api/v1/health.',
@@ -656,6 +662,20 @@ export const EXCLUDED_ROUTES = {
     "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
   [`POST ${P}/transactions/bulk`]: "Restauration complète, qui peut écraser l'historique.",
   [get(`${T}/all`)]: 'Agrégat redondant avec les routes unitaires.',
+};
+
+// Routes du back qui AURONT un écran, mais dont la ligne de file est bloquée
+// (F2-k, 2026-11-22). Ce n'est pas une exclusion : la décision d'afficher est
+// prise, c'est la fixture qui manque. Chaque motif nomme la ligne de
+// `docs/chantiers.md` du back et ce qui la débloque ; `check:route-coverage`
+// refuse un motif sans ligne nommée et une route en attente déjà affichée (le
+// lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
+// exigé de les exclure, ce qui aurait été faux.
+export const PENDING_ROUTES = {
+  [get(`${T}/equity-valuation`)]:
+    "Ligne R36-2 du back (DDM et revenu résiduel dans Valorisation › Valeur intrinsèque), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
+  [get(`${T}/comment-letters`)]:
+    "Ligne R39-2 du back (lettres de commentaires de la SEC), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
 };
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
