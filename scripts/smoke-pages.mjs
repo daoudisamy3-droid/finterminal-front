@@ -57,11 +57,15 @@ const ONGLETS = ['overview', 'prices', 'risk', 'fundamentals', 'quality', 'valua
 const ANCIENNES = ['/', '/portfolio', '/markets', '/screener', '/macro', '/monde', '/news', '/fonds', '/exclusions', '/outils',
   `/ticker/${SYMBOLE}`, ...ONGLETS.map((o) => `/ticker/${SYMBOLE}/${o}`)];
 const INCONNUE = '/adresse-inexistante';
-export const PAGES = [...new Set([...manifestAddresses(), ...ANCIENNES, INCONNUE])];
+// F2-h : la granularité des bougies vit dans la requête (`?bougie=`), pas dans
+// le manifeste ; ces deux adresses font rendre la branche intraday du graphique.
+const AVEC_REQUETE = [`/actions/${SYMBOLE}/cours?bougie=1h`, `/actions/${SYMBOLE}/cours?bougie=4h`];
+export const PAGES = [...new Set([...manifestAddresses(), ...ANCIENNES, ...AVEC_REQUETE, INCONNUE])];
 
 // Où une adresse doit aboutir après redirection (préfixe du chemin final).
-function attendu(chemin) {
-  if (chemin === INCONNUE) return null;
+function attendu(adresse) {
+  if (adresse === INCONNUE) return null;
+  const chemin = adresse.split('?')[0];
   const ancienne = legacyToNew(chemin);
   if (ancienne) return ancienne;
   const tab = NAV.find((t) => t.path === chemin);
@@ -118,7 +122,8 @@ async function main() {
         if (vise && !fin.startsWith(vise)) erreurs.push(`aboutit à ${fin} au lieu de ${vise}`);
         if (!vise && (await page.getByText('Page introuvable').count()) === 0) erreurs.push('adresse inconnue sans « Page introuvable »');
         if (captures) {
-          const nom = chemin.replace(/^\//, '').replace(/\//g, '_') || 'accueil';
+          // `?` et `=` (F2-h) sont interdits dans un nom de fichier Windows.
+          const nom = chemin.replace(/^\//, '').replace(/[/?=&]/g, '_') || 'accueil';
           await page.screenshot({ path: join(captures, `${nom}.png`), fullPage: true });
         }
       } catch (e) {

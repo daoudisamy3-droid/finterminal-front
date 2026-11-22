@@ -23,3 +23,17 @@ export function useTickerOHLCVEnvelope(symbol) {
     staleTime: 24 * 60 * 60 * 1000,
   });
 }
+
+// Bougies de 1 h ou 4 h (F2-h) : même route, `timeframe` et `period` dans la
+// clé, corps brut (le bloc `partial_candles` et la règle d'ajustement sont
+// lus). Ne part que si une granularité intraday est choisie. 15 min : la clé
+// de cache de la série tourne à l'heure pleine côté back, et la dernière barre
+// peut être en cours.
+export function useTickerOHLCVIntraday(symbol, timeframe, period) {
+  return useQuery({
+    queryKey: ['ticker', symbol, 'ohlcv', timeframe, period],
+    queryFn: () => fetchTickerData(symbol, 'ohlcv', { timeframe, period }),
+    enabled: !!symbol && !!timeframe,
+    staleTime: 15 * 60 * 1000,
+  });
+}
