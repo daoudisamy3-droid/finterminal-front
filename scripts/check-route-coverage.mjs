@@ -25,10 +25,14 @@
 //     de chaque place (`navigation/routes.jsx`) ;
 //   - un écran supprimé est encore au registre, ou son adresse ne redirige pas ;
 //   - une exclusion n'a pas de motif, vise une route absente du back, ou une
-//     route aussi déclarée affichée ; ou les comptes ne bouclent pas.
+//     route aussi déclarée affichée ; ou les comptes ne bouclent pas ;
+//   - une route en attente (`PENDING_ROUTES`, F2-k) n'a pas de motif, ne nomme
+//     pas sa ligne de file (R…-… ou F…), vise une route absente du back, est
+//     aussi exclue, ou est DÉJÀ affichée (le lot qui la branche la retire).
 // Une route atteinte par un écran mais déclarée par aucun de ses sous-onglets
 // est « non placée » : listée, tolérée ; `--strict` la fait échouer, comme la
-// moindre orpheline.
+// moindre orpheline (ni affichée, ni exclue, ni en attente). Depuis F2-k,
+// `npm run check:route-coverage` passe `--strict`, donc la CI aussi.
 //
 // Limite : la mesure est par PAGE. Entre deux sous-onglets montés sur la même
 // page (Portefeuille, Macro), la répartition n'est pas vérifiée.
@@ -48,6 +52,7 @@ import {
   TICKER_HEADER,
   REMOVED_SCREENS,
   EXCLUDED_ROUTES,
+  PENDING_ROUTES,
   resolveLocation,
   defaultPath,
 } from '../src/navigation/manifest.js';
@@ -218,13 +223,25 @@ for (const [route, motif] of Object.entries(EXCLUDED_ROUTES)) {
   if (displayed.has(route)) errors.push(`route à la fois affichée et exclue : ${route}`);
 }
 
+// Une ligne de file se nomme comme dans `docs/chantiers.md` du back : R36-2, F17.
+const QUEUE_LINE = /\b(?:R\d+-\d+[a-z0-9-]*|F\d+[a-z0-9-]*)\b/;
+for (const [route, motif] of Object.entries(PENDING_ROUTES)) {
+  if (typeof motif !== 'string' || motif.trim() === '') errors.push(`route en attente sans motif : ${route}`);
+  else if (!QUEUE_LINE.test(motif)) errors.push(`route en attente sans ligne de file nommee : ${route}`);
+  if (!backSet.has(route)) errors.push(`route en attente absente du back : ${route}`);
+  if (has(EXCLUDED_ROUTES, route)) errors.push(`route a la fois exclue et en attente : ${route}`);
+  if (displayed.has(route)) errors.push(`route en attente deja affichee, la retirer de PENDING_ROUTES : ${route}`);
+}
+
 const excluded = back.filter((r) => has(EXCLUDED_ROUTES, r));
+const pending = back.filter((r) => has(PENDING_ROUTES, r) && !displayed.has(r) && !has(EXCLUDED_ROUTES, r));
 const shown = back.filter((r) => displayed.has(r));
-const orphans = back.filter((r) => !displayed.has(r) && !has(EXCLUDED_ROUTES, r));
+const orphans = back.filter((r) => !displayed.has(r) && !has(EXCLUDED_ROUTES, r) && !has(PENDING_ROUTES, r));
 
 console.log(`gel du back : ${back.length} routes (${fixture._provenance.back_commit.slice(0, 7)})`);
 console.log(`ecrans du registre de main.jsx : ${pagePaths.length}, dont ${redirects} rediriges et ${Object.keys(REMOVED_SCREENS).length} supprime(s)`);
-console.log(`affichees : ${shown.length} / exclues : ${excluded.length} / orphelines : ${orphans.length}`);
+console.log(`affichees : ${shown.length} / exclues : ${excluded.length} / en attente : ${pending.length} / orphelines : ${orphans.length}`);
+for (const r of pending) console.log(`  en attente : ${r}`);
 if (orphans.length) {
   console.log('orphelines :');
   for (const r of orphans) console.log(`  ${r}`);
@@ -232,7 +249,7 @@ if (orphans.length) {
 console.log(`non placees : ${unplaced.length}`);
 for (const r of unplaced) console.log(`  ${r}`);
 
-if (shown.length + excluded.length + orphans.length !== back.length) {
+if (shown.length + excluded.length + pending.length + orphans.length !== back.length) {
   errors.push('les comptes ne bouclent pas sur le total du back');
 }
 if (strict && orphans.length) errors.push(`--strict : ${orphans.length} route(s) orpheline(s)`);
