@@ -19,6 +19,20 @@ import {
   volumeProfile,
 } from '../../utils/volumeProfile';
 import { PROFILE_LABELS } from './volumeProfileLabels';
+// Bougies de 1 h et 4 h (F2-h) : granularité lue dans l'adresse (`?bougie=`),
+// cours bruts à l'heure de la place, indicateurs quotidiens masqués.
+import { useSearchParams } from 'react-router-dom';
+import { useTickerOHLCVIntraday } from '../../hooks/useTickerOHLCV';
+import {
+  CANDLE_INTERVALS,
+  DEFAULT_INTRADAY_WINDOW,
+  INTRADAY_PERIOD,
+  INTRADAY_WINDOWS,
+  intervalFromParam,
+  intervalOf,
+  intradayView,
+} from '../../utils/ohlcvIntraday';
+import { INTRADAY_LABELS } from './intradayLabels';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -61,7 +75,11 @@ const COLORS = {
   bbUpper: '#8B5CF6',
   bbLower: '#8B5CF6',
   tooltipBg: '#131820',
+  // Barre en cours (intraday) : grisée, ni hausse ni baisse tant qu'elle bouge.
+  partial: '#8B95A7',
 };
+
+const EMPTY = [];
 
 const BASE_CHART_OPTIONS = {
   layout: {
@@ -91,6 +109,30 @@ export default function PricesChart({ symbol }) {
   const [activeOverlays, setActiveOverlays] = useState(new Set(['ma50', 'vprofile']));
   const [profileGeom, setProfileGeom] = useState({ bars: [], plotWidth: 0 });
   const [activeIndicators, setActiveIndicators] = useState(new Set(['volume']));
+  const [intradayWindow, setIntradayWindow] = useState(DEFAULT_INTRADAY_WINDOW);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const intervalKey = intervalFromParam(searchParams.get('bougie'));
+  const interval = intervalOf(intervalKey);
+  const intraday = interval.timeframe !== null;
+  const intradayQuery = useTickerOHLCVIntraday(
+    symbol,
+    interval.timeframe,
+    INTRADAY_PERIOD
+  );
+  const iview = useMemo(
+    () =>
+      intraday
+        ? intradayView(intradayQuery.data, { intervalKey, windowKey: intradayWindow })
+        : null,
+    [intraday, intradayQuery.data, intervalKey, intradayWindow]
+  );
+  const chooseInterval = (key) => {
+    const next = new URLSearchParams(searchParams);
+    if (key === '1j') next.delete('bougie');
+    else next.set('bougie', key);
+    setSearchParams(next, { replace: true });
+  };
 
   const mainContainerRef = useRef(null);
   const volumeContainerRef = useRef(null);
@@ -120,7 +162,7 @@ export default function PricesChart({ symbol }) {
     return ohlcv.filter((row) => new Date(row.date) >= cutoff);
   }, [ohlcv, timeframe]);
 
-  const chartData = useMemo(() => {
+  const dailyChartData = useMemo(() => {
     return filteredData
       .map((row) => {
         const dateStr =
@@ -140,6 +182,18 @@ export default function PricesChart({ symbol }) {
         (p) => p.close !== null && p.close !== undefined && !isNaN(p.close)
       );
   }, [filteredData]);
+
+  // En intraday, `time` est l'heure murale de la place posée en UTC (secondes) :
+  // l'axe l'affiche telle quelle, aucune conversion de fuseau.
+  const chartData = intraday
+    ? iview?.state === 'ok'
+      ? iview.candles
+      : EMPTY
+    : dailyChartData;
+  const dailyOn = !intraday;
+  const rsiOn = activeIndicators.has('rsi') && dailyOn;
+  const macdOn = activeIndicators.has('macd') && dailyOn;
+  const profileOn = activeOverlays.has('vprofile') && dailyOn;
 
   // Même requête que les bougies, lue avec son enveloppe : séance en cours et
   // règle d'ajustement des prix.
@@ -253,16 +307,27 @@ export default function PricesChart({ symbol }) {
         chart.timeScale().unsubscribeVisibleLogicalRangeChange(handler)
       );
     };
-  }, [activeIndicators]);
+  }, [activeIndicators, intraday]);
+
+  // Heure sur l'axe en intraday seulement.
+  useEffect(() => {
+    Object.values(chartsRef.current).forEach((c) =>
+      c?.applyOptions?.({ timeScale: { timeVisible: intraday } })
+    );
+  }, [intraday, activeIndicators]);
 
   // Main series (candle/line/area)
   useEffect(() => {
     const chart = chartsRef.current.main;
-    if (!chart || chartData.length === 0) return;
+    if (!chart) return;
 
     if (seriesRef.current.main) {
       chart.removeSeries(seriesRef.current.main);
+      delete seriesRef.current.main;
     }
+    // Rien à tracer (barres intraday en chargement, absentes ou en panne) :
+    // l'ancienne série est retirée plutôt que laissée sous une autre granularité.
+    if (chartData.length === 0) return;
 
     let series;
     if (chartType === 'candle') {
@@ -274,7 +339,14 @@ export default function PricesChart({ symbol }) {
         wickUpColor: COLORS.positive,
         wickDownColor: COLORS.negative,
       });
-      series.setData(chartData);
+      // La barre en cours est grisée : ni hausse ni baisse tant qu'elle bouge.
+      series.setData(
+        chartData.map(({ partial, ...d }) =>
+          partial
+            ? { ...d, color: COLORS.partial, borderColor: COLORS.partial, wickColor: COLORS.partial }
+            : d
+        )
+      );
     } else if (chartType === 'line') {
       series = chart.addLineSeries({
         color: COLORS.positive,
@@ -300,7 +372,7 @@ export default function PricesChart({ symbol }) {
   // lui-même reste celui de la fenêtre choisie.
   useEffect(() => {
     const chart = chartsRef.current.main;
-    if (!chart || !seriesRef.current.main || !activeOverlays.has('vprofile')) {
+    if (!chart || !seriesRef.current.main || !profileOn) {
       setProfileGeom({ bars: [], plotWidth: 0 });
       return undefined;
     }
@@ -325,12 +397,13 @@ export default function PricesChart({ symbol }) {
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(update);
       window.removeEventListener('resize', update);
     };
-  }, [profile, chartData, chartType, activeOverlays]);
+  }, [profile, chartData, chartType, profileOn]);
 
-  // Overlays (MA50, MA200, Bollinger)
+  // Overlays (MA50, MA200, Bollinger) — séries QUOTIDIENNES de `/technicals`,
+  // jamais posées sur des barres de 1 h ou 4 h.
   useEffect(() => {
     const chart = chartsRef.current.main;
-    if (!chart || chartData.length === 0) return;
+    if (!chart) return;
 
     ['ma50', 'ma200', 'bbUpper', 'bbLower'].forEach((key) => {
       if (seriesRef.current[key]) {
@@ -338,6 +411,7 @@ export default function PricesChart({ symbol }) {
         delete seriesRef.current[key];
       }
     });
+    if (chartData.length === 0 || !dailyOn) return;
 
     if (activeOverlays.has('ma50')) {
       const s = chart.addLineSeries({
@@ -383,7 +457,7 @@ export default function PricesChart({ symbol }) {
       sLow.setData(lower);
       seriesRef.current.bbLower = sLow;
     }
-  }, [chartData, activeOverlays, tech, firstTime]);
+  }, [chartData, activeOverlays, tech, firstTime, dailyOn]);
 
   // Volume panel
   useEffect(() => {
@@ -400,8 +474,9 @@ export default function PricesChart({ symbol }) {
     const volumeData = chartData.map((d) => ({
       time: d.time,
       value: d.volume,
-      color:
-        d.close >= d.open
+      color: d.partial
+        ? COLORS.partial + '60'
+        : d.close >= d.open
           ? COLORS.positive + '60'
           : COLORS.negative + '60',
     }));
@@ -412,6 +487,7 @@ export default function PricesChart({ symbol }) {
     }
     const chart = createChart(volumeContainerRef.current, {
       ...BASE_CHART_OPTIONS,
+      timeScale: { ...BASE_CHART_OPTIONS.timeScale, timeVisible: intraday },
       width: volumeContainerRef.current.clientWidth,
       height: volumeContainerRef.current.clientHeight,
     });
@@ -421,11 +497,11 @@ export default function PricesChart({ symbol }) {
     series.setData(volumeData);
     chartsRef.current.volume = chart;
     seriesRef.current.volume = series;
-  }, [activeIndicators, chartData]);
+  }, [activeIndicators, chartData, intraday]);
 
-  // RSI panel
+  // RSI panel (quotidien : masqué en intraday)
   useEffect(() => {
-    if (!activeIndicators.has('rsi')) {
+    if (!rsiOn) {
       if (chartsRef.current.rsi) {
         chartsRef.current.rsi.remove();
         delete chartsRef.current.rsi;
@@ -467,11 +543,11 @@ export default function PricesChart({ symbol }) {
     });
     chartsRef.current.rsi = chart;
     seriesRef.current.rsi = series;
-  }, [activeIndicators, chartData, tech, firstTime]);
+  }, [rsiOn, chartData, tech, firstTime]);
 
-  // MACD panel
+  // MACD panel (quotidien : masqué en intraday)
   useEffect(() => {
-    if (!activeIndicators.has('macd')) {
+    if (!macdOn) {
       if (chartsRef.current.macd) {
         chartsRef.current.macd.remove();
         delete chartsRef.current.macd;
@@ -520,7 +596,7 @@ export default function PricesChart({ symbol }) {
     seriesRef.current.macdLine = macdSeries;
     seriesRef.current.macdSignal = signalSeries;
     seriesRef.current.macdHist = histSeries;
-  }, [activeIndicators, chartData, tech, firstTime]);
+  }, [macdOn, chartData, tech, firstTime]);
 
   const toggleOverlay = (val) => {
     setActiveOverlays((prev) => {
@@ -540,24 +616,27 @@ export default function PricesChart({ symbol }) {
     });
   };
 
-  if (isLoading) {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4 h-[600px]">
-        <LoadingSkeleton className="w-full h-full" />
-      </div>
-    );
-  }
-
-  if (isError || chartData.length === 0) {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4 h-[600px] flex items-center justify-center">
-        <DataUnavailable reason="Aucune donnée OHLCV disponible" />
-      </div>
-    );
+  // Le conteneur du graphique reste MONTÉ dans tous les états : le graphique
+  // est créé une fois, au montage, et changer de granularité ne doit pas le
+  // perdre. Chargement, panne et absence se posent PAR-DESSUS le tracé vide.
+  let overlay = null;
+  if (intraday) {
+    if (intradayQuery.isLoading) overlay = { kind: 'loading' };
+    else if (intradayQuery.isError) overlay = { kind: 'error', reason: INTRADAY_LABELS.error };
+    else if (iview?.state === 'none') overlay = { kind: 'error', reason: INTRADAY_LABELS.none };
+    else if (iview?.state === 'empty') overlay = { kind: 'error', reason: INTRADAY_LABELS.emptyWindow };
+  } else if (isLoading) {
+    overlay = { kind: 'loading' };
+  } else if (isError || chartData.length === 0) {
+    overlay = { kind: 'error', reason: 'Aucune donnée OHLCV disponible' };
   }
 
   // Les bougies restent si les indicateurs tombent : la panne est dite à part.
-  const techNotes = chartNotes(tech, firstTime);
+  // En intraday les indicateurs sont masqués : leurs notes aussi.
+  const techNotes = dailyOn ? chartNotes(tech, firstTime) : [];
+  const windowOptions = INTRADAY_WINDOWS.map((w) => w.label);
+  const windowLabel =
+    (INTRADAY_WINDOWS.find((w) => w.key === intradayWindow) ?? INTRADAY_WINDOWS[1]).label;
 
   const mainHeight = 360;
   const subHeight = 100;
@@ -566,6 +645,26 @@ export default function PricesChart({ symbol }) {
     <div className="bg-bg-card border border-border rounded-card p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-4 flex-wrap shrink-0">
         <div className="flex items-center gap-4 flex-wrap">
+          <div className="flex items-center gap-1" role="group" aria-label={INTRADAY_LABELS.candle}>
+            <span className="text-xxs uppercase tracking-wider text-text-tertiary mr-2">
+              {INTRADAY_LABELS.candle}
+            </span>
+            {CANDLE_INTERVALS.map((c) => (
+              <button
+                key={c.key}
+                type="button"
+                aria-pressed={intervalKey === c.key}
+                onClick={() => chooseInterval(c.key)}
+                className={`px-3 py-1.5 rounded-btn text-xs font-medium transition-colors ${
+                  intervalKey === c.key
+                    ? 'bg-bg-hover text-text-primary'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
           <div className="flex items-center gap-1">
             <span className="text-xxs uppercase tracking-wider text-text-tertiary mr-2">
               Type
@@ -584,6 +683,7 @@ export default function PricesChart({ symbol }) {
               </button>
             ))}
           </div>
+          {dailyOn && (
           <div className="flex items-center gap-1">
             <span className="text-xxs uppercase tracking-wider text-text-tertiary mr-2">
               Overlays
@@ -602,11 +702,12 @@ export default function PricesChart({ symbol }) {
               </button>
             ))}
           </div>
+          )}
           <div className="flex items-center gap-1">
             <span className="text-xxs uppercase tracking-wider text-text-tertiary mr-2">
               Indicateurs
             </span>
-            {INDICATORS.map((ind) => (
+            {INDICATORS.filter((ind) => dailyOn || ind.value === 'volume').map((ind) => (
               <button
                 key={ind.value}
                 onClick={() => toggleIndicator(ind.value)}
@@ -621,12 +722,33 @@ export default function PricesChart({ symbol }) {
             ))}
           </div>
         </div>
-        <TimeframeToggle
-          options={TIMEFRAMES}
-          value={timeframe}
-          onChange={setTimeframe}
-        />
+        {intraday ? (
+          <TimeframeToggle
+            options={windowOptions}
+            value={windowLabel}
+            onChange={(label) =>
+              setIntradayWindow(
+                (INTRADAY_WINDOWS.find((w) => w.label === label) ?? INTRADAY_WINDOWS[1]).key
+              )
+            }
+          />
+        ) : (
+          <TimeframeToggle
+            options={TIMEFRAMES}
+            value={timeframe}
+            onChange={setTimeframe}
+          />
+        )}
       </div>
+
+      {intraday && iview && (
+        <div className="space-y-0.5 text-xxs text-text-tertiary">
+          <div>{iview.masked}</div>
+          {iview.notes.map((n) => (
+            <div key={n}>{n}</div>
+          ))}
+        </div>
+      )}
 
       {techNotes.length > 0 && (
         <div className="space-y-0.5 text-xxs text-text-tertiary">
@@ -642,7 +764,16 @@ export default function PricesChart({ symbol }) {
           style={{ height: `${mainHeight}px` }}
           className="w-full"
         />
-        {activeOverlays.has('vprofile') && profileGeom.bars.length > 0 && (
+        {overlay && (
+          <div className="absolute inset-0 flex items-center justify-center bg-bg-card">
+            {overlay.kind === 'loading' ? (
+              <LoadingSkeleton className="w-full h-full" />
+            ) : (
+              <DataUnavailable reason={overlay.reason} />
+            )}
+          </div>
+        )}
+        {profileOn && profileGeom.bars.length > 0 && (
           <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
             {profileGeom.bars.map((b) => (
               <div
@@ -663,7 +794,7 @@ export default function PricesChart({ symbol }) {
         )}
       </div>
 
-      {activeOverlays.has('vprofile') && (
+      {profileOn && !overlay && (
         <div className="space-y-0.5 text-xxs text-text-tertiary">
           <div className="uppercase tracking-wider">{PROFILE_LABELS.title}</div>
           {profileNotes(profile, ohlcvEnvelope, timeframe).map((n) => (
@@ -687,7 +818,7 @@ export default function PricesChart({ symbol }) {
           />
         </div>
       )}
-      {activeIndicators.has('rsi') && (
+      {rsiOn && (
         <div className="border-t border-border pt-2">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-1">
             RSI 14
@@ -699,7 +830,7 @@ export default function PricesChart({ symbol }) {
           />
         </div>
       )}
-      {activeIndicators.has('macd') && (
+      {macdOn && (
         <div className="border-t border-border pt-2">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-1">
             MACD (12, 26, 9)
