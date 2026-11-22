@@ -270,15 +270,18 @@ export const NAV = [
         key: 'risque',
         label: 'Risque',
         screens: [{ path: '/portfolio', panel: 'risque' }],
-        backRoutes: [get(`${P}/risk`), get(`${P}/stress/historical`)],
+        // F2-f : les indices et matières des positions, même route que Marchés.
+        backRoutes: [get(`${P}/risk`), get(`${P}/stress/historical`), get(`${P}/macro-context`)],
       },
       {
         key: 'transactions',
         label: 'Transactions',
         screens: [{ path: '/portfolio', panel: 'transactions' }],
         // `GET /screener` : l'autocomplétion du symbole dans le formulaire ;
-        // `/summary` : les positions clôturées, sous le registre.
+        // `/summary` : les positions clôturées, sous le registre ;
+        // `/fx/eurusd` (F2-f) : le taux du jour, aide à la saisie.
         backRoutes: [
+          get(`${P}/fx/eurusd`),
           get(`${P}/transactions`),
           `POST ${P}/transactions`,
           `PUT ${P}/transactions/{tx_id}`,

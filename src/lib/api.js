@@ -620,6 +620,14 @@ export async function fetchPortfolioSizing(params = {}) {
   }
 }
 
+// Taux EUR/USD du jour (F2-f). Corps plat `{pair, rate, usd_to_eur}`, toujours
+// 200 : une source muette rend `rate: null`, pas une erreur. Ni source ni date
+// servies — l'écran le dit.
+export async function fetchEurUsd() {
+  const { data } = await apiClient.get('/api/v1/portfolio/fx/eurusd');
+  return data;
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;

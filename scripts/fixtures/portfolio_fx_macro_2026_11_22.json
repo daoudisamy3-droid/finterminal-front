@@ -1,0 +1,115 @@
+{
+  "_provenance": "routes reelles get_fx_eurusd et macro_context du back (main au 2026-11-22), appelees par HTTP le 2026-11-22 ; vrais FXService et YFinanceService (reseau reel), base SQLite d'exemple ; voir gen_portfolio_fx_macro_2026_11_22.py",
+  "_today": "2026-11-22",
+  "fx": {
+    "_http_status": 200,
+    "body": {
+      "pair": "EURUSD",
+      "rate": 1.0969723463058472,
+      "usd_to_eur": 0.9116000083024789
+    }
+  },
+  "fx_silent": {
+    "_http_status": 200,
+    "body": {
+      "pair": "EURUSD",
+      "rate": null,
+      "usd_to_eur": null
+    }
+  },
+  "macro": {
+    "_http_status": 200,
+    "body": {
+      "positions_with_index": [
+        {
+          "ticker": "EOG",
+          "company": "Société d'exemple EOG",
+          "currency": "USD",
+          "index_ref": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "price": 6910.39013671875,
+            "percent_change": -3.6990834302978346
+          },
+          "commodities": [
+            {
+              "symbol": "CL=F",
+              "name": "WTI",
+              "price": 83.41000366210938,
+              "percent_change": 0.24036123042577998
+            },
+            {
+              "symbol": "BZ=F",
+              "name": "Brent",
+              "price": 89.94999694824219,
+              "percent_change": -2.2070084090058706
+            },
+            {
+              "symbol": "NG=F",
+              "name": "Gaz naturel",
+              "price": 3.747999906539917,
+              "percent_change": 14.687883586361261
+            }
+          ]
+        },
+        {
+          "ticker": "RIO",
+          "company": "Société d'exemple RIO",
+          "currency": "USD",
+          "index_ref": {
+            "symbol": "^FTSE",
+            "name": "FTSE 100",
+            "price": 10346.2998046875,
+            "percent_change": -1.017922533286807
+          },
+          "commodities": [
+            {
+              "symbol": "HG=F",
+              "name": "Cuivre",
+              "price": 5.485000133514404,
+              "percent_change": -2.488886515299479
+            },
+            {
+              "symbol": "GC=F",
+              "name": "Or",
+              "price": 3515.39990234375,
+              "percent_change": -4.615387265126849
+            }
+          ]
+        },
+        {
+          "ticker": "AIXA",
+          "company": "Société d'exemple AIXA",
+          "currency": "EUR",
+          "index_ref": {
+            "symbol": "^GDAXI",
+            "name": "DAX",
+            "price": 24802.779296875,
+            "percent_change": -2.5959635883370327
+          },
+          "commodities": []
+        },
+        {
+          "ticker": "AIXA.DE",
+          "company": "Société d'exemple AIXA.DE",
+          "currency": "EUR",
+          "index_ref": null,
+          "commodities": []
+        },
+        {
+          "ticker": "TMDX",
+          "company": "Société d'exemple TMDX",
+          "currency": "USD",
+          "index_ref": null,
+          "commodities": []
+        }
+      ]
+    }
+  },
+  "macro_empty": {
+    "_http_status": 200,
+    "body": {
+      "positions_with_index": []
+    }
+  }
+}
