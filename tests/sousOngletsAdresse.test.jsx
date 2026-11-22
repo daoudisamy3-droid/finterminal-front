@@ -39,6 +39,8 @@ vi.mock('../src/components/portfolio/RiskSection', () => pane('risque'));
 vi.mock('../src/components/portfolio/StressHistoricalSection', () => pane('stress'));
 vi.mock('../src/components/portfolio/TransactionsTable', () => pane('transactions'));
 vi.mock('../src/components/portfolio/TransactionForm', () => pane('formulaire'));
+vi.mock('../src/components/portfolio/dca/DcaSection', () => pane('dca-versements'));
+vi.mock('../src/components/portfolio/dca/DividendsCalendarCard', () => pane('dividendes-a-venir'));
 
 // `/summary` : chargé par défaut ; un test peut le passer en chargement.
 const { summary } = vi.hoisted(() => ({
@@ -168,7 +170,9 @@ describe('Portefeuille : huit sous-onglets dans l’adresse, un panneau chacun',
     performance: ['carte-performance', 'benchmark'],
     risque: ['risque', 'stress'],
     transactions: ['transactions'],
-    dca: [],
+    // F2-c : l'objectif et les versements, puis le calendrier (les perçus
+    // viennent de /summary, rendus en vrai ci-dessous).
+    dca: ['dca-versements', 'dividendes-a-venir'],
     watchlist: ['watchlist'],
     'fiche-ordre': ['fiche-ordre'],
     taille: ['taille'],

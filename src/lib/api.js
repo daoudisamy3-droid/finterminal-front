@@ -566,6 +566,26 @@ export async function fetchDcaProjection(params) {
   }
 }
 
+// Portefeuille › DCA (F2-c). `/dca` et `/dividends/calendar` répondent
+// TOUJOURS 200 (une cible absente, aucun versement, un portefeuille vide sont
+// des états nommés dans le corps) : rien à intercepter. Le PUT de l'objectif
+// est une ÉCRITURE : son 422 remonte tel quel jusqu'au formulaire, comme ceux
+// des transactions — l'avaler afficherait une saisie qui a l'air d'avoir marché.
+export async function fetchPortfolioDca() {
+  const { data } = await apiClient.get('/api/v1/portfolio/dca');
+  return data;
+}
+
+export async function putDcaTarget({ min_eur, max_eur }) {
+  const { data } = await apiClient.put('/api/v1/portfolio/dca/target', { min_eur, max_eur });
+  return data;
+}
+
+export async function fetchDividendsCalendar() {
+  const { data } = await apiClient.get('/api/v1/portfolio/dividends/calendar');
+  return data;
+}
+
 // Taille selon la volatilité (lot 9b du back). La route lit `/portfolio/risk`
 // par le même appel, donc elle hérite de son contrat : 404 `out_of_coverage`
 // quand le portefeuille est vide, traduit en valeur comme `fetchPortfolioRisk`

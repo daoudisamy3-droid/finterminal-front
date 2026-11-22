@@ -288,10 +288,15 @@ export const NAV = [
       {
         key: 'dca',
         label: 'DCA',
-        // Lot 1 : les dividendes perçus seuls, lus dans /summary. Les routes DCA
-        // du back (objectif, versements) arrivent avec F2.
+        // F2-c : l'objectif contre les versements (et son PUT), les dividendes
+        // perçus (/summary), puis les dividendes à venir.
         screens: [{ path: '/portfolio', panel: 'dca' }],
-        backRoutes: [get(`${P}/summary`)],
+        backRoutes: [
+          get(`${P}/dca`),
+          `PUT ${P}/dca/target`,
+          get(`${P}/summary`),
+          get(`${P}/dividends/calendar`),
+        ],
       },
       {
         key: 'watchlist',
