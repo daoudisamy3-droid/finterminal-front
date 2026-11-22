@@ -10,18 +10,22 @@ import {
   ReferenceLine,
 } from 'recharts';
 import { formatLargeNumber, currencySymbol as symbolFor } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-const COLORS = {
-  textTertiary: '#5A6478',
-  textSecondary: '#8B95A7',
-  ocf: '#00D395',
-  capex: '#FF3B5C',
-  fcf: '#8B5CF6',
-  tooltipBg: '#131820',
-  tooltipBorder: '#1F2937',
-};
+// Couleurs lues dans le thème (F3-b).
+const paletteOf = (c) => ({
+  textTertiary: c.textTertiary,
+  textSecondary: c.textSecondary,
+  textPrimary: c.textPrimary,
+  ocf: c.positive,
+  capex: c.negative,
+  fcf: c.premium,
+  tooltipBg: c.bgCard,
+  tooltipBorder: c.border,
+});
 
 export default function CashFlowChart({ cashflowRows, years, currency = null }) {
+  const COLORS = paletteOf(useThemeColors());
   const currencySymbol = symbolFor(currency);
 
   const chartData = useMemo(() => {
@@ -70,7 +74,7 @@ export default function CashFlowChart({ cashflowRows, years, currency = null }) 
                 fontFamily: 'JetBrains Mono',
               }}
               labelStyle={{ color: COLORS.textSecondary }}
-              itemStyle={{ color: '#E5E9F0' }}
+              itemStyle={{ color: COLORS.textPrimary }}
               formatter={(value, name) => [formatLargeNumber(value, currencySymbol), name]}
             />
             <Legend

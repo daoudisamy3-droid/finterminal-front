@@ -85,6 +85,7 @@
     "check:unit": "vitest run",
     "check:route-coverage": "node scripts/check-route-coverage.mjs --strict",
     "check:route-calls": "node scripts/check-route-calls.mjs",
+    "check:theme-colors": "node scripts/check-theme-colors.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

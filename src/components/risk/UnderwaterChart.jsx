@@ -10,17 +10,18 @@ import {
 } from 'recharts';
 import { formatDateShort } from '../../utils/date';
 import { formatByKind, underwaterDomain, yearTicks } from '../../utils/riskMetrics';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-// Hex exigés par recharts (exception documentée dans CLAUDE.md). Une seule
-// série : le bleu de la série 0 des autres graphiques, validé par le script
-// dataviz contre `bg-card` (#131820). PAS de rouge : un recul n'est pas un
-// statut d'alerte, et la couleur ne doit pas porter de verdict.
-const COLORS = {
-  line: '#2D7FF9',
-  axis: '#5A6478',
-  grid: '#1F2937',
-  reference: '#8B95A7',
-};
+// Couleurs lues dans le thème (F3-b). Une seule série, le bleu d'information.
+// PAS de rouge : un recul n'est pas un statut d'alerte, et la couleur ne doit
+// pas porter de verdict.
+const paletteOf = (c) => ({
+  line: c.info,
+  axis: c.textTertiary,
+  grid: c.border,
+  reference: c.textSecondary,
+  dotRing: c.bgCard,
+});
 
 function UnderwaterTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
@@ -46,6 +47,7 @@ function UnderwaterTooltip({ active, payload }) {
  * de la semaine » plutôt que le dernier.
  */
 export default function UnderwaterChart({ rows, maxDrawdown }) {
+  const COLORS = paletteOf(useThemeColors());
   const domain = underwaterDomain(rows);
   return (
     <div className="h-[260px]" role="img" aria-label="Courbe des reculs hebdomadaires depuis le plus haut antérieur">
@@ -93,7 +95,7 @@ export default function UnderwaterChart({ rows, maxDrawdown }) {
             fillOpacity={0.18}
             baseValue={0}
             isAnimationActive={false}
-            activeDot={{ r: 4, fill: COLORS.line, stroke: '#131820', strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: COLORS.line, stroke: COLORS.dotRing, strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>

@@ -10,15 +10,16 @@ import {
 import { formatLargeNumber, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { CHANGE_UNAVAILABLE_LABELS } from './labels';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-// Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
-// l'exception documentée dans CLAUDE.md.
-const COLORS = {
-  line: '#FFB800',
-  break: '#FF3B5C',
-  axis: '#5A6478',
-  grid: '#1F2937',
-};
+// Les libs de graphique veulent des couleurs résolues, pas des classes
+// Tailwind : elles sont lues dans le thème (F3-b).
+const paletteOf = (c) => ({
+  line: c.warning,
+  break: c.negative,
+  axis: c.textTertiary,
+  grid: c.border,
+});
 
 const isMissing = (value) =>
   value === null || value === undefined || Number.isNaN(value);
@@ -42,9 +43,9 @@ function truncate(text, max = 34) {
 // Rend un point UNIQUEMENT sur les cycles isolés entre deux trous, que la
 // ligne ne peut pas relier et qui seraient donc invisibles. Partout ailleurs
 // il ne dessine rien : la série est dense, un point par cycle la noierait.
-function IsolatedDot({ cx, cy, payload }) {
+function IsolatedDot({ cx, cy, payload, dotColor }) {
   if (!payload?.isIsolated || cx === undefined || cy === undefined) return null;
-  return <circle cx={cx} cy={cy} r={2.5} fill={COLORS.line} />;
+  return <circle cx={cx} cy={cy} r={2.5} fill={dotColor} />;
 }
 
 function ShortInterestTooltip({ active, payload }) {
@@ -99,6 +100,7 @@ function ShortInterestTooltip({ active, payload }) {
 }
 
 export default function ShortInterestChart({ axis, coverage }) {
+  const COLORS = paletteOf(useThemeColors());
   if (!axis || axis.length === 0) return null;
 
   const breaks = coverage?.seriesBreaks ?? [];
@@ -186,7 +188,7 @@ export default function ShortInterestChart({ axis, coverage }) {
               dataKey="shortInterest"
               stroke={COLORS.line}
               strokeWidth={1.5}
-              dot={<IsolatedDot />}
+              dot={<IsolatedDot dotColor={COLORS.line} />}
               activeDot={{ r: 3, fill: COLORS.line }}
               isAnimationActive={false}
             />

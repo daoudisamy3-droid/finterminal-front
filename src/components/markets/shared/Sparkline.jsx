@@ -1,10 +1,14 @@
+import { useThemeColors } from '../../../theme/useThemeColors';
+
 export default function Sparkline({ data, width = 60, height = 20, strokeWidth = 1, color }) {
+  // Hausse et baisse lues dans le thème (F3-b).
+  const theme = useThemeColors();
   if (!Array.isArray(data) || data.length < 5) {
     return <span className="text-text-tertiary text-xxs">—</span>;
   }
 
   const trendUp = data[data.length - 1] >= data[0];
-  const stroke = color || (trendUp ? '#00D395' : '#FF3B5C');
+  const stroke = color || (trendUp ? theme.positive : theme.negative);
 
   const min = Math.min(...data);
   const max = Math.max(...data);

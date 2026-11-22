@@ -9,18 +9,22 @@ import {
   Legend,
 } from 'recharts';
 import { formatLargeNumber, currencySymbol as symbolFor } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 
-const COLORS = {
-  textTertiary: '#5A6478',
-  textSecondary: '#8B95A7',
-  debt: '#FF3B5C',
-  cash: '#00D395',
-  equity: '#2D7FF9',
-  tooltipBg: '#131820',
-  tooltipBorder: '#1F2937',
-};
+// Couleurs lues dans le thème (F3-b).
+const paletteOf = (c) => ({
+  textTertiary: c.textTertiary,
+  textSecondary: c.textSecondary,
+  textPrimary: c.textPrimary,
+  debt: c.negative,
+  cash: c.positive,
+  equity: c.info,
+  tooltipBg: c.bgCard,
+  tooltipBorder: c.border,
+});
 
 export default function DebtEquityChart({ balanceRows, years, currency = null }) {
+  const COLORS = paletteOf(useThemeColors());
   const currencySymbol = symbolFor(currency);
 
   const chartData = useMemo(() => {
@@ -69,7 +73,7 @@ export default function DebtEquityChart({ balanceRows, years, currency = null })
                 fontFamily: 'JetBrains Mono',
               }}
               labelStyle={{ color: COLORS.textSecondary }}
-              itemStyle={{ color: '#E5E9F0' }}
+              itemStyle={{ color: COLORS.textPrimary }}
               formatter={(value, name) => [formatLargeNumber(value, currencySymbol), name]}
             />
             <Legend

@@ -12,6 +12,7 @@ import { DataUnavailable, EmptyState, LoadingSkeleton, TimeframeToggle } from '.
 import { useTickerEstimateRevisions } from '../../hooks/useTickerEstimateRevisions';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 import {
   changeText,
   formatAxisValue,
@@ -23,13 +24,13 @@ import {
 } from '../../utils/analysts';
 import { REVISION_METRICS } from './labels';
 
-// Hex exigés par recharts (exception documentée dans CLAUDE.md). Ordre fixe,
-// validé par le script dataviz sur la surface `bg-card` (#131820) : bande de
-// luminance, chroma, séparation daltonisme et contraste passent tous.
+// Palette CATÉGORIELLE, la même dans les deux thèmes (liste blanche de
+// check:theme-colors). Ordre fixe, validé par le script dataviz sur la surface
+// `bg-card` (#131820) : bande de luminance, chroma, séparation daltonisme et
+// contraste passent tous. Axes, grille et contour du point actif suivent le
+// thème (F3-b).
 const COLORS = {
   series: ['#2D7FF9', '#E07000', '#8B5CF6', '#1FA89A'],
-  axis: '#5A6478',
-  grid: '#1F2937',
 };
 
 const WINDOW_LABELS = REVISION_WINDOWS.map((w) => w.label);
@@ -146,6 +147,9 @@ function RevisionsContent({ view }) {
     ? periodKey
     : view.defaultPeriodKey;
   const chart = useMemo(() => revisionChart(view, activeKey, metric), [view, activeKey, metric]);
+  const theme = useThemeColors();
+  const axis = theme.textTertiary;
+  const grid = theme.border;
 
   return (
     <div className="space-y-3">
@@ -183,8 +187,8 @@ function RevisionsContent({ view }) {
               <LineChart data={chart.rows} margin={{ top: 8, right: 12, left: 8, bottom: 0 }}>
                 <XAxis
                   dataKey="date"
-                  tick={{ fill: COLORS.axis, fontSize: 10 }}
-                  axisLine={{ stroke: COLORS.grid }}
+                  tick={{ fill: axis, fontSize: 10 }}
+                  axisLine={{ stroke: grid }}
                   tickLine={false}
                   interval="preserveStartEnd"
                   minTickGap={40}
@@ -196,7 +200,7 @@ function RevisionsContent({ view }) {
                     Seule une série plate reçoit un domaine explicite. */}
                 <YAxis
                   domain={chart.yDomain}
-                  tick={{ fill: COLORS.axis, fontSize: 10 }}
+                  tick={{ fill: axis, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                   width={84}
@@ -204,7 +208,7 @@ function RevisionsContent({ view }) {
                 />
                 <Tooltip
                   content={<RevisionsTooltip chart={chart} />}
-                  cursor={{ stroke: COLORS.grid }}
+                  cursor={{ stroke: grid }}
                 />
                 {/* `connectNulls` reste à `false` : un jour sans capture brise
                     la courbe au lieu d'être interpolé. */}
@@ -229,7 +233,7 @@ function RevisionsContent({ view }) {
                         }
                         return <circle key={key} cx={cx} cy={cy} r={2.5} fill={color} />;
                       }}
-                      activeDot={{ r: 4, fill: color, stroke: '#131820', strokeWidth: 2 }}
+                      activeDot={{ r: 4, fill: color, stroke: theme.bgCard, strokeWidth: 2 }}
                       isAnimationActive={false}
                     />
                   );

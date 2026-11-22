@@ -23,12 +23,12 @@ import {
 } from '../../../utils/macroSeries';
 import { formatObservationDate } from '../labels';
 import { Card, SectionSkeleton } from '../SectionShell';
+import { useThemeColors } from '../../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 const TABLE_ROWS = 12;
-// Une seule teinte neutre (celle de la liquidité) : une série n'a pas de sens
-// de gain ou de perte.
-const LINE = '#60A5FA';
+// Une seule teinte neutre (celle de la liquidité, le bleu d'information du
+// thème, F3-b) : une série n'a pas de sens de gain ou de perte.
 const C = SEMANTIC_COLORS;
 
 // Les US servent des jours (AAAA-MM-JJ), la BCE des mois (AAAA-MM) ou des
@@ -95,6 +95,7 @@ function PointTooltip({ active, payload }) {
  * la série brute, et l'écran le dit au lieu de la réécrire.
  */
 export default function SeriesExplorer() {
+  const LINE = useThemeColors().info;
   const [search, setSearch] = useSearchParams();
   const { zone, key, params } = useMemo(() => parseSeriesSearch(search), [search]);
   const query = useMacroSeries(zone, key, params);

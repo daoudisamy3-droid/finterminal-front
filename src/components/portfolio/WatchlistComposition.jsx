@@ -11,13 +11,13 @@ import {
 import { ExpandableNote } from '../ui';
 import { Swatch } from './SectorExposureCard';
 import {
-  AXIS_COLOR,
   UNCLASSIFIED_STYLE,
   plainNote,
   provenanceNotice,
   sectorCompositionView,
   unclassifiedNotice,
 } from '../../utils/sector';
+import { useThemeColors } from '../../theme/useThemeColors';
 
 /**
  * La COMPOSITION de la watchlist — combien de TITRES, par secteur.
@@ -79,6 +79,8 @@ function CompositionTooltip({ active, payload, total }) {
 }
 
 export default function WatchlistComposition({ view }) {
+  const theme = useThemeColors();
+  const AXIS_COLOR = theme.textTertiary;
   const composition = sectorCompositionView(
     view?.rows,
     view?.sectorClassification
@@ -142,7 +144,7 @@ export default function WatchlistComposition({ view }) {
             />
             <Tooltip
               content={<CompositionTooltip total={total} />}
-              cursor={{ fill: '#1C2330' }}
+              cursor={{ fill: theme.bgHover }}
             />
             <Bar dataKey="count" isAnimationActive={false} radius={[0, 2, 2, 0]}>
               {slices.map((s) => (

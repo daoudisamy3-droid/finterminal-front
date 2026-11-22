@@ -11,22 +11,24 @@ import {
   YAxis,
 } from 'recharts';
 import { formatLargeNumber, formatNumber } from '../../utils/format';
+import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 
-// Les libs de graphique veulent des hex, pas des classes Tailwind : c'est
-// l'exception documentée dans CLAUDE.md.
-const COLORS = {
+// Les libs de graphique veulent des couleurs résolues, pas des classes
+// Tailwind : elles sont lues dans le thème (F3-b).
+const paletteOf = (c) => ({
   // Deux teintes du même bleu : « attribuée » et « versée » sont deux
-  // lectures d'une même grandeur, pas deux grandeurs différentes.
-  granted: '#1B4F91',
-  paid: '#2D7FF9',
+  // lectures d'une même grandeur, pas deux grandeurs différentes. La plus
+  // sourde est le même bleu à 40 % d'opacité, lisible sur les deux fonds.
+  granted: withAlpha(c.info, '66'),
+  paid: c.info,
   // La ligne doit trancher sur les barres : c'est un autre axe.
-  tsr: '#FFB800',
-  axis: '#5A6478',
-  grid: '#1F2937',
-  tooltipBg: '#131820',
-  tooltipBorder: '#1F2937',
-  tooltipText: '#E5E9F0',
-};
+  tsr: c.warning,
+  axis: c.textTertiary,
+  grid: c.border,
+  tooltipBg: c.bgCard,
+  tooltipBorder: c.border,
+  tooltipText: c.textPrimary,
+});
 
 const CURRENCY = '$';
 
@@ -51,6 +53,7 @@ function tsrLabel(value) {
 }
 
 export default function PayVsPerformanceChart({ payVsPerformance }) {
+  const COLORS = paletteOf(useThemeColors());
   const years = payVsPerformance?.years ?? [];
 
   const chartData = useMemo(

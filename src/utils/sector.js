@@ -128,8 +128,6 @@ export const UNCLASSIFIED_STYLE = {
 /** La clé de la tranche non classée. Jamais un nom de secteur. */
 export const UNCLASSIFIED_KEY = '__unclassified__';
 
-export const AXIS_COLOR = '#5A6478';
-
 /**
  * La teinte d'un secteur, ou `null` s'il n'est pas dans la palette.
  *

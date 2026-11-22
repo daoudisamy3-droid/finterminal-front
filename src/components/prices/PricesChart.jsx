@@ -33,6 +33,7 @@ import {
   intradayView,
 } from '../../utils/ohlcvIntraday';
 import { INTRADAY_LABELS } from './intradayLabels';
+import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -63,38 +64,39 @@ const INDICATORS = [
   { value: 'macd', label: 'MACD' },
 ];
 
-const COLORS = {
-  bg: 'transparent',
-  textTertiary: '#5A6478',
-  textSecondary: '#8B95A7',
-  grid: '#1A1F2A',
-  positive: '#00D395',
-  negative: '#FF3B5C',
-  ma50: '#FFB800',
-  ma200: '#2D7FF9',
-  bbUpper: '#8B5CF6',
-  bbLower: '#8B5CF6',
-  tooltipBg: '#131820',
-  // Barre en cours (intraday) : grisée, ni hausse ni baisse tant qu'elle bouge.
-  partial: '#8B95A7',
-};
+// Couleurs lues dans le thème (F3-b), jamais en dur : le même graphique se lit
+// sur le fond sombre et sur le fond clair.
+function paletteOf(c) {
+  return {
+    textTertiary: c.textTertiary,
+    textSecondary: c.textSecondary,
+    grid: c.border,
+    positive: c.positive,
+    negative: c.negative,
+    ma50: c.warning,
+    ma200: c.info,
+    bbUpper: c.premium,
+    bbLower: c.premium,
+    tooltipBg: c.bgCard,
+    // Barre en cours (intraday) : grisée, ni hausse ni baisse tant qu'elle bouge.
+    partial: c.textSecondary,
+  };
+}
 
 const EMPTY = [];
 
 const BASE_CHART_OPTIONS = {
   layout: {
     background: { color: 'transparent' },
-    textColor: COLORS.textTertiary,
     fontSize: 10,
     fontFamily: "'JetBrains Mono', monospace",
   },
   grid: {
-    vertLines: { color: COLORS.grid, style: LineStyle.Solid },
-    horzLines: { color: COLORS.grid, style: LineStyle.Solid },
+    vertLines: { style: LineStyle.Solid },
+    horzLines: { style: LineStyle.Solid },
   },
   rightPriceScale: {
     borderColor: 'transparent',
-    textColor: COLORS.textTertiary,
   },
   timeScale: {
     borderColor: 'transparent',
@@ -102,6 +104,20 @@ const BASE_CHART_OPTIONS = {
     secondsVisible: false,
   },
 };
+
+// Options de couleur d'un panneau, appliquées à sa création puis à chaque
+// changement de thème (sans recréer le graphique ni relire ses données).
+function themeOptions(p) {
+  return {
+    layout: { textColor: p.textTertiary },
+    grid: { vertLines: { color: p.grid }, horzLines: { color: p.grid } },
+    rightPriceScale: { textColor: p.textTertiary },
+    crosshair: {
+      vertLine: { color: p.textTertiary, labelBackgroundColor: p.tooltipBg },
+      horzLine: { color: p.textTertiary, labelBackgroundColor: p.tooltipBg },
+    },
+  };
+}
 
 export default function PricesChart({ symbol }) {
   const [timeframe, setTimeframe] = useState('1A');
@@ -141,6 +157,12 @@ export default function PricesChart({ symbol }) {
 
   const chartsRef = useRef({});
   const seriesRef = useRef({});
+  const themeColors = useThemeColors();
+  const COLORS = useMemo(() => paletteOf(themeColors), [themeColors]);
+  // Les graphiques se créent dans des effets qui ne dépendent pas du thème :
+  // ils lisent les couleurs du moment par ce ref.
+  const colorsRef = useRef(COLORS);
+  colorsRef.current = COLORS;
 
   const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
   const techQuery = useTickerTechnicals(symbol);
@@ -216,18 +238,8 @@ export default function PricesChart({ symbol }) {
       height: mainContainerRef.current.clientHeight,
       crosshair: {
         mode: CrosshairMode.Normal,
-        vertLine: {
-          color: COLORS.textTertiary,
-          width: 1,
-          style: LineStyle.Dashed,
-          labelBackgroundColor: COLORS.tooltipBg,
-        },
-        horzLine: {
-          color: COLORS.textTertiary,
-          width: 1,
-          style: LineStyle.Dashed,
-          labelBackgroundColor: COLORS.tooltipBg,
-        },
+        vertLine: { width: 1, style: LineStyle.Dashed },
+        horzLine: { width: 1, style: LineStyle.Dashed },
       },
       handleScroll: {
         mouseWheel: true,
@@ -245,6 +257,7 @@ export default function PricesChart({ symbol }) {
       },
     });
 
+    chart.applyOptions(themeOptions(colorsRef.current));
     chartsRef.current.main = chart;
 
     requestAnimationFrame(() => {
@@ -357,14 +370,14 @@ export default function PricesChart({ symbol }) {
       series = chart.addAreaSeries({
         lineColor: COLORS.positive,
         lineWidth: 2,
-        topColor: COLORS.positive + '40',
-        bottomColor: COLORS.positive + '00',
+        topColor: withAlpha(COLORS.positive, '40'),
+        bottomColor: withAlpha(COLORS.positive, '00'),
       });
       series.setData(chartData.map((d) => ({ time: d.time, value: d.close })));
     }
     seriesRef.current.main = series;
     chart.timeScale().fitContent();
-  }, [chartData, chartType]);
+  }, [chartData, chartType, COLORS]);
 
   // Profil de volume : barres posées par-dessus le tracé, alignées sur
   // l'échelle de prix de la série principale. L'échelle bouge au défilement
@@ -457,7 +470,7 @@ export default function PricesChart({ symbol }) {
       sLow.setData(lower);
       seriesRef.current.bbLower = sLow;
     }
-  }, [chartData, activeOverlays, tech, firstTime, dailyOn]);
+  }, [chartData, activeOverlays, tech, firstTime, dailyOn, COLORS]);
 
   // Volume panel
   useEffect(() => {
@@ -474,11 +487,10 @@ export default function PricesChart({ symbol }) {
     const volumeData = chartData.map((d) => ({
       time: d.time,
       value: d.volume,
-      color: d.partial
-        ? COLORS.partial + '60'
-        : d.close >= d.open
-          ? COLORS.positive + '60'
-          : COLORS.negative + '60',
+      color: withAlpha(
+        d.partial ? COLORS.partial : d.close >= d.open ? COLORS.positive : COLORS.negative,
+        '60'
+      ),
     }));
 
     if (chartsRef.current.volume) {
@@ -491,13 +503,14 @@ export default function PricesChart({ symbol }) {
       width: volumeContainerRef.current.clientWidth,
       height: volumeContainerRef.current.clientHeight,
     });
+    chart.applyOptions(themeOptions(colorsRef.current));
     const series = chart.addHistogramSeries({
       priceFormat: { type: 'volume' },
     });
     series.setData(volumeData);
     chartsRef.current.volume = chart;
     seriesRef.current.volume = series;
-  }, [activeIndicators, chartData, intraday]);
+  }, [activeIndicators, chartData, intraday, COLORS]);
 
   // RSI panel (quotidien : masqué en intraday)
   useEffect(() => {
@@ -506,6 +519,8 @@ export default function PricesChart({ symbol }) {
         chartsRef.current.rsi.remove();
         delete chartsRef.current.rsi;
         delete seriesRef.current.rsi;
+        delete seriesRef.current.rsiHigh;
+        delete seriesRef.current.rsiLow;
       }
       return;
     }
@@ -522,27 +537,31 @@ export default function PricesChart({ symbol }) {
       width: rsiContainerRef.current.clientWidth,
       height: rsiContainerRef.current.clientHeight,
     });
+    const pal = colorsRef.current;
+    chart.applyOptions(themeOptions(pal));
     const series = chart.addLineSeries({
-      color: COLORS.ma200,
+      color: pal.ma200,
       lineWidth: 1.5,
     });
     series.setData(rsiData);
-    series.createPriceLine({
+    const rsiHigh = series.createPriceLine({
       price: 70,
-      color: COLORS.negative,
+      color: pal.negative,
       lineWidth: 1,
       lineStyle: LineStyle.Dashed,
       axisLabelVisible: true,
     });
-    series.createPriceLine({
+    const rsiLow = series.createPriceLine({
       price: 30,
-      color: COLORS.positive,
+      color: pal.positive,
       lineWidth: 1,
       lineStyle: LineStyle.Dashed,
       axisLabelVisible: true,
     });
     chartsRef.current.rsi = chart;
     seriesRef.current.rsi = series;
+    seriesRef.current.rsiHigh = rsiHigh;
+    seriesRef.current.rsiLow = rsiLow;
   }, [rsiOn, chartData, tech, firstTime]);
 
   // MACD panel (quotidien : masqué en intraday)
@@ -578,6 +597,7 @@ export default function PricesChart({ symbol }) {
       width: macdContainerRef.current.clientWidth,
       height: macdContainerRef.current.clientHeight,
     });
+    chart.applyOptions(themeOptions(COLORS));
     const histSeries = chart.addHistogramSeries({
       priceFormat: { type: 'price', precision: 2 },
     });
@@ -596,7 +616,22 @@ export default function PricesChart({ symbol }) {
     seriesRef.current.macdLine = macdSeries;
     seriesRef.current.macdSignal = signalSeries;
     seriesRef.current.macdHist = histSeries;
-  }, [macdOn, chartData, tech, firstTime]);
+    // L'histogramme porte sa teinte point par point : le thème change, ses
+    // données sont réécrites avec la nouvelle (branche du dessus).
+  }, [macdOn, chartData, tech, firstTime, COLORS]);
+
+  // Troisième effet (F3-b) : le thème change, chaque panneau garde sa création
+  // et ses données ; ses couleurs et celles des séries qui ne sont pas
+  // recréées sont réappliquées.
+  useEffect(() => {
+    Object.values(chartsRef.current).forEach((c) => c?.applyOptions?.(themeOptions(COLORS)));
+    const s = seriesRef.current;
+    s.rsi?.applyOptions({ color: COLORS.ma200 });
+    s.rsiHigh?.applyOptions({ color: COLORS.negative });
+    s.rsiLow?.applyOptions({ color: COLORS.positive });
+    s.macdLine?.applyOptions({ color: COLORS.ma50 });
+    s.macdSignal?.applyOptions({ color: COLORS.ma200 });
+  }, [COLORS]);
 
   const toggleOverlay = (val) => {
     setActiveOverlays((prev) => {
@@ -786,7 +821,7 @@ export default function PricesChart({ symbol }) {
                   left: `${profileGeom.plotWidth - b.width}px`,
                   // Une seule teinte neutre ; la tranche au plus fort volume
                   // est seulement plus opaque.
-                  background: COLORS.textSecondary + (b.isPoc ? '59' : '2E'),
+                  background: withAlpha(COLORS.textSecondary, b.isPoc ? '59' : '2E'),
                 }}
               />
             ))}

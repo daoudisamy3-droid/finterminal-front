@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
 import { SEMANTIC_COLORS } from '../markets/colors';
+import { veil } from '../../theme/useThemeColors';
 import { useMacroRegimeInflationLiquidity } from '../../hooks/useMacroRegime';
 import { inflationLiquidityView } from '../../utils/macroRegime';
 import SectionShell, { Card, SectionFooter } from './SectionShell';
@@ -148,7 +149,7 @@ function PositionTrack({ mark }) {
   return (
     <div
       className="relative flex-1 min-w-0"
-      style={{ height: '6px', borderRadius: '3px', backgroundColor: 'rgba(250,250,250,0.07)' }}
+      style={{ height: '6px', borderRadius: '3px', backgroundColor: veil(7) }}
       aria-hidden="true"
     >
       {mark !== null && (

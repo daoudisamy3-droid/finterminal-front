@@ -9,6 +9,7 @@ import {
   unpricedNotice,
 } from '../../utils/sector';
 import { formatCurrency } from '../../utils/format';
+import { useThemeColors } from '../../theme/useThemeColors';
 
 /**
  * L'EXPOSITION sectorielle du portefeuille — combien d'ARGENT, par secteur.
@@ -91,6 +92,7 @@ export function Swatch({ slice }) {
 }
 
 export default function SectorExposureCard({ totals }) {
+  const theme = useThemeColors();
   const view = sectorExposureView(totals);
 
   return (
@@ -143,7 +145,8 @@ export default function SectorExposureCard({ totals }) {
                       key={s.key}
                       fill={s.color}
                       stroke={
-                        s.isUnclassified ? UNCLASSIFIED_STYLE.stroke : '#131820'
+                        // Le liseré entre deux parts est le fond de carte du thème.
+                        s.isUnclassified ? UNCLASSIFIED_STYLE.stroke : theme.bgCard
                       }
                       strokeWidth={1}
                       strokeDasharray={

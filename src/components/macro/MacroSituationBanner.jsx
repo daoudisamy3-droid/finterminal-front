@@ -1,4 +1,5 @@
 import { SEMANTIC_COLORS } from '../markets/colors';
+import { veil } from '../../theme/useThemeColors';
 import { formatMacroValue } from './labels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -36,7 +37,7 @@ function Kpi({ label, primary, primaryColor, secondary, borderColor }) {
       className="flex flex-col gap-1"
       style={{
         padding: '14px 16px',
-        backgroundColor: 'rgba(250,250,250,0.03)',
+        backgroundColor: veil(3),
         border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
         borderLeft: `3px solid ${borderColor}`,
         borderRadius: '10px',
@@ -78,7 +79,7 @@ export default function MacroSituationBanner({ euData, usData }) {
   return (
     <section
       style={{
-        backgroundColor: 'rgba(250,250,250,0.04)',
+        backgroundColor: veil(4),
         border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
         borderRadius: '12px',
         padding: '16px 18px',
