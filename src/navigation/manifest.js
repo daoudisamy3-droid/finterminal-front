@@ -418,7 +418,7 @@ export const NAV = [
     // `PANELS` dans `MacroPage.jsx`, qui ne monte que ces sections ; les deux
     // tableaux de bord ne sont lus que par les blocs qui en dépendent (bandeau
     // de situation, politique, inflation, activité).
-    // L'explorateur de séries du labo (`series`) arrive avec F2.
+    // L'explorateur de séries du labo (`series`) est arrivé avec F2-e, en dernier.
     subs: [
       {
         key: 'situation',
@@ -485,6 +485,15 @@ export const NAV = [
         sections: ['publications'],
         screens: [{ path: '/macro', panel: 'agenda' }],
         backRoutes: [get(`${MA}/us/calendar`)],
+      },
+      {
+        // F2-e (lot 2 du labo, tâche 6) : l'explorateur, une série à la fois,
+        // choisie dans l'adresse (`?serie=us:CPI`). Pas une section de la page.
+        key: 'series',
+        label: 'Séries',
+        sections: [],
+        screens: [{ path: '/macro', panel: 'series' }],
+        backRoutes: [get(`${MA}/us/series/{series_key}`), get(`${MA}/eu/series/{series_key}`)],
       },
     ],
   },

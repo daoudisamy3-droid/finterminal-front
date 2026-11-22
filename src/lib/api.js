@@ -432,6 +432,22 @@ export async function fetchMacroRevisions(seriesKey) {
   return data;
 }
 
+// Une série FRED (`/macro/us/series/{clé}`) ou BCE (`/macro/eu/series/{clé}`),
+// explorateur de Macro › Séries (F2-e). 200 avec `source: "none"` quand rien
+// n'a répondu ; une clé inconnue est un 400, un paramètre refusé un 422 : les
+// deux remontent et l'écran rend leur `detail` tel quel. Seuls les paramètres
+// fournis partent (FRED : bornes, `units`, `frequency`, `aggregation_method` ;
+// BCE : `start_period`).
+export async function fetchMacroUsSeries(seriesKey, params = {}) {
+  const { data } = await apiClient.get(`/api/v1/macro/us/series/${encodeURIComponent(seriesKey)}`, { params });
+  return data;
+}
+
+export async function fetchMacroEuSeries(seriesKey, params = {}) {
+  const { data } = await apiClient.get(`/api/v1/macro/eu/series/${encodeURIComponent(seriesKey)}`, { params });
+  return data;
+}
+
 // Passages des 28 détroits et canaux (FMI PortWatch, back #378). Répond
 // toujours 200 (`source: none` et sa raison quand rien n'a répondu) — rien à
 // intercepter ici. La route d'un port (`/macro/portwatch/ports/{id}`) n'est

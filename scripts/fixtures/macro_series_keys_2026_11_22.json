@@ -1,0 +1,559 @@
+{
+  "us": {
+    "FED_FUNDS_RATE": {
+      "id": "FEDFUNDS",
+      "label": "Taux effectif des fonds fédéraux (moyenne mensuelle)",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "TREASURY_10Y": {
+      "id": "DGS10",
+      "label": "Rendement du Trésor US à 10 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_2Y": {
+      "id": "DGS2",
+      "label": "Rendement du Trésor US à 2 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_30Y": {
+      "id": "DGS30",
+      "label": "Rendement du Trésor US à 30 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "SPREAD_10Y_2Y": {
+      "id": "T10Y2Y",
+      "label": "Écart de rendement Trésor US 10 ans - 2 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "CPI": {
+      "id": "CPIAUCSL",
+      "label": "Indice des prix à la consommation (CPI-U), niveau",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "CORE_CPI": {
+      "id": "CPILFESL",
+      "label": "CPI hors alimentation et énergie, niveau",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "PCE": {
+      "id": "PCEPI",
+      "label": "Indice des prix PCE, niveau",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "GDP": {
+      "id": "A191RL1Q225SBEA",
+      "label": "Croissance du PIB réel US, taux trimestriel annualisé",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "UNEMPLOYMENT": {
+      "id": "UNRATE",
+      "label": "Taux de chômage US",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "HIGH_YIELD_SPREAD": {
+      "id": "BAMLH0A0HYM2",
+      "label": "Spread ICE BofA US High Yield (OAS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    },
+    "DXY": {
+      "id": "DTWEXBGS",
+      "label": "Indice dollar large nominal de la Fed (DTWEXBGS, 26 devises) — pas l'ICE DXY",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "RETAIL_SALES": {
+      "id": "RSAFS",
+      "label": "Ventes de détail US (millions de $)",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "M2": {
+      "id": "M2SL",
+      "label": "Masse monétaire M2 (milliards de $)",
+      "unit": null,
+      "frequency": null,
+      "note": null
+    },
+    "TREASURY_1M": {
+      "id": "DGS1MO",
+      "label": "Rendement du Trésor US à 1 mois",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_3M": {
+      "id": "DGS3MO",
+      "label": "Rendement du Trésor US à 3 mois",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_6M": {
+      "id": "DGS6MO",
+      "label": "Rendement du Trésor US à 6 mois",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_1Y": {
+      "id": "DGS1",
+      "label": "Rendement du Trésor US à 1 an",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_3Y": {
+      "id": "DGS3",
+      "label": "Rendement du Trésor US à 3 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_5Y": {
+      "id": "DGS5",
+      "label": "Rendement du Trésor US à 5 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_7Y": {
+      "id": "DGS7",
+      "label": "Rendement du Trésor US à 7 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TREASURY_20Y": {
+      "id": "DGS20",
+      "label": "Rendement du Trésor US à 20 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "SPREAD_10Y_3M": {
+      "id": "T10Y3M",
+      "label": "Écart de rendement Trésor US 10 ans - 3 mois",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "EFFR": {
+      "id": "EFFR",
+      "label": "Taux effectif des fonds fédéraux (quotidien, NY Fed)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "SOFR": {
+      "id": "SOFR",
+      "label": "SOFR, taux au jour le jour garanti (NY Fed)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "IORB": {
+      "id": "IORB",
+      "label": "Taux de rémunération des réserves (IORB)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "FED_TARGET_UPPER": {
+      "id": "DFEDTARU",
+      "label": "Fourchette cible des Fed funds : borne haute",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "FED_TARGET_LOWER": {
+      "id": "DFEDTARL",
+      "label": "Fourchette cible des Fed funds : borne basse",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TERM_PREMIUM_10Y": {
+      "id": "THREEFYTP10",
+      "label": "Prime de terme du Trésor US à 10 ans (modèle Kim-Wright)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Estimation du modèle Kim-Wright, non observable sur le marché. Le rendement à 10 ans ajusté par ce même modèle (série THREEFY10, dont la prime est une composante) colle au rendement observé du Trésor à 10 ans à 0,25 point près sur 79,11 % des jours depuis 2000 et sur 100 % des jours depuis 2015 ; la prime elle-même ne se compare pas à ce rendement."
+    },
+    "TIPS_5Y": {
+      "id": "DFII5",
+      "label": "Taux réel 5 ans (TIPS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TIPS_10Y": {
+      "id": "DFII10",
+      "label": "Taux réel 10 ans (TIPS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "TIPS_30Y": {
+      "id": "DFII30",
+      "label": "Taux réel 30 ans (TIPS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "BREAKEVEN_5Y": {
+      "id": "T5YIE",
+      "label": "Point mort d'inflation 5 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "BREAKEVEN_10Y": {
+      "id": "T10YIE",
+      "label": "Point mort d'inflation 10 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "FORWARD_INFLATION_5Y5Y": {
+      "id": "T5YIFR",
+      "label": "Inflation anticipée 5 ans dans 5 ans (5y5y)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "IG_OAS": {
+      "id": "BAMLC0A0CM",
+      "label": "Spread ICE BofA US Corporate investment grade (OAS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    },
+    "BBB_OAS": {
+      "id": "BAMLC0A4CBBB",
+      "label": "Spread ICE BofA US Corporate BBB (OAS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    },
+    "CCC_OAS": {
+      "id": "BAMLH0A3HYC",
+      "label": "Spread ICE BofA US High Yield CCC et moins (OAS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    },
+    "EM_CORP_OAS": {
+      "id": "BAMLEMCBPIOAS",
+      "label": "Spread ICE BofA Emerging Markets Corporate Plus (OAS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    },
+    "EURO_HY_OAS": {
+      "id": "BAMLHE00EHYIOAS",
+      "label": "Spread ICE BofA Euro High Yield (OAS)",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+    },
+    "MOODYS_BAA": {
+      "id": "DBAA",
+      "label": "Rendement des obligations Moody's Baa",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "MOODYS_AAA": {
+      "id": "DAAA",
+      "label": "Rendement des obligations Moody's Aaa",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "BAA_SPREAD_10Y": {
+      "id": "BAA10Y",
+      "label": "Écart Moody's Baa - Trésor 10 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "AAA_SPREAD_10Y": {
+      "id": "AAA10Y",
+      "label": "Écart Moody's Aaa - Trésor 10 ans",
+      "unit": "percent",
+      "frequency": "daily",
+      "note": null
+    },
+    "SLOOS_CI_LARGE": {
+      "id": "DRTSCILM",
+      "label": "SLOOS : banques durcissant le crédit aux grandes et moyennes entreprises (solde net)",
+      "unit": "percent",
+      "frequency": "quarterly",
+      "note": null
+    },
+    "SLOOS_CI_SMALL": {
+      "id": "DRTSCIS",
+      "label": "SLOOS : banques durcissant le crédit aux petites entreprises (solde net)",
+      "unit": "percent",
+      "frequency": "quarterly",
+      "note": null
+    },
+    "FED_BALANCE_SHEET": {
+      "id": "WALCL",
+      "label": "Bilan de la Fed, total de l'actif (niveau du mercredi)",
+      "unit": "millions_usd",
+      "frequency": "weekly",
+      "note": null
+    },
+    "TGA_WEDNESDAY": {
+      "id": "WDTGAL",
+      "label": "Compte du Trésor à la Fed, TGA (niveau du mercredi)",
+      "unit": "millions_usd",
+      "frequency": "weekly",
+      "note": null
+    },
+    "TGA_WEEKLY_AVG": {
+      "id": "WTREGEN",
+      "label": "Compte du Trésor à la Fed, TGA (moyenne de la semaine)",
+      "unit": "millions_usd",
+      "frequency": "weekly",
+      "note": null
+    },
+    "RRP_ON": {
+      "id": "RRPONTSYD",
+      "label": "Prises en pension inversées au jour le jour de la Fed (ON RRP)",
+      "unit": "billions_usd",
+      "frequency": "daily",
+      "note": null
+    },
+    "RESERVES": {
+      "id": "WRESBAL",
+      "label": "Réserves des banques à la Fed (moyenne de la semaine)",
+      "unit": "millions_usd",
+      "frequency": "weekly",
+      "note": null
+    },
+    "SAHM_RULE": {
+      "id": "SAHMREALTIME",
+      "label": "Règle de Sahm en temps réel",
+      "unit": "percentage_points",
+      "frequency": "monthly",
+      "note": null
+    },
+    "RECESSION_PROBABILITY": {
+      "id": "RECPROUSM156N",
+      "label": "Probabilité de récession lissée (Chauvet-Piger)",
+      "unit": "percent",
+      "frequency": "monthly",
+      "note": null
+    },
+    "NBER_RECESSION": {
+      "id": "USREC",
+      "label": "Indicateur de récession NBER (1 = récession)",
+      "unit": "binary",
+      "frequency": "monthly",
+      "note": null
+    },
+    "INITIAL_CLAIMS": {
+      "id": "ICSA",
+      "label": "Inscriptions hebdomadaires au chômage",
+      "unit": "persons",
+      "frequency": "weekly",
+      "note": null
+    },
+    "CONTINUING_CLAIMS": {
+      "id": "CCSA",
+      "label": "Demandeurs d'allocations chômage en cours",
+      "unit": "persons",
+      "frequency": "weekly",
+      "note": null
+    },
+    "NONFARM_PAYROLLS": {
+      "id": "PAYEMS",
+      "label": "Emplois salariés non agricoles",
+      "unit": "thousands_persons",
+      "frequency": "monthly",
+      "note": null
+    },
+    "JOB_OPENINGS": {
+      "id": "JTSJOL",
+      "label": "Offres d'emploi (JOLTS)",
+      "unit": "thousands",
+      "frequency": "monthly",
+      "note": null
+    },
+    "QUITS_RATE": {
+      "id": "JTSQUR",
+      "label": "Taux de démissions (JOLTS)",
+      "unit": "percent",
+      "frequency": "monthly",
+      "note": null
+    },
+    "INDUSTRIAL_PRODUCTION": {
+      "id": "INDPRO",
+      "label": "Production industrielle (indice 2017 = 100)",
+      "unit": "index",
+      "frequency": "monthly",
+      "note": null
+    },
+    "CAPACITY_UTILIZATION": {
+      "id": "TCU",
+      "label": "Taux d'utilisation des capacités",
+      "unit": "percent",
+      "frequency": "monthly",
+      "note": null
+    },
+    "CORE_CAPEX_ORDERS": {
+      "id": "NEWORDER",
+      "label": "Commandes de biens d'équipement hors défense et aéronautique",
+      "unit": "millions_usd",
+      "frequency": "monthly",
+      "note": null
+    },
+    "CONSUMER_SENTIMENT": {
+      "id": "UMCSENT",
+      "label": "Confiance des consommateurs, Université du Michigan",
+      "unit": "index",
+      "frequency": "monthly",
+      "note": null
+    },
+    "OECD_LEADING_INDICATOR": {
+      "id": "USALOLITOAASTSAM",
+      "label": "Indicateur composite avancé OCDE, États-Unis (amplitude ajustée)",
+      "unit": "index",
+      "frequency": "monthly",
+      "note": null
+    },
+    "NFCI": {
+      "id": "NFCI",
+      "label": "Conditions financières nationales, Fed de Chicago (NFCI)",
+      "unit": "index",
+      "frequency": "weekly",
+      "note": null
+    },
+    "ANFCI": {
+      "id": "ANFCI",
+      "label": "Conditions financières ajustées, Fed de Chicago (ANFCI)",
+      "unit": "index",
+      "frequency": "weekly",
+      "note": null
+    },
+    "STLFSI": {
+      "id": "STLFSI4",
+      "label": "Indice de stress financier, Fed de Saint-Louis",
+      "unit": "index",
+      "frequency": "weekly",
+      "note": null
+    },
+    "VIX": {
+      "id": "VIXCLS",
+      "label": "VIX, volatilité implicite du S&P 500 (clôture)",
+      "unit": "index",
+      "frequency": "daily",
+      "note": null
+    },
+    "WTI_SPOT": {
+      "id": "DCOILWTICO",
+      "label": "Pétrole WTI, spot Cushing",
+      "unit": "usd_per_barrel",
+      "frequency": "daily",
+      "note": null
+    },
+    "BRENT_SPOT": {
+      "id": "DCOILBRENTEU",
+      "label": "Pétrole Brent, spot Europe",
+      "unit": "usd_per_barrel",
+      "frequency": "daily",
+      "note": null
+    },
+    "HENRY_HUB_SPOT": {
+      "id": "DHHNGSP",
+      "label": "Gaz naturel Henry Hub, spot",
+      "unit": "usd_per_mmbtu",
+      "frequency": "daily",
+      "note": null
+    },
+    "COPPER_PRICE": {
+      "id": "PCOPPUSDM",
+      "label": "Cuivre, prix mondial (moyenne mensuelle, FMI)",
+      "unit": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "note": null
+    },
+    "IRON_ORE_PRICE": {
+      "id": "PIORECRUSDM",
+      "label": "Minerai de fer, prix mondial (moyenne mensuelle, FMI)",
+      "unit": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "note": null
+    },
+    "CORPORATE_PROFITS_AFTER_TAX": {
+      "id": "CP",
+      "label": "Profits des sociétés après impôt, sans ajustements IVA et CCAdj (BEA)",
+      "unit": "billions_usd",
+      "frequency": "quarterly",
+      "note": null
+    },
+    "CORPORATE_PROFITS_ADJUSTED": {
+      "id": "CPATAX",
+      "label": "Profits des sociétés après impôt, avec ajustements IVA et CCAdj (BEA)",
+      "unit": "billions_usd",
+      "frequency": "quarterly",
+      "note": null
+    }
+  },
+  "eu": {
+    "ECB_MAIN_RATE": {
+      "id": "FM.D.U2.EUR.4F.KR.DFR.LEV",
+      "label": "Taux directeur BCE : facilité de dépôt (DFR)"
+    },
+    "ECB_MRR": {
+      "id": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
+      "label": "Taux des opérations principales de refinancement BCE (MRR)"
+    },
+    "HICP": {
+      "id": "HICP.M.U2.N.000000.4D0.ANR",
+      "label": "Inflation zone euro (IPCH), glissement annuel (flux HICP d'Eurostat)"
+    },
+    "GDP_EUR": {
+      "id": "MNA.Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
+      "label": "Croissance du PIB réel zone euro, glissement annuel"
+    },
+    "UNEMPLOYMENT_EUR": {
+      "id": "LFSI.M.I9.S.UNEHRT.TOTAL0.15_74.T",
+      "label": "Taux de chômage zone euro"
+    },
+    "EURIBOR_3M": {
+      "id": "FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA",
+      "label": "Euribor 3 mois (moyenne mensuelle)"
+    },
+    "ESTR": {
+      "id": "EST.B.EU000A2X2A25.WT",
+      "label": "€STR (taux au jour le jour)"
+    }
+  }
+}
