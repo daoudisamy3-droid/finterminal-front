@@ -279,9 +279,11 @@ export const NAV = [
         screens: [{ path: '/portfolio', panel: 'transactions' }],
         // `GET /screener` : l'autocomplétion du symbole dans le formulaire ;
         // `/summary` : les positions clôturées, sous le registre ;
-        // `/fx/eurusd` (F2-f) : le taux du jour, aide à la saisie.
+        // `/fx/eurusd` (F2-f) : le taux du jour, aide à la saisie ;
+        // `POST /import` (F2-g) : l'import Excel, au clic seulement.
         backRoutes: [
           get(`${P}/fx/eurusd`),
+          `POST ${P}/import`,
           get(`${P}/transactions`),
           `POST ${P}/transactions`,
           `PUT ${P}/transactions/{tx_id}`,

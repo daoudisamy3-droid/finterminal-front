@@ -1014,6 +1014,36 @@ export async function deleteTransaction(id) {
   return data;
 }
 
+// Import Excel (F2-g). Rend `{ status, body }` pour un 200, le 400
+// `import_aborted` (purge annulée, une VALEUR) et le 422 de FastAPI ; tout le
+// reste lève, et l'écran dit alors que l'issue est inconnue.
+//
+// L'en-tête `multipart/form-data` est OBLIGATOIRE : le client porte
+// `application/json` par défaut, et axios 1.x convertit alors le `FormData` en
+// JSON (`transformRequest`), fichier perdu. Avec lui, axios passe le
+// `FormData` tel quel et retire l'en-tête dans le navigateur, qui pose la
+// frontière. 120 s : chaque date d'une ligne en USD lit un taux côté back.
+export const IMPORT_TIMEOUT_MS = 120000;
+
+export async function importTransactions({ file, replace = false }) {
+  const form = new FormData();
+  form.append('file', file);
+  try {
+    const { status, data } = await apiClient.post('/api/v1/portfolio/import', form, {
+      params: { replace },
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: IMPORT_TIMEOUT_MS,
+    });
+    return { status, body: data };
+  } catch (error) {
+    const res = error?.response;
+    if (res && (res.status === 422 || (res.status === 400 && res.data?.error === 'import_aborted'))) {
+      return { status: res.status, body: res.data };
+    }
+    throw error;
+  }
+}
+
 /**
  * Recherche de symbole dans l'univers (back #63).
  *

@@ -1,0 +1,192 @@
+{
+  "_provenance": "route reelle import_excel du back (main au 2026-11-22), appelee par HTTP en multipart le 2026-11-22 ; base SQLite d'exemple en memoire, classeurs construits par openpyxl ; vrai FXService (reseau reel) ; voir gen_portfolio_import_2026_11_22.py",
+  "_today": "2026-11-22",
+  "success": {
+    "_http_status": 200,
+    "body": {
+      "imported": 3,
+      "skipped": 0,
+      "errors": [],
+      "unreadable_rows": 0,
+      "replaced": [],
+      "replaced_count": 0
+    }
+  },
+  "partial": {
+    "_http_status": 200,
+    "body": {
+      "imported": 2,
+      "skipped": 0,
+      "errors": [
+        "Ligne 2: sens inconnu 'Transfert'"
+      ],
+      "unreadable_rows": 1,
+      "replaced": [],
+      "replaced_count": 0
+    }
+  },
+  "unreadable": {
+    "_http_status": 200,
+    "body": {
+      "imported": 0,
+      "skipped": 0,
+      "errors": [
+        "Ligne 0: 'sens' ou 'ticker' illisible",
+        "Ligne 1: 'sens' ou 'ticker' illisible",
+        "Ligne 2: 'sens' ou 'ticker' illisible"
+      ],
+      "unreadable_rows": 3,
+      "replaced": [],
+      "replaced_count": 0
+    }
+  },
+  "empty_sheet": {
+    "_http_status": 200,
+    "body": {
+      "imported": 0,
+      "skipped": 0,
+      "errors": [],
+      "unreadable_rows": 0,
+      "replaced": [],
+      "replaced_count": 0
+    }
+  },
+  "no_sheet": {
+    "_http_status": 200,
+    "body": {
+      "imported": 0,
+      "skipped": 0,
+      "errors": [
+        "Feuille 'Transactions' introuvable : Worksheet named 'Transactions' not found"
+      ]
+    }
+  },
+  "already_filled": {
+    "_http_status": 200,
+    "body": {
+      "imported": 0,
+      "skipped": 2,
+      "errors": [],
+      "warning": "2 transactions déjà présentes. Relancer avec replace=true pour écraser."
+    }
+  },
+  "replaced": {
+    "_http_status": 200,
+    "body": {
+      "imported": 3,
+      "skipped": 0,
+      "errors": [],
+      "unreadable_rows": 0,
+      "replaced": [
+        {
+          "id": 1,
+          "date": "2025-01-06",
+          "transaction_type": "BUY",
+          "ticker": "RIO",
+          "company": "Société d'exemple RIO",
+          "isin": null,
+          "quantity": 3.0,
+          "unit_price": 40.0,
+          "currency": "EUR",
+          "fees": 1.0,
+          "net_cash_flow": -121.0,
+          "fx_rate_to_eur": 1.0,
+          "fx_rate_source": "auto",
+          "dividend_amount": null,
+          "notes": null,
+          "created_at": "2026-11-22T15:25:15.402925"
+        },
+        {
+          "id": 2,
+          "date": "2025-01-06",
+          "transaction_type": "BUY",
+          "ticker": "TMDX",
+          "company": "Société d'exemple TMDX",
+          "isin": null,
+          "quantity": 3.0,
+          "unit_price": 40.0,
+          "currency": "EUR",
+          "fees": 1.0,
+          "net_cash_flow": -121.0,
+          "fx_rate_to_eur": 1.0,
+          "fx_rate_source": "auto",
+          "dividend_amount": null,
+          "notes": null,
+          "created_at": "2026-11-22T15:25:15.402928"
+        }
+      ],
+      "replaced_count": 2
+    }
+  },
+  "aborted": {
+    "_http_status": 400,
+    "body": {
+      "error": "import_aborted",
+      "detail": "Import annulé : 2 transactions présentes, 0 importée (3 lignes illisibles). La table n'a pas été modifiée.",
+      "existing": 2,
+      "unreadable_rows": 3,
+      "errors": [
+        "Ligne 0: 'sens' ou 'ticker' illisible",
+        "Ligne 1: 'sens' ou 'ticker' illisible",
+        "Ligne 2: 'sens' ou 'ticker' illisible"
+      ]
+    }
+  },
+  "after_aborted": {
+    "_http_status": 200,
+    "body": [
+      {
+        "id": 1,
+        "date": "2025-01-06",
+        "transaction_type": "BUY",
+        "ticker": "RIO",
+        "company": "Société d'exemple RIO",
+        "isin": null,
+        "quantity": 3.0,
+        "unit_price": 40.0,
+        "currency": "EUR",
+        "fees": 1.0,
+        "net_cash_flow": -121.0,
+        "fx_rate_to_eur": 1.0,
+        "fx_rate_source": "auto",
+        "dividend_amount": null,
+        "notes": null,
+        "created_at": "2026-11-22T15:25:15.557644"
+      },
+      {
+        "id": 2,
+        "date": "2025-01-06",
+        "transaction_type": "BUY",
+        "ticker": "TMDX",
+        "company": "Société d'exemple TMDX",
+        "isin": null,
+        "quantity": 3.0,
+        "unit_price": 40.0,
+        "currency": "EUR",
+        "fees": 1.0,
+        "net_cash_flow": -121.0,
+        "fx_rate_to_eur": 1.0,
+        "fx_rate_source": "auto",
+        "dividend_amount": null,
+        "notes": null,
+        "created_at": "2026-11-22T15:25:15.557647"
+      }
+    ]
+  },
+  "no_file": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "file"
+          ],
+          "msg": "Field required",
+          "input": null
+        }
+      ]
+    }
+  }
+}

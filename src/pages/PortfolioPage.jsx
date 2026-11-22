@@ -23,6 +23,7 @@ import SizingSection from '../components/portfolio/SizingSection';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
+import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
 import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
@@ -558,6 +559,10 @@ function TransactionsPanel() {
           </button>
         )}
       </div>
+
+      {/* IMPORT EXCEL (F2-g) — aucune requête à l'ouverture : la route n'est
+          appelée qu'au clic, et le remplacement exige une seconde action. */}
+      <TransactionImport />
 
       {/* TAUX EUR/USD DU JOUR (F2-f) — aide à la saisie, à côté du formulaire.
           Pas en Synthèse : la route ne sert ni source ni date. */}
