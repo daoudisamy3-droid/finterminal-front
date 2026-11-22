@@ -522,6 +522,21 @@ export const NAV = [
         screens: [{ path: '/news', panel: 'fomc' }],
         backRoutes: [get(`${MA}/fomc/meetings`), get(`${MA}/fomc/meetings/{meeting_date}`)],
       },
+      // F2-i (tâche 10 du lot 2 du labo) : assemblés avec des routes qui
+      // existent déjà, un appel par titre, 4 au plus à la fois. Mes titres lit
+      // les positions et la liste de suivi ; Dépôts les positions seules.
+      {
+        key: 'mes-titres',
+        label: 'Mes titres',
+        screens: [{ path: '/news', panel: 'mes-titres' }],
+        backRoutes: [get(`${T}/news`), get(`${P}/summary`), get(`${P}/watchlist`)],
+      },
+      {
+        key: 'depots',
+        label: 'Dépôts',
+        screens: [{ path: '/news', panel: 'depots' }],
+        backRoutes: [get(`${T}/filing-alerts`), get(`${P}/summary`)],
+      },
     ],
   },
   {

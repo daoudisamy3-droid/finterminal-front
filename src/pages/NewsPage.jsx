@@ -2,6 +2,8 @@ import { ExternalLink, Newspaper } from 'lucide-react';
 
 import { LoadingSkeleton } from '../components/ui';
 import FomcSection from '../components/news/FomcSection';
+import MyTickersFilings from '../components/news/MyTickersFilings';
+import MyTickersNews from '../components/news/MyTickersNews';
 import {
   MARKET_NEWS_MALFORMED,
   MARKET_NEWS_NETWORK,
@@ -63,26 +65,37 @@ import {
  * « Réunions du FOMC » lisait aussi le fil Finnhub, dont le quota est de 60
  * appels par minute. Le fil n'est plus demandé que sous « Marché ».
  * `check:route-coverage` lit les clés ci-dessous.
+ *
+ * ## MES TITRES ET DÉPÔTS (F2-i)
+ *
+ * Deux sous-onglets de plus, qui ne lisent ni le fil Finnhub ni les réunions :
+ * le fil de chaque titre du lecteur, et les alertes de dépôt de ses positions
+ * (`MyTickersNews`, `MyTickersFilings`). Ils ont leur propre titre : le bandeau
+ * « fil général de Finnhub » serait faux au-dessus d'eux.
  */
 const PANELS = [
   { key: 'marche', Panel: MarketFeed },
   { key: 'fomc', Panel: FomcSection },
+  { key: 'mes-titres', Panel: MyTickersNews, title: 'Mes titres' },
+  { key: 'depots', Panel: MyTickersFilings, title: 'Dépôts de mes positions' },
 ];
 
 // `panel` : le bloc qu'ouvre l'adresse ; absent ou inconnu, le fil du marché.
 export default function NewsPage({ panel = 'marche' }) {
-  const { Panel } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
+  const { Panel, title } = PANELS.find((p) => p.key === panel) ?? PANELS[0];
 
   return (
     <div className="px-4 py-6 sm:p-6">
       <div className="max-w-4xl mx-auto">
         <header className="mb-4">
           <h1 className="text-[24px] font-semibold tracking-tight">
-            {MARKET_NEWS_TITLE}
+            {title ?? MARKET_NEWS_TITLE}
           </h1>
-          <p className="text-sm text-text-secondary mt-1">
-            {MARKET_NEWS_SOURCE_LINE}
-          </p>
+          {!title && (
+            <p className="text-sm text-text-secondary mt-1">
+              {MARKET_NEWS_SOURCE_LINE}
+            </p>
+          )}
         </header>
 
         <Panel />
