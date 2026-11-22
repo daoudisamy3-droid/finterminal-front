@@ -4,8 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FinTerminal</title>
+    <script>
+      // Thème posé avant le premier rendu, sinon le clair clignote en sombre.
+      // Toute lecture ratée (stockage interdit, JSON illisible, autre version)
+      // donne le sombre, le défaut.
+      (function () {
+        var theme = 'dark';
+        try {
+          var parsed = JSON.parse(localStorage.getItem('ft-ui'));
+          if (parsed && parsed.version === 1 && parsed.state && parsed.state.theme === 'light') theme = 'light';
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <style>
-      body { background-color: #000; }
+      body { background-color: var(--ft-bg, #0A0D12); }
     </style>
   </head>
   <body>

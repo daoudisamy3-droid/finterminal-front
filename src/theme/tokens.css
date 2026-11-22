@@ -2,8 +2,11 @@
    F1-a). Source unique des couleurs de Tailwind : tailwind.config.js lit ces
    variables, aucun composant ne change de classe. Les variantes *-rgb (canaux
    séparés par des espaces) servent aux jetons qui reçoivent un modificateur
-   d'opacité Tailwind (border-semantic-warning/40). */
-:root {
+   d'opacité Tailwind (border-semantic-warning/40).
+   Le sombre est le défaut ; le clair (F3-a, lot 3 du labo) n'existe que par le
+   bouton de la barre d'état, qui pose data-theme sur <html>. */
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
   --ft-bg: #0A0D12;
   --ft-bg-card: #10141B;
   --ft-bg-hover: #151A23;
@@ -23,6 +26,9 @@
   --ft-accent-bg: rgba(245,165,36,.10);
   --ft-select: #4DA3FF;
   --ft-select-bg: rgba(77,163,255,.12);
+  --ft-positive-bg: #003D2B;
+  --ft-negative-bg: #3D0F1A;
+  --ft-info-bg: #0F2A4D;
 
   /* Canaux RGB des jetons à opacité (identiques aux hex ci-dessus). */
   --ft-positive-rgb: 47 197 128;
@@ -30,4 +36,37 @@
   --ft-warning-rgb: 255 184 0;
   --ft-info-rgb: 77 163 255;
   --ft-premium-rgb: 139 92 246;
+}
+
+/* Thème clair (Radix Colors, maquettes v15 validées le 2026-11-01). */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ft-bg: #F9F9FB;
+  --ft-bg-card: #FFFFFF;
+  --ft-bg-hover: #F0F0F3;
+  --ft-border: #D9D9E0;
+  --ft-border-hover: #CDCED6;
+  --ft-text-primary: #1C2024;
+  --ft-text-secondary: #60646C;
+  --ft-text-tertiary: #80838D;
+  --ft-text-disabled: #B9BBC6;
+
+  --ft-positive: #218358;
+  --ft-negative: #CE2C31;
+  --ft-warning: #AB6400;
+  --ft-info: #0D74CE;
+  --ft-premium: #6550B9;
+  --ft-accent: #CC4E00;
+  --ft-accent-bg: rgba(247,107,21,.10);
+  --ft-select: #0D74CE;
+  --ft-select-bg: rgba(13,116,206,.10);
+  --ft-positive-bg: #E6F6EB;
+  --ft-negative-bg: #FEEBEC;
+  --ft-info-bg: #E6F4FE;
+
+  --ft-positive-rgb: 33 131 88;
+  --ft-negative-rgb: 206 44 49;
+  --ft-warning-rgb: 171 100 0;
+  --ft-info-rgb: 13 116 206;
+  --ft-premium-rgb: 101 80 185;
 }

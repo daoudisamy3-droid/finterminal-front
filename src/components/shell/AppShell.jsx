@@ -9,6 +9,7 @@ import SubTabs from './SubTabs';
 import ViewTabs from './ViewTabs';
 import ResizableRail from './ResizableRail';
 import { readRailPrefs, writeRailPrefs } from './railWidth';
+import { useUiStore } from '../../stores/uiStore';
 
 // La palette (cmdk + Radix Dialog) se charge à la première ouverture : le
 // fichier d'entrée ne porte ni l'une ni l'autre.
@@ -92,6 +93,11 @@ export default function AppShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteLoaded, setPaletteLoaded] = useState(false);
   const [rail, setRail] = useState(() => readRailPrefs(railStorage(), typeof window !== 'undefined' ? window.innerWidth : null));
+  const theme = useUiStore((s) => s.theme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     writeRailPrefs(railStorage(), rail);
