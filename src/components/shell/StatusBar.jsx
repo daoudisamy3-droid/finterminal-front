@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { healthFailureReason, healthLight, useHealth } from '../../hooks/useHealth';
 import { freshnessBadge, summarizeFreshness } from '../../utils/healthFreshness';
+import ThemeToggle from './ThemeToggle';
 
 // Heure de Paris, posée explicitement : l'heure locale du lecteur ne dirait
 // rien d'une place européenne s'il lit ailleurs.
@@ -64,7 +65,7 @@ function FreshnessLight() {
   );
 }
 
-/** Barre d'état : la marque, le voyant du back, l'âge des jeux, l'heure de Paris. */
+/** Barre d'état : la marque, le voyant du back, l'âge des jeux, l'heure de Paris, le thème. */
 export default function StatusBar() {
   return (
     <div className="flex h-6 items-center gap-4 border-b border-border px-3 font-mono text-xxs font-medium uppercase tracking-[0.08em] text-text-secondary">
@@ -73,6 +74,7 @@ export default function StatusBar() {
       <ServiceLight />
       <FreshnessLight />
       <ParisClock />
+      <ThemeToggle />
     </div>
   );
 }

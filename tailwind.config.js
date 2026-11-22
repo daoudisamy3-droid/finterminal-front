@@ -24,12 +24,14 @@ export default {
         // le motif rgb(var(--x-rgb) / <alpha-value>) les garde fonctionnels.
         semantic: {
           positive: 'rgb(var(--ft-positive-rgb) / <alpha-value>)',
-          'positive-bg': '#003D2B',
+          // Les fonds *-bg suivent le thème (F3-a) ; aucun n'a de modificateur
+          // d'opacité dans src/ (compté le 2026-11-22), d'où le var() nu.
+          'positive-bg': 'var(--ft-positive-bg)',
           negative: 'rgb(var(--ft-negative-rgb) / <alpha-value>)',
-          'negative-bg': '#3D0F1A',
+          'negative-bg': 'var(--ft-negative-bg)',
           warning: 'rgb(var(--ft-warning-rgb) / <alpha-value>)',
           info: 'rgb(var(--ft-info-rgb) / <alpha-value>)',
-          'info-bg': '#0F2A4D',
+          'info-bg': 'var(--ft-info-bg)',
           premium: 'rgb(var(--ft-premium-rgb) / <alpha-value>)',
         },
         accent: {

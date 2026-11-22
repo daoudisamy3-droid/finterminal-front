@@ -32,8 +32,39 @@ describe('jetons de la palette', () => {
     expect(value(`${name}-rgb`)).toBe(hexToChannels(value(name)));
   });
 
+  // F3-a (lot 3 du labo, tâche 1) : un bloc sombre (défaut) et un bloc clair.
+  describe('thèmes sombre et clair', () => {
+    const block = (sel) => {
+      const i = css.indexOf(sel);
+      expect(i).toBeGreaterThan(-1);
+      return css.slice(css.indexOf('{', i), css.indexOf('}', i));
+    };
+    const dark = block(':root, :root[data-theme="dark"]');
+    const light = block(':root[data-theme="light"]');
+    const val = (blk, name) => (blk.match(new RegExp(`${name}\\s*:\\s*([^;]+);`)) || [])[1]?.trim();
+    const ALL = [...VARS, '--ft-positive-bg', '--ft-negative-bg', '--ft-info-bg', ...RGB.map((n) => `${n}-rgb`)];
+    it.each(ALL)('%s est défini dans les deux blocs', (name) => {
+      expect(val(dark, name)).toBeTruthy();
+      expect(val(light, name)).toBeTruthy();
+    });
+    it.each(RGB)('%s-rgb du clair a les canaux de %s du clair', (name) => {
+      expect(val(light, `${name}-rgb`)).toBe(hexToChannels(val(light, name)));
+    });
+    it('le fond clair vaut #F9F9FB, le sombre ne change pas', () => {
+      expect(val(light, '--ft-bg')).toBe('#F9F9FB');
+      expect(val(dark, '--ft-bg')).toBe('#0A0D12');
+    });
+    it('color-scheme suit chaque bloc', () => {
+      expect(dark).toMatch(/color-scheme:\s*dark;/);
+      expect(light).toMatch(/color-scheme:\s*light;/);
+    });
+  });
+
   it('tailwind.config.js lit les variables, sans hex en dur sur le fond et le texte', async () => {
     const { colors } = (await import(resolve(root, 'tailwind.config.js'))).default.theme.extend;
+    expect(colors.semantic['positive-bg']).toBe('var(--ft-positive-bg)');
+    expect(colors.semantic['negative-bg']).toBe('var(--ft-negative-bg)');
+    expect(colors.semantic['info-bg']).toBe('var(--ft-info-bg)');
     expect(colors.bg.DEFAULT).toBe('var(--ft-bg)');
     expect(colors.text.primary).toBe('var(--ft-text-primary)');
     expect(colors.semantic.positive).toBe('rgb(var(--ft-positive-rgb) / <alpha-value>)');
