@@ -4,7 +4,7 @@
 // écrans factices.
 import { Suspense } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Outlet, useLocation, useRoutes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -18,6 +18,7 @@ vi.mock('../src/lib/api', async (importOriginal) => ({
 
 import * as api from '../src/lib/api';
 import SEARCH_RIO_TINTO from '../scripts/fixtures/search_rio_tinto_2026_09_18.json';
+import HEALTH_FRESHNESS from '../scripts/fixtures/health_freshness_2026_11_22.json';
 import AppShell, { shortcutFor } from '../src/components/shell/AppShell';
 import { commandTarget, promptFor } from '../src/components/shell/CommandLine';
 import { findCommand, matchEntries, navEntries, normalizeCommand } from '../src/components/shell/navCommands';
@@ -130,6 +131,39 @@ describe('la coquille montée', () => {
     await waitFor(() => expect(screen.getByTestId('svc-light')).toHaveTextContent('SVC OK'));
   });
 
+  // F2-j : corps de la vraie route `/health` (fixture `health_freshness_2026_11_22.json`).
+  it('fraîcheur : « JEUX 1 PÉRIMÉ » en accent, une ligne par jeu en infobulle, aucune requête de plus', async () => {
+    vi.mocked(api.fetchHealth).mockResolvedValue(HEALTH_FRESHNESS.stale_universe.body);
+    at('/macro/taux');
+    const jeux = screen.getByTestId('jeux-light');
+    await waitFor(() => expect(jeux).toHaveTextContent('JEUX 1 PÉRIMÉ'));
+    expect(jeux).toHaveClass('text-accent');
+    expect(jeux.getAttribute('title')).toMatch(/^Âge des jeux de données reconstruits par le back/);
+    expect(jeux.getAttribute('title')).toMatch(/Univers d'actions : 200 j \/ 100 j max — périmé/);
+    expect(api.fetchHealth).toHaveBeenCalledTimes(1);
+  });
+
+  it('fraîcheur : tous frais → « JEUX 11/11 », sans accent', async () => {
+    const body = HEALTH_FRESHNESS.fresh_universe.body;
+    const allFresh = Object.fromEntries(Object.entries(body.freshness).map(([k, e]) => [k, { ...e, age_days: 1, stale: false }]));
+    vi.mocked(api.fetchHealth).mockResolvedValue({ ...body, freshness: allFresh });
+    at('/macro/taux');
+    const jeux = screen.getByTestId('jeux-light');
+    await waitFor(() => expect(jeux).toHaveTextContent('JEUX 11/11'));
+    expect(jeux).not.toHaveClass('text-accent');
+  });
+
+  it('fraîcheur : bloc absent → « JEUX — », back injoignable → « JEUX — » avec la raison', async () => {
+    at('/macro/taux');
+    await waitFor(() => expect(screen.getByTestId('jeux-light')).toHaveTextContent('JEUX —'));
+    cleanup();
+    vi.mocked(api.fetchHealth).mockRejectedValue(Object.assign(new Error('Network Error'), { code: 'ERR_NETWORK' }));
+    at('/macro/taux');
+    const jeux = screen.getByTestId('jeux-light');
+    await waitFor(() => expect(jeux.getAttribute('title')).toMatch(/^Âge des jeux non lu : Back injoignable/));
+    expect(jeux).toHaveTextContent('JEUX —');
+  });
+
   it('une commande tapée en entier mène à sa place', async () => {
     at('/actions');
     const input = screen.getByRole('combobox', { name: 'Ligne de commande' });
@@ -146,7 +180,10 @@ describe('la palette Ctrl+K (F1-d2)', () => {
     at('/actions');
     const input = screen.getByRole('combobox', { name: 'Ligne de commande' });
     fireEvent.keyDown(input, { key: 'k', code: 'KeyK', ctrlKey: true });
-    const dialog = await screen.findByRole('dialog', { name: 'Palette de commandes' });
+    // Premier Ctrl+K du fichier : le module de la palette (cmdk, Radix) se charge
+    // à froid. Mesuré le 2026-11-22 (F2-j) : au-delà du délai d'une seconde par
+    // défaut en suite complète, sous la seconde lancé seul ; les suivants sont en cache.
+    const dialog = await screen.findByRole('dialog', { name: 'Palette de commandes' }, { timeout: 5000 });
     const search = within(dialog).getByPlaceholderText(/Aller à/);
     fireEvent.change(search, { target: { value: 'macro taux' } });
     const option = await within(dialog).findByRole('option', { name: /MACRO › Taux/ });
