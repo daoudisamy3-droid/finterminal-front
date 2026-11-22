@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { healthLight, useHealth } from '../../hooks/useHealth';
+import { healthFailureReason, healthLight, useHealth } from '../../hooks/useHealth';
+import { freshnessBadge, summarizeFreshness } from '../../utils/healthFreshness';
 
 // Heure de Paris, posée explicitement : l'heure locale du lecteur ne dirait
 // rien d'une place européenne s'il lit ailleurs.
@@ -43,13 +44,34 @@ function ServiceLight() {
   );
 }
 
-/** Barre d'état : la marque, le voyant du back, l'heure de Paris. */
+/**
+ * Mention `JEUX …` (F2-j) : l'âge des jeux reconstruits, lu sur le MÊME
+ * `/health` que le voyant (même clé de requête, aucune requête de plus). Un
+ * jeu périmé passe en couleur d'accent, jamais en rouge : c'est un retard de
+ * reconstruction, pas une panne.
+ */
+function FreshnessLight() {
+  const { data, error, isPending } = useHealth();
+  let view;
+  if (error) view = { text: 'JEUX —', alert: false, title: `Âge des jeux non lu : ${healthFailureReason(error)}` };
+  else if (data) view = freshnessBadge(summarizeFreshness(data), data.timestamp);
+  else if (isPending) view = { text: 'JEUX …', alert: false, title: 'Lecture de /api/v1/health en cours' };
+  else view = freshnessBadge(null);
+  return (
+    <span className={view.alert ? 'text-accent' : undefined} title={view.title} data-testid="jeux-light">
+      {view.text}
+    </span>
+  );
+}
+
+/** Barre d'état : la marque, le voyant du back, l'âge des jeux, l'heure de Paris. */
 export default function StatusBar() {
   return (
     <div className="flex h-6 items-center gap-4 border-b border-border px-3 font-mono text-xxs font-medium uppercase tracking-[0.08em] text-text-secondary">
       <span className="font-semibold tracking-[0.28em] text-text-primary">FINTERMINAL</span>
       <span className="flex-1" />
       <ServiceLight />
+      <FreshnessLight />
       <ParisClock />
     </div>
   );

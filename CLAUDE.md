@@ -1644,6 +1644,14 @@ Lot 2 du labo, tâche 9. Sélecteur « Bougie » 1J / 1H / 4H en tête de `Price
 - **Barre en cours (`partial_candles.last`) grisée**, bougie et volume, et dite avec la fin de son seau ; raison servie sinon. Volume 0 gardé et compté (AIXA.DE : 66 barres sur 594). `source: "none"` (toujours 200) = une phrase, jamais un graphique vide.
 - Fenêtres en **séances servies** (5, 20, 3 mois), jamais en jours devinés. Le conteneur du graphique reste monté dans tous les états (chargement et absence posés par-dessus) : changer de granularité ne perd pas le graphique. Le smoke ouvre `?bougie=1h` et `?bougie=4h`.
 
+### Barre d'état — âge des jeux reconstruits (F2-j)
+
+Lot 2 du labo, tâche 11. Mention `JEUX …` entre `SVC` et l'heure de Paris (`FreshnessLight` dans `StatusBar.jsx`), lue sur le bloc `freshness` du MÊME `/api/v1/health` que le voyant (même clé `['service','health']`, **aucune requête de plus** — le test Vitest compte un seul appel). Logique pure dans `utils/healthFreshness.js`, `npm run check:health-freshness` (50 vérifications), trois tests dans `tests/shell.test.jsx`. Fixture : `health_freshness_2026_11_22.json`, sortie de la **vraie route** (sans `?deep`) avec son bloc lu sur une base SQLite d'EXEMPLE (univers fictif à 200 puis 3 jours, dix tables vides), puis sans base — `gen_health_freshness_2026_11_22.py`. Règles :
+- **Onze jeux, libellés relus sur le `/health` du jour** (la liste du labo en avait huit) ; une clé inconnue sort « jeu sans libellé (<clé>) », jamais tue. Le check refuse une clé servie sans libellé et un libellé sans clé servie : un jeu ajouté au back exige de régénérer la fixture.
+- **`stale: null` est un âge INCONNU**, compté ni frais ni périmé (`no_rows`, `table_unreadable`, `database_unreachable` traduits, toute autre raison relayée telle quelle). D'où `JEUX frais/total` : `n/n` seulement si chaque jeu a un âge sous son seuil ; base injoignable → `JEUX 0/11`, jamais `11/11`. Un seuil absent se dit « seuil non servi ».
+- `JEUX n PÉRIMÉ(S)` dès qu'un jeu l'est, en **couleur d'accent, jamais en rouge** (un retard de reconstruction n'est pas une panne). Infobulle : « Âge des jeux de données reconstruits par le back (pas celui des cours) », une ligne par jeu, le compte des inconnus, « relevé le … (Paris) ». Back en échec → `JEUX —` avec la même raison que `SVC`.
+- Le premier Ctrl+K de `shell.test.jsx` attend la palette 5 s : son module se charge à froid et dépassait la seconde par défaut en suite complète (mesuré à ce lot, test inchangé sinon).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
