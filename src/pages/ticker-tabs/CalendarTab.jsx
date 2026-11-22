@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import NextEarningsCard from '../../components/calendar/NextEarningsCard';
+import KeyDatesCard from '../../components/calendar/KeyDatesCard';
 import NextDividendCard from '../../components/calendar/NextDividendCard';
 import EventsTimeline from '../../components/calendar/EventsTimeline';
 import DividendHistoryTable from '../../components/calendar/DividendHistoryTable';
@@ -23,6 +24,9 @@ export default function CalendarTab() {
         <NextEarningsCard symbol={upperSymbol} currency={reportingCurrency} />
         <NextDividendCard symbol={upperSymbol} currency={currency} />
       </div>
+
+      {/* Dates clés (F2-d) : autre source que les deux cartes ci-dessus. */}
+      <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="full" />
 
       <EventsTimeline symbol={upperSymbol} currency={currency} />
 

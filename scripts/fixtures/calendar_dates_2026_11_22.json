@@ -1,0 +1,162 @@
+{
+  "_provenance": "corps par la vraie route /api/v1/ticker/{symbol}/calendar-dates du back (main), vrai YFinanceService lu en direct le 2026-11-22 ; ZZZZNOPE garde le 404 nu de la route",
+  "AAPL": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": "v1",
+        "as_of": "2026-11-22",
+        "ex_dividend": {
+          "date": "2026-11-12",
+          "is_upcoming": false,
+          "days_until": -10
+        },
+        "dividend_payment": {
+          "date": "2026-11-16",
+          "is_upcoming": false,
+          "days_until": -6,
+          "unavailable_reason": null
+        },
+        "pair_consistent": true,
+        "earnings_dates": [
+          {
+            "date": "2027-01-28",
+            "is_upcoming": true,
+            "days_until": 67
+          }
+        ],
+        "next_earnings_date": "2027-01-28",
+        "earnings_estimates": {
+          "high": 3.18,
+          "low": 2.83,
+          "average": 2.91057
+        },
+        "revenue_estimates": {
+          "high": 158132000000,
+          "low": 154257600000,
+          "average": 156429989490
+        },
+        "earnings_date_independence": {
+          "provider": "yahoo",
+          "shares_provider_with": "earnings_surprises:yfinance",
+          "counts_as_third_source": false,
+          "measured_identical": 26,
+          "measured_different": 0,
+          "measured_on": "2026-10-04",
+          "note": "CETTE DATE N'EST PAS UN TROISIÈME AVIS. Elle vient de Yahoo, le même fournisseur que la jambe yfinance de /earnings-surprises, par un autre point d'entrée : mesuré sur 32 titres, 26 dates identiques sur 26 comparables et AUCUNE différente. La compter comme une source indépendante fabriquerait un accord là où une seule source a parlé. Le recoupement des dates de résultats reste celui de /portfolio/watchlist/calendar, qui confronte deux routes et ne tient pas celle-ci pour un témoin."
+        },
+        "unavailable_reason": null,
+        "note": "Dates servies telles que la source les écrit, avec leur caractère passé ou à venir CALCULÉ (`is_upcoming`, `days_until` signé) : deux tiers des dates mesurées sont dans le passé, jusqu'à 1989 sur un titre. `dividend_payment` est absent sur la MAJORITÉ des titres (13 sur 21 mesurés) et reste alors `null` — il n'est jamais dérivé du détachement, les décalages réels mesurés allant de +5 à +41 jours. `pair_consistent: false` signale un paiement antérieur au détachement, mesuré sur un titre : les deux champs ne décrivent pas toujours le même cycle. La date de résultats n'est PAS une troisième source — voir `earnings_date_independence`."
+      },
+      "symbol": "AAPL",
+      "family": "calendar_dates"
+    }
+  },
+  "RIO.L": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": "v1",
+        "as_of": "2026-11-22",
+        "ex_dividend": {
+          "date": "2026-08-13",
+          "is_upcoming": false,
+          "days_until": -101
+        },
+        "dividend_payment": {
+          "date": null,
+          "is_upcoming": null,
+          "days_until": null,
+          "unavailable_reason": "not_served_by_source"
+        },
+        "pair_consistent": null,
+        "earnings_dates": [],
+        "next_earnings_date": null,
+        "earnings_estimates": {
+          "high": null,
+          "low": null,
+          "average": null
+        },
+        "revenue_estimates": {
+          "high": null,
+          "low": null,
+          "average": null
+        },
+        "earnings_date_independence": {
+          "provider": "yahoo",
+          "shares_provider_with": "earnings_surprises:yfinance",
+          "counts_as_third_source": false,
+          "measured_identical": 26,
+          "measured_different": 0,
+          "measured_on": "2026-10-04",
+          "note": "CETTE DATE N'EST PAS UN TROISIÈME AVIS. Elle vient de Yahoo, le même fournisseur que la jambe yfinance de /earnings-surprises, par un autre point d'entrée : mesuré sur 32 titres, 26 dates identiques sur 26 comparables et AUCUNE différente. La compter comme une source indépendante fabriquerait un accord là où une seule source a parlé. Le recoupement des dates de résultats reste celui de /portfolio/watchlist/calendar, qui confronte deux routes et ne tient pas celle-ci pour un témoin."
+        },
+        "unavailable_reason": null,
+        "note": "Dates servies telles que la source les écrit, avec leur caractère passé ou à venir CALCULÉ (`is_upcoming`, `days_until` signé) : deux tiers des dates mesurées sont dans le passé, jusqu'à 1989 sur un titre. `dividend_payment` est absent sur la MAJORITÉ des titres (13 sur 21 mesurés) et reste alors `null` — il n'est jamais dérivé du détachement, les décalages réels mesurés allant de +5 à +41 jours. `pair_consistent: false` signale un paiement antérieur au détachement, mesuré sur un titre : les deux champs ne décrivent pas toujours le même cycle. La date de résultats n'est PAS une troisième source — voir `earnings_date_independence`."
+      },
+      "symbol": "RIO.L",
+      "family": "calendar_dates"
+    }
+  },
+  "EOG": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": "v1",
+        "as_of": "2026-11-22",
+        "ex_dividend": {
+          "date": "2027-01-15",
+          "is_upcoming": true,
+          "days_until": 54
+        },
+        "dividend_payment": {
+          "date": "2027-01-29",
+          "is_upcoming": true,
+          "days_until": 68,
+          "unavailable_reason": null
+        },
+        "pair_consistent": true,
+        "earnings_dates": [
+          {
+            "date": "2026-11-05",
+            "is_upcoming": false,
+            "days_until": -17
+          }
+        ],
+        "next_earnings_date": null,
+        "earnings_estimates": {
+          "high": 6.60793,
+          "low": 3.48797,
+          "average": 5.52015
+        },
+        "revenue_estimates": {
+          "high": 9459000000,
+          "low": 6874000000,
+          "average": 8347033649
+        },
+        "earnings_date_independence": {
+          "provider": "yahoo",
+          "shares_provider_with": "earnings_surprises:yfinance",
+          "counts_as_third_source": false,
+          "measured_identical": 26,
+          "measured_different": 0,
+          "measured_on": "2026-10-04",
+          "note": "CETTE DATE N'EST PAS UN TROISIÈME AVIS. Elle vient de Yahoo, le même fournisseur que la jambe yfinance de /earnings-surprises, par un autre point d'entrée : mesuré sur 32 titres, 26 dates identiques sur 26 comparables et AUCUNE différente. La compter comme une source indépendante fabriquerait un accord là où une seule source a parlé. Le recoupement des dates de résultats reste celui de /portfolio/watchlist/calendar, qui confronte deux routes et ne tient pas celle-ci pour un témoin."
+        },
+        "unavailable_reason": null,
+        "note": "Dates servies telles que la source les écrit, avec leur caractère passé ou à venir CALCULÉ (`is_upcoming`, `days_until` signé) : deux tiers des dates mesurées sont dans le passé, jusqu'à 1989 sur un titre. `dividend_payment` est absent sur la MAJORITÉ des titres (13 sur 21 mesurés) et reste alors `null` — il n'est jamais dérivé du détachement, les décalages réels mesurés allant de +5 à +41 jours. `pair_consistent: false` signale un paiement antérieur au détachement, mesuré sur un titre : les deux champs ne décrivent pas toujours le même cycle. La date de résultats n'est PAS une troisième source — voir `earnings_date_independence`."
+      },
+      "symbol": "EOG",
+      "family": "calendar_dates"
+    }
+  },
+  "ZZZZNOPE": {
+    "status": 404,
+    "body": {
+      "detail": "Ticker ZZZZNOPE introuvable"
+    }
+  }
+}

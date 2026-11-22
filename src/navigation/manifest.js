@@ -65,6 +65,7 @@ export const NAV = [
           get(`${T}/fundamentals`),
           get(`${T}/price-target`),
           get(`${T}/earnings-calendar`),
+          get(`${T}/calendar-dates`),
           get(`${T}/dividends-splits`),
           get(`${T}/news`),
           get(`${T}/peers`),
@@ -199,6 +200,7 @@ export const NAV = [
         screens: [tick('calendar'), tick('news')],
         backRoutes: [
           get(`${T}/earnings-calendar`),
+          get(`${T}/calendar-dates`),
           get(`${T}/dividends-splits`),
           get(`${T}/news`),
           get(`${T}/filing-alerts`),

@@ -54,6 +54,7 @@
     "check:goal-simulator": "node scripts/check-goal-simulator.mjs",
     "check:dca-projection": "node scripts/check-dca-projection.mjs",
     "check:dca": "node scripts/check-dca.mjs",
+    "check:calendar-dates": "node scripts/check-calendar-dates.mjs",
     "check:dividends-calendar": "node scripts/check-dividends-calendar.mjs",
     "check:macro-chokepoints": "node scripts/check-macro-chokepoints.mjs",
     "check:macro-revisions": "node scripts/check-macro-revisions.mjs",
