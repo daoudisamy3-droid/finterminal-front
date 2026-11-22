@@ -4,16 +4,16 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
 import { decimalsFor } from './forexUtils';
-import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-function pctCell(value) {
+function pctCell(C, value) {
   if (value === null || value === undefined || Number.isNaN(value)) {
-    return <span style={{ color: SEMANTIC_COLORS.textTertiary }}>—</span>;
+    return <span style={{ color: C.textTertiary }}>—</span>;
   }
   return (
-    <span className="font-mono font-tabular" style={{ color: pnlTextHex(value) }}>
+    <span className="font-mono font-tabular" style={{ color: pnlTextHex(C, value) }}>
       {formatPercent(value, { alreadyPercent: true })}
     </span>
   );
@@ -39,6 +39,7 @@ const COLUMNS = [
 const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' };
 
 export default function ForexTable({ data }) {
+  const C = useMarketColors();
   const [sortBy, setSortBy] = useState('percent_change');
   const [sortDir, setSortDir] = useState('desc');
 
@@ -80,14 +81,14 @@ export default function ForexTable({ data }) {
     <div
       className="overflow-x-auto"
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '10px',
       }}
     >
       <table className="w-full border-collapse" style={{ fontFamily: SANS }}>
         <thead>
-          <tr style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+          <tr style={{ borderBottom: `0.5px solid ${C.cardBorder}` }}>
             {COLUMNS.map((col) => {
               const align = ALIGN[col.align] || ALIGN.right;
               const isSorted = col.sortKey === sortBy;
@@ -98,7 +99,7 @@ export default function ForexTable({ data }) {
                   className={`text-[10px] uppercase tracking-[0.08em] font-medium py-2 px-3 ${align} ${
                     sortable ? 'cursor-pointer select-none hover:text-text-primary' : ''
                   }`}
-                  style={{ color: SEMANTIC_COLORS.textSecondary }}
+                  style={{ color: C.textSecondary }}
                   onClick={() => toggleSort(col.sortKey)}
                 >
                   <span className="inline-flex items-center gap-1">
@@ -120,22 +121,22 @@ export default function ForexTable({ data }) {
             <tr
               key={row.key}
               className="hover:bg-bg-hover transition-colors"
-              style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+              style={{ borderBottom: `0.5px solid ${C.cardBorder}` }}
             >
               <td
                 className="py-2 px-3 text-left text-[13px] font-medium"
-                style={{ color: SEMANTIC_COLORS.textPrimary }}
+                style={{ color: C.textPrimary }}
               >
                 {row.name}
               </td>
-              <td className="py-2 px-3 text-right font-mono font-tabular text-[12px]" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+              <td className="py-2 px-3 text-right font-mono font-tabular text-[12px]" style={{ color: C.textPrimary }}>
                 {row.price !== null && row.price !== undefined
                   ? formatNumber(row.price, decimalsFor(row.price))
                   : '—'}
               </td>
-              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.percent_change)}</td>
-              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_5d_pct)}</td>
-              <td className="py-2 px-3 text-right text-[12px]">{pctCell(row.perf_1mo_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.percent_change)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_5d_pct)}</td>
+              <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_1mo_pct)}</td>
               <td className="py-2 px-3 text-left">
                 <PositionBar positionPct={row.position_in_52w_pct} />
               </td>

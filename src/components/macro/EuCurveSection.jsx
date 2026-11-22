@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroEuCurve } from '../../hooks/useMacroEuCurve';
 import { euCurveView } from '../../utils/macroEuCurve';
 import CurveChart from './CurveChart';
@@ -23,6 +23,7 @@ import SectionShell, { Card, SectionFooter } from './SectionShell';
  * est lu à la date de la courbe, et sa propre dernière date est dite.
  */
 export default function EuCurveSection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useMacroEuCurve({ enabled: visible });
   const view = useMemo(() => (query.data ? euCurveView(query.data) : null), [query.data]);
   const shellView = view?.state === 'malformed' ? { state: 'empty' } : view;
@@ -41,19 +42,19 @@ export default function EuCurveSection({ id, title, visible }) {
       {view?.state === 'ready' && (
         <div className="space-y-2.5">
           <Card padding="12px 16px">
-            <div className="text-[12px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="text-[12px]" style={{ color: C.textSecondary }}>
               Séance du <span className="font-mono font-tabular">{view.asOfText}</span>
-              <span style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <span style={{ color: C.textTertiary }}>
                 {' '}
                 · date lue sur le {view.referenceTenorText}, commune aux deux variantes, puis chaque maturité à cette date
                 exacte
               </span>
             </div>
             {view.method.sentence && (
-              <div className="mt-2 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <div className="mt-2 text-[11px] leading-relaxed" style={{ color: C.textSecondary }}>
                 {view.method.sentence}
                 {view.method.model && (
-                  <span style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                  <span style={{ color: C.textTertiary }}>
                     {' '}
                     Modèle : {view.method.model}
                     {view.method.providerModel ? ` (${view.method.providerModel})` : ''}.
@@ -62,12 +63,12 @@ export default function EuCurveSection({ id, title, visible }) {
               </div>
             )}
             {view.method.notComparableTo && (
-              <div className="mt-1 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <div className="mt-1 text-[11px] leading-relaxed" style={{ color: C.textTertiary }}>
                 Pas directement comparable avec : {view.method.notComparableTo}.
               </div>
             )}
             {!view.unitIsPercent && (
-              <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+              <div className="mt-1 text-[11px]" style={{ color: C.amber }}>
                 Unité servie inattendue : les valeurs ne sont pas affichées en %.
               </div>
             )}
@@ -100,39 +101,40 @@ export default function EuCurveSection({ id, title, visible }) {
 }
 
 function VariantCard({ variant, showValues }) {
+  const C = useMarketColors();
   return (
     <Card padding="14px 16px">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <div
           className="text-[10px] uppercase tracking-[0.08em]"
-          style={{ color: SEMANTIC_COLORS.textSecondary }}
+          style={{ color: C.textSecondary }}
           title={variant.label ?? undefined}
         >
           {variant.short}
           {variant.instrument && (
-            <span className="font-mono normal-case" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <span className="font-mono normal-case" style={{ color: C.textTertiary }}>
               {' '}
               · {variant.instrument}
             </span>
           )}
         </div>
-        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="text-[11px]" style={{ color: C.textTertiary }}>
           10 ans{' '}
-          <span className="font-mono font-tabular text-[15px] font-semibold" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+          <span className="font-mono font-tabular text-[15px] font-semibold" style={{ color: C.textPrimary }}>
             {showValues ? variant.tenYearText : '—'}
           </span>
         </div>
       </div>
       {variant.label && (
-        <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="mt-1 text-[11px]" style={{ color: C.textTertiary }}>
           {variant.label}
         </div>
       )}
       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
         {variant.spreads.map((spread) => (
-          <span key={spread.key} className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <span key={spread.key} className="text-[11px]" style={{ color: C.textTertiary }}>
             {spread.label}{' '}
-            <span className="font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+            <span className="font-mono font-tabular" style={{ color: C.textPrimary }}>
               {showValues ? spread.text : '—'}
             </span>
           </span>
@@ -144,7 +146,7 @@ function VariantCard({ variant, showValues }) {
         </div>
       )}
       {variant.notes.map((note) => (
-        <div key={note} className="mt-2 text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+        <div key={note} className="mt-2 text-[11px]" style={{ color: C.amber }}>
           {note}
         </div>
       ))}
@@ -153,32 +155,33 @@ function VariantCard({ variant, showValues }) {
 }
 
 function BundCard({ bund, showValue }) {
+  const C = useMarketColors();
   return (
     <Card padding="12px 16px">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: C.textSecondary }}>
           {bund.label ?? 'Bund allemand 10 ans'}
         </div>
-        <div className="font-mono font-tabular text-[17px] font-semibold" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+        <div className="font-mono font-tabular text-[17px] font-semibold" style={{ color: C.textPrimary }}>
           {showValue ? bund.valueText : '—'}
         </div>
         {bund.value !== null && (
-          <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <div className="text-[11px]" style={{ color: C.textTertiary }}>
             au {bund.dateText}
             {bund.sourceText ? ` · ${bund.sourceText}` : ''}
           </div>
         )}
       </div>
-      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: C.textTertiary }}>
         Un émetteur (l’Allemagne), pas une maturité des deux courbes ci-dessus, qui agrègent plusieurs États.
       </div>
       {bund.value === null && (
-        <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <div className="mt-1 text-[11px]" style={{ color: C.textSecondary }}>
           {bund.unavailableLabel ?? `Aucune valeur servie (raison : ${bund.unavailableReason ?? '—'}).`}
         </div>
       )}
       {bund.fresherText && (
-        <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="mt-1 text-[11px]" style={{ color: C.textTertiary }}>
           {bund.fresherText}
         </div>
       )}

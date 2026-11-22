@@ -1,6 +1,6 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import { INDEX_LABELS, INDEX_REGIONS, REGION_LABELS } from '../labels';
-import { heatmapColors } from '../colors';
+import { heatmapColors, useMarketColors } from '../colors';
 
 function formatPriceFR(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
@@ -8,9 +8,10 @@ function formatPriceFR(value) {
 }
 
 function HeatmapTile({ indexKey, item }) {
+  const C = useMarketColors();
   const label = INDEX_LABELS[indexKey] || indexKey;
   const pct = item?.percent_change;
-  const { bg, fg } = heatmapColors(pct);
+  const { bg, fg } = heatmapColors(C, pct);
 
   const handleClick = () => {
     if (typeof window !== 'undefined' && typeof window.sendPrompt === 'function') {

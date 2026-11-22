@@ -77,12 +77,19 @@ const ALLOWED = {
       'histogramme MACD d’une fonction que plus aucun écran n’appelle (le panneau lit /technicals depuis R32-2, seul calculatePeriodPerformance est importé) : ces deux teintes ne s’affichent nulle part',
     colors: ['#00D395', '#FF3B5C'],
   },
+  'components/markets/palette.js': {
+    reason:
+      'F3-b2 : seules restent l’échelle de la carte de chaleur (HEATMAP, cases pleines lisibles sur les deux fonds, chacune avec son texte) et la paire divergente de F14 (DIVERGING, épinglée par check:markets-sector-performance) ; texte, cartes et ambre lisent useThemeColors()',
+    colors: [
+      '#16A34A', '#4ADE80', '#86EFAC', '#DC2626', '#F87171', '#FCA5A5',
+      '#E6E9EF', '#052E16', '#14532D', '#450A0A', '#7F1D1D',
+      '#383835', '#3987e5', '#e66767',
+    ],
+  },
 };
 
-const PENDING = {
-  'components/markets/colors.js':
-    'F3-b2 : la palette des marchés (texte, cartes, ambre, heatmap) sert en style HTML ET en attribut SVG dans une quarantaine de fichiers de Marchés et de Macro ; elle passe au thème avec sa ligne',
-};
+// Vide depuis F3-b2 : plus aucun fichier n'attend sa ligne de file.
+const PENDING = {};
 
 let failures = 0;
 let checks = 0;
@@ -118,7 +125,7 @@ check('un voile en var() passe', stripComments('`color-mix(in srgb, var(--ft-tex
 check('le bloc sombre de tokens.css est lu', DARK_VALUES.includes('#0A0D12') && DARK_VALUES.length >= 20, true);
 
 console.log('\n1. Liste blanche (couleur par couleur)');
-check('la liste blanche compte 5 fichiers', Object.keys(ALLOWED).length, 5);
+check('la liste blanche compte 6 fichiers', Object.keys(ALLOWED).length, 6);
 for (const [file, { reason, colors }] of Object.entries(ALLOWED)) {
   const path = join(SRC, ...file.split('/'));
   check(`${file} existe`, existsSync(path), true);
@@ -151,6 +158,22 @@ for (const file of walk(SRC)) {
   if (found.length > 0) offenders[rel] = found;
 }
 check(`aucun des ${scanned} autres fichiers ne porte une couleur en dur`, offenders, {});
+
+// F3-b2 : l'ancienne palette FIGÉE des marchés n'existe plus. Un fichier qui la
+// relirait (ou la recréerait sous ce nom) resterait sombre en thème clair sans
+// porter un seul hex : le balayage ci-dessus ne le verrait pas.
+console.log('\n4. La palette des marchés se lit au thème');
+const staticPalette = walk(SRC)
+  .filter((f) => /\bSEMANTIC_COLORS\b/.test(stripComments(readFileSync(f, 'utf8'))))
+  .map((f) => relative(SRC, f).split(sep).join('/'));
+check('aucun fichier ne lit SEMANTIC_COLORS', staticPalette, []);
+const marketCallers = walk(SRC).filter((f) => /\b(pnlTextHex|heatmapColors)\(/.test(stripComments(readFileSync(f, 'utf8'))));
+const badCalls = marketCallers.flatMap((f) =>
+  [...stripComments(readFileSync(f, 'utf8')).matchAll(/\b(pnlTextHex|heatmapColors)\(\s*([^,)\s]+)/g)]
+    .filter((m) => !/^(C|MC|palette)$/.test(m[2]) && !/function$/.test(m[0]))
+    .map((m) => `${relative(SRC, f).split(sep).join('/')} : ${m[0]}`)
+);
+check('pnlTextHex et heatmapColors reçoivent la palette du thème en premier', badCalls.filter((s) => !s.includes('markets/palette.js')), []);
 
 console.log(`\n${failures === 0 ? 'TOUT PASSE' : `${failures} ÉCHEC(S)`} — ${checks} vérifications\n`);
 process.exit(failures === 0 ? 0 : 1);

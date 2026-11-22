@@ -1,34 +1,35 @@
 import { formatPercent, formatNumber } from '../../../utils/format';
 import { INDEX_LABELS } from '../labels';
-import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { useMarketColors, pnlTextHex } from '../colors';
 import { tintOf } from '../../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function KpiCard({ label, value, footer, borderColor, accent = false }) {
+  const C = useMarketColors();
   return (
     <div
       className="rounded-card p-3.5 px-4 flex flex-col gap-1 transition-colors"
       style={{
-        backgroundColor: accent ? tintOf('positive', 8) : SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: accent ? tintOf('positive', 8) : C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderLeft: `3px solid ${borderColor}`,
       }}
     >
       <div
         className="text-[10px] uppercase tracking-[0.08em] font-medium"
-        style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+        style={{ color: C.textSecondary, fontFamily: SANS }}
       >
         {label}
       </div>
       <div
         className="text-[20px] font-semibold leading-tight"
-        style={{ fontFamily: SANS, color: SEMANTIC_COLORS.textPrimary }}
+        style={{ fontFamily: SANS, color: C.textPrimary }}
       >
         {value}
       </div>
       {footer && (
-        <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary, fontFamily: SANS }}>
+        <div className="text-[11px]" style={{ color: C.textTertiary, fontFamily: SANS }}>
           {footer}
         </div>
       )}
@@ -43,6 +44,7 @@ function pctText(value) {
 }
 
 export default function IndicesKpiBanner({ data }) {
+  const C = useMarketColors();
   const entries = Object.entries(data || {}).filter(
     ([key, v]) => key !== 'VIX' && v && typeof v.percent_change === 'number'
   );
@@ -52,18 +54,18 @@ export default function IndicesKpiBanner({ data }) {
   const upRatio = total > 0 ? upCount / total : 0;
 
   let sentimentLabel = 'Mitigé';
-  let sentimentColor = SEMANTIC_COLORS.textSecondary;
+  let sentimentColor = C.textSecondary;
   if (upRatio > 0.6) {
     sentimentLabel = 'Risk-On';
-    sentimentColor = SEMANTIC_COLORS.greenMid;
+    sentimentColor = C.greenMid;
   } else if (upRatio < 0.4) {
     sentimentLabel = 'Risk-Off';
-    sentimentColor = SEMANTIC_COLORS.redMid;
+    sentimentColor = C.redMid;
   }
 
   const avgPerf =
     total > 0 ? entries.reduce((s, [, v]) => s + v.percent_change, 0) / total : null;
-  const avgColor = pnlTextHex(avgPerf);
+  const avgColor = pnlTextHex(C, avgPerf);
 
   const bestEntry = entries.reduce(
     (best, [key, v]) =>
@@ -86,11 +88,11 @@ export default function IndicesKpiBanner({ data }) {
         label="VIX (volatilité)"
         value={vix?.price !== undefined ? formatNumber(vix.price, 2) : '—'}
         footer={
-          <span style={{ color: pnlTextHex(vix?.percent_change) }}>
+          <span style={{ color: pnlTextHex(C, vix?.percent_change) }}>
             {pctText(vix?.percent_change)}
           </span>
         }
-        borderColor={SEMANTIC_COLORS.amber}
+        borderColor={C.amber}
       />
       <KpiCard
         label="Perf moyenne jour"
@@ -109,12 +111,12 @@ export default function IndicesKpiBanner({ data }) {
         }
         footer={
           bestEntry ? (
-            <span style={{ color: SEMANTIC_COLORS.greenMid }}>
+            <span style={{ color: C.greenMid }}>
               {pctText(bestEntry[1].percent_change)}
             </span>
           ) : null
         }
-        borderColor={SEMANTIC_COLORS.greenMid}
+        borderColor={C.greenMid}
       />
     </div>
   );

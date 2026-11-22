@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroExtendedGroup } from '../../hooks/useMacroExtended';
 import { groupView } from '../../utils/macroExtended';
 import { SECTION_INDICATORS } from './extendedLabels';
@@ -19,6 +19,7 @@ import SectionShell, { BackNote, SectionFooter } from './SectionShell';
  * l'écran, AUCUNE requête n'est émise.
  */
 export default function ExtendedGroupSection({ id, group, title, hint, visible, columns }) {
+  const C = useMarketColors();
   const query = useMacroExtendedGroup(group, { enabled: visible });
   const keys = SECTION_INDICATORS[id];
   const view = useMemo(() => (query.data ? groupView(query.data, group, keys) : null), [query.data, group, keys]);
@@ -37,7 +38,7 @@ export default function ExtendedGroupSection({ id, group, title, hint, visible, 
           {/* `partial` est ANNONCÉ, jamais substitué au contenu : une série en
               panne chez FRED ne doit pas cacher les onze autres. */}
           {view.status === 'partial' && (
-            <div className="mb-2.5 text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+            <div className="mb-2.5 text-[11px]" style={{ color: C.amber }}>
               {view.statusLabel}
               {view.missingCount > 0 && ` ${view.missingCount} indicateur${view.missingCount > 1 ? 's' : ''} sans valeur.`}
             </div>

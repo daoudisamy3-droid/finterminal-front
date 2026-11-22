@@ -1,4 +1,4 @@
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import Sparkline from './Sparkline';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -27,6 +27,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * série plutôt que de se substituer à son nom.
  */
 export default function IndicatorTile({ indicator, dense = false }) {
+  const C = useMarketColors();
   if (!indicator) return null;
   const { label, fullLabel, valueText, dateText, changes, historyLegend, history, seriesId, note } = indicator;
   const missing = indicator.value === null;
@@ -35,8 +36,8 @@ export default function IndicatorTile({ indicator, dense = false }) {
     <div
       className="flex flex-col"
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '10px',
         padding: dense ? '10px 12px' : '12px 14px',
         fontFamily: SANS,
@@ -44,7 +45,7 @@ export default function IndicatorTile({ indicator, dense = false }) {
     >
       <div
         className="text-[10px] uppercase tracking-[0.06em] font-medium"
-        style={{ color: SEMANTIC_COLORS.textSecondary }}
+        style={{ color: C.textSecondary }}
         title={fullLabel ?? undefined}
       >
         {label}
@@ -52,12 +53,12 @@ export default function IndicatorTile({ indicator, dense = false }) {
 
       <div
         className="mt-1.5 font-mono font-tabular text-[19px] font-semibold leading-none"
-        style={{ color: missing ? SEMANTIC_COLORS.textTertiary : SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+        style={{ color: missing ? C.textTertiary : C.textPrimary, letterSpacing: '-0.02em' }}
       >
         {valueText}
       </div>
 
-      <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
         {dateText}
         {indicator.frequencyText ? ` · publication ${indicator.frequencyText}` : ''}
       </div>
@@ -65,7 +66,7 @@ export default function IndicatorTile({ indicator, dense = false }) {
       {history.length >= 2 && (
         <div className="mt-2">
           <Sparkline points={history} ariaLabel={`Historique 12 mois — ${label}`} />
-          <div className="mt-0.5 text-[9px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+          <div className="mt-0.5 text-[9px]" style={{ color: C.textMuted }}>
             {historyLegend}
           </div>
         </div>
@@ -73,14 +74,14 @@ export default function IndicatorTile({ indicator, dense = false }) {
 
       <div
         className="mt-2 pt-2 flex flex-wrap gap-x-3 gap-y-0.5"
-        style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+        style={{ borderTop: `0.5px solid ${C.cardBorder}` }}
       >
         {changes.map((change) => (
-          <span key={change.key} className="text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
-            <span style={{ color: SEMANTIC_COLORS.textMuted }}>{change.label} </span>
+          <span key={change.key} className="text-[10px]" style={{ color: C.textTertiary }}>
+            <span style={{ color: C.textMuted }}>{change.label} </span>
             <span
               className="font-mono font-tabular"
-              style={{ color: change.text ? SEMANTIC_COLORS.textSecondary : SEMANTIC_COLORS.textMuted }}
+              style={{ color: change.text ? C.textSecondary : C.textMuted }}
             >
               {change.text ?? '—'}
             </span>
@@ -89,7 +90,7 @@ export default function IndicatorTile({ indicator, dense = false }) {
       </div>
 
       {(seriesId || note) && (
-        <div className="mt-1.5 text-[9px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+        <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
           {seriesId && <span className="font-mono">FRED {seriesId}</span>}
           {note && <span title={note}> · historique limité</span>}
         </div>

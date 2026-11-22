@@ -25,7 +25,7 @@ import SeriesExplorer from '../components/macro/series/SeriesExplorer';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
 import { useMacroEu } from '../hooks/useMacroEu';
 import { useMacroUs } from '../hooks/useMacroUs';
-import { SEMANTIC_COLORS } from '../components/markets/colors';
+import { useMarketColors } from '../components/markets/colors';
 import { MACRO_SECTIONS } from '../components/macro/extendedLabels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -323,6 +323,7 @@ const SECTIONS = {
  * `panel` : le sous-onglet qu'ouvre l'adresse ; absent ou inconnu, Situation.
  */
 export default function MacroPage({ panel = 'situation' }) {
+  const C = useMarketColors();
   const current = PANELS.find((p) => p.key === panel) ?? PANELS[0];
   // L'ordre de rendu reste celui de MACRO_SECTIONS, l'ordre de la page entière.
   const sections = MACRO_SECTIONS.filter((s) => current.sections.includes(s.id));
@@ -333,11 +334,11 @@ export default function MacroPage({ panel = 'situation' }) {
         <header style={{ marginBottom: '16px' }}>
           <h1
             className="text-[24px] font-semibold"
-            style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.015em' }}
+            style={{ color: C.textPrimary, letterSpacing: '-0.015em' }}
           >
             Macro Économique
           </h1>
-          <p className="text-[12px] mt-1" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+          <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
             Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
           </p>
         </header>

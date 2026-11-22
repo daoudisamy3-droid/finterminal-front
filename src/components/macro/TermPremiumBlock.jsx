@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { DataUnavailable } from '../ui';
 import { termPremiumView } from '../../utils/macroTermPremium';
 import { Card, SectionFooter, SectionSkeleton } from './SectionShell';
@@ -23,6 +23,7 @@ import { TERM_PREMIUM_HISTORY_TITLE, TERM_PREMIUM_TITLE } from './termPremiumLab
  * Aucune couleur de sens, aucun seuil, aucun écart recalculé au 10 ans.
  */
 export default function TermPremiumBlock({ query }) {
+  const C = useMarketColors();
   const view = useMemo(() => (query.data ? termPremiumView(query.data) : null), [query.data]);
 
   if (query.isLoading) return <SectionSkeleton height={160} />;
@@ -41,15 +42,15 @@ export default function TermPremiumBlock({ query }) {
   return (
     <Card>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <div className="text-[13px] font-semibold" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+        <div className="text-[13px] font-semibold" style={{ color: C.textPrimary }}>
           {TERM_PREMIUM_TITLE}
         </div>
         {badge && (
           <span
             className="text-[10px] uppercase tracking-[0.06em] font-medium"
             style={{
-              color: SEMANTIC_COLORS.amber,
-              border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+              color: C.amber,
+              border: `0.5px solid ${C.cardBorder}`,
               borderRadius: '6px',
               padding: '1px 6px',
             }}
@@ -59,7 +60,7 @@ export default function TermPremiumBlock({ query }) {
         )}
       </div>
       {indicator.fullLabel && (
-        <div className="mt-0.5 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="mt-0.5 text-[11px]" style={{ color: C.textTertiary }}>
           {indicator.fullLabel}
         </div>
       )}
@@ -68,9 +69,9 @@ export default function TermPremiumBlock({ query }) {
       <div
         className="mt-2.5 text-[11px] leading-relaxed"
         style={{
-          color: SEMANTIC_COLORS.textSecondary,
-          backgroundColor: SEMANTIC_COLORS.amberSoft,
-          border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+          color: C.textSecondary,
+          backgroundColor: C.amberSoft,
+          border: `0.5px solid ${C.cardBorder}`,
           borderRadius: '8px',
           padding: '8px 10px',
         }}
@@ -82,20 +83,20 @@ export default function TermPremiumBlock({ query }) {
         <div>
           <div
             className="font-mono font-tabular text-[22px] font-semibold leading-none"
-            style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+            style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
           >
             {indicator.valueText}
           </div>
-          <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
             Observation du {indicator.dateText}
             {indicator.frequencyText ? ` · publication ${indicator.frequencyText}` : ''}
           </div>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-0.5">
           {indicator.changes.map((change) => (
-            <span key={change.key} className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
-              <span style={{ color: SEMANTIC_COLORS.textMuted }}>sur {change.label} </span>
-              <span className="font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <span key={change.key} className="text-[11px]" style={{ color: C.textTertiary }}>
+              <span style={{ color: C.textMuted }}>sur {change.label} </span>
+              <span className="font-mono font-tabular" style={{ color: C.textSecondary }}>
                 {change.text ?? '—'}
               </span>
             </span>
@@ -105,12 +106,12 @@ export default function TermPremiumBlock({ query }) {
 
       {indicator.history.length >= 2 && (
         <div className="mt-3">
-          <div className="text-[10px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+          <div className="text-[10px]" style={{ color: C.textMuted }}>
             {TERM_PREMIUM_HISTORY_TITLE}
           </div>
           <Sparkline points={indicator.history} height={64} ariaLabel={`${TERM_PREMIUM_HISTORY_TITLE} — ${TERM_PREMIUM_TITLE}`} />
           {indicator.historyLegend && (
-            <div className="mt-0.5 text-[9px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+            <div className="mt-0.5 text-[9px]" style={{ color: C.textMuted }}>
               {indicator.historyLegend}
             </div>
           )}

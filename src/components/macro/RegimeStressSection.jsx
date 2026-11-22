@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroRegimeStress } from '../../hooks/useMacroRegime';
 import { formatProbability, stressView } from '../../utils/macroRegime';
 import { formatDateShort } from '../../utils/date';
@@ -29,6 +29,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * modèle, lus contre le seuil servi.
  */
 export default function RegimeStressSection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useMacroRegimeStress({ enabled: visible });
   const view = useMemo(() => (query.data ? stressView(query.data) : null), [query.data]);
   const shellView = view?.state === 'malformed' ? { state: 'empty' } : view;
@@ -49,14 +50,14 @@ export default function RegimeStressSection({ id, title, visible }) {
           <Card padding="14px 16px">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: C.textSecondary }}>
                   Probabilité du régime agité
                 </div>
                 {view.probability === null ? (
-                  <div className="mt-2 text-[12px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                  <div className="mt-2 text-[12px] leading-relaxed" style={{ color: C.textSecondary }}>
                     {view.noProbabilityLabel ?? `Aucune probabilité servie (raison : ${view.noProbabilityReason ?? '—'}).`}
                     {view.fitError && (
-                      <div className="mt-1 font-mono text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                      <div className="mt-1 font-mono text-[10px]" style={{ color: C.textTertiary }}>
                         {view.fitError}
                       </div>
                     )}
@@ -65,37 +66,37 @@ export default function RegimeStressSection({ id, title, visible }) {
                   <>
                     <div
                       className="mt-2 font-mono font-tabular text-[28px] font-semibold leading-none"
-                      style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+                      style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
                     >
                       {view.probabilityText}
                     </div>
                     {view.regimeLabel && (
-                      <div className="mt-2 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                      <div className="mt-2 text-[11px]" style={{ color: C.textSecondary }}>
                         {view.regimeLabel} · seuil {view.thresholdText}
                       </div>
                     )}
                   </>
                 )}
               </div>
-              <div className="text-[11px] space-y-1.5" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <div className="text-[11px] space-y-1.5" style={{ color: C.textSecondary }}>
                 <div>
-                  <span style={{ color: SEMANTIC_COLORS.textTertiary }}>Calcul du : </span>
+                  <span style={{ color: C.textTertiary }}>Calcul du : </span>
                   <span className="font-mono font-tabular">{view.computedText}</span>
                 </div>
                 <div>
-                  <span style={{ color: SEMANTIC_COLORS.textTertiary }}>Dernière semaine observée : </span>
+                  <span style={{ color: C.textTertiary }}>Dernière semaine observée : </span>
                   <span className="font-mono font-tabular">{view.lastObservationText}</span>
                 </div>
                 {view.historyText && (
                   <div>
-                    <span style={{ color: SEMANTIC_COLORS.textTertiary }}>Historique : </span>
+                    <span style={{ color: C.textTertiary }}>Historique : </span>
                     {view.historyText}
                   </div>
                 )}
               </div>
             </div>
             {view.basisLabel && (
-              <div className="mt-3 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <div className="mt-3 text-[11px] leading-relaxed" style={{ color: C.textTertiary }}>
                 {view.basisLabel}
               </div>
             )}
@@ -118,29 +119,30 @@ export default function RegimeStressSection({ id, title, visible }) {
 
 /** La série filtrée servie (52 semaines par défaut), une seule teinte. */
 function StressChart({ view }) {
+  const C = useMarketColors();
   const rows = view.points;
   if (rows.length < 2) return null;
   return (
     <Card padding="14px 16px">
-      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}>
+      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: C.textSecondary, fontFamily: SANS }}>
         Probabilité semaine par semaine — {view.pointsServed}
         {view.pointsTotal !== null ? ` semaines servies sur ${view.pointsTotal}` : ' semaines'}
       </div>
       <div className="mt-2" style={{ height: '200px' }}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={rows} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-            <CartesianGrid stroke={SEMANTIC_COLORS.cardBorder} strokeDasharray="2 4" vertical={false} />
+            <CartesianGrid stroke={C.cardBorder} strokeDasharray="2 4" vertical={false} />
             <XAxis
               dataKey="date"
-              tick={{ fontSize: 10, fill: SEMANTIC_COLORS.textTertiary }}
-              stroke={SEMANTIC_COLORS.cardBorder}
+              tick={{ fontSize: 10, fill: C.textTertiary }}
+              stroke={C.cardBorder}
               tickFormatter={(d) => formatDateShort(d)}
               minTickGap={40}
             />
             <YAxis
               domain={view.pointsInBounds ? [0, 1] : ['auto', 'auto']}
-              tick={{ fontSize: 10, fill: SEMANTIC_COLORS.textTertiary }}
-              stroke={SEMANTIC_COLORS.cardBorder}
+              tick={{ fontSize: 10, fill: C.textTertiary }}
+              stroke={C.cardBorder}
               width={52}
               // Graduations en entiers : « 100,00 % » passait à la ligne à 48 px.
               tickFormatter={(v) => formatPercent(v, { withSign: false, decimals: 0 })}
@@ -148,27 +150,27 @@ function StressChart({ view }) {
             {view.threshold !== null && (
               <ReferenceLine
                 y={view.threshold}
-                stroke={SEMANTIC_COLORS.textTertiary}
+                stroke={C.textTertiary}
                 strokeDasharray="4 4"
-                label={{ value: `seuil ${view.thresholdText}`, fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, position: 'insideTopRight' }}
+                label={{ value: `seuil ${view.thresholdText}`, fill: C.textTertiary, fontSize: 10, position: 'insideTopRight' }}
               />
             )}
             <Tooltip
               contentStyle={{
-                backgroundColor: SEMANTIC_COLORS.cardBg,
-                border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+                backgroundColor: C.cardBg,
+                border: `0.5px solid ${C.cardBorder}`,
                 borderRadius: '8px',
                 fontSize: '11px',
                 fontFamily: SANS,
               }}
-              labelStyle={{ color: SEMANTIC_COLORS.textPrimary }}
+              labelStyle={{ color: C.textPrimary }}
               labelFormatter={(d) => formatDateShort(d)}
               formatter={(v) => [formatProbability(v), 'Probabilité du régime agité']}
             />
             <Line
               type="linear"
               dataKey="probability"
-              stroke={SEMANTIC_COLORS.textSecondary}
+              stroke={C.textSecondary}
               strokeWidth={1.5}
               dot={false}
               isAnimationActive={false}

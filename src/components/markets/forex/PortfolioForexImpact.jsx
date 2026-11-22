@@ -1,10 +1,11 @@
 import { formatCurrency, formatNumber } from '../../../utils/format';
 import { usePortfolioSummary } from '../../../hooks/usePortfolioSummary';
-import { SEMANTIC_COLORS, pnlTextHex } from '../colors';
+import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function PortfolioForexImpact() {
+  const C = useMarketColors();
   const { data, isLoading, isError } = usePortfolioSummary();
 
   if (isLoading || isError || !data) return null;
@@ -21,14 +22,14 @@ export default function PortfolioForexImpact() {
     <section>
       <h2
         className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2.5"
-        style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+        style={{ color: C.textSecondary, fontFamily: SANS }}
       >
         Impact sur votre portefeuille
       </h2>
       <div
         style={{
-          backgroundColor: SEMANTIC_COLORS.cardBg,
-          border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+          backgroundColor: C.cardBg,
+          border: `0.5px solid ${C.cardBorder}`,
           borderRadius: '10px',
           padding: '18px 20px',
           fontFamily: SANS,
@@ -36,7 +37,7 @@ export default function PortfolioForexImpact() {
       >
         <div
           className="text-[10px] uppercase tracking-[0.08em] font-medium mb-4"
-          style={{ color: SEMANTIC_COLORS.textSecondary }}
+          style={{ color: C.textSecondary }}
         >
           Exposition EUR/USD sur vos positions USD
         </div>
@@ -49,8 +50,8 @@ export default function PortfolioForexImpact() {
               style={{
                 padding: '3px 8px',
                 borderRadius: '4px',
-                backgroundColor: SEMANTIC_COLORS.amberSoft,
-                color: SEMANTIC_COLORS.amber,
+                backgroundColor: C.amberSoft,
+                color: C.amber,
                 fontFamily: SANS,
               }}
             >
@@ -63,16 +64,16 @@ export default function PortfolioForexImpact() {
           <div>
             <div
               className="text-[10px] uppercase tracking-[0.08em] font-medium mb-1"
-              style={{ color: SEMANTIC_COLORS.textTertiary }}
+              style={{ color: C.textTertiary }}
             >
               Valeur totale USD
             </div>
             <div
               className="text-[20px] font-semibold"
-              style={{ color: SEMANTIC_COLORS.textPrimary, fontFamily: SANS }}
+              style={{ color: C.textPrimary, fontFamily: SANS }}
             >
               {formatNumber(totalUsd, 2)}{' '}
-              <span className="text-[12px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <span className="text-[12px]" style={{ color: C.textTertiary }}>
                 USD
               </span>
             </div>
@@ -80,13 +81,13 @@ export default function PortfolioForexImpact() {
           <div>
             <div
               className="text-[10px] uppercase tracking-[0.08em] font-medium mb-1"
-              style={{ color: SEMANTIC_COLORS.textTertiary }}
+              style={{ color: C.textTertiary }}
             >
               Effet devise cumulé
             </div>
             <div
               className="text-[20px] font-semibold"
-              style={{ color: pnlTextHex(fxEffectCumulative), fontFamily: SANS }}
+              style={{ color: pnlTextHex(C, fxEffectCumulative), fontFamily: SANS }}
             >
               {fxEffectCumulative > 0 ? '+' : ''}
               {formatCurrency(fxEffectCumulative, 'EUR')}
@@ -95,13 +96,13 @@ export default function PortfolioForexImpact() {
           <div>
             <div
               className="text-[10px] uppercase tracking-[0.08em] font-medium mb-1"
-              style={{ color: SEMANTIC_COLORS.textTertiary }}
+              style={{ color: C.textTertiary }}
             >
               Simulation EUR/USD +5 %
             </div>
             <div
               className="text-[20px] font-semibold"
-              style={{ color: pnlTextHex(simulationPlus5), fontFamily: SANS }}
+              style={{ color: pnlTextHex(C, simulationPlus5), fontFamily: SANS }}
             >
               {simulationPlus5 > 0 ? '+' : ''}
               {formatCurrency(simulationPlus5, 'EUR')}

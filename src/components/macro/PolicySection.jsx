@@ -1,5 +1,5 @@
 import PolicyCard from './PolicyCard';
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { ecbCorridorText, policyRateView } from '../../utils/macroExtended';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -30,6 +30,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * revenir au libellé faux d'avant.
  */
 export default function PolicySection({ euData, usData }) {
+  const C = useMarketColors();
   const dfr = policyRateView(euData?.ecb_main_rate, { fallbackLabel: 'Taux directeur BCE' });
   const fedFunds = policyRateView(usData?.fed_funds_rate, { fallbackLabel: 'Taux des fonds fédéraux' });
   const corridor = ecbCorridorText(euData?.ecb_main_rate, euData?.ecb_mrr);
@@ -39,7 +40,7 @@ export default function PolicySection({ euData, usData }) {
       <h2
         id="politique-title"
         className="text-[16px] font-medium mb-3"
-        style={{ color: SEMANTIC_COLORS.textPrimary, fontFamily: SANS }}
+        style={{ color: C.textPrimary, fontFamily: SANS }}
       >
         Politique monétaire
       </h2>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroChokepoints } from '../../hooks/useMacroChokepoints';
 import { formatDateShort } from '../../utils/date';
 import { chokepointsView, formatChange, formatCount, formatTonnes } from '../../utils/macroChokepoints';
@@ -24,6 +24,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * reste visible sous lui.
  */
 export default function ChokepointsSection({ id, title, visible }) {
+  const MC = useMarketColors();
   const query = useMacroChokepoints({ enabled: visible });
   const view = useMemo(() => (query.data ? chokepointsView(query.data) : null), [query.data]);
   const shellView = view?.state === 'malformed' ? { state: 'empty' } : view;
@@ -44,7 +45,7 @@ export default function ChokepointsSection({ id, title, visible }) {
           <HeaderCard view={view} />
           <TableCard view={view} />
           <Card padding="12px 16px">
-            <div className="text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="text-[11px] leading-relaxed" style={{ color: MC.textSecondary }}>
               {view.citation}
               {view.termsUrl && (
                 <>
@@ -53,7 +54,7 @@ export default function ChokepointsSection({ id, title, visible }) {
                     href={view.termsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: SEMANTIC_COLORS.textSecondary, textDecoration: 'underline' }}
+                    style={{ color: MC.textSecondary, textDecoration: 'underline' }}
                   >
                     conditions d’utilisation du FMI
                   </a>
@@ -75,34 +76,36 @@ export default function ChokepointsSection({ id, title, visible }) {
 }
 
 function WeeklyTooltip({ active, payload }) {
+  const MC = useMarketColors();
   if (!active || !payload?.length) return null;
   const point = payload[0].payload;
   return (
     <div
       className="bg-bg"
       style={{
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${MC.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
         fontFamily: SANS,
         fontSize: '11px',
-        color: SEMANTIC_COLORS.textSecondary,
+        color: MC.textSecondary,
       }}
     >
-      <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 600 }}>7 jours au {formatDateShort(point.date)}</div>
+      <div style={{ color: MC.textPrimary, fontWeight: 600 }}>7 jours au {formatDateShort(point.date)}</div>
       <div className="font-mono font-tabular">{formatCount(point.passages)} passages</div>
     </div>
   );
 }
 
 function HeaderCard({ view }) {
+  const MC = useMarketColors();
   const [selectedId, setSelectedId] = useState(null);
   const selected = view.chokepoints.find((c) => c.id === selectedId) ?? view.chokepoints[0];
   return (
     <Card padding="14px 16px">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="text-[11px] leading-relaxed space-y-2" style={{ color: SEMANTIC_COLORS.textSecondary }}>
-          <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 500 }}>
+        <div className="text-[11px] leading-relaxed space-y-2" style={{ color: MC.textSecondary }}>
+          <div style={{ color: MC.textPrimary, fontWeight: 500 }}>
             Dernière date publiée : {view.asOfText}
             {view.ageText ? ` (${view.ageText})` : ''}
           </div>
@@ -116,33 +119,33 @@ function HeaderCard({ view }) {
           {view.tonnageNote && (
             <div
               style={{
-                backgroundColor: SEMANTIC_COLORS.amberSoft,
-                border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+                backgroundColor: MC.amberSoft,
+                border: `0.5px solid ${MC.cardBorder}`,
                 borderRadius: '8px',
                 padding: '8px 10px',
               }}
             >
-              <span style={{ color: SEMANTIC_COLORS.amber, fontWeight: 600 }}>Tonnage · </span>
+              <span style={{ color: MC.amber, fontWeight: 600 }}>Tonnage · </span>
               {view.tonnageNote}
             </div>
           )}
           {!view.countMatches && (
-            <div style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <div style={{ color: MC.textTertiary }}>
               Le compte servi ({view.count ?? '—'}) diffère du nombre de détroits reçus ({view.chokepoints.length}).
             </div>
           )}
         </div>
 
         <div className="lg:col-span-2 min-w-0">
-          <label className="text-[11px] flex flex-wrap items-center gap-2" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <label className="text-[11px] flex flex-wrap items-center gap-2" style={{ color: MC.textTertiary }}>
             Passages par semaine de 7 jours :
             <select
               value={selected.id}
               onChange={(e) => setSelectedId(e.target.value)}
               className="bg-bg text-[11px]"
               style={{
-                color: SEMANTIC_COLORS.textPrimary,
-                border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+                color: MC.textPrimary,
+                border: `0.5px solid ${MC.cardBorder}`,
                 borderRadius: '6px',
                 padding: '2px 6px',
               }}
@@ -159,18 +162,18 @@ function HeaderCard({ view }) {
               <div className="mt-2" style={{ height: '200px' }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={selected.weekly} margin={{ top: 6, right: 10, bottom: 0, left: 4 }}>
-                    <CartesianGrid stroke={SEMANTIC_COLORS.cardBorder} strokeDasharray="2 4" vertical={false} />
+                    <CartesianGrid stroke={MC.cardBorder} strokeDasharray="2 4" vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
-                      axisLine={{ stroke: SEMANTIC_COLORS.cardBorder }}
+                      tick={{ fill: MC.textTertiary, fontSize: 10, fontFamily: SANS }}
+                      axisLine={{ stroke: MC.cardBorder }}
                       tickLine={false}
                       tickFormatter={(d) => formatDateShort(d).slice(3)}
                       minTickGap={40}
                     />
                     <YAxis
                       domain={['auto', 'auto']}
-                      tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+                      tick={{ fill: MC.textTertiary, fontSize: 10, fontFamily: SANS }}
                       axisLine={false}
                       tickLine={false}
                       width={48}
@@ -180,7 +183,7 @@ function HeaderCard({ view }) {
                     <Line
                       type="monotone"
                       dataKey="passages"
-                      stroke={SEMANTIC_COLORS.textSecondary}
+                      stroke={MC.textSecondary}
                       strokeWidth={1.4}
                       dot={false}
                       isAnimationActive={false}
@@ -188,7 +191,7 @@ function HeaderCard({ view }) {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <div className="mt-1 text-[10px]" style={{ color: MC.textTertiary }}>
                 {selected.name} · {selected.weekly.length} semaines servies
                 {selected.weeklyMissing
                   ? ` · ${selected.weeklyMissing} semaine${selected.weeklyMissing > 1 ? 's' : ''} sans somme (un jour manque), courbe coupée`
@@ -196,7 +199,7 @@ function HeaderCard({ view }) {
               </div>
             </>
           ) : (
-            <div className="mt-2 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <div className="mt-2 text-[11px]" style={{ color: MC.textTertiary }}>
               Historique hebdomadaire non servi pour ce détroit.
             </div>
           )}
@@ -207,15 +210,16 @@ function HeaderCard({ view }) {
 }
 
 function ChangeCell({ cmp }) {
+  const MC = useMarketColors();
   return (
     <td
       className="py-1 pr-3 text-right font-mono font-tabular"
-      style={{ color: SEMANTIC_COLORS.textSecondary }}
+      style={{ color: MC.textSecondary }}
       title={cmp.changeReasonLabel ?? undefined}
     >
       {formatChange(cmp.change)}
       {cmp.changeReasonLabel && (
-        <div className="text-[10px] font-sans" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <div className="text-[10px] font-sans" style={{ color: MC.textTertiary }}>
           {cmp.changeReasonLabel}
         </div>
       )}
@@ -224,18 +228,19 @@ function ChangeCell({ cmp }) {
 }
 
 function TableCard({ view }) {
+  const MC = useMarketColors();
   return (
     <Card padding="12px 16px">
-      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: MC.textSecondary }}>
         Passages par détroit, sur {view.sumDays ?? '—'} jours
       </div>
-      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: MC.textTertiary }}>
         Ordre servi par PortWatch, sans classement. « — » : un jour manque dans la somme, jamais un zéro ; un 0 est un zéro publié.
       </div>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-[11px]">
           <thead>
-            <tr style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <tr style={{ color: MC.textTertiary }}>
               <th className="text-left font-normal py-1 pr-3">Détroit ou canal</th>
               <th className="text-right font-normal py-1 pr-3">Passages</th>
               <th className="text-right font-normal py-1 pr-3">Il y a un an</th>
@@ -248,36 +253,36 @@ function TableCard({ view }) {
           </thead>
           <tbody>
             {view.chokepoints.map((c) => (
-              <tr key={c.id} style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
-                <td className="py-1 pr-3" style={{ color: SEMANTIC_COLORS.textPrimary }} title={c.id}>
+              <tr key={c.id} style={{ borderTop: `0.5px solid ${MC.cardBorder}` }}>
+                <td className="py-1 pr-3" style={{ color: MC.textPrimary }} title={c.id}>
                   {c.name}
                   {c.lastDateDiffers && (
-                    <div className="text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                    <div className="text-[10px]" style={{ color: MC.textTertiary }}>
                       arrêté au {c.lastDateText}
                     </div>
                   )}
                 </td>
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textPrimary }}>
                   {formatCount(c.total.last)}
                 </td>
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textSecondary }}>
                   {formatCount(c.total.ago)}
                 </td>
                 <ChangeCell cmp={c.total} />
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textSecondary }}>
                   {formatCount(c.cargo.last)}
                 </td>
-                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: MC.textSecondary }}>
                   {formatCount(c.tanker.last)}
                 </td>
                 <td
                   className="py-1 pr-3 text-right font-mono font-tabular"
-                  style={{ color: SEMANTIC_COLORS.textSecondary }}
+                  style={{ color: MC.textSecondary }}
                   title={`Il y a un an : ${formatTonnes(c.tonnage.ago)} · variation ${formatChange(c.tonnage.change)}`}
                 >
                   {formatTonnes(c.tonnage.last)}
                 </td>
-                <td className="py-1 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                <td className="py-1 text-right font-mono font-tabular" style={{ color: MC.textTertiary }}>
                   {c.zeroDays ?? '—'}
                 </td>
               </tr>

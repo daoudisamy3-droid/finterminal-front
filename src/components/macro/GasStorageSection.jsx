@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useEnergyGasStorage } from '../../hooks/useEnergy';
 import { gasStorageView } from '../../utils/energy';
 import SectionShell, { Card, SectionFooter } from './SectionShell';
@@ -42,6 +42,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * régions. `check:energy` greppe `FORBIDDEN_ENERGY_WORDS` dans ce fichier.
  */
 export default function GasStorageSection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useEnergyGasStorage({ enabled: visible });
   const view = useMemo(() => (query.data ? gasStorageView(query.data) : null), [query.data]);
 
@@ -70,10 +71,10 @@ export default function GasStorageSection({ id, title, visible }) {
           {/* Les DEUX COMPOSANTES du Centre-Sud, en retrait pour que la
               hiérarchie se voie à l'œil et pas seulement dans la note. */}
           {view.groups.southCentralComponents.length > 0 && (
-            <div className="pl-3" style={{ borderLeft: `2px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+            <div className="pl-3" style={{ borderLeft: `2px solid ${C.cardBorder}` }}>
               <div
                 className="mb-1.5 text-[10px] uppercase tracking-[0.08em]"
-                style={{ color: SEMANTIC_COLORS.textMuted, fontFamily: SANS }}
+                style={{ color: C.textMuted, fontFamily: SANS }}
               >
                 Composantes du Centre-Sud — déjà comprises dans la ligne ci-dessus
               </div>
@@ -119,25 +120,26 @@ export default function GasStorageSection({ id, title, visible }) {
  * le pourcentage seul effacerait l'ordre de grandeur.
  */
 function RegionCard({ region, window: fiveYearWindow, dense = false, emphasis = false }) {
+  const C = useMarketColors();
   if (!region) return null;
   return (
     <Card padding={dense ? '12px' : '14px'}>
       <div className="flex items-baseline justify-between gap-2">
         <div
           className={`uppercase tracking-[0.06em] font-medium ${emphasis ? 'text-[12px]' : 'text-[11px]'}`}
-          style={{ color: emphasis ? SEMANTIC_COLORS.textPrimary : SEMANTIC_COLORS.textSecondary }}
+          style={{ color: emphasis ? C.textPrimary : C.textSecondary }}
           title={region.fullLabel ?? undefined}
         >
           {region.label ?? region.key}
         </div>
-        <span className="font-mono text-[9px] shrink-0" style={{ color: SEMANTIC_COLORS.textMuted }}>
+        <span className="font-mono text-[9px] shrink-0" style={{ color: C.textMuted }}>
           {region.unitSuffix}
           {region.eiaLabel ? ` · ${region.eiaLabel}` : ''}
         </span>
       </div>
 
       {region.status !== 'ok' ? (
-        <div className="mt-3 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <div className="mt-3 text-[11px]" style={{ color: C.textSecondary }}>
           {region.unavailableReasonLabel ?? 'Région non servie par le rapport de cette semaine.'}
         </div>
       ) : (
@@ -146,12 +148,12 @@ function RegionCard({ region, window: fiveYearWindow, dense = false, emphasis = 
             className={`mt-2 font-mono font-tabular font-semibold leading-none ${
               emphasis ? 'text-[28px]' : 'text-[22px]'
             }`}
-            style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+            style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
           >
             {region.stocksText}
           </div>
 
-          <div className="mt-2.5 pt-2.5" style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+          <div className="mt-2.5 pt-2.5" style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
             <Row label="Variation sur une semaine" value={region.netChange1wText} />
             {/* L'écart à la moyenne 5 ans, DANS LES DEUX LECTURES. */}
             <Row
@@ -195,6 +197,7 @@ function RegionCard({ region, window: fiveYearWindow, dense = false, emphasis = 
  * référence à zéro est la moyenne 5 ans elle-même.
  */
 function DeviationChart({ view }) {
+  const C = useMarketColors();
   const rows = useMemo(() => {
     const regions = [...view.groups.topLevel];
     if (view.groups.total) regions.push(view.groups.total);
@@ -213,11 +216,11 @@ function DeviationChart({ view }) {
     <Card padding="14px 16px">
       <div
         className="text-[10px] uppercase tracking-[0.08em]"
-        style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+        style={{ color: C.textSecondary, fontFamily: SANS }}
       >
         Écart à la moyenne 5 ans {view.fiveYearWindow ? `(${view.fiveYearWindow})` : ''} — en pourcentage
       </div>
-      <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+      <div className="mt-1 text-[10px]" style={{ color: C.textMuted }}>
         Cinq régions et le total des 48 États. Les composantes du Centre-Sud sont exclues du graphique : elles sont
         déjà dans la barre « Centre-Sud ».
       </div>
@@ -225,30 +228,30 @@ function DeviationChart({ view }) {
       <div className="mt-2" style={{ height: '200px' }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 8, right: 8, bottom: 8, left: 0 }}>
-            <CartesianGrid stroke={SEMANTIC_COLORS.cardBorder} strokeDasharray="2 4" vertical={false} />
+            <CartesianGrid stroke={C.cardBorder} strokeDasharray="2 4" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fontSize: 10, fill: SEMANTIC_COLORS.textTertiary }}
-              stroke={SEMANTIC_COLORS.cardBorder}
+              tick={{ fontSize: 10, fill: C.textTertiary }}
+              stroke={C.cardBorder}
               interval={0}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: SEMANTIC_COLORS.textTertiary }}
-              stroke={SEMANTIC_COLORS.cardBorder}
+              tick={{ fontSize: 10, fill: C.textTertiary }}
+              stroke={C.cardBorder}
               width={44}
               tickFormatter={(value) => `${value} %`}
             />
             {/* Le zéro EST la moyenne 5 ans : la ligne de référence le dit. */}
-            <ReferenceLine y={0} stroke={SEMANTIC_COLORS.textTertiary} strokeWidth={1} />
+            <ReferenceLine y={0} stroke={C.textTertiary} strokeWidth={1} />
             <Tooltip
               contentStyle={{
-                backgroundColor: SEMANTIC_COLORS.cardBg,
-                border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+                backgroundColor: C.cardBg,
+                border: `0.5px solid ${C.cardBorder}`,
                 borderRadius: '8px',
                 fontSize: '11px',
                 fontFamily: SANS,
               }}
-              labelStyle={{ color: SEMANTIC_COLORS.textPrimary }}
+              labelStyle={{ color: C.textPrimary }}
               formatter={(value, _name, entry) => [
                 `${value} % (${entry?.payload?.level ?? '—'})`,
                 'Écart à la moyenne 5 ans',
@@ -258,7 +261,7 @@ function DeviationChart({ view }) {
               {rows.map((row) => (
                 // Une seule teinte : le signe se lit à la position, pas à la
                 // couleur. Aucun vert, aucun rouge.
-                <Cell key={row.name} fill={SEMANTIC_COLORS.amber} />
+                <Cell key={row.name} fill={C.amber} />
               ))}
             </Bar>
           </BarChart>

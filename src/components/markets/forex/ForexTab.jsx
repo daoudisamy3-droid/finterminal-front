@@ -5,15 +5,16 @@ import ForexConverter from './ForexConverter';
 import ForexTable from './ForexTable';
 import PortfolioForexImpact from './PortfolioForexImpact';
 import { useMarketsForex } from '../../../hooks/useMarketsForex';
-import { SEMANTIC_COLORS } from '../colors';
+import { useMarketColors } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function SectionLabel({ children }) {
+  const C = useMarketColors();
   return (
     <h2
       className="text-[10px] uppercase tracking-[0.08em] font-medium mb-2.5"
-      style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+      style={{ color: C.textSecondary, fontFamily: SANS }}
     >
       {children}
     </h2>

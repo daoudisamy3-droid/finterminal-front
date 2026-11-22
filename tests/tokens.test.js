@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { SEMANTIC_COLORS } from '../src/components/markets/colors.js';
+import { marketPalette, pnlTextHex, heatmapColors } from '../src/components/markets/palette.js';
+import { VARS as THEME_VARS, DARK_FALLBACK } from '../src/theme/useThemeColors.js';
 
 const root = resolve(__dirname, '..');
 const VARS = [
@@ -79,14 +80,47 @@ describe('jetons de la palette', () => {
     expect(idx).not.toMatch(/#0A0E14|#E5E9F0/i);
   });
 
-  // Les marchés dessinent en styles en ligne : leurs hex doivent suivre la palette.
-  it('markets/colors.js est aligné sur la palette', () => {
-    expect(SEMANTIC_COLORS.textPrimary).toBe(value('--ft-text-primary'));
-    expect(SEMANTIC_COLORS.textSecondary).toBe(value('--ft-text-secondary'));
-    expect(SEMANTIC_COLORS.textTertiary).toBe(value('--ft-text-tertiary'));
-    expect(SEMANTIC_COLORS.textMuted).toBe(value('--ft-text-disabled'));
-    expect(SEMANTIC_COLORS.greenMid).toBe(value('--ft-positive'));
-    expect(SEMANTIC_COLORS.redMid).toBe(value('--ft-negative'));
-    expect(SEMANTIC_COLORS.amber).toBe(value('--ft-accent'));
+  // F3-b2 : la palette des marchés est DÉRIVÉE du thème, dans les deux blocs.
+  describe('markets/colors.js suit le thème', () => {
+    const blockOf = (sel) => {
+      const i = css.indexOf(sel);
+      return css.slice(css.indexOf('{', i), css.indexOf('}', i));
+    };
+    const themeOf = (sel) => {
+      const blk = blockOf(sel);
+      const v = (name) => (blk.match(new RegExp(`${name}\\s*:\\s*([^;]+);`)) || [])[1]?.trim();
+      return Object.fromEntries(Object.entries(THEME_VARS).map(([k, name]) => [k, v(name)]));
+    };
+    it.each([
+      ['sombre', ':root, :root[data-theme="dark"]'],
+      ['clair', ':root[data-theme="light"]'],
+    ])('en %s, texte, gain, perte et ambre sont les jetons du bloc', (_, sel) => {
+      const t = themeOf(sel);
+      const C = marketPalette(t);
+      expect(C.textPrimary).toBe(t.textPrimary);
+      expect(C.textSecondary).toBe(t.textSecondary);
+      expect(C.textTertiary).toBe(t.textTertiary);
+      expect(C.textMuted).toBe(t.textDisabled);
+      expect(C.greenMid).toBe(t.positive);
+      expect(C.redMid).toBe(t.negative);
+      expect(C.amber).toBe(t.accent);
+      // Voiles : la couleur du texte du thème plus une opacité, lisible en attribut SVG.
+      expect(C.cardBorder).toBe(`${t.textPrimary}14`);
+      expect(C.cardBg).toBe(`${t.textPrimary}08`);
+      expect(C.amberSoft).toBe(`${t.accent}26`);
+    });
+    it('le repli sombre redonne les valeurs de l’ancienne palette figée', () => {
+      const C = marketPalette(DARK_FALLBACK);
+      expect([C.textPrimary, C.greenMid, C.redMid, C.amber]).toEqual(['#E6E9EF', '#2FC580', '#F0544F', '#F5A524']);
+    });
+    it('pnlTextHex et heatmapColors lisent la palette reçue', () => {
+      const light = marketPalette(themeOf(':root[data-theme="light"]'));
+      expect(pnlTextHex(light, 0.5)).toBe('#218358');
+      expect(pnlTextHex(light, -0.5)).toBe('#CE2C31');
+      expect(pnlTextHex(light, null)).toBe('#60646C');
+      expect(heatmapColors(light, null)).toEqual({ bg: '#1C20240A', fg: '#80838D' });
+      // Les cases pleines sont des teintes de donnée : identiques dans les deux thèmes.
+      expect(heatmapColors(light, 3)).toEqual(heatmapColors(marketPalette(DARK_FALLBACK), 3));
+    });
   });
 });

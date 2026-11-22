@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { DataUnavailable } from '../ui';
 import { useMacroExtendedGroup, useMacroNetLiquidity } from '../../hooks/useMacroExtended';
 import { formatNumber } from '../../utils/format';
@@ -15,26 +15,27 @@ import { useThemeColors } from '../../theme/useThemeColors';
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 function LongSeriesTooltip({ active, payload }) {
+  const C = useMarketColors();
   if (!active || !payload?.length) return null;
   const point = payload[0].payload;
   return (
     <div
       style={{
         backgroundColor: 'var(--ft-bg-card)',
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
         fontFamily: SANS,
         fontSize: '11px',
-        color: SEMANTIC_COLORS.textSecondary,
+        color: C.textSecondary,
       }}
     >
-      <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 600 }}>{formatDateShort(point.date)}</div>
+      <div style={{ color: C.textPrimary, fontWeight: 600 }}>{formatDateShort(point.date)}</div>
       <div>Liquidité nette : {formatNumber(point.trillions, 3)} Bn $</div>
       {/* Chaque point porte ses trois composantes, TOUTES EN MILLIONS — l'ON
           RRP y est déjà converti par le back depuis les milliards de
           `RRPONTSYD`. La soustraction se vérifie sans rien reconvertir. */}
-      <div style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div style={{ color: C.textTertiary }}>
         Bilan {formatNumber(point.balanceSheet / 1000, 0)} Md$ − TGA {formatNumber(point.tga / 1000, 0)} Md$ − ON RRP{' '}
         {formatNumber(point.rrp / 1000, 2)} Md$
       </div>
@@ -69,6 +70,7 @@ function LongSeriesTooltip({ active, payload }) {
  * requête part à ce moment-là.
  */
 export default function LiquiditySection({ id, title, visible }) {
+  const C = useMarketColors();
   // Ligne et grille lues dans le thème (F3-b).
   const theme = useThemeColors();
   const query = useMacroExtendedGroup('liquidity', { enabled: visible });
@@ -95,24 +97,24 @@ export default function LiquiditySection({ id, title, visible }) {
                 <div>
                   <div
                     className="text-[10px] uppercase tracking-[0.08em] font-medium"
-                    style={{ color: SEMANTIC_COLORS.textSecondary }}
+                    style={{ color: C.textSecondary }}
                   >
                     {headline.label}
                   </div>
                   <div
                     className="mt-1 font-mono font-tabular text-[30px] font-semibold leading-none"
-                    style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+                    style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
                   >
                     {headline.valueText}
                   </div>
-                  <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                  <div className="mt-1 text-[11px]" style={{ color: C.textTertiary }}>
                     {headline.unitText} · mercredi du {headline.dateText}
                   </div>
                   <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                     {headline.changes.map((change) => (
-                      <span key={change.key} className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                      <span key={change.key} className="text-[11px]" style={{ color: C.textTertiary }}>
                         {change.label}{' '}
-                        <span className="font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                        <span className="font-mono font-tabular" style={{ color: C.textSecondary }}>
                           {change.text ?? '—'}
                         </span>
                       </span>
@@ -121,18 +123,18 @@ export default function LiquiditySection({ id, title, visible }) {
                 </div>
 
                 <div className="min-w-[200px]">
-                  <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                  <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: C.textSecondary }}>
                     Composantes
                   </div>
                   {headline.components.map((component) => (
                     <div key={component.key} className="flex items-baseline justify-between gap-4 py-0.5">
-                      <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
-                        <span style={{ color: SEMANTIC_COLORS.textMuted }}>{component.sign} </span>
+                      <span className="text-[11px]" style={{ color: C.textSecondary }}>
+                        <span style={{ color: C.textMuted }}>{component.sign} </span>
                         {component.label}
                       </span>
                       <span
                         className="font-mono font-tabular text-[11px]"
-                        style={{ color: SEMANTIC_COLORS.textPrimary }}
+                        style={{ color: C.textPrimary }}
                         title={component.seriesId ? `FRED ${component.seriesId}` : undefined}
                       >
                         {component.text}
@@ -145,13 +147,13 @@ export default function LiquiditySection({ id, title, visible }) {
               {headline.method && (
                 <div
                   className="mt-3 pt-3 text-[10px] leading-relaxed"
-                  style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, color: SEMANTIC_COLORS.textTertiary }}
+                  style={{ borderTop: `0.5px solid ${C.cardBorder}`, color: C.textTertiary }}
                 >
                   {headline.method}
                 </div>
               )}
               {headline.skippedText && (
-                <div className="mt-1.5 text-[10px]" style={{ color: SEMANTIC_COLORS.amber }}>
+                <div className="mt-1.5 text-[10px]" style={{ color: C.amber }}>
                   {headline.skippedText}
                 </div>
               )}
@@ -161,7 +163,7 @@ export default function LiquiditySection({ id, title, visible }) {
                   type="button"
                   onClick={() => setLongOpen((open) => !open)}
                   className="text-[11px] underline underline-offset-2"
-                  style={{ color: SEMANTIC_COLORS.textSecondary }}
+                  style={{ color: C.textSecondary }}
                   aria-expanded={longOpen}
                 >
                   {longOpen ? 'Masquer la série longue' : 'Voir la série longue (deux ans, un point par mercredi)'}
@@ -182,15 +184,15 @@ export default function LiquiditySection({ id, title, visible }) {
                             <CartesianGrid stroke={theme.border} strokeDasharray="2 4" vertical={false} />
                             <XAxis
                               dataKey="date"
-                              tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
-                              axisLine={{ stroke: SEMANTIC_COLORS.cardBorder }}
+                              tick={{ fill: C.textTertiary, fontSize: 10, fontFamily: SANS }}
+                              axisLine={{ stroke: C.cardBorder }}
                               tickLine={false}
                               minTickGap={48}
                               tickFormatter={(value) => formatDateShort(value).slice(3)}
                             />
                             <YAxis
                               domain={['auto', 'auto']}
-                              tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+                              tick={{ fill: C.textTertiary, fontSize: 10, fontFamily: SANS }}
                               axisLine={false}
                               tickLine={false}
                               width={56}
@@ -209,7 +211,7 @@ export default function LiquiditySection({ id, title, visible }) {
                           </LineChart>
                         </ResponsiveContainer>
                       </div>
-                      <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                      <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
                         Axe en milliers de milliards de dollars · {longSeries.count} mercredis du {longSeries.firstText}{' '}
                         au {longSeries.lastText}
                         {longSeries.skippedText ? ` · ${longSeries.skippedText}` : ''}
@@ -222,7 +224,7 @@ export default function LiquiditySection({ id, title, visible }) {
           )}
 
           {view.status === 'partial' && (
-            <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.amber }}>
+            <div className="text-[11px]" style={{ color: C.amber }}>
               {view.statusLabel}
             </div>
           )}

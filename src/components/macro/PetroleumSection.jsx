@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useEnergyPetroleum } from '../../hooks/useEnergy';
 import { petroleumView } from '../../utils/energy';
 import SectionShell, { Card, SectionFooter } from './SectionShell';
@@ -46,6 +46,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * `check:energy`, comme `check:macro-extended` le fait pour le positionnement.
  */
 export default function PetroleumSection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useEnergyPetroleum({ enabled: visible });
   const view = useMemo(() => (query.data ? petroleumView(query.data) : null), [query.data]);
 
@@ -66,7 +67,7 @@ export default function PetroleumSection({ id, title, visible }) {
             <div key={block.id}>
               <div
                 className="mb-1.5 text-[11px] uppercase tracking-[0.08em]"
-                style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+                style={{ color: C.textSecondary, fontFamily: SANS }}
               >
                 {block.title ?? block.label}
               </div>
@@ -77,7 +78,7 @@ export default function PetroleumSection({ id, title, visible }) {
                     <div className="flex items-baseline justify-between gap-2">
                       <div
                         className="text-[11px] uppercase tracking-[0.06em] font-medium"
-                        style={{ color: SEMANTIC_COLORS.textSecondary }}
+                        style={{ color: C.textSecondary }}
                         title={entry.fullLabel ?? undefined}
                       >
                         {entry.label ?? entry.key}
@@ -85,7 +86,7 @@ export default function PetroleumSection({ id, title, visible }) {
                       {entry.unitSuffix && (
                         <span
                           className="font-mono text-[9px] shrink-0"
-                          style={{ color: SEMANTIC_COLORS.textMuted }}
+                          style={{ color: C.textMuted }}
                         >
                           {entry.unitSuffix}
                         </span>
@@ -93,7 +94,7 @@ export default function PetroleumSection({ id, title, visible }) {
                     </div>
 
                     {entry.status !== 'ok' ? (
-                      <div className="mt-3 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                      <div className="mt-3 text-[11px]" style={{ color: C.textSecondary }}>
                         {entry.unavailableReasonLabel ?? 'Ligne non servie par le rapport de cette semaine.'}
                       </div>
                     ) : (
@@ -102,7 +103,7 @@ export default function PetroleumSection({ id, title, visible }) {
                           className="mt-2 font-mono font-tabular text-[24px] font-semibold leading-none"
                           style={{
                             color:
-                              entry.value === null ? SEMANTIC_COLORS.textTertiary : SEMANTIC_COLORS.textPrimary,
+                              entry.value === null ? C.textTertiary : C.textPrimary,
                             letterSpacing: '-0.02em',
                           }}
                         >
@@ -111,7 +112,7 @@ export default function PetroleumSection({ id, title, visible }) {
 
                         <div
                           className="mt-2.5 pt-2.5"
-                          style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}
+                          style={{ borderTop: `0.5px solid ${C.cardBorder}` }}
                         >
                           <ChangeCell change={entry.week} label="Sur une semaine" />
                           <ChangeCell change={entry.year} label="Sur un an" />
@@ -120,7 +121,7 @@ export default function PetroleumSection({ id, title, visible }) {
                         </div>
 
                         {(entry.wpsrTable || entry.wpsrRow) && (
-                          <div className="mt-1.5 text-[9px]" style={{ color: SEMANTIC_COLORS.textMuted }}>
+                          <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
                             <span className="font-mono">
                               WPSR tableau {entry.wpsrTable}
                             </span>
@@ -189,13 +190,14 @@ export default function PetroleumSection({ id, title, visible }) {
  * payload rempli.
  */
 function SeasonalBlock({ seasonal }) {
+  const C = useMarketColors();
   if (!seasonal) return null;
 
   return (
     <div>
       <div
         className="mb-1.5 text-[11px] uppercase tracking-[0.08em]"
-        style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+        style={{ color: C.textSecondary, fontFamily: SANS }}
       >
         Écart à la moyenne 5 ans
       </div>
@@ -206,19 +208,19 @@ function SeasonalBlock({ seasonal }) {
             <Card key={entry.key} padding="14px">
               <div
                 className="text-[11px] uppercase tracking-[0.06em] font-medium"
-                style={{ color: SEMANTIC_COLORS.textSecondary }}
+                style={{ color: C.textSecondary }}
                 title={entry.fullLabel ?? undefined}
               >
                 {entry.label ?? entry.key}
               </div>
               {entry.status !== 'ok' ? (
-                <div className="mt-2 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <div className="mt-2 text-[11px]" style={{ color: C.textSecondary }}>
                   {entry.unavailableReasonLabel ?? 'Série non servie.'}
                 </div>
               ) : (
                 <div
                   className="mt-2 font-mono font-tabular text-[22px] font-semibold leading-none"
-                  style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+                  style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
                 >
                   {entry.valueText}
                 </div>
@@ -231,12 +233,12 @@ function SeasonalBlock({ seasonal }) {
           <div className="flex items-baseline gap-2 flex-wrap">
             <span
               className="text-[11px] font-semibold uppercase tracking-[0.06em]"
-              style={{ color: SEMANTIC_COLORS.amber }}
+              style={{ color: C.amber }}
             >
               {seasonal.pending ? 'En attente d’une clé' : 'Bloc non servi'}
             </span>
             {seasonal.unavailableReasonLabel && (
-              <span className="text-[12px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <span className="text-[12px]" style={{ color: C.textSecondary }}>
                 {seasonal.unavailableReasonLabel}
               </span>
             )}
@@ -246,13 +248,13 @@ function SeasonalBlock({ seasonal }) {
           {seasonal.detail && (
             <div
               className="mt-2 text-[11px] leading-relaxed"
-              style={{ color: SEMANTIC_COLORS.textSecondary, fontFamily: SANS }}
+              style={{ color: C.textSecondary, fontFamily: SANS }}
             >
               {seasonal.detail}
             </div>
           )}
 
-          <div className="mt-2 text-[10px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textMuted }}>
+          <div className="mt-2 text-[10px] leading-relaxed" style={{ color: C.textMuted }}>
             Ce n’est pas une panne et il n’y a rien à retenter : l’EIA ne publie pas de moyenne pluriannuelle dans le
             rapport pétrolier, donc l’écart exige son historique. Le rapport gaz publie la sienne et reste servi.
             {seasonal.routeNamesVerified === false && (

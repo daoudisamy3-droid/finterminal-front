@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { veil } from '../../theme/useThemeColors';
 import { useMacroRegimeInflationLiquidity } from '../../hooks/useMacroRegime';
 import { inflationLiquidityView } from '../../utils/macroRegime';
@@ -28,6 +28,7 @@ import SectionShell, { Card, SectionFooter } from './SectionShell';
  * position plus ancienne que la dernière observation dit les deux dates.
  */
 export default function RegimeInflationLiquiditySection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useMacroRegimeInflationLiquidity({ enabled: visible });
   const view = useMemo(() => (query.data ? inflationLiquidityView(query.data) : null), [query.data]);
   const shellView = view?.state === 'malformed' ? { state: 'empty' } : view;
@@ -47,7 +48,7 @@ export default function RegimeInflationLiquiditySection({ id, title, visible }) 
         <div className="space-y-2.5">
           {view.notReadText && (
             <Card padding="10px 14px">
-              <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <div className="text-[11px]" style={{ color: C.textSecondary }}>
                 {view.notReadText}
               </div>
             </Card>
@@ -70,13 +71,14 @@ export default function RegimeInflationLiquiditySection({ id, title, visible }) 
 }
 
 function AxisCard({ axis }) {
+  const C = useMarketColors();
   return (
     <Card padding="14px 16px">
-      <div className="text-[12px] uppercase tracking-[0.06em] font-medium" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+      <div className="text-[12px] uppercase tracking-[0.06em] font-medium" style={{ color: C.textPrimary }}>
         {axis.label}
       </div>
       {axis.baseSentence && (
-        <div className="mt-1.5 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <div className="mt-1.5 text-[11px] leading-relaxed" style={{ color: C.textSecondary }}>
           {axis.baseSentence}
         </div>
       )}
@@ -90,21 +92,22 @@ function AxisCard({ axis }) {
 }
 
 function SeriesRow({ row }) {
+  const C = useMarketColors();
   return (
-    <div className="py-2.5" style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+    <div className="py-2.5" style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <div className="text-[12px] min-w-0" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+        <div className="text-[12px] min-w-0" style={{ color: C.textPrimary }}>
           {row.label}
           {row.quantityLabel && (
-            <span className="ml-1.5 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <span className="ml-1.5 text-[10px]" style={{ color: C.textTertiary }}>
               {row.quantityLabel}
             </span>
           )}
         </div>
         {row.read && (
-          <div className="font-mono font-tabular text-[12px] shrink-0" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+          <div className="font-mono font-tabular text-[12px] shrink-0" style={{ color: C.textPrimary }}>
             {row.valueText}
-            <span className="ml-1.5 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <span className="ml-1.5 text-[10px]" style={{ color: C.textTertiary }}>
               au {row.dateText}
             </span>
           </div>
@@ -112,29 +115,29 @@ function SeriesRow({ row }) {
       </div>
 
       {!row.read ? (
-        <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <div className="mt-1 text-[11px]" style={{ color: C.textSecondary }}>
           {row.unavailableText}
         </div>
       ) : (
         <>
           <div className="mt-1.5 flex items-center gap-3">
             <PositionTrack mark={row.percentileMark} />
-            <span className="font-mono font-tabular text-[11px] shrink-0" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <span className="font-mono font-tabular text-[11px] shrink-0" style={{ color: C.textSecondary }}>
               percentile {row.percentileText}
             </span>
           </div>
           {row.baseText && (
-            <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
               Base : {row.baseText}
             </div>
           )}
           {row.fewEpisodesText && (
-            <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="mt-1 text-[10px]" style={{ color: C.textSecondary }}>
               {row.fewEpisodesText}
             </div>
           )}
           {row.latestNote && (
-            <div className="mt-1 text-[10px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="mt-1 text-[10px] leading-relaxed" style={{ color: C.textSecondary }}>
               {row.latestNote}
             </div>
           )}
@@ -146,6 +149,7 @@ function SeriesRow({ row }) {
 
 /** Piste 0-100 et une marque de POSITION ; hors bornes, aucune marque. */
 function PositionTrack({ mark }) {
+  const C = useMarketColors();
   return (
     <div
       className="relative flex-1 min-w-0"
@@ -161,7 +165,7 @@ function PositionTrack({ mark }) {
             width: '10px',
             height: '10px',
             borderRadius: '5px',
-            backgroundColor: SEMANTIC_COLORS.textSecondary,
+            backgroundColor: C.textSecondary,
           }}
         />
       )}

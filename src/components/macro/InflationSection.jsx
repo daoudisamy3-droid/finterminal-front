@@ -1,14 +1,15 @@
 import InflationCard from './InflationCard';
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function InflationSection({ euData, usData }) {
+  const C = useMarketColors();
   return (
     <section>
       <h2
         className="text-[16px] font-medium mb-3"
-        style={{ color: SEMANTIC_COLORS.textPrimary, fontFamily: SANS }}
+        style={{ color: C.textPrimary, fontFamily: SANS }}
       >
         Inflation
       </h2>

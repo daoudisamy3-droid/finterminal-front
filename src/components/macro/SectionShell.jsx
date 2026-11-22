@@ -1,15 +1,16 @@
 import { LoadingSkeleton, DataUnavailable } from '../ui';
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export function Card({ children, padding = '16px 20px', className = '' }) {
+  const C = useMarketColors();
   return (
     <div
       className={className}
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '12px',
         padding,
         fontFamily: SANS,
@@ -29,6 +30,7 @@ export function Card({ children, padding = '16px 20px', className = '' }) {
  * vieille.
  */
 export function SectionFooter({ source, dateText, cached, extra }) {
+  const C = useMarketColors();
   const parts = [];
   if (source && source !== 'none') parts.push(`Source : ${source.toUpperCase()}`);
   if (dateText) parts.push(`Dernière observation : ${dateText}`);
@@ -39,7 +41,7 @@ export function SectionFooter({ source, dateText, cached, extra }) {
   return (
     <div
       className="mt-3 pt-3 text-[10px] leading-relaxed"
-      style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, color: SEMANTIC_COLORS.textTertiary }}
+      style={{ borderTop: `0.5px solid ${C.cardBorder}`, color: C.textTertiary }}
     >
       {parts.join(' · ')}
     </div>
@@ -48,22 +50,23 @@ export function SectionFooter({ source, dateText, cached, extra }) {
 
 /** Une `note` du back, rendue VERBATIM. Préfixée au plus, jamais réécrite. */
 export function BackNote({ note }) {
+  const C = useMarketColors();
   if (!note) return null;
   return (
     <div
       className="mt-3 text-[11px] leading-relaxed"
       style={{
-        color: SEMANTIC_COLORS.textSecondary,
-        backgroundColor: SEMANTIC_COLORS.amberSoft,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        color: C.textSecondary,
+        backgroundColor: C.amberSoft,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
       }}
     >
-      <span style={{ color: SEMANTIC_COLORS.amber, fontWeight: 600 }}>Portée de l’historique · </span>
+      <span style={{ color: C.amber, fontWeight: 600 }}>Portée de l’historique · </span>
       {note.text}
       {note.labels?.length > 0 && (
-        <span style={{ color: SEMANTIC_COLORS.textTertiary }}>
+        <span style={{ color: C.textTertiary }}>
           {' '}
           ({note.labels.length} série{note.labels.length > 1 ? 's' : ''} concernée
           {note.labels.length > 1 ? 's' : ''} : {note.labels.join(', ')})
@@ -112,6 +115,7 @@ export default function SectionShell({
   toolbar = null,
   children,
 }) {
+  const C = useMarketColors();
   let body;
   if (!visible) {
     body = <SectionSkeleton height={skeletonHeight} />;
@@ -120,11 +124,11 @@ export default function SectionShell({
   } else if (view?.state === 'unavailable') {
     body = (
       <Card>
-        <div className="text-[13px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+        <div className="text-[13px]" style={{ color: C.textSecondary }}>
           {view.unavailableReasonLabel ?? view.statusLabel ?? 'Cette section est indisponible.'}
         </div>
         {view.unavailableReason && !view.unavailableReasonLabel && (
-          <div className="mt-1 text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <div className="mt-1 text-[11px]" style={{ color: C.textTertiary }}>
             Raison servie : {view.unavailableReason}
           </div>
         )}
@@ -146,12 +150,12 @@ export default function SectionShell({
         <h2
           id={`${id}-title`}
           className="text-[16px] font-medium"
-          style={{ color: SEMANTIC_COLORS.textPrimary, fontFamily: SANS }}
+          style={{ color: C.textPrimary, fontFamily: SANS }}
         >
           {title}
         </h2>
         {hint && (
-          <span className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <span className="text-[11px]" style={{ color: C.textTertiary }}>
             {hint}
           </span>
         )}

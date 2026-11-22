@@ -1,25 +1,26 @@
 import { formatNumber } from '../../../utils/format';
 import { CURRENCY_KEYS, getRate, decimalsFor } from './forexUtils';
-import { SEMANTIC_COLORS } from '../colors';
+import { useMarketColors } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 export default function ForexMatrix({ data }) {
+  const C = useMarketColors();
   return (
     <div
       className="overflow-x-auto"
       style={{
-        backgroundColor: SEMANTIC_COLORS.cardBg,
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        backgroundColor: C.cardBg,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '10px',
       }}
     >
       <table className="w-full border-collapse" style={{ fontFamily: SANS }}>
         <thead>
-          <tr style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+          <tr style={{ borderBottom: `0.5px solid ${C.cardBorder}` }}>
             <th
               className="text-[10px] uppercase tracking-[0.08em] font-medium py-2 px-3 text-left"
-              style={{ color: SEMANTIC_COLORS.textSecondary }}
+              style={{ color: C.textSecondary }}
             >
               Vendu / Acheté
             </th>
@@ -27,7 +28,7 @@ export default function ForexMatrix({ data }) {
               <th
                 key={to}
                 className="text-[10px] uppercase tracking-[0.08em] font-medium py-2 px-3 text-right"
-                style={{ color: SEMANTIC_COLORS.textSecondary }}
+                style={{ color: C.textSecondary }}
               >
                 {to}
               </th>
@@ -36,10 +37,10 @@ export default function ForexMatrix({ data }) {
         </thead>
         <tbody>
           {CURRENCY_KEYS.map((from) => (
-            <tr key={from} style={{ borderBottom: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+            <tr key={from} style={{ borderBottom: `0.5px solid ${C.cardBorder}` }}>
               <td
                 className="py-2 px-3 text-[11px] uppercase tracking-[0.08em] font-medium"
-                style={{ color: SEMANTIC_COLORS.textSecondary }}
+                style={{ color: C.textSecondary }}
               >
                 {from}
               </td>
@@ -49,7 +50,7 @@ export default function ForexMatrix({ data }) {
                     <td
                       key={to}
                       className="py-2 px-3 text-right font-mono font-tabular text-[12px]"
-                      style={{ color: SEMANTIC_COLORS.textTertiary }}
+                      style={{ color: C.textTertiary }}
                     >
                       1,0000
                     </td>
@@ -60,7 +61,7 @@ export default function ForexMatrix({ data }) {
                   <td
                     key={to}
                     className="py-2 px-3 text-right font-mono font-tabular text-[12px]"
-                    style={{ color: SEMANTIC_COLORS.textPrimary }}
+                    style={{ color: C.textPrimary }}
                   >
                     {rate !== null ? formatNumber(rate, decimalsFor(rate)) : '—'}
                   </td>

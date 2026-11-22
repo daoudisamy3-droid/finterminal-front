@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../../markets/colors';
+import { useMarketColors } from '../../markets/colors';
 import { DataUnavailable } from '../../ui';
 import { useMacroSeries } from '../../../hooks/useMacroSeries';
 import { formatDateShort } from '../../../utils/date';
@@ -29,7 +29,6 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 const TABLE_ROWS = 12;
 // Une seule teinte neutre (celle de la liquidité, le bleu d'information du
 // thème, F3-b) : une série n'a pas de sens de gain ou de perte.
-const C = SEMANTIC_COLORS;
 
 // Les US servent des jours (AAAA-MM-JJ), la BCE des mois (AAAA-MM) ou des
 // trimestres (AAAA-Qn) : chaque forme garde sa précision.
@@ -37,7 +36,7 @@ const formatSeriesDate = (date) => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDat
 
 const US_ONLY = ['fin', 'unites', 'frequence', 'agregation'];
 
-const controlStyle = {
+const controlStyleOf = (C) => ({
   backgroundColor: C.cardBg,
   border: `0.5px solid ${C.cardBorder}`,
   borderRadius: '8px',
@@ -45,13 +44,14 @@ const controlStyle = {
   fontFamily: SANS,
   fontSize: '12px',
   padding: '6px 8px',
-};
-const labelStyle = { color: C.textSecondary, fontFamily: SANS };
+});
+const labelStyleOf = (C) => ({ color: C.textSecondary, fontFamily: SANS });
 
 function Field({ id, label, children }) {
+  const C = useMarketColors();
   return (
     <div className="flex flex-col gap-1 min-w-0">
-      <label htmlFor={id} className="text-[10px] uppercase tracking-[0.08em]" style={labelStyle}>
+      <label htmlFor={id} className="text-[10px] uppercase tracking-[0.08em]" style={labelStyleOf(C)}>
         {label}
       </label>
       {children}
@@ -60,6 +60,7 @@ function Field({ id, label, children }) {
 }
 
 function PointTooltip({ active, payload }) {
+  const C = useMarketColors();
   if (!active || !payload?.length) return null;
   const point = payload[0].payload;
   return (
@@ -95,6 +96,8 @@ function PointTooltip({ active, payload }) {
  * la série brute, et l'écran le dit au lieu de la réécrire.
  */
 export default function SeriesExplorer() {
+  const C = useMarketColors();
+  const controlStyle = controlStyleOf(C);
   const LINE = useThemeColors().info;
   const [search, setSearch] = useSearchParams();
   const { zone, key, params } = useMemo(() => parseSeriesSearch(search), [search]);

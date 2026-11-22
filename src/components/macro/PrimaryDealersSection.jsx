@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { SEMANTIC_COLORS } from '../markets/colors';
+import { useMarketColors } from '../markets/colors';
 import { useMacroPrimaryDealers } from '../../hooks/useMacroPrimaryDealers';
 import { formatDateShort } from '../../utils/date';
 import { formatMusd, primaryDealersView } from '../../utils/macroPrimaryDealers';
@@ -24,6 +24,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * (c'est ce qui autorise à ranger les tranches dessous), puis le tableau.
  */
 export default function PrimaryDealersSection({ id, title, visible }) {
+  const C = useMarketColors();
   const query = useMacroPrimaryDealers({ enabled: visible });
   const view = useMemo(() => (query.data ? primaryDealersView(query.data) : null), [query.data]);
   const shellView = view?.state === 'malformed' ? { state: 'empty' } : view;
@@ -44,7 +45,7 @@ export default function PrimaryDealersSection({ id, title, visible }) {
           <TotalCard view={view} />
           <LinesCard view={view} />
           <Card padding="12px 16px">
-            <div className="text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="text-[11px] leading-relaxed" style={{ color: C.textSecondary }}>
               {view.window.note}
             </div>
             <SectionFooter
@@ -69,27 +70,29 @@ export default function PrimaryDealersSection({ id, title, visible }) {
 }
 
 function HistoryTooltip({ active, payload }) {
+  const C = useMarketColors();
   if (!active || !payload?.length) return null;
   const point = payload[0].payload;
   return (
     <div
       className="bg-bg"
       style={{
-        border: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`,
+        border: `0.5px solid ${C.cardBorder}`,
         borderRadius: '8px',
         padding: '8px 10px',
         fontFamily: SANS,
         fontSize: '11px',
-        color: SEMANTIC_COLORS.textSecondary,
+        color: C.textSecondary,
       }}
     >
-      <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 600 }}>Semaine du {formatDateShort(point.date)}</div>
+      <div style={{ color: C.textPrimary, fontWeight: 600 }}>Semaine du {formatDateShort(point.date)}</div>
       <div className="font-mono font-tabular">{formatMusd(point.net)}</div>
     </div>
   );
 }
 
 function TotalCard({ view }) {
+  const C = useMarketColors();
   const t = view.total;
   const line = t.line;
   const id = t.identity;
@@ -97,28 +100,28 @@ function TotalCard({ view }) {
     <Card padding="14px 16px">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div>
-          <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+          <div className="text-[11px]" style={{ color: C.textTertiary }}>
             {t.label ?? line?.label}, semaine du {view.asOfText}
           </div>
           {line?.ok ? (
             <>
               <div
                 className="font-mono font-tabular text-[24px] font-semibold"
-                style={{ color: SEMANTIC_COLORS.textPrimary, letterSpacing: '-0.02em' }}
+                style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
               >
                 {line.netText}
               </div>
-              <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <div className="text-[11px]" style={{ color: C.textSecondary }}>
                 Sur une semaine : <span className="font-mono font-tabular">{line.changeText}</span>
-                {line.changeMissing && <span style={{ color: SEMANTIC_COLORS.textTertiary }}> (semaine d’avant non publiée)</span>}
+                {line.changeMissing && <span style={{ color: C.textTertiary }}> (semaine d’avant non publiée)</span>}
               </div>
-              <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+              <div className="text-[11px]" style={{ color: C.textSecondary }}>
                 Centile <span className="font-mono font-tabular">{line.percentileText}</span> sur {line.weeks ?? '—'} semaines
                 (du {view.window.fromText} au {view.window.toText})
               </div>
             </>
           ) : (
-            <div className="mt-2 text-[12px]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+            <div className="mt-2 text-[12px]" style={{ color: C.textSecondary }}>
               {line?.unavailableLabel ?? `Total non servi (raison : ${line?.unavailableReason ?? '—'}).`}
             </div>
           )}
@@ -128,9 +131,9 @@ function TotalCard({ view }) {
           {id && (
             <div
               className="mt-3 pt-2.5 text-[11px] leading-relaxed"
-              style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}`, color: SEMANTIC_COLORS.textSecondary }}
+              style={{ borderTop: `0.5px solid ${C.cardBorder}`, color: C.textSecondary }}
             >
-              <div style={{ color: SEMANTIC_COLORS.textPrimary, fontWeight: 500 }}>
+              <div style={{ color: C.textPrimary, fontWeight: 500 }}>
                 {id.label ?? `Statut de la décomposition servi : ${id.status ?? '—'}`}
               </div>
               {id.status === 'not_checkable' ? (
@@ -142,11 +145,11 @@ function TotalCard({ view }) {
                   <span className="font-mono font-tabular">{id.toleranceText}</span>.
                 </div>
               )}
-              {id.rule && <div style={{ color: SEMANTIC_COLORS.textTertiary }}>Composantes : {id.rule}.</div>}
+              {id.rule && <div style={{ color: C.textTertiary }}>Composantes : {id.rule}.</div>}
             </div>
           )}
           {t.nyfedLabel && (
-            <div className="mt-2 text-[10px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <div className="mt-2 text-[10px] leading-relaxed" style={{ color: C.textTertiary }}>
               Libellé d’origine : {t.nyfedLabel}
             </div>
           )}
@@ -158,18 +161,18 @@ function TotalCard({ view }) {
               <div style={{ height: '200px' }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={t.history} margin={{ top: 6, right: 10, bottom: 0, left: 4 }}>
-                    <CartesianGrid stroke={SEMANTIC_COLORS.cardBorder} strokeDasharray="2 4" vertical={false} />
+                    <CartesianGrid stroke={C.cardBorder} strokeDasharray="2 4" vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
-                      axisLine={{ stroke: SEMANTIC_COLORS.cardBorder }}
+                      tick={{ fill: C.textTertiary, fontSize: 10, fontFamily: SANS }}
+                      axisLine={{ stroke: C.cardBorder }}
                       tickLine={false}
                       tickFormatter={(d) => formatDateShort(d).slice(3)}
                       minTickGap={40}
                     />
                     <YAxis
                       domain={['auto', 'auto']}
-                      tick={{ fill: SEMANTIC_COLORS.textTertiary, fontSize: 10, fontFamily: SANS }}
+                      tick={{ fill: C.textTertiary, fontSize: 10, fontFamily: SANS }}
                       axisLine={false}
                       tickLine={false}
                       width={64}
@@ -179,7 +182,7 @@ function TotalCard({ view }) {
                     <Line
                       type="monotone"
                       dataKey="net"
-                      stroke={SEMANTIC_COLORS.textSecondary}
+                      stroke={C.textSecondary}
                       strokeWidth={1.4}
                       dot={false}
                       isAnimationActive={false}
@@ -187,13 +190,13 @@ function TotalCard({ view }) {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-1 text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+              <div className="mt-1 text-[10px]" style={{ color: C.textTertiary }}>
                 Total y compris TIPS, en millions de dollars · {t.history.length} semaines du {t.historyFirstText} au{' '}
                 {t.historyLastText} (fenêtre {view.window.breakName ?? '—'})
               </div>
             </>
           ) : (
-            <div className="text-[11px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <div className="text-[11px]" style={{ color: C.textTertiary }}>
               Historique du total non servi.
             </div>
           )}
@@ -204,11 +207,12 @@ function TotalCard({ view }) {
 }
 
 function PercentileMark({ left }) {
+  const C = useMarketColors();
   if (left === null) return null;
   return (
     <div
       className="relative mt-0.5"
-      style={{ height: '4px', borderRadius: '2px', backgroundColor: SEMANTIC_COLORS.cardBorder }}
+      style={{ height: '4px', borderRadius: '2px', backgroundColor: C.cardBorder }}
       aria-hidden="true"
     >
       <span
@@ -217,7 +221,7 @@ function PercentileMark({ left }) {
           left: `calc(${left}% - 1px)`,
           width: '2px',
           height: '8px',
-          backgroundColor: SEMANTIC_COLORS.textSecondary,
+          backgroundColor: C.textSecondary,
         }}
       />
     </div>
@@ -225,20 +229,21 @@ function PercentileMark({ left }) {
 }
 
 function LinesCard({ view }) {
+  const C = useMarketColors();
   const decomposed = view.total.identity?.decomposes === true;
   return (
     <Card padding="12px 16px">
-      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+      <div className="text-[10px] uppercase tracking-[0.08em]" style={{ color: C.textSecondary }}>
         Positions nettes par catégorie de titres
       </div>
-      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+      <div className="mt-1 text-[11px] leading-relaxed" style={{ color: C.textTertiary }}>
         {PD_PERCENTILE_MEANING}
         {!decomposed && ' Les tranches du Trésor ne sont pas rangées sous le total : sa décomposition n’est pas établie cette semaine.'}
       </div>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-[11px]">
           <thead>
-            <tr style={{ color: SEMANTIC_COLORS.textTertiary }}>
+            <tr style={{ color: C.textTertiary }}>
               <th className="text-left font-normal py-1 pr-3">Catégorie</th>
               <th className="text-right font-normal py-1 pr-3">Position nette</th>
               <th className="text-right font-normal py-1 pr-3">Sur une semaine</th>
@@ -251,18 +256,18 @@ function LinesCard({ view }) {
           {view.groups.map((g) => (
             <tbody key={g.key ?? g.label}>
               <tr>
-                <td colSpan={5} className="pt-3 pb-1 text-[10px] uppercase tracking-[0.06em]" style={{ color: SEMANTIC_COLORS.textSecondary }}>
+                <td colSpan={5} className="pt-3 pb-1 text-[10px] uppercase tracking-[0.06em]" style={{ color: C.textSecondary }}>
                   {g.label}
                 </td>
               </tr>
               {g.lines.map((l) => {
                 const indent = decomposed && g.key === 'treasury' && !l.isTotal;
                 return (
-                  <tr key={l.key} style={{ borderTop: `0.5px solid ${SEMANTIC_COLORS.cardBorder}` }}>
+                  <tr key={l.key} style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
                     <td
                       className="py-1 pr-3"
                       style={{
-                        color: l.isTotal ? SEMANTIC_COLORS.textPrimary : SEMANTIC_COLORS.textSecondary,
+                        color: l.isTotal ? C.textPrimary : C.textSecondary,
                         fontWeight: l.isTotal ? 600 : 400,
                         paddingLeft: indent ? '14px' : 0,
                       }}
@@ -272,34 +277,34 @@ function LinesCard({ view }) {
                     </td>
                     {l.ok ? (
                       <>
-                        <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+                        <td className="py-1 pr-3 text-right font-mono font-tabular" style={{ color: C.textPrimary }}>
                           {l.netText}
                           {l.asOfDiffers && (
-                            <div className="text-[10px]" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                            <div className="text-[10px]" style={{ color: C.textTertiary }}>
                               semaine du {l.asOfText}
                             </div>
                           )}
                         </td>
                         <td
                           className="py-1 pr-3 text-right font-mono font-tabular"
-                          style={{ color: SEMANTIC_COLORS.textSecondary }}
+                          style={{ color: C.textSecondary }}
                           title={l.changeMissing ? 'Semaine d’avant non publiée' : undefined}
                         >
                           {l.changeText}
                         </td>
                         <td className="py-1 pr-3">
-                          <span className="font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textPrimary }}>
+                          <span className="font-mono font-tabular" style={{ color: C.textPrimary }}>
                             {l.percentileText}
                           </span>
                           <PercentileMark left={l.percentileLeft} />
                         </td>
-                        <td className="py-1 text-right font-mono font-tabular" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                        <td className="py-1 text-right font-mono font-tabular" style={{ color: C.textTertiary }}>
                           {l.weeks ?? '—'}
                           {l.nonNumeric ? ` (+${l.nonNumeric} sans valeur)` : ''}
                         </td>
                       </>
                     ) : (
-                      <td colSpan={4} className="py-1" style={{ color: SEMANTIC_COLORS.textTertiary }}>
+                      <td colSpan={4} className="py-1" style={{ color: C.textTertiary }}>
                         {l.unavailableLabel ?? `Non servie (raison : ${l.unavailableReason ?? '—'}).`}
                       </td>
                     )}
