@@ -1705,6 +1705,14 @@ Lot 3 du labo, vague 1, tâche 5. `src/components/shell/TickerTape.jsx` occupe l
 - **Bande sombre dans les deux thèmes** : jetons `--ft-tape-*` identiques dans les deux blocs de `tokens.css` (le test le vérifie), classes `bg-tape-bg` / `text-tape-*` ; aucune couleur dans le JSX.
 - Les rappels de touches de la ligne de commande ne s'affichent plus qu'à partir de `2xl` (la ligne partage sa largeur). Tests : `tests/tickerTape.test.jsx` (16) et deux tests de coquille dans `tests/shell.test.jsx` (large / sous 900 px). Entrée 387,18 → 392,08 Ko.
 
+### Titres récents du rail (F3-f)
+
+Lot 3 du labo, vague 1, tâche 6, **réduite** : le repli et la largeur du rail existaient depuis F1-d2 (`ft.rail`, touche « [ »), l'état du repli n'est donc pas dupliqué dans le store. Reste la section « RÉCENTS » de `UniverseRail`, entre POSITIONS et LISTE DE SUIVI. Aucune route : la liste vient du navigateur, sans état de chargement ni d'erreur. Règles :
+- `utils/recents.js` (pur) : `pushRecent` met en majuscules, sans doublon (le titre déjà présent remonte), plus récent en tête, **8 au plus** (`RECENTS_MAX`) ; un symbole vide ou non textuel ne change rien. `normalizeRecents` relit le stockage et écarte tout ce qui n'est pas un symbole.
+- `recents` vit dans `uiStore`, **persisté** sous `ft-ui` (version 1 inchangée : `index.html` ne lit que `theme`) ; une liste illisible donne une liste vide. `AppShell` appelle `pushRecent` à chaque symbole d'adresse, **rail visible ou non** (sous 900 px, la liste se remplit quand même).
+- Liste vide : « Aucun titre consulté », pas de bouton. Sinon un lien par titre (la fiche, ligne surlignée si c'est la fiche ouverte, aucune valeur à droite : rien n'est lu au back) et « Effacer les récents ».
+- Tests : `tests/recents.test.jsx` (10). Aucun `check:*` neuf : le comportement est pinné par Vitest, que `check:unit` rejoue.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

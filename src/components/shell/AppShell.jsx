@@ -9,6 +9,7 @@ import SubTabs from './SubTabs';
 import ViewTabs from './ViewTabs';
 import ResizableRail from './ResizableRail';
 import TickerTape from './TickerTape';
+import { useShellLocation } from './useShellLocation';
 import { readRailPrefs, writeRailPrefs } from './railWidth';
 import { useUiStore } from '../../stores/uiStore';
 
@@ -99,6 +100,13 @@ export default function AppShell() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // F3-f : chaque fiche ouverte entre dans les récents, rail visible ou non.
+  const { symbol } = useShellLocation();
+  const pushRecent = useUiStore((s) => s.pushRecent);
+  useEffect(() => {
+    if (symbol) pushRecent(symbol);
+  }, [symbol, pushRecent]);
 
   useEffect(() => {
     writeRailPrefs(railStorage(), rail);

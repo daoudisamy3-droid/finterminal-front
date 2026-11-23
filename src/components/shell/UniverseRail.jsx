@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { usePortfolioSummary } from '../../hooks/usePortfolioSummary';
 import { useWatchlist } from '../../hooks/useWatchlist';
+import { useUiStore } from '../../stores/uiStore';
 import { formatCurrency, formatPercent } from '../../utils/format';
 import { tickerPath, useShellLocation } from './useShellLocation';
 
@@ -103,6 +104,30 @@ function Watchlist({ symbol }) {
   );
 }
 
+// Récents (F3-f) : les fiches ouvertes, la plus récente en tête. Rien n'est lu
+// au back : la liste vient du navigateur, donc pas de chargement ni d'erreur.
+function Recents({ symbol }) {
+  const recents = useUiStore((s) => s.recents);
+  const clearRecents = useUiStore((s) => s.clearRecents);
+  if (recents.length === 0) return <RailNote>Aucun titre consulté</RailNote>;
+  return (
+    <>
+      <ul>
+        {recents.map((r) => (
+          <RailRow key={r} symbol={r} selected={r === symbol} value="" valueClass="" title={`Rouvrir la fiche de ${r}`} />
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={clearRecents}
+        className="px-3 py-1 text-left font-mono text-xxs text-text-secondary hover:text-text-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-select"
+      >
+        Effacer les récents
+      </button>
+    </>
+  );
+}
+
 /**
  * Rail UNIVERS : positions ouvertes et liste de suivi ; un clic ouvre la fiche,
  * la ligne du titre affiché est surlignée. Les valeurs viennent telles quelles
@@ -116,6 +141,9 @@ export default function UniverseRail() {
     <aside aria-label="Univers" className="flex h-full flex-col overflow-y-auto border-r border-border bg-bg">
       <RailSection title="POSITIONS" column="PV %" columnTitle="Plus-value latente sur le prix de revient">
         <Positions symbol={symbol} />
+      </RailSection>
+      <RailSection title="RÉCENTS" column="" columnTitle="Fiches ouvertes sur ce navigateur">
+        <Recents symbol={symbol} />
       </RailSection>
       <RailSection title="LISTE DE SUIVI" column="JOUR %" columnTitle="Variation sur la dernière séance close">
         <Watchlist symbol={symbol} />
