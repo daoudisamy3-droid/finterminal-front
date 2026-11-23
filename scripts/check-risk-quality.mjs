@@ -107,9 +107,14 @@ check('huit sous-onglets de fiche, Risque juste après Valorisation', ACTIONS.ti
   'evenements',
 ]);
 const FINANCIERS = ACTIONS.tickerSubs.find((s) => s.key === 'financiers');
-check('Qualité est la vue qui suit les états, dans Financiers', FINANCIERS.views.map((v) => v.key), [
+// R2-3 (2026-11-23) ajoute « Trimestres 10-Q », une vue de PLUS de l'écran
+// Fondamentaux : elle se range avec les deux autres vues des comptes publiés,
+// donc avant Qualité, qui reste la dernière vue de Financiers. La garde
+// (Qualité a sa place dans Financiers, après les comptes) est inchangée.
+check('Qualité est la vue qui suit les comptes publiés, dans Financiers', FINANCIERS.views.map((v) => v.key), [
   'etats',
   'historique-long',
+  'trimestres',
   'qualite',
 ]);
 // Les douze écrans de fiche d'avant ont chacun une place : aucun n'est perdu.
