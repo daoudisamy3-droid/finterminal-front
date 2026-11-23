@@ -447,6 +447,11 @@ export function qualityView(response) {
     auditorServed: 'auditor' in response,
     auditor: response.auditor ?? null,
     auditorUnavailableReason: response.auditor_unavailable_reason ?? null,
+    // Programme de vente au fil du marché (R13-3, back #504) : même modèle,
+    // sur l'enveloppe ; `atmView` fait le reste.
+    atmServed: 'atm_program' in response,
+    atm: response.atm_program ?? null,
+    atmUnavailableReason: response.atm_program_unavailable_reason ?? null,
     // Provenance, profondeur et relation de devise — muettes sur le chemin SEC.
     // `fundamentals_coverage` porte ici ce que `coverage` porte sur
     // `/fundamentals/long` : `depthView` lit donc une enveloppe reconstruite,
