@@ -39,6 +39,7 @@
  */
 
 import { formatNumber } from './format.js';
+import { filterView } from './filingsFiltre.js';
 
 export const FILINGS_PAGE_SIZE = 25;
 export const SEARCH_PAGE_SIZE = 20;
@@ -211,6 +212,9 @@ export function searchHitRow(hit) {
     periodEnding: src.period_ending || null,
     description: src.file_description || null,
     names: Array.isArray(src.display_names) ? src.display_names : [],
+    // Rubriques d'un 8-K, servies par EDGAR (les mêmes que l'index `submissions`,
+    // mesuré par R19-0 : 284 dépôts sur 284). Absentes hors 8-K : liste vide.
+    items: Array.isArray(src.items) ? src.items : [],
     url: edgarFilingUrl(cik, accession, fileName || null),
   };
 }
@@ -234,6 +238,8 @@ export function searchView(response) {
     // `gte` : Elasticsearch a cessé de compter, le total est un plancher.
     totalIsFloor: relation === 'gte',
     truncated: totalValue > rows.length,
+    // R19-2 : le bloc `filter` des recherches bornées ; `null` pour la phrase seule.
+    filter: filterView(response.data.filter),
   };
 }
 

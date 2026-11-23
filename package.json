@@ -75,6 +75,7 @@
     "check:shelf": "node scripts/check-shelf.mjs",
     "check:auditor": "node scripts/check-auditor.mjs",
     "check:atm": "node scripts/check-atm.mjs",
+    "check:filings-filtree": "node scripts/check-filings-filtree.mjs",
     "check:islamic-funds": "node scripts/check-islamic-funds.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",

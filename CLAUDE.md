@@ -372,6 +372,14 @@ Rangée pleine largeur juste après les positions courtes, montée au défilemen
 - **Trois états à part** : refus hors US (404 `out_of_coverage`, phrase du serveur, avant l'erreur), FINRA muet (`source: "none"`), aucune ligne publiée (`status: "no_rows"`, jamais un volume nul).
 - **Ni achat ni vente** : la phrase servie `not_served` est rendue telle quelle ; aucun mot du sens des échanges ni de jugement dans les trois fichiers (le check les cherche, avec l'exception servie « ni achat ni vente » épinglée). Pas de détail par plateforme (`detail=true`) dans ce lot.
 
+### Recherche de dépôts bornée (Événements › Dépôts SEC, R19-2)
+
+La carte « Recherche plein texte » de `SecFilingsPane` prend, en plus de la phrase, un formulaire (la liste des formulaires servie par `/filings`), une rubrique de 8-K (`5.02`, plusieurs séparées par une virgule) et deux dates, sur `GET /ticker/{s}/filings/search` après le back `#512`. Logique pure dans `utils/filingsFiltre.js`, lecture du bloc `filter` dans `searchView` (`utils/filings.js`), hook `useTickerFilingsSearch(symbol, params)`, `npm run check:filings-filtree` (55 vérifications) et `tests/recherchePlafonnee.test.jsx`. Fixture : `filings_search_filtree_2026_11_23.json`, sortie de la **vraie route** (vrai `EDGARService`, plein texte réel) par `gen_filings_search_filtree_2026_11_23.py` ; seule la liste `hits.hits` des cas lourds est coupée à 8 (`_hits_trimmed_to`). Règles :
+- **La SEC ignore `items`** : le back lit toute la fenêtre et trie lui-même. Une rubrique exige donc les deux dates, et le formulaire le dit AVANT d'envoyer (`buildSearch`), avec la phrase de la SEC, au lieu de laisser partir un 422.
+- **Zéro résultat n'est une absence que si la lecture est complète.** `filter.complete === false` (JPM, `424B2` + 5.02 : 500 dépôts lus sur plus de 10 000, zéro gardé) se lit « aucun dépôt trouvé dans ce qui a été lu », jamais « aucun dépôt ». Une raison d'incomplétude inconnue n'a pas de libellé inventé.
+- **Sans rubrique, une page brute de la SEC par 100** : pas de `complete`, donc pas de phrase de lecture ; deux boutons « 100 précédents / suivants » suivent `offset`. L'ordre n'est dit « par pertinence » que pour la phrase seule (l'ancienne recherche, sans bloc `filter`).
+- Pas de verdict, pas de couleur directionnelle ; le check grep les mots interdits sur les chaînes affichées.
+
 ### Governance tab (`/ticker/:symbol/governance`)
 
 First tab built entirely from scratch. Sits between Smart Money and Analystes — it continues the « who owns, who gets paid » thread. Backed by `/governance` (back PR #26): the latest annual proxy (DEF 14A), served as filed, no restatement and no verdict.
