@@ -8,6 +8,7 @@ import MainTabs from './MainTabs';
 import SubTabs from './SubTabs';
 import ViewTabs from './ViewTabs';
 import ResizableRail from './ResizableRail';
+import TickerTape from './TickerTape';
 import { readRailPrefs, writeRailPrefs } from './railWidth';
 import { useUiStore } from '../../stores/uiStore';
 
@@ -127,7 +128,18 @@ export default function AppShell() {
     <div data-testid="app-shell" className="flex h-screen flex-col overflow-hidden bg-bg text-text-primary">
       <header className="shrink-0">
         <StatusBar />
-        <CommandLine ref={commandRef} />
+        {/* Le bandeau (F3-e) occupe la droite de la ligne de commande ; sous
+            900 px il n'est pas monté et ses trois lectures ne partent pas. */}
+        <div className="flex">
+          <div className="min-w-0 flex-1">
+            <CommandLine ref={commandRef} />
+          </div>
+          {wide && (
+            <div className="min-w-0 flex-1">
+              <TickerTape />
+            </div>
+          )}
+        </div>
         <MainTabs />
         <SubTabs />
         <ViewTabs />

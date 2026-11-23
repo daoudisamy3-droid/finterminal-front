@@ -48,6 +48,12 @@ export default {
           DEFAULT: 'var(--ft-select)',
           bg: 'var(--ft-select-bg)',
         },
+        // Bandeau défilant (F3-e) : sombre dans les deux thèmes, cf. tokens.css.
+        tape: {
+          bg: 'var(--ft-tape-bg)',
+          text: 'var(--ft-tape-text)',
+          muted: 'var(--ft-tape-muted)',
+        },
         sunset: {
           orange: '#FA8000',
         },

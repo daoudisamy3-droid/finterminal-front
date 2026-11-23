@@ -143,3 +143,50 @@
     opacity: 1;
   }
 }
+
+/* Bandeau défilant (F3-e). La liste est doublée : une translation de -50 %
+   ramène exactement au début, sans saut. Pause au survol, au focus et par le
+   bouton ; sans animation sous prefers-reduced-motion (défilement à la main,
+   la copie masquée n'est alors pas rendue). */
+@keyframes ft-tape {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ft-tape-track {
+  animation: ft-tape 120s linear infinite;
+}
+
+.ft-tape:hover .ft-tape-track,
+.ft-tape:focus-within .ft-tape-track,
+.ft-tape[data-paused="true"] .ft-tape-track {
+  animation-play-state: paused;
+}
+
+.ft-tape-pct[data-tone="up"] {
+  color: var(--ft-tape-up);
+}
+
+.ft-tape-pct[data-tone="down"] {
+  color: var(--ft-tape-down);
+}
+
+.ft-tape-pct[data-tone="flat"] {
+  color: var(--ft-tape-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-tape-track {
+    animation: none;
+  }
+  .ft-tape-viewport {
+    overflow-x: auto;
+  }
+  .ft-tape-list[aria-hidden="true"] {
+    display: none;
+  }
+}
