@@ -950,6 +950,15 @@ Bloc juste sous les étagères, dans les deux états `content` et `empty` de l'o
 - **Chaque dépôt garde sa date, sa forme et son lien EDGAR**, dans l'ordre servi ; cinq montrés, le reste à la demande (MSTR en sert 31).
 - **Quatre raisons de refus, quatre phrases**, refus avant erreur ; une raison ou un sens inconnus gardent leur code ; un corps d'avant `#504` ne rend rien. Un refus n'enlève aucun score.
 
+### Présence dans les fonds islamiques US (Halal, R14-2)
+
+Carte sous « Statut de conformité » dans l'onglet Halal (donc dans Synthèse, qui empile Vue d'ensemble puis Halal), sur `GET /ticker/{s}/islamic-funds` (back `#507`, corrigé par `#510` : la route sortait en 503 une fois sur deux). Logique pure dans `utils/islamicFunds.js`, libellés dans `components/halal/islamicFundsLabels.js`, rendu dans `IslamicFundsCard.jsx`, hook `useTickerIslamicFunds.js` (24 h, le cache du back), `npm run check:islamic-funds` (82 vérifications) et `tests/islamicFunds.test.jsx` (5). Fixtures : `islamic_funds_2026_11_23.json`, sortie de la **vraie route** (application montée, vrai `EDGARService` avec le contact SEC du poste, ISIN tirés d'une base SQLite d'EXEMPLE en mémoire : le poste n'a pas de clé FMP) — EOG, CRWD, RIO, NVO, AIXA.DE, VOXR (deux ISIN : conflit), ZZZZQ (aucun ISIN), base injoignable, SEC muette simulée (503) — `gen_islamic_funds_2026_11_23.py` ; `islamic_funds_prod_2026_11_23.json` : le corps de RIO servi par la production, lu au MCP (lignes identiques à la vraie route, épinglé ; seule `isin_source` diffère). Règles :
+- **Un signal, jamais un verdict** : `held: false` se lit « Non détenu au rapport du … », jamais « non conforme » ; le sens servi est traduit, une note renvoie au certificateur. Mots de verdict, icônes de validation et teintes de gain ou de perte interdits dans les trois fichiers (le check les cherche).
+- **`held` est un tri-état** (`=== true` / `=== false`) ; `null` porte sa raison servie (six raisons : cinq du service, `portfolio_store_unreachable` de la route), une raison inconnue garde son code. Sans ISIN sûr, la raison est dite une fois en tête et aucune présence n'est affirmée.
+- **`percent_of_net_assets` est déjà EN POUR CENT** (EOG chez SPUS : 0,1994 → « 0,20 % » ; RIO chez Amana Developing World : « 3,69 % ») : `formatPercent({alreadyPercent: true})`, aucune multiplication (le check la cherche). Montants en dollars par le nom du champ N-PORT (`value_usd`), jamais par une devise de profil. Les montants ne sont lus que sur une ligne détenue.
+- **Les deux compteurs sont servis**, jamais recomptés ; les lignes restent dans l'ordre servi ; le seuil d'âge du back n'est pas recopié (`stale` tri-état, seul `true` affiche une note avec l'âge servi).
+- **Le 503 (SEC muette) est une erreur, pas une absence** : l'écran dit qu'une panne ne se lit jamais « non détenu ». Aucune gate US, aucun `out_of_coverage` : la route répond 200 pour tout symbole.
+
 ### Discovery — the screener stops describing the portfolio and starts searching
 
 Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`

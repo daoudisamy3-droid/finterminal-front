@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import HalalStatusCard from '../../components/halal/HalalStatusCard';
+import IslamicFundsCard from '../../components/halal/IslamicFundsCard';
 
 /**
  * Onglet « Halal » — un onglet et non un badge d'en-tête.
@@ -23,6 +24,10 @@ export default function HalalTab() {
     <div className="p-6 space-y-4">
       <div className="max-w-3xl">
         <HalalStatusCard symbol={upperSymbol} />
+      </div>
+      {/* R14-2 : sous la saisie du certificateur, jamais à sa place. */}
+      <div className="max-w-3xl">
+        <IslamicFundsCard symbol={upperSymbol} />
       </div>
     </div>
   );

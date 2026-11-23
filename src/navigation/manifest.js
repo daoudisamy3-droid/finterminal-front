@@ -76,6 +76,7 @@ export const NAV = [
           get(`${T}/peers`),
           get(`${T}/filing-alerts`),
           get(`${T}/halal`),
+          get(`${T}/islamic-funds`),
         ],
       },
       {

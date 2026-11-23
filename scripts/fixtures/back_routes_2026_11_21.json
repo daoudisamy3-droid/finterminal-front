@@ -1,13 +1,13 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "b384242e39fc3bb251ebee7bf33882962245033b",
-    "back_commit_date": "2026-11-23T08:43:16+01:00",
+    "back_commit": "92fc1c0008b011c1120a60e234909be8ead18026",
+    "back_commit_date": "2026-11-23T16:22:33+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
-  "api_route_count": 137,
-  "api_path_count": 132,
-  "mcp_tool_count": 118,
+  "api_route_count": 138,
+  "api_path_count": 133,
+  "mcp_tool_count": 119,
   "routes": [
     {
       "method": "GET",
@@ -805,6 +805,13 @@
       "path": "/api/v1/ticker/{symbol}/intraday-volatility",
       "name": "get_intraday_volatility",
       "module": "app.routes.ticker",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/islamic-funds",
+      "name": "get_islamic_funds",
+      "module": "app.routes.islamic_funds",
       "include_in_schema": true
     },
     {
