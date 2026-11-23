@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { normalizeRecents, pushRecent } from '../utils/recents';
 
 // État d'interface (lot 3 du labo) : les données restent dans TanStack Query.
 // F3-a y a mis le thème, F3-d la bascule « Tout / un seul » (`solo`, non
-// persisté) ; les récents viendront avec F3-f. La largeur du rail garde sa clé
+// persisté), F3-f les titres récents. La largeur du rail garde sa clé
 // `ft.rail` (F1-d2).
 
 // Le thème vit sur <html data-theme> : les jetons de tokens.css s'y branchent.
@@ -56,6 +57,11 @@ export const useUiStore = create(
       solo: {},
       setSolo: (group, block) =>
         set((s) => ({ solo: { ...s.solo, [group]: block ?? null } })),
+      // Titres récents du rail (F3-f), persistés sous `ft-ui` (version inchangée :
+      // une clé de plus, index.html ne lit que `theme`).
+      recents: [],
+      pushRecent: (symbol) => set((s) => ({ recents: pushRecent(s.recents, symbol) })),
+      clearRecents: () => set({ recents: [] }),
       toggleTheme: () =>
         set((s) => {
           const next = s.theme === 'light' ? 'dark' : 'light';
@@ -68,9 +74,14 @@ export const useUiStore = create(
       // index.html ne relit que la version 1 : la changer exige de l'y suivre.
       version: 1,
       storage: createJSONStorage(() => safeStorage),
-      partialize: (s) => ({ theme: s.theme }),
-      // Une valeur stockée hors des deux thèmes retombe sur le sombre.
-      merge: (persisted, current) => ({ ...current, theme: asTheme(persisted?.theme) }),
+      partialize: (s) => ({ theme: s.theme, recents: s.recents }),
+      // Une valeur stockée hors des deux thèmes retombe sur le sombre ; une liste
+      // de récents illisible, sur une liste vide.
+      merge: (persisted, current) => ({
+        ...current,
+        theme: asTheme(persisted?.theme),
+        recents: normalizeRecents(persisted?.recents),
+      }),
       onRehydrateStorage: () => (state) => {
         if (state) applyTheme(state.theme);
       },
