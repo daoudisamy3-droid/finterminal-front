@@ -1,0 +1,2148 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/equity-valuation du back (main apres #342), application montee dans le processus, vrais EDGARService (contact SEC du poste) et YFinanceService ; lecteur FRED REMPLACE par l'export public fredgraph.csv de la meme serie (le poste n'a pas FRED_API_KEY) ; lu le 2026-11-23",
+  "KO": {
+    "_http_status": 200,
+    "_params": {},
+    "source": "edgar",
+    "data": {
+      "symbol": "KO",
+      "entity_name": "COCA COLA CO",
+      "cik": "0000021344",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 96.99,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.06895794123698,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 0.489655441608971,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 0.23829170389398663,
+          "blume": 0.489655441608971,
+          "standard_error": 0.026946320497464576,
+          "r_squared": 0.058789700224023606,
+          "weekly": 0.32571135285704284,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "market_rule",
+            "rule_key": "us_market",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 259,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 2.1,
+        "n_ttm": 4,
+        "frequency": 4,
+        "last_amount": 0.53,
+        "last_ex_date": "2026-09-15",
+        "d0_regular": 2.12,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": -0.009434,
+        "dps_growth_5y": 0.044617,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.021858,
+          "computed_ttm": 0.021652,
+          "served": 0.0219,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": -0.0019,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "ttm",
+        "d0": 2.1,
+        "reverse_gordon": {
+          "value": 0.046304,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -2.265,
+          "dps_growth_5y": 0.044617,
+          "minus_dps_growth_5y_pp": 0.169
+        },
+        "gordon_grid": {
+          "value": 43.7518,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 35.9748,
+            "0.02": 43.7518,
+            "0.03": 55.5214
+          },
+          "value_over_price": {
+            "0.01": 0.3709,
+            "0.02": 0.4511,
+            "0.03": 0.5724
+          },
+          "swing": 0.4468,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 48.7964,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 9.8041,
+          "present_value_terminal": 38.9923,
+          "terminal_share": 0.7991,
+          "dividend_at_end_of_stage_one": 2.6122,
+          "value_over_price": 0.5031,
+          "stage_one_growth": 0.044617,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 5,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": 48.5742,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 32169000000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 4313000000.0,
+        "shares_basis": "shares_outstanding_diluted",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 7.4586,
+        "eps_next": 3.34958,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 26,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": 0.5008,
+        "negative_value": false,
+        "book_weight": 0.1536,
+        "roe_next": 0.4491,
+        "roe_next_minus_cost_of_equity_pp": 38.013,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": 0.03729,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": 0.046304,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 13.0038,
+          "observed_basis": "price / B0",
+          "roe_next": 0.449089,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": 6.5125,
+            "0.01": 7.4475,
+            "0.02": 8.7644,
+            "0.03": 10.7575
+          },
+          "swing": 0.3777
+        },
+        "forward_pe": {
+          "status": "computed",
+          "reason": null,
+          "observed": 28.9559,
+          "observed_basis": "price / EPS1",
+          "payout_forward": 0.6269,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": {
+            "0.01": 10.7401,
+            "0.02": 13.0619,
+            "0.03": 16.5756
+          },
+          "swing": 0.4468
+        },
+        "sustainable_growth": {
+          "value": 0.167535,
+          "status": "computed",
+          "reason": null,
+          "above_cost_of_equity": true,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:05Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "KO",
+    "family": "equity_valuation"
+  },
+  "JPM": {
+    "_http_status": 200,
+    "_params": {},
+    "source": "edgar",
+    "data": {
+      "symbol": "JPM",
+      "entity_name": "JPMORGAN CHASE & CO",
+      "cik": "0000019617",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 310.53,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "unclassified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.08538290788695543,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 0.923031870368217,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 0.8851221945794284,
+          "blume": 0.923031870368217,
+          "standard_error": 0.03144877020340911,
+          "r_squared": 0.38751594975296294,
+          "weekly": 1.025429820086023,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "market_rule",
+            "rule_key": "us_market",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "unclassified",
+        "balance_sheet_note": "Bilan non classé : `/cost-of-capital` ne sert ni WACC ni MEDAF. Le MEDAF ne lit pas le bilan (taux sans risque, bêta, prime), il est donc servi ici ; seul le WACC exige un bilan classé."
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 172,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 6.15,
+        "n_ttm": 4,
+        "frequency": 4,
+        "last_amount": 1.65,
+        "last_ex_date": "2026-10-06",
+        "d0_regular": 6.6,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": -0.068182,
+        "dps_growth_5y": 0.090431,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.021254,
+          "computed_ttm": 0.019805,
+          "served": 0.0213,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": -0.0022,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "ttm",
+        "d0": 6.15,
+        "reverse_gordon": {
+          "value": 0.064305,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -2.108,
+          "dps_growth_5y": 0.090431,
+          "minus_dps_growth_5y_pp": -2.613
+        },
+        "gordon_grid": {
+          "value": 95.9425,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 82.3993,
+            "0.02": 95.9425,
+            "0.03": 114.3764
+          },
+          "value_over_price": {
+            "0.01": 0.2654,
+            "0.02": 0.309,
+            "0.03": 0.3683
+          },
+          "swing": 0.3333,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 129.3762,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 31.1817,
+          "present_value_terminal": 98.1945,
+          "terminal_share": 0.759,
+          "dividend_at_end_of_stage_one": 9.4813,
+          "value_over_price": 0.4166,
+          "stage_one_growth": 0.090431,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 5,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": 280.0699,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 362438000000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 2696200000.0,
+        "shares_basis": "shares_outstanding_end",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 134.4255,
+        "eps_next": 23.91318,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 13,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": 0.9019,
+        "negative_value": false,
+        "book_weight": 0.48,
+        "roe_next": 0.1779,
+        "roe_next_minus_cost_of_equity_pp": 9.251,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": 0.014768,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": 0.064305,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 2.3101,
+          "observed_basis": "price / B0",
+          "roe_next": 0.177892,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": 2.0835,
+            "0.01": 2.2272,
+            "0.02": 2.4149,
+            "0.03": 2.6703
+          },
+          "swing": 0.1835
+        },
+        "forward_pe": {
+          "status": "computed",
+          "reason": null,
+          "observed": 12.9857,
+          "observed_basis": "price / EPS1",
+          "payout_forward": 0.2572,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": {
+            "0.01": 3.4458,
+            "0.02": 4.0121,
+            "0.03": 4.783
+          },
+          "swing": 0.3333
+        },
+        "sustainable_growth": {
+          "value": 0.132141,
+          "status": "computed",
+          "reason": null,
+          "above_cost_of_equity": true,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas.",
+        "Bilan non classé : les fonds propres servis peuvent comprendre les actions de préférence, qu'aucun concept servi ne permet de retrancher (JPM) ; B0 par action ordinaire est alors surestimé."
+      ],
+      "computed_at": "2026-11-23T09:55:07Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "JPM",
+    "family": "equity_valuation"
+  },
+  "EOG": {
+    "_http_status": 200,
+    "_params": {},
+    "source": "edgar",
+    "data": {
+      "symbol": "EOG",
+      "entity_name": "EOG RESOURCES, INC.",
+      "cik": "0000821189",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 148.6,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.07617753334212643,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 0.6801459984729928,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 0.5226059678701386,
+          "blume": 0.6801459984729928,
+          "standard_error": 0.05081655414910719,
+          "r_squared": 0.07789578912425889,
+          "weekly": 0.5666051808693752,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "portfolio_mapping",
+            "rule_key": "EOG",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 155,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 4.08,
+        "n_ttm": 4,
+        "frequency": 4,
+        "last_amount": 1.02,
+        "last_ex_date": "2026-10-16",
+        "d0_regular": 4.08,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": 0.0,
+        "dps_growth_5y": 0.227951,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.027456,
+          "computed_ttm": 0.027456,
+          "served": 0.0296,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": -0.0724,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "ttm",
+        "d0": 4.08,
+        "reverse_gordon": {
+          "value": 0.047419,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -2.876,
+          "dps_growth_5y": 0.227951,
+          "minus_dps_growth_5y_pp": -18.053
+        },
+        "gordon_grid": {
+          "value": 74.0794,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 62.2689,
+            "0.02": 74.0794,
+            "0.03": 91.0053
+          },
+          "value_over_price": {
+            "0.01": 0.419,
+            "0.02": 0.4985,
+            "0.03": 0.6124
+          },
+          "swing": 0.3879,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 174.1148,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 30.8356,
+          "present_value_terminal": 143.2792,
+          "terminal_share": 0.8229,
+          "dividend_at_end_of_stage_one": 11.3911,
+          "value_over_price": 1.1717,
+          "stage_one_growth": 0.227951,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 5,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": 247.2153,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 29833000000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 546000000.0,
+        "shares_basis": "shares_outstanding_diluted",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 54.6392,
+        "eps_next": 18.83225,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 27,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": 1.6636,
+        "negative_value": false,
+        "book_weight": 0.221,
+        "roe_next": 0.3447,
+        "roe_next_minus_cost_of_equity_pp": 26.849,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": -0.079951,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": 0.047419,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 2.7197,
+          "observed_basis": "price / B0",
+          "roe_next": 0.344666,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": 4.5245,
+            "0.01": 5.0571,
+            "0.02": 5.7793,
+            "0.03": 6.8143
+          },
+          "swing": 0.304
+        },
+        "forward_pe": {
+          "status": "computed",
+          "reason": null,
+          "observed": 7.8907,
+          "observed_basis": "price / EPS1",
+          "payout_forward": 0.2166,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": {
+            "0.01": 3.3065,
+            "0.02": 3.9336,
+            "0.03": 4.8324
+          },
+          "swing": 0.3879
+        },
+        "sustainable_growth": {
+          "value": 0.269994,
+          "status": "computed",
+          "reason": null,
+          "above_cost_of_equity": true,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:10Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "EOG",
+    "family": "equity_valuation"
+  },
+  "KO_REGULAR": {
+    "_http_status": 200,
+    "_params": {
+      "d0_basis": "regular"
+    },
+    "source": "edgar",
+    "data": {
+      "symbol": "KO",
+      "entity_name": "COCA COLA CO",
+      "cik": "0000021344",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 96.99,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "regular",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.06895794123698,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 0.489655441608971,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 0.23829170389398663,
+          "blume": 0.489655441608971,
+          "standard_error": 0.026946320497464576,
+          "r_squared": 0.058789700224023606,
+          "weekly": 0.32571135285704284,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "market_rule",
+            "rule_key": "us_market",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 259,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 2.1,
+        "n_ttm": 4,
+        "frequency": 4,
+        "last_amount": 0.53,
+        "last_ex_date": "2026-09-15",
+        "d0_regular": 2.12,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": -0.009434,
+        "dps_growth_5y": 0.044617,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.021858,
+          "computed_ttm": 0.021652,
+          "served": 0.0219,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": -0.0019,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "regular",
+        "d0": 2.12,
+        "reverse_gordon": {
+          "value": 0.046093,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -2.287,
+          "dps_growth_5y": 0.044617,
+          "minus_dps_growth_5y_pp": 0.148
+        },
+        "gordon_grid": {
+          "value": 44.1685,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 36.3174,
+            "0.02": 44.1685,
+            "0.03": 56.0502
+          },
+          "value_over_price": {
+            "0.01": 0.3744,
+            "0.02": 0.4554,
+            "0.03": 0.5779
+          },
+          "swing": 0.4468,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 49.2611,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 9.8975,
+          "present_value_terminal": 39.3636,
+          "terminal_share": 0.7991,
+          "dividend_at_end_of_stage_one": 2.6371,
+          "value_over_price": 0.5079,
+          "stage_one_growth": 0.044617,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 5,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": 48.5742,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 32169000000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 4313000000.0,
+        "shares_basis": "shares_outstanding_diluted",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 7.4586,
+        "eps_next": 3.34958,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 26,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": 0.5008,
+        "negative_value": false,
+        "book_weight": 0.1536,
+        "roe_next": 0.4491,
+        "roe_next_minus_cost_of_equity_pp": 38.013,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": 0.03729,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": 0.046093,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 13.0038,
+          "observed_basis": "price / B0",
+          "roe_next": 0.449089,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": 6.5125,
+            "0.01": 7.4475,
+            "0.02": 8.7644,
+            "0.03": 10.7575
+          },
+          "swing": 0.3777
+        },
+        "forward_pe": {
+          "status": "computed",
+          "reason": null,
+          "observed": 28.9559,
+          "observed_basis": "price / EPS1",
+          "payout_forward": 0.6329,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": {
+            "0.01": 10.8424,
+            "0.02": 13.1863,
+            "0.03": 16.7335
+          },
+          "swing": 0.4468
+        },
+        "sustainable_growth": {
+          "value": 0.164854,
+          "status": "computed",
+          "reason": null,
+          "above_cost_of_equity": true,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:12Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "KO",
+    "family": "equity_valuation"
+  },
+  "EOG_DIX_ANS": {
+    "_http_status": 200,
+    "_params": {
+      "stage_one_years": 10
+    },
+    "source": "edgar",
+    "data": {
+      "symbol": "EOG",
+      "entity_name": "EOG RESOURCES, INC.",
+      "cik": "0000821189",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 148.6,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 10,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.07617753334212643,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 0.6801459984729928,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 0.5226059678701386,
+          "blume": 0.6801459984729928,
+          "standard_error": 0.05081655414910719,
+          "r_squared": 0.07789578912425889,
+          "weekly": 0.5666051808693752,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "portfolio_mapping",
+            "rule_key": "EOG",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 155,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 4.08,
+        "n_ttm": 4,
+        "frequency": 4,
+        "last_amount": 1.02,
+        "last_ex_date": "2026-10-16",
+        "d0_regular": 4.08,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": 0.0,
+        "dps_growth_5y": 0.227951,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.027456,
+          "computed_ttm": 0.027456,
+          "served": 0.0296,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": -0.0724,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "ttm",
+        "d0": 4.08,
+        "reverse_gordon": {
+          "value": 0.047419,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -2.876,
+          "dps_growth_5y": 0.227951,
+          "minus_dps_growth_5y_pp": -18.053
+        },
+        "gordon_grid": {
+          "value": 74.0794,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 62.2689,
+            "0.02": 74.0794,
+            "0.03": 91.0053
+          },
+          "value_over_price": {
+            "0.01": 0.419,
+            "0.02": 0.4985,
+            "0.03": 0.6124
+          },
+          "swing": 0.3879,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 367.5963,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 90.4757,
+          "present_value_terminal": 277.1206,
+          "terminal_share": 0.7539,
+          "dividend_at_end_of_stage_one": 31.8032,
+          "value_over_price": 2.4737,
+          "stage_one_growth": 0.227951,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 10,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": 247.2153,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 29833000000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 546000000.0,
+        "shares_basis": "shares_outstanding_diluted",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 54.6392,
+        "eps_next": 18.83225,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 27,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": 1.6636,
+        "negative_value": false,
+        "book_weight": 0.221,
+        "roe_next": 0.3447,
+        "roe_next_minus_cost_of_equity_pp": 26.849,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": -0.079951,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": 0.047419,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 2.7197,
+          "observed_basis": "price / B0",
+          "roe_next": 0.344666,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": 4.5245,
+            "0.01": 5.0571,
+            "0.02": 5.7793,
+            "0.03": 6.8143
+          },
+          "swing": 0.304
+        },
+        "forward_pe": {
+          "status": "computed",
+          "reason": null,
+          "observed": 7.8907,
+          "observed_basis": "price / EPS1",
+          "payout_forward": 0.2166,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": {
+            "0.01": 3.3065,
+            "0.02": 3.9336,
+            "0.03": 4.8324
+          },
+          "swing": 0.3879
+        },
+        "sustainable_growth": {
+          "value": 0.269994,
+          "status": "computed",
+          "reason": null,
+          "above_cost_of_equity": true,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:14Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "EOG",
+    "family": "equity_valuation"
+  },
+  "MPWR": {
+    "_http_status": 200,
+    "_params": {},
+    "source": "edgar",
+    "data": {
+      "symbol": "MPWR",
+      "entity_name": "Monolithic Power Systems, Inc.",
+      "cik": "0001280452",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 1142.05,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.1194191176982455,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 1.8210848996898545,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 2.225499850283365,
+          "blume": 1.8210848996898545,
+          "standard_error": 0.06813750285578028,
+          "r_squared": 0.46006538259242036,
+          "weekly": 1.8999284210016716,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "market_rule",
+            "rule_key": "us_market",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 51,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 7.56,
+        "n_ttm": 4,
+        "frequency": 4,
+        "last_amount": 2.0,
+        "last_ex_date": "2026-09-30",
+        "d0_regular": 8.0,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": -0.055,
+        "dps_growth_5y": 0.255541,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.007005,
+          "computed_ttm": 0.00662,
+          "served": 0.007,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": 0.0007,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "ttm",
+        "d0": 7.56,
+        "reverse_gordon": {
+          "value": 0.112058,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -0.736,
+          "dps_growth_5y": 0.255541,
+          "minus_dps_growth_5y_pp": -14.348
+        },
+        "gordon_grid": {
+          "value": 77.5625,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 69.7831,
+            "0.02": 77.5625,
+            "0.03": 87.082
+          },
+          "value_over_price": {
+            "0.01": 0.0611,
+            "0.02": 0.0679,
+            "0.03": 0.0763
+          },
+          "swing": 0.223,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 191.7104,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 54.0393,
+          "present_value_terminal": 137.6712,
+          "terminal_share": 0.7181,
+          "dividend_at_end_of_stage_one": 23.5872,
+          "value_over_price": 0.1679,
+          "stage_one_growth": 0.255541,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 5,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": 244.8484,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 3073629000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 47877000.0,
+        "shares_basis": "shares_outstanding_end",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 64.1984,
+        "eps_next": 29.23958,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 15,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": 0.2144,
+        "negative_value": false,
+        "book_weight": 0.2622,
+        "roe_next": 0.4555,
+        "roe_next_minus_cost_of_equity_pp": 33.604,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": 0.099404,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": 0.112058,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 17.7894,
+          "observed_basis": "price / B0",
+          "roe_next": 0.455456,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": 3.8139,
+            "0.01": 4.0711,
+            "0.02": 4.38,
+            "0.03": 4.758
+          },
+          "swing": 0.1568
+        },
+        "forward_pe": {
+          "status": "computed",
+          "reason": null,
+          "observed": 39.0584,
+          "observed_basis": "price / EPS1",
+          "payout_forward": 0.2586,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": {
+            "0.01": 2.3866,
+            "0.02": 2.6527,
+            "0.03": 2.9782
+          },
+          "swing": 0.223
+        },
+        "sustainable_growth": {
+          "value": 0.337696,
+          "status": "computed",
+          "reason": null,
+          "above_cost_of_equity": true,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:17Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "MPWR",
+    "family": "equity_valuation"
+  },
+  "ARDX": {
+    "_http_status": 200,
+    "_params": {},
+    "source": "edgar",
+    "data": {
+      "symbol": "ARDX",
+      "entity_name": "ARDELYX, INC.",
+      "cik": "0001437402",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 2.99,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.09328711467478776,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 1.131586139176458,
+          "status": "computed",
+          "reason": null,
+          "observations": 1254,
+          "raw": 1.1963972226514297,
+          "blume": 1.131586139176458,
+          "standard_error": 0.13005115021160585,
+          "r_squared": 0.06331568588286021,
+          "weekly": 0.909326172994219,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^GSPC",
+            "name": "S&P 500",
+            "selection": "market_rule",
+            "rule_key": "us_market",
+            "currency": "USD",
+            "currency_mismatch": false,
+            "close_time_mismatch": false,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 0,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "no_dividend_rows",
+        "d0_ttm": null,
+        "d0_regular": null,
+        "n_ttm": null,
+        "frequency": null,
+        "last_amount": null,
+        "last_ex_date": null,
+        "ttm_over_regular_minus_1": null,
+        "dps_growth_5y": null,
+        "dps_growth_5y_years": null,
+        "yield_check": null,
+        "source_status": "empty"
+      },
+      "ddm": {
+        "status": "undefined",
+        "reason": "no_dividend_rows",
+        "d0_basis": "ttm",
+        "d0": null
+      },
+      "residual_income": {
+        "value": -2.1168,
+        "status": "computed",
+        "reason": null,
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 166949000.0,
+        "equity_tag": "StockholdersEquity",
+        "form": "10-K",
+        "shares": 244351501.0,
+        "shares_basis": "shares_outstanding_end",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 0.6832,
+        "eps_next": -0.19747,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 7,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "value_over_price": -0.708,
+        "negative_value": true,
+        "book_weight": -0.3228,
+        "roe_next": -0.289,
+        "roe_next_minus_cost_of_equity_pp": -38.231,
+        "note": "valeur servie avec son signe : un résultat résiduel négatif (BPA prévu sous r × B0) donne une valeur sous les fonds propres, et sous zéro si le BPA prévu est une perte",
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "computed",
+        "reason": null,
+        "growth_by_default": null,
+        "implied_growth": {
+          "price_to_book": {
+            "value": 0.206522,
+            "status": "computed",
+            "reason": null,
+            "formula": "(r·PB − ROE1) / (PB − 1)"
+          },
+          "forward_pe": {
+            "value": null,
+            "same_as": "ddm.reverse_gordon"
+          }
+        },
+        "price_to_book": {
+          "observed": 4.3763,
+          "observed_basis": "price / B0",
+          "roe_next": -0.289023,
+          "formula": "(ROE1 − g) / (r − g)",
+          "grid": {
+            "0.00": -3.0982,
+            "0.01": -3.5903,
+            "0.02": -4.2166,
+            "0.03": -5.0409
+          },
+          "swing": 0.344
+        },
+        "forward_pe": {
+          "status": "undefined",
+          "reason": "no_dividend_rows",
+          "observed": null,
+          "observed_basis": "price / EPS1",
+          "payout_forward": null,
+          "payout_basis": "D0 / EPS1",
+          "formula": "D0(1+g) / EPS1 / (r − g)",
+          "grid": null,
+          "swing": null
+        },
+        "sustainable_growth": {
+          "value": null,
+          "status": "undefined",
+          "reason": "no_dividend_rows",
+          "above_cost_of_equity": null,
+          "formula": "ROE1 × (1 − D0 / EPS1)",
+          "role": "constat, jamais la croissance d'un multiple (C3)"
+        },
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:18Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "ARDX",
+    "family": "equity_valuation"
+  },
+  "RIO": {
+    "_http_status": 200,
+    "_params": {},
+    "source": "edgar",
+    "data": {
+      "symbol": "RIO",
+      "entity_name": "RIO TINTO PLC",
+      "cik": "0000863064",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "price": 72.73,
+      "price_date": "2026-11-20",
+      "price_unavailable_reason": null,
+      "balance_sheet": "classified",
+      "shape_version": "v2",
+      "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+      "measurement_doc": "docs/phase0/ddm-residual-income.md",
+      "params": {
+        "d0_basis": "ttm",
+        "stage_one_growth": null,
+        "stage_one_years": 5,
+        "terminal_growth": null,
+        "equity_risk_premium": null
+      },
+      "cost_of_equity": {
+        "value": 0.08717361765607594,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+        "risk_free_rate": {
+          "value": 0.0504,
+          "status": "computed",
+          "reason": null,
+          "observation_date": "2026-11-19",
+          "value_percent": 5.04,
+          "currency": "USD",
+          "series_id": "DGS10",
+          "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+          "source": "fred",
+          "frequency": "daily",
+          "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)"
+        },
+        "equity_risk_premium": {
+          "value": 0.0379,
+          "status": "assumption",
+          "reason": null,
+          "source": "damodaran",
+          "overridden": false,
+          "as_of": "2026-11-01",
+          "author": "Aswath Damodaran (NYU Stern)",
+          "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+          "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+          "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+          "measured_on": "2026-11-21",
+          "update_procedure": "python -m scripts.measure_equity_risk_premium",
+          "context": {
+            "sp500_level": 7580.0,
+            "us_treasury_10y": 0.0494
+          },
+          "age_days": 22,
+          "stale": false,
+          "stale_after_days": 45
+        },
+        "beta": {
+          "value": 0.970280149236832,
+          "status": "computed",
+          "reason": null,
+          "observations": 1228,
+          "raw": 0.9556420137863165,
+          "blume": 0.970280149236832,
+          "standard_error": 0.060542514281697116,
+          "r_squared": 0.16890088121527153,
+          "weekly": 1.1378596958641036,
+          "source": "finterminal:ticker/risk-metrics",
+          "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+          "retained": "blume",
+          "benchmark": {
+            "symbol": "^FTSE",
+            "name": "FTSE 100",
+            "selection": "portfolio_mapping",
+            "rule_key": "RIO",
+            "currency": "GBP",
+            "currency_mismatch": true,
+            "close_time_mismatch": true,
+            "unavailable_reason": null
+          },
+          "observations_required": 378
+        },
+        "balance_sheet": "classified",
+        "balance_sheet_note": null
+      },
+      "dividends": {
+        "source": "yfinance",
+        "rows_served": 72,
+        "future_rows_excluded": 0,
+        "window_days": 365,
+        "status": "payer",
+        "d0_ttm": 4.65,
+        "n_ttm": 2,
+        "frequency": 2,
+        "last_amount": 2.11,
+        "last_ex_date": "2026-08-14",
+        "d0_regular": 4.22,
+        "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+        "ttm_over_regular_minus_1": 0.101896,
+        "dps_growth_5y": -0.006828,
+        "dps_growth_5y_years": [
+          2020,
+          2025
+        ],
+        "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+        "yield_check": {
+          "computed_regular": 0.058023,
+          "computed_ttm": 0.063935,
+          "served": 0.0639,
+          "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+          "relative_gap": -0.092,
+          "max_relative_gap": 0.2,
+          "check": "passes",
+          "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+        },
+        "source_status": "loaded"
+      },
+      "ddm": {
+        "status": "computed",
+        "reason": null,
+        "d0_basis": "ttm",
+        "d0": 4.65,
+        "reverse_gordon": {
+          "value": 0.021842,
+          "status": "computed",
+          "formula": "g* = (r·P − D₀) / (P + D₀)",
+          "minus_cost_of_equity_pp": -6.533,
+          "dps_growth_5y": -0.006828,
+          "minus_dps_growth_5y_pp": 2.867
+        },
+        "gordon_grid": {
+          "value": 70.6081,
+          "status": "computed",
+          "reason": null,
+          "growth_rates": [
+            0.01,
+            0.02,
+            0.03
+          ],
+          "values": {
+            "0.01": 60.8563,
+            "0.02": 70.6081,
+            "0.03": 83.7712
+          },
+          "value_over_price": {
+            "0.01": 0.8367,
+            "0.02": 0.9708,
+            "0.03": 1.1518
+          },
+          "swing": 0.3245,
+          "swing_rule": "(V(3 %) − V(1 %)) / V(2 %)",
+          "note": "valeur de Gordon à trois croissances ; `value` est la colonne 2 %, jamais à lire sans les deux autres"
+        },
+        "two_stage": {
+          "value": 62.7952,
+          "status": "computed",
+          "reason": null,
+          "present_value_stage_one": 17.8708,
+          "present_value_terminal": 44.9244,
+          "terminal_share": 0.7154,
+          "dividend_at_end_of_stage_one": 4.4934,
+          "value_over_price": 0.8634,
+          "stage_one_growth": -0.006828,
+          "stage_one_growth_source": "dps_growth_5y",
+          "stage_one_years": 5,
+          "terminal_growth": {
+            "value": 0.02,
+            "status": "assumption",
+            "reason": null,
+            "source": "default",
+            "requested": 0.02,
+            "default": 0.02,
+            "capped_by_risk_free": false,
+            "risk_free_cap": 0.0504,
+            "rule": "croissance perpétuelle plafonnée par le taux sans risque servi ; défaut 2.0%, l'inflation de long terme visée par la Fed et la BCE"
+          }
+        }
+      },
+      "residual_income": {
+        "value": null,
+        "status": "undefined",
+        "reason": "foreign_private_issuer_adr_ratio_unknown",
+        "formula": "B0 + (EPS1 - r * B0) / r",
+        "growth_of_residual_income": 0.0,
+        "missing_inputs": [],
+        "book_fiscal_year": 2025,
+        "stockholders_equity": 62203000000.0,
+        "equity_tag": "EquityAttributableToOwnersOfParent",
+        "form": "20-F",
+        "shares": 1638000000.0,
+        "shares_basis": "shares_outstanding_diluted",
+        "split_factor_since_filing": 1.0,
+        "book_value_per_share": 37.975,
+        "eps_next": 8.414,
+        "eps_next_period_end": "2026-12-31",
+        "eps_source": "yfinance",
+        "eps_analysts": 5,
+        "currencies": {
+          "accounts": "USD",
+          "estimate": "USD",
+          "quote": "USD"
+        },
+        "currency_unverified": false,
+        "estimates_status": "loaded"
+      },
+      "justified_multiples": {
+        "status": "undefined",
+        "reason": "foreign_private_issuer_adr_ratio_unknown",
+        "growth_by_default": null,
+        "implied_growth": null,
+        "price_to_book": null,
+        "forward_pe": null,
+        "sustainable_growth": null,
+        "measurement_doc": "docs/phase0/multiples-justifies.md"
+      },
+      "limits": [
+        "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+        "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+      ],
+      "computed_at": "2026-11-23T09:55:21Z",
+      "as_of_session": "2026-11-22"
+    },
+    "symbol": "RIO",
+    "family": "equity_valuation"
+  },
+  "AIXA.DE": {
+    "_http_status": 404,
+    "_params": {},
+    "error": "out_of_coverage",
+    "detail": "DDM et residual income — le coût des fonds propres et les fonds propres par action sont lus sur le même chemin SEC que `/cost-of-capital`.",
+    "symbol": "AIXA.DE"
+  }
+}

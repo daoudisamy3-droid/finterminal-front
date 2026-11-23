@@ -125,6 +125,8 @@ export const NAV = [
         // `/quality` sert le bloc ROIC − WACC.
         backRoutes: [
           get(`${T}/dcf`),
+          // R36-2 : DDM et résultat résiduel, vue Intrinsèque, après le DCF.
+          get(`${T}/equity-valuation`),
           get(`${T}/relative-valuation`),
           get(`${T}/valuation-bands`),
           get(`${T}/shareholder-returns`),
@@ -679,8 +681,6 @@ export const EXCLUDED_ROUTES = {
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
 export const PENDING_ROUTES = {
-  [get(`${T}/equity-valuation`)]:
-    "Ligne R36-2 du back (DDM et revenu résiduel dans Valorisation › Valeur intrinsèque), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
   [get(`${T}/comment-letters`)]:
     "Ligne R39-2 du back (lettres de commentaires de la SEC), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
   [get(`${T}/earnings-documents`)]:

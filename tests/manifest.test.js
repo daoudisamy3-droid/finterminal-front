@@ -126,10 +126,11 @@ describe('couverture des routes (F2-k)', () => {
     // R2-3 (2026-11-23) : le gel du back régénéré porte `/earnings-documents`
     // (back #486, lot 13-2b), qu'aucun écran ne lit encore — en attente de la
     // ligne front F24, pas exclue : la décision d'afficher est prise.
+    // R36-2 (2026-11-23) : `/equity-valuation` quitte l'attente, la vue
+    // Intrinsèque la lit (fixture produite par la vraie route).
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
       'GET /api/v1/ticker/{symbol}/comment-letters',
       'GET /api/v1/ticker/{symbol}/earnings-documents',
-      'GET /api/v1/ticker/{symbol}/equity-valuation',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
@@ -151,7 +152,8 @@ describe('couverture des routes (F2-k)', () => {
     const out = execFileSync(process.execPath, [join(repo, 'scripts', 'check-route-coverage.mjs'), '--strict'], {
       encoding: 'utf8',
     });
-    expect(out).toContain('en attente : 3 / orphelines : 0');
+    // R36-2 : `/equity-valuation` passe d'en attente à affichée (125 → 126).
+    expect(out).toContain('affichees : 126 / exclues : 9 / en attente : 2 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
