@@ -1,4 +1,5 @@
-import { SectionHeader, DataUnavailable, LoadingSkeleton } from '../ui';
+import { DataUnavailable, LoadingSkeleton } from '../ui';
+import Panel from '../panel/Panel';
 import { usePortfolioRisk } from '../../hooks/usePortfolioRisk';
 import { formatDateShort } from '../../utils/date';
 import { weightsPricedAtLabel } from './riskLabels';
@@ -27,10 +28,9 @@ export default function RiskSection() {
 
   if (isLoading) {
     return (
-      <div>
-        <SectionHeader title="Risque" />
+      <Panel title="Risque">
         <LoadingSkeleton className="h-64" />
-      </div>
+      </Panel>
     );
   }
 
@@ -38,10 +38,9 @@ export default function RiskSection() {
 
   if (isError || !data) {
     return (
-      <div>
-        <SectionHeader title="Risque" />
+      <Panel title="Risque">
         <DataUnavailable reason="Mesure de risque indisponible" />
-      </div>
+      </Panel>
     );
   }
 
@@ -64,10 +63,10 @@ export default function RiskSection() {
   // antérieure à v7, sans `risk_contribution`) ne rend simplement rien.
   const contribution = riskContributionView(data);
 
+  // Cadre commun (F3-c) : il porte le titre et la vue agrandie, d'où plus de
+  // SectionHeader ici. Agrandi, le contenu quitte la page pour le dialogue.
   return (
-    <div>
-      <SectionHeader title="Risque" />
-
+    <Panel title="Risque">
       <div className="space-y-4">
         <RiskVolatilityBanner portfolio={portfolio} asOf={as_of} />
 
@@ -147,6 +146,6 @@ export default function RiskSection() {
           )}
         </div>
       </div>
-    </div>
+    </Panel>
   );
 }

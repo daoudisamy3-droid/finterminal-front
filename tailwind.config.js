@@ -3,7 +3,13 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      // Ombre du cadre agrandi d'un Panel (F3-c), une par thème dans tokens.css.
+      boxShadow: {
+        elev: 'var(--ft-shadow-elev)',
+      },
       colors: {
+        // Voile sous la vue agrandie d'un Panel (F3-c).
+        overlay: 'var(--ft-overlay)',
         // Valeurs dans src/theme/tokens.css (F1-a, palette du labo).
         bg: {
           DEFAULT: 'var(--ft-bg)',

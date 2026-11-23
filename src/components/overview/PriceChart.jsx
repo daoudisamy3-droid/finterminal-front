@@ -32,8 +32,17 @@ function themeOptions(c) {
   };
 }
 
-export default function PriceChart({ symbol }) {
-  const [timeframe, setTimeframe] = useState('1A');
+/**
+ * Cours de clôture de la Synthèse, monté dans un `Panel` (F3-c) qui porte le
+ * cadre et le titre. La période peut être tenue par le parent
+ * (`timeframe`/`onTimeframeChange`) : agrandi, le graphique est DÉMONTÉ puis
+ * remonté dans le dialogue, et une période gardée ici reviendrait à « 1A ».
+ * `expanded` lui fait prendre la hauteur du dialogue.
+ */
+export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimeframeChange, expanded = false }) {
+  const [ownTimeframe, setOwnTimeframe] = useState('1A');
+  const timeframe = heldTimeframe ?? ownTimeframe;
+  const setTimeframe = onTimeframeChange ?? setOwnTimeframe;
   const containerRef = useRef(null);
   const chartRef = useRef(null);
   const seriesRef = useRef(null);
@@ -177,9 +186,13 @@ export default function PriceChart({ symbol }) {
     chartRef.current?.applyOptions(themeOptions(colors));
   }, [colors]);
 
+  // Le cadre est celui du Panel ; ici, la seule hauteur. 248 px = les 280 de
+  // l'ancienne carte moins son rembourrage.
+  const box = expanded ? 'flex-1 min-h-[320px]' : 'h-[248px]';
+
   if (isError && (!filteredData || filteredData.length === 0)) {
     return (
-      <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex items-center justify-center">
+      <div className={`${box} flex items-center justify-center`}>
         <DataUnavailable reason="Aucune donnée OHLCV disponible" />
       </div>
     );
@@ -189,7 +202,7 @@ export default function PriceChart({ symbol }) {
   const showEmpty = !isLoading && filteredData.length === 0;
 
   return (
-    <div className="bg-bg-card border border-border rounded-card p-4 h-[280px] flex flex-col">
+    <div className={`${box} flex flex-col`}>
       <div className="flex justify-end mb-3 shrink-0">
         <TimeframeToggle
           options={TIMEFRAMES}
