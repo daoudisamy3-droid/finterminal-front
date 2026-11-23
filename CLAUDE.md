@@ -931,7 +931,7 @@ Last block of the Quality tab (both its `content` and `empty` states), over the 
 - **An empty list says « aucune étagère » only if `index_complete_for_window === true`**: `false` and any non-boolean read differently (tri-state, never `Boolean`).
 - **A `null` effective date or limit carries its served reason** (`no_effect_notice_in_index`), never a bare dash; the limit is shown as served, never recomputed (no date arithmetic), and the screen says it is an upper bound (a withdrawal or replacement before it is not read).
 - **Four refusal reasons, four sentences**, refusal before error; an unknown reason, meaning or basis keeps its code and gets no invented sentence; a pre-#291 body renders nothing. A refused block removes no score.
-- No labelled « ATM » sign: that is R13-1b, back-side and still to be measured.
+- No labelled « ATM » sign in this block: the at-the-market mentions are their own block, right below (R13-3).
 
 ### Auditeur et contrôle interne (Qualité, R12-2)
 
@@ -940,6 +940,15 @@ Bloc juste avant les étagères, dans les deux états `content` et `empty` de l'
 - **L'attestation est un tri-état** (`=== true` / `=== false`) : `false` est une valeur DÉPOSÉE (DMRC), dite « Non, tel que déposé » ; `null` porte sa raison servie (`not_filed`, `conflicting_values`, `unreadable_value`).
 - **Huit raisons de refus, huit phrases**, refus avant erreur ; une raison, une forme ou une base de CIK inconnues gardent leur code ; un corps d'avant `#500` ne rend rien. `reporting_cik` (XOM, DMRC) est dit en une phrase. Un refus n'enlève aucun score.
 - Aucun mot de jugement, aucune icône de validation (ni coche ni bouclier), aucune couleur de gain ou de perte : le check les cherche.
+
+### Programme de vente d'actions au fil du marché (Qualité, R13-3)
+
+Bloc juste sous les étagères, dans les deux états `content` et `empty` de l'onglet, sur le bloc `atm_program` de `/quality` (back `#504`, arbitrage back `#502` option C, `docs/phase0/dilution-atm.md`). **Aucune requête de plus** : le bloc est sur l'ENVELOPPE, `qualityView` le recopie (`atmServed`, `atm`, `atmUnavailableReason`). Logique pure dans `utils/atmProgram.js`, libellés dans `components/quality/atmLabels.js`, rendu dans `AtmProgramBlock.jsx`, `npm run check:atm` (69 vérifications) et `tests/atmProgram.test.jsx` (6). Fixtures : `quality_atm_2026_11_23.json`, sortie de la **vraie route** (application montée, vrais `EDGARService` avec le contact SEC du poste — plein texte `efts.sec.gov` compris — et `YFinanceService`) — MSTR 31 + 1, RIOT 2 + 1, ARDX 0 + 1, CRWD 0 + 1, EOG 0 + 0, AIXA.DE, ZZZZQ — `gen_quality_atm_2026_11_23.py` ; `quality_atm_prod_2026_11_23.json` : le bloc CRWD servi par la production (identique à la vraie route, épinglé) et les comptes et bornes de la liste de MSTR, lus au MCP. Règles :
+- **Deux lignes, jamais additionnées**, dans l'ordre de l'arbitrage : « Suppléments de vente déposés » (`424B5`) puis « Enregistrements qui mentionnent un programme » (`S-3`/`F-3`) ; une phrase dit pourquoi elles ne s'additionnent pas. Le check refuse toute somme (`.count +`, `reduce(`).
+- **Une mention, jamais une émission ni un nombre d'actions** : la phrase de sens servie le dit ; « dilution » et les mots de jugement sont interdits dans les trois fichiers.
+- **`count` `null` se lit « recherche incomplète »** avec sa raison servie, jamais 0, et une liste vide sans compte n'est jamais « aucun dépôt » ; les dépôts lus restent listés. Un 0 servi est un zéro mesuré (EOG : l'index n'a aucune des cinq formes dans la fenêtre). `search_complete` est un tri-état.
+- **Chaque dépôt garde sa date, sa forme et son lien EDGAR**, dans l'ordre servi ; cinq montrés, le reste à la demande (MSTR en sert 31).
+- **Quatre raisons de refus, quatre phrases**, refus avant erreur ; une raison ou un sens inconnus gardent leur code ; un corps d'avant `#504` ne rend rien. Un refus n'enlève aucun score.
 
 ### Discovery — the screener stops describing the portfolio and starts searching
 

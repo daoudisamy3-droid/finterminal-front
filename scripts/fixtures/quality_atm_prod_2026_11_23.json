@@ -1,0 +1,60 @@
+{
+  "_provenance": "blocs atm_program servis par la PRODUCTION, lus au MCP FinTerminal (ticker_quality, years=1) le 2026-11-23 vers 13:00 UTC. CRWD : bloc recopie en entier. MSTR : 31 supplements + 1 enregistrement, recopies les comptes, le premier et le dernier supplement et l'enregistrement (les 29 autres lignes ne sont pas transcrites).",
+  "CRWD": {
+    "atm_program": {
+      "source": "sec_full_text_search",
+      "meaning": "mention_of_an_at_the_market_program_not_an_issuance",
+      "phrases": ["\"at-the-market\"", "\"at the market offering\""],
+      "as_of": "2026-11-23",
+      "window_start": "2023-11-23",
+      "search_complete": true,
+      "prospectus_supplements": {
+        "forms_read": ["424B5"],
+        "count": 0,
+        "count_unavailable_reason": null,
+        "filings": []
+      },
+      "registrations": {
+        "forms_read": ["S-3", "S-3ASR", "F-3", "F-3ASR"],
+        "count": 1,
+        "count_unavailable_reason": null,
+        "filings": [
+          {
+            "form": "S-3ASR",
+            "root_form": "S-3ASR",
+            "filing_date": "2026-09-11",
+            "accession_number": "0001104659-26-107123",
+            "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926107123/0001104659-26-107123-index.htm"
+          }
+        ]
+      }
+    },
+    "atm_program_unavailable_reason": null
+  },
+  "MSTR": {
+    "search_complete": true,
+    "prospectus_supplements_count": 31,
+    "registrations_count": 1,
+    "first_supplement": {
+      "form": "424B5",
+      "root_form": "424B5",
+      "filing_date": "2026-11-02",
+      "accession_number": "0001193125-26-442833",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526442833/0001193125-26-442833-index.htm"
+    },
+    "last_supplement": {
+      "form": "424B5",
+      "root_form": "424B5",
+      "filing_date": "2023-11-30",
+      "accession_number": "0001193125-23-285746",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312523285746/0001193125-23-285746-index.htm"
+    },
+    "registration": {
+      "form": "S-3ASR",
+      "root_form": "S-3ASR",
+      "filing_date": "2024-08-01",
+      "accession_number": "0001193125-24-191523",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524191523/0001193125-24-191523-index.htm"
+    }
+  }
+}

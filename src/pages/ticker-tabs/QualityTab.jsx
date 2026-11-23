@@ -16,6 +16,7 @@ import {
 import { QUALITY_DEFAULT_YEARS, QUALITY_YEAR_OPTIONS } from '../../components/quality/labels';
 import ShelfBlock from '../../components/quality/ShelfBlock';
 import AuditorBlock from '../../components/quality/AuditorBlock';
+import AtmProgramBlock from '../../components/quality/AtmProgramBlock';
 import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import { yearDetail } from '../../utils/quality';
 import { formatDateShort } from '../../utils/date';
@@ -156,6 +157,7 @@ export default function QualityTab() {
         />
         <AuditorBlock view={view} />
         <ShelfBlock view={view} />
+        <AtmProgramBlock view={view} />
       </div>
     );
   }
@@ -211,9 +213,12 @@ export default function QualityTab() {
 
       {/* R13-2 : hors des scores — un refus d'étagère n'en retire aucun, et
           les étagères ne dépendent pas de l'exercice détaillé choisi. Même
-          règle pour l'auditeur (R12-2), lu dans le dernier rapport annuel. */}
+          règle pour l'auditeur (R12-2), lu dans le dernier rapport annuel, et
+          pour le programme de vente au fil du marché (R13-3), juste sous les
+          étagères dont il est la suite. */}
       <AuditorBlock view={view} />
       <ShelfBlock view={view} />
+      <AtmProgramBlock view={view} />
     </div>
   );
 }
