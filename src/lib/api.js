@@ -963,6 +963,9 @@ export const TICKER_FAMILIES = {
   // (intercepté par `fetchTickerData`) ; 404 nu = titre inconnu, 503 = source
   // de prix muette : deux erreurs qui remontent.
   INTRADAY_VOLATILITY: 'intraday-volatility',
+  // Back #342 (R36-1). DDM et résultat résiduel. US seulement : hors US
+  // 404 `out_of_coverage`, intercepté par `fetchTickerData`.
+  EQUITY_VALUATION: 'equity-valuation',
 };
 
 // `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne

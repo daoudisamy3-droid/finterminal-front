@@ -79,6 +79,7 @@
     "check:ohlcv-intraday": "node scripts/check-ohlcv-intraday.mjs",
     "check:listing": "node scripts/check-listing.mjs",
     "check:also-viewed": "node scripts/check-also-viewed.mjs",
+    "check:equity-valuation": "node scripts/check-equity-valuation.mjs",
     "check:off-exchange": "node scripts/check-off-exchange.mjs",
     "check:ticker-news": "node scripts/check-ticker-news.mjs",
     "check:intraday-volatility": "node scripts/check-intraday-volatility.mjs",

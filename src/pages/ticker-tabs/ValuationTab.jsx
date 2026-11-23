@@ -14,6 +14,8 @@ import SolvencyBlock from '../../components/valuation/SolvencyBlock';
 import InfoAmountsBlock from '../../components/valuation/InfoAmountsBlock';
 import AlsoViewedBlock from '../../components/valuation/AlsoViewedBlock';
 import { useTickerAlsoViewed } from '../../hooks/useTickerAlsoViewed';
+import EquityValuationBlock from '../../components/valuation/EquityValuationBlock';
+import { useTickerEquityValuation } from '../../hooks/useTickerEquityValuation';
 import { SOLVENCY_YEARS } from '../../components/valuation/solvencyLabels';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import LazySection from '../../components/macro/LazySection';
@@ -409,7 +411,30 @@ function IntrinsicView({ symbol }) {
           </div>
         )}
       </Section>
+
+      {/* DDM et résultat résiduel (R36-2) : APRÈS le DCF, monté au défilement,
+          sa propre route et ses propres sélecteurs. Une panne de `/dcf`
+          n'éteint pas ce bloc, et inversement. */}
+      <LazySection id="valuation-equity-models">
+        {(visible) => <EquityModelsSection symbol={symbol} visible={visible} />}
+      </LazySection>
     </div>
+  );
+}
+
+function EquityModelsSection({ symbol, visible }) {
+  const [d0Basis, setD0Basis] = useState('ttm');
+  const [stageOneYears, setStageOneYears] = useState(5);
+  const query = useTickerEquityValuation(symbol, { d0Basis, stageOneYears }, visible);
+  if (!visible) return <LoadingSkeleton className="h-96" />;
+  return (
+    <EquityValuationBlock
+      query={query}
+      d0Basis={d0Basis}
+      onD0Basis={setD0Basis}
+      stageOneYears={stageOneYears}
+      onStageOneYears={setStageOneYears}
+    />
   );
 }
 

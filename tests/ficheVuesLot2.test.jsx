@@ -29,6 +29,9 @@ vi.mock('../src/hooks/useTickerAlsoViewed', () => hook('useTickerAlsoViewed'));
 vi.mock('../src/components/valuation/InfoAmountsBlock', () => pane('montants'));
 vi.mock('../src/components/valuation/SolvencyBlock', () => pane('solidite'));
 vi.mock('../src/components/valuation/AlsoViewedBlock', () => pane('consultes-aussi'));
+// R36-2 : DDM et résultat résiduel, sous le DCF de la vue Intrinsèque.
+vi.mock('../src/hooks/useTickerEquityValuation', () => hook('useTickerEquityValuation'));
+vi.mock('../src/components/valuation/EquityValuationBlock', () => pane('modeles-fonds-propres'));
 // Risque
 vi.mock('../src/hooks/useTickerRiskMetrics', () => hook('useTickerRiskMetrics'));
 vi.mock('../src/components/prices/VolatilityCard', () => pane('garch'));
@@ -61,6 +64,7 @@ import { useTickerValuationBands } from '../src/hooks/useTickerValuationBands';
 import { useTickerRelativeValuation } from '../src/hooks/useTickerRelativeValuation';
 import { useTickerShareholderReturns } from '../src/hooks/useTickerShareholderReturns';
 import { useTickerAlsoViewed } from '../src/hooks/useTickerAlsoViewed';
+import { useTickerEquityValuation } from '../src/hooks/useTickerEquityValuation';
 import { useTickerRiskMetrics } from '../src/hooks/useTickerRiskMetrics';
 import { useTickerAnalystEstimates } from '../src/hooks/useTickerAnalystEstimates';
 import { useTickerAnalystGrades } from '../src/hooks/useTickerAnalystGrades';
@@ -77,6 +81,7 @@ const VALORISATION = {
   useTickerRelativeValuation,
   useTickerShareholderReturns,
   useTickerAlsoViewed,
+  useTickerEquityValuation,
 };
 const ANALYSTES = {
   useTickerAnalystEstimates,
@@ -103,7 +108,7 @@ beforeEach(() => {
 describe('Valorisation : cinq vues, chacune ses seules requêtes', () => {
   it.each([
     ['multiples', ['useTickerRatios', 'useTickerQuote', 'useTickerDividendStats', 'useTickerQuality'], ['montants', 'solidite']],
-    ['intrinseque', ['useTickerDcf'], []],
+    ['intrinseque', ['useTickerDcf', 'useTickerEquityValuation'], ['modeles-fonds-propres']],
     ['bandes', ['useTickerValuationBands'], []],
     ['pairs', ['useTickerRelativeValuation', 'useTickerAlsoViewed'], ['consultes-aussi']],
     ['rendement-actionnaire', ['useTickerShareholderReturns'], []],
