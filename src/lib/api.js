@@ -878,6 +878,10 @@ export const TICKER_FAMILIES = {
   // états (`never_verified`, `verified`, `expired`) et quand sa base ne répond
   // pas (`unavailable_reason: "store_unreachable"`).
   HALAL: 'halal',
+  // Back #507 (R14-1), corrigé par #510. Présence dans les fonds islamiques US,
+  // lue sur leurs N-PORT. Toujours 200 pour un symbole (aucune gate US, un ISIN
+  // absent est une raison servie) ; SEC muette → 503, qui remonte en erreur.
+  ISLAMIC_FUNDS: 'islamic-funds',
   // Familles analystes du back `feat/analysts-yfinance`. Aucune ne lève sur une
   // absence : 200 dans tous les cas, `source: "none"` quand personne n'a servi
   // (`analyst-actions`, `growth-estimates`), `unavailable_reason` dans le

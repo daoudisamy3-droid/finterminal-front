@@ -153,7 +153,9 @@ describe('couverture des routes (F2-k)', () => {
       encoding: 'utf8',
     });
     // R36-2 : `/equity-valuation` passe d'en attente à affichée (125 → 126).
-    expect(out).toContain('affichees : 126 / exclues : 9 / en attente : 2 / orphelines : 0');
+    // R14-2 : `/islamic-funds` (back #507) entre au gel ET à l'écran dans le
+    // même lot, jamais orpheline ni en attente (126 → 127).
+    expect(out).toContain('affichees : 127 / exclues : 9 / en attente : 2 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
