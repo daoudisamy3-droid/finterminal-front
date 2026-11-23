@@ -73,6 +73,7 @@
     "check:eur-equivalent": "node scripts/check-eur-equivalent.mjs",
     "check:info-amounts": "node scripts/check-info-amounts.mjs",
     "check:shelf": "node scripts/check-shelf.mjs",
+    "check:auditor": "node scripts/check-auditor.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",
     "check:volume-profile": "node scripts/check-volume-profile.mjs",

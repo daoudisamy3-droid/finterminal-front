@@ -15,6 +15,7 @@ import {
 } from '../../components/quality/QualityBlocks';
 import { QUALITY_DEFAULT_YEARS, QUALITY_YEAR_OPTIONS } from '../../components/quality/labels';
 import ShelfBlock from '../../components/quality/ShelfBlock';
+import AuditorBlock from '../../components/quality/AuditorBlock';
 import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import { yearDetail } from '../../utils/quality';
 import { formatDateShort } from '../../utils/date';
@@ -153,6 +154,7 @@ export default function QualityTab() {
               : 'Le dépôt XBRL de cet émetteur ne contient aucun rapport annuel dont le résultat net soit publié.'
           }
         />
+        <AuditorBlock view={view} />
         <ShelfBlock view={view} />
       </div>
     );
@@ -208,7 +210,9 @@ export default function QualityTab() {
       </div>
 
       {/* R13-2 : hors des scores — un refus d'étagère n'en retire aucun, et
-          les étagères ne dépendent pas de l'exercice détaillé choisi. */}
+          les étagères ne dépendent pas de l'exercice détaillé choisi. Même
+          règle pour l'auditeur (R12-2), lu dans le dernier rapport annuel. */}
+      <AuditorBlock view={view} />
       <ShelfBlock view={view} />
     </div>
   );

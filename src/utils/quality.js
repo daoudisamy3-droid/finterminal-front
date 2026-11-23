@@ -442,6 +442,11 @@ export function qualityView(response) {
     shelfServed: 'shelf_registration' in response,
     shelf: response.shelf_registration ?? null,
     shelfUnavailableReason: response.shelf_registration_unavailable_reason ?? null,
+    // Auditeur et contrôle interne (R12-2, back #500) : même modèle, sur
+    // l'enveloppe ; `auditorView` fait le reste.
+    auditorServed: 'auditor' in response,
+    auditor: response.auditor ?? null,
+    auditorUnavailableReason: response.auditor_unavailable_reason ?? null,
     // Provenance, profondeur et relation de devise — muettes sur le chemin SEC.
     // `fundamentals_coverage` porte ici ce que `coverage` porte sur
     // `/fundamentals/long` : `depthView` lit donc une enveloppe reconstruite,

@@ -933,6 +933,14 @@ Last block of the Quality tab (both its `content` and `empty` states), over the 
 - **Four refusal reasons, four sentences**, refusal before error; an unknown reason, meaning or basis keeps its code and gets no invented sentence; a pre-#291 body renders nothing. A refused block removes no score.
 - No labelled « ATM » sign: that is R13-1b, back-side and still to be measured.
 
+### Auditeur et contrôle interne (Qualité, R12-2)
+
+Bloc juste avant les étagères, dans les deux états `content` et `empty` de l'onglet, sur le bloc `auditor` de `/quality` (back `#500`, `docs/phase0/auditeur.md`). **Aucune requête de plus** : le bloc est sur l'ENVELOPPE, `qualityView` le recopie (`auditorServed`, `auditor`, `auditorUnavailableReason`). Logique pure dans `utils/auditor.js`, libellés dans `components/quality/auditorLabels.js`, rendu dans `AuditorBlock.jsx`, `npm run check:auditor` (62 vérifications) et `tests/auditor.test.jsx`. Fixtures : `quality_auditor_2026_11_23.json`, sortie de la **vraie route** (application montée, vrais `EDGARService` avec le contact SEC du poste et `YFinanceService`) — EOG, DMRC, XOM, CRWD, AIXA.DE, RIO, ZZZZQ — `gen_quality_auditor_2026_11_23.py` ; **RIO y sort `source_unavailable`** : depuis le poste sa lecture du 20-F a dépassé deux fois le plafond de 10 s du back. `quality_auditor_prod_2026_11_23.json` : les blocs de RIO (deux auditeurs) et d'EOG servis par la production, lus au MCP ; EOG est identique à la vraie route, épinglé. Règles :
+- **`auditors` est toujours une liste, rendue dans l'ordre servi** (RIO : KPMG LLP Londres 1118 puis KPMG Perth 1020) ; un champ `null` se lit « non servi ». Deux cabinets se comparent par l'identifiant PCAOB, jamais par le nom (le check refuse une comparaison par `.name`).
+- **L'attestation est un tri-état** (`=== true` / `=== false`) : `false` est une valeur DÉPOSÉE (DMRC), dite « Non, tel que déposé » ; `null` porte sa raison servie (`not_filed`, `conflicting_values`, `unreadable_value`).
+- **Huit raisons de refus, huit phrases**, refus avant erreur ; une raison, une forme ou une base de CIK inconnues gardent leur code ; un corps d'avant `#500` ne rend rien. `reporting_cik` (XOM, DMRC) est dit en une phrase. Un refus n'enlève aucun score.
+- Aucun mot de jugement, aucune icône de validation (ni coche ni bouclier), aucune couleur de gain ou de perte : le check les cherche.
+
 ### Discovery — the screener stops describing the portfolio and starts searching
 
 Backed by the back's `feat/screener-discovery` and `feat/sectors-and-discovery`

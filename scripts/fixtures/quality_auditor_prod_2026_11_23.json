@@ -1,0 +1,46 @@
+{
+  "_provenance": "blocs auditor de /api/v1/ticker/{s}/quality?years=1 servis par la PRODUCTION, lus au MCP FinTerminal (ticker_quality) le 2026-11-23 vers 12:00 UTC, recopies champ pour champ ; seuls les blocs auditor et auditor_unavailable_reason sont gardes. RIO est ici parce que la vraie route lancee depuis le poste a depasse deux fois le plafond de 10 s sur son 20-F (source_unavailable), la production l'a servi.",
+  "RIO": {
+    "auditor": {
+      "source": "sec_xbrl_dei",
+      "report": {
+        "form": "20-F",
+        "filing_date": "2026-02-19",
+        "report_date": "2025-12-31",
+        "accession_number": "0001628280-26-009531",
+        "cik": "0000863064",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/863064/0001628280-26-009531-index.html"
+      },
+      "cik_basis": "company_tickers_table",
+      "auditors": [
+        {"name": "KPMG LLP", "firm_id": "1118", "location": "London, United Kingdom"},
+        {"name": "KPMG", "firm_id": "1020", "location": "Perth, Australia"}
+      ],
+      "auditors_unavailable_reason": null,
+      "icfr_auditor_attestation": true,
+      "icfr_auditor_attestation_unavailable_reason": null
+    },
+    "auditor_unavailable_reason": null
+  },
+  "EOG": {
+    "auditor": {
+      "source": "sec_xbrl_dei",
+      "report": {
+        "form": "10-K",
+        "filing_date": "2026-02-24",
+        "report_date": "2025-12-31",
+        "accession_number": "0000821189-26-000054",
+        "cik": "0000821189",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/821189/0000821189-26-000054-index.html"
+      },
+      "cik_basis": "company_tickers_table",
+      "auditors": [
+        {"name": "DELOITTE & TOUCHE LLP", "firm_id": "34", "location": "Houston, Texas"}
+      ],
+      "auditors_unavailable_reason": null,
+      "icfr_auditor_attestation": true,
+      "icfr_auditor_attestation_unavailable_reason": null
+    },
+    "auditor_unavailable_reason": null
+  }
+}
