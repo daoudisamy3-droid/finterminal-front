@@ -1696,6 +1696,15 @@ Lot 3 du labo, vague 1, tâche 4. `src/components/panel/BlockGroup.jsx` — **ho
 - **Un bloc non affiché n'est pas monté** (`render` n'est pas appelé) : il ne lit pas sa route. Le cadre (`Panel`) et les quatre états restent DANS le bloc.
 - Appliqué à Portefeuille › Risque (`portefeuille-risque`, « Blocs du risque », `stack`) : `risque`, `stress`, `macro` (le `LazySection` reste dans le bloc). Tests : `tests/blockGroup.test.jsx` (8) et un test de page dans `tests/fxMacroContext.test.jsx`.
 
+### Bandeau défilant (F3-e)
+
+Lot 3 du labo, vague 1, tâche 5. `src/components/shell/TickerTape.jsx` occupe la moitié droite de la ligne de commande (`AppShell`), **monté seulement au-dessus de 900 px** (même `wide` que le rail : en dessous, ses lectures ne partent pas). Il lit les trois routes que Marchés lit déjà — `/markets/indices`, `/forex`, `/commodities`, **mêmes clés de requête** (aucun appel en double, aucune route neuve ; les trois sont déclarées dans `SHELL.backRoutes`) — et seulement après `useAfterFirstPaint()` (`src/hooks/`). Logique pure dans `utils/tickerTape.js` (`tapeItems`, `toneOf`, `priceDecimals`). Fixture : `markets_tape_2026_11_23.json`, sortie des **vraies routes** (application entière, vrai `YFinanceService`, `sparkline_30d` retirée) plus les trois corps `source: "none"` de la route montée sans source — `gen_markets_tape_2026_11_23.py`. Règles :
+- **Ordre servi** : indices, change, matières. Libellés par `INDEX_LABELS` / `COMMODITY_LABELS` ; une clé sans libellé ou une entrée sans cours numérique n'est pas affichée ; une paire de change se lit telle quelle (`EUR/USD`). `percent_change` est DÉJÀ en pour cent (`alreadyPercent`). Cours sans devise à l'écran (quatre décimales pour le change, deux sinon) ; la devise servie est dans l'infobulle (`USX` du blé et du maïs tel quel).
+- **Une route en panne ou sans source n'enlève que sa part ; trois vides → rien n'est rendu** (jamais une bande vide qui défile).
+- Liste doublée, translation de −50 % en 120 s (`@keyframes ft-tape`, `index.css`), seconde copie `aria-hidden`. Pause au survol, au focus (`focus-within`) et par le bouton (`aria-pressed`). Sous `prefers-reduced-motion` : pas d'animation, défilement à la main, la copie n'est pas rendue.
+- **Bande sombre dans les deux thèmes** : jetons `--ft-tape-*` identiques dans les deux blocs de `tokens.css` (le test le vérifie), classes `bg-tape-bg` / `text-tape-*` ; aucune couleur dans le JSX.
+- Les rappels de touches de la ligne de commande ne s'affichent plus qu'à partir de `2xl` (la ligne partage sa largeur). Tests : `tests/tickerTape.test.jsx` (16) et deux tests de coquille dans `tests/shell.test.jsx` (large / sous 900 px). Entrée 387,18 → 392,08 Ko.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

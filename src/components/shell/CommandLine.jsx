@@ -148,7 +148,9 @@ const CommandLine = forwardRef(function CommandLine(_props, inputRef) {
         className="h-full min-w-0 flex-1 bg-transparent font-mono text-sm text-text-primary caret-accent placeholder:text-text-tertiary focus:outline-none focus-visible:outline-none"
       />
       {searching && <Loader2 size={13} className="shrink-0 animate-spin text-text-tertiary" aria-label="Recherche en cours" />}
-      <span className="hidden shrink-0 items-center gap-1.5 font-mono text-xxs text-text-secondary lg:flex">
+      {/* Depuis F3-e la ligne partage sa largeur avec le bandeau : les rappels
+          de touches ne s'affichent que sur un écran large. */}
+      <span className="hidden shrink-0 items-center gap-1.5 font-mono text-xxs text-text-secondary 2xl:flex">
         <kbd className="rounded-badge border border-border-hover px-1 py-px">/</kbd>
         <span>saisir</span>
         <kbd className="ml-2 rounded-badge border border-border-hover px-1 py-px">ALT+1…9</kbd>

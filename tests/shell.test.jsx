@@ -14,11 +14,15 @@ vi.mock('../src/lib/api', async (importOriginal) => ({
   fetchPortfolioSummary: vi.fn(),
   fetchWatchlist: vi.fn(),
   fetchSymbolSearch: vi.fn(),
+  fetchMarketsIndices: vi.fn(),
+  fetchMarketsForex: vi.fn(),
+  fetchMarketsCommodities: vi.fn(),
 }));
 
 import * as api from '../src/lib/api';
 import SEARCH_RIO_TINTO from '../scripts/fixtures/search_rio_tinto_2026_09_18.json';
 import HEALTH_FRESHNESS from '../scripts/fixtures/health_freshness_2026_11_22.json';
+import TAPE from '../scripts/fixtures/markets_tape_2026_11_23.json';
 import AppShell, { shortcutFor } from '../src/components/shell/AppShell';
 import { commandTarget, promptFor } from '../src/components/shell/CommandLine';
 import { findCommand, matchEntries, navEntries, normalizeCommand } from '../src/components/shell/navCommands';
@@ -72,6 +76,29 @@ beforeEach(() => {
   vi.mocked(api.fetchPortfolioSummary).mockReset().mockResolvedValue({ open_positions: [] });
   vi.mocked(api.fetchWatchlist).mockReset().mockResolvedValue({ items: [], total: 0, count: 0 });
   vi.mocked(api.fetchSymbolSearch).mockReset().mockResolvedValue(null);
+  for (const [fn, k] of [[api.fetchMarketsIndices, 'indices'], [api.fetchMarketsForex, 'forex'], [api.fetchMarketsCommodities, 'commodities']]) {
+    vi.mocked(fn).mockReset().mockResolvedValue(TAPE[k].body);
+  }
+});
+
+// F3-e : le bandeau est dans la coquille au-dessus de 900 px, absent (et muet) en dessous.
+describe('le bandeau défilant', () => {
+  it('fenêtre large : le bandeau défile à droite de la ligne de commande', async () => {
+    wideWindow();
+    at('/macro/taux');
+    expect(await screen.findByRole('group', { name: 'Indices, changes et matières premières' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Ligne de commande' })).toBeInTheDocument();
+  });
+
+  it('sous 900 px : pas de bandeau, et aucune de ses trois lectures ne part', async () => {
+    at('/macro/taux');
+    expect(await screen.findByTestId('ecran')).toBeInTheDocument();
+    await new Promise((r) => setTimeout(r, 250));
+    expect(screen.queryByRole('group', { name: 'Indices, changes et matières premières' })).toBeNull();
+    expect(api.fetchMarketsIndices).not.toHaveBeenCalled();
+    expect(api.fetchMarketsForex).not.toHaveBeenCalled();
+    expect(api.fetchMarketsCommodities).not.toHaveBeenCalled();
+  });
 });
 
 describe('la coquille montée', () => {

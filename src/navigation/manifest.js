@@ -629,6 +629,10 @@ export const SHELL = {
     get('/api/v1/health'),
     get(`${P}/summary`),
     get(`${P}/watchlist`),
+    // Bandeau défilant (F3-e) : les trois instantanés que Marchés lit déjà.
+    get('/api/v1/markets/indices'),
+    get('/api/v1/markets/forex'),
+    get('/api/v1/markets/commodities'),
   ],
 };
 
