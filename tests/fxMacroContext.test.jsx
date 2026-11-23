@@ -95,6 +95,18 @@ describe('Portefeuille › Risque : indices et matières des positions', () => {
     expect(screen.getByText('Affiché en grand')).toBeTruthy();
   });
 
+  it('bascule Tout / un seul (F3-d) : un bloc isolé est seul monté, la requête macro ne part plus', () => {
+    render(wrap(<PortfolioPage panel="risque" />));
+    expect(screen.getByRole('radiogroup', { name: 'Blocs du risque' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Stress tests historiques' }));
+    expect(screen.getByText('bouchon stress')).toBeTruthy();
+    expect(screen.queryByText('bouchon risque')).toBeNull();
+    expect(screen.queryByTestId('macro-context-card')).toBeNull();
+    state.macroEnabled = [];
+    fireEvent.click(screen.getByRole('radio', { name: 'Tout' }));
+    expect(screen.getByText('bouchon risque')).toBeTruthy();
+  });
+
   it('aucune ligne ouverte : une phrase', () => {
     state.macro = okq(FX.macro_empty.body);
     render(wrap(<PortfolioPage panel="risque" />));

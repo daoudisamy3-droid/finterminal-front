@@ -1689,6 +1689,13 @@ Lot 3 du labo, vague 1, tâche 3. `src/components/panel/Panel.jsx` — **hors de
 - `children` peut être une fonction `({ expanded }) => …`. **Un état qui doit survivre à l'agrandissement monte d'un cran** : la période du cours de la Synthèse est tenue par `OverviewTab` (`PriceChart` accepte `timeframe`/`onTimeframeChange`, sinon garde la sienne), sinon le remontage la ramenait à « 1A ».
 - Appliqué au cours de la Synthèse (`Panel « Cours »`, `PriceChart` sans carte propre, 248 px en place) et aux trois blocs de Portefeuille › Risque : `RiskSection` et `StressHistoricalSection` remplacent leur `SectionHeader` par le cadre dans leurs trois états (le portefeuille vide fait toujours disparaître le bloc entier), et « Mes titres face aux indices et matières » entoure la `LazySection` (le libellé interne de `MacroContextCard` est retiré : c'est le titre du cadre). Tests : `tests/panel.test.jsx` (10, `fireEvent` : `user-event` n'est pas une dépendance), un test de page dans `tests/fxMacroContext.test.jsx`, les deux jetons dans `tests/tokens.test.js`.
 
+### Bascule « Tout / un seul » (F3-d)
+
+Lot 3 du labo, vague 1, tâche 4. `src/components/panel/BlockGroup.jsx` — **hors de `src/components/ui/`** (le labo l'y mettait), importé par son chemin. `<BlockGroup id label layout='grid'|'stack' blocks=[{id, label, render}] />` : `role="radiogroup"` (`label`), « Tout » puis un `radio` par bloc (`aria-checked`, un seul arrêt de tabulation, flèches gauche/droite avec retour). « Tout » + `stack` = `space-y-6`, + `grid` = `repeat(auto-fit,minmax(320px,1fr))` ; un bloc isolé s'affiche seul, pleine largeur. Règles :
+- **`solo` vit dans `uiStore`** (`setSolo(groupe, bloc)`, `null` = Tout), **hors de `partialize`** : un rechargement rend « Tout ». Un identifiant mémorisé qui n'existe plus dans le groupe retombe sur « Tout », jamais une page vide.
+- **Un bloc non affiché n'est pas monté** (`render` n'est pas appelé) : il ne lit pas sa route. Le cadre (`Panel`) et les quatre états restent DANS le bloc.
+- Appliqué à Portefeuille › Risque (`portefeuille-risque`, « Blocs du risque », `stack`) : `risque`, `stress`, `macro` (le `LazySection` reste dans le bloc). Tests : `tests/blockGroup.test.jsx` (8) et un test de page dans `tests/fxMacroContext.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

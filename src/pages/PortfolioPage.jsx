@@ -26,6 +26,7 @@ import EurUsdCard from '../components/portfolio/EurUsdCard';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
 import Panel from '../components/panel/Panel';
+import BlockGroup from '../components/panel/BlockGroup';
 import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
@@ -501,35 +502,43 @@ function SyntheseContent({ data }) {
 
 /** Portefeuille › Risque : deux sections autonomes, sans /summary. */
 function RisquePanel() {
-  return (
-    <div className="space-y-6">
-      {/* RISQUE — section autonome : son propre hook, ses propres états. */}
-      <RiskSection />
-
-      {/* STRESS TESTS HISTORIQUES — juste après le risque, et c'est le même
-          sujet vu par l'autre bout : le risque mesure la dispersion des
-          rendements RÉCENTS, les épisodes montrent ce que l'exposition
-          d'aujourd'hui aurait subi dans trois marchés passés. Les deux partent
-          des MÊMES poids (le back le déclare : `weights.same_basis_as` vaut
-          `/portfolio/risk`), donc les lire à la suite n'oblige à changer
-          d'hypothèse nulle part.
-
-          Section AUTONOME, comme le risque au-dessus : son propre hook, ses
-          propres états, et c'est la route la plus chère de la page à froid
-          côté back. Une panne n'emporte pas le risque. */}
-      <StressHistoricalSection />
-
-      {/* MES TITRES FACE AUX INDICES ET MATIÈRES (F2-f) — la variation du jour
-          de ce à quoi chaque ligne est rattachée. Au défilement : c'est une
-          requête de plus, après les deux plus chères de la page. Cadre commun
-          (F3-c) autour de la section : son titre est celui du cadre. */}
-      <Panel title="Mes titres face aux indices et matières">
-        <LazySection id="risque-indices-matieres">
-          {(visible) => <MacroContextCard enabled={visible} />}
-        </LazySection>
-      </Panel>
-    </div>
-  );
+  // Bascule « Tout / un seul » (F3-d) : chaque bloc garde son cadre et ses
+  // états ; isolé, un bloc est seul à se monter, donc seul à lire sa route.
+  const blocks = [
+    {
+      id: 'risque',
+      label: 'Risque',
+      // RISQUE — section autonome : son propre hook, ses propres états.
+      render: () => <RiskSection />,
+    },
+    {
+      id: 'stress',
+      label: 'Stress tests historiques',
+      // STRESS TESTS HISTORIQUES — juste après le risque, et c'est le même
+      // sujet vu par l'autre bout : le risque mesure la dispersion des
+      // rendements RÉCENTS, les épisodes montrent ce que l'exposition
+      // d'aujourd'hui aurait subi dans trois marchés passés. Les deux partent
+      // des MÊMES poids (le back le déclare : `weights.same_basis_as` vaut
+      // `/portfolio/risk`). Section AUTONOME : son propre hook, ses propres
+      // états, et c'est la route la plus chère de la page à froid côté back.
+      render: () => <StressHistoricalSection />,
+    },
+    {
+      id: 'macro',
+      label: 'Contexte macro',
+      // MES TITRES FACE AUX INDICES ET MATIÈRES (F2-f) — la variation du jour
+      // de ce à quoi chaque ligne est rattachée. Au défilement : une requête de
+      // plus, après les deux plus chères de la page. Cadre commun (F3-c).
+      render: () => (
+        <Panel title="Mes titres face aux indices et matières">
+          <LazySection id="risque-indices-matieres">
+            {(visible) => <MacroContextCard enabled={visible} />}
+          </LazySection>
+        </Panel>
+      ),
+    },
+  ];
+  return <BlockGroup id="portefeuille-risque" label="Blocs du risque" layout="stack" blocks={blocks} />;
 }
 
 /**

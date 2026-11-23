@@ -2,8 +2,8 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 // État d'interface (lot 3 du labo) : les données restent dans TanStack Query.
-// F3-a n'y met que le thème ; la bascule « Tout / un seul » et les récents
-// viendront avec leurs lignes (F3-d, F3-f). La largeur du rail garde sa clé
+// F3-a y a mis le thème, F3-d la bascule « Tout / un seul » (`solo`, non
+// persisté) ; les récents viendront avec F3-f. La largeur du rail garde sa clé
 // `ft.rail` (F1-d2).
 
 // Le thème vit sur <html data-theme> : les jetons de tokens.css s'y branchent.
@@ -51,6 +51,11 @@ export const useUiStore = create(
         applyTheme(next);
         set({ theme: next });
       },
+      // Bascule « Tout / un seul » (F3-d) : groupe -> bloc isolé. HORS de
+      // `partialize` : un rechargement rend toujours « Tout ». `null` = Tout.
+      solo: {},
+      setSolo: (group, block) =>
+        set((s) => ({ solo: { ...s.solo, [group]: block ?? null } })),
       toggleTheme: () =>
         set((s) => {
           const next = s.theme === 'light' ? 'dark' : 'light';
