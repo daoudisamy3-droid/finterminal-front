@@ -17,6 +17,7 @@ import { QUALITY_DEFAULT_YEARS, QUALITY_YEAR_OPTIONS } from '../../components/qu
 import ShelfBlock from '../../components/quality/ShelfBlock';
 import AuditorBlock from '../../components/quality/AuditorBlock';
 import AtmProgramBlock from '../../components/quality/AtmProgramBlock';
+import CommentLettersBlock from '../../components/quality/CommentLettersBlock';
 import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import { yearDetail } from '../../utils/quality';
 import { formatDateShort } from '../../utils/date';
@@ -158,6 +159,7 @@ export default function QualityTab() {
         <AuditorBlock view={view} />
         <ShelfBlock view={view} />
         <AtmProgramBlock view={view} />
+        <CommentLettersBlock symbol={upperSymbol} />
       </div>
     );
   }
@@ -215,10 +217,13 @@ export default function QualityTab() {
           les étagères ne dépendent pas de l'exercice détaillé choisi. Même
           règle pour l'auditeur (R12-2), lu dans le dernier rapport annuel, et
           pour le programme de vente au fil du marché (R13-3), juste sous les
-          étagères dont il est la suite. */}
+          étagères dont il est la suite. Les lettres de commentaires de la SEC
+          (R39-2) ont leur propre requête : leur refus ou leur panne n'enlève
+          aucun score. */}
       <AuditorBlock view={view} />
       <ShelfBlock view={view} />
       <AtmProgramBlock view={view} />
+      <CommentLettersBlock symbol={upperSymbol} />
     </div>
   );
 }

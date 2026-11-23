@@ -1,0 +1,652 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/comment-letters du back (main apres #350), application montee dans le processus, vrai EDGARService (contact SEC du poste) ; corps entiers ; lu le 2026-11-23 ; voir gen_comment_letters_2026_11_23.py",
+  "EOG": {
+    "source": "edgar",
+    "data": {
+      "letters": [
+        {
+          "form": "UPLOAD",
+          "filing_date": "2022-09-30",
+          "accession_number": "0000000000-22-010755",
+          "size": 39661,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000022010755/0000000000-22-010755-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2022-09-23",
+          "accession_number": "0000821189-22-000044",
+          "size": 116210,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118922000044/0000821189-22-000044-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2022-09-12",
+          "accession_number": "0001193125-22-242719",
+          "size": 13974,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000119312522242719/0001193125-22-242719-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2022-09-02",
+          "accession_number": "0000000000-22-009556",
+          "size": 53900,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000022009556/0000000000-22-009556-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2022-02-24",
+          "accession_number": "0000000000-22-002136",
+          "size": 39677,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000022002136/0000000000-22-002136-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2022-02-15",
+          "accession_number": "0000821189-22-000007",
+          "size": 43962,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118922000007/0000821189-22-000007-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2022-01-31",
+          "accession_number": "0000821189-22-000003",
+          "size": 15911,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118922000003/0000821189-22-000003-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2022-01-18",
+          "accession_number": "0000000000-22-000605",
+          "size": 46957,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000022000605/0000000000-22-000605-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2021-11-30",
+          "accession_number": "0000821189-21-000094",
+          "size": 78621,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118921000094/0000821189-21-000094-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2021-11-05",
+          "accession_number": "0000821189-21-000091",
+          "size": 15921,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118921000091/0000821189-21-000091-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2021-10-29",
+          "accession_number": "0000000000-21-013206",
+          "size": 47483,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000021013206/0000000000-21-013206-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2021-10-06",
+          "accession_number": "0000821189-21-000078",
+          "size": 47770,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118921000078/0000821189-21-000078-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2021-09-17",
+          "accession_number": "0001193125-21-275877",
+          "size": 13826,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000119312521275877/0001193125-21-275877-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2021-09-09",
+          "accession_number": "0000000000-21-010990",
+          "size": 46267,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000021010990/0000000000-21-010990-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2021-08-10",
+          "accession_number": "0000000000-21-009784",
+          "size": 39573,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000021009784/0000000000-21-009784-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2021-07-23",
+          "accession_number": "0001193125-21-223209",
+          "size": 28520,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000119312521223209/0001193125-21-223209-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2021-06-23",
+          "accession_number": "0000000000-21-007741",
+          "size": 46003,
+          "url": "https://www.sec.gov/Archives/edgar/data/821189/000000000021007741/0000000000-21-007741-index.htm"
+        }
+      ],
+      "counts": {
+        "UPLOAD": 8,
+        "CORRESP": 9,
+        "total": 17
+      },
+      "latest_filing_date": "2022-09-30",
+      "latest_age_days": 1515,
+      "window": {
+        "index_source": "submissions.filings.recent",
+        "filings_scanned": 1000,
+        "covers_from": "2020-04-16",
+        "covers_to": "2026-11-19",
+        "extra_pages_not_fetched": 2,
+        "filings_in_extra_pages": 2617,
+        "complete": false
+      },
+      "entity_name": "EOG RESOURCES INC",
+      "definitions": [
+        {
+          "form": "UPLOAD",
+          "label": "lettre des services de la SEC à l'émetteur",
+          "core_type": "LETTER"
+        },
+        {
+          "form": "CORRESP",
+          "label": "courrier de l'émetteur aux services de la SEC",
+          "core_type": "CORRESP",
+          "note": "une demande d'effet d'un enregistrement d'émission se dépose aussi sous cette forme : l'index ne dit pas l'objet du courrier"
+        }
+      ],
+      "disclaimer": "Lignes UPLOAD et CORRESP de l'index `submissions`, telles que la SEC les déclare : forme, date, numéro d'accession, taille. Aucun document n'est ouvert : le sujet d'une lettre n'est pas servi. La SEC ne publie ces lettres qu'après la clôture de sa revue, donc une revue en cours n'apparaît pas encore. Aucune ligne veut dire « aucune entre `window.covers_from` et `window.covers_to` » ; quand `window.complete` vaut false, des pages plus anciennes de l'index n'ont pas été lues.",
+      "cik_source": {
+        "cik": "0000821189",
+        "entity_name": "EOG RESOURCES INC",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      }
+    },
+    "symbol": "EOG",
+    "family": "comment_letters"
+  },
+  "MPWR": {
+    "source": "edgar",
+    "data": {
+      "letters": [],
+      "counts": {
+        "UPLOAD": 0,
+        "CORRESP": 0,
+        "total": 0
+      },
+      "latest_filing_date": null,
+      "latest_age_days": null,
+      "window": {
+        "index_source": "submissions.filings.recent",
+        "filings_scanned": 1000,
+        "covers_from": "2020-01-15",
+        "covers_to": "2026-11-17",
+        "extra_pages_not_fetched": 2,
+        "filings_in_extra_pages": 2016,
+        "complete": false
+      },
+      "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+      "definitions": [
+        {
+          "form": "UPLOAD",
+          "label": "lettre des services de la SEC à l'émetteur",
+          "core_type": "LETTER"
+        },
+        {
+          "form": "CORRESP",
+          "label": "courrier de l'émetteur aux services de la SEC",
+          "core_type": "CORRESP",
+          "note": "une demande d'effet d'un enregistrement d'émission se dépose aussi sous cette forme : l'index ne dit pas l'objet du courrier"
+        }
+      ],
+      "disclaimer": "Lignes UPLOAD et CORRESP de l'index `submissions`, telles que la SEC les déclare : forme, date, numéro d'accession, taille. Aucun document n'est ouvert : le sujet d'une lettre n'est pas servi. La SEC ne publie ces lettres qu'après la clôture de sa revue, donc une revue en cours n'apparaît pas encore. Aucune ligne veut dire « aucune entre `window.covers_from` et `window.covers_to` » ; quand `window.complete` vaut false, des pages plus anciennes de l'index n'ont pas été lues.",
+      "cik_source": {
+        "cik": "0001280452",
+        "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      }
+    },
+    "symbol": "MPWR",
+    "family": "comment_letters"
+  },
+  "RIO": {
+    "source": "edgar",
+    "data": {
+      "letters": [
+        {
+          "form": "UPLOAD",
+          "filing_date": "2015-06-09",
+          "accession_number": "0000000000-15-030699",
+          "size": 36973,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000015030699/0000000000-15-030699-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2015-06-05",
+          "accession_number": "0001003297-15-000247",
+          "size": 44344,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329715000247/0001003297-15-000247-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2015-05-13",
+          "accession_number": "0001003297-15-000220",
+          "size": 18042,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329715000220/0001003297-15-000220-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2015-05-11",
+          "accession_number": "0000000000-15-025587",
+          "size": 165643,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000015025587/0000000000-15-025587-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2013-10-18",
+          "accession_number": "0000000000-13-057515",
+          "size": 34856,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000013057515/0000000000-13-057515-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2013-07-31",
+          "accession_number": "0001003297-13-000354",
+          "size": 58291,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329713000354/0001003297-13-000354-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2013-06-19",
+          "accession_number": "0000000000-13-033547",
+          "size": 165952,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000013033547/0000000000-13-033547-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2013-05-22",
+          "accession_number": "0001003297-13-000231",
+          "size": 69960,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329713000231/0001003297-13-000231-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2013-04-24",
+          "accession_number": "0000000000-13-022252",
+          "size": 170396,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000013022252/0000000000-13-022252-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2012-09-14",
+          "accession_number": "0000000000-12-050259",
+          "size": 34960,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000012050259/0000000000-12-050259-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2012-09-06",
+          "accession_number": "0001003297-12-000396",
+          "size": 39377,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329712000396/0001003297-12-000396-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2012-08-15",
+          "accession_number": "0001003297-12-000370",
+          "size": 10242,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329712000370/0001003297-12-000370-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2012-08-10",
+          "accession_number": "0000000000-12-043377",
+          "size": 144914,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000012043377/0000000000-12-043377-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2012-07-20",
+          "accession_number": "0001003297-12-000311",
+          "size": 95596,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329712000311/0001003297-12-000311-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2012-06-28",
+          "accession_number": "0001003297-12-000275",
+          "size": 16388,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000100329712000275/0001003297-12-000275-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2012-06-22",
+          "accession_number": "0000000000-12-032926",
+          "size": 132844,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000012032926/0000000000-12-032926-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2011-12-19",
+          "accession_number": "0000000000-11-072559",
+          "size": 46144,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000011072559/0000000000-11-072559-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2011-12-01",
+          "accession_number": "0001193125-11-327636",
+          "size": 50857,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000119312511327636/0001193125-11-327636-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2011-11-17",
+          "accession_number": "0000000000-11-066759",
+          "size": 49980,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000011066759/0000000000-11-066759-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2011-10-25",
+          "accession_number": "0001193125-11-280369",
+          "size": 154966,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000119312511280369/0001193125-11-280369-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2011-09-30",
+          "accession_number": "0000891836-11-000145",
+          "size": 16414,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183611000145/0000891836-11-000145-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2011-09-23",
+          "accession_number": "0000000000-11-056760",
+          "size": 64082,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000011056760/0000000000-11-056760-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2011-02-09",
+          "accession_number": "0000000000-11-008629",
+          "size": 27074,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000011008629/0000000000-11-008629-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2010-11-09",
+          "accession_number": "0000950123-10-103071",
+          "size": 22637,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000095012310103071/0000950123-10-103071-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2010-10-26",
+          "accession_number": "0000891836-10-000188",
+          "size": 18714,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183610000188/0000891836-10-000188-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2010-10-22",
+          "accession_number": "0000000000-10-062558",
+          "size": 44314,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000010062558/0000000000-10-062558-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2010-09-27",
+          "accession_number": "0000950123-10-089139",
+          "size": 48391,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000095012310089139/0000950123-10-089139-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2010-09-08",
+          "accession_number": "0000891836-10-000161",
+          "size": 19853,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183610000161/0000891836-10-000161-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2010-08-31",
+          "accession_number": "0000000000-10-050576",
+          "size": 44938,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000010050576/0000000000-10-050576-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2010-08-03",
+          "accession_number": "0000950123-10-071817",
+          "size": 49838,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000095012310071817/0000950123-10-071817-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2010-07-28",
+          "accession_number": "0000000000-10-042681",
+          "size": 61630,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000010042681/0000000000-10-042681-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2010-07-06",
+          "accession_number": "0000891836-10-000121",
+          "size": 17882,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183610000121/0000891836-10-000121-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2008-10-24",
+          "accession_number": "0000000000-08-053219",
+          "size": 36067,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000008053219/0000000000-08-053219-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2008-10-14",
+          "accession_number": "0000891836-08-000213",
+          "size": 11314,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183608000213/0000891836-08-000213-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2008-10-08",
+          "accession_number": "0000000000-08-050688",
+          "size": 39695,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000008050688/0000000000-08-050688-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2008-09-16",
+          "accession_number": "0000891836-08-000186",
+          "size": 49116,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183608000186/0000891836-08-000186-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2008-08-06",
+          "accession_number": "0000891836-08-000147",
+          "size": 4802,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000089183608000147/0000891836-08-000147-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2008-08-01",
+          "accession_number": "0000000000-08-038416",
+          "size": 61353,
+          "url": "https://www.sec.gov/Archives/edgar/data/863064/000000000008038416/0000000000-08-038416-index.htm"
+        }
+      ],
+      "counts": {
+        "UPLOAD": 18,
+        "CORRESP": 20,
+        "total": 38
+      },
+      "latest_filing_date": "2015-06-09",
+      "latest_age_days": 4185,
+      "window": {
+        "index_source": "submissions.filings.recent",
+        "filings_scanned": 1002,
+        "covers_from": "2008-02-06",
+        "covers_to": "2026-11-02",
+        "extra_pages_not_fetched": 1,
+        "filings_in_extra_pages": 226,
+        "complete": false
+      },
+      "entity_name": "RIO TINTO PLC",
+      "definitions": [
+        {
+          "form": "UPLOAD",
+          "label": "lettre des services de la SEC à l'émetteur",
+          "core_type": "LETTER"
+        },
+        {
+          "form": "CORRESP",
+          "label": "courrier de l'émetteur aux services de la SEC",
+          "core_type": "CORRESP",
+          "note": "une demande d'effet d'un enregistrement d'émission se dépose aussi sous cette forme : l'index ne dit pas l'objet du courrier"
+        }
+      ],
+      "disclaimer": "Lignes UPLOAD et CORRESP de l'index `submissions`, telles que la SEC les déclare : forme, date, numéro d'accession, taille. Aucun document n'est ouvert : le sujet d'une lettre n'est pas servi. La SEC ne publie ces lettres qu'après la clôture de sa revue, donc une revue en cours n'apparaît pas encore. Aucune ligne veut dire « aucune entre `window.covers_from` et `window.covers_to` » ; quand `window.complete` vaut false, des pages plus anciennes de l'index n'ont pas été lues.",
+      "cik_source": {
+        "cik": "0000863064",
+        "entity_name": "RIO TINTO PLC",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      }
+    },
+    "symbol": "RIO",
+    "family": "comment_letters"
+  },
+  "ARDX": {
+    "source": "edgar",
+    "data": {
+      "letters": [
+        {
+          "form": "CORRESP",
+          "filing_date": "2023-01-24",
+          "accession_number": "0001193125-23-014332",
+          "size": 7106,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000119312523014332/0001193125-23-014332-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2023-01-23",
+          "accession_number": "0000000000-23-000732",
+          "size": 40187,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000000000023000732/0000000000-23-000732-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2020-07-31",
+          "accession_number": "0001104659-20-088661",
+          "size": 12475,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000110465920088661/0001104659-20-088661-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2020-07-23",
+          "accession_number": "0001558370-20-008360",
+          "size": 40159,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000155837020008360/0001558370-20-008360-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2020-07-14",
+          "accession_number": "0000000000-20-006382",
+          "size": 45215,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000000000020006382/0000000000-20-006382-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2017-05-03",
+          "accession_number": "0001193125-17-154889",
+          "size": 5864,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000119312517154889/0001193125-17-154889-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2017-05-02",
+          "accession_number": "0000000000-17-015316",
+          "size": 134368,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000000000017015316/0000000000-17-015316-index.htm"
+        },
+        {
+          "form": "CORRESP",
+          "filing_date": "2016-08-22",
+          "accession_number": "0001193125-16-687454",
+          "size": 7630,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000119312516687454/0001193125-16-687454-index.htm"
+        },
+        {
+          "form": "UPLOAD",
+          "filing_date": "2016-08-19",
+          "accession_number": "0000000000-16-089357",
+          "size": 154041,
+          "url": "https://www.sec.gov/Archives/edgar/data/1437402/000000000016089357/0000000000-16-089357-index.htm"
+        }
+      ],
+      "counts": {
+        "UPLOAD": 4,
+        "CORRESP": 5,
+        "total": 9
+      },
+      "latest_filing_date": "2023-01-24",
+      "latest_age_days": 1399,
+      "window": {
+        "index_source": "submissions.filings.recent",
+        "filings_scanned": 1013,
+        "covers_from": "2016-01-14",
+        "covers_to": "2026-11-20",
+        "extra_pages_not_fetched": 1,
+        "filings_in_extra_pages": 176,
+        "complete": false
+      },
+      "entity_name": "ARDELYX, INC.",
+      "definitions": [
+        {
+          "form": "UPLOAD",
+          "label": "lettre des services de la SEC à l'émetteur",
+          "core_type": "LETTER"
+        },
+        {
+          "form": "CORRESP",
+          "label": "courrier de l'émetteur aux services de la SEC",
+          "core_type": "CORRESP",
+          "note": "une demande d'effet d'un enregistrement d'émission se dépose aussi sous cette forme : l'index ne dit pas l'objet du courrier"
+        }
+      ],
+      "disclaimer": "Lignes UPLOAD et CORRESP de l'index `submissions`, telles que la SEC les déclare : forme, date, numéro d'accession, taille. Aucun document n'est ouvert : le sujet d'une lettre n'est pas servi. La SEC ne publie ces lettres qu'après la clôture de sa revue, donc une revue en cours n'apparaît pas encore. Aucune ligne veut dire « aucune entre `window.covers_from` et `window.covers_to` » ; quand `window.complete` vaut false, des pages plus anciennes de l'index n'ont pas été lues.",
+      "cik_source": {
+        "cik": "0001437402",
+        "entity_name": "ARDELYX, INC.",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      }
+    },
+    "symbol": "ARDX",
+    "family": "comment_letters"
+  },
+  "AIXA.DE": {
+    "_http_status": 404,
+    "error": "out_of_coverage",
+    "detail": "Lettres de commentaires SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+    "symbol": "AIXA.DE"
+  },
+  "ZZZZQ": {
+    "_http_status": 404,
+    "detail": "Ticker ZZZZQ introuvable"
+  }
+}

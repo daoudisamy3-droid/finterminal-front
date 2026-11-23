@@ -105,6 +105,8 @@ export const NAV = [
           get(`${T}/fundamentals/long`),
           get(`${T}/fundamentals/quarters`),
           get(`${T}/quality`),
+          // R39-2 : lettres de commentaires de la SEC, dernier bloc de Qualité.
+          get(`${T}/comment-letters`),
         ],
       },
       {
@@ -683,8 +685,6 @@ export const EXCLUDED_ROUTES = {
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
 export const PENDING_ROUTES = {
-  [get(`${T}/comment-letters`)]:
-    "Ligne R39-2 du back (lettres de commentaires de la SEC), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
   [get(`${T}/earnings-documents`)]:
     "Ligne F24 du back (communiqué de résultats et MD&A dans Résultats & Calendrier), à ouvrir : la route est servie depuis le lot 13-2b (back #486), aucun écran ne la lit encore.",
 };

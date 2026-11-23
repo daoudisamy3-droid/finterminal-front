@@ -896,6 +896,10 @@ export const TICKER_FAMILIES = {
   // Back PR #103, adossée à EDGAR : 404 `out_of_coverage` hors US, avant tout
   // réseau. `years` (1-40) borne les exercices servis.
   QUALITY: 'quality',
+  // Back #350 (R39-1). Lettres de commentaires de la SEC, lues dans l'index
+  // `submissions` déjà caché par `/filings` : aucun appel SEC de plus. 404
+  // `out_of_coverage` hors US (intercepté), 404 nu sur un symbole inconnu.
+  COMMENT_LETTERS: 'comment-letters',
   // Alertes de dépôt SEC (`docs/filing-alerts.md`). Dixième famille derrière
   // `_require_us_coverage` : 404 `out_of_coverage` hors US, avant tout réseau.
   // `months` (1-120) et `limit` (1-400) sont refusés en 422 hors bornes, et
