@@ -93,6 +93,8 @@ export const NAV = [
         views: [
           { key: 'etats', label: 'États', screen: tick('fundamentals').path },
           { key: 'historique-long', label: 'Historique long', screen: tick('fundamentals').path },
+          // R2-3 : le témoin 10-Q de la SEC à côté des trimestres Yahoo.
+          { key: 'trimestres', label: 'Trimestres 10-Q', screen: tick('fundamentals').path },
           { key: 'qualite', label: 'Qualité', screen: tick('quality').path },
         ],
         screens: [tick('fundamentals'), tick('quality')],
@@ -100,6 +102,7 @@ export const NAV = [
           get(`${T}/fundamentals`),
           get(`${T}/fundamentals/ttm`),
           get(`${T}/fundamentals/long`),
+          get(`${T}/fundamentals/quarters`),
           get(`${T}/quality`),
         ],
       },
@@ -680,6 +683,8 @@ export const PENDING_ROUTES = {
     "Ligne R36-2 du back (DDM et revenu résiduel dans Valorisation › Valeur intrinsèque), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
   [get(`${T}/comment-letters`)]:
     "Ligne R39-2 du back (lettres de commentaires de la SEC), BLOQUÉE : la fixture exige un contact SEC que le poste n'a pas (arbitrage #339 du back, adresse à déclarer).",
+  [get(`${T}/earnings-documents`)]:
+    "Ligne F24 du back (communiqué de résultats et MD&A dans Résultats & Calendrier), à ouvrir : la route est servie depuis le lot 13-2b (back #486), aucun écran ne la lit encore.",
 };
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;

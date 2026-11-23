@@ -3,6 +3,11 @@ import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../../hooks/useTickerFundamentalsLong';
 import { useTickerFundamentalsTtm } from '../../hooks/useTickerFundamentalsTtm';
+import {
+  useTickerFundamentalsQuarters,
+  useTickerFundamentalsQuarterly,
+} from '../../hooks/useTickerFundamentalsQuarters';
+import Quarters10qSection from '../../components/fundamentals/Quarters10qSection';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import FundamentalsTable from '../../components/fundamentals/FundamentalsTable';
 import RevenueMarginsChart from '../../components/fundamentals/RevenueMarginsChart';
@@ -34,7 +39,25 @@ export default function FundamentalsTab({ view }) {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   if (view === 'historique-long') return <LongHistoryView symbol={upperSymbol} />;
+  if (view === 'trimestres') return <QuartersView symbol={upperSymbol} />;
   return <StatementsView symbol={upperSymbol} />;
+}
+
+// R2-3 : le témoin 10-Q (/fundamentals/quarters) et, à côté, les trimestres
+// Yahoo (/fundamentals?period=quarter). Yahoo n'est lu que si le témoin a
+// des trimestres à mettre à côté : une cotation non US ne le lit pas.
+function QuartersView({ symbol }) {
+  const quartersResult = useTickerFundamentalsQuarters(symbol);
+  const witness = quartersResult.data;
+  const yahooResult = useTickerFundamentalsQuarterly(
+    symbol,
+    Boolean(witness && !witness.unavailable && witness.available)
+  );
+  return (
+    <div className="p-6 space-y-6">
+      <Quarters10qSection result={quartersResult} yahooResult={yahooResult} />
+    </div>
+  );
 }
 
 function LongHistoryView({ symbol }) {

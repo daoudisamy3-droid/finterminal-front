@@ -123,12 +123,19 @@ describe('couverture des routes (F2-k)', () => {
   });
 
   it('une route en attente nomme sa ligne de file, et n’est ni affichée ni exclue', () => {
+    // R2-3 (2026-11-23) : le gel du back régénéré porte `/earnings-documents`
+    // (back #486, lot 13-2b), qu'aucun écran ne lit encore — en attente de la
+    // ligne front F24, pas exclue : la décision d'afficher est prise.
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
       'GET /api/v1/ticker/{symbol}/comment-letters',
+      'GET /api/v1/ticker/{symbol}/earnings-documents',
       'GET /api/v1/ticker/{symbol}/equity-valuation',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
-      expect(m).toMatch(/\bR\d+-\d+\b/);
+      // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
+      // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
+      // forme, alors que le contrôle de la CI admettait les deux.
+      expect(m).toMatch(/\b(?:R\d+-\d+[a-z0-9-]*|F\d+[a-z0-9-]*)\b/);
       expect(declared.has(r), r).toBe(false);
       expect(Object.prototype.hasOwnProperty.call(EXCLUDED_ROUTES, r), r).toBe(false);
     }
@@ -144,7 +151,7 @@ describe('couverture des routes (F2-k)', () => {
     const out = execFileSync(process.execPath, [join(repo, 'scripts', 'check-route-coverage.mjs'), '--strict'], {
       encoding: 'utf8',
     });
-    expect(out).toContain('en attente : 2 / orphelines : 0');
+    expect(out).toContain('en attente : 3 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

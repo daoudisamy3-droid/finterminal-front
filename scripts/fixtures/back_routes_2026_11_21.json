@@ -1,13 +1,13 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "3fd62818c22fce8e7848b7b5ba657569e644e4a7",
-    "back_commit_date": "2026-11-21T12:49:43+01:00",
+    "back_commit": "b384242e39fc3bb251ebee7bf33882962245033b",
+    "back_commit_date": "2026-11-23T08:43:16+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
-  "api_route_count": 135,
-  "api_path_count": 130,
-  "mcp_tool_count": 117,
+  "api_route_count": 137,
+  "api_path_count": 132,
+  "mcp_tool_count": 118,
   "routes": [
     {
       "method": "GET",
@@ -683,6 +683,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/earnings-documents",
+      "name": "get_earnings_documents",
+      "module": "app.routes.ticker",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/ticker/{symbol}/earnings-surprises",
       "name": "get_earnings_surprises",
       "module": "app.routes.ticker",
@@ -734,6 +741,13 @@
       "method": "GET",
       "path": "/api/v1/ticker/{symbol}/fundamentals/long",
       "name": "get_fundamentals_long",
+      "module": "app.routes.ticker",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fundamentals/quarters",
+      "name": "get_fundamentals_quarters",
       "module": "app.routes.ticker",
       "include_in_schema": true
     },

@@ -863,6 +863,11 @@ export const TICKER_FAMILIES = {
   // intercepter. Son refus est un 404 NU (« Ticker X introuvable »), cf.
   // `fetchTickerFundamentalsTtm`.
   FUNDAMENTALS_TTM: 'fundamentals/ttm',
+  // Témoin trimestriel 10-Q du back `#495` (R2-2) : cinq postes lus dans les
+  // 10-Q de la SEC, à lire À CÔTÉ des trimestres Yahoo. US seulement : une
+  // cotation non US sort en 404 `out_of_coverage`, intercepté par
+  // `fetchTickerData` comme les autres familles SEC.
+  FUNDAMENTALS_QUARTERS: 'fundamentals/quarters',
   OWNERSHIP_FILINGS: 'ownership-filings',
   GOVERNANCE: 'governance',
   SHORT_INTEREST: 'short-interest',
