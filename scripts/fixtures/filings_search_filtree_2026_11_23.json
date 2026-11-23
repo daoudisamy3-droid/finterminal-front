@@ -1,0 +1,3086 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/filings/search du back (main apres #512), application montee dans le processus, vrai EDGARService (contact SEC du poste, plein texte efts.sec.gov) ; hits.hits coupe aux 8 premiers quand la page est lourde ; lu le 2026-11-23 ; voir gen_filings_search_filtree_2026_11_23.py",
+  "EOG_8K_item_502": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "8-K",
+      "items": "5.02",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "source": "edgar",
+    "data": {
+      "hits": {
+        "total": {
+          "value": 5,
+          "relation": "eq"
+        },
+        "hits": [
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-400333:d40889d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2026-09-22",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-09-24",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-400333",
+              "film_num": [
+                "261402332"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1790208000000,
+              "0001193125-26-400333:d40889d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-315185:d96959d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2025-12-10",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-12-11",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-315185",
+              "film_num": [
+                "251563663"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1765411200000,
+              "0001193125-25-315185:d96959d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-024039:d933695d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2025-02-07",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-02-11",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-024039",
+              "film_num": [
+                "25607781"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1739232000000,
+              "0001193125-25-024039:d933695d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-24-084841:d820563d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2024-04-01",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2024-04-02",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-24-084841",
+              "film_num": [
+                "24815063"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1712016000000,
+              "0001193125-24-084841:d820563d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-23-294416:d659305d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2023-12-12",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2023-12-13",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-23-294416",
+              "film_num": [
+                "231484671"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1702425600000,
+              "0001193125-23-294416:d659305d8k.htm"
+            ]
+          }
+        ]
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "8-K"
+        ],
+        "items": [
+          "5.02"
+        ],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": "finterminal",
+        "items_match": "any",
+        "source_total": {
+          "value": 41,
+          "relation": "eq"
+        },
+        "scanned": 41,
+        "pages_read": 1,
+        "page_size": 100,
+        "page_cap": 5,
+        "complete": true,
+        "incomplete_reason": null
+      }
+    },
+    "symbol": "EOG",
+    "family": "filings"
+  },
+  "MSTR_8K_item_502": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "8-K",
+      "items": "5.02",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "source": "edgar",
+    "data": {
+      "hits": {
+        "total": {
+          "value": 7,
+          "relation": "eq"
+        },
+        "hits": [
+          {
+            "_index": "edgar_file",
+            "_id": "0001050446-26-000047:mstr-20261026.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-10-26",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-10-29",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001050446-26-000047",
+              "film_num": [
+                "261501582"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "7.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1793232000000,
+              "0001050446-26-000047:mstr-20261026.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-295586:mstr-20260706.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-07-06",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-07-06",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-295586",
+              "film_num": [
+                "261154299"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1783296000000,
+              "0001193125-26-295586:mstr-20260706.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-303157:d69948d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-11-30",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-12-01",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-303157",
+              "film_num": [
+                "251537164"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "7.01",
+                "8.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1764547200000,
+              "0001193125-25-303157:d69948d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-230977:d49048d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-10-06",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-10-06",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-230977",
+              "film_num": [
+                "251375650"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1759708800000,
+              "0001193125-25-230977:d49048d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-153997:d28197d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-07-01",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "MICROSTRATEGY Inc  (MSTR, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-07-01",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-153997",
+              "film_num": [
+                "251096336"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02"
+              ]
+            },
+            "sort": [
+              1751328000000,
+              "0001193125-25-153997:d28197d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-011455:d934980d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-01-21",
+              "file_num": [
+                "000-24435"
+              ],
+              "display_names": [
+                "MICROSTRATEGY Inc  (MSTR)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-01-23",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-011455",
+              "film_num": [
+                "25550170"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "5.03",
+                "5.07",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1737590400000,
+              "0001193125-25-011455:d934980d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-24-283170:d870934d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2024-12-20",
+              "file_num": [
+                "000-24435"
+              ],
+              "display_names": [
+                "MICROSTRATEGY Inc  (MSTR)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2024-12-20",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-24-283170",
+              "film_num": [
+                "241568461"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02"
+              ]
+            },
+            "sort": [
+              1734652800000,
+              "0001193125-24-283170:d870934d8k.htm"
+            ]
+          }
+        ]
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "8-K"
+        ],
+        "items": [
+          "5.02"
+        ],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": "finterminal",
+        "items_match": "any",
+        "source_total": {
+          "value": 191,
+          "relation": "eq"
+        },
+        "scanned": 191,
+        "pages_read": 2,
+        "page_size": 100,
+        "page_cap": 5,
+        "complete": true,
+        "incomplete_reason": null
+      }
+    },
+    "symbol": "MSTR",
+    "family": "filings"
+  },
+  "MSTR_8K_items_502_202": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "8-K",
+      "items": "5.02,2.02",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "_hits_trimmed_to": 8,
+    "_hits_returned_by_route": 21,
+    "source": "edgar",
+    "data": {
+      "hits": {
+        "total": {
+          "value": 21,
+          "relation": "eq"
+        },
+        "hits": [
+          {
+            "_index": "edgar_file",
+            "_id": "0001050446-26-000047:mstr-20261026.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-10-26",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-10-29",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001050446-26-000047",
+              "film_num": [
+                "261501582"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "7.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1793232000000,
+              "0001050446-26-000047:mstr-20261026.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001628280-26-051027:mstr-20260730.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-07-30",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-07-30",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001628280-26-051027",
+              "film_num": [
+                "261223140"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "7.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1785369600000,
+              "0001628280-26-051027:mstr-20260730.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-295586:mstr-20260706.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-07-06",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-07-06",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-295586",
+              "film_num": [
+                "261154299"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1783296000000,
+              "0001193125-26-295586:mstr-20260706.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001050446-26-000024:mstr-20260505.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-05-05",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-05-05",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001050446-26-000024",
+              "film_num": [
+                "26943379"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "7.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1777939200000,
+              "0001050446-26-000024:mstr-20260505.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001050446-26-000012:mstr-20260205.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-02-05",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-02-05",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001050446-26-000012",
+              "film_num": [
+                "26603061"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "7.01",
+                "8.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1770249600000,
+              "0001050446-26-000012:mstr-20260205.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-303157:d69948d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-11-30",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-12-01",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-303157",
+              "film_num": [
+                "251537164"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "7.01",
+                "8.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1764547200000,
+              "0001193125-25-303157:d69948d8k.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-258690:mstr-20251030.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-10-30",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-10-30",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-258690",
+              "film_num": [
+                "251436260"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "7.01",
+                "8.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1761782400000,
+              "0001193125-25-258690:mstr-20251030.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-25-230977:d49048d8k.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2025-10-06",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2025-10-06",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-25-230977",
+              "film_num": [
+                "251375650"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1759708800000,
+              "0001193125-25-230977:d49048d8k.htm"
+            ]
+          }
+        ]
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "8-K"
+        ],
+        "items": [
+          "2.02",
+          "5.02"
+        ],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": "finterminal",
+        "items_match": "any",
+        "source_total": {
+          "value": 191,
+          "relation": "eq"
+        },
+        "scanned": 191,
+        "pages_read": 2,
+        "page_size": 100,
+        "page_cap": 5,
+        "complete": true,
+        "incomplete_reason": null
+      }
+    },
+    "symbol": "MSTR",
+    "family": "filings"
+  },
+  "MSTR_8K_sans_item": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "8-K",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "_hits_trimmed_to": 8,
+    "_hits_returned_by_route": 100,
+    "source": "edgar",
+    "data": {
+      "took": 89,
+      "timed_out": false,
+      "_shards": {
+        "total": 50,
+        "successful": 50,
+        "skipped": 0,
+        "failed": 0
+      },
+      "hits": {
+        "total": {
+          "value": 191,
+          "relation": "eq"
+        },
+        "max_score": null,
+        "hits": [
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-470961:mstr-20261123.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-11-23",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-11-23",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-470961",
+              "film_num": [
+                "261580854"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1795392000000,
+              "0001193125-26-470961:mstr-20261123.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-462151:mstr-20261116.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-11-16",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-11-16",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-462151",
+              "film_num": [
+                "261555524"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1794787200000,
+              "0001193125-26-462151:mstr-20261116.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-452693:mstr-20261109.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-11-09",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-11-09",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-452693",
+              "film_num": [
+                "261533869"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1794182400000,
+              "0001193125-26-452693:mstr-20261109.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-442707:mstr-20261102.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-11-02",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-11-02",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-442707",
+              "film_num": [
+                "261509928"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1793577600000,
+              "0001193125-26-442707:mstr-20261102.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-437776:mstr-20261028.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-10-28",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-10-29",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-437776",
+              "film_num": [
+                "261501681"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "3.03",
+                "5.03",
+                "5.07",
+                "7.01",
+                "8.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1793232000000,
+              "0001193125-26-437776:mstr-20261028.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001050446-26-000047:mstr-20261026.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-10-26",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-10-29",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001050446-26-000047",
+              "film_num": [
+                "261501582"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "7.01",
+                "9.01"
+              ]
+            },
+            "sort": [
+              1793232000000,
+              "0001050446-26-000047:mstr-20261026.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-435451:mstr-20261028.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-10-28",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-10-28",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-435451",
+              "film_num": [
+                "261493571"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "8.01"
+              ]
+            },
+            "sort": [
+              1793145600000,
+              "0001193125-26-435451:mstr-20261028.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-26-431146:mstr-20261026.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001050446"
+              ],
+              "period_ending": "2026-10-26",
+              "file_num": [
+                "001-42509"
+              ],
+              "display_names": [
+                "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2026-10-26",
+              "biz_states": [
+                "VA"
+              ],
+              "sics": [
+                "6199"
+              ],
+              "form": "8-K",
+              "adsh": "0001193125-26-431146",
+              "film_num": [
+                "261483650"
+              ],
+              "biz_locations": [
+                "Tysons Corner, VA"
+              ],
+              "file_type": "8-K",
+              "ma_i_individual": null,
+              "file_description": "8-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "7.01",
+                "8.01"
+              ]
+            },
+            "sort": [
+              1792972800000,
+              "0001193125-26-431146:mstr-20261026.htm"
+            ]
+          }
+        ]
+      },
+      "aggregations": {
+        "entity_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+              "doc_count": 95
+            },
+            {
+              "key": "MICROSTRATEGY Inc  (MSTR)  (CIK 0001050446)",
+              "doc_count": 48
+            },
+            {
+              "key": "MICROSTRATEGY Inc  (MSTR, STRF, STRK)  (CIK 0001050446)",
+              "doc_count": 19
+            },
+            {
+              "key": "MICROSTRATEGY Inc  (MSTR, STRD, STRF, STRK)  (CIK 0001050446)",
+              "doc_count": 16
+            },
+            {
+              "key": "MICROSTRATEGY Inc  (MSTR, STRK)  (CIK 0001050446)",
+              "doc_count": 11
+            },
+            {
+              "key": "MICROSTRATEGY Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+              "doc_count": 2
+            }
+          ]
+        },
+        "sic_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "6199",
+              "doc_count": 148
+            },
+            {
+              "key": "7372",
+              "doc_count": 43
+            }
+          ]
+        },
+        "biz_states_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "VA",
+              "doc_count": 191
+            }
+          ]
+        },
+        "form_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "8-K",
+              "doc_count": 191
+            }
+          ]
+        }
+      },
+      "query": {
+        "_source": {
+          "exclude": [
+            "doc_text"
+          ]
+        },
+        "query": {
+          "bool": {
+            "must": [],
+            "must_not": [],
+            "should": [],
+            "filter": [
+              {
+                "terms": {
+                  "root_forms": [
+                    "8-K"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "ciks": [
+                    "0001050446"
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "sequence": {
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "range": {
+                  "file_date": {
+                    "gte": "2023-11-23",
+                    "lte": "2026-11-23"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "from": 0,
+        "size": 100,
+        "aggregations": {
+          "form_filter": {
+            "terms": {
+              "field": "root_forms",
+              "size": 30
+            }
+          },
+          "entity_filter": {
+            "terms": {
+              "field": "display_names.raw",
+              "size": 30
+            }
+          },
+          "sic_filter": {
+            "terms": {
+              "field": "sics",
+              "size": 30
+            }
+          },
+          "biz_states_filter": {
+            "terms": {
+              "field": "biz_states",
+              "size": 30
+            }
+          }
+        },
+        "sort": [
+          {
+            "file_date": {
+              "order": "desc"
+            }
+          },
+          {
+            "_id": {
+              "order": "desc"
+            }
+          }
+        ]
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "8-K"
+        ],
+        "items": [],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": null,
+        "offset": 0,
+        "page_size": 100
+      }
+    },
+    "symbol": "MSTR",
+    "family": "filings"
+  },
+  "CRWD_10K_10Q": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "10-K,10-Q",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "_hits_trimmed_to": 8,
+    "_hits_returned_by_route": 12,
+    "source": "edgar",
+    "data": {
+      "took": 121,
+      "timed_out": false,
+      "_shards": {
+        "total": 50,
+        "successful": 50,
+        "skipped": 0,
+        "failed": 0
+      },
+      "hits": {
+        "total": {
+          "value": 12,
+          "relation": "eq"
+        },
+        "max_score": null,
+        "hits": [
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-26-000031:crwd-20260731.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2026-07-31",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2026-08-27",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-Q",
+              "adsh": "0001535527-26-000031",
+              "film_num": [
+                "261324728"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-Q",
+              "file_description": "10-Q",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1787788800000,
+              "0001535527-26-000031:crwd-20260731.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-26-000025:crwd-20260430.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2026-04-30",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2026-06-04",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-Q",
+              "adsh": "0001535527-26-000025",
+              "film_num": [
+                "261063027"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-Q",
+              "file_description": "10-Q",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1780531200000,
+              "0001535527-26-000025:crwd-20260430.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-26-000010:crwd-20260131.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2026-01-31",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-K"
+              ],
+              "file_date": "2026-03-05",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-K",
+              "adsh": "0001535527-26-000010",
+              "film_num": [
+                "26723845"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-K",
+              "file_description": "10-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1772668800000,
+              "0001535527-26-000010:crwd-20260131.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-25-000033:crwd-20251031.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2025-10-31",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2025-12-03",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-Q",
+              "adsh": "0001535527-25-000033",
+              "film_num": [
+                "251544840"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-Q",
+              "file_description": "10-Q",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1764720000000,
+              "0001535527-25-000033:crwd-20251031.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-25-000025:crwd-20250731.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2025-07-31",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2025-08-28",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-Q",
+              "adsh": "0001535527-25-000025",
+              "film_num": [
+                "251267274"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-Q",
+              "file_description": "10-Q",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1756339200000,
+              "0001535527-25-000025:crwd-20250731.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-25-000019:crwd-20250430.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2025-04-30",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2025-06-04",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-Q",
+              "adsh": "0001535527-25-000019",
+              "film_num": [
+                "251021787"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-Q",
+              "file_description": "10-Q",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1748995200000,
+              "0001535527-25-000019:crwd-20250430.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-25-000009:crwd-20250131.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2025-01-31",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-K"
+              ],
+              "file_date": "2025-03-10",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-K",
+              "adsh": "0001535527-25-000009",
+              "film_num": [
+                "25722316"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-K",
+              "file_description": "10-K",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1741564800000,
+              "0001535527-25-000009:crwd-20250131.htm"
+            ]
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001535527-24-000026:crwd-20241031.htm",
+            "_score": null,
+            "_source": {
+              "ciks": [
+                "0001535527"
+              ],
+              "period_ending": "2024-10-31",
+              "file_num": [
+                "001-38933"
+              ],
+              "display_names": [
+                "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2024-11-27",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "7372"
+              ],
+              "form": "10-Q",
+              "adsh": "0001535527-24-000026",
+              "film_num": [
+                "241506074"
+              ],
+              "biz_locations": [
+                "Austin, TX"
+              ],
+              "file_type": "10-Q",
+              "file_description": "10-Q",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            },
+            "sort": [
+              1732665600000,
+              "0001535527-24-000026:crwd-20241031.htm"
+            ]
+          }
+        ]
+      },
+      "aggregations": {
+        "entity_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)",
+              "doc_count": 12
+            }
+          ]
+        },
+        "sic_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "7372",
+              "doc_count": 12
+            }
+          ]
+        },
+        "biz_states_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "TX",
+              "doc_count": 12
+            }
+          ]
+        },
+        "form_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "10-Q",
+              "doc_count": 9
+            },
+            {
+              "key": "10-K",
+              "doc_count": 3
+            }
+          ]
+        }
+      },
+      "query": {
+        "_source": {
+          "exclude": [
+            "doc_text"
+          ]
+        },
+        "query": {
+          "bool": {
+            "must": [],
+            "must_not": [],
+            "should": [],
+            "filter": [
+              {
+                "terms": {
+                  "root_forms": [
+                    "10-K",
+                    "10-Q"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "ciks": [
+                    "0001535527"
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "sequence": {
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "range": {
+                  "file_date": {
+                    "gte": "2023-11-23",
+                    "lte": "2026-11-23"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "from": 0,
+        "size": 100,
+        "aggregations": {
+          "form_filter": {
+            "terms": {
+              "field": "root_forms",
+              "size": 30
+            }
+          },
+          "entity_filter": {
+            "terms": {
+              "field": "display_names.raw",
+              "size": 30
+            }
+          },
+          "sic_filter": {
+            "terms": {
+              "field": "sics",
+              "size": 30
+            }
+          },
+          "biz_states_filter": {
+            "terms": {
+              "field": "biz_states",
+              "size": 30
+            }
+          }
+        },
+        "sort": [
+          {
+            "file_date": {
+              "order": "desc"
+            }
+          },
+          {
+            "_id": {
+              "order": "desc"
+            }
+          }
+        ]
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "10-K",
+          "10-Q"
+        ],
+        "items": [],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": null,
+        "offset": 0,
+        "page_size": 100
+      }
+    },
+    "symbol": "CRWD",
+    "family": "filings"
+  },
+  "CRWD_8K_item_999": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "8-K",
+      "items": "9.99",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "source": "edgar",
+    "data": {
+      "hits": {
+        "total": {
+          "value": 0,
+          "relation": "eq"
+        },
+        "hits": []
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "8-K"
+        ],
+        "items": [
+          "9.99"
+        ],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": "finterminal",
+        "items_match": "any",
+        "source_total": {
+          "value": 26,
+          "relation": "eq"
+        },
+        "scanned": 26,
+        "pages_read": 1,
+        "page_size": 100,
+        "page_cap": 5,
+        "complete": true,
+        "incomplete_reason": null
+      }
+    },
+    "symbol": "CRWD",
+    "family": "filings"
+  },
+  "JPM_424B2_item_502": {
+    "_http_status": 200,
+    "_params": {
+      "forms": "424B2",
+      "items": "5.02",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "source": "edgar",
+    "data": {
+      "hits": {
+        "total": {
+          "value": 0,
+          "relation": "gte"
+        },
+        "hits": []
+      },
+      "filter": {
+        "q": null,
+        "forms": [
+          "424B2"
+        ],
+        "items": [
+          "5.02"
+        ],
+        "start": "2023-11-23",
+        "end": "2026-11-23",
+        "items_filtered_by": "finterminal",
+        "items_match": "any",
+        "source_total": {
+          "value": 10000,
+          "relation": "gte"
+        },
+        "scanned": 500,
+        "pages_read": 5,
+        "page_size": 100,
+        "page_cap": 5,
+        "complete": false,
+        "incomplete_reason": "source_count_not_exact"
+      }
+    },
+    "symbol": "JPM",
+    "family": "filings"
+  },
+  "EOG_phrase_seule": {
+    "_http_status": 200,
+    "_params": {
+      "q": "dividend"
+    },
+    "_hits_trimmed_to": 8,
+    "_hits_returned_by_route": 100,
+    "source": "edgar",
+    "data": {
+      "took": 97,
+      "timed_out": false,
+      "_shards": {
+        "total": 50,
+        "successful": 50,
+        "skipped": 0,
+        "failed": 0
+      },
+      "hits": {
+        "total": {
+          "value": 421,
+          "relation": "eq"
+        },
+        "max_score": 3.5732198,
+        "hits": [
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-22-105123:d307728ddefa14a.htm",
+            "_score": 3.5732198,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": null,
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 1,
+              "root_forms": [
+                "DEFA14A"
+              ],
+              "file_date": "2022-04-14",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "DEFA14A",
+              "adsh": "0001193125-22-105123",
+              "film_num": [
+                "22826313"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "DEFA14A",
+              "file_description": "DEFA14A",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0000821189-08-000166:ex99_1.htm",
+            "_score": 3.5395114,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2008-07-29",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 2,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2008-07-29",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0000821189-08-000166",
+              "film_num": [
+                "08976065"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "EX-99",
+              "file_description": "PRESS RELEASE OF EOG RESOURCES, INC.",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "9.01"
+              ]
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0000821189-08-000166:eog8k-pressrelease.pdf",
+            "_score": 3.5318246,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2008-07-29",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 3,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2008-07-29",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0000821189-08-000166",
+              "film_num": [
+                "08976065"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "8-K",
+              "file_description": "EOG FORM 8-K PDF FILE",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "2.02",
+                "5.02",
+                "9.01"
+              ]
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001133796-06-000182:er61402ex99a1a.txt",
+            "_score": 3.5156796,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": null,
+              "file_num": [
+                "005-40827"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 2,
+              "root_forms": [
+                "SC TO-I"
+              ],
+              "file_date": "2006-10-11",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "SC TO-I",
+              "adsh": "0001133796-06-000182",
+              "film_num": [
+                "061139722"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "EX-99.A1A",
+              "file_description": "EXHIBIT 99.A1A",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0001193125-13-199391:d527822dex48.htm",
+            "_score": 3.5008345,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": null,
+              "file_num": [
+                "333-188352"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 7,
+              "root_forms": [
+                "S-8"
+              ],
+              "file_date": "2013-05-03",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "S-8",
+              "adsh": "0001193125-13-199391",
+              "film_num": [
+                "13813520"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "EX-4.8",
+              "file_description": "EX-4.8",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0000821189-04-000049:ex99-1pr.txt",
+            "_score": 3.4985564,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2004-02-04",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 3,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2004-02-04",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0000821189-04-000049",
+              "film_num": [
+                "04567594"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "EX-99",
+              "file_description": "PRESS RELEASE OF EOG RESOURCES, INC.",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "12",
+                "7"
+              ]
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0000821189-12-000049:exh10_4.htm",
+            "_score": 3.496532,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2012-09-28",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 2,
+              "root_forms": [
+                "8-K"
+              ],
+              "file_date": "2012-10-01",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "8-K",
+              "adsh": "0000821189-12-000049",
+              "film_num": [
+                "121118434"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "EX-10.4",
+              "file_description": "PERFORMANCE UNIT AWARD AGREEMENT",
+              "inc_states": [
+                "DE"
+              ],
+              "items": [
+                "5.02",
+                "7.01",
+                "9.01"
+              ]
+            }
+          },
+          {
+            "_index": "edgar_file",
+            "_id": "0000821189-14-000042:exh10_1q314.htm",
+            "_score": 3.4939318,
+            "_source": {
+              "ciks": [
+                "0000821189"
+              ],
+              "period_ending": "2014-09-30",
+              "file_num": [
+                "001-09743"
+              ],
+              "display_names": [
+                "EOG RESOURCES INC  (EOG)  (CIK 0000821189)"
+              ],
+              "xsl": null,
+              "sequence": 2,
+              "root_forms": [
+                "10-Q"
+              ],
+              "file_date": "2014-11-04",
+              "biz_states": [
+                "TX"
+              ],
+              "sics": [
+                "1311"
+              ],
+              "form": "10-Q",
+              "adsh": "0000821189-14-000042",
+              "film_num": [
+                "141194101"
+              ],
+              "biz_locations": [
+                "Houston, TX"
+              ],
+              "file_type": "EX-10.1",
+              "file_description": "PERFORMANCE UNIT AWARD AGREEMENT",
+              "inc_states": [
+                "DE"
+              ],
+              "items": []
+            }
+          }
+        ]
+      },
+      "aggregations": {
+        "entity_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "EOG RESOURCES INC  (EOG)  (CIK 0000821189)",
+              "doc_count": 421
+            },
+            {
+              "key": "THOMAS GARY L  (CIK 0001189095)",
+              "doc_count": 4
+            },
+            {
+              "key": "Thomas William R.  (CIK 0001510586)",
+              "doc_count": 4
+            },
+            {
+              "key": "DRIGGERS TIMOTHY K  (CIK 0001188435)",
+              "doc_count": 3
+            },
+            {
+              "key": "Donaldson Michael P  (CIK 0001376006)",
+              "doc_count": 3
+            },
+            {
+              "key": "Helms Lloyd W Jr  (CIK 0001576182)",
+              "doc_count": 3
+            },
+            {
+              "key": "CRISP CHARLES R  (CIK 0001015825)",
+              "doc_count": 2
+            },
+            {
+              "key": "Trice David W  (CIK 0001583172)",
+              "doc_count": 2
+            },
+            {
+              "key": "CLARK JANET F  (CIK 0001216484)",
+              "doc_count": 1
+            },
+            {
+              "key": "DAY JAMES C  (CIK 0001188187)",
+              "doc_count": 1
+            },
+            {
+              "key": "FMR CORP  (CIK 0000315066)",
+              "doc_count": 1
+            },
+            {
+              "key": "Janssen Ann D.  (CIK 0001501126)",
+              "doc_count": 1
+            },
+            {
+              "key": "MILLER HOWARD INVESTMENTS INC /NY  (CIK 0000903947)",
+              "doc_count": 1
+            },
+            {
+              "key": "Papa Mark G  (CIK 0001185612)",
+              "doc_count": 1
+            },
+            {
+              "key": "Steward H Leighton  (CIK 0001296330)",
+              "doc_count": 1
+            },
+            {
+              "key": "TEXTOR DONALD F  (CIK 0001194972)",
+              "doc_count": 1
+            },
+            {
+              "key": "WISNER FRANK G  (CIK 0001194970)",
+              "doc_count": 1
+            }
+          ]
+        },
+        "sic_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "1311",
+              "doc_count": 421
+            },
+            {
+              "key": "0000",
+              "doc_count": 2
+            }
+          ]
+        },
+        "biz_states_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "TX",
+              "doc_count": 421
+            },
+            {
+              "key": "MA",
+              "doc_count": 1
+            },
+            {
+              "key": "NY",
+              "doc_count": 1
+            }
+          ]
+        },
+        "form_filter": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "10-Q",
+              "doc_count": 145
+            },
+            {
+              "key": "8-K",
+              "doc_count": 82
+            },
+            {
+              "key": "10-K",
+              "doc_count": 60
+            },
+            {
+              "key": "4",
+              "doc_count": 28
+            },
+            {
+              "key": "DEF 14A",
+              "doc_count": 26
+            },
+            {
+              "key": "424B5",
+              "doc_count": 16
+            },
+            {
+              "key": "S-8",
+              "doc_count": 16
+            },
+            {
+              "key": "424B2",
+              "doc_count": 13
+            },
+            {
+              "key": "S-3ASR",
+              "doc_count": 10
+            },
+            {
+              "key": "11-K",
+              "doc_count": 8
+            },
+            {
+              "key": "ARS",
+              "doc_count": 4
+            },
+            {
+              "key": "POSASR",
+              "doc_count": 2
+            },
+            {
+              "key": "PRE 14A",
+              "doc_count": 2
+            },
+            {
+              "key": "SC TO-I",
+              "doc_count": 2
+            },
+            {
+              "key": "424B3",
+              "doc_count": 1
+            },
+            {
+              "key": "8-A12B",
+              "doc_count": 1
+            },
+            {
+              "key": "DEFA14A",
+              "doc_count": 1
+            },
+            {
+              "key": "DEFR14A",
+              "doc_count": 1
+            },
+            {
+              "key": "POS AM",
+              "doc_count": 1
+            },
+            {
+              "key": "PX14A6G",
+              "doc_count": 1
+            },
+            {
+              "key": "SC 13G",
+              "doc_count": 1
+            }
+          ]
+        }
+      },
+      "query": {
+        "_source": {
+          "exclude": [
+            "doc_text"
+          ]
+        },
+        "query": {
+          "bool": {
+            "must": [
+              {
+                "match_phrase": {
+                  "doc_text": "dividend"
+                }
+              }
+            ],
+            "must_not": [],
+            "should": [],
+            "filter": [
+              {
+                "terms": {
+                  "ciks": [
+                    "0000821189"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "from": 0,
+        "size": 100,
+        "aggregations": {
+          "form_filter": {
+            "terms": {
+              "field": "root_forms",
+              "size": 30
+            }
+          },
+          "entity_filter": {
+            "terms": {
+              "field": "display_names.raw",
+              "size": 30
+            }
+          },
+          "sic_filter": {
+            "terms": {
+              "field": "sics",
+              "size": 30
+            }
+          },
+          "biz_states_filter": {
+            "terms": {
+              "field": "biz_states",
+              "size": 30
+            }
+          }
+        }
+      }
+    },
+    "symbol": "EOG",
+    "family": "filings"
+  },
+  "EOG_item_sans_fenetre": {
+    "_http_status": 422,
+    "_params": {
+      "items": "5.02"
+    },
+    "detail": {
+      "error": "items_need_date_range",
+      "detail": "le filtre par item lit toutes les pages de la fenêtre : start et end sont exigés"
+    }
+  },
+  "EOG_sans_borne_ni_phrase": {
+    "_http_status": 422,
+    "_params": {},
+    "detail": {
+      "error": "missing_query",
+      "detail": "q est exigé sans borne (forms, ou start et end)"
+    }
+  },
+  "AIXA.DE_8K": {
+    "_http_status": 404,
+    "_params": {
+      "forms": "8-K",
+      "start": "2023-11-23",
+      "end": "2026-11-23"
+    },
+    "error": "out_of_coverage",
+    "detail": "Recherche plein-texte dans les filings SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+    "symbol": "AIXA.DE"
+  }
+}

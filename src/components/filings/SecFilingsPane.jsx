@@ -13,6 +13,15 @@ import {
   paginate,
   searchTotalLabel,
 } from '../../utils/filings';
+import {
+  boundedTotalLabel,
+  buildSearch,
+  emptyText,
+  readLine,
+  searchKey,
+  serverPageLine,
+  splitItems,
+} from '../../utils/filingsFiltre';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 
@@ -139,8 +148,8 @@ function FilingsList({ view }) {
 
 // --- La recherche -------------------------------------------------------------
 
-function SearchResults({ symbol, term }) {
-  const { data: view, isLoading, isError } = useTickerFilingsSearch(symbol, term);
+function SearchResults({ symbol, search, onServerOffset }) {
+  const { data: view, isLoading, isError } = useTickerFilingsSearch(symbol, search);
   const [offset, setOffset] = useState(0);
 
   if (isLoading) return <LoadingSkeleton className="h-32" />;
@@ -148,23 +157,56 @@ function SearchResults({ symbol, term }) {
   if (isError || !view || view.state === 'failed') {
     return <DataUnavailable reason="La recherche n’a pas abouti. Réessaie plus tard." />;
   }
+  const fv = view.filter;
   if (view.state === 'empty') {
+    // Une recherche bornée dit ce qui a été lu ; la phrase seule garde son texte.
+    if (fv) {
+      const { title, description } = emptyText(fv, {
+        items: splitItems(search.items),
+        form: search.forms ?? null,
+      });
+      return <EmptyState icon={FileSearch} title={title} description={description} />;
+    }
     return (
       <EmptyState
         icon={FileSearch}
-        title={`Aucun document ne contient « ${term} »`}
+        title={`Aucun document ne contient « ${search.q} »`}
         description="La recherche porte sur le texte intégral des dépôts indexés par EDGAR pour cet émetteur."
       />
     );
   }
 
   const page = paginate(view.rows, offset, SEARCH_PAGE_SIZE);
+  const serverOffset = search.offset ?? 0;
+  const hasNext = fv && !fv.byUs && serverOffset + view.returned < view.total;
 
   return (
     <div className="space-y-3">
-      <p className="text-xxs text-text-tertiary">
-        {searchTotalLabel(view)} · classés par pertinence, ordre servi par EDGAR
-      </p>
+      {fv ? (
+        <div className="space-y-1">
+          <p className="text-xxs text-text-tertiary">
+            {boundedTotalLabel(view)}
+            {search.q ? ' · ordre servi par EDGAR' : ' · ordre servi par EDGAR, sans classement par pertinence'}
+          </p>
+          {fv.byUs && (
+            <p
+              className={`text-xxs ${fv.complete === false ? 'text-semantic-warning' : 'text-text-tertiary'}`}
+              role={fv.complete === false ? 'status' : undefined}
+            >
+              {readLine(fv)}
+            </p>
+          )}
+          {serverPageLine(fv, view.total, view.returned) && (
+            <p className="text-xxs text-text-tertiary">
+              {serverPageLine(fv, view.total, view.returned)}
+            </p>
+          )}
+        </div>
+      ) : (
+        <p className="text-xxs text-text-tertiary">
+          {searchTotalLabel(view)} · classés par pertinence, ordre servi par EDGAR
+        </p>
+      )}
       <div className="w-full overflow-x-auto border border-border rounded-card">
         <table className="w-full border-collapse">
           <thead>
@@ -195,6 +237,11 @@ function SearchResults({ symbol, term }) {
                   {row.fileType && row.description && row.description !== row.fileType && (
                     <span className="block text-xxs text-text-tertiary">{row.description}</span>
                   )}
+                  {row.items.length > 0 && (
+                    <span className="block text-xxs text-text-tertiary">
+                      Rubriques {row.items.join(', ')}
+                    </span>
+                  )}
                 </td>
                 <td className="py-1.5 px-3 text-xxs text-text-tertiary">
                   {row.names.length > 0 ? row.names.join(' · ') : '—'}
@@ -213,46 +260,137 @@ function SearchResults({ symbol, term }) {
         offset={page.offset}
         onOffsetChange={setOffset}
       />
+      {/* Recherche bornée sans rubrique : la SEC pagine par 100, on suit son ordre. */}
+      {fv && !fv.byUs && (serverOffset > 0 || hasNext) && (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={serverOffset === 0}
+            onClick={() => onServerOffset(Math.max(0, serverOffset - fv.pageSize))}
+            className={BUTTON_CLASS}
+          >
+            100 précédents
+          </button>
+          <button
+            type="button"
+            disabled={!hasNext}
+            onClick={() => onServerOffset(serverOffset + fv.pageSize)}
+            className={BUTTON_CLASS}
+          >
+            100 suivants
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
-function FilingsSearch({ symbol }) {
-  const [draft, setDraft] = useState('');
-  const [term, setTerm] = useState('');
+const FIELD_CLASS =
+  'h-[34px] px-2 rounded-btn bg-bg border border-border text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-border-hover';
+const BUTTON_CLASS =
+  'h-[34px] px-3 rounded-btn border border-border text-sm text-text-primary hover:border-border-hover hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors';
+
+function FilingsSearch({ symbol, forms }) {
+  const [draft, setDraft] = useState({ q: '', form: '', item: '', start: '', end: '' });
+  const [submitted, setSubmitted] = useState(null);
+  const [problem, setProblem] = useState(null);
+
+  const set = (key) => (e) => setDraft((d) => ({ ...d, [key]: e.target.value }));
+  const built = buildSearch(draft);
+  const nothing = !draft.q.trim() && !draft.form && !draft.item.trim() && !draft.start && !draft.end;
 
   function submit(event) {
     event.preventDefault();
-    setTerm(draft.trim());
+    // La règle du back (items → dates, deux dates ou aucune) est dite ici AVANT
+    // d'envoyer : une requête refusée en 422 n'apprendrait rien de plus.
+    if (!built.ok) {
+      setProblem(built.reason);
+      return;
+    }
+    setProblem(null);
+    setSubmitted(built.params);
   }
 
   return (
     <div className="space-y-3">
-      <form onSubmit={submit} className="flex items-center gap-2">
-        <div className="relative flex-1">
-          <Search
-            size={14}
-            strokeWidth={1.5}
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-tertiary"
-          />
-          <input
-            type="search"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder="Rechercher dans le texte des dépôts (ex. un nom, un produit, un risque)"
-            className="w-full h-[34px] pl-8 pr-3 rounded-btn bg-bg border border-border text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-border-hover"
-          />
+      <form onSubmit={submit} className="space-y-2">
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search
+              size={14}
+              strokeWidth={1.5}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-tertiary"
+            />
+            <input
+              type="search"
+              value={draft.q}
+              onChange={set('q')}
+              placeholder="Rechercher dans le texte des dépôts (ex. un nom, un produit, un risque)"
+              aria-label="Phrase à chercher"
+              className={`${FIELD_CLASS} w-full pl-8 pr-3`}
+            />
+          </div>
+          <button type="submit" disabled={nothing} className={BUTTON_CLASS}>
+            Rechercher
+          </button>
         </div>
-        <button
-          type="submit"
-          disabled={!draft.trim()}
-          className="h-[34px] px-3 rounded-btn border border-border text-sm text-text-primary hover:border-border-hover hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-        >
-          Rechercher
-        </button>
+        <div className="flex items-end gap-3 flex-wrap">
+          <label className="flex flex-col gap-1 text-xxs text-text-tertiary">
+            Formulaire
+            <select value={draft.form} onChange={set('form')} className={FIELD_CLASS}>
+              <option value="">Tous</option>
+              {forms.map((f) => (
+                <option key={f.form} value={f.form}>
+                  {f.form}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-xxs text-text-tertiary">
+            Rubrique d’un 8-K
+            <input
+              type="text"
+              value={draft.item}
+              onChange={set('item')}
+              placeholder="ex. 5.02"
+              inputMode="decimal"
+              className={`${FIELD_CLASS} w-28 font-mono`}
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xxs text-text-tertiary">
+            Du
+            <input type="date" value={draft.start} onChange={set('start')} className={FIELD_CLASS} />
+          </label>
+          <label className="flex flex-col gap-1 text-xxs text-text-tertiary">
+            Au
+            <input type="date" value={draft.end} onChange={set('end')} className={FIELD_CLASS} />
+          </label>
+        </div>
+        <p className="text-xxs text-text-tertiary leading-relaxed">
+          La phrase est facultative dès qu’un formulaire ou deux dates sont posés. Une rubrique
+          (plusieurs possibles, séparées par une virgule) exige les deux dates : la SEC ne filtre
+          pas par rubrique, FinTerminal lit donc tous les dépôts de la période.
+        </p>
+        {problem && (
+          <p className="text-xs text-semantic-warning" role="alert">
+            {problem}
+          </p>
+        )}
       </form>
-      {/* `key` : un nouveau terme repart de la première page. */}
-      {term && <SearchResults key={term} symbol={symbol} term={term} />}
+      {/* `key` : une nouvelle recherche repart de la première page. */}
+      {submitted && (
+        <SearchResults
+          key={searchKey(submitted)}
+          symbol={symbol}
+          search={submitted}
+          onServerOffset={(offset) => {
+            const next = { ...submitted };
+            if (offset > 0) next.offset = offset;
+            else delete next.offset;
+            setSubmitted(next);
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -321,7 +459,7 @@ export default function SecFilingsPane({ symbol }) {
         title="Recherche plein texte"
         aside={source ? `Source : ${source} · index plein texte` : null}
       >
-        <FilingsSearch symbol={symbol} />
+        <FilingsSearch symbol={symbol} forms={view.forms} />
       </Card>
     </div>
   );
