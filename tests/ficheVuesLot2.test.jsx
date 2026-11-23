@@ -32,6 +32,9 @@ vi.mock('../src/components/valuation/AlsoViewedBlock', () => pane('consultes-aus
 // R36-2 : DDM et résultat résiduel, sous le DCF de la vue Intrinsèque.
 vi.mock('../src/hooks/useTickerEquityValuation', () => hook('useTickerEquityValuation'));
 vi.mock('../src/components/valuation/EquityValuationBlock', () => pane('modeles-fonds-propres'));
+// R38-2 : la même route sert les multiples justifiés, dans la vue Pairs — une
+// requête de plus dans cette vue, décidée (même clé que la vue Intrinsèque).
+vi.mock('../src/components/valuation/JustifiedMultiplesBlock', () => pane('multiples-justifies'));
 // Risque
 vi.mock('../src/hooks/useTickerRiskMetrics', () => hook('useTickerRiskMetrics'));
 vi.mock('../src/components/prices/VolatilityCard', () => pane('garch'));
@@ -110,7 +113,7 @@ describe('Valorisation : cinq vues, chacune ses seules requêtes', () => {
     ['multiples', ['useTickerRatios', 'useTickerQuote', 'useTickerDividendStats', 'useTickerQuality'], ['montants', 'solidite']],
     ['intrinseque', ['useTickerDcf', 'useTickerEquityValuation'], ['modeles-fonds-propres']],
     ['bandes', ['useTickerValuationBands'], []],
-    ['pairs', ['useTickerRelativeValuation', 'useTickerAlsoViewed'], ['consultes-aussi']],
+    ['pairs', ['useTickerRelativeValuation', 'useTickerAlsoViewed', 'useTickerEquityValuation'], ['consultes-aussi', 'multiples-justifies']],
     ['rendement-actionnaire', ['useTickerShareholderReturns'], []],
     [undefined, ['useTickerRatios', 'useTickerQuote', 'useTickerDividendStats', 'useTickerQuality'], ['montants', 'solidite']],
     ['inconnue', ['useTickerRatios', 'useTickerQuote', 'useTickerDividendStats', 'useTickerQuality'], ['montants', 'solidite']],

@@ -127,6 +127,7 @@ export const NAV = [
         backRoutes: [
           get(`${T}/dcf`),
           // R36-2 : DDM et résultat résiduel, vue Intrinsèque, après le DCF.
+          // R38-2 : la même route sert les multiples justifiés, vue Pairs.
           get(`${T}/equity-valuation`),
           get(`${T}/relative-valuation`),
           get(`${T}/valuation-bands`),
