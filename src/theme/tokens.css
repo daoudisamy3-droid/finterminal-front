@@ -29,6 +29,9 @@
   --ft-positive-bg: #003D2B;
   --ft-negative-bg: #3D0F1A;
   --ft-info-bg: #0F2A4D;
+  /* Vue agrandie d'un Panel (F3-c) : voile sous le dialogue, ombre du cadre. */
+  --ft-overlay: rgba(0, 0, 0, 0.6);
+  --ft-shadow-elev: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 40px -8px rgba(0, 0, 0, 0.75);
 
   /* Canaux RGB des jetons à opacité (identiques aux hex ci-dessus). */
   --ft-positive-rgb: 47 197 128;
@@ -63,6 +66,8 @@
   --ft-positive-bg: #E6F6EB;
   --ft-negative-bg: #FEEBEC;
   --ft-info-bg: #E6F4FE;
+  --ft-overlay: rgba(28, 32, 36, 0.22);
+  --ft-shadow-elev: 0 1px 2px rgba(28, 32, 36, 0.05), 0 8px 20px -10px rgba(28, 32, 36, 0.16);
 
   --ft-positive-rgb: 33 131 88;
   --ft-negative-rgb: 206 44 49;

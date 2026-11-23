@@ -25,6 +25,7 @@ import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendar
 import EurUsdCard from '../components/portfolio/EurUsdCard';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
+import Panel from '../components/panel/Panel';
 import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
@@ -520,10 +521,13 @@ function RisquePanel() {
 
       {/* MES TITRES FACE AUX INDICES ET MATIÈRES (F2-f) — la variation du jour
           de ce à quoi chaque ligne est rattachée. Au défilement : c'est une
-          requête de plus, après les deux plus chères de la page. */}
-      <LazySection id="risque-indices-matieres">
-        {(visible) => <MacroContextCard enabled={visible} />}
-      </LazySection>
+          requête de plus, après les deux plus chères de la page. Cadre commun
+          (F3-c) autour de la section : son titre est celui du cadre. */}
+      <Panel title="Mes titres face aux indices et matières">
+        <LazySection id="risque-indices-matieres">
+          {(visible) => <MacroContextCard enabled={visible} />}
+        </LazySection>
+      </Panel>
     </div>
   );
 }

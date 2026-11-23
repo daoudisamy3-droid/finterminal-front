@@ -3,7 +3,7 @@
 // routes (fixture du back) ; les sections voisines sont remplacées par des
 // bouchons pour ne rien appeler.
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import FX from '../scripts/fixtures/portfolio_fx_macro_2026_11_22.json';
 
@@ -83,6 +83,16 @@ describe('Portefeuille › Risque : indices et matières des positions', () => {
     expect(state.fxEnabled).toEqual([]);
     const text = container.textContent;
     expect(text.indexOf('bouchon stress')).toBeLessThan(text.indexOf('Mes titres face aux indices'));
+  });
+
+  it('cadre commun (F3-c) : la carte s’agrandit, une seule fois montée', async () => {
+    render(wrap(<PortfolioPage panel="risque" />));
+    expect(screen.getByRole('heading', { level: 2, name: 'Mes titres face aux indices et matières' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Agrandir « Mes titres face aux indices et matières »' }));
+    const dlg = await screen.findByRole('dialog', { name: 'Mes titres face aux indices et matières' });
+    expect(within(dlg).getByTestId('macro-context-card')).toBeTruthy();
+    expect(screen.getAllByTestId('macro-context-card')).toHaveLength(1);
+    expect(screen.getByText('Affiché en grand')).toBeTruthy();
   });
 
   it('aucune ligne ouverte : une phrase', () => {

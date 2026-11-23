@@ -20,8 +20,9 @@ export default function MacroContextCard({ enabled = true }) {
   if (view.state === 'malformed') return <DataUnavailable reason="Réponse du contexte macro illisible" />;
 
   return (
+    // Le titre « Mes titres face aux indices et matières » est celui du Panel
+    // qui entoure la carte en Portefeuille › Risque (F3-c).
     <div className="space-y-4" data-testid="macro-context-card">
-      <div className="text-xxs uppercase tracking-wider text-text-tertiary">Mes titres face aux indices et matières</div>
       {view.state === 'empty' ? (
         <p className="text-sm text-text-secondary">Aucune ligne ouverte : aucun indice ni matière à rapprocher.</p>
       ) : (

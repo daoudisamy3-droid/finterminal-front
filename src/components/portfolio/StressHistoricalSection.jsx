@@ -1,4 +1,5 @@
-import { SectionHeader, DataUnavailable, LoadingSkeleton, ExpandableNote } from '../ui';
+import { DataUnavailable, LoadingSkeleton, ExpandableNote } from '../ui';
+import Panel from '../panel/Panel';
 import { usePortfolioHistoricalStress } from '../../hooks/usePortfolioHistoricalStress';
 import { baseCurrencyLabel } from './labels';
 import { formatDateShort } from '../../utils/date';
@@ -58,10 +59,9 @@ export default function StressHistoricalSection() {
 
   if (isLoading) {
     return (
-      <div>
-        <SectionHeader title="Stress tests historiques" />
+      <Panel title="Stress tests historiques">
         <LoadingSkeleton className="h-64" />
-      </div>
+      </Panel>
     );
   }
 
@@ -72,20 +72,18 @@ export default function StressHistoricalSection() {
 
   if (isError || !view) {
     return (
-      <div>
-        <SectionHeader title="Stress tests historiques" />
+      <Panel title="Stress tests historiques">
         <DataUnavailable reason="Stress tests historiques indisponibles" />
-      </div>
+      </Panel>
     );
   }
 
   const accountCurrency = baseCurrencyLabel(view.accountCurrency);
   const baseCurrency = baseCurrencyLabel(view.baseCurrency);
 
+  // Cadre commun (F3-c) : il porte le titre et la vue agrandie.
   return (
-    <div>
-      <SectionHeader title="Stress tests historiques" />
-
+    <Panel title="Stress tests historiques">
       <div className="space-y-4">
         {/* CE QUE LA MESURE EST, AVANT LE PREMIER CHIFFRE. */}
         <div className="bg-bg-card border border-border rounded-card p-4 space-y-2">
@@ -158,7 +156,7 @@ export default function StressHistoricalSection() {
           />
         )}
       </div>
-    </div>
+    </Panel>
   );
 }
 

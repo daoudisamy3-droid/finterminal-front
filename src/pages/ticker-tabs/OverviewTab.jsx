@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
+import Panel from '../../components/panel/Panel';
 import PriceChart from '../../components/overview/PriceChart';
 import OverviewKPIs from '../../components/overview/OverviewKPIs';
 import AnalystTargetCard from '../../components/overview/AnalystTargetCard';
@@ -14,6 +16,7 @@ import TearSheetCard from '../../components/overview/TearSheetCard';
 export default function OverviewTab() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
+  const [timeframe, setTimeframe] = useState('1A');
   const profileQuery = useTickerProfile(upperSymbol);
   const profile = profileQuery.data;
   // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
@@ -32,7 +35,18 @@ export default function OverviewTab() {
           serveur vit dans News & Filings, à côté du détail. */}
       <FilingAlertsBanner symbol={upperSymbol} />
 
-      <PriceChart symbol={upperSymbol} currency={currency} />
+      {/* Cadre commun (F3-c) : agrandi, le graphique quitte la page pour le
+          dialogue, et la période est tenue ICI pour survivre au remontage. */}
+      <Panel title="Cours">
+        {({ expanded }) => (
+          <PriceChart
+            symbol={upperSymbol}
+            timeframe={timeframe}
+            onTimeframeChange={setTimeframe}
+            expanded={expanded}
+          />
+        )}
+      </Panel>
 
       <OverviewKPIs symbol={upperSymbol} currency={currency} />
 

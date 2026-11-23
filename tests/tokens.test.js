@@ -55,6 +55,12 @@ describe('jetons de la palette', () => {
       expect(val(light, '--ft-bg')).toBe('#F9F9FB');
       expect(val(dark, '--ft-bg')).toBe('#0A0D12');
     });
+    // F3-c : le voile et l'ombre de la vue agrandie d'un Panel suivent le thème.
+    it.each(['--ft-overlay', '--ft-shadow-elev'])('%s est défini dans les deux blocs, différent', (name) => {
+      expect(val(dark, name)).toBeTruthy();
+      expect(val(light, name)).toBeTruthy();
+      expect(val(dark, name)).not.toBe(val(light, name));
+    });
     it('color-scheme suit chaque bloc', () => {
       expect(dark).toMatch(/color-scheme:\s*dark;/);
       expect(light).toMatch(/color-scheme:\s*light;/);
@@ -71,6 +77,9 @@ describe('jetons de la palette', () => {
     expect(colors.semantic.positive).toBe('rgb(var(--ft-positive-rgb) / <alpha-value>)');
     expect(colors.accent.DEFAULT).toBe('var(--ft-accent)');
     expect(colors.select.DEFAULT).toBe('var(--ft-select)');
+    expect(colors.overlay).toBe('var(--ft-overlay)');
+    const { boxShadow } = (await import(resolve(root, 'tailwind.config.js'))).default.theme.extend;
+    expect(boxShadow.elev).toBe('var(--ft-shadow-elev)');
   });
 
   it('index.css importe tokens.css et active tnum/cv11', () => {
