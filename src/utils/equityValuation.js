@@ -260,6 +260,10 @@ export function equityValuationView(body) {
     dividends: dividendsView(d.dividends),
     ddm: ddmView(d.ddm),
     residualIncome: residualIncomeView(d.residual_income),
+    // R38-2 : le bloc des multiples justifiés passe brut, lu par
+    // `justifiedView` (utils/justifiedMultiples.js) dans la vue Pairs ;
+    // `undefined` = serveur d'avant #348.
+    justifiedRaw: d.justified_multiples,
   };
 }
 

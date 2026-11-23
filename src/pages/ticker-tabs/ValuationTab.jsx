@@ -15,6 +15,7 @@ import InfoAmountsBlock from '../../components/valuation/InfoAmountsBlock';
 import AlsoViewedBlock from '../../components/valuation/AlsoViewedBlock';
 import { useTickerAlsoViewed } from '../../hooks/useTickerAlsoViewed';
 import EquityValuationBlock from '../../components/valuation/EquityValuationBlock';
+import JustifiedMultiplesBlock from '../../components/valuation/JustifiedMultiplesBlock';
 import { useTickerEquityValuation } from '../../hooks/useTickerEquityValuation';
 import { SOLVENCY_YEARS } from '../../components/valuation/solvencyLabels';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
@@ -120,7 +121,7 @@ function Section({ query, title, skeletonClass = 'h-72', children }) {
  * La vue vient de l'adresse (`view`, clé du manifeste) : `multiples` (les
  * quatre cartes, les montants des comptes, la solidité), `intrinseque` (DCF
  * inversé, coût du capital, DCF direct), `bandes`, `pairs` (et les
- * « consultés aussi », juste après), `rendement-actionnaire`. Chacune est un
+ * « consultés aussi », puis les multiples justifiés), `rendement-actionnaire`. Chacune est un
  * composant à part, avec ses hooks : ouvrir les bandes ne lit plus ni
  * `/ratios`, ni `/dcf`, ni `/quality`. Une clé absente ou inconnue ouvre les
  * multiples. Les blocs lourds gardent leur `LazySection`.
@@ -479,8 +480,21 @@ function PeersView({ symbol }) {
       <LazySection id="valuation-also-viewed">
         {(visible) => <AlsoViewedSection symbol={symbol} visible={visible} />}
       </LazySection>
+
+      {/* Multiples justifiés (R38-2) : après les pairs, sa croissance
+          implicite d'abord. Même route et même clé que les modèles de fonds
+          propres d'Intrinsèque (paramètres par défaut). */}
+      <LazySection id="valuation-justified-multiples">
+        {(visible) => <JustifiedMultiplesSection symbol={symbol} visible={visible} />}
+      </LazySection>
     </div>
   );
+}
+
+function JustifiedMultiplesSection({ symbol, visible }) {
+  const query = useTickerEquityValuation(symbol, {}, visible);
+  if (!visible) return <LoadingSkeleton className="h-72" />;
+  return <JustifiedMultiplesBlock query={query} />;
 }
 
 function ShareholderReturnsView({ symbol }) {
