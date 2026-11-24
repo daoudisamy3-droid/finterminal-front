@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
-import { createChart, LineStyle, CrosshairMode } from 'lightweight-charts';
+// lightweight-charts v5 (F4-b) : une série s'ajoute par `addSeries(Type, …)`.
+import {
+  AreaSeries,
+  CandlestickSeries,
+  createChart,
+  CrosshairMode,
+  HistogramSeries,
+  LineSeries,
+  LineStyle,
+} from 'lightweight-charts';
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { useTickerTechnicals } from '../../hooks/useTickerTechnicals';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
@@ -90,6 +99,9 @@ const BASE_CHART_OPTIONS = {
     background: { color: 'transparent' },
     fontSize: 10,
     fontFamily: "'JetBrains Mono', monospace",
+    // Mention TradingView sur chaque panneau : la licence de la bibliothèque
+    // la demande.
+    attributionLogo: true,
   },
   grid: {
     vertLines: { style: LineStyle.Solid },
@@ -308,6 +320,10 @@ export default function PricesChart({ symbol }) {
     if (charts.length < 2) return;
     const syncHandlers = charts.map((chart, i) => {
       const handler = (range) => {
+        // Un panneau vidé (bougies 1 h en chargement) annonce une plage nulle ;
+        // la v5 la refuse (`range.from` lu sans garde) et la page tombait en
+        // passant de 1J à 1H, mesuré dans Chromium le 2026-11-24.
+        if (range === null) return;
         charts.forEach((other, j) => {
           if (i !== j) other.timeScale().setVisibleLogicalRange(range);
         });
@@ -344,7 +360,7 @@ export default function PricesChart({ symbol }) {
 
     let series;
     if (chartType === 'candle') {
-      series = chart.addCandlestickSeries({
+      series = chart.addSeries(CandlestickSeries, {
         upColor: COLORS.positive,
         downColor: COLORS.negative,
         borderUpColor: COLORS.positive,
@@ -361,13 +377,13 @@ export default function PricesChart({ symbol }) {
         )
       );
     } else if (chartType === 'line') {
-      series = chart.addLineSeries({
+      series = chart.addSeries(LineSeries, {
         color: COLORS.positive,
         lineWidth: 2,
       });
       series.setData(chartData.map((d) => ({ time: d.time, value: d.close })));
     } else {
-      series = chart.addAreaSeries({
+      series = chart.addSeries(AreaSeries, {
         lineColor: COLORS.positive,
         lineWidth: 2,
         topColor: withAlpha(COLORS.positive, '40'),
@@ -427,7 +443,7 @@ export default function PricesChart({ symbol }) {
     if (chartData.length === 0 || !dailyOn) return;
 
     if (activeOverlays.has('ma50')) {
-      const s = chart.addLineSeries({
+      const s = chart.addSeries(LineSeries, {
         color: COLORS.ma50,
         lineWidth: 1,
         priceLineVisible: false,
@@ -437,7 +453,7 @@ export default function PricesChart({ symbol }) {
       seriesRef.current.ma50 = s;
     }
     if (activeOverlays.has('ma200')) {
-      const s = chart.addLineSeries({
+      const s = chart.addSeries(LineSeries, {
         color: COLORS.ma200,
         lineWidth: 1,
         priceLineVisible: false,
@@ -451,7 +467,7 @@ export default function PricesChart({ symbol }) {
       // n'est donc plus tracée plutôt que recalculée ici.
       const upper = seriesLine(tech, 'bb_upper', firstTime);
       const lower = seriesLine(tech, 'bb_lower', firstTime);
-      const sUp = chart.addLineSeries({
+      const sUp = chart.addSeries(LineSeries, {
         color: COLORS.bbUpper,
         lineWidth: 1,
         lineStyle: LineStyle.Dashed,
@@ -460,7 +476,7 @@ export default function PricesChart({ symbol }) {
       });
       sUp.setData(upper);
       seriesRef.current.bbUpper = sUp;
-      const sLow = chart.addLineSeries({
+      const sLow = chart.addSeries(LineSeries, {
         color: COLORS.bbLower,
         lineWidth: 1,
         lineStyle: LineStyle.Dashed,
@@ -504,7 +520,7 @@ export default function PricesChart({ symbol }) {
       height: volumeContainerRef.current.clientHeight,
     });
     chart.applyOptions(themeOptions(colorsRef.current));
-    const series = chart.addHistogramSeries({
+    const series = chart.addSeries(HistogramSeries, {
       priceFormat: { type: 'volume' },
     });
     series.setData(volumeData);
@@ -539,7 +555,7 @@ export default function PricesChart({ symbol }) {
     });
     const pal = colorsRef.current;
     chart.applyOptions(themeOptions(pal));
-    const series = chart.addLineSeries({
+    const series = chart.addSeries(LineSeries, {
       color: pal.ma200,
       lineWidth: 1.5,
     });
@@ -598,16 +614,16 @@ export default function PricesChart({ symbol }) {
       height: macdContainerRef.current.clientHeight,
     });
     chart.applyOptions(themeOptions(COLORS));
-    const histSeries = chart.addHistogramSeries({
+    const histSeries = chart.addSeries(HistogramSeries, {
       priceFormat: { type: 'price', precision: 2 },
     });
     histSeries.setData(histogram);
-    const macdSeries = chart.addLineSeries({
+    const macdSeries = chart.addSeries(LineSeries, {
       color: COLORS.ma50,
       lineWidth: 1.5,
     });
     macdSeries.setData(macdLine);
-    const signalSeries = chart.addLineSeries({
+    const signalSeries = chart.addSeries(LineSeries, {
       color: COLORS.ma200,
       lineWidth: 1.5,
     });
