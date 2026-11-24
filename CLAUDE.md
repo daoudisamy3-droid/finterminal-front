@@ -28,6 +28,8 @@ Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http
 
 React 18 + Vite, plain JSX (no TS), React Router v7 (declarative mode, `BrowserRouter` + `useRoutes`, since F1-c), TanStack Query v5, axios, Tailwind, `lightweight-charts` (price charts), `recharts` (macro/fundamentals charts) and `echarts` (the correlation matrix only, lazy, F4-e), `lucide-react` icons.
 
+**Component catalogue (F4-f, 2026-11-24).** `@ladle/react` **5.1.1 exact**, dev only (MIT; nothing of it enters the app bundle). `npm run ladle` serves it, `npm run ladle:build` writes `dist-ladle/` (gitignored), and `check:ladle` runs that build so the CI sweep keeps it green. Config in `.ladle/` (`config.mjs`; `components.jsx` = a network-less `QueryClient` with `enabled: false`, a `MemoryRouter`, and the Ladle « Thème » switch forwarded to `useUiStore.setTheme`, so the charts re-read their colours). Stories sit beside their component as `*.stories.jsx` (`Panel`, `BlockGroup`, `DataTable`, `VirtualList`, `EChart`); they take their data as props, call no hook of `src/hooks/` and no `lib/api`, carry no hex, and label every demonstration value « exemple ». **`TickerTape` has no story** (it reads three network hooks) and there is no `Logo` component to catalogue. `tests/stories.test.js` pins all of this.
+
 ## Architecture
 
 This is a **read-only frontend** over a separate FinTerminal backend (`finterminal-back`). It owns no business data — every view is a query against `/api/v1/*`.
