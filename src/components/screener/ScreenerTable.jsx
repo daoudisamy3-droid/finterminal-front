@@ -152,7 +152,7 @@ function Ff48Cell({ item, industries }) {
   );
 }
 
-// `DataTable` (components/ui) impose la police mono sur toutes les cellules et
+// `DataTable` (components/table) impose la police mono sur toutes les cellules et
 // n'expose pas de clic ligne : on écrit la table à la main, comme HoldersTable
 // et IndicesTable. Texte en sans-serif, colonnes courtes en mono tabulaire.
 export default function ScreenerTable({

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
-import { DataTable, DataUnavailable, LoadingSkeleton, SectionHeader } from '../ui';
+import { DataUnavailable, LoadingSkeleton, SectionHeader } from '../ui';
+import DataTable from '../table/DataTable';
 import TransactionForm from './TransactionForm';
 import { useDeleteTransaction, useTransactions } from '../../hooks/useTransactions';
 import {
