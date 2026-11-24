@@ -18,7 +18,10 @@ function Row({ label, children }) {
   );
 }
 
-function Title({ source = null }) {
+function Title({ source = null, framed = false }) {
+  // Dans un cadre (`Panel` « Dates clés » de la Synthèse, F4-a), le titre est
+  // celui du cadre : seule la source reste.
+  if (framed) return source ? <p className="text-xxs text-text-tertiary">Source : {source}</p> : null;
   return (
     <div className="flex items-center gap-2">
       <Calendar size={16} strokeWidth={1.5} className="text-text-secondary" />
@@ -46,9 +49,9 @@ function RangeRow({ label, range, format }) {
  * estimations et la liste des dates de résultats. `currency` : devise de
  * PUBLICATION (CA attendu).
  */
-export default function KeyDatesCard({ symbol, currency = null, variant = 'compact' }) {
+export default function KeyDatesCard({ symbol, currency = null, variant = 'compact', framed = false }) {
   const { data, isLoading, isError, error } = useTickerCalendarDates(symbol);
-  const frame = 'bg-bg-card border border-border rounded-card p-5';
+  const frame = framed ? '' : 'bg-bg-card border border-border rounded-card p-5';
 
   if (isLoading || (!data && !isError)) {
     return (
@@ -61,7 +64,7 @@ export default function KeyDatesCard({ symbol, currency = null, variant = 'compa
     const detail = error?.response?.data?.detail;
     return (
       <div className={`${frame} space-y-3`}>
-        <Title />
+        <Title framed={framed} />
         <DataUnavailable reason={typeof detail === 'string' && detail ? detail : 'Impossible de charger les dates clés'} />
       </div>
     );
@@ -72,7 +75,7 @@ export default function KeyDatesCard({ symbol, currency = null, variant = 'compa
   const next = data.nextEarnings;
   return (
     <div className={`${frame} space-y-3`} data-testid="key-dates-card" data-variant={variant}>
-      <Title source={data.source} />
+      <Title source={data.source} framed={framed} />
       <div className="space-y-1.5 text-sm">
         <Row label="Prochains résultats">
           {next ? (

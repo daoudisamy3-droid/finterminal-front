@@ -1,17 +1,15 @@
 import { useParams } from 'react-router-dom';
-import HalalStatusCard from '../../components/halal/HalalStatusCard';
 import IslamicFundsCard from '../../components/halal/IslamicFundsCard';
 
 /**
- * Onglet « Halal » — un onglet et non un badge d'en-tête.
+ * Écran « Halal » de la Synthèse, monté APRÈS la Vue d'ensemble (manifeste :
+ * `screens: [tick('overview'), tick('halal')]`).
  *
- * Un verdict de conformité ne se lit pas sans son état, sa date et sa
- * péremption : réduit à une pastille dans `TickerHeader`, un « Conforme »
- * périmé depuis huit mois se lirait comme un feu vert du jour, et un « Jamais
- * vérifié » posé sur chaque fiche deviendrait un bruit de fond qu'on finit par
- * lire comme un avis. L'onglet garde le verdict dans son contexte, ne coûte
- * aucun appel aux autres onglets, et accueillera les cartes suivantes du même
- * sujet.
+ * Depuis F4-a, la saisie du certificateur (`HalalStatusCard`) vit dans le bloc
+ * « Statut halal » de la Vue d'ensemble, et seulement là : la Synthèse montait
+ * deux fois la même carte sinon. Cet écran ne garde que la présence dans les
+ * fonds islamiques US (R14-2), toujours SOUS la saisie du certificateur, jamais
+ * à sa place — l'ordre est tenu par celui des écrans au manifeste.
  *
  * Le symbole est celui de l'URL, passé en majuscules comme partout ailleurs —
  * aucune conversion vers une autre forme (cf. `useTickerHalal`).
@@ -22,10 +20,6 @@ export default function HalalTab() {
 
   return (
     <div className="p-6 space-y-4">
-      <div className="max-w-3xl">
-        <HalalStatusCard symbol={upperSymbol} />
-      </div>
-      {/* R14-2 : sous la saisie du certificateur, jamais à sa place. */}
       <div className="max-w-3xl">
         <IslamicFundsCard symbol={upperSymbol} />
       </div>

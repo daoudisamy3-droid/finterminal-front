@@ -1806,6 +1806,14 @@ Carte montée au défilement après le benchmark (`<LazySection id="performance-
 - **L'indice large se met en regard par la PÉRIODE** (début et fin égaux), jamais par la position ; une période sans indice reste vide. Amana ne dépose pas le nom de ses indices : « Indice large déclaré par le fonds (nom non déposé) », l'identifiant déposé seulement en infobulle, jamais un nom deviné. SPUS en sert deux, les deux s'affichent.
 - `null` porte sa raison servie (classe : quatre raisons ; frais : deux ; indice non attribuable) ; raison inconnue = son code. Le 503 est une panne, jamais « frais absents » ; sa phrase serveur (« pour ce ticker ») n'est pas reprise.
 
+### La fiche en quatre blocs sous le cours (Synthèse, F4-a)
+
+Lot 3 du labo, vague 2, tâche 1. Sous le `Panel « Cours »` d'`OverviewTab`, un `BlockGroup` `id="fiche-blocs"` « Blocs de la fiche », `layout="grid"` : **Valorisation** (`ValuationBlock` : capitalisation, P/E TTM, P/B), **Rentabilité** (`ProfitabilityBlock` : ROE, marge nette, croissance du CA sur un an), **Dates clés** (`KeyDatesCard variant="compact" framed`) et **Statut halal** (`HalalStatusCard framed`), chacun dans un `Panel` non agrandissable. `OverviewKPIs` est supprimé : ses six chiffres sont repris avec les mêmes sources et les mêmes formats (le P/E toujours sur `/ratios`, `check:header-pe` lit désormais `ValuationBlock.jsx`), libellés en français. Règles :
+- **La carte halal n'est montée qu'une fois.** La Synthèse monte toujours Vue d'ensemble PUIS Halal (manifeste inchangé, aucune route ajoutée ni retirée) ; `HalalTab` ne garde que `IslamicFundsCard`, toujours sous la saisie du certificateur par l'ordre des écrans (`check:islamic-funds` l'épingle là).
+- `framed` : la carte est déjà dans un cadre qui porte le titre ; elle ne dessine plus sa bordure ni son titre, mais garde sa **source**. Hors Synthèse (Événements › Calendrier), rien ne change.
+- **Le cadre reste dans tous les états** : chargement = squelette ; les deux lectures d'un bloc en panne = une phrase ; une seule en panne = les autres chiffres restent et une ligne dit quelle case reste « — ». Les ratios AAOIFI ne sont pas servis : aucun seuil écrit dans le bloc halal.
+- Tests : `tests/ficheBlocks.test.jsx` (10), sur les corps réels figés (P/E de production, dates clés EOG et RIO.L, halal jamais vérifié d'AIXA).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

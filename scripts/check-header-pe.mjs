@@ -77,7 +77,9 @@ check('RIVN : le prévisionnel n’est pas pris à sa place', extractRatios(FIX.
 
 // 3. Le code servi : l'en-tête lit `/ratios`, plus jamais `quote.peTtm`.
 const HEADER = strip(read('src', 'components', 'ticker', 'TickerHeader.jsx'));
-const KPIS = strip(read('src', 'components', 'overview', 'OverviewKPIs.jsx'));
+// F4-a : le P/E de la Synthèse est passé d'`OverviewKPIs` (supprimé) au bloc
+// « Valorisation » ; mêmes assertions, au nouvel endroit.
+const KPIS = strip(read('src', 'components', 'overview', 'ValuationBlock.jsx'));
 check('l’en-tête appelle useTickerRatios', HEADER.includes('useTickerRatios(symbol)'), true);
 check('l’en-tête lit ratios.peTtm', HEADER.includes('ratios?.peTtm'), true);
 check('l’en-tête ne lit plus quote.peTtm', /quote\??\.peTtm/.test(HEADER), false);

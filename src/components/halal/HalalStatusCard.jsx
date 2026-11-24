@@ -5,17 +5,28 @@ import { useTickerHalal } from '../../hooks/useTickerHalal';
 import { halalView, verdictToneClasses } from '../../utils/halal';
 import { formatDateShort } from '../../utils/date';
 
-/** L'enveloppe : le titre et la provenance restent, quel que soit l'état. */
-function Shell({ children, source }) {
+/**
+ * L'enveloppe : le titre et la provenance restent, quel que soit l'état.
+ * `framed` : la carte est déjà dans un cadre (`Panel` « Statut halal » de la
+ * Synthèse, F4-a), qui porte le titre ; seule la provenance reste ici.
+ */
+function Shell({ children, source, framed = false }) {
+  const sourceLabel = source ? `Source : ${source}` : 'Source : aucune lue';
+  if (framed) {
+    return (
+      <div className="space-y-3" data-testid="halal-status-card">
+        <p className="text-xxs text-text-tertiary">{sourceLabel}</p>
+        {children}
+      </div>
+    );
+  }
   return (
-    <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
+    <div className="bg-bg-card border border-border rounded-card p-4 space-y-3" data-testid="halal-status-card">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-semibold text-text-primary">
           Statut de conformité
         </h3>
-        <span className="text-xxs text-text-tertiary">
-          {source ? `Source : ${source}` : 'Source : aucune lue'}
-        </span>
+        <span className="text-xxs text-text-tertiary">{sourceLabel}</span>
       </div>
       {children}
     </div>
@@ -56,7 +67,7 @@ function Field({ label, children, mono = false }) {
   );
 }
 
-export default function HalalStatusCard({ symbol }) {
+export default function HalalStatusCard({ symbol, framed = false }) {
   const query = useTickerHalal(symbol);
   const view = useMemo(
     () => halalView(query.data, { isLoading: query.isLoading, isError: query.isError }),
@@ -65,7 +76,7 @@ export default function HalalStatusCard({ symbol }) {
 
   if (view.state === 'pending') {
     return (
-      <Shell source={null}>
+      <Shell framed={framed} source={null}>
         <LoadingSkeleton className="h-32" />
       </Shell>
     );
@@ -73,7 +84,7 @@ export default function HalalStatusCard({ symbol }) {
 
   if (view.state === 'failed') {
     return (
-      <Shell source={null}>
+      <Shell framed={framed} source={null}>
         <DataUnavailable reason="Le statut halal n’a pas pu être chargé. Réessaie plus tard." />
       </Shell>
     );
@@ -82,7 +93,7 @@ export default function HalalStatusCard({ symbol }) {
   // Ni « jamais vérifié », ni un verdict : on n'a pas pu REGARDER.
   if (view.state === 'unreachable') {
     return (
-      <Shell source={null}>
+      <Shell framed={framed} source={null}>
         <div className="border border-dashed border-border rounded-card p-6 flex flex-col items-center text-center gap-2">
           <ShieldOff size={24} className="text-text-tertiary" />
           <p className="text-sm text-text-secondary">Statut non consulté</p>
@@ -97,7 +108,7 @@ export default function HalalStatusCard({ symbol }) {
 
   if (view.state === 'inconsistent') {
     return (
-      <Shell source={null}>
+      <Shell framed={framed} source={null}>
         <DataUnavailable reason="Réponse du serveur incohérente (état et verdict se contredisent) : aucun statut n’est affiché." />
       </Shell>
     );
@@ -107,7 +118,7 @@ export default function HalalStatusCard({ symbol }) {
   // avoir regardé un titre n'est pas le déclarer non conforme.
   if (view.state === 'never_verified') {
     return (
-      <Shell source={view.sourceLabel}>
+      <Shell framed={framed} source={view.sourceLabel}>
         <div className="border border-dashed border-border rounded-card p-6 flex flex-col items-center text-center gap-2">
           <ShieldQuestion size={24} className="text-text-tertiary" />
           <p className="text-sm text-text-secondary">{view.stateLabel}</p>
@@ -125,7 +136,7 @@ export default function HalalStatusCard({ symbol }) {
   const verdictLabel = view.verdict?.label ?? '—';
 
   return (
-    <Shell source={view.sourceLabel}>
+    <Shell framed={framed} source={view.sourceLabel}>
       <div className="flex flex-wrap items-center gap-3">
         <span
           className={`inline-flex items-center px-2.5 py-1 rounded-badge border text-sm font-semibold ${verdictToneClasses(
