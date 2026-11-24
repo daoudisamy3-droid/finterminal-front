@@ -26,7 +26,7 @@ Requires `.env` with `VITE_API_BASE_URL` (see `.env.example`); defaults to `http
 
 ## Stack
 
-React 18 + Vite, plain JSX (no TS), React Router v7 (declarative mode, `BrowserRouter` + `useRoutes`, since F1-c), TanStack Query v5, axios, Tailwind, `lightweight-charts` (price charts) and `recharts` (macro/fundamentals charts), `lucide-react` icons.
+React 18 + Vite, plain JSX (no TS), React Router v7 (declarative mode, `BrowserRouter` + `useRoutes`, since F1-c), TanStack Query v5, axios, Tailwind, `lightweight-charts` (price charts), `recharts` (macro/fundamentals charts) and `echarts` (the correlation matrix only, lazy, F4-e), `lucide-react` icons.
 
 ## Architecture
 
@@ -1762,6 +1762,15 @@ Lot 3 du labo, vague 2, tâche 2. `lightweight-charts` **5.2.1 exact** (Apache-2
 - **La synchronisation des panneaux ignore une plage nulle.** Un panneau vidé (bougies 1 h en chargement) annonce `null` ; la v5 lit `range.from` sans garde et **la page tombait en passant de 1J à 1H** (mesuré dans Chromium, réponses figées d'EOG servies au build). Ni Vitest (mock) ni le smoke (aucun back, donc aucune bougie) ne le voyaient.
 - Aucun marqueur aujourd'hui : `createSeriesMarkers` n'est pas importé. Le profil de volume reste celui de F15.
 - Morceau `useTickerOHLCV-*.js` (qui porte la bibliothèque) : 162,93 → 176,93 Ko (51,99 → 57,04 Ko compressé). Tests : `tests/chartsV5.test.jsx` (9 ; mock à l'API v5, les quatre méthodes v4 en espions jamais appelés).
+
+### Matrice de corrélation sur ECharts (Portefeuille › Risque, F4-e)
+
+Lot 3 du labo, vague 2, tâche 5 (commits du labo `65c5861`, `25eccf3`, `df9d467`). `echarts` **6.1.0 exact** (Apache-2.0, non archivé, dernier commit le 2026-10-04). L'enveloppe `src/components/charts/EChart.jsx` (HORS de `ui/`, où le labo la mettait) importe `echarts/core` module par module — heatmap, grille, visualMap, infobulle, rendu canvas ; un nouveau type de graphique s'ajoute là. `init` au montage, `setOption(option, true)` à chaque option, `resize` par `ResizeObserver`, `dispose` au démontage. `CorrelationMatrix` la charge en `lazy` : morceau `EChart-*.js` de **510,78 Ko (172,82 Ko compressé)**, que ni l'entrée (393,75 → 393,76 Ko) ni la page Portefeuille (270,84 → 275,30 Ko) ne portent. La matrice a son propre `Panel` « Matrice de corrélation » dans Risque ; agrandie, elle prend 70vh. Règles :
+- **Une seule série heatmap**, la diagonale (repérée par l'INDICE) et les cases nulles y restent avec une couleur par case : ECharts 6 lève « Heatmap must use with visualMap » sur une série qu'aucun visualMap ne pilote. Une corrélation `null` est une case de fond de carte écrite « — », jamais 0 (son 0 de substitution n'est jamais lu : ECharts saute une case NaN).
+- **Paliers d'affichage à 0,25 et 0,50** de chaque côté ; teintes `info` (négatif) et `premium` (positif) mélangées au neutre `bgHover`, jamais vert ni rouge. Le chiffre imprimé est ρ tel que servi.
+- **La légende est en HTML, pas dans le canvas** : mesuré dans Chromium sur la réponse figée de `/risk`, les six pièces de visualMap sur une ligne débordaient des deux côtés d'un cadre de 535 px, et ECharts ne passe pas à la ligne. `visualMap.show: false`, et `buildPieces(colors)` sert les mêmes pièces aux cases et à la liste.
+- **Deux échecs, deux messages** (`chartFailureReason`) : module non chargé, ou graphique qui lève au rendu. Dans les deux cas `ChartErrorBoundary` montre le tableau des valeurs (sinon `sr-only`, pour les lecteurs d'écran) et le reste de Risque vit. Une seule ligne : une phrase, pas de graphique.
+- Tests : `tests/correlationMatrix.test.jsx` (14, ECharts mocké), `tests/correlationMatrixEcharts.test.js` (3, le VRAI ECharts en SVG côté serveur), `tests/correlationMatrixFailure.test.jsx` et `tests/correlationMatrixRenderFailure.test.jsx` (5). Aucun `check:*` neuf : `check:unit` les rejoue.
 
 ### Trimestres 10-Q à côté de Yahoo (Financiers › Trimestres 10-Q, R2-3)
 

@@ -6,7 +6,7 @@ import { weightsPricedAtLabel } from './riskLabels';
 import { baseCurrencyLabel } from './labels';
 import RiskVolatilityBanner from './RiskVolatilityBanner';
 import RiskContributionCard from './RiskContributionCard';
-import CorrelationMatrix from './CorrelationMatrix';
+import CorrelationMatrix, { hasCorrelation } from './CorrelationMatrix';
 import GarchVolatilityTable from './GarchVolatilityTable';
 import { accountCurrencyBlock } from './riskViews';
 import { riskContributionView } from '../../utils/riskContribution';
@@ -78,12 +78,14 @@ export default function RiskSection() {
         <RiskContributionCard view={contribution} />
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <h4 className="text-xxs uppercase tracking-wider text-text-tertiary">
-              Matrice de corrélation
-            </h4>
-            <CorrelationMatrix portfolio={portfolio} />
-          </div>
+          {/* F4-e : la matrice a son propre cadre, donc son « Agrandir » ;
+              agrandie, ECharts reprend la hauteur du dialogue (resize). Un
+              portefeuille sans matrice servie ne montre aucun cadre vide. */}
+          {hasCorrelation(portfolio) ? (
+            <Panel title="Matrice de corrélation">
+              {({ expanded }) => <CorrelationMatrix portfolio={portfolio} expanded={expanded} />}
+            </Panel>
+          ) : null}
 
           <div className="space-y-2">
             <h4 className="text-xxs uppercase tracking-wider text-text-tertiary">
