@@ -1,13 +1,13 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "92fc1c0008b011c1120a60e234909be8ead18026",
-    "back_commit_date": "2026-11-23T16:22:33+01:00",
+    "back_commit": "47ec4c64355127a9c6118d2234b8616d5f8d7daa",
+    "back_commit_date": "2026-11-24T13:21:52+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
-  "api_route_count": 138,
-  "api_path_count": 133,
-  "mcp_tool_count": 119,
+  "api_route_count": 143,
+  "api_path_count": 138,
+  "mcp_tool_count": 124,
   "routes": [
     {
       "method": "GET",
@@ -410,6 +410,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/portfolio/halal-etf-costs",
+      "name": "get_halal_etf_costs",
+      "module": "app.routes.halal_etf_costs",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/portfolio/history",
       "name": "get_history",
       "module": "app.routes.portfolio",
@@ -711,6 +718,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/fails-to-deliver",
+      "name": "get_fails_to_deliver",
+      "module": "app.routes.fails_to_deliver",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/ticker/{symbol}/filing-alerts",
       "name": "get_filing_alerts",
       "module": "app.routes.ticker",
@@ -851,6 +865,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/presented-statements",
+      "name": "get_presented_statements",
+      "module": "app.routes.presented_statements",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/ticker/{symbol}/price-target",
       "name": "get_price_target",
       "module": "app.routes.ticker",
@@ -900,6 +921,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/revenue-segments",
+      "name": "get_revenue_segments",
+      "module": "app.routes.revenue_segments",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/ticker/{symbol}/risk-metrics",
       "name": "get_risk_metrics",
       "module": "app.routes.ticker",
@@ -931,6 +959,13 @@
       "path": "/api/v1/ticker/{symbol}/technicals",
       "name": "get_technicals",
       "module": "app.routes.ticker",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/tenk-sections",
+      "name": "get_tenk_sections",
+      "module": "app.routes.tenk_sections",
       "include_in_schema": true
     },
     {

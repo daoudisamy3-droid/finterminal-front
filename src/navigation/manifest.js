@@ -278,6 +278,8 @@ export const NAV = [
           get(`${P}/performance`),
           get(`${P}/benchmark/composition`),
           get(`${P}/benchmark/sector-gaps`),
+          // R52-2 : frais et rendements publiés des fonds halal US (back #545).
+          get(`${P}/halal-etf-costs`),
         ],
       },
       {
@@ -687,6 +689,16 @@ export const EXCLUDED_ROUTES = {
 export const PENDING_ROUTES = {
   [get(`${T}/earnings-documents`)]:
     "Ligne F24 du back (communiqué de résultats et MD&A dans Résultats & Calendrier), à ouvrir : la route est servie depuis le lot 13-2b (back #486), aucun écran ne la lit encore.",
+  // Gel régénéré à R52-2 (back 47ec4c6) : quatre routes servies dont l'écran
+  // attend un jeu écrit en production pour produire sa fixture.
+  [get(`${T}/presented-statements`)]:
+    "Ligne R34-2 du back (états tels que présentés, dans Fondamentaux) : la fixture exige un jeu écrit en production, premier passage le 2026-11-29.",
+  [get(`${T}/revenue-segments`)]:
+    "Ligne R35-2 du back (chiffre d'affaires par segment et par zone, dans Fondamentaux) : la fixture exige un jeu écrit en production, premier passage le 2026-11-30.",
+  [get(`${T}/fails-to-deliver`)]:
+    "Ligne R40-2 du back (défauts de livraison, dans Smart Money) : la fixture exige un jeu écrit en production (service cron-fails-to-deliver à créer).",
+  [get(`${T}/tenk-sections`)]:
+    "Ligne R47-2 du back (sections du 10-K, dans News & Filings) : la fixture exige un jeu écrit en production (service cron-tenk-sections à créer).",
 };
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;

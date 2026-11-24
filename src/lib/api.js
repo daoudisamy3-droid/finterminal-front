@@ -628,6 +628,15 @@ export async function fetchEurUsd() {
   return data;
 }
 
+// R52-2 (back #545) : frais et rendements PUBLIÉS des fonds halal US, lus sur
+// leurs rapports N-CSR. Ne lit rien du portefeuille. Enveloppe
+// `{source, family, data}`, toujours 200 ; SEC muette → 503, qui remonte en
+// erreur : rien à intercepter.
+export async function fetchHalalEtfCosts() {
+  const { data } = await apiClient.get('/api/v1/portfolio/halal-etf-costs');
+  return data;
+}
+
 export async function fetchPortfolioMacroContext() {
   const { data } = await apiClient.get('/api/v1/portfolio/macro-context');
   return data;

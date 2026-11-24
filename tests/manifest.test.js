@@ -130,8 +130,15 @@ describe('couverture des routes (F2-k)', () => {
     // Intrinsèque la lit (fixture produite par la vraie route).
     // R39-2 (2026-11-23) : `/comment-letters` quitte l'attente, Qualité la lit
     // (fixture produite par la vraie route depuis le contact SEC du poste).
+    // R52-2 (2026-11-24) : le gel régénéré au back 47ec4c6 porte quatre routes
+    // dont l'écran attend un jeu écrit en production pour produire sa fixture
+    // (R34-2, R35-2, R40-2, R47-2) : en attente de leur ligne, pas exclues.
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
       'GET /api/v1/ticker/{symbol}/earnings-documents',
+      'GET /api/v1/ticker/{symbol}/fails-to-deliver',
+      'GET /api/v1/ticker/{symbol}/presented-statements',
+      'GET /api/v1/ticker/{symbol}/revenue-segments',
+      'GET /api/v1/ticker/{symbol}/tenk-sections',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
@@ -158,7 +165,10 @@ describe('couverture des routes (F2-k)', () => {
     // même lot, jamais orpheline ni en attente (126 → 127).
     // R39-2 : `/comment-letters` passe d'en attente à affichée (127 → 128,
     // attente 2 → 1, il reste `/earnings-documents`).
-    expect(out).toContain('affichees : 128 / exclues : 9 / en attente : 1 / orphelines : 0');
+    // R52-2 : `/halal-etf-costs` (back #545) entre au gel ET à l'écran dans le
+    // même lot (128 → 129) ; quatre routes du même gel passent en attente de
+    // leur ligne (1 → 5).
+    expect(out).toContain('affichees : 129 / exclues : 9 / en attente : 5 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
