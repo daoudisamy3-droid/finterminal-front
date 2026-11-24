@@ -18,6 +18,7 @@ import TransactionForm from '../components/portfolio/TransactionForm';
 import TransactionsTable from '../components/portfolio/TransactionsTable';
 import WatchlistSection from '../components/portfolio/WatchlistSection';
 import BenchmarkSection from '../components/portfolio/BenchmarkSection';
+import HalalEtfCostsCard from '../components/portfolio/HalalEtfCostsCard';
 import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
 import DcaSection from '../components/portfolio/dca/DcaSection';
@@ -135,6 +136,11 @@ function PerformancePanel() {
     <div className="space-y-6">
       <PerformanceCard />
       <BenchmarkSection active />
+      {/* R52-2 : ce que coûtent et ont rendu les fonds halal US, d'après leurs
+          rapports annuels ; monté au défilement, il ne lit rien du portefeuille. */}
+      <LazySection id="performance-frais-fonds-halal">
+        {(visible) => <HalalEtfCostsCard active={visible} />}
+      </LazySection>
     </div>
   );
 }

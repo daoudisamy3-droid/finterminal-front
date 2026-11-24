@@ -80,6 +80,7 @@
     "check:meeting-votes": "node scripts/check-meeting-votes.mjs",
     "check:filings-filtree": "node scripts/check-filings-filtree.mjs",
     "check:islamic-funds": "node scripts/check-islamic-funds.mjs",
+    "check:halal-etf-costs": "node scripts/check-halal-etf-costs.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",
     "check:volume-profile": "node scripts/check-volume-profile.mjs",

@@ -1,0 +1,813 @@
+{
+  "_provenance": "vraie route /api/v1/portfolio/halal-etf-costs du back (main apres #545), application montee dans le processus, vrai EDGARService (contact SEC du poste), sans Redis ; sec_unavailable SIMULE (get_raw leve SourceUnavailableError, lecture du cache ratee) ; lu le 2026-11-24 ; voir gen_halal_etf_costs_2026_11_24.py",
+  "served": {
+    "source": "sec_ncsr",
+    "family": "halal_etf_costs",
+    "data": {
+      "meaning": "published_costs_and_past_returns_at_the_report_date_not_a_ranking",
+      "as_of": "2026-11-24",
+      "expense_ratio_kind": "actual_paid_over_the_fiscal_year_not_the_prospectus_ratio",
+      "returns_are_past": true,
+      "funds": [
+        {
+          "family": "SP Funds",
+          "symbol": "SPUS",
+          "series_id": "S000067283",
+          "class_id": "C000216395",
+          "fund_name": "SP         Funds S&P 500 Sharia Industry Exclusions ETF",
+          "class_name": "SP Funds S&P 500 Sharia Industry Exclusions ETF",
+          "form": "N-CSR",
+          "filing_date": "2026-02-09",
+          "accession_number": "0001999371-26-002885",
+          "url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126002885/",
+          "period_start": "2024-12-01",
+          "period_end": "2025-11-30",
+          "expense_ratio_pct": 0.45,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 50.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2024-12-01",
+              "end": "2025-11-30",
+              "return_pct": 20.37,
+              "sales_load": null
+            },
+            {
+              "horizon": "5y",
+              "start": "2020-12-01",
+              "end": "2025-11-30",
+              "return_pct": 17.33,
+              "sales_load": null
+            },
+            {
+              "horizon": "other",
+              "start": "2019-12-17",
+              "end": "2025-11-30",
+              "return_pct": 18.33,
+              "sales_load": null
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "spetf:SAndP500ShariahIndustryExclusionsIndexMember",
+              "label": "S&P 500 Shariah Industry Exclusions Index",
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2024-12-01",
+                  "end": "2025-11-30",
+                  "return_pct": 18.86
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2020-12-01",
+                  "end": "2025-11-30",
+                  "return_pct": 16.73
+                },
+                {
+                  "horizon": "other",
+                  "start": "2019-12-17",
+                  "end": "2025-11-30",
+                  "return_pct": 17.88
+                }
+              ]
+            },
+            {
+              "member": "spetf:SAndP500TotalReturnIndexMember",
+              "label": "S&P 500® Total Return Index",
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2024-12-01",
+                  "end": "2025-11-30",
+                  "return_pct": 15.0
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2020-12-01",
+                  "end": "2025-11-30",
+                  "return_pct": 15.28
+                },
+                {
+                  "horizon": "other",
+                  "start": "2019-12-17",
+                  "end": "2025-11-30",
+                  "return_pct": 15.43
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": null,
+          "unavailable_reason": null,
+          "age_days": 359,
+          "stale": false
+        },
+        {
+          "family": "Wahed",
+          "symbol": "HLAL",
+          "series_id": "S000065986",
+          "class_id": "C000213140",
+          "fund_name": "Wahed FTSE USA Shariah ETF",
+          "class_name": "Wahed FTSE USA Shariah ETF",
+          "form": "N-CSR",
+          "filing_date": "2026-08-05",
+          "accession_number": "0001133228-26-011200",
+          "url": "https://www.sec.gov/Archives/edgar/data/1683471/000113322826011200/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.5,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 61.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 43.84,
+              "sales_load": null
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 15.79,
+              "sales_load": null
+            },
+            {
+              "horizon": "other",
+              "start": "2019-07-15",
+              "end": "2026-05-31",
+              "return_pct": 17.91,
+              "sales_load": null
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "tsr:bench20260715115487_7915Member",
+              "label": "S&P 500 TR",
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 29.78
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 14.15
+                },
+                {
+                  "horizon": "other",
+                  "start": "2019-07-15",
+                  "end": "2026-05-31",
+                  "return_pct": 16.12
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": null,
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Wahed",
+          "symbol": "UMMA",
+          "series_id": "S000074340",
+          "class_id": "C000232076",
+          "fund_name": "Wahed Dow Jones Islamic World ETF",
+          "class_name": "Wahed Dow Jones Islamic World ETF",
+          "form": "N-CSR",
+          "filing_date": "2026-08-05",
+          "accession_number": "0001133228-26-011200",
+          "url": "https://www.sec.gov/Archives/edgar/data/1683471/000113322826011200/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.65,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 82.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 51.4,
+              "sales_load": null
+            },
+            {
+              "horizon": "other",
+              "start": "2022-01-06",
+              "end": "2026-05-31",
+              "return_pct": 11.44,
+              "sales_load": null
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "tsr:bench20260715115486_7914Member",
+              "label": "MSCI AC WORLD INDEX ex USA Net (USD)",
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 32.77
+                },
+                {
+                  "horizon": "other",
+                  "start": "2022-01-06",
+                  "end": "2026-05-31",
+                  "return_pct": 10.71
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": null,
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMAGX",
+          "series_id": "S000022508",
+          "class_id": "C000065109",
+          "fund_name": "Amana Growth Fund",
+          "class_name": "INVESTOR SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.85,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 100.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 36.38,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 13.92,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 17.56,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergUSLargeCapTotalReturnIndex37BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 29.61
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 13.89
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 15.78
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMIGX",
+          "series_id": "S000022508",
+          "class_id": "C000131514",
+          "fund_name": "Amana Growth Fund",
+          "class_name": "INSTITUTIONAL SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.6,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 71.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 36.7,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 14.2,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 17.84,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergUSLargeCapTotalReturnIndex36BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 29.61
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 13.89
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 15.78
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMANX",
+          "series_id": "S000004772",
+          "class_id": "C000012979",
+          "fund_name": "Amana Income Fund",
+          "class_name": "INVESTOR SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.98,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 109.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 22.99,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 10.88,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 12.11,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergUSLargeCapTotalReturnIndex39BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 29.61
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 13.89
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 15.78
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMINX",
+          "series_id": "S000004772",
+          "class_id": "C000131513",
+          "fund_name": "Amana Income Fund",
+          "class_name": "INSTITUTIONAL SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.74,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 83.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 23.28,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 11.14,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 12.37,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergUSLargeCapTotalReturnIndex38BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 29.61
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 13.89
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 15.78
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMDWX",
+          "series_id": "S000026568",
+          "class_id": "C000079787",
+          "fund_name": "Amana Developing World Fund",
+          "class_name": "INVESTOR SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 1.12,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 142.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 52.89,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 8.61,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 8.39,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergEmergingMarketsLargeMidSmall35BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 45.91
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 6.79
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 10.76
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMIDX",
+          "series_id": "S000026568",
+          "class_id": "C000131515",
+          "fund_name": "Amana Developing World Fund",
+          "class_name": "INSTITUTIONAL SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.9,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 114.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 53.27,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 8.84,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 8.59,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergEmergingMarketsLargeMidSmall34BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 45.91
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 6.79
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 10.76
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMAPX",
+          "series_id": "S000050991",
+          "class_id": "C000160666",
+          "fund_name": "Amana Participation Fund",
+          "class_name": "INVESTOR SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.79,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 81.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 4.12,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 1.44,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 2.25,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergGlobalAggregateBondIndex41BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 3.26
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": -1.58
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 0.74
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        },
+        {
+          "family": "Amana",
+          "symbol": "AMIPX",
+          "series_id": "S000050991",
+          "class_id": "C000160667",
+          "fund_name": "Amana Participation Fund",
+          "class_name": "INSTITUTIONAL SHARES",
+          "form": "N-CSR",
+          "filing_date": "2026-08-10",
+          "accession_number": "0000766285-26-000015",
+          "url": "https://www.sec.gov/Archives/edgar/data/766285/000076628526000015/",
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "expense_ratio_pct": 0.55,
+          "expense_ratio_unavailable_reason": null,
+          "expenses_paid_per_10k_usd": 56.0,
+          "returns": [
+            {
+              "horizon": "1y",
+              "start": "2025-06-01",
+              "end": "2026-05-31",
+              "return_pct": 4.37,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "5y",
+              "start": "2021-06-01",
+              "end": "2026-05-31",
+              "return_pct": 1.71,
+              "sales_load": "without"
+            },
+            {
+              "horizon": "10y",
+              "start": "2016-06-01",
+              "end": "2026-05-31",
+              "return_pct": 2.49,
+              "sales_load": "without"
+            }
+          ],
+          "broad_indexes": [
+            {
+              "member": "amana:BloombergGlobalAggregateBondIndex40BroadBasedIndexMember",
+              "label": null,
+              "returns": [
+                {
+                  "horizon": "1y",
+                  "start": "2025-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 3.26
+                },
+                {
+                  "horizon": "5y",
+                  "start": "2021-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": -1.58
+                },
+                {
+                  "horizon": "10y",
+                  "start": "2016-06-01",
+                  "end": "2026-05-31",
+                  "return_pct": 0.74
+                }
+              ]
+            }
+          ],
+          "index_unavailable_reason": null,
+          "index_label_unavailable_reason": "no_label_in_filing",
+          "unavailable_reason": null,
+          "age_days": 177,
+          "stale": false
+        }
+      ],
+      "funds_read": 11,
+      "unresolved_symbols": []
+    }
+  },
+  "sec_unavailable": {
+    "_http_status": 503,
+    "detail": "Données temporairement indisponibles pour ce ticker (toutes les sources ont échoué)"
+  }
+}
