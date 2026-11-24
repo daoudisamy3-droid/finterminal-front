@@ -76,6 +76,7 @@
     "check:auditor": "node scripts/check-auditor.mjs",
     "check:atm": "node scripts/check-atm.mjs",
     "check:comment-letters": "node scripts/check-comment-letters.mjs",
+    "check:proxy-circular": "node scripts/check-proxy-circular.mjs",
     "check:filings-filtree": "node scripts/check-filings-filtree.mjs",
     "check:islamic-funds": "node scripts/check-islamic-funds.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
