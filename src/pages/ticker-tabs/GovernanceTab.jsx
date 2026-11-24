@@ -6,6 +6,7 @@ import PayRatioCard from '../../components/governance/PayRatioCard';
 import PayVsPerformanceChart from '../../components/governance/PayVsPerformanceChart';
 import CompensationSection from '../../components/governance/CompensationSection';
 import VotingProposalsList from '../../components/governance/VotingProposalsList';
+import ProxyCircularBlock from '../../components/governance/ProxyCircularBlock';
 import ProxyFooter from '../../components/governance/ProxyFooter';
 
 /**
@@ -70,6 +71,8 @@ export default function GovernanceTab() {
         proposals={data.votingProposals}
         withRecommendation={data.coverage.proposalsWithRecommendation}
       />
+
+      <ProxyCircularBlock circular={data.circular} />
 
       <ProxyFooter proxy={data.proxy} disclaimer={data.disclaimer} />
     </div>

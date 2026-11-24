@@ -1,0 +1,30 @@
+{
+  "_provenance": "corps de TMDX servi par la PRODUCTION (back #525 deploye), lu au MCP ticker_governance le 2026-11-24 vers 00:30 UTC ; seuls les trois blocs de la circulaire, la couverture et les compteurs sont recopies, champ pour champ",
+  "TMDX": {
+    "source": "edgar",
+    "data": {
+      "insider_trading_policy": {"adopted": true},
+      "award_timing": {
+        "mnpi_considered": null,
+        "dates_predetermined": null,
+        "mnpi_disclosure_timed_for_comp_value": false,
+        "awards_close_to_mnpi_status": "published",
+        "awards_close_to_mnpi_total": 5,
+        "awards_close_to_mnpi": [
+          {"executive_member": "tmdx:AnilRanganathMember", "award_type_member": null, "published_text": "Anil Ranganath", "fact_date": "2025-02-24", "exercise_price": 77.12, "grant_date_fair_value": 433823, "underlying_securities": 8479, "market_price_change_as_tagged": 3.47},
+          {"executive_member": "tmdx:GerardoHernandezMember", "award_type_member": null, "published_text": "Gerardo Hernandez", "fact_date": "2025-02-24", "exercise_price": 77.12, "grant_date_fair_value": 271120, "underlying_securities": 5299, "market_price_change_as_tagged": 3.47},
+          {"executive_member": "tmdx:NicholasCorcoranMember", "award_type_member": null, "published_text": "Nicholas Corcoran", "fact_date": "2025-02-24", "exercise_price": 77.12, "grant_date_fair_value": 976166, "underlying_securities": 19079, "market_price_change_as_tagged": null},
+          {"executive_member": "tmdx:TamerKhayalMdMember", "award_type_member": null, "published_text": "Tamer Khayal, M.D.", "fact_date": "2025-02-24", "exercise_price": 77.12, "grant_date_fair_value": 1355805, "underlying_securities": 26499, "market_price_change_as_tagged": 3.47},
+          {"executive_member": "tmdx:WaleedHHassaneinMdMember", "award_type_member": null, "published_text": "Waleed H. Hassanein, M.D.", "fact_date": "2025-02-25", "exercise_price": 73, "grant_date_fair_value": 4360147, "underlying_securities": 90185, "market_price_change_as_tagged": 3.47}
+        ]
+      },
+      "peer_group_composition": {
+        "text": "The peer group total shareholder return set forth in this table utilizes the Nasdaq Healthcare Index (IXHC), which we also utilize in the stock performance graph required by Item 201(e) of Regulation S-K included in our Annual Report on Form 10-K for the year ended December 31, 2025. The return of this index is calculated assuming reinvestment of dividends during the period presented.",
+        "truncated": false,
+        "chars": 387
+      },
+      "coverage": {"awards_close_to_mnpi_rows": 5},
+      "counters": {"parse_failed": 0, "rows_without_amounts": 0, "degraded_fields": []}
+    }
+  }
+}
