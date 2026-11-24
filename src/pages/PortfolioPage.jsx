@@ -70,7 +70,7 @@ function PriceStamp({ row }) {
   if (!when && !state) return null;
 
   return (
-    <span className="text-xxs text-text-tertiary font-sans normal-case">
+    <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
       {[when, state].filter(Boolean).join(' · ')}
     </span>
   );
@@ -182,7 +182,7 @@ function SyntheseContent({ data }) {
       render: (row) => (
         <div className="flex flex-col">
           <span className="text-text-primary font-semibold">{row.ticker}</span>
-          <span className="text-xxs text-text-tertiary font-sans normal-case">
+          <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
             {row.company}
           </span>
         </div>
@@ -295,7 +295,7 @@ function SyntheseContent({ data }) {
         return (
           <div className="flex flex-col items-end">
             <span>{formatCurrency(row.dividends_native, row.currency)}</span>
-            <span className="text-xxs text-text-tertiary font-sans normal-case">
+            <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
               {formatPercent(row.dividend_yield_on_cost_pct, { withSign: false })} du
               prix de revient
             </span>
@@ -488,7 +488,7 @@ function SyntheseContent({ data }) {
         <SectionHeader title="Positions ouvertes" />
         {open_positions && open_positions.length > 0 ? (
           <div className="bg-bg-card border border-border rounded-card overflow-hidden">
-            <DataTable columns={positionColumns} rows={open_positions} sortable />
+            <DataTable columns={positionColumns} rows={open_positions} sortable compact />
           </div>
         ) : (
           <DataUnavailable reason="Aucune position ouverte" />

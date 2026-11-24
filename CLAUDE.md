@@ -1840,7 +1840,8 @@ Lot 3 du labo, vague 2, tâche 3. `src/components/table/DataTable.jsx`, sur `@ta
 - **`sortable`** : un `<button type="button">` dans le `<th>` (clic ou Entrée), `aria-sort` `none` → `ascending` → `descending` → retour à l'**ordre servi**. Nombres en ordre numérique, chaînes en `localeCompare('fr')`.
 - **Une absence (`null`, `undefined`, `NaN`) reste en fin dans les deux sens, jamais lue comme 0 ; un 0 servi est une valeur et se range comme telle** (l'effet de change mesuré à 0 des lignes en euros).
 - **Positions : pas de tri sur PRU, Prix actuel ni Dividendes**, en devise de cotation d'une ligne à l'autre (USD, EUR, GBp) — un tri y rangerait des pence au-dessus de dollars. Le groupement par secteur du labo n'est pas repris : `/portfolio/summary` ne sert pas le secteur ligne par ligne (besoin back).
-- Tests : `tests/dataTable.test.jsx` (13), dont un sur les six positions figées de `summary_v11_2026_09_14.json`.
+- Tests : `tests/dataTable.test.jsx` (14), dont un sur les six positions figées de `summary_v11_2026_09_14.json`.
+- **`compact` (F17, positions ouvertes seulement)** : `px-2` au lieu de `px-3`, et les valeurs ne se coupent pas (`whitespace-nowrap` sur les cellules, pas sur les en-têtes). Les phrases secondaires d'une cellule (nom de société, heure du prix, rendement du dividende) reprennent `whitespace-normal`, sinon elles élargiraient la table. Mesuré dans Chromium sur la réponse figée, avant : « 15,82 % » et « $ 131,87 » sur deux lignes à 1 440 px ; après : aucune valeur coupée et aucune colonne rognée à 1 280, 1 366, 1 440, 1 536 et 1 920 px. jsdom ne mesure aucune largeur : une colonne ajoutée à ce tableau se remesure en navigateur.
 
 ### Listes longues fenêtrées (Actualités › Marché, Portefeuille › Transactions, F4-d)
 
