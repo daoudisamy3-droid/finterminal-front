@@ -44,8 +44,14 @@ export default function DataTable({
   denseMode = true,
   sortable = false,
   virtual = null,
+  compact = false,
 }) {
   const cellPaddingY = denseMode ? 'py-1.5' : 'py-2.5';
+  // `compact` (F17) : tableau à beaucoup de colonnes. Mesuré à 1 440 px sur les
+  // douze colonnes des positions : à `px-3`, « 15,82 % » et « $ 131,87 » se
+  // coupaient sur deux lignes. L'en-tête, lui, garde le droit de passer à la ligne.
+  const cellPaddingX = compact ? 'px-2' : 'px-3';
+  const cellWrap = compact ? ' whitespace-nowrap' : '';
 
   const columnDefs = useMemo(
     () =>
@@ -91,7 +97,7 @@ export default function DataTable({
             <th
               key={col.key}
               aria-sort={canSort ? ARIA_SORT[sorted] || 'none' : undefined}
-              className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 ${alignClass}`}
+              className={`text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 ${cellPaddingX} ${alignClass}`}
             >
               {canSort ? (
                 <button
@@ -136,7 +142,7 @@ export default function DataTable({
           return (
             <td
               key={col.key}
-              className={`font-mono text-[13px] text-text-primary font-tabular ${cellPaddingY} px-3 ${alignClass}`}
+              className={`font-mono text-[13px] text-text-primary font-tabular ${cellPaddingY} ${cellPaddingX} ${alignClass}${cellWrap}`}
             >
               {content}
             </td>

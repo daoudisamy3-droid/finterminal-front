@@ -59,6 +59,22 @@ describe('DataTable sans option', () => {
   });
 });
 
+describe('DataTable compact (F17)', () => {
+  // Mesuré dans Chromium à 1 440 px : douze colonnes à `px-3` coupaient
+  // « 15,82 % » et « $ 131,87 » sur deux lignes dans les positions ouvertes.
+  it('resserre les colonnes et ne coupe pas une valeur', () => {
+    const { container } = render(<DataTable columns={columns} rows={rows} compact sortable />);
+    for (const td of container.querySelectorAll('td')) {
+      expect(td).toHaveClass('px-2', 'whitespace-nowrap');
+      expect(td).not.toHaveClass('px-3');
+    }
+    for (const th of container.querySelectorAll('th')) {
+      expect(th).toHaveClass('px-2');
+      expect(th).not.toHaveClass('px-3', 'whitespace-nowrap');
+    }
+  });
+});
+
 describe('DataTable sortable', () => {
   it('cycle croissant, décroissant, puis ordre servi', () => {
     render(<DataTable columns={columns} rows={rows} sortable />);
