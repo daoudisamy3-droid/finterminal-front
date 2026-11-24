@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "ladle": "ladle serve",
+    "ladle:build": "ladle build",
     "build": "vite build",
     "preview": "vite preview",
     "check:series": "node scripts/check-portfolio-series.mjs",
@@ -94,6 +96,7 @@
     "check:intraday-volatility": "node scripts/check-intraday-volatility.mjs",
     "check:lazy-routes": "node scripts/check-lazy-routes.mjs",
     "check:unit": "vitest run",
+    "check:ladle": "npm run ladle:build",
     "check:route-coverage": "node scripts/check-route-coverage.mjs --strict",
     "check:route-calls": "node scripts/check-route-calls.mjs",
     "check:theme-colors": "node scripts/check-theme-colors.mjs",
@@ -120,6 +123,7 @@
     "zustand": "5.0.16"
   },
   "devDependencies": {
+    "@ladle/react": "5.1.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^4.3.4",
