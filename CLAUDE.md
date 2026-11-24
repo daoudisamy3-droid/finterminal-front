@@ -1840,6 +1840,15 @@ Lot 3 du labo, vague 2, tâche 3. `src/components/table/DataTable.jsx`, sur `@ta
 - **Positions : pas de tri sur PRU, Prix actuel ni Dividendes**, en devise de cotation d'une ligne à l'autre (USD, EUR, GBp) — un tri y rangerait des pence au-dessus de dollars. Le groupement par secteur du labo n'est pas repris : `/portfolio/summary` ne sert pas le secteur ligne par ligne (besoin back).
 - Tests : `tests/dataTable.test.jsx` (13), dont un sur les six positions figées de `summary_v11_2026_09_14.json`.
 
+### Listes longues fenêtrées (Actualités › Marché, Portefeuille › Transactions, F4-d)
+
+Lot 3 du labo, vague 2, tâche 4. `src/components/virtual/VirtualList.jsx`, sur `@tanstack/react-virtual` **3.14.26 exact** (MIT, non archivé, dernier commit le 2026-11-24) — **hors de `src/components/ui/`** (le labo l'y mettait), seul fichier qui importe la bibliothèque. `<VirtualList items renderItem getKey? estimateSize ariaLabel threshold=50 as='list'|'table' className? gap? height='70vh' head? colSpan? />`. Règles :
+- **Jusqu'à 50 éléments, le DOM est celui d'avant** (`<ul className>` plein ; `DataTable` garde son propre rendu, épinglé par comparaison d'`innerHTML`). Au-delà : un cadre `role="region"` nommé, `tabIndex=0` (flèches, Page suivante, Fin au clavier), qui ne monte que les lignes visibles plus six de marge ; hauteur des lignes mesurée (`measureElement`), pas devinée.
+- **L'ordre est celui reçu** : rien n'est trié ni filtré dans `VirtualList`. `DataTable` lui passe les lignes de SON modèle, donc le tri de F4-c reste vrai fenêtré.
+- `as="table"` : un seul `<table>`, `<thead>` collé en haut du cadre (`sticky top-0 bg-bg-card`), deux lignes d'espacement `aria-hidden` (`data-virtual-spacer`) qui tiennent la hauteur. `DataTable` l'active par `virtual={{ ariaLabel, estimateSize, threshold?, height? }}`.
+- Branché sur le fil du marché (`NewsPage`, 100 articles servis : 11 cartes montées dans Chromium sur la réponse figée, dernier article atteint par Fin, aucune erreur) et sur le registre des transactions (26 lignes aujourd'hui : rendu plein, inchangé). Le lien reste dans `NewsPage` (vrai `<a target rel>`, `check:news` inchangé). Le fil de la fiche (`NewsFeed`, 20 articles au plus) n'est pas branché.
+- Sous jsdom rien n'est mesuré : le cadre ne monte aucune ligne (le smoke, sans back, n'en voit pas non plus). `tests/virtualList.test.jsx` (10) simule `clientHeight` (cadre) et `offsetHeight` (lignes), sur le fil figé `market_news_2026_10_04.json` et le registre figé `transactions_2026_09_07.json`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

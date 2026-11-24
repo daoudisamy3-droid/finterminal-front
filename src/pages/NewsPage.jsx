@@ -2,6 +2,7 @@ import { ExternalLink, Newspaper } from 'lucide-react';
 
 import { LoadingSkeleton } from '../components/ui';
 import FomcSection from '../components/news/FomcSection';
+import VirtualList from '../components/virtual/VirtualList';
 import MyTickersFilings from '../components/news/MyTickersFilings';
 import MyTickersNews from '../components/news/MyTickersNews';
 import {
@@ -199,13 +200,17 @@ function Feed({ feed }) {
         )}
       </div>
 
-      <ul className="space-y-3 list-none p-0 m-0">
-        {feed.articles.map((article) => (
-          <li key={article.id}>
-            <ArticleCard article={article} />
-          </li>
-        ))}
-      </ul>
+      {/* F4-d : au-delà de 50 articles (le lot servi en compte 100), seules
+          les cartes visibles sont montées, dans l'ordre servi. */}
+      <VirtualList
+        items={feed.articles}
+        getKey={(article) => article.id}
+        renderItem={(article) => <ArticleCard article={article} />}
+        className="space-y-3 list-none p-0 m-0"
+        gap={12}
+        estimateSize={140}
+        ariaLabel="Articles du fil du marché"
+      />
 
       {/* La note du back, servie telle quelle : elle porte les mesures. */}
       {feed.note && (
