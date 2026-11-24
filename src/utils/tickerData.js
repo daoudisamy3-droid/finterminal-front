@@ -8,6 +8,7 @@ import { peerSizeView, peersSelectionView } from './peersSelection.js';
 import { eurEquivalentView } from './eurEquivalent.js';
 import { extractBlockChanges } from './blockChanges.js';
 import { circularView } from './proxyCircular.js';
+import { meetingVotesView } from './meetingVotes.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -1297,6 +1298,8 @@ export function extractGovernance(response) {
     },
     // R42-2 : politique de trading, calendrier 402(x), pairs (back #525).
     circular: circularView(d),
+    // R43-2 : résultats de vote du dernier 8-K 5.07 (back #530).
+    meetingVotes: meetingVotesView(d),
     unavailableReason: d.unavailable_reason ?? null,
     disclaimer: d.disclaimer ?? null,
   };

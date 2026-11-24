@@ -6,6 +6,7 @@ import PayRatioCard from '../../components/governance/PayRatioCard';
 import PayVsPerformanceChart from '../../components/governance/PayVsPerformanceChart';
 import CompensationSection from '../../components/governance/CompensationSection';
 import VotingProposalsList from '../../components/governance/VotingProposalsList';
+import MeetingVotesBlock from '../../components/governance/MeetingVotesBlock';
 import ProxyCircularBlock from '../../components/governance/ProxyCircularBlock';
 import ProxyFooter from '../../components/governance/ProxyFooter';
 
@@ -71,6 +72,11 @@ export default function GovernanceTab() {
         proposals={data.votingProposals}
         withRecommendation={data.coverage.proposalsWithRecommendation}
       />
+
+      {/* Les voix publiées après l'assemblée suivent les résolutions de la
+          circulaire ; le bloc porte sa propre date de dépôt, car le dernier
+          8-K 5.07 n'est pas toujours celui de cette circulaire. */}
+      <MeetingVotesBlock votes={data.meetingVotes} />
 
       <ProxyCircularBlock circular={data.circular} />
 
