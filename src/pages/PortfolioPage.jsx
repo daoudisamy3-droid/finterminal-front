@@ -1,7 +1,6 @@
 import {
   KPICard,
   TrendBadge,
-  DataTable,
   MetricRow,
   SectionHeader,
   DataUnavailable,
@@ -26,6 +25,7 @@ import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendar
 import EurUsdCard from '../components/portfolio/EurUsdCard';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
+import DataTable from '../components/table/DataTable';
 import Panel from '../components/panel/Panel';
 import BlockGroup from '../components/panel/BlockGroup';
 import LazySection from '../components/macro/LazySection';
@@ -208,6 +208,10 @@ function SyntheseContent({ data }) {
       key: 'pru_native',
       label: 'PRU',
       align: 'right',
+      // En devise de cotation, une par ligne (USD, EUR, GBp) : trier ces
+      // montants rangerait 7 327 pence au-dessus de 158 $. Pas de tri sur les
+      // trois colonnes natives ; les colonnes en euros, elles, se trient.
+      sortable: false,
       render: (row) => formatCurrency(row.pru_native, row.currency),
     },
     {
@@ -224,6 +228,7 @@ function SyntheseContent({ data }) {
       key: 'current_price_native',
       label: 'Prix actuel',
       align: 'right',
+      sortable: false,
       render: (row) => (
         <div className="flex flex-col items-end">
           <span>{formatCurrency(row.current_price_native, row.currency)}</span>
@@ -277,6 +282,7 @@ function SyntheseContent({ data }) {
       key: 'dividends_native',
       label: 'Dividendes',
       align: 'right',
+      sortable: false,
       // Le montant ET son rendement sur prix de revient, servi par l'API et
       // jamais lu. Les deux suivent la MÊME règle d'affichage, à dessein :
       // aujourd'hui le back ne distingue pas « aucun dividende perçu » de
@@ -482,7 +488,7 @@ function SyntheseContent({ data }) {
         <SectionHeader title="Positions ouvertes" />
         {open_positions && open_positions.length > 0 ? (
           <div className="bg-bg-card border border-border rounded-card overflow-hidden">
-            <DataTable columns={positionColumns} rows={open_positions} />
+            <DataTable columns={positionColumns} rows={open_positions} sortable />
           </div>
         ) : (
           <DataUnavailable reason="Aucune position ouverte" />

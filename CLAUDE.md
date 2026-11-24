@@ -1822,6 +1822,15 @@ Lot 3 du labo, vague 2, tâche 1. Sous le `Panel « Cours »` d'`OverviewTab`, u
 - **Le cadre reste dans tous les états** : chargement = squelette ; les deux lectures d'un bloc en panne = une phrase ; une seule en panne = les autres chiffres restent et une ligne dit quelle case reste « — ». Les ratios AAOIFI ne sont pas servis : aucun seuil écrit dans le bloc halal.
 - Tests : `tests/ficheBlocks.test.jsx` (10), sur les corps réels figés (P/E de production, dates clés EOG et RIO.L, halal jamais vérifié d'AIXA).
 
+### Le tableau commun triable (F4-c)
+
+Lot 3 du labo, vague 2, tâche 3. `src/components/table/DataTable.jsx`, sur `@tanstack/react-table` **9.3.1 exact** (MIT, `useTable` + `rowSortingFeature`) — **hors de `src/components/ui/`**, intouchable ici (le labo l'y mettait), importé par son chemin. Ses trois usages (positions ouvertes, `TransactionsTable`, `PerformanceTable`) passent dessus ; `ui/DataTable.jsx` reste dans le barrel, plus importé par personne. `<DataTable columns rows denseMode? sortable? />`, colonnes inchangées (`{key,label,align,render}`) plus `sortValue(row)` (défaut `row[key]`) et `sortable: false` par colonne. Règles :
+- **Sans `sortable`, le DOM est l'ancien, classe par classe** (épinglé) : aucun bouton, aucun `aria-sort`, aucune icône.
+- **`sortable`** : un `<button type="button">` dans le `<th>` (clic ou Entrée), `aria-sort` `none` → `ascending` → `descending` → retour à l'**ordre servi**. Nombres en ordre numérique, chaînes en `localeCompare('fr')`.
+- **Une absence (`null`, `undefined`, `NaN`) reste en fin dans les deux sens, jamais lue comme 0 ; un 0 servi est une valeur et se range comme telle** (l'effet de change mesuré à 0 des lignes en euros).
+- **Positions : pas de tri sur PRU, Prix actuel ni Dividendes**, en devise de cotation d'une ligne à l'autre (USD, EUR, GBp) — un tri y rangerait des pence au-dessus de dollars. Le groupement par secteur du labo n'est pas repris : `/portfolio/summary` ne sert pas le secteur ligne par ligne (besoin back).
+- Tests : `tests/dataTable.test.jsx` (13), dont un sur les six positions figées de `summary_v11_2026_09_14.json`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

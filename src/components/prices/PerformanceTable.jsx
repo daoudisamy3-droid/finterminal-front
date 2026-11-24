@@ -1,5 +1,6 @@
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
-import { LoadingSkeleton, DataUnavailable, DataTable } from '../ui';
+import { LoadingSkeleton, DataUnavailable } from '../ui';
+import DataTable from '../table/DataTable';
 import { calculatePeriodPerformance } from '../../utils/technicalIndicators';
 import { formatCurrency, formatPercent } from '../../utils/format';
 
