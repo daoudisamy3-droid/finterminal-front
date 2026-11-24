@@ -197,8 +197,11 @@ section('Branchement');
 
 const tab = read('src/pages/ticker-tabs/GovernanceTab.jsx');
 check('bloc importé', /import ProxyCircularBlock/.test(tab), true);
-check('rendu après les résolutions, avant le pied de page',
-  /<VotingProposalsList[\s\S]*?\/>\s*<ProxyCircularBlock circular=\{data\.circular\} \/>\s*<ProxyFooter/.test(tab), true);
+// R43-2 insère les résultats de vote ENTRE les résolutions et ce bloc (les
+// voix suivent les résolutions qu'elles tranchent) : la garde reste « après
+// les résolutions, juste avant le pied de page », votes seuls entre les deux.
+check('rendu après les résolutions et les votes, avant le pied de page',
+  /<VotingProposalsList[\s\S]*?\/>\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?<MeetingVotesBlock votes=\{data\.meetingVotes\} \/>\s*<ProxyCircularBlock circular=\{data\.circular\} \/>\s*<ProxyFooter/.test(tab), true);
 const td = read('src/utils/tickerData.js');
 check('extractGovernance passe par circularView', /circular: circularView\(d\)/.test(td), true);
 
