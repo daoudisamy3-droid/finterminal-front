@@ -286,7 +286,13 @@ export default function TransactionsTable() {
       )}
 
       <div className="bg-bg-card border border-border rounded-card overflow-hidden">
-        <DataTable columns={columns} rows={rows} />
+        {/* Au-delà de 50 lignes, seules les lignes visibles sont montées
+            (F4-d) ; l'ordre reste celui calculé plus haut. */}
+        <DataTable
+          columns={columns}
+          rows={rows}
+          virtual={{ ariaLabel: 'Registre des transactions', estimateSize: 49 }}
+        />
       </div>
 
       {/* Le coût de friction, en une phrase. Il n'apparaissait nulle part :
