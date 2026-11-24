@@ -180,9 +180,22 @@ check('aucun `Boolean(` sur un tri-état', /Boolean\(/.test(code), false);
 // =============================================================================
 section('Branchement');
 
+// F4-a : la carte du certificateur est passée dans le bloc « Statut halal » de
+// la Vue d'ensemble. « Sous la carte du certificateur » se lit donc désormais
+// dans l'ordre des écrans de la Synthèse (Vue d'ensemble PUIS Halal), et la
+// carte du certificateur n'est plus montée qu'une fois.
 const tab = read('src/pages/ticker-tabs/HalalTab.jsx');
+const overview = read('src/pages/ticker-tabs/OverviewTab.jsx');
+const manifestSrc = read('src/navigation/manifest.js');
 check('IslamicFundsCard importée et rendue sous la carte du certificateur',
-  [/import IslamicFundsCard/.test(tab), /<HalalStatusCard[\s\S]*<IslamicFundsCard symbol=\{upperSymbol\} \/>/.test(tab)], [true, true]);
+  [
+    /import IslamicFundsCard/.test(tab),
+    /<IslamicFundsCard symbol=\{upperSymbol\} \/>/.test(tab),
+    /<HalalStatusCard symbol=\{upperSymbol\} framed \/>/.test(overview),
+    manifestSrc.includes("screens: [tick('overview'), tick('halal')]"),
+    /<HalalStatusCard/.test(tab),
+  ],
+  [true, true, true, true, false]);
 const api = read('src/lib/api.js');
 check('famille déclarée', /ISLAMIC_FUNDS: 'islamic-funds'/.test(api), true);
 const manifest = read('src/navigation/manifest.js');

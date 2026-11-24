@@ -3,7 +3,10 @@ import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import Panel from '../../components/panel/Panel';
 import PriceChart from '../../components/overview/PriceChart';
-import OverviewKPIs from '../../components/overview/OverviewKPIs';
+import BlockGroup from '../../components/panel/BlockGroup';
+import ValuationBlock from '../../components/overview/ValuationBlock';
+import ProfitabilityBlock from '../../components/overview/ProfitabilityBlock';
+import HalalStatusCard from '../../components/halal/HalalStatusCard';
 import AnalystTargetCard from '../../components/overview/AnalystTargetCard';
 import KeyDatesCard from '../../components/calendar/KeyDatesCard';
 import UpcomingEventsCard from '../../components/overview/UpcomingEventsCard';
@@ -48,7 +51,40 @@ export default function OverviewTab() {
         )}
       </Panel>
 
-      <OverviewKPIs symbol={upperSymbol} currency={currency} />
+      {/* Les quatre blocs de la fiche (F4-a, labo lot 3 vague 2 tâche 1), à
+          parts égales sous le cours. La carte halal vit ICI et seulement ici :
+          l'écran Halal monté ensuite par la Synthèse ne garde que les fonds
+          islamiques. Un bloc non affiché n'est pas monté (BlockGroup). */}
+      <BlockGroup
+        id="fiche-blocs"
+        label="Blocs de la fiche"
+        layout="grid"
+        blocks={[
+          { id: 'valorisation', label: 'Valorisation', render: () => <ValuationBlock symbol={upperSymbol} currency={currency} /> },
+          { id: 'rentabilite', label: 'Rentabilité', render: () => <ProfitabilityBlock symbol={upperSymbol} /> },
+          {
+            id: 'dates',
+            label: 'Dates clés',
+            // Dates clés (F2-d) : autre source que « Prochains événements »,
+            // donc bloc distinct, sans fusion. Sa propre requête, sa panne isolée.
+            render: () => (
+              <Panel title="Dates clés" expandable={false}>
+                <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="compact" framed />
+              </Panel>
+            ),
+          },
+          {
+            id: 'halal',
+            label: 'Statut halal',
+            // Ratios AAOIFI non servis par le back : rien n'est ajouté ici, aucun seuil écrit.
+            render: () => (
+              <Panel title="Statut halal" expandable={false}>
+                <HalalStatusCard symbol={upperSymbol} framed />
+              </Panel>
+            ),
+          },
+        ]}
+      />
 
       {/* Fiche synthèse (R31-2) : sa propre requête, sa propre devise (lue
           dans la fiche), et une panne qui ne retire que ce bloc. */}
@@ -58,10 +94,6 @@ export default function OverviewTab() {
         <AnalystTargetCard symbol={upperSymbol} currency={currency} />
         <UpcomingEventsCard symbol={upperSymbol} currency={currency} />
       </div>
-
-      {/* Dates clés (F2-d) : autre source que « Prochains événements », donc
-          carte distincte, sans fusion. Sa propre requête, sa panne isolée. */}
-      <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="compact" />
 
       <RecentNewsCard symbol={upperSymbol} />
 
