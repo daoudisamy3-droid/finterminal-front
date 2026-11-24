@@ -1755,6 +1755,14 @@ Lot 3 du labo, vague 1, tâche 6, **réduite** : le repli et la largeur du rail 
 - Liste vide : « Aucun titre consulté », pas de bouton. Sinon un lien par titre (la fiche, ligne surlignée si c'est la fiche ouverte, aucune valeur à droite : rien n'est lu au back) et « Effacer les récents ».
 - Tests : `tests/recents.test.jsx` (10). Aucun `check:*` neuf : le comportement est pinné par Vitest, que `check:unit` rejoue.
 
+### lightweight-charts v5 (F4-b)
+
+Lot 3 du labo, vague 2, tâche 2. `lightweight-charts` **5.2.1 exact** (Apache-2.0, non archivé, dernier commit le 2026-11-18). Une série s'ajoute par `chart.addSeries(AreaSeries | CandlestickSeries | LineSeries | HistogramSeries, options)` ; les `addXxxSeries` de la v4 n'existent plus. Les trois effets (création, données, couleurs) sont gardés tels quels. Règles :
+- **`layout.attributionLogo: true` écrit sur chaque panneau** : la mention TradingView reste, et un test la vérifie au lieu de dépendre du défaut de la bibliothèque.
+- **La synchronisation des panneaux ignore une plage nulle.** Un panneau vidé (bougies 1 h en chargement) annonce `null` ; la v5 lit `range.from` sans garde et **la page tombait en passant de 1J à 1H** (mesuré dans Chromium, réponses figées d'EOG servies au build). Ni Vitest (mock) ni le smoke (aucun back, donc aucune bougie) ne le voyaient.
+- Aucun marqueur aujourd'hui : `createSeriesMarkers` n'est pas importé. Le profil de volume reste celui de F15.
+- Morceau `useTickerOHLCV-*.js` (qui porte la bibliothèque) : 162,93 → 176,93 Ko (51,99 → 57,04 Ko compressé). Tests : `tests/chartsV5.test.jsx` (9 ; mock à l'API v5, les quatre méthodes v4 en espions jamais appelés).
+
 ### Trimestres 10-Q à côté de Yahoo (Financiers › Trimestres 10-Q, R2-3)
 
 Troisième vue de l'écran Fondamentaux (`/actions/:s/financiers/trimestres`), sur `GET /ticker/{s}/fundamentals/quarters` (back `#495`, témoin lu dans les 10-Q de la SEC, 12 fins par poste) et, à côté, `GET /ticker/{s}/fundamentals?period=quarter` (trimestres Yahoo, clé `['ticker', s, 'fundamentals', 'quarter']`, lue SEULEMENT quand le témoin a des trimestres : une cotation non US ne la lit pas). Logique pure dans `utils/quarters10q.js`, libellés dans `components/fundamentals/quarters10qLabels.js`, rendu dans `Quarters10qSection.jsx`, hooks dans `useTickerFundamentalsQuarters.js`, `npm run check:quarters-10q` (67 vérifications) et `tests/quarters10q.test.jsx` (rendu sur la fixture). Fixture : `fundamentals_quarters_2026_11_23.json`, sortie des **vraies routes** avec les vrais `EDGARService` (contact SEC du poste) et `YFinanceService` — EOG, XOM, MSFT, JPM, BKTI (le CIK 2186, lu dans son index `submissions`), RIO, RIO.L — `gen_fundamentals_quarters_2026_11_23.py`. Règles :

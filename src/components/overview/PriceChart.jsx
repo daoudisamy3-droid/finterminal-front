@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
-import { createChart, LineStyle } from 'lightweight-charts';
+// lightweight-charts v5 (F4-b) : une série s'ajoute par `addSeries(Type, …)`.
+import { AreaSeries, createChart, LineStyle } from 'lightweight-charts';
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
@@ -82,6 +83,8 @@ export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimefra
         background: { color: 'transparent' },
         fontSize: 10,
         fontFamily: "'JetBrains Mono', monospace",
+        // Mention TradingView : la licence de la bibliothèque la demande.
+        attributionLogo: true,
       },
       grid: {
         vertLines: { style: LineStyle.Solid, visible: true },
@@ -148,7 +151,7 @@ export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimefra
 
     const lineColor = isPositive ? colors.positive : colors.negative;
 
-    const lineSeries = chartRef.current.addAreaSeries({
+    const lineSeries = chartRef.current.addSeries(AreaSeries, {
       lineColor,
       lineWidth: 2,
       topColor: withAlpha(lineColor, '40'),
