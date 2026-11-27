@@ -1852,6 +1852,10 @@ Lot 3 du labo, vague 2, tâche 4. `src/components/virtual/VirtualList.jsx`, sur 
 - Branché sur le fil du marché (`NewsPage`, 100 articles servis : 11 cartes montées dans Chromium sur la réponse figée, dernier article atteint par Fin, aucune erreur) et sur le registre des transactions (26 lignes aujourd'hui : rendu plein, inchangé). Le lien reste dans `NewsPage` (vrai `<a target rel>`, `check:news` inchangé). Le fil de la fiche (`NewsFeed`, 20 articles au plus) n'est pas branché.
 - Sous jsdom rien n'est mesuré : le cadre ne monte aucune ligne (le smoke, sans back, n'en voit pas non plus). `tests/virtualList.test.jsx` (10) simule `clientHeight` (cadre) et `offsetHeight` (lignes), sur le fil figé `market_news_2026_10_04.json` et le registre figé `transactions_2026_09_07.json`.
 
+### Initiés — lignes à zéro titre écartées (Détention › Initiés, F25)
+
+Depuis le back `#598`, une ligne de Form 4 déclarée à 0 titre sort de `transactions` et des comptes ; `signal.n_zero_share_excluded` dit combien. `ZeroShareNote` (`SmartMoneyTab`) l'écrit sous le tableau quand le compte est > 0 ; à 0 ou absent, rien. La phrase ne dit pas que rien n'a été échangé (sur TTAN, le zéro est celui du déclarant, la vente celle d'un fonds). Fixture de la vraie route : `insiders_zero_titre_2026_11_27.json` (TTAN 16, EOG 0), `tests/initiesZeroTitre.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
