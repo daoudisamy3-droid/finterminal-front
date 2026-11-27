@@ -17,6 +17,7 @@ import ShortInterestChart from '../../components/smart-money/ShortInterestChart'
 import OffExchangeVolumeCard from '../../components/smart-money/OffExchangeVolumeCard';
 import LazySection from '../../components/macro/LazySection';
 import { useTickerOffExchange } from '../../hooks/useTickerOffExchange';
+import { formatNumber } from '../../utils/format';
 
 function InsidersPane({ result, currency }) {
   const { isLoading, isError, data } = result;
@@ -47,7 +48,21 @@ function InsidersPane({ result, currency }) {
     <>
       <InsiderStatsCard signal={signal} currency={currency} />
       <InsiderTransactionsTable transactions={transactions} currency={currency} />
+      <ZeroShareNote count={signal.n_zero_share_excluded} />
     </>
+  );
+}
+
+// F25 : le back écarte les lignes déclarées à 0 titre et les compte, jamais en
+// silence. La phrase ne dit pas que rien n'a été échangé : sur TTAN, le zéro est
+// celui du déclarant, la vente étant celle d'un fonds.
+function ZeroShareNote({ count }) {
+  if (!(count > 0)) return null;
+  const plural = count > 1;
+  return (
+    <p className="text-xs text-text-tertiary">
+      {`${formatNumber(count, 0)} ligne${plural ? 's' : ''} déclarée${plural ? 's' : ''} à 0 action au Form 4 sur la fenêtre : écartée${plural ? 's' : ''} du tableau et des comptes.`}
+    </p>
   );
 }
 

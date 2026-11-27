@@ -1,0 +1,1075 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/insiders du back (main apres #598, cache v5), application montee dans le processus, vrai EDGARService (contact SEC du poste) ; corps entiers ; lu le 2026-11-27 ; voir gen_insiders_zero_titre_2026_11_27.py",
+  "TTAN": {
+    "source": "edgar",
+    "data": {
+      "transactions": [
+        {
+          "date": "2026-11-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 2672,
+          "price": 87.38,
+          "value": 233479.36,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 2964,
+          "price": 87.38,
+          "value": 258994.31999999998,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 25444,
+          "price": 87.38,
+          "value": 2223296.7199999997,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 31706,
+          "price": 87.38,
+          "value": 2770470.28,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 1141,
+          "price": 87.38,
+          "value": 99700.58,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 16029,
+          "price": 83.78,
+          "value": 1342909.62,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 9594,
+          "price": 83.78,
+          "value": 803785.3200000001,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 2328,
+          "price": 83.78,
+          "value": 195039.84,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 4430,
+          "price": 83.78,
+          "value": 371145.4,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 5928,
+          "price": 83.78,
+          "value": 496647.84,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 2764,
+          "price": 83.78,
+          "value": 231567.92,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-10-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 56,
+          "price": 75.22,
+          "value": 4212.32,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-10-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 60,
+          "price": 75.22,
+          "value": 4513.2,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-10-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 101,
+          "price": 75.22,
+          "value": 7597.22,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-10-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 440,
+          "price": 75.22,
+          "value": 33096.8,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-10-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 481,
+          "price": 75.22,
+          "value": 36180.82,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-09-23",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 4380,
+          "price": 61.35,
+          "value": 268713.0,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-09-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 23245,
+          "price": 57.07,
+          "value": 1326592.15,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-09-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 5581,
+          "price": 57.07,
+          "value": 318507.67,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-09-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 3147,
+          "price": 57.07,
+          "value": 179599.29,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-09-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 3147,
+          "price": 57.07,
+          "value": 179599.29,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-08-14",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 6305,
+          "price": 90.83,
+          "value": 572683.15,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-14",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 2649,
+          "price": 90.83,
+          "value": 240608.66999999998,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-14",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 46,
+          "price": 90.83,
+          "value": 4178.18,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-11",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 3716,
+          "price": 88.84,
+          "value": 330129.44,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-11",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 16160,
+          "price": 88.84,
+          "value": 1435654.4000000001,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-11",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 7146,
+          "price": 88.84,
+          "value": 634850.64,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-11",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 35402,
+          "price": 88.84,
+          "value": 3145113.68,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-11",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 49395,
+          "price": 88.84,
+          "value": 4388251.8,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-11",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 2913,
+          "price": 88.84,
+          "value": 258790.92,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 804,
+          "price": 88.95,
+          "value": 71515.8,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 1180,
+          "price": 88.95,
+          "value": 104961.0,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 1033,
+          "price": 88.95,
+          "value": 91885.35,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 6072,
+          "price": 88.95,
+          "value": 540104.4,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 2887,
+          "price": 88.95,
+          "value": 256798.65,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 2137,
+          "price": 88.95,
+          "value": 190086.15,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-12",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 2275,
+          "price": 88.95,
+          "value": 202361.25,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-03",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 15459,
+          "price": 84.75,
+          "value": 1310150.25,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-03",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 26473,
+          "price": 84.75,
+          "value": 2243586.75,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-03",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 2950,
+          "price": 84.75,
+          "value": 250012.5,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-03",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 3271,
+          "price": 84.75,
+          "value": 277217.25,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-03",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 1613,
+          "price": 84.75,
+          "value": 136701.75,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 245,
+          "price": 84.89,
+          "value": 20798.05,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 3445,
+          "price": 84.89,
+          "value": 292446.05,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 17167,
+          "price": 84.89,
+          "value": 1457306.6300000001,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 11902,
+          "price": 84.89,
+          "value": 1010360.78,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-08-04",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 5528,
+          "price": 84.89,
+          "value": 469271.92,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 1253,
+          "price": 79.31,
+          "value": 99375.43000000001,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 449,
+          "price": 79.31,
+          "value": 35610.19,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 442,
+          "price": 79.31,
+          "value": 35055.020000000004,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-15",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 132,
+          "price": 79.31,
+          "value": 10468.92,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-07",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 23720,
+          "price": 80.98,
+          "value": 1920845.6,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-07",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 28048,
+          "price": 80.98,
+          "value": 2271327.04,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-07",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 179,
+          "price": 80.98,
+          "value": 14495.42,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-07-07",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 4910,
+          "price": 80.93,
+          "value": 397366.30000000005,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "Byron B Deeter",
+          "type": "sale",
+          "shares": 8845,
+          "price": 63.35,
+          "value": 560330.75,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-24",
+          "insider": "Byron B Deeter",
+          "type": "sale",
+          "shares": 8845,
+          "price": 65.26,
+          "value": 577224.7000000001,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-22",
+          "insider": "William J.G. Griffith",
+          "type": "sale",
+          "shares": 85,
+          "price": 63.01,
+          "value": 5355.849999999999,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-22",
+          "insider": "William J.G. Griffith",
+          "type": "sale",
+          "shares": 115,
+          "price": 63.01,
+          "value": 7246.15,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "William J.G. Griffith",
+          "type": "sale",
+          "shares": 39739,
+          "price": 63.4172,
+          "value": 2520136.1108,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "William J.G. Griffith",
+          "type": "sale",
+          "shares": 53295,
+          "price": 63.4172,
+          "value": 3379819.674,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "William J.G. Griffith",
+          "type": "sale",
+          "shares": 590,
+          "price": 64.1806,
+          "value": 37866.554,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "William J.G. Griffith",
+          "type": "sale",
+          "shares": 791,
+          "price": 64.1806,
+          "value": 50766.8546,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-22",
+          "insider": "ICONIQ Strategic Partners V, L.P. / ICONIQ Strategic Partners V-B, L.P. / ICONIQ Strategic Partners V GP, L.P. / ICONIQ Strategic Partners V TT GP, Ltd.",
+          "type": "sale",
+          "shares": 85,
+          "price": 63.01,
+          "value": 5355.849999999999,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-22",
+          "insider": "ICONIQ Strategic Partners V, L.P. / ICONIQ Strategic Partners V-B, L.P. / ICONIQ Strategic Partners V GP, L.P. / ICONIQ Strategic Partners V TT GP, Ltd.",
+          "type": "sale",
+          "shares": 115,
+          "price": 63.01,
+          "value": 7246.15,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "ICONIQ Strategic Partners V, L.P. / ICONIQ Strategic Partners V-B, L.P. / ICONIQ Strategic Partners V GP, L.P. / ICONIQ Strategic Partners V TT GP, Ltd.",
+          "type": "sale",
+          "shares": 39739,
+          "price": 63.4172,
+          "value": 2520136.1108,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "ICONIQ Strategic Partners V, L.P. / ICONIQ Strategic Partners V-B, L.P. / ICONIQ Strategic Partners V GP, L.P. / ICONIQ Strategic Partners V TT GP, Ltd.",
+          "type": "sale",
+          "shares": 53295,
+          "price": 63.4172,
+          "value": 3379819.674,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "ICONIQ Strategic Partners V, L.P. / ICONIQ Strategic Partners V-B, L.P. / ICONIQ Strategic Partners V GP, L.P. / ICONIQ Strategic Partners V TT GP, Ltd.",
+          "type": "sale",
+          "shares": 590,
+          "price": 64.1806,
+          "value": 37866.554,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-23",
+          "insider": "ICONIQ Strategic Partners V, L.P. / ICONIQ Strategic Partners V-B, L.P. / ICONIQ Strategic Partners V GP, L.P. / ICONIQ Strategic Partners V TT GP, Ltd.",
+          "type": "sale",
+          "shares": 791,
+          "price": 64.1806,
+          "value": 50766.8546,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 610,
+          "price": 66.19,
+          "value": 40375.9,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 825,
+          "price": 66.19,
+          "value": 54606.75,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 922,
+          "price": 66.19,
+          "value": 61027.18,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 484,
+          "price": 66.19,
+          "value": 32035.96,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 154,
+          "price": 66.19,
+          "value": 10193.26,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Ara Mahdessian",
+          "type": "sale",
+          "shares": 31,
+          "price": 66.19,
+          "value": 2051.89,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 646,
+          "price": 66.19,
+          "value": 42758.74,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 874,
+          "price": 66.19,
+          "value": 57850.06,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 977,
+          "price": 66.19,
+          "value": 64667.63,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 513,
+          "price": 66.19,
+          "value": 33955.47,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 163,
+          "price": 66.19,
+          "value": 10788.97,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Vahe Kuzoyan",
+          "type": "sale",
+          "shares": 32,
+          "price": 66.19,
+          "value": 2118.08,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 4070,
+          "price": 66.19,
+          "value": 269393.3,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 5502,
+          "price": 66.19,
+          "value": 364177.38,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 6151,
+          "price": 66.19,
+          "value": 407134.69,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 3232,
+          "price": 66.19,
+          "value": 213926.08,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 1028,
+          "price": 66.19,
+          "value": 68043.31999999999,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "David Sherry",
+          "type": "sale",
+          "shares": 207,
+          "price": 66.19,
+          "value": 13701.33,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 1069,
+          "price": 66.19,
+          "value": 70757.11,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 1445,
+          "price": 66.19,
+          "value": 95644.55,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 1616,
+          "price": 66.19,
+          "value": 106963.04,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 849,
+          "price": 66.19,
+          "value": 56195.31,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 270,
+          "price": 66.19,
+          "value": 17871.3,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-17",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 54,
+          "price": 66.19,
+          "value": 3574.2599999999998,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-06-09",
+          "insider": "Michele O'Connor",
+          "type": "sale",
+          "shares": 10000,
+          "price": 69.14,
+          "value": 691400.0,
+          "security_title": "Class A Common Stock",
+          "filing_10b5_1_plan": false
+        }
+      ],
+      "signal": {
+        "verdict": "DISTRIBUTION",
+        "verdict_reason": "abnormal_selling",
+        "net_shares": -681588,
+        "net_value": -52037167.6868,
+        "shares_acquired": 0,
+        "shares_disposed": 681588,
+        "value_acquired": 0.0,
+        "value_disposed": 52037167.6868,
+        "n_buyers": 0,
+        "n_sellers": 7,
+        "distinct_insiders": 7,
+        "zero_sells_flag": false,
+        "n_zero_share_excluded": 16,
+        "selling_intensity_bps": 70.24673188206968,
+        "abnormal_selling_reasons": [
+          "value_vs_market_cap"
+        ],
+        "rule_10b5_1": {
+          "shares_disposed_planned": 388534,
+          "shares_disposed_discretionary": 293054,
+          "shares_disposed_plan_unknown": 0,
+          "value_disposed_planned": 33435640.59,
+          "value_disposed_discretionary": 18601527.0968,
+          "value_disposed_plan_unknown": 0.0,
+          "n_disposals_planned": 49,
+          "n_disposals_discretionary": 45,
+          "n_disposals_plan_unknown": 0
+        },
+        "market_cap_usd": 7407770624.0,
+        "thresholds": {
+          "min_distinct_buyers": 2,
+          "abnormal_selling_bps": 10.0,
+          "abnormal_selling_min_sellers": 9
+        },
+        "window_start": "2026-06-09",
+        "window_end": "2026-11-05",
+        "window_truncated": false,
+        "window_days_requested": 180,
+        "window_days_effective": 180,
+        "filings_count": 38,
+        "filings_failed": 0
+      }
+    },
+    "symbol": "TTAN",
+    "family": "insiders"
+  },
+  "EOG": {
+    "source": "edgar",
+    "data": {
+      "transactions": [
+        {
+          "date": "2026-09-25",
+          "insider": "Jeffrey R. Leitzell",
+          "type": "sale",
+          "shares": 9039,
+          "price": 140.61,
+          "value": 1270973.79,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-09-11",
+          "insider": "Michael P Donaldson",
+          "type": "sale",
+          "shares": 7336,
+          "price": 148.0,
+          "value": 1085728.0,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-08-24",
+          "insider": "Ezra Y Yacob",
+          "type": "sale",
+          "shares": 35942,
+          "price": 152.097,
+          "value": 5466670.374000001,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false
+        }
+      ],
+      "signal": {
+        "verdict": "NEUTRE",
+        "verdict_reason": "routine_selling",
+        "net_shares": -52317,
+        "net_value": -7823372.164000001,
+        "shares_acquired": 0,
+        "shares_disposed": 52317,
+        "value_acquired": 0.0,
+        "value_disposed": 7823372.164000001,
+        "n_buyers": 0,
+        "n_sellers": 3,
+        "distinct_insiders": 3,
+        "zero_sells_flag": false,
+        "n_zero_share_excluded": 0,
+        "selling_intensity_bps": 1.0173912752530039,
+        "abnormal_selling_reasons": [],
+        "rule_10b5_1": {
+          "shares_disposed_planned": 9039,
+          "shares_disposed_discretionary": 43278,
+          "shares_disposed_plan_unknown": 0,
+          "value_disposed_planned": 1270973.79,
+          "value_disposed_discretionary": 6552398.374000001,
+          "value_disposed_plan_unknown": 0.0,
+          "n_disposals_planned": 1,
+          "n_disposals_discretionary": 2,
+          "n_disposals_plan_unknown": 0
+        },
+        "market_cap_usd": 76896395264.0,
+        "thresholds": {
+          "min_distinct_buyers": 2,
+          "abnormal_selling_bps": 10.0,
+          "abnormal_selling_min_sellers": 9
+        },
+        "window_start": "2026-08-24",
+        "window_end": "2026-09-25",
+        "window_truncated": false,
+        "window_days_requested": 180,
+        "window_days_effective": 180,
+        "filings_count": 34,
+        "filings_failed": 0
+      }
+    },
+    "symbol": "EOG",
+    "family": "insiders"
+  }
+}
