@@ -31,6 +31,7 @@ import {
   ACCOUNTS_NOTE,
   BETA_NOTE,
   CONCEPT_LABELS,
+  CONCEPT_REASONS,
   INSTITUTIONS_ABOVE_100_NOTE,
   MARKET_STATE_PREFIX,
   MISSING_INPUTS_PREFIX,
@@ -71,9 +72,14 @@ export function isoTimeText(iso) {
 }
 
 /** La phrase d'une raison servie, ou `null` : le composant montre alors le code. */
-export function reasonText(code) {
+export function reasonText(code, concept) {
   if (!code) return null;
-  return TEAR_SHEET_REASONS[code] ?? qualityReasonLabel(code) ?? capitalize(statusLabel(code));
+  return (
+    CONCEPT_REASONS[concept]?.[code] ??
+    TEAR_SHEET_REASONS[code] ??
+    qualityReasonLabel(code) ??
+    capitalize(statusLabel(code))
+  );
 }
 
 function capitalize(s) {
@@ -134,16 +140,18 @@ function notesFor(concept, e) {
 function rowFor(concept, e, quoteCurrency, tools) {
   const served = !isMissing(e.value);
   const code = served ? null : e.unavailable_reason ?? null;
-  // Un outil muet : sa phrase servie (`detail`) dit pourquoi, telle quelle.
+  // Outil muet OU refus étiqueté relayé comme raison : la phrase servie
+  // (`detail`) dit pourquoi, telle quelle.
+  const tool = tools?.[e.tool];
   const toolDetail =
-    code === 'tool_unavailable' ? tools?.[e.tool]?.detail ?? null : null;
+    code && (code === 'tool_unavailable' || code === tool?.error) ? tool?.detail ?? null : null;
   return {
     key: concept,
     label: CONCEPT_LABELS[concept],
     served,
     text: valueText(concept, e, quoteCurrency),
     reasonCode: code,
-    reasonText: served ? null : reasonText(code),
+    reasonText: served ? null : reasonText(code, concept),
     toolDetail,
     notes: notesFor(concept, e),
     provenance: [e.tool, e.source, e.path].filter(Boolean).join(' · ') || null,

@@ -1,0 +1,602 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/tear-sheet du back (main apres #593), application montee dans le processus, vrai YFinanceService ; poste sans FMP ; lu le 2026-11-27",
+  "TTAN": {
+    "http_status": 200,
+    "body": {
+      "source": "composition",
+      "data": {
+        "shape_version": 2,
+        "symbol": "TTAN",
+        "notice": "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : chaque valeur porte l'outil, la source et le chemin qui la servent. Aucune note globale, aucun jugement, aucun avis d'achat.",
+        "rules": {
+          "price_and_market_cap": "ticker_quote seul (le profil FMP peut servir une autre séance)",
+          "beta": "ticker_risk_metrics seul, avec son indice ; hebdomadaire quand titre et indice ne clôturent pas dans le même fuseau",
+          "volatility": "GARCH(1,1) à un jour, annualisé — pas une volatilité réalisée sur un an",
+          "measured_in": "docs/phase0/fiche-synthese.md"
+        },
+        "rubrics": {
+          "identity": {
+            "name": {
+              "value": "ServiceTitan, Inc.",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.longName",
+              "unavailable_reason": null
+            },
+            "sector": {
+              "value": "Technology",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.sector",
+              "unavailable_reason": null
+            },
+            "country": {
+              "value": "United States",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.country",
+              "unavailable_reason": null
+            },
+            "currency": {
+              "value": "USD",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.currency",
+              "unavailable_reason": null
+            },
+            "exchange": {
+              "value": "NasdaqGS",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.fullExchangeName",
+              "unavailable_reason": null
+            }
+          },
+          "price": {
+            "price": {
+              "value": 76.79,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].price",
+              "unavailable_reason": null,
+              "priced_at": "2026-11-25T21:00:01+00:00",
+              "market_state": "PREPRE"
+            },
+            "market_cap": {
+              "value": 7407770624,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].marketCap",
+              "unavailable_reason": null
+            },
+            "high_52w": {
+              "value": 111.36,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].yearHigh",
+              "unavailable_reason": null
+            },
+            "low_52w": {
+              "value": 53.0,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].yearLow",
+              "unavailable_reason": null
+            }
+          },
+          "valuation": {
+            "pe_trailing": {
+              "value": null,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.trailingPE",
+              "unavailable_reason": "not_served_by_source"
+            },
+            "pe_forward": {
+              "value": 46.234528,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.forwardPE",
+              "unavailable_reason": null
+            },
+            "pb": {
+              "value": 4.6131206,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.priceToBook",
+              "unavailable_reason": null
+            },
+            "ev_ebitda": {
+              "value": -94.162,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.enterpriseToEbitda",
+              "unavailable_reason": null
+            },
+            "dividend_yield": {
+              "value": 0.0,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.dividendYield",
+              "unavailable_reason": null,
+              "unit": "percent"
+            }
+          },
+          "quality": {
+            "roic": {
+              "value": null,
+              "tool": "ticker_quality",
+              "source": "edgar",
+              "path": "data.years[0].roic.value",
+              "unavailable_reason": "tax_rate_undefined_non_positive_pretax_income",
+              "fiscal_year": 2026,
+              "currency": "USD",
+              "missing_inputs": [],
+              "unit": "fraction"
+            },
+            "interest_coverage": {
+              "value": -23.41289608412896,
+              "tool": "ticker_quality",
+              "source": "edgar",
+              "path": "data.years[0].solvency.interest_coverage.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "USD",
+              "missing_inputs": []
+            },
+            "net_debt_to_ebitda": {
+              "value": null,
+              "tool": "ticker_quality",
+              "source": "edgar",
+              "path": "data.years[0].solvency.net_debt_to_ebitda.value",
+              "unavailable_reason": "non_positive_ebitda",
+              "fiscal_year": 2026,
+              "currency": "USD",
+              "missing_inputs": []
+            },
+            "piotroski": {
+              "value": 6,
+              "tool": "ticker_quality",
+              "source": "edgar",
+              "path": "data.years[0].piotroski.score",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "USD",
+              "missing_inputs": [
+                "shares_outstanding_end[2025]",
+                "shares_outstanding_end[2026]"
+              ],
+              "criteria_evaluated": 8,
+              "criteria_total": 9
+            },
+            "altman_z": {
+              "value": 5.853666296016792,
+              "tool": "ticker_quality",
+              "source": "edgar",
+              "path": "data.years[0].altman.z_double_prime.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "USD",
+              "missing_inputs": [],
+              "variant": "z_double_prime"
+            }
+          },
+          "risk": {
+            "volatility": {
+              "value": null,
+              "tool": "ticker_volatility",
+              "source": null,
+              "path": null,
+              "unavailable_reason": "out_of_coverage"
+            },
+            "beta": {
+              "value": 0.8048802779981006,
+              "tool": "ticker_risk_metrics",
+              "source": "yfinance",
+              "path": "data.regression.daily.beta.value",
+              "unavailable_reason": null,
+              "benchmark": "^GSPC",
+              "frequency": "daily"
+            },
+            "max_drawdown": {
+              "value": -58.06601063031764,
+              "tool": "ticker_risk_metrics",
+              "source": "yfinance",
+              "path": "data.drawdown.max_drawdown_pct",
+              "unavailable_reason": null,
+              "unit": "percent"
+            }
+          },
+          "consensus_ownership": {
+            "target_mean": {
+              "value": 96.8125,
+              "tool": "ticker_price_target",
+              "source": "yfinance",
+              "path": "data[0].targetConsensus",
+              "unavailable_reason": null
+            },
+            "analyst_count": {
+              "value": 16,
+              "tool": "ticker_price_target",
+              "source": "yfinance",
+              "path": "data[0].numberOfAnalystOpinions",
+              "unavailable_reason": null
+            },
+            "institutions_pct": {
+              "value": 105.16499999999999,
+              "tool": "ticker_holders",
+              "source": "yfinance",
+              "path": "data.aggregate.institutional_ownership_pct",
+              "unavailable_reason": null,
+              "unit": "percent"
+            },
+            "insiders_pct": {
+              "value": 0.07439,
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.heldPercentInsiders",
+              "unavailable_reason": null,
+              "unit": "fraction"
+            }
+          }
+        },
+        "coverage": {
+          "concepts": 26,
+          "served": 22,
+          "null": 4
+        },
+        "tools": {
+          "ticker_profile": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_quote": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_ratios": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_quality": {
+            "http_status": 200,
+            "source": "edgar",
+            "error": null,
+            "detail": null
+          },
+          "ticker_volatility": {
+            "http_status": 404,
+            "source": null,
+            "error": "out_of_coverage",
+            "detail": "489 séances exploitables, 1000 requises pour un GARCH(1,1) dont la persistance soit estimée et non bruitée"
+          },
+          "ticker_risk_metrics": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_price_target": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_holders": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          }
+        },
+        "tools_unavailable": []
+      },
+      "symbol": "TTAN",
+      "family": "tear_sheet"
+    }
+  },
+  "6525.T": {
+    "http_status": 200,
+    "body": {
+      "source": "composition",
+      "data": {
+        "shape_version": 2,
+        "symbol": "6525.T",
+        "notice": "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : chaque valeur porte l'outil, la source et le chemin qui la servent. Aucune note globale, aucun jugement, aucun avis d'achat.",
+        "rules": {
+          "price_and_market_cap": "ticker_quote seul (le profil FMP peut servir une autre séance)",
+          "beta": "ticker_risk_metrics seul, avec son indice ; hebdomadaire quand titre et indice ne clôturent pas dans le même fuseau",
+          "volatility": "GARCH(1,1) à un jour, annualisé — pas une volatilité réalisée sur un an",
+          "measured_in": "docs/phase0/fiche-synthese.md"
+        },
+        "rubrics": {
+          "identity": {
+            "name": {
+              "value": "Kokusai Electric Corporation",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.longName",
+              "unavailable_reason": null
+            },
+            "sector": {
+              "value": "Technology",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.sector",
+              "unavailable_reason": null
+            },
+            "country": {
+              "value": "Japan",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.country",
+              "unavailable_reason": null
+            },
+            "currency": {
+              "value": "JPY",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.currency",
+              "unavailable_reason": null
+            },
+            "exchange": {
+              "value": "Tokyo",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.fullExchangeName",
+              "unavailable_reason": null
+            }
+          },
+          "price": {
+            "price": {
+              "value": 5091.0,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].price",
+              "unavailable_reason": null,
+              "priced_at": "2026-11-27T05:59:49+00:00",
+              "market_state": "REGULAR"
+            },
+            "market_cap": {
+              "value": 1188157587456,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].marketCap",
+              "unavailable_reason": null
+            },
+            "high_52w": {
+              "value": 12220.0,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].yearHigh",
+              "unavailable_reason": null
+            },
+            "low_52w": {
+              "value": 4251.0,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].yearLow",
+              "unavailable_reason": null
+            }
+          },
+          "valuation": {
+            "pe_trailing": {
+              "value": 29.46692,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.trailingPE",
+              "unavailable_reason": null
+            },
+            "pe_forward": {
+              "value": 26.618217,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.forwardPE",
+              "unavailable_reason": null
+            },
+            "pb": {
+              "value": 5.010151,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.priceToBook",
+              "unavailable_reason": null
+            },
+            "ev_ebitda": {
+              "value": 15.321,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.enterpriseToEbitda",
+              "unavailable_reason": null
+            },
+            "dividend_yield": {
+              "value": 1.38,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.dividendYield",
+              "unavailable_reason": null,
+              "unit": "percent"
+            }
+          },
+          "quality": {
+            "roic": {
+              "value": 0.1475062456115886,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].roic.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "JPY",
+              "missing_inputs": [],
+              "unit": "fraction"
+            },
+            "interest_coverage": {
+              "value": 28.852413793103448,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].solvency.interest_coverage.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "JPY",
+              "missing_inputs": []
+            },
+            "net_debt_to_ebitda": {
+              "value": -0.17326917936380648,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].solvency.net_debt_to_ebitda.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "JPY",
+              "missing_inputs": []
+            },
+            "piotroski": {
+              "value": 5,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].piotroski.score",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "JPY",
+              "missing_inputs": [],
+              "criteria_evaluated": 9,
+              "criteria_total": 9
+            },
+            "altman_z": {
+              "value": 5.89180475752665,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].altman.z_double_prime.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2026,
+              "currency": "JPY",
+              "missing_inputs": [],
+              "variant": "z_double_prime"
+            }
+          },
+          "risk": {
+            "volatility": {
+              "value": null,
+              "tool": "ticker_volatility",
+              "source": null,
+              "path": null,
+              "unavailable_reason": "out_of_coverage"
+            },
+            "beta": {
+              "value": 1.8224166880927484,
+              "tool": "ticker_risk_metrics",
+              "source": "yfinance",
+              "path": "data.regression.daily.beta.value",
+              "unavailable_reason": null,
+              "benchmark": "^N225",
+              "frequency": "daily"
+            },
+            "max_drawdown": {
+              "value": -69.92979677945388,
+              "tool": "ticker_risk_metrics",
+              "source": "yfinance",
+              "path": "data.drawdown.max_drawdown_pct",
+              "unavailable_reason": null,
+              "unit": "percent"
+            }
+          },
+          "consensus_ownership": {
+            "target_mean": {
+              "value": 9546.154,
+              "tool": "ticker_price_target",
+              "source": "yfinance",
+              "path": "data[0].targetConsensus",
+              "unavailable_reason": null
+            },
+            "analyst_count": {
+              "value": 13,
+              "tool": "ticker_price_target",
+              "source": "yfinance",
+              "path": "data[0].numberOfAnalystOpinions",
+              "unavailable_reason": null
+            },
+            "institutions_pct": {
+              "value": 74.399,
+              "tool": "ticker_holders",
+              "source": "yfinance",
+              "path": "data.aggregate.institutional_ownership_pct",
+              "unavailable_reason": null,
+              "unit": "percent"
+            },
+            "insiders_pct": {
+              "value": 0.04993,
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.heldPercentInsiders",
+              "unavailable_reason": null,
+              "unit": "fraction"
+            }
+          }
+        },
+        "coverage": {
+          "concepts": 26,
+          "served": 25,
+          "null": 1
+        },
+        "tools": {
+          "ticker_profile": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_quote": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_ratios": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_quality": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_volatility": {
+            "http_status": 404,
+            "source": null,
+            "error": "out_of_coverage",
+            "detail": "751 séances exploitables, 1000 requises pour un GARCH(1,1) dont la persistance soit estimée et non bruitée"
+          },
+          "ticker_risk_metrics": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_price_target": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_holders": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          }
+        },
+        "tools_unavailable": []
+      },
+      "symbol": "6525.T",
+      "family": "tear_sheet"
+    }
+  }
+}
