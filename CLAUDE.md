@@ -1856,6 +1856,10 @@ Lot 3 du labo, vague 2, tâche 4. `src/components/virtual/VirtualList.jsx`, sur 
 
 Depuis le back `#598`, une ligne de Form 4 déclarée à 0 titre sort de `transactions` et des comptes ; `signal.n_zero_share_excluded` dit combien. `ZeroShareNote` (`SmartMoneyTab`) l'écrit sous le tableau quand le compte est > 0 ; à 0 ou absent, rien. La phrase ne dit pas que rien n'a été échangé (sur TTAN, le zéro est celui du déclarant, la vente celle d'un fonds). Fixture de la vraie route : `insiders_zero_titre_2026_11_27.json` (TTAN 16, EOG 0), `tests/initiesZeroTitre.test.jsx`.
 
+### Initiés — lignes en double écartées (Détention › Initiés, F26)
+
+Depuis le back `#601`, la transaction déclarée par deux dépôts Form 4 (un fonds et son administrateur) ne compte qu'une fois ; `signal.n_duplicate_excluded` dit combien de lignes sortent. `DuplicateNote` l'écrit sous celle des zéros quand le compte est > 0 ; à 0 ou absent, rien. Fixture de la vraie route : `insiders_doublons_2026_11_27.json` (TTAN 6, NAVN 18, EOG 0), `tests/initiesDoublons.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

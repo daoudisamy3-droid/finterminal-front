@@ -49,6 +49,7 @@ function InsidersPane({ result, currency }) {
       <InsiderStatsCard signal={signal} currency={currency} />
       <InsiderTransactionsTable transactions={transactions} currency={currency} />
       <ZeroShareNote count={signal.n_zero_share_excluded} />
+      <DuplicateNote count={signal.n_duplicate_excluded} />
     </>
   );
 }
@@ -62,6 +63,18 @@ function ZeroShareNote({ count }) {
   return (
     <p className="text-xs text-text-tertiary">
       {`${formatNumber(count, 0)} ligne${plural ? 's' : ''} déclarée${plural ? 's' : ''} à 0 action au Form 4 sur la fenêtre : écartée${plural ? 's' : ''} du tableau et des comptes.`}
+    </p>
+  );
+}
+
+// F26 : la même transaction déclarée par deux dépôts (un fonds et son
+// administrateur) ne compte qu'une fois ; le back dit combien de lignes sortent.
+function DuplicateNote({ count }) {
+  if (!(count > 0)) return null;
+  const plural = count > 1;
+  return (
+    <p className="text-xs text-text-tertiary">
+      {`${formatNumber(count, 0)} ligne${plural ? 's' : ''} qui répétai${plural ? 'ent' : 't'} une transaction déjà déclarée par un autre dépôt Form 4 sur la fenêtre : écartée${plural ? 's' : ''} du tableau et des comptes.`}
     </p>
   );
 }
