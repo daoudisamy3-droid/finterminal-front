@@ -1,7 +1,7 @@
 /**
  * Futures VIX, indices de volatilité Cboe et SKEW (R23-2).
  *
- * Entrée : `GET /api/v1/markets/volatility` (back `#307`, forme `v1`), enveloppe
+ * Entrée : `GET /api/v1/markets/volatility` (back `#624`, forme `v2`), enveloppe
  * `{source, data}`, toujours 200. Trois blocs — `curve`, `indices`,
  * `skew_history` — chacun avec son `status` : on lit le `status` AVANT les
  * valeurs, et une panne d'un bloc ne retire jamais les deux autres.
@@ -13,11 +13,11 @@
  *    du jour n'est pas encore publié (`settlement_pending: true`), c'est la
  *    séance précédente qui est servie et l'écran le dit. `settlement_pending:
  *    null` est un TROISIÈME état — le délai est inconnu —, jamais « non » ;
- *  - l'heure d'une cotation s'affiche telle que Cboe l'écrit (New York, sans
- *    fuseau dans la source) ET en UTC converti par le back ; l'heure de la
- *    réponse (`as_of`) n'est jamais celle de la donnée ;
- *  - le SKEW annuel finit à `history_last_date`, qui peut précéder la cotation
- *    du jour : les deux dates sont montrées, jamais confondues ;
+ *  - un indice est une CLÔTURE quotidienne datée (`value_kind: daily_close`),
+ *    sans heure : sa séance et la précédente sont montrées ; l'heure de la
+ *    réponse (`as_of`) n'est jamais la date de la donnée ;
+ *  - la séance des indices et du SKEW peut précéder celle de la courbe : les
+ *    dates sont montrées, jamais confondues ;
  *  - `0` est une mesure, `null` une absence : `??` partout, jamais `||` sur une
  *    valeur numérique.
  */
@@ -37,14 +37,8 @@ const INDEX_LABELS = {
 
 const BLOCK_REASONS = {
   source_unavailable: 'la source Cboe n’a pas répondu',
+  no_rows: 'aucune clôture de séance dans le fichier',
 };
-
-/** `2026-11-16T16:15:01` → `16/11 à 16:15` ; sinon `null`. Tel qu'écrit, sans fuseau. */
-export function newYorkTimeDisplay(iso) {
-  if (typeof iso !== 'string') return null;
-  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::\d{2})?$/.exec(iso);
-  return m ? `${m[3]}/${m[2]} à ${m[4]}:${m[5]}` : null;
-}
 
 function reasonLabel(reason) {
   if (typeof reason !== 'string' || reason === '') return null;
@@ -96,8 +90,8 @@ function indexRow(item) {
     change: isNumber(item.change) ? item.change : null,
     changePct: isNumber(item.change_pct) ? item.change_pct : null,
     prevClose: isNumber(item.prev_close) ? item.prev_close : null,
-    newYorkTime: newYorkTimeDisplay(item.last_trade_time_new_york),
-    utcTime: sessionInstantDisplay(item.last_trade_time_utc),
+    sessionDay: isoDayDisplay(item.session_date),
+    prevSessionDay: isoDayDisplay(item.prev_session_date),
   };
 }
 

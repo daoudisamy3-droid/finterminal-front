@@ -166,12 +166,12 @@ function CurveBlock({ curve }) {
 
 function IndicesBlock({ indices }) {
   return (
-    <Block title="Indices de volatilité Cboe" subtitle="cotation différée, sept indices">
+    <Block title="Indices de volatilité Cboe" subtitle="clôtures quotidiennes, sept indices">
       <div className="w-full overflow-x-auto border border-border rounded-card">
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-border">
-              {['Indice', 'Valeur', 'Variation', 'Variation %', 'Clôture précédente', 'Dernière cotation'].map(
+              {['Indice', 'Clôture', 'Séance', 'Variation', 'Variation %', 'Clôture précédente'].map(
                 (head) => (
                   <th
                     key={head}
@@ -196,6 +196,9 @@ function IndicesBlock({ indices }) {
                       {formatNumber(i.value, 2)}
                     </td>
                     <td className="py-2 px-3 font-mono font-tabular text-[13px] text-text-secondary">
+                      {i.sessionDay ?? '—'}
+                    </td>
+                    <td className="py-2 px-3 font-mono font-tabular text-[13px] text-text-secondary">
                       {signedNumber(i.change, 2, formatNumber)}
                     </td>
                     <td className="py-2 px-3 font-mono font-tabular text-[13px] text-text-secondary">
@@ -203,14 +206,9 @@ function IndicesBlock({ indices }) {
                     </td>
                     <td className="py-2 px-3 font-mono font-tabular text-[13px] text-text-secondary">
                       {formatNumber(i.prevClose, 2)}
-                    </td>
-                    <td className="py-2 px-3 text-xxs text-text-secondary">
-                      <span className="font-mono font-tabular">
-                        {i.newYorkTime ? `${i.newYorkTime} New York` : '—'}
-                      </span>
-                      {i.utcTime && (
-                        <span className="block font-mono font-tabular text-text-tertiary">
-                          {i.utcTime}
+                      {i.prevSessionDay && (
+                        <span className="block text-xxs text-text-tertiary">
+                          le {i.prevSessionDay}
                         </span>
                       )}
                     </td>
@@ -240,7 +238,7 @@ function SkewTooltip({ active, payload }) {
   );
 }
 
-function SkewBlock({ skew, quoteDay }) {
+function SkewBlock({ skew, curveDay }) {
   const COLORS = usePalette();
   if (skew.status !== 'ok') {
     return (
@@ -254,11 +252,12 @@ function SkewBlock({ skew, quoteDay }) {
       title="SKEW sur un an"
       subtitle={`${skew.points.length} points · jusqu’au ${skew.lastDay ?? '—'}`}
     >
-      <p className="text-xxs text-text-tertiary">
-        Le fichier d’historique n’a pas la séance du jour avant la nuit : sa dernière date
-        ({skew.lastDay ?? '—'}) peut précéder la cotation affichée plus haut
-        {quoteDay ? ` (${quoteDay})` : ''}.
-      </p>
+      {curveDay && skew.lastDay && curveDay !== skew.lastDay && (
+        <p className="text-xxs text-text-tertiary">
+          Dernière clôture du SKEW dans le fichier de Cboe : {skew.lastDay}. La courbe des futures
+          est, elle, à la séance du {curveDay}.
+        </p>
+      )}
       <ResponsiveContainer width="100%" height={200}>
         <LineChart data={skew.points} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid stroke={COLORS.grid} vertical={false} />
@@ -317,22 +316,21 @@ export default function VolatilityTab() {
     );
   }
 
-  const vix = view.indices.find((i) => i.symbol === 'VIX');
   return (
     <div className="space-y-4">
       <p className="text-xxs text-text-tertiary">
-        Source Cboe, cotation différée
+        Source Cboe : règlement des futures et clôtures quotidiennes
         {view.asOf && ` · réponse lue le ${view.asOf}`}. Aucune lecture de la forme de la courbe
         n’est faite : les chiffres sont montrés, pas jugés.
       </p>
       <CurveBlock curve={view.curve} />
       <IndicesBlock indices={view.indices} />
-      <SkewBlock skew={view.skew} quoteDay={vix?.newYorkTime?.slice(0, 5) ?? null} />
+      <SkewBlock skew={view.skew} curveDay={view.curve.sessionDay ?? null} />
       <ExpandableNote
         label="Comment lire cette page"
         items={[
           'La courbe est le règlement des contrats mensuels à la dernière séance close du calendrier des futures Cboe, pas la date du jour.',
-          'L’heure de chaque cotation est donnée telle que Cboe l’écrit (heure de New York) puis en UTC.',
+          'Chaque indice est sa dernière clôture quotidienne publiée par Cboe, avec sa date : ce n’est pas un cours en séance.',
           'Un bloc indisponible est une panne de lecture, pas une valeur nulle.',
         ]}
         numbered={false}

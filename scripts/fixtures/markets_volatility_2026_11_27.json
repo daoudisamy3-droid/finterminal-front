@@ -1,71 +1,71 @@
 {
-  "_provenance": "fichiers Cboe rejoues depuis docs/phase0/vix-structure-brut.json du back (lecture du 2026-11-16 22:56 UTC), corps par la vraie route /api/v1/markets/volatility et le vrai CboeClient (main apres #307) ; EN_ATTENTE, COURBE_MUETTE, VVIX_MUET, SKEW_MUET, TOUT_MUET et SANS_CLIENT sont DERIVES (fichier recopie ou adresse muette)",
+  "_provenance": "fichiers Cboe lus en direct depuis le poste le 2026-11-27T18:52:33+00:00, corps par la vraie route /api/v1/markets/volatility et le vrai CboeClient (back main apres #624) ; EN_ATTENTE, COURBE_MUETTE, VVIX_MUET, SKEW_MUET, TOUT_MUET et SANS_CLIENT sont DERIVES (reglement recopie ou adresse muette)",
   "NOMINAL": {
     "source": "cboe",
     "data": {
-      "shape_version": "v1",
-      "as_of": "2026-11-16T22:56:47+00:00",
+      "shape_version": "v2",
+      "as_of": "2026-11-27T18:52:33+00:00",
       "curve": {
         "status": "ok",
         "unavailable_reason": null,
-        "session_date": "2026-11-16",
-        "requested_session_date": "2026-11-16",
+        "session_date": "2026-11-27",
+        "requested_session_date": "2026-11-27",
         "settlement_pending": false,
         "calendar": "XCBF",
         "contracts": [
           {
-            "symbol": "VX/X6",
-            "expiry": "2026-11-18",
-            "days_to_expiry": 2,
-            "settlement": 22.5309
-          },
-          {
             "symbol": "VX/Z6",
             "expiry": "2026-12-16",
-            "days_to_expiry": 30,
-            "settlement": 21.1059
+            "days_to_expiry": 19,
+            "settlement": 22.8402
           },
           {
             "symbol": "VX/F7",
             "expiry": "2027-01-20",
-            "days_to_expiry": 65,
-            "settlement": 21.2827
+            "days_to_expiry": 54,
+            "settlement": 22.7857
           },
           {
             "symbol": "VX/G7",
             "expiry": "2027-02-17",
-            "days_to_expiry": 93,
-            "settlement": 21.3889
+            "days_to_expiry": 82,
+            "settlement": 22.8146
           },
           {
             "symbol": "VX/H7",
             "expiry": "2027-03-17",
-            "days_to_expiry": 121,
-            "settlement": 21.3935
+            "days_to_expiry": 110,
+            "settlement": 22.6905
           },
           {
             "symbol": "VX/J7",
             "expiry": "2027-04-21",
-            "days_to_expiry": 156,
-            "settlement": 21.6179
+            "days_to_expiry": 145,
+            "settlement": 22.7374
           },
           {
             "symbol": "VX/K7",
             "expiry": "2027-05-18",
-            "days_to_expiry": 183,
-            "settlement": 21.688
+            "days_to_expiry": 172,
+            "settlement": 22.7
           },
           {
             "symbol": "VX/M7",
             "expiry": "2027-06-16",
-            "days_to_expiry": 212,
-            "settlement": 21.6978
+            "days_to_expiry": 201,
+            "settlement": 22.7022
           },
           {
             "symbol": "VX/N7",
             "expiry": "2027-07-21",
-            "days_to_expiry": 247,
-            "settlement": 21.875
+            "days_to_expiry": 236,
+            "settlement": 22.7919
+          },
+          {
+            "symbol": "VX/Q7",
+            "expiry": "2027-08-18",
+            "days_to_expiry": 264,
+            "settlement": 22.825
           }
         ],
         "weekly_excluded": 5,
@@ -77,124 +77,99 @@
           "label": "Cboe Volatility Index (30 jours)",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 22.91,
-          "change": 3.61,
-          "change_pct": 18.7047,
-          "prev_close": 19.3,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 28.29,
+          "session_date": "2026-11-25",
+          "change": 1.93,
+          "change_pct": 7.32,
+          "prev_close": 26.36,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX9D",
           "label": "Cboe S&P 500 9-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.15,
-          "change": 5.33,
-          "change_pct": 29.9102,
-          "prev_close": 17.82,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 29.61,
+          "session_date": "2026-11-25",
+          "change": 2.93,
+          "change_pct": 10.98,
+          "prev_close": 26.68,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX3M",
           "label": "Cboe S&P 500 3-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.02,
-          "change": 2.4,
-          "change_pct": 11.6392,
-          "prev_close": 20.62,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.29,
+          "session_date": "2026-11-25",
+          "change": 0.82,
+          "change_pct": 3.22,
+          "prev_close": 25.47,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX6M",
           "label": "Cboe S&P 500 6-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.79,
-          "change": 1.76,
-          "change_pct": 7.9891,
-          "prev_close": 22.03,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.89,
+          "session_date": "2026-11-25",
+          "change": 0.7,
+          "change_pct": 2.67,
+          "prev_close": 26.19,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VVIX",
           "label": "Cboe VIX of VIX Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 114.23,
-          "change": 12.7,
-          "change_pct": 12.5086,
-          "prev_close": 101.53,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 115.38,
+          "session_date": "2026-11-25",
+          "change": 1.31,
+          "change_pct": 1.15,
+          "prev_close": 114.07,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "SKEW",
           "label": "Cboe SKEW Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 146.33,
-          "change": -0.81,
-          "change_pct": -0.5505,
-          "prev_close": 147.14,
-          "last_trade_time_utc": "2026-11-16T22:00:21+00:00",
-          "last_trade_time_new_york": "2026-11-16T17:00:21"
+          "value_kind": "daily_close",
+          "value": 142.06,
+          "session_date": "2026-11-25",
+          "change": 2.9,
+          "change_pct": 2.08,
+          "prev_close": 139.16,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX1D",
           "label": "Cboe S&P 500 1-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 19.78,
-          "change": 1.15,
-          "change_pct": 6.1728,
-          "prev_close": 18.63,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 39.36,
+          "session_date": "2026-11-25",
+          "change": 15.6,
+          "change_pct": 65.66,
+          "prev_close": 23.76,
+          "prev_session_date": "2026-11-24"
         }
       ],
       "skew_history": {
         "status": "ok",
         "unavailable_reason": null,
-        "history_last_date": "2026-11-13",
+        "history_last_date": "2026-11-25",
         "window_days": 365,
         "points": [
-          {
-            "date": "2025-11-14",
-            "value": 137.93
-          },
-          {
-            "date": "2025-11-17",
-            "value": 140.9
-          },
-          {
-            "date": "2025-11-18",
-            "value": 142.98
-          },
-          {
-            "date": "2025-11-19",
-            "value": 143.05
-          },
-          {
-            "date": "2025-11-20",
-            "value": 144.96
-          },
-          {
-            "date": "2025-11-21",
-            "value": 148.34
-          },
-          {
-            "date": "2025-11-24",
-            "value": 148.6
-          },
-          {
-            "date": "2025-11-25",
-            "value": 151.68
-          },
           {
             "date": "2025-11-26",
             "value": 145.04
@@ -1166,6 +1141,38 @@
           {
             "date": "2026-11-13",
             "value": 147.14
+          },
+          {
+            "date": "2026-11-16",
+            "value": 146.33
+          },
+          {
+            "date": "2026-11-17",
+            "value": 145.11
+          },
+          {
+            "date": "2026-11-18",
+            "value": 142.84
+          },
+          {
+            "date": "2026-11-19",
+            "value": 140.86
+          },
+          {
+            "date": "2026-11-20",
+            "value": 138.84
+          },
+          {
+            "date": "2026-11-23",
+            "value": 140.37
+          },
+          {
+            "date": "2026-11-24",
+            "value": 139.16
+          },
+          {
+            "date": "2026-11-25",
+            "value": 142.06
           }
         ]
       }
@@ -1174,69 +1181,69 @@
   "EN_ATTENTE": {
     "source": "cboe",
     "data": {
-      "shape_version": "v1",
-      "as_of": "2026-11-16T22:56:47+00:00",
+      "shape_version": "v2",
+      "as_of": "2026-11-27T18:52:33+00:00",
       "curve": {
         "status": "ok",
         "unavailable_reason": null,
-        "session_date": "2026-11-13",
-        "requested_session_date": "2026-11-16",
+        "session_date": "2026-11-25",
+        "requested_session_date": "2026-11-27",
         "settlement_pending": true,
         "calendar": "XCBF",
         "contracts": [
           {
-            "symbol": "VX/X6",
-            "expiry": "2026-11-18",
-            "days_to_expiry": 5,
-            "settlement": 19.1079
-          },
-          {
             "symbol": "VX/Z6",
             "expiry": "2026-12-16",
-            "days_to_expiry": 33,
-            "settlement": 19.4379
+            "days_to_expiry": 21,
+            "settlement": 25.0258
           },
           {
             "symbol": "VX/F7",
             "expiry": "2027-01-20",
-            "days_to_expiry": 68,
-            "settlement": 20.1892
+            "days_to_expiry": 56,
+            "settlement": 24.2921
           },
           {
             "symbol": "VX/G7",
             "expiry": "2027-02-17",
-            "days_to_expiry": 96,
-            "settlement": 20.5558
+            "days_to_expiry": 84,
+            "settlement": 23.9679
           },
           {
             "symbol": "VX/H7",
             "expiry": "2027-03-17",
-            "days_to_expiry": 124,
-            "settlement": 20.7984
+            "days_to_expiry": 112,
+            "settlement": 23.5523
           },
           {
             "symbol": "VX/J7",
             "expiry": "2027-04-21",
-            "days_to_expiry": 159,
-            "settlement": 21.1861
+            "days_to_expiry": 147,
+            "settlement": 23.4018
           },
           {
             "symbol": "VX/K7",
             "expiry": "2027-05-18",
-            "days_to_expiry": 186,
-            "settlement": 21.3
+            "days_to_expiry": 174,
+            "settlement": 23.225
           },
           {
             "symbol": "VX/M7",
             "expiry": "2027-06-16",
-            "days_to_expiry": 215,
-            "settlement": 21.2753
+            "days_to_expiry": 203,
+            "settlement": 23.125
           },
           {
             "symbol": "VX/N7",
             "expiry": "2027-07-21",
-            "days_to_expiry": 250,
-            "settlement": 21.4999
+            "days_to_expiry": 238,
+            "settlement": 23.15
+          },
+          {
+            "symbol": "VX/Q7",
+            "expiry": "2027-08-18",
+            "days_to_expiry": 266,
+            "settlement": 22.425
           }
         ],
         "weekly_excluded": 5,
@@ -1248,124 +1255,99 @@
           "label": "Cboe Volatility Index (30 jours)",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 22.91,
-          "change": 3.61,
-          "change_pct": 18.7047,
-          "prev_close": 19.3,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 28.29,
+          "session_date": "2026-11-25",
+          "change": 1.93,
+          "change_pct": 7.32,
+          "prev_close": 26.36,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX9D",
           "label": "Cboe S&P 500 9-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.15,
-          "change": 5.33,
-          "change_pct": 29.9102,
-          "prev_close": 17.82,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 29.61,
+          "session_date": "2026-11-25",
+          "change": 2.93,
+          "change_pct": 10.98,
+          "prev_close": 26.68,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX3M",
           "label": "Cboe S&P 500 3-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.02,
-          "change": 2.4,
-          "change_pct": 11.6392,
-          "prev_close": 20.62,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.29,
+          "session_date": "2026-11-25",
+          "change": 0.82,
+          "change_pct": 3.22,
+          "prev_close": 25.47,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX6M",
           "label": "Cboe S&P 500 6-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.79,
-          "change": 1.76,
-          "change_pct": 7.9891,
-          "prev_close": 22.03,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.89,
+          "session_date": "2026-11-25",
+          "change": 0.7,
+          "change_pct": 2.67,
+          "prev_close": 26.19,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VVIX",
           "label": "Cboe VIX of VIX Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 114.23,
-          "change": 12.7,
-          "change_pct": 12.5086,
-          "prev_close": 101.53,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 115.38,
+          "session_date": "2026-11-25",
+          "change": 1.31,
+          "change_pct": 1.15,
+          "prev_close": 114.07,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "SKEW",
           "label": "Cboe SKEW Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 146.33,
-          "change": -0.81,
-          "change_pct": -0.5505,
-          "prev_close": 147.14,
-          "last_trade_time_utc": "2026-11-16T22:00:21+00:00",
-          "last_trade_time_new_york": "2026-11-16T17:00:21"
+          "value_kind": "daily_close",
+          "value": 142.06,
+          "session_date": "2026-11-25",
+          "change": 2.9,
+          "change_pct": 2.08,
+          "prev_close": 139.16,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX1D",
           "label": "Cboe S&P 500 1-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 19.78,
-          "change": 1.15,
-          "change_pct": 6.1728,
-          "prev_close": 18.63,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 39.36,
+          "session_date": "2026-11-25",
+          "change": 15.6,
+          "change_pct": 65.66,
+          "prev_close": 23.76,
+          "prev_session_date": "2026-11-24"
         }
       ],
       "skew_history": {
         "status": "ok",
         "unavailable_reason": null,
-        "history_last_date": "2026-11-13",
+        "history_last_date": "2026-11-25",
         "window_days": 365,
         "points": [
-          {
-            "date": "2025-11-14",
-            "value": 137.93
-          },
-          {
-            "date": "2025-11-17",
-            "value": 140.9
-          },
-          {
-            "date": "2025-11-18",
-            "value": 142.98
-          },
-          {
-            "date": "2025-11-19",
-            "value": 143.05
-          },
-          {
-            "date": "2025-11-20",
-            "value": 144.96
-          },
-          {
-            "date": "2025-11-21",
-            "value": 148.34
-          },
-          {
-            "date": "2025-11-24",
-            "value": 148.6
-          },
-          {
-            "date": "2025-11-25",
-            "value": 151.68
-          },
           {
             "date": "2025-11-26",
             "value": 145.04
@@ -2337,6 +2319,38 @@
           {
             "date": "2026-11-13",
             "value": 147.14
+          },
+          {
+            "date": "2026-11-16",
+            "value": 146.33
+          },
+          {
+            "date": "2026-11-17",
+            "value": 145.11
+          },
+          {
+            "date": "2026-11-18",
+            "value": 142.84
+          },
+          {
+            "date": "2026-11-19",
+            "value": 140.86
+          },
+          {
+            "date": "2026-11-20",
+            "value": 138.84
+          },
+          {
+            "date": "2026-11-23",
+            "value": 140.37
+          },
+          {
+            "date": "2026-11-24",
+            "value": 139.16
+          },
+          {
+            "date": "2026-11-25",
+            "value": 142.06
           }
         ]
       }
@@ -2345,13 +2359,13 @@
   "COURBE_MUETTE": {
     "source": "cboe",
     "data": {
-      "shape_version": "v1",
-      "as_of": "2026-11-16T22:56:47+00:00",
+      "shape_version": "v2",
+      "as_of": "2026-11-27T18:52:33+00:00",
       "curve": {
         "status": "unavailable",
         "unavailable_reason": "source_unavailable",
         "session_date": null,
-        "requested_session_date": "2026-11-16",
+        "requested_session_date": "2026-11-27",
         "settlement_pending": null,
         "calendar": "XCBF",
         "contracts": [],
@@ -2364,124 +2378,99 @@
           "label": "Cboe Volatility Index (30 jours)",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 22.91,
-          "change": 3.61,
-          "change_pct": 18.7047,
-          "prev_close": 19.3,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 28.29,
+          "session_date": "2026-11-25",
+          "change": 1.93,
+          "change_pct": 7.32,
+          "prev_close": 26.36,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX9D",
           "label": "Cboe S&P 500 9-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.15,
-          "change": 5.33,
-          "change_pct": 29.9102,
-          "prev_close": 17.82,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 29.61,
+          "session_date": "2026-11-25",
+          "change": 2.93,
+          "change_pct": 10.98,
+          "prev_close": 26.68,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX3M",
           "label": "Cboe S&P 500 3-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.02,
-          "change": 2.4,
-          "change_pct": 11.6392,
-          "prev_close": 20.62,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.29,
+          "session_date": "2026-11-25",
+          "change": 0.82,
+          "change_pct": 3.22,
+          "prev_close": 25.47,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX6M",
           "label": "Cboe S&P 500 6-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.79,
-          "change": 1.76,
-          "change_pct": 7.9891,
-          "prev_close": 22.03,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.89,
+          "session_date": "2026-11-25",
+          "change": 0.7,
+          "change_pct": 2.67,
+          "prev_close": 26.19,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VVIX",
           "label": "Cboe VIX of VIX Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 114.23,
-          "change": 12.7,
-          "change_pct": 12.5086,
-          "prev_close": 101.53,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 115.38,
+          "session_date": "2026-11-25",
+          "change": 1.31,
+          "change_pct": 1.15,
+          "prev_close": 114.07,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "SKEW",
           "label": "Cboe SKEW Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 146.33,
-          "change": -0.81,
-          "change_pct": -0.5505,
-          "prev_close": 147.14,
-          "last_trade_time_utc": "2026-11-16T22:00:21+00:00",
-          "last_trade_time_new_york": "2026-11-16T17:00:21"
+          "value_kind": "daily_close",
+          "value": 142.06,
+          "session_date": "2026-11-25",
+          "change": 2.9,
+          "change_pct": 2.08,
+          "prev_close": 139.16,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX1D",
           "label": "Cboe S&P 500 1-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 19.78,
-          "change": 1.15,
-          "change_pct": 6.1728,
-          "prev_close": 18.63,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 39.36,
+          "session_date": "2026-11-25",
+          "change": 15.6,
+          "change_pct": 65.66,
+          "prev_close": 23.76,
+          "prev_session_date": "2026-11-24"
         }
       ],
       "skew_history": {
         "status": "ok",
         "unavailable_reason": null,
-        "history_last_date": "2026-11-13",
+        "history_last_date": "2026-11-25",
         "window_days": 365,
         "points": [
-          {
-            "date": "2025-11-14",
-            "value": 137.93
-          },
-          {
-            "date": "2025-11-17",
-            "value": 140.9
-          },
-          {
-            "date": "2025-11-18",
-            "value": 142.98
-          },
-          {
-            "date": "2025-11-19",
-            "value": 143.05
-          },
-          {
-            "date": "2025-11-20",
-            "value": 144.96
-          },
-          {
-            "date": "2025-11-21",
-            "value": 148.34
-          },
-          {
-            "date": "2025-11-24",
-            "value": 148.6
-          },
-          {
-            "date": "2025-11-25",
-            "value": 151.68
-          },
           {
             "date": "2025-11-26",
             "value": 145.04
@@ -3453,6 +3442,38 @@
           {
             "date": "2026-11-13",
             "value": 147.14
+          },
+          {
+            "date": "2026-11-16",
+            "value": 146.33
+          },
+          {
+            "date": "2026-11-17",
+            "value": 145.11
+          },
+          {
+            "date": "2026-11-18",
+            "value": 142.84
+          },
+          {
+            "date": "2026-11-19",
+            "value": 140.86
+          },
+          {
+            "date": "2026-11-20",
+            "value": 138.84
+          },
+          {
+            "date": "2026-11-23",
+            "value": 140.37
+          },
+          {
+            "date": "2026-11-24",
+            "value": 139.16
+          },
+          {
+            "date": "2026-11-25",
+            "value": 142.06
           }
         ]
       }
@@ -3461,69 +3482,69 @@
   "VVIX_MUET": {
     "source": "cboe",
     "data": {
-      "shape_version": "v1",
-      "as_of": "2026-11-16T22:56:47+00:00",
+      "shape_version": "v2",
+      "as_of": "2026-11-27T18:52:33+00:00",
       "curve": {
         "status": "ok",
         "unavailable_reason": null,
-        "session_date": "2026-11-16",
-        "requested_session_date": "2026-11-16",
+        "session_date": "2026-11-27",
+        "requested_session_date": "2026-11-27",
         "settlement_pending": false,
         "calendar": "XCBF",
         "contracts": [
           {
-            "symbol": "VX/X6",
-            "expiry": "2026-11-18",
-            "days_to_expiry": 2,
-            "settlement": 22.5309
-          },
-          {
             "symbol": "VX/Z6",
             "expiry": "2026-12-16",
-            "days_to_expiry": 30,
-            "settlement": 21.1059
+            "days_to_expiry": 19,
+            "settlement": 22.8402
           },
           {
             "symbol": "VX/F7",
             "expiry": "2027-01-20",
-            "days_to_expiry": 65,
-            "settlement": 21.2827
+            "days_to_expiry": 54,
+            "settlement": 22.7857
           },
           {
             "symbol": "VX/G7",
             "expiry": "2027-02-17",
-            "days_to_expiry": 93,
-            "settlement": 21.3889
+            "days_to_expiry": 82,
+            "settlement": 22.8146
           },
           {
             "symbol": "VX/H7",
             "expiry": "2027-03-17",
-            "days_to_expiry": 121,
-            "settlement": 21.3935
+            "days_to_expiry": 110,
+            "settlement": 22.6905
           },
           {
             "symbol": "VX/J7",
             "expiry": "2027-04-21",
-            "days_to_expiry": 156,
-            "settlement": 21.6179
+            "days_to_expiry": 145,
+            "settlement": 22.7374
           },
           {
             "symbol": "VX/K7",
             "expiry": "2027-05-18",
-            "days_to_expiry": 183,
-            "settlement": 21.688
+            "days_to_expiry": 172,
+            "settlement": 22.7
           },
           {
             "symbol": "VX/M7",
             "expiry": "2027-06-16",
-            "days_to_expiry": 212,
-            "settlement": 21.6978
+            "days_to_expiry": 201,
+            "settlement": 22.7022
           },
           {
             "symbol": "VX/N7",
             "expiry": "2027-07-21",
-            "days_to_expiry": 247,
-            "settlement": 21.875
+            "days_to_expiry": 236,
+            "settlement": 22.7919
+          },
+          {
+            "symbol": "VX/Q7",
+            "expiry": "2027-08-18",
+            "days_to_expiry": 264,
+            "settlement": 22.825
           }
         ],
         "weekly_excluded": 5,
@@ -3535,124 +3556,99 @@
           "label": "Cboe Volatility Index (30 jours)",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 22.91,
-          "change": 3.61,
-          "change_pct": 18.7047,
-          "prev_close": 19.3,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 28.29,
+          "session_date": "2026-11-25",
+          "change": 1.93,
+          "change_pct": 7.32,
+          "prev_close": 26.36,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX9D",
           "label": "Cboe S&P 500 9-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.15,
-          "change": 5.33,
-          "change_pct": 29.9102,
-          "prev_close": 17.82,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 29.61,
+          "session_date": "2026-11-25",
+          "change": 2.93,
+          "change_pct": 10.98,
+          "prev_close": 26.68,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX3M",
           "label": "Cboe S&P 500 3-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.02,
-          "change": 2.4,
-          "change_pct": 11.6392,
-          "prev_close": 20.62,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.29,
+          "session_date": "2026-11-25",
+          "change": 0.82,
+          "change_pct": 3.22,
+          "prev_close": 25.47,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX6M",
           "label": "Cboe S&P 500 6-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.79,
-          "change": 1.76,
-          "change_pct": 7.9891,
-          "prev_close": 22.03,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.89,
+          "session_date": "2026-11-25",
+          "change": 0.7,
+          "change_pct": 2.67,
+          "prev_close": 26.19,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VVIX",
           "label": "Cboe VIX of VIX Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "SKEW",
           "label": "Cboe SKEW Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 146.33,
-          "change": -0.81,
-          "change_pct": -0.5505,
-          "prev_close": 147.14,
-          "last_trade_time_utc": "2026-11-16T22:00:21+00:00",
-          "last_trade_time_new_york": "2026-11-16T17:00:21"
+          "value_kind": "daily_close",
+          "value": 142.06,
+          "session_date": "2026-11-25",
+          "change": 2.9,
+          "change_pct": 2.08,
+          "prev_close": 139.16,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX1D",
           "label": "Cboe S&P 500 1-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 19.78,
-          "change": 1.15,
-          "change_pct": 6.1728,
-          "prev_close": 18.63,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 39.36,
+          "session_date": "2026-11-25",
+          "change": 15.6,
+          "change_pct": 65.66,
+          "prev_close": 23.76,
+          "prev_session_date": "2026-11-24"
         }
       ],
       "skew_history": {
         "status": "ok",
         "unavailable_reason": null,
-        "history_last_date": "2026-11-13",
+        "history_last_date": "2026-11-25",
         "window_days": 365,
         "points": [
-          {
-            "date": "2025-11-14",
-            "value": 137.93
-          },
-          {
-            "date": "2025-11-17",
-            "value": 140.9
-          },
-          {
-            "date": "2025-11-18",
-            "value": 142.98
-          },
-          {
-            "date": "2025-11-19",
-            "value": 143.05
-          },
-          {
-            "date": "2025-11-20",
-            "value": 144.96
-          },
-          {
-            "date": "2025-11-21",
-            "value": 148.34
-          },
-          {
-            "date": "2025-11-24",
-            "value": 148.6
-          },
-          {
-            "date": "2025-11-25",
-            "value": 151.68
-          },
           {
             "date": "2025-11-26",
             "value": 145.04
@@ -4624,6 +4620,38 @@
           {
             "date": "2026-11-13",
             "value": 147.14
+          },
+          {
+            "date": "2026-11-16",
+            "value": 146.33
+          },
+          {
+            "date": "2026-11-17",
+            "value": 145.11
+          },
+          {
+            "date": "2026-11-18",
+            "value": 142.84
+          },
+          {
+            "date": "2026-11-19",
+            "value": 140.86
+          },
+          {
+            "date": "2026-11-20",
+            "value": 138.84
+          },
+          {
+            "date": "2026-11-23",
+            "value": 140.37
+          },
+          {
+            "date": "2026-11-24",
+            "value": 139.16
+          },
+          {
+            "date": "2026-11-25",
+            "value": 142.06
           }
         ]
       }
@@ -4632,69 +4660,69 @@
   "SKEW_MUET": {
     "source": "cboe",
     "data": {
-      "shape_version": "v1",
-      "as_of": "2026-11-16T22:56:47+00:00",
+      "shape_version": "v2",
+      "as_of": "2026-11-27T18:52:33+00:00",
       "curve": {
         "status": "ok",
         "unavailable_reason": null,
-        "session_date": "2026-11-16",
-        "requested_session_date": "2026-11-16",
+        "session_date": "2026-11-27",
+        "requested_session_date": "2026-11-27",
         "settlement_pending": false,
         "calendar": "XCBF",
         "contracts": [
           {
-            "symbol": "VX/X6",
-            "expiry": "2026-11-18",
-            "days_to_expiry": 2,
-            "settlement": 22.5309
-          },
-          {
             "symbol": "VX/Z6",
             "expiry": "2026-12-16",
-            "days_to_expiry": 30,
-            "settlement": 21.1059
+            "days_to_expiry": 19,
+            "settlement": 22.8402
           },
           {
             "symbol": "VX/F7",
             "expiry": "2027-01-20",
-            "days_to_expiry": 65,
-            "settlement": 21.2827
+            "days_to_expiry": 54,
+            "settlement": 22.7857
           },
           {
             "symbol": "VX/G7",
             "expiry": "2027-02-17",
-            "days_to_expiry": 93,
-            "settlement": 21.3889
+            "days_to_expiry": 82,
+            "settlement": 22.8146
           },
           {
             "symbol": "VX/H7",
             "expiry": "2027-03-17",
-            "days_to_expiry": 121,
-            "settlement": 21.3935
+            "days_to_expiry": 110,
+            "settlement": 22.6905
           },
           {
             "symbol": "VX/J7",
             "expiry": "2027-04-21",
-            "days_to_expiry": 156,
-            "settlement": 21.6179
+            "days_to_expiry": 145,
+            "settlement": 22.7374
           },
           {
             "symbol": "VX/K7",
             "expiry": "2027-05-18",
-            "days_to_expiry": 183,
-            "settlement": 21.688
+            "days_to_expiry": 172,
+            "settlement": 22.7
           },
           {
             "symbol": "VX/M7",
             "expiry": "2027-06-16",
-            "days_to_expiry": 212,
-            "settlement": 21.6978
+            "days_to_expiry": 201,
+            "settlement": 22.7022
           },
           {
             "symbol": "VX/N7",
             "expiry": "2027-07-21",
-            "days_to_expiry": 247,
-            "settlement": 21.875
+            "days_to_expiry": 236,
+            "settlement": 22.7919
+          },
+          {
+            "symbol": "VX/Q7",
+            "expiry": "2027-08-18",
+            "days_to_expiry": 264,
+            "settlement": 22.825
           }
         ],
         "weekly_excluded": 5,
@@ -4706,84 +4734,91 @@
           "label": "Cboe Volatility Index (30 jours)",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 22.91,
-          "change": 3.61,
-          "change_pct": 18.7047,
-          "prev_close": 19.3,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 28.29,
+          "session_date": "2026-11-25",
+          "change": 1.93,
+          "change_pct": 7.32,
+          "prev_close": 26.36,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX9D",
           "label": "Cboe S&P 500 9-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.15,
-          "change": 5.33,
-          "change_pct": 29.9102,
-          "prev_close": 17.82,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 29.61,
+          "session_date": "2026-11-25",
+          "change": 2.93,
+          "change_pct": 10.98,
+          "prev_close": 26.68,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX3M",
           "label": "Cboe S&P 500 3-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.02,
-          "change": 2.4,
-          "change_pct": 11.6392,
-          "prev_close": 20.62,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.29,
+          "session_date": "2026-11-25",
+          "change": 0.82,
+          "change_pct": 3.22,
+          "prev_close": 25.47,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VIX6M",
           "label": "Cboe S&P 500 6-Month Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 23.79,
-          "change": 1.76,
-          "change_pct": 7.9891,
-          "prev_close": 22.03,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 26.89,
+          "session_date": "2026-11-25",
+          "change": 0.7,
+          "change_pct": 2.67,
+          "prev_close": 26.19,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "VVIX",
           "label": "Cboe VIX of VIX Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 114.23,
-          "change": 12.7,
-          "change_pct": 12.5086,
-          "prev_close": 101.53,
-          "last_trade_time_utc": "2026-11-16T21:15:01+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:01"
+          "value_kind": "daily_close",
+          "value": 115.38,
+          "session_date": "2026-11-25",
+          "change": 1.31,
+          "change_pct": 1.15,
+          "prev_close": 114.07,
+          "prev_session_date": "2026-11-24"
         },
         {
           "symbol": "SKEW",
           "label": "Cboe SKEW Index",
-          "status": "ok",
-          "unavailable_reason": null,
-          "value": 146.33,
-          "change": -0.81,
-          "change_pct": -0.5505,
-          "prev_close": 147.14,
-          "last_trade_time_utc": "2026-11-16T22:00:21+00:00",
-          "last_trade_time_new_york": "2026-11-16T17:00:21"
+          "status": "unavailable",
+          "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
+          "value": null,
+          "session_date": null,
+          "change": null,
+          "change_pct": null,
+          "prev_close": null,
+          "prev_session_date": null
         },
         {
           "symbol": "VIX1D",
           "label": "Cboe S&P 500 1-Day Volatility Index",
           "status": "ok",
           "unavailable_reason": null,
-          "value": 19.78,
-          "change": 1.15,
-          "change_pct": 6.1728,
-          "prev_close": 18.63,
-          "last_trade_time_utc": "2026-11-16T21:15:02+00:00",
-          "last_trade_time_new_york": "2026-11-16T16:15:02"
+          "value_kind": "daily_close",
+          "value": 39.36,
+          "session_date": "2026-11-25",
+          "change": 15.6,
+          "change_pct": 65.66,
+          "prev_close": 23.76,
+          "prev_session_date": "2026-11-24"
         }
       ],
       "skew_history": {
@@ -4798,13 +4833,13 @@
   "TOUT_MUET": {
     "source": "none",
     "data": {
-      "shape_version": "v1",
-      "as_of": "2026-11-16T22:56:47+00:00",
+      "shape_version": "v2",
+      "as_of": "2026-11-27T18:52:33+00:00",
       "curve": {
         "status": "unavailable",
         "unavailable_reason": "source_unavailable",
         "session_date": null,
-        "requested_session_date": "2026-11-16",
+        "requested_session_date": "2026-11-27",
         "settlement_pending": null,
         "calendar": "XCBF",
         "contracts": [],
@@ -4817,84 +4852,91 @@
           "label": "Cboe Volatility Index (30 jours)",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "VIX9D",
           "label": "Cboe S&P 500 9-Day Volatility Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "VIX3M",
           "label": "Cboe S&P 500 3-Month Volatility Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "VIX6M",
           "label": "Cboe S&P 500 6-Month Volatility Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "VVIX",
           "label": "Cboe VIX of VIX Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "SKEW",
           "label": "Cboe SKEW Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         },
         {
           "symbol": "VIX1D",
           "label": "Cboe S&P 500 1-Day Volatility Index",
           "status": "unavailable",
           "unavailable_reason": "source_unavailable",
+          "value_kind": "daily_close",
           "value": null,
+          "session_date": null,
           "change": null,
           "change_pct": null,
           "prev_close": null,
-          "last_trade_time_utc": null,
-          "last_trade_time_new_york": null
+          "prev_session_date": null
         }
       ],
       "skew_history": {
