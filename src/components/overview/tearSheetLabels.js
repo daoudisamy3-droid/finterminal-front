@@ -73,6 +73,17 @@ export const TEAR_SHEET_REASONS = {
   no_fiscal_year_served: 'Aucun exercice servi.',
   quote_and_financial_currency_differ:
     'Retenu : la source mêle la devise de cotation et la devise des comptes, sans conversion.',
+  // Refus relayé d'un 404 étiqueté (back #593) : générique, le motif servi suit.
+  out_of_coverage: 'Pas disponible pour ce titre : l’outil qui sert ce chiffre ne le couvre pas.',
+};
+
+/**
+ * La même raison, dite plus précisément sur un concept dont la route n'a qu'un
+ * seul motif de refus : `/volatility` ne rend `out_of_coverage` que sous les
+ * 1 000 séances de son GARCH (TTAN 489, 6525.T 751).
+ */
+export const CONCEPT_REASONS = {
+  volatility: { out_of_coverage: 'Historique de cours trop court pour ce calcul.' },
 };
 
 export const UNKNOWN_REASON_PREFIX = 'Absent, raison servie :';

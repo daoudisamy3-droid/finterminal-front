@@ -8,6 +8,9 @@
  * production d'AIXA.DE a été relu au MCP le 2026-11-17 : 25 chiffres sur 26,
  * ROIC absent sur `current_debt_not_reported`, comme ici.
  *
+ * F24 : `fixtures/tear_sheet_2026_11_27.json` (TTAN, 6525.T), même route après
+ * back `#593` (`gen_tear_sheet_2026_11_27.py`).
+ *
  *     node scripts/check-tear-sheet.mjs
  */
 
@@ -128,6 +131,21 @@ check('rendement 0,0 : un ZÉRO MESURÉ rendu « 0,00 % », pas un tiret', [T.di
 check('institutions 106,60 %, jamais bornées', T.institutions_pct.text, '106,60 %');
 check('au-delà de 100 % : la note le dit', T.institutions_pct.notes.length, 1);
 
+console.log('\nF24 — un refus nommé (back #593, shape_version 2) n’est pas une panne');
+const FX2 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_2026_11_27.json'), 'utf-8'));
+for (const [symbol, sessions] of [['TTAN', '489'], ['6525.T', '751']]) {
+  const v2 = tearSheetView(FX2[symbol].body, ok);
+  const vol2 = rows(v2).volatility;
+  check(`${symbol} : volatilité refusée, aucun outil « sans réponse »`,
+    [vol2.served, vol2.reasonCode, v2.toolsUnavailable], [false, 'out_of_coverage', []]);
+  check(`${symbol} : la phrase dit l’historique, pas un code`,
+    vol2.reasonText, 'Historique de cours trop court pour ce calcul.');
+  check(`${symbol} : le motif chiffré servi suit (${sessions} séances)`,
+    new RegExp(`^${sessions} séances exploitables, 1000 requises`).test(vol2.toolDetail ?? ''), true);
+}
+check('autre chiffre refusé de même : aucune cause inventée', reasonText('out_of_coverage', 'institutions_pct'),
+  'Pas disponible pour ce titre : l’outil qui sert ce chiffre ne le couvre pas.');
+
 console.log('\nEOG — un émetteur US, qualité muette sur le poste');
 const eog = view('EOG');
 const E = rows(eog);
@@ -160,7 +178,10 @@ check('chaque rubrique servie a son libellé', Object.keys(FX['AIXA.DE'].body.da
 check('chaque outil servi a son libellé', Object.keys(FX['AIXA.DE'].body.data.tools).filter((t) => !TOOL_LABELS[t]), []);
 const unknown = tearSheetView({ data: { ...FX['AIXA.DE'].body.data, rubrics: { mystere: { x: { value: 1 } } } } }, ok);
 check('rubrique inconnue : rien à l’écran, pas de clé machine', unknown.rubrics, []);
-const allRows = ['AIXA.DE', 'NVO', 'RIO.L', 'TTAN', 'EOG'].flatMap((k) => Object.values(rows(view(k))));
+const allRows = [
+  ...['AIXA.DE', 'NVO', 'RIO.L', 'TTAN', 'EOG'].map((k) => view(k)),
+  ...['TTAN', '6525.T'].map((k) => tearSheetView(FX2[k].body, ok)),
+].flatMap((v) => Object.values(rows(v)));
 check('aucun chiffre absent sans raison servie', allRows.filter((r) => !r.served && !r.reasonCode).length, 0);
 check('chaque raison servie dans la fixture a sa phrase',
   [...new Set(allRows.filter((r) => !r.served && !r.reasonText).map((r) => r.reasonCode))], []);
