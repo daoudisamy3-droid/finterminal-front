@@ -1519,12 +1519,12 @@ entries are blocks derived from them, one per named contract path.
 
 ### Marchés › Volatilité (R23-2) — des chiffres montrés, jamais jugés
 
-Septième sous-onglet de `MarketsPage`, sur `GET /api/v1/markets/volatility` (back `#307`, `v1`, enveloppe `{source, data}`, toujours 200). Logique pure dans `utils/marketsVolatility.js`, rendu dans `components/markets/volatility/VolatilityTab.jsx`, hook `useMarketsVolatility.js`, `npm run check:markets-volatility` (50 vérifications). Fixture : `markets_volatility_2026_11_16.json`, produite par la **vraie route** et le vrai `CboeClient` sur les fichiers Cboe figés par la Phase 0 du back (`gen_markets_volatility_2026_11_16.py`). Règles :
+Septième sous-onglet de `MarketsPage`, sur `GET /api/v1/markets/volatility` (back `#624`, `v2`, enveloppe `{source, data}`, toujours 200). Logique pure dans `utils/marketsVolatility.js`, rendu dans `components/markets/volatility/VolatilityTab.jsx`, hook `useMarketsVolatility.js`, `npm run check:markets-volatility` (51 vérifications). Fixture : `markets_volatility_2026_11_27.json`, produite par la **vraie route** et le vrai `CboeClient`, fichiers Cboe lus en direct (`gen_markets_volatility_2026_11_27.py`) ; rendu épinglé par `tests/volatiliteClotures.test.jsx`. Règles :
 - **Trois blocs, chacun son `status`, lu avant les valeurs** : une panne de l'un ne retire pas les deux autres. `source: "none"` ou `data: null` = l'écran dit que Cboe ne répond pas, il ne montre pas de zéros.
 - **Aucune pente qualifiée, aucun signal** (ni contango, ni backwardation) : un test cherche les mots de jugement dans ce qui atteint l'écran.
 - **`settlement_pending` a trois états** : `true` (la séance précédente est servie, l'écran le dit), `false`, `null` (délai inconnu — jamais lu comme « non »).
-- **Deux dates de SKEW** : la cotation du jour et `history_last_date`, qui peut la précéder ; les deux sont montrées.
-- **Heures** : New York telle que Cboe l'écrit (sans fuseau) et UTC converti par le back ; `as_of` n'est jamais l'heure d'une donnée. L'axe de la courbe est en jours réels jusqu'à l'échéance.
+- **Les sept indices sont des CLÔTURES quotidiennes datées** (D53, F27 : les cotations différées de Cboe refusent en 403) : aucune heure, séance et séance précédente écrites par ligne ; `as_of` n'est jamais la date d'une donnée. Jamais « cotation différée » (un check le cherche).
+- **La courbe et les indices n'ont pas forcément la même date** (27/11 contre 25/11 dans le gel) : quand le SKEW s'arrête avant la courbe, les deux dates sont dites. Le fichier SKEW porte l'indice ET son année. L'axe de la courbe est en jours réels jusqu'à l'échéance.
 
 ### Marchés › Mouvements du jour (R56-2) — le filtre avant le classement
 

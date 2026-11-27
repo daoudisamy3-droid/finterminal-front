@@ -97,7 +97,7 @@ export default function MarketsPage({ panel = 'apercu' }) {
             Splits à venir — calendrier interne de Yahoo, non officiel ·
             Secteurs — source non officielle, univers US, cache 24 h ; performances sur les fonds SPDR,
             relues toutes les 15 min · Valorisation — page scrapée, cache 24 h ·
-            Volatilité — Cboe, cotation différée · Mouvements du jour — source non officielle, univers US,
+            Volatilité — Cboe, clôtures quotidiennes · Mouvements du jour — source non officielle, univers US,
             cache 15 min · Séances — calendrier publié des places, relu chaque minute
           </p>
         </header>
