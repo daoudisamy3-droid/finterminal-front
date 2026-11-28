@@ -15,7 +15,10 @@ export const INFO_AMOUNT_ROWS = [
   { key: 'totalCash', label: 'Trésorerie' },
 ];
 
-export const FLOAT_LABEL = 'Actions en circulation librement échangeables (flottant)';
+/** Sous la carte Valorisation (F40) : le multiple servi est retenu. */
+export const EV_EBITDA_NEGATIVE_BASE_NOTE = 'pas de multiple : EBITDA négatif';
+
+export const FLOAT_LABEL= 'Actions en circulation librement échangeables (flottant)';
 export const MOST_RECENT_QUARTER_LABEL = 'Dernier trimestre publié';
 export const LAST_FISCAL_YEAR_END_LABEL = 'Dernier exercice clos le';
 

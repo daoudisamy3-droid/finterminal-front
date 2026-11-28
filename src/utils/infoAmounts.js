@@ -31,6 +31,7 @@ import { formatLargeAmount } from './analysts.js';
 import { formatLargeNumber, formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
 import {
+  EV_EBITDA_NEGATIVE_BASE_NOTE,
   INFO_AMOUNT_ROWS,
   NOT_SERVED_TEXT,
   infoAmountsReasonLabel,
@@ -38,6 +39,21 @@ import {
 } from '../components/valuation/infoAmountsLabels.js';
 
 const isMissing = (v) => v === null || v === undefined || (typeof v === 'number' && Number.isNaN(v));
+
+/**
+ * Le multiple EV/EBITDA de la carte Valorisation (F40) : retenu quand l'EBITDA
+ * SERVI est négatif — mesuré sur TTAN, −96,3 pour un EBITDA de −74 M $ —, la
+ * règle des bandes historiques (jamais un multiple sur base négative). C'est la
+ * base qui décide, pas le signe du multiple : une valeur d'entreprise négative
+ * sur un EBITDA positif reste affichée. Base non servie : rien n'est retiré.
+ */
+export function evEbitdaMultiple(ratios) {
+  const ebitda = ratios?.amounts?.ebitda;
+  if (typeof ebitda === 'number' && ebitda < 0) {
+    return { value: null, note: EV_EBITDA_NEGATIVE_BASE_NOTE };
+  }
+  return { value: ratios?.evEbitda ?? null, note: null };
+}
 
 /**
  * Prend la sortie d'`extractRatios` et rend :
