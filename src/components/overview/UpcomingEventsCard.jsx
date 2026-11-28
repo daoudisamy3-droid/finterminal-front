@@ -1,4 +1,5 @@
 import { Calendar, Coins } from 'lucide-react';
+import { isToday, parseISO } from 'date-fns';
 import { useTickerEarningsCalendar } from '../../hooks/useTickerEarningsCalendar';
 import { useTickerDividends } from '../../hooks/useTickerDividends';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
@@ -49,7 +50,9 @@ export default function UpcomingEventsCard({ symbol, currency = null }) {
                 {formatDateLong(nextEarnings.date)}
               </div>
               <div className="text-xxs text-text-tertiary mt-0.5">
-                {formatDateRelative(nextEarnings.date)}
+                {isToday(parseISO(nextEarnings.date))
+                  ? 'aujourd’hui'
+                  : formatDateRelative(nextEarnings.date)}
               </div>
             </div>
           </div>

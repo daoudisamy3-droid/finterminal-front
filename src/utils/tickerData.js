@@ -224,20 +224,30 @@ export function extractRevenueGrowthYoY(fundamentalsResponse) {
   return null;
 }
 
+// La plus proche à venir, le jour même compris. Finnhub rend les lignes de la
+// plus lointaine à la plus ancienne : la première reçue annonçait mars 2027 sur
+// TTAN au lieu du 03/12/2026. Les dates sont comparées comme des jours
+// (`AAAA-MM-JJ`, jour du lecteur), jamais comme des instants.
+function nextEarningsRow(rows) {
+  if (!Array.isArray(rows)) return null;
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, '0'))
+    .join('-');
+  const day = (row) => String(row['Earnings Date'] ?? row.date ?? '').slice(0, 10);
+  return rows
+    .filter((row) => day(row) >= today)
+    .sort((a, b) => day(a).localeCompare(day(b)))[0] ?? null;
+}
+
 export function extractNextEarnings(response) {
-  if (!response || !response.data) return null;
-  const d = response.data;
-
-  if (Array.isArray(d) && d.length > 0) {
-    const next = d[0];
-    return {
-      date: pick(next, 'date'),
-      eps: pick(next, 'epsEstimated'),
-      revenue: pick(next, 'revenueEstimated'),
-    };
-  }
-
-  return null;
+  const next = nextEarningsRow(response?.data);
+  if (!next) return null;
+  return {
+    date: pick(next, 'date', 'Earnings Date'),
+    eps: pick(next, 'epsEstimated'),
+    revenue: pick(next, 'revenueEstimated'),
+  };
 }
 
 export function extractNextDividend(response) {
@@ -896,36 +906,24 @@ export function extractSplitsList(response) {
 }
 
 export function extractNextEarningsV2(response) {
-  if (!response || !response.data) return null;
-  const d = response.data;
-  if (!Array.isArray(d) || d.length === 0) return null;
-
-  const now = new Date();
-  const normalized = d
-    .map((row) => {
-      if (row['Earnings Date'] !== undefined) {
-        return {
+  const row = nextEarningsRow(response?.data);
+  if (!row) return null;
+  const next =
+    row['Earnings Date'] !== undefined
+      ? {
           date: row['Earnings Date'],
           epsEstimated: row['EPS Estimate'],
-          epsActual: row['Reported EPS'],
           revenueEstimated: null,
-        };
-      }
-      return {
-        date: row.date,
-        epsEstimated: row.epsEstimated,
-        epsActual: row.epsActual,
-        revenueEstimated: row.revenueEstimated,
-      };
-    })
-    .filter((row) => row.date)
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+      : row;
 
-  const next = normalized.find((row) => new Date(row.date) >= now);
-  if (!next) return null;
-
-  const eventDate = new Date(next.date);
-  const daysUntil = Math.ceil((eventDate - now) / (1000 * 60 * 60 * 24));
+  const [year, month, dayOfMonth] = String(next.date).slice(0, 10).split('-').map(Number);
+  const now = new Date();
+  const daysUntil = Math.round(
+    (Date.UTC(year, month - 1, dayOfMonth) -
+      Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) /
+      (1000 * 60 * 60 * 24)
+  );
 
   return {
     date: next.date,
