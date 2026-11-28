@@ -105,6 +105,26 @@ check('1 pour 1 : phrase dédiée', ratioReasonLabel('one_for_one'), 'rapport se
 check('raison inconnue : code gardé', ratioReasonLabel('autre_chose'), 'autre_chose');
 check('un rapport lisible ne porte pas de raison', mois.rows.filter((r) => r.ratio !== null).every((r) => r.ratioReason === null), true);
 
+console.log('\nLe rapport s’écrit au format français (F41)');
+// Gel du 28/11 : les très petits rapports que D74 ne sert plus à zéro.
+const FX41 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'splits_calendar_2026_11_28.json'), 'utf-8'));
+const recent = splitsView(FX41.MOIS, ok);
+const ligne = (s) => recent.rows.find((r) => r.symbol === s);
+check('1 pour 2 975 211 : sept chiffres significatifs, ni « 0 » ni notation scientifique (3676.T)',
+  [ligne('3676.T').ratio, ligne('3676.T').ratioText], [3.361106e-7, '0,0000003361106']);
+check('1 pour 10 000 000 (4722.T)', ligne('4722.T').ratioText, '0,0000001');
+check('virgule décimale (6SJA.F, gel du 17/11)', [rev.ratio, rev.ratioText], [0.05, '0,05']);
+check('aucun zéro de remplissage (4758.KL)', div.ratioText, '1,01');
+check('aucun rapport écrit « 0 », avec un point ou en notation scientifique',
+  // Le gel du 17/11 est écarté : le back d'alors servait 0 pour ces rapports (D74).
+  recent.rows.filter((r) => r.ratio !== null)
+    .filter((r) => r.ratioText === '0' || /[.eE]/.test(r.ratioText)).map((r) => r.symbol), []);
+check('rapport absent : aucun texte', nul.every((r) => r.ratioText === null), true);
+check('la quantité « avant → après » n’est pas touchée (3676.T)',
+  ligne('3676.T').exchange.replace(/\s/g, ' '), '2 975 211 → 1');
+check('l’écran écrit le texte formaté, jamais le nombre brut',
+  [/\{r\.ratioText\}/.test(SRC[1]), /\{r\.ratio\}/.test(SRC[1])], [true, false]);
+
 console.log('\nUne place est un suffixe servi');
 check('places servies : « US » sans suffixe, suffixe sinon',
   [mois.rows.some((r) => r.place === 'US'), mois.rows.find((r) => r.symbol === '4758.KL').place], [true, 'KL']);
