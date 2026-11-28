@@ -44,6 +44,31 @@ export function fxSourceLabel(source) {
   return FX_SOURCES[source] ?? null;
 }
 
+// `fx_rate_source` d'une transaction : d'où vient le change ENREGISTRÉ sur la
+// ligne (back D62-2). `auto` est celui des lignes antérieures, dont la source
+// n'a pas été notée : le dire, ne pas lui en prêter une.
+export const FX_RATE_SOURCES = {
+  auto_bce: {
+    label: 'BCE',
+    title:
+      'Taux de référence de la Banque centrale européenne : celui du jour de l’opération, ou le dernier publié avant.',
+  },
+  auto_cours: {
+    label: 'cours du moment',
+    title: 'Cours au moment de la saisie : le taux BCE du jour n’était pas publié.',
+  },
+  manual: { label: 'saisi', title: 'Taux fourni avec la transaction.' },
+  auto: {
+    label: 'auto',
+    title: 'Taux rempli automatiquement ; sa source n’a pas été notée.',
+  },
+};
+
+export function fxRateSource(source) {
+  if (!source) return null;
+  return FX_RATE_SOURCES[source] ?? null;
+}
+
 // `base_currency` de `/portfolio/risk`. La page est en euros, la mesure de
 // risque est en dollars : le dire est tout l'objet de l'item.
 export const BASE_CURRENCIES = {

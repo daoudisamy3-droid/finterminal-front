@@ -1868,6 +1868,10 @@ Depuis le back `#638`/`#639`, chaque entrée de `/markets/indices|forex|commodit
 
 Carte en tête de `SecFilingsPane`, sur `GET /ticker/{s}/tenk-sections` (back `#543`, jeu reconstruit chaque samedi), **sa propre requête**. `utils/tenkSections.js` (pur), `components/filings/TenkSectionsCard.jsx` et `tenkSectionsLabels.js`, `npm run check:tenk-sections`, `tests/tenkSections.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_tenk_sections_2026_11_28.py` (« non lu » et base injoignable simulés). Règles : **un volume, jamais un contenu** (« la section a gagné X % en volume », jamais « nouveaux risques », aucune couleur) ; écarts et longueurs SERVIS ; un `null` porte sa cause ; 20-F = zéro 10-K dit avec la phrase du serveur ; titre hors du jeu (watchlist et positions seules) = phrase du serveur.
 
+### Portefeuille › Transactions — la provenance du change de chaque ligne (F31)
+
+La colonne « Change » lit `fx_rate_source` par `fxRateSource` (`components/portfolio/labels.js`) : `auto_bce` « BCE », `auto_cours` « cours du moment », `manual` « saisi », `auto` « auto » (lignes anciennes, source non notée), avec une explication au survol. Source absente ou inconnue : le taux seul. `check:fx-rate-source`, `tests/fxRateSource.test.jsx` ; fixture des vraies routes sur une base d'exemple, réseau réel (`gen_transactions_fx_source_2026_11_28.py`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

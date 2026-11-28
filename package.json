@@ -28,6 +28,7 @@
     "check:sector": "node scripts/check-sector.mjs",
     "check:shown-routes": "node scripts/check-shown-routes.mjs",
     "check:analysts": "node scripts/check-analysts.mjs",
+    "check:fx-rate-source": "node scripts/check-fx-rate-source.mjs",
     "check:risk-quality": "node scripts/check-risk-quality.mjs",
     "check:macro-extended": "node scripts/check-macro-extended.mjs",
     "check:energy": "node scripts/check-energy.mjs",
