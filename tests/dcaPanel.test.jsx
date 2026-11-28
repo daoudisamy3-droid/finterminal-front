@@ -4,7 +4,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import FX from '../scripts/fixtures/portfolio_dca_2026_11_21.json';
+import DCA from '../scripts/fixtures/portfolio_dca_2026_11_28.json';
+import OLD from '../scripts/fixtures/portfolio_dca_2026_11_21.json';
+
+// Le DCA en forme v2 (F32) ; le calendrier reste celui de F2-c.
+const FX = { ...OLD, ...DCA };
 
 const { state } = vi.hoisted(() => ({
   state: { dca: null, calendar: null, summary: null, mutate: null, mutation: null, calendarEnabled: [] },
@@ -48,6 +52,18 @@ describe('Portefeuille › DCA', () => {
     expect(within(table).getByText('Sous l’objectif')).toBeTruthy();
     expect(within(table).getByText('Mois en cours')).toBeTruthy();
     expect(within(table).getByText(/-40,68/)).toBeTruthy();
+  });
+
+  it('les retraits du mois et l’apport net à côté des versements', () => {
+    render(wrap(<PortfolioPage panel="dca" />));
+    const table = screen.getByTestId('dca-months');
+    expect(within(table).getByRole('columnheader', { name: 'Retiré' })).toBeTruthy();
+    expect(within(table).getByRole('columnheader', { name: 'Apport net' })).toBeTruthy();
+    const september = within(table).getByText('septembre 2026').closest('tr');
+    expect(september.textContent).toContain('Dans l’objectif');
+    expect(september.textContent).toMatch(/-50,00/);
+    expect(september.textContent).toMatch(/retrait 05\/09\/2026/);
+    expect(within(table).getByText(/1 retrait antérieur au premier mois/)).toBeTruthy();
   });
 
   it('sans objectif : le formulaire est ouvert, la saisie part au PUT', () => {

@@ -1,0 +1,1311 @@
+{
+  "_provenance": "routes reelles get_dca et put_dca_target du back (forme v2, back #658), appelees par HTTP sur une base SQLite d'exemple, le 2026-11-28 ; voir gen_portfolio_dca_2026_11_28.py",
+  "_today": "2026-11-28",
+  "dca_no_target": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v2",
+      "target": null,
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement et chaque retrait est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22,
+        "withdrawals_before_first_month": 1
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 200.0
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 350.0
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null,
+          "withdrawn_eur": 40.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 16,
+              "date": "2026-07-10",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -40.0
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 17.32,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 17,
+              "date": "2026-08-20",
+              "currency": "USD",
+              "amount": 20.0,
+              "fx_rate_to_eur": 0.866,
+              "amount_eur": 17.32
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 92.0
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 200.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 18,
+              "date": "2026-09-05",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -50.0
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 320.0
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 60.0
+        }
+      ],
+      "unavailable_reason": "no_target_set"
+    }
+  },
+  "put_ok": {
+    "_http_status": 200,
+    "body": {
+      "min_eur": 150.0,
+      "max_eur": 300.0,
+      "currency": "EUR",
+      "set_at": "2026-11-28T12:17:02.302994"
+    },
+    "_body_sent": {
+      "min_eur": 150,
+      "max_eur": 300
+    }
+  },
+  "dca_target": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v2",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": 300.0,
+        "currency": "EUR",
+        "set_at": "2026-11-28T12:17:02.302994"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement et chaque retrait est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22,
+        "withdrawals_before_first_month": 1
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 200.0
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 50.0,
+          "status": "above_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 350.0
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null,
+          "withdrawn_eur": 40.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 16,
+              "date": "2026-07-10",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -40.0
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 17.32,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 17,
+              "date": "2026-08-20",
+              "currency": "USD",
+              "amount": 20.0,
+              "fx_rate_to_eur": 0.866,
+              "amount_eur": 17.32
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 92.0
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 200.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 18,
+              "date": "2026-09-05",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -50.0
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 20.0,
+          "status": "above_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 320.0
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 60.0
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "put_min_zero": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "min_eur"
+          ],
+          "msg": "Value error, min_eur doit être strictement positif",
+          "input": 0,
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "min_eur": 0,
+      "max_eur": null
+    }
+  },
+  "put_max_zero": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "max_eur"
+          ],
+          "msg": "Value error, max_eur doit être strictement positif, ou absent",
+          "input": 0,
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "min_eur": 150,
+      "max_eur": 0
+    }
+  },
+  "put_max_below_min": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body"
+          ],
+          "msg": "Value error, max_eur doit être supérieur ou égal à min_eur, ou absent",
+          "input": {
+            "min_eur": 200,
+            "max_eur": 100
+          },
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "min_eur": 200,
+      "max_eur": 100
+    }
+  },
+  "put_missing_min": {
+    "_http_status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "min_eur"
+          ],
+          "msg": "Field required",
+          "input": {
+            "max_eur": 300
+          }
+        }
+      ]
+    },
+    "_body_sent": {
+      "max_eur": 300
+    }
+  },
+  "put_single_bound": {
+    "_http_status": 200,
+    "body": {
+      "min_eur": 150.0,
+      "max_eur": null,
+      "currency": "EUR",
+      "set_at": "2026-11-28T12:17:02.315384"
+    },
+    "_body_sent": {
+      "min_eur": 150,
+      "max_eur": null
+    }
+  },
+  "dca_single_bound": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v2",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": null,
+        "currency": "EUR",
+        "set_at": "2026-11-28T12:17:02.315384"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement et chaque retrait est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22,
+        "withdrawals_before_first_month": 1
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 200.0
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 350.0
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null,
+          "withdrawn_eur": 40.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 16,
+              "date": "2026-07-10",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -40.0
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 17.32,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 17,
+              "date": "2026-08-20",
+              "currency": "USD",
+              "amount": 20.0,
+              "fx_rate_to_eur": 0.866,
+              "amount_eur": 17.32
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 92.0
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 200.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 18,
+              "date": "2026-09-05",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -50.0
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 320.0
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 60.0
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "dca_fx_unknown": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v2",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": 300.0,
+        "currency": "EUR",
+        "set_at": "2026-11-28T12:17:02.417747"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement et chaque retrait est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22,
+        "withdrawals_before_first_month": 1
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 200.0
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 50.0,
+          "status": "above_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 350.0
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null,
+          "withdrawn_eur": 40.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 17,
+              "date": "2026-07-10",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -40.0
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 17.32,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 18,
+              "date": "2026-08-20",
+              "currency": "USD",
+              "amount": 20.0,
+              "fx_rate_to_eur": 0.866,
+              "amount_eur": 17.32
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 92.0
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": null,
+          "gap_eur": null,
+          "status": null,
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            },
+            {
+              "id": 13,
+              "date": "2026-09-18",
+              "currency": "USD",
+              "amount": 80.0,
+              "fx_rate_to_eur": null,
+              "amount_eur": null
+            }
+          ],
+          "degraded_reason": "fx_unknown",
+          "withdrawn_eur": 200.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 19,
+              "date": "2026-09-05",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": null
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 20.0,
+          "status": "above_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 320.0
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 60.0
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "dca_withdrawal_fx_unknown": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v2",
+      "target": {
+        "min_eur": 150.0,
+        "max_eur": 300.0,
+        "currency": "EUR",
+        "set_at": "2026-11-28T12:17:02.522565"
+      },
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement et chaque retrait est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": "2026-05-07",
+        "months_served": 7,
+        "record_completeness": "incomplete_before_first_deposit",
+        "purchases_before_first_deposit": 3,
+        "purchases_before_first_deposit_eur": 132.22,
+        "withdrawals_before_first_month": 1
+      },
+      "months": [
+        {
+          "month": "2026-05",
+          "deposited_eur": 200.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 4,
+              "date": "2026-05-07",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 200.0
+        },
+        {
+          "month": "2026-06",
+          "deposited_eur": 350.0,
+          "gap_eur": 50.0,
+          "status": "above_target",
+          "deposits_count": 2,
+          "deposits": [
+            {
+              "id": 5,
+              "date": "2026-06-03",
+              "currency": "EUR",
+              "amount": 250.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 250.0
+            },
+            {
+              "id": 6,
+              "date": "2026-06-24",
+              "currency": "EUR",
+              "amount": 100.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 100.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 350.0
+        },
+        {
+          "month": "2026-07",
+          "deposited_eur": 0.0,
+          "gap_eur": -150.0,
+          "status": "no_deposit",
+          "deposits_count": 0,
+          "deposits": [],
+          "degraded_reason": null,
+          "withdrawn_eur": 40.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 16,
+              "date": "2026-07-10",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -40.0
+        },
+        {
+          "month": "2026-08",
+          "deposited_eur": 109.32,
+          "gap_eur": -40.68,
+          "status": "below_target",
+          "deposits_count": 3,
+          "deposits": [
+            {
+              "id": 7,
+              "date": "2026-08-05",
+              "currency": "EUR",
+              "amount": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 40.0
+            },
+            {
+              "id": 8,
+              "date": "2026-08-12",
+              "currency": "USD",
+              "amount": 50.0,
+              "fx_rate_to_eur": 0.8662,
+              "amount_eur": 43.31
+            },
+            {
+              "id": 9,
+              "date": "2026-08-26",
+              "currency": "USD",
+              "amount": 30.0,
+              "fx_rate_to_eur": 0.8671,
+              "amount_eur": 26.01
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 17.32,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 17,
+              "date": "2026-08-20",
+              "currency": "USD",
+              "amount": 20.0,
+              "fx_rate_to_eur": 0.866,
+              "amount_eur": 17.32
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 92.0
+        },
+        {
+          "month": "2026-09",
+          "deposited_eur": 150.0,
+          "gap_eur": 0.0,
+          "status": "within_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 10,
+              "date": "2026-09-04",
+              "currency": "EUR",
+              "amount": 150.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 150.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 200.0,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 18,
+              "date": "2026-09-05",
+              "currency": "EUR",
+              "amount": 200.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 200.0
+            }
+          ],
+          "withdrawals_degraded_reason": null,
+          "net_eur": -50.0
+        },
+        {
+          "month": "2026-10",
+          "deposited_eur": 320.0,
+          "gap_eur": 20.0,
+          "status": "above_target",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 11,
+              "date": "2026-10-02",
+              "currency": "EUR",
+              "amount": 320.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 320.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": null,
+          "withdrawals_count": 1,
+          "withdrawals": [
+            {
+              "id": 19,
+              "date": "2026-10-12",
+              "currency": "USD",
+              "amount": 15.0,
+              "fx_rate_to_eur": null,
+              "amount_eur": null
+            }
+          ],
+          "withdrawals_degraded_reason": "fx_unknown",
+          "net_eur": null
+        },
+        {
+          "month": "2026-11",
+          "deposited_eur": 60.0,
+          "gap_eur": -90.0,
+          "status": "month_in_progress",
+          "deposits_count": 1,
+          "deposits": [
+            {
+              "id": 12,
+              "date": "2026-11-03",
+              "currency": "EUR",
+              "amount": 60.0,
+              "fx_rate_to_eur": 1.0,
+              "amount_eur": 60.0
+            }
+          ],
+          "degraded_reason": null,
+          "withdrawn_eur": 0.0,
+          "withdrawals_count": 0,
+          "withdrawals": [],
+          "withdrawals_degraded_reason": null,
+          "net_eur": 60.0
+        }
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "dca_no_deposit": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v2",
+      "target": null,
+      "fx": {
+        "rule": "transaction_date_rate",
+        "source_field": "fx_rate_to_eur",
+        "note": "chaque versement et chaque retrait est converti au taux de son jour, pas au spot d'aujourd'hui"
+      },
+      "coverage": {
+        "first_deposit_date": null,
+        "months_served": 0,
+        "record_completeness": null,
+        "purchases_before_first_deposit": null,
+        "purchases_before_first_deposit_eur": null,
+        "withdrawals_before_first_month": null
+      },
+      "months": [],
+      "unavailable_reason": "no_deposit_recorded"
+    }
+  }
+}

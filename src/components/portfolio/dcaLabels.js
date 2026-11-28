@@ -1,7 +1,7 @@
 /**
  * Portefeuille › DCA (F2-c) — les phrases de l'écran, par code servi.
  *
- * Sur `GET /portfolio/dca` (back `portfolio_dca.py`, forme v1) et
+ * Sur `GET /portfolio/dca` (back `portfolio_dca.py`, forme v2) et
  * `GET /portfolio/dividends/calendar` (back `dividend_calendar.py`, forme v1).
  * Un code absent de ces tables garde son code brut à l'écran : jamais une
  * phrase inventée, jamais une case vide.
