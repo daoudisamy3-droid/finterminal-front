@@ -20,7 +20,7 @@ export default function SplitsHistoryTable({ symbol }) {
           Splits historiques
         </div>
         <div className="text-text-tertiary text-sm py-6 text-center">
-          Aucun split historique
+          {splits ? 'Aucun split historique' : 'Splits non lus'}
         </div>
       </div>
     );

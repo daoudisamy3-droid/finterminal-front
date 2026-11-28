@@ -1886,6 +1886,10 @@ Finnhub rend les lignes de `/earnings-calendar` de la plus lointaine à la plus 
 
 **F37 — l'historique des dividendes ne dit rien de l'avenir** : côté yfinance, `/dividends-splits` rend un dict date → montant, passé seulement. Sans date à venir (ou en échec), `useTickerDividends` lit `/calendar-dates` et ne retient que `ex_dividend.is_upcoming: true` (`announcedExDividend`) : date et source nommées, **aucun montant** (la route n'en sert pas, jamais le dernier versé). Lecture en échec et aucune date : « Dividende non lu », jamais « Pas d'événements à venir ». `tests/dividendeAnnonce.test.jsx`, `gen_dividende_annonce_2026_11_28.py`.
 
+### Fiche action — dividendes et splits non lus (F38)
+
+`extractDividendsList` et `extractSplitsList` rendent `null` quand rien n'a été lu (route en 503, ou une seule jambe servie à `null`) et `[]` quand la source a répondu sans rien : « Dividendes non lus » / « Splits non lus » d'un côté, « Aucun dividende dans l'historique servi » / « Aucun split historique » de l'autre. Jamais « Cette société ne verse pas de dividende » : aucune réponse ne le dit. Test : `tests/dividendesNonLus.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

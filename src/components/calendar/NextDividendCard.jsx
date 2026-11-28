@@ -32,7 +32,9 @@ export default function NextDividendCard({ symbol, currency = null }) {
             Prochain dividende
           </h3>
         </div>
-        <DataUnavailable reason="Cette société ne verse pas de dividende" />
+        <DataUnavailable
+          reason={dividends ? "Aucun dividende dans l'historique servi" : 'Dividendes non lus'}
+        />
       </div>
     );
   }
