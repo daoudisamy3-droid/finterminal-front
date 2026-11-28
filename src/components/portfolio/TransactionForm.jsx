@@ -66,9 +66,10 @@ function Field({ label, hint, children }) {
  * le bloc réservé aux ordres, alors que le modèle du back ne le restreint à
  * aucun type et que `_resolved_fields` l'écrit tel quel. Un dividende saisi à
  * l'écran sortait donc à `isin: null`, sans recours autre que la case Notes.
- * Les seuls types qui n'en portent légitimement pas sont les deux MOUVEMENTS
- * DE TRÉSORERIE, `DEPOSIT` et `WITHDRAWAL` : leur ticker est la convention
- * `CASH`, qui ne désigne aucun titre — et que le back pose lui-même.
+ * Les seuls types qui n'en portent légitimement pas sont les MOUVEMENTS DE
+ * TRÉSORERIE (`CASH_MOVEMENTS` : versement, retrait, jambes d'un change) : leur
+ * ticker est la convention `CASH`, qui ne désigne aucun titre — et que le back
+ * pose lui-même.
  *
  * L'édition ne perdait rien pour autant — l'état du formulaire est initialisé
  * depuis la ligne et le corps envoyé porte `isin` pour tout ce qui n'est pas
@@ -194,7 +195,7 @@ export default function TransactionForm({ initial, onDone }) {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Field label="Sens">
+        <Field label="Sens" hint={movement?.hint}>
           <select
             className={INPUT_CLASS}
             value={form.transaction_type}

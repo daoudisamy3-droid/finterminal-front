@@ -224,15 +224,17 @@ export function seriesUnavailableReasonLabel(reason) {
 // après le versement, à côté du mouvement dont il est le miroir, et non en
 // tête où il serait le premier choix offert.
 //
-// La conversion de devise n'y est PAS, et c'est volontaire : le back ne la
-// sert pas encore. Un type deviné ici offrirait à la saisie une valeur que le
-// back refuserait en 422.
+// Les deux jambes d'un change (F33, back `#656`) ferment le menu : une ligne
+// par devise, et le sens est dans le mot, comme pour versement et retrait. Un
+// type que le back ne sert pas reste hors de la table : il serait refusé en 422.
 export const TRANSACTION_TYPES = {
   BUY: 'Achat',
   SELL: 'Vente',
   DIVIDEND: 'Dividende',
   DEPOSIT: 'Versement',
   WITHDRAWAL: 'Retrait',
+  FX_CONVERSION_OUT: 'Change — sortie',
+  FX_CONVERSION_IN: 'Change — entrée',
 };
 
 export function transactionTypeLabel(type) {

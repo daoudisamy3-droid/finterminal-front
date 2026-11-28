@@ -213,6 +213,29 @@ check(
 // descriptions du même compromis.
 check('la note du back est servie telle quelle', vue.note, SUMMARY.totals.cash_diagnostics.note);
 
+// Les deux jambes d'un change (F33, back `#656`) : requalifiées, elles quittent
+// « Versements » et « Retraits » ; sans leurs lignes, la somme disparaîtrait du
+// détail. Fixture des vraies routes, avant et après requalification.
+const CHANGE = JSON.parse(
+  readFileSync(join(HERE, 'fixtures', 'transactions_change_2026_11_28.json'), 'utf-8')
+);
+const carte = (bloc) =>
+  cashCardView({
+    cashEur: bloc.cash_eur,
+    unavailableReason: bloc.cash_unavailable_reason,
+    diagnostics: bloc.cash_diagnostics,
+    fxAsOf: bloc.fx_as_of,
+  });
+const avant = carte(CHANGE.before);
+const apres = carte(CHANGE.after);
+check('requalifier ne bouge pas le solde affiché', apres.amount, avant.amount);
+check('ni les poches', apres.pockets, avant.pockets);
+const ligne = (v, debut) => v.diagnosticTerms.find((t) => t.startsWith(debut)) ?? null;
+check('la sortie de change a sa ligne, avec son compte', ligne(apres, 'Changes, sorties'), 'Changes, sorties : 72,74 € (1).');
+check('l’entrée aussi', ligne(apres, 'Changes, entrées')?.endsWith(' (1).'), true);
+check('avant requalification : un zéro MESURÉ', ligne(avant, 'Changes, sorties'), 'Changes, sorties : 0,00 € (0).');
+check('un payload sans ces champs n’invente aucune ligne', ligne(vue, 'Changes'), null);
+
 // =============================================================================
 // 6. LE RENDU — réemploi, et thème
 // =============================================================================

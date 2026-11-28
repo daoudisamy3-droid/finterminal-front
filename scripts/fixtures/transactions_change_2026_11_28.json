@@ -1,0 +1,132 @@
+{
+  "_provenance": "routes reelles POST, PUT et GET /transactions et GET /summary du back (main au 2026-11-28, apres #656), le 2026-11-28 ; base SQLite d'exemple en memoire ; vrais services (reseau reel) ; voir gen_transactions_change_2026_11_28.py",
+  "rows": [
+    {
+      "id": 1,
+      "date": "2026-03-03",
+      "transaction_type": "DEPOSIT",
+      "ticker": "CASH",
+      "company": null,
+      "isin": null,
+      "quantity": null,
+      "unit_price": null,
+      "currency": "EUR",
+      "fees": 0.0,
+      "net_cash_flow": 200.0,
+      "fx_rate_to_eur": 1.0,
+      "fx_rate_source": "auto",
+      "dividend_amount": null,
+      "notes": null,
+      "created_at": "2026-11-28T10:57:49.330481"
+    },
+    {
+      "id": 2,
+      "date": "2026-03-03",
+      "transaction_type": "FX_CONVERSION_OUT",
+      "ticker": "CASH",
+      "company": null,
+      "isin": null,
+      "quantity": null,
+      "unit_price": null,
+      "currency": "EUR",
+      "fees": 0.0,
+      "net_cash_flow": 72.74,
+      "fx_rate_to_eur": 1.0,
+      "fx_rate_source": "auto",
+      "dividend_amount": null,
+      "notes": null,
+      "created_at": "2026-11-28T10:57:49.336221"
+    },
+    {
+      "id": 3,
+      "date": "2026-03-03",
+      "transaction_type": "FX_CONVERSION_IN",
+      "ticker": "CASH",
+      "company": null,
+      "isin": null,
+      "quantity": null,
+      "unit_price": null,
+      "currency": "USD",
+      "fees": 0.0,
+      "net_cash_flow": 83.93,
+      "fx_rate_to_eur": 0.8616232982939858,
+      "fx_rate_source": "auto_bce",
+      "dividend_amount": null,
+      "notes": null,
+      "created_at": "2026-11-28T10:57:51.013178"
+    }
+  ],
+  "before": {
+    "fx_as_of": "2026-11-27T22:29:46+00:00",
+    "cash_eur": 203.98880941443204,
+    "cash_unavailable_reason": null,
+    "cash_diagnostics": {
+      "computed_eur": 199.5760434258142,
+      "deposits_eur": 272.3160434258142,
+      "withdrawals_eur": 72.74,
+      "purchases_eur": 0.0,
+      "sales_eur": 0.0,
+      "dividends_eur": 0.0,
+      "fx_conversions_out_eur": 0.0,
+      "fx_conversions_in_eur": 0.0,
+      "deposits_count": 2,
+      "withdrawals_count": 1,
+      "fx_conversions_out_count": 0,
+      "fx_conversions_in_count": 0,
+      "pockets_native": {
+        "EUR": 127.26,
+        "USD": 83.93
+      },
+      "spot_usd_to_eur": 0.9142000406819019,
+      "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+    }
+  },
+  "after": {
+    "fx_as_of": "2026-11-27T22:29:46+00:00",
+    "cash_eur": 203.98880941443204,
+    "cash_unavailable_reason": null,
+    "cash_diagnostics": {
+      "computed_eur": 199.5760434258142,
+      "deposits_eur": 200.0,
+      "withdrawals_eur": 0.0,
+      "purchases_eur": 0.0,
+      "sales_eur": 0.0,
+      "dividends_eur": 0.0,
+      "fx_conversions_out_eur": 72.74,
+      "fx_conversions_in_eur": 72.31604342581423,
+      "deposits_count": 1,
+      "withdrawals_count": 0,
+      "fx_conversions_out_count": 1,
+      "fx_conversions_in_count": 1,
+      "pockets_native": {
+        "EUR": 127.26,
+        "USD": 83.93
+      },
+      "spot_usd_to_eur": 0.9142000406819019,
+      "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+    }
+  },
+  "refused": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body"
+          ],
+          "msg": "Value error, FX_CONVERSION_OUT exige un net_cash_flow strictement positif ; une entrée de change n'est pas une sortie négative, et le sens est porté par le TYPE",
+          "input": {
+            "date": "2026-03-03",
+            "transaction_type": "FX_CONVERSION_OUT",
+            "currency": "EUR",
+            "net_cash_flow": -10.0
+          },
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  }
+}
