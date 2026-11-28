@@ -510,6 +510,30 @@ export function petroleumSeriesView(entry, key) {
 }
 
 /**
+ * Une série du bloc saisonnier. CE N'EST PAS LA FORME D'UNE SÉRIE DU RAPPORT :
+ * ni `value` ni variations, mais `five_year_average`, `deviation` et
+ * `deviation_pct`. La passer dans `petroleumSeriesView` rendait sept tirets en
+ * production une fois la clé posée (F29). Rien n'est recalculé ici.
+ */
+export function seasonalEntryView(entry, key) {
+  if (!entry) return null;
+  const unit = entry.unit ?? null;
+  return {
+    key: key ?? entry.key ?? null,
+    label: petroleumShortLabel(key ?? entry.key),
+    unit,
+    status: entry.status ?? 'ok',
+    deviation: entry.deviation ?? null,
+    deviationText: formatSignedEnergy(entry.deviation ?? null, unit),
+    deviationPctText: formatSignedPercent(entry.deviation_pct ?? null),
+    averageText: formatEnergyValue(entry.five_year_average ?? null, unit),
+    window: entry.five_year_window ?? null,
+    yearsUsed: entry.years_used ?? null,
+    unavailableReasonLabel: energyReasonLabel(entry.unavailable_reason),
+  };
+}
+
+/**
  * LE BLOC SAISONNIER — « EN ATTENTE D'UNE CLÉ », PAS UNE PANNE.
  *
  * `status: "unavailable"` + `unavailable_reason: "eia_key_missing"` est une
@@ -518,17 +542,17 @@ export function petroleumSeriesView(entry, key) {
  * comme `pricing.note` et `fx.approximation` du portefeuille, parce que le
  * réécrire créerait deux descriptions divergentes d'un même manque.
  *
- * Et le bloc reste GÉOMÉTRIQUEMENT prêt : `series` est un dictionnaire indexé
- * par série, vide aujourd'hui. Le jour où la clé est posée, la section rend ce
- * qui arrive sans autre changement — c'est pourquoi `entries` est calculé
- * depuis le payload et non depuis une liste de clés écrite ici.
+ * La clé posée, `series` est un dictionnaire indexé par série : `entries` est
+ * calculé depuis le payload et non depuis une liste de clés écrite ici.
  */
 export function seasonalView(block) {
   if (!block) return null;
   const series = block.series ?? {};
-  const entries = Object.entries(series).map(([key, entry]) => petroleumSeriesView(entry, key));
+  const entries = Object.entries(series).map(([key, entry]) => seasonalEntryView(entry, key));
   return {
     status: block.status ?? 'ok',
+    // La règle de calcul, servie par le back et rendue telle quelle.
+    method: block.method ?? null,
     pending: block.status === 'unavailable' && block.unavailable_reason === 'eia_key_missing',
     unavailableReason: block.unavailable_reason ?? null,
     unavailableReasonLabel: energyReasonLabel(block.unavailable_reason),

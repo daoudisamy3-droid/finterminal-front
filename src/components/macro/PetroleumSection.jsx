@@ -184,10 +184,9 @@ export default function PetroleumSection({ id, title, visible }) {
  * manque, exactement ce que `pricing.note` et `fx.approximation` évitent côté
  * portefeuille.
  *
- * LE JOUR OÙ LA CLÉ EST POSÉE, CETTE SECTION SE REMPLIT SANS AUTRE CHANGEMENT :
- * le rendu itère sur `seasonal.series` tel que servi, et ne connaît aucune liste
- * de clés écrite ici. C'est la propriété que `check:energy` vérifie sur un
- * payload rempli.
+ * LA CLÉ EST POSÉE (F29) : chaque carte rend l'ÉCART, sa proportion et la
+ * moyenne dont il part. Le rendu itère sur les séries servies, sans liste de
+ * clés écrite ici ; `check:energy` le vérifie sur la vraie forme du payload.
  */
 function SeasonalBlock({ seasonal }) {
   const C = useMarketColors();
@@ -203,31 +202,45 @@ function SeasonalBlock({ seasonal }) {
       </div>
 
       {seasonal.hasSeries ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-          {seasonal.entries.map((entry) => (
-            <Card key={entry.key} padding="14px">
-              <div
-                className="text-[11px] uppercase tracking-[0.06em] font-medium"
-                style={{ color: C.textSecondary }}
-                title={entry.fullLabel ?? undefined}
-              >
-                {entry.label ?? entry.key}
-              </div>
-              {entry.status !== 'ok' ? (
-                <div className="mt-2 text-[11px]" style={{ color: C.textSecondary }}>
-                  {entry.unavailableReasonLabel ?? 'Série non servie.'}
-                </div>
-              ) : (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+            {seasonal.entries.map((entry) => (
+              <Card key={entry.key} padding="14px">
                 <div
-                  className="mt-2 font-mono font-tabular text-[22px] font-semibold leading-none"
-                  style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
+                  className="text-[11px] uppercase tracking-[0.06em] font-medium"
+                  style={{ color: C.textSecondary }}
                 >
-                  {entry.valueText}
+                  {entry.label}
                 </div>
-              )}
-            </Card>
-          ))}
-        </div>
+                {entry.status !== 'ok' ? (
+                  <div className="mt-2 text-[11px]" style={{ color: C.textSecondary }}>
+                    {entry.unavailableReasonLabel ?? 'Série non servie.'}
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      className="mt-2 font-mono font-tabular text-[22px] font-semibold leading-none"
+                      style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
+                    >
+                      {entry.deviationText}
+                    </div>
+                    <div className="mt-2.5 pt-2.5" style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
+                      <Row label="En proportion" value={entry.deviationPctText} />
+                      <Row label={`Moyenne ${entry.window ?? ''}`} value={entry.averageText} dim />
+                      {entry.yearsUsed !== null && entry.yearsUsed < 5 && (
+                        <Row label="Années disponibles" value={`${entry.yearsUsed} sur 5`} dim />
+                      )}
+                    </div>
+                  </>
+                )}
+              </Card>
+            ))}
+          </div>
+          <div className="mt-2 text-[10px] leading-relaxed" style={{ color: C.textMuted }}>
+            Écart = chiffre de la semaine moins sa moyenne.
+            {seasonal.method && ` Moyenne : ${seasonal.method}.`}
+          </div>
+        </>
       ) : (
         <Card padding="14px 16px">
           <div className="flex items-baseline gap-2 flex-wrap">

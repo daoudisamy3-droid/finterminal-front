@@ -130,6 +130,8 @@ export const ENERGY_UNAVAILABLE_REASONS = {
   eia_key_missing: 'En attente d’une clé EIA — ce n’est pas une panne.',
   series_unreachable: 'Série non servie par l’API v2 de l’EIA.',
   row_not_found: 'Ligne absente du tableau publié cette semaine.',
+  insufficient_history: 'Historique trop court pour une moyenne sur 5 ans.',
+  current_value_missing: 'Valeur de la semaine absente du rapport.',
   negative_base: 'Base négative : le pourcentage se lirait à l’envers.',
 };
 
