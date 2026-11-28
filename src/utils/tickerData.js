@@ -842,6 +842,24 @@ export function extractEarningsSurprises(response, limit = 12) {
     .slice(0, limit);
 }
 
+// F39 : pour RIO la source n'a rien après août 2008. Au-delà de dix-huit mois
+// sans publication, un taux de réussite décrirait une autre époque.
+export const SURPRISES_STALE_AFTER_MONTHS = 18;
+
+// `surprises` sort de `extractEarningsSurprises`, la plus récente en tête.
+export function surprisesCoverage(surprises, now = new Date()) {
+  if (!surprises || surprises.length === 0) return null;
+  const newest = surprises[0].date;
+  const limit = new Date(now);
+  limit.setMonth(limit.getMonth() - SURPRISES_STALE_AFTER_MONTHS);
+  return {
+    count: surprises.length,
+    newest,
+    oldest: surprises[surprises.length - 1].date,
+    stale: new Date(newest) < limit,
+  };
+}
+
 export function computeBeatRate(surprises) {
   if (!surprises || surprises.length === 0) return null;
   const valid = surprises.filter(

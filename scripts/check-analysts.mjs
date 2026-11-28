@@ -47,7 +47,12 @@ import {
   revisionChart,
   revisionsView,
 } from '../src/utils/analysts.js';
-import { extractAnalystEstimatesV2 } from '../src/utils/tickerData.js';
+import {
+  computeBeatRate,
+  extractAnalystEstimatesV2,
+  extractEarningsSurprises,
+  surprisesCoverage,
+} from '../src/utils/tickerData.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const load = (name) =>
@@ -441,6 +446,21 @@ check('teinte : signe seul', [growthTone(-0.0186), growthTone(0), growthTone(nul
   'neutral',
   'positive',
 ]);
+
+// F39 : période couverte, et publications trop anciennes pour un taux.
+const OLD = JSON.parse(readFileSync(join(HERE, 'fixtures', 'surprises_anciennes_2026_11_28.json'), 'utf-8'));
+const NOW = new Date('2026-11-28T15:00:00Z');
+const couverture = (symbol) => surprisesCoverage(extractEarningsSurprises(OLD[symbol].body), NOW);
+const sRio = couverture('RIO');
+check('RIO : onze publications', sRio.count, 11);
+check('RIO : période', [sRio.oldest.slice(0, 10), sRio.newest.slice(0, 10)], ['2002-01-31', '2008-08-26']);
+check('RIO : trop ancien', sRio.stale, true);
+check('RIO : le calcul donnait 2 sur 11', computeBeatRate(extractEarningsSurprises(OLD.RIO.body)), 2 / 11);
+check('RIO.L : trop ancien', couverture('RIO.L').stale, true);
+check('EOG : à jour, douze publications', [couverture('EOG').stale, couverture('EOG').count], [false, 12]);
+check('aucune ligne → null', surprisesCoverage([], NOW), null);
+const aLaDate = (date) => surprisesCoverage([{ date }], NOW).stale;
+check('dix-huit mois : de part et d’autre', [aLaDate('2025-05-29'), aLaDate('2025-05-27')], [false, true]);
 
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
