@@ -1,7 +1,7 @@
 /**
  * Portefeuille › DCA (F2-c, lot 2 du labo, tâche 3) — objectif contre versements.
  *
- * Sur `GET /api/v1/portfolio/dca` (corps PLAT, `shape_version` v1, toujours
+ * Sur `GET /api/v1/portfolio/dca` (corps PLAT, `shape_version` v2, toujours
  * 200) et `PUT /api/v1/portfolio/dca/target`. Le front ne calcule rien : le
  * versé du mois, l'écart et le statut sont SERVIS ; il les met en phrases.
  *
@@ -11,6 +11,8 @@
  * - Sans objectif (`no_target_set`), les statuts et les écarts sont `null` sur
  *   TOUS les mois — l'écran le dit une fois, au-dessus du tableau.
  * - Ordre servi (du plus ancien au plus récent), jamais retrié.
+ * - Retiré et apport net (F32) sont SERVIS à côté ; l'écart et le statut ne
+ *   portent que sur les versements.
  * - Mois et dates tranchés dans la chaîne servie : aucun `Date`, aucun fuseau.
  */
 
@@ -61,7 +63,28 @@ export function signedEur(value) {
   return value > 0 ? `+${text}` : text;
 }
 
+function readLine(d) {
+  return {
+    id: d.id,
+    date: isoDay(d.date),
+    native: formatCurrency(d.amount, d.currency ?? null),
+    rate: d.currency === 'EUR' || d.fx_rate_to_eur === null || d.fx_rate_to_eur === undefined
+      ? null
+      : formatNumber(d.fx_rate_to_eur, 4),
+    eur: d.amount_eur === null || d.amount_eur === undefined
+      ? (DCA_DEGRADED.fx_unknown)
+      : formatCurrency(d.amount_eur, 'EUR'),
+  };
+}
+
+/** Un montant servi, ou la raison de son absence — jamais 0. */
+function amountOr(value, reason) {
+  if (value === null || value === undefined) return reason ?? 'non servi';
+  return formatCurrency(value, 'EUR');
+}
+
 function readMonth(m, noTarget) {
+  const outDegraded = labelOrCode(DCA_DEGRADED, m.withdrawals_degraded_reason);
   const degraded = labelOrCode(DCA_DEGRADED, m.degraded_reason);
   const depositedKnown = m.deposited_eur !== null && m.deposited_eur !== undefined;
   let gapReason = null;
@@ -79,17 +102,10 @@ function readMonth(m, noTarget) {
     inProgress: m.status === 'month_in_progress',
     count: m.deposits_count ?? (m.deposits ?? []).length,
     degraded,
-    deposits: (m.deposits ?? []).map((d) => ({
-      id: d.id,
-      date: isoDay(d.date),
-      native: formatCurrency(d.amount, d.currency ?? null),
-      rate: d.currency === 'EUR' || d.fx_rate_to_eur === null || d.fx_rate_to_eur === undefined
-        ? null
-        : formatNumber(d.fx_rate_to_eur, 4),
-      eur: d.amount_eur === null || d.amount_eur === undefined
-        ? (DCA_DEGRADED.fx_unknown)
-        : formatCurrency(d.amount_eur, 'EUR'),
-    })),
+    deposits: (m.deposits ?? []).map(readLine),
+    withdrawn: amountOr(m.withdrawn_eur, outDegraded),
+    net: amountOr(m.net_eur, degraded ?? outDegraded),
+    withdrawals: (m.withdrawals ?? []).map(readLine),
   };
 }
 
@@ -130,6 +146,7 @@ export function dcaView(body, { isLoading = false, isError = false } = {}) {
       incomplete: cov.record_completeness === 'incomplete_before_first_deposit',
       completeness: labelOrCode(DCA_COMPLETENESS, cov.record_completeness),
       earlyCount: cov.purchases_before_first_deposit ?? null,
+      withdrawalsBefore: cov.withdrawals_before_first_month ?? null,
       // `null` quand un achat n'a pas de taux : le compte reste, le total non.
       earlyEur: cov.purchases_before_first_deposit_eur === null || cov.purchases_before_first_deposit_eur === undefined
         ? null

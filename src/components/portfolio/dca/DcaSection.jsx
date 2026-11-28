@@ -13,7 +13,8 @@ import {
  *
  * Sur `GET /portfolio/dca` et `PUT /portfolio/dca/target` (F2-c). Un constat,
  * jamais un conseil : les statuts sont descriptifs, sans couleur de réussite
- * ni d'échec, et l'écart est le montant SERVI, signé.
+ * ni d'échec, et l'écart est le montant SERVI, signé. Retiré et apport net
+ * (F32) sont montrés à côté, hors du jugement du mois.
  */
 export default function DcaSection() {
   const query = usePortfolioDca();
@@ -159,6 +160,14 @@ function MonthsTable({ view }) {
             {c.earlyEur ? ` (${c.earlyEur})` : ''}.</>
         )}
       </p>
+      <p className="text-xs text-text-secondary">
+        Apport net : versé moins retiré. L’écart et la situation portent sur les versements seuls.
+        Une ligne saisie comme « Change » n’entre d’aucun côté ; un change saisi comme un retrait y compte.
+        {c.withdrawalsBefore > 0 && (
+          <> {c.withdrawalsBefore} retrait{c.withdrawalsBefore > 1 ? 's' : ''} antérieur
+            {c.withdrawalsBefore > 1 ? 's' : ''} au premier mois, sans ligne ici.</>
+        )}
+      </p>
       {view.fxNote && <p className="text-xxs text-text-tertiary">Change : {view.fxNote}.</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -166,6 +175,8 @@ function MonthsTable({ view }) {
             <tr className="text-xxs uppercase tracking-wider text-text-tertiary text-left">
               <th className="py-1 pr-4 font-medium">Mois</th>
               <th className="py-1 pr-4 font-medium text-right">Versé</th>
+              <th className="py-1 pr-4 font-medium text-right">Retiré</th>
+              <th className="py-1 pr-4 font-medium text-right">Apport net</th>
               <th className="py-1 pr-4 font-medium text-right">Écart à l’objectif</th>
               <th className="py-1 pr-4 font-medium">Situation</th>
               <th className="py-1 font-medium">Détail</th>
@@ -176,6 +187,8 @@ function MonthsTable({ view }) {
               <tr key={m.key} className="align-top">
                 <td className="py-1.5 pr-4 text-text-primary">{m.month}</td>
                 <td className="py-1.5 pr-4 text-right font-mono font-tabular text-text-primary">{m.deposited}</td>
+                <td className="py-1.5 pr-4 text-right font-mono font-tabular text-text-secondary">{m.withdrawn}</td>
+                <td className="py-1.5 pr-4 text-right font-mono font-tabular text-text-primary">{m.net}</td>
                 <td className="py-1.5 pr-4 text-right font-mono font-tabular text-text-secondary">
                   {m.gap ?? <span className="font-sans text-xs text-text-tertiary">— {m.gapReason}</span>}
                 </td>
@@ -191,6 +204,11 @@ function MonthsTable({ view }) {
                         {d.date} · {d.native}{d.rate ? ` × ${d.rate}` : ''} → {d.eur}
                       </div>
                     ))}
+                  {m.withdrawals.map((d) => (
+                    <div key={d.id ?? d.date} className="font-mono">
+                      retrait {d.date} · {d.native}{d.rate ? ` × ${d.rate}` : ''} → {d.eur}
+                    </div>
+                  ))}
                 </td>
               </tr>
             ))}

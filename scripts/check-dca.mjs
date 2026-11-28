@@ -1,7 +1,8 @@
 /**
  * Portefeuille › DCA — objectif contre versements (F2-c) — sur le payload RÉEL.
  *
- * Fixture : `fixtures/portfolio_dca_2026_11_21.json`, produite par les VRAIES
+ * Fixture : `fixtures/portfolio_dca_2026_11_28.json` (forme v2, retraits et
+ * apport net, F32 ; `gen_portfolio_dca_2026_11_28.py`), produite par les VRAIES
  * routes `GET /api/v1/portfolio/dca` et `PUT /api/v1/portfolio/dca/target` du
  * back, montées dans FastAPI et appelées par HTTP sur une base SQLite
  * d'EXEMPLE (`gen_portfolio_dca_2026_11_21.py`) : les 422 sont ceux de pydantic
@@ -30,7 +31,7 @@ import {
 import { DCA_REASONS, DCA_STATUS_LABELS } from '../src/components/portfolio/dcaLabels.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_dca_2026_11_21.json'), 'utf-8'));
+const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_dca_2026_11_28.json'), 'utf-8'));
 const read = (p) => readFileSync(join(HERE, '..', p), 'utf-8');
 const FILES = [
   'src/utils/portfolioDca.js',
@@ -61,7 +62,7 @@ check('cinq GET à 200', ['dca_target', 'dca_single_bound', 'dca_no_target', 'dc
 check('deux PUT à 200, quatre à 422',
   ['put_ok', 'put_single_bound', 'put_min_zero', 'put_max_zero', 'put_max_below_min', 'put_missing_min'].map((k) => FX[k]._http_status),
   [200, 200, 422, 422, 422, 422]);
-check('corps PLAT, forme v1', [('data' in FX.dca_target.body), FX.dca_target.body.shape_version], [false, 'v1']);
+check('corps PLAT, forme v2', [('data' in FX.dca_target.body), FX.dca_target.body.shape_version], [false, 'v2']);
 
 console.log('\nObjectif 150 à 300 € : cinq statuts, dans l’ordre servi');
 const v = view('dca_target');
@@ -89,6 +90,28 @@ check('note de change servie, rendue telle quelle', v.fxNote, FX.dca_target.body
 check('heure de saisie tranchée, sans fuseau inventé (la base d’exemple n’en sert pas)',
   [v.target.setAt, FX.dca_target.body.target.set_at.endsWith('+00:00')], [`${isoDay(FX.dca_target.body.target.set_at)} à ${FX.dca_target.body.target.set_at.slice(11, 16)}`, false]);
 check('production : le fuseau servi (+00:00) est dit UTC', setAtLabel('2026-09-07T12:56:28.501236+00:00'), '07/09/2026 à 12:56 UTC');
+
+console.log('\nRetraits et apport net (F32) : servis à côté, jamais soustraits des versements');
+check('retiré servi par mois, un zéro est un zéro', v.months.map((m) => sp(m.withdrawn)),
+  ['0,00 €', '0,00 €', '40,00 €', '17,32 €', '200,00 €', '0,00 €', '0,00 €']);
+check('apport net servi, négatif compris', v.months.map((m) => sp(m.net)),
+  ['200,00 €', '350,00 €', '-40,00 €', '92,00 €', '-50,00 €', '320,00 €', '60,00 €']);
+check('septembre : plus retiré que versé, la situation reste jugée sur le versé',
+  [sp(v.months[4].deposited), v.months[4].status], ['150,00 €', 'Dans l’objectif']);
+check('la paire de change de juin n’est dans aucune liste', [v.months[1].withdrawals.length, v.months[1].deposits.length], [0, 2]);
+check('retrait en dollars : date, montant natif, taux, euros servis',
+  v.months[3].withdrawals.map((d) => [d.date, sp(d.native), d.rate, sp(d.eur)]),
+  [['20/08/2026', '$ 20,00', '0,8660', '17,32 €']]);
+check('le retrait d’avant le premier versement est compté', v.coverage.withdrawalsBefore, 1);
+const w = view('dca_withdrawal_fx_unknown').months[5];
+check('retrait sans taux : retiré et net disent le taux, versé et situation restent',
+  [w.withdrawn, w.net, sp(w.deposited), w.status],
+  ['taux de change inconnu', 'taux de change inconnu', '320,00 €', 'Au-dessus de l’objectif']);
+check('versement sans taux : le retiré reste, le net dit le taux',
+  [sp(view('dca_fx_unknown').months[4].withdrawn), view('dca_fx_unknown').months[4].net], ['200,00 €', 'taux de change inconnu']);
+const old = dcaView({ ...FX.dca_target.body, months: [{ month: '2026-05', deposited_eur: 200, gap_eur: 0, status: 'within_target', deposits: [] }] }, ok).months[0];
+check('réponse sans les champs (ancienne forme) : « non servi », jamais 0', [old.withdrawn, old.net, old.withdrawals], ['non servi', 'non servi', []]);
+check('l’écran dit sur quoi porte la situation', /sur les versements seuls/.test(SRC[1]), true);
 
 console.log('\nUne seule borne : rien ne peut être « au-dessus »');
 const s = view('dca_single_bound');
@@ -145,7 +168,7 @@ check('le message de réussite est dans la page (role=status)', /role="status"/.
 console.log('\nLe front ne calcule aucun montant');
 const stripC = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 const code = SRC.map(stripC).join('\n');
-check('aucune soustraction ni somme de champs servis', /(deposited_eur|gap_eur|min_eur|max_eur|amount_eur)\s*[-+*/]/.test(code), false);
+check('aucune soustraction ni somme de champs servis', /(deposited_eur|gap_eur|min_eur|max_eur|amount_eur|withdrawn_eur|net_eur)\s*[-+*/]/.test(code), false);
 check('aucun repli numérique « || 0 » ni « ?? 0 »', /\|\|\s*0\b|\?\?\s*0\b/.test(code), false);
 check('aucun Date ni conversion de fuseau', /new Date|toLocale|Intl\.DateTimeFormat/.test(code), false);
 check('aucun tri des mois', /\.sort\(|\.reverse\(/.test(code), false);
