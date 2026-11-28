@@ -6,6 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import FX from '../scripts/fixtures/portfolio_fx_macro_2026_11_22.json';
+import SPOT from '../scripts/fixtures/portfolio_fx_2026_11_28.json';
 
 const { state } = vi.hoisted(() => ({
   state: { fx: null, macro: null, fxEnabled: [], macroEnabled: [] },
@@ -38,29 +39,30 @@ const wrap = (ui) => (
 );
 
 beforeEach(() => {
-  state.fx = okq(FX.fx.body);
+  state.fx = okq(SPOT.fx.body);
   state.macro = okq(FX.macro.body);
   state.fxEnabled = [];
   state.macroEnabled = [];
 });
 
 describe('Portefeuille › Transactions : taux EUR/USD du jour', () => {
-  it('monte la carte dans une section au défilement, avec la phrase de la source', () => {
+  it('monte la carte dans une section au défilement, avec sa source et son heure', () => {
     const { container } = render(wrap(<PortfolioPage panel="transactions" />));
     const lazy = container.querySelector('#transactions-taux-eurusd');
     expect(lazy).toBeTruthy();
     const card = within(lazy).getByTestId('eurusd-card');
-    expect(within(card).getByText(/1 EUR = 1,0970 USD · 1 USD = 0,9116 EUR/)).toBeTruthy();
-    expect(within(card).getByText('Source et date non servies par le back.')).toBeTruthy();
+    expect(within(card).getByText(/1 EUR = 1,0939 USD · 1 USD = 0,9142 EUR/)).toBeTruthy();
+    expect(card.textContent).toContain('Source : spot yfinance · relevé : 27/11/2026 à 22:29 UTC');
     expect(state.macroEnabled).toEqual([]);
   });
 
   it('source muette : une phrase, aucun 0', () => {
-    state.fx = okq(FX.fx_silent.body);
+    state.fx = okq(SPOT.fx_silent.body);
     render(wrap(<PortfolioPage panel="transactions" />));
     const card = screen.getByTestId('eurusd-card');
     expect(within(card).getByText('Taux non servi par la source pour l’instant.')).toBeTruthy();
     expect(card.textContent).not.toMatch(/0,0000/);
+    expect(card.textContent).toContain('Source : — · relevé : —');
   });
 
   it('panne : état d’erreur, le formulaire reste là', () => {
