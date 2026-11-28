@@ -1882,6 +1882,8 @@ La colonne « Change » lit `fx_rate_source` par `fxRateSource` (`components/por
 
 Finnhub rend les lignes de `/earnings-calendar` de la plus lointaine à la plus ancienne : `nextEarningsRow` (`utils/tickerData.js`) prend la plus proche à venir, **le jour même compris**, comparée comme un jour et non comme un instant ; la carte de la Synthèse et Événements › Calendrier la lisent toutes deux. Jamais `data[0]`. Tout passé = aucune date. `tests/prochainsResultats.test.jsx` ; fixture de la vraie route, transport Finnhub rejoué (`gen_earnings_calendar_2026_11_28.py`).
 
+**F36 — « aucune date » côté calendrier n'est pas « aucune date »** : Finnhub ne couvre pas les places hors États-Unis. Calendrier sans date à venir (ou en échec), `useEarningsFallback` lit `/earnings-surprises` et la carte **nomme la source** (« une seule source, non confirmée ») : la jambe yfinance de cette route et `/calendar-dates` ont le même fournisseur, ce n'est pas un recoupement. Aucune date nulle part : la phrase d'avant reste ; une lecture en échec dit « Date de résultats non lue ». `tests/prochainsResultatsHorsUS.test.jsx`, `gen_earnings_surprises_2026_11_28.py`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

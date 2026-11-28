@@ -1,0 +1,91 @@
+{
+  "_provenance": "corps par la vraie route /api/v1/ticker/{symbol}/earnings-surprises du back (main), vrai YFinanceService dont yfinance.Ticker relit les premieres lignes servies par la production le 2026-11-28 (MCP)",
+  "AIXA.DE": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": [
+        {
+          "Earnings Date": "2027-03-04T11:00:00-05:00",
+          "EPS Estimate": 0.36,
+          "Reported EPS": null,
+          "Surprise(%)": null
+        },
+        {
+          "Earnings Date": "2026-10-29T04:00:00-04:00",
+          "EPS Estimate": 0.31,
+          "Reported EPS": 0.31,
+          "Surprise(%)": 0.16
+        }
+      ],
+      "symbol": "AIXA.DE",
+      "family": "earnings_calendar"
+    }
+  },
+  "RIO.L": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": [
+        {
+          "Earnings Date": "2027-02-18T11:00:00-05:00",
+          "EPS Estimate": null,
+          "Reported EPS": null,
+          "Surprise(%)": null
+        },
+        {
+          "Earnings Date": "2016-03-02T19:00:00-05:00",
+          "EPS Estimate": 2.95,
+          "Reported EPS": 1.87,
+          "Surprise(%)": -36.61
+        }
+      ],
+      "symbol": "RIO.L",
+      "family": "earnings_calendar"
+    }
+  },
+  "6525.T": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": [
+        {
+          "Earnings Date": "2027-02-12T01:00:00-05:00",
+          "EPS Estimate": 66.76,
+          "Reported EPS": null,
+          "Surprise(%)": null
+        },
+        {
+          "Earnings Date": "2026-11-09T00:00:00-05:00",
+          "EPS Estimate": 63.11,
+          "Reported EPS": 61.44,
+          "Surprise(%)": -2.64
+        }
+      ],
+      "symbol": "6525.T",
+      "family": "earnings_calendar"
+    }
+  },
+  "ARDX": {
+    "status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": [
+        {
+          "Earnings Date": "2027-02-18T16:00:00-05:00",
+          "EPS Estimate": 0.03,
+          "Reported EPS": null,
+          "Surprise(%)": null
+        },
+        {
+          "Earnings Date": "2026-11-03T16:00:00-05:00",
+          "EPS Estimate": -0.02,
+          "Reported EPS": null,
+          "Surprise(%)": 100.0
+        }
+      ],
+      "symbol": "ARDX",
+      "family": "earnings_calendar"
+    }
+  }
+}

@@ -70,6 +70,8 @@ export const NAV = [
           get(`${T}/fundamentals`),
           get(`${T}/price-target`),
           get(`${T}/earnings-calendar`),
+          // F36 : lue seulement quand le calendrier ne donne aucune date à venir.
+          get(`${T}/earnings-surprises`),
           get(`${T}/calendar-dates`),
           get(`${T}/dividends-splits`),
           get(`${T}/news`),
@@ -214,6 +216,7 @@ export const NAV = [
         screens: [tick('calendar'), tick('news')],
         backRoutes: [
           get(`${T}/earnings-calendar`),
+          get(`${T}/earnings-surprises`),
           get(`${T}/calendar-dates`),
           get(`${T}/dividends-splits`),
           get(`${T}/news`),

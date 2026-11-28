@@ -933,6 +933,22 @@ export function extractNextEarningsV2(response) {
   };
 }
 
+// F36 : Finnhub ne couvre pas les places hors États-Unis ; l'historique des
+// résultats sert pourtant la date à venir (AIXA.DE 2027-03-04). Une seule source,
+// nommée. Le jour est celui que la source écrit : pas de conversion de fuseau.
+const SURPRISES_SOURCE_NAMES = { yfinance: 'Yahoo Finance', fmp: 'FMP' };
+
+export function extractNextEarningsFromSurprises(response) {
+  const next = extractNextEarningsV2(response);
+  if (!next) return null;
+  const source = SURPRISES_SOURCE_NAMES[response.source] ?? response.source;
+  return {
+    ...next,
+    date: String(next.date).slice(0, 10),
+    sourceNote: `Date lue dans l’historique des résultats (${source}) : une seule source, non confirmée`,
+  };
+}
+
 export function computeDividendGrowth(dividends, index) {
   if (!dividends || dividends.length === 0 || index < 0 || index >= dividends.length) return null;
   const current = dividends[index];

@@ -44,9 +44,14 @@ export default function EventsTimeline({ symbol, currency = null }) {
         type: 'earnings',
         date: nextEarnings.date,
         label: 'Résultats trimestriels',
-        sublabel: nextEarnings.epsEstimated
-          ? `EPS estimé : ${nextEarnings.epsEstimated.toFixed(2)}`
-          : '',
+        sublabel: [
+          nextEarnings.epsEstimated
+            ? `EPS estimé : ${nextEarnings.epsEstimated.toFixed(2)}`
+            : null,
+          nextEarnings.sourceNote,
+        ]
+          .filter(Boolean)
+          .join(' · '),
       });
     }
 
