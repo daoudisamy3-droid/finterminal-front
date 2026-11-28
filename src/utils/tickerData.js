@@ -278,6 +278,20 @@ export function extractNextDividend(response) {
   };
 }
 
+// F37 : côté yfinance, l'historique est un dict date → montant, passé seulement.
+// Le détachement annoncé vient de `/calendar-dates` (lecture `readCalendarDates`),
+// retenu sur `is_upcoming: true` seul. Cette route ne sert aucun montant, et le
+// dernier versé n'est pas celui qui vient.
+export function announcedExDividend(calendar) {
+  if (calendar?.exDividend?.upcoming !== true) return null;
+  const source = calendar.source === 'yfinance' ? 'Yahoo Finance' : calendar.source;
+  return {
+    exDate: calendar.exDividend.date,
+    amount: null,
+    sourceNote: `Date annoncée, lue au calendrier de ${source} ; montant non servi`,
+  };
+}
+
 export function extractNews(response, limit = 3) {
   if (!response || !response.data) return [];
   const d = response.data;

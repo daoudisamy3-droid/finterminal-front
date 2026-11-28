@@ -135,7 +135,10 @@ const read = (p) => readFileSync(join(HERE, '..', p), 'utf-8');
 check('famille déclarée', read('src/lib/api.js').includes("CALENDAR_DATES: 'calendar-dates'"), true);
 check('Synthèse monte la carte compacte', /<KeyDatesCard[^>]*variant="compact"/.test(read('src/pages/ticker-tabs/OverviewTab.jsx')), true);
 check('Calendrier monte la carte complète', /<KeyDatesCard[^>]*variant="full"/.test(read('src/pages/ticker-tabs/CalendarTab.jsx')), true);
-check('UpcomingEventsCard non modifiée', read('src/components/overview/UpcomingEventsCard.jsx').includes('calendar-dates'), false);
+// F37 (2026-11-28) : la Synthèse lit désormais ces dates, pour le détachement
+// annoncé seulement — par le hook et la lecture communs, jamais le corps brut.
+check('Synthèse : le détachement annoncé passe par la lecture commune', read('src/hooks/useTickerDividends.js').includes('useTickerCalendarDates'), true);
+check('UpcomingEventsCard ne lit pas le corps brut', read('src/components/overview/UpcomingEventsCard.jsx').includes('calendar-dates'), false);
 check('NextEarningsCard non modifiée', read('src/components/calendar/NextEarningsCard.jsx').includes('calendar-dates'), false);
 check('manifeste : route déclarée deux fois (Synthèse, Événements)', (read('src/navigation/manifest.js').match(/calendar-dates/g) ?? []).length, 2);
 const card = read('src/components/calendar/KeyDatesCard.jsx');

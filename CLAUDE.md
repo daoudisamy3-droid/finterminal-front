@@ -1884,6 +1884,8 @@ Finnhub rend les lignes de `/earnings-calendar` de la plus lointaine à la plus 
 
 **F36 — « aucune date » côté calendrier n'est pas « aucune date »** : Finnhub ne couvre pas les places hors États-Unis. Calendrier sans date à venir (ou en échec), `useEarningsFallback` lit `/earnings-surprises` et la carte **nomme la source** (« une seule source, non confirmée ») : la jambe yfinance de cette route et `/calendar-dates` ont le même fournisseur, ce n'est pas un recoupement. Aucune date nulle part : la phrase d'avant reste ; une lecture en échec dit « Date de résultats non lue ». `tests/prochainsResultatsHorsUS.test.jsx`, `gen_earnings_surprises_2026_11_28.py`.
 
+**F37 — l'historique des dividendes ne dit rien de l'avenir** : côté yfinance, `/dividends-splits` rend un dict date → montant, passé seulement. Sans date à venir (ou en échec), `useTickerDividends` lit `/calendar-dates` et ne retient que `ex_dividend.is_upcoming: true` (`announcedExDividend`) : date et source nommées, **aucun montant** (la route n'en sert pas, jamais le dernier versé). Lecture en échec et aucune date : « Dividende non lu », jamais « Pas d'événements à venir ». `tests/dividendeAnnonce.test.jsx`, `gen_dividende_annonce_2026_11_28.py`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
