@@ -7,7 +7,7 @@ import { formatCurrency } from '../../utils/format';
 import { formatDateLong, formatDateRelative } from '../../utils/date';
 
 export default function UpcomingEventsCard({ symbol, currency = null }) {
-  const { data: nextEarnings, isLoading: eLoading } =
+  const { data: nextEarnings, isLoading: eLoading, isError: eError } =
     useTickerEarningsCalendar(symbol);
   const { data: nextDiv, isLoading: dLoading } = useTickerDividends(symbol);
 
@@ -24,7 +24,7 @@ export default function UpcomingEventsCard({ symbol, currency = null }) {
   if (!nextEarnings && !nextDiv) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-5 min-h-[180px] flex items-center justify-center">
-        <DataUnavailable reason="Pas d'événements à venir" />
+        <DataUnavailable reason={eError ? 'Date de résultats non lue' : "Pas d'événements à venir"} />
       </div>
     );
   }
@@ -35,6 +35,9 @@ export default function UpcomingEventsCard({ symbol, currency = null }) {
         Prochains événements
       </div>
       <div className="space-y-4">
+        {eError && (
+          <div className="text-xs text-text-tertiary">Date de résultats non lue</div>
+        )}
         {nextEarnings && nextEarnings.date && (
           <div className="flex items-start gap-3">
             <Calendar
@@ -54,6 +57,11 @@ export default function UpcomingEventsCard({ symbol, currency = null }) {
                   ? 'aujourd’hui'
                   : formatDateRelative(nextEarnings.date)}
               </div>
+              {nextEarnings.sourceNote && (
+                <div className="text-xxs text-text-tertiary mt-0.5">
+                  {nextEarnings.sourceNote}
+                </div>
+              )}
             </div>
           </div>
         )}

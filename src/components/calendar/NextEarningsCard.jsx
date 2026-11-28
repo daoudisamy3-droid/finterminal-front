@@ -5,7 +5,7 @@ import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '..
 import { formatDateLong } from '../../utils/date';
 
 export default function NextEarningsCard({ symbol, currency = null }) {
-  const { data: nextEarnings, isLoading } = useTickerNextEarnings(symbol);
+  const { data: nextEarnings, isLoading, isError } = useTickerNextEarnings(symbol);
   const currencySymbol = symbolFor(currency);
 
   if (isLoading) {
@@ -25,7 +25,7 @@ export default function NextEarningsCard({ symbol, currency = null }) {
             Prochains résultats trimestriels
           </h3>
         </div>
-        <DataUnavailable reason="Aucun prochain earnings annoncé" />
+        <DataUnavailable reason={isError ? 'Date de résultats non lue' : 'Aucun prochain earnings annoncé'} />
       </div>
     );
   }
@@ -54,6 +54,9 @@ export default function NextEarningsCard({ symbol, currency = null }) {
             ? 'aujourd’hui'
             : `dans ${nextEarnings.daysUntil} jour${nextEarnings.daysUntil > 1 ? 's' : ''}`}
         </div>
+        {nextEarnings.sourceNote && (
+          <div className="text-xxs text-text-tertiary mt-1">{nextEarnings.sourceNote}</div>
+        )}
       </div>
       <div className="border-t border-border pt-3 space-y-1.5 text-sm">
         <div className="flex justify-between">
