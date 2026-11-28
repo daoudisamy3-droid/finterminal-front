@@ -17,11 +17,9 @@
  *   gas_storage  `GET /api/v1/macro/energy/gas-storage` — les 8 lignes, dont
  *                trois sont les totaux de trois autres
  *
- * UN SEUL CAS SYNTHÉTIQUE, et il est nommé : un bloc `seasonal` REMPLI, faute
- * de clé EIA en production ce jour-là. Il suit la forme documentée par le back
- * (`docs/eia-energy.md` §1) et sert à vérifier la propriété qui compte — le
- * jour où la clé est posée, la section se remplit SANS autre changement du
- * front. Le reste vient de la mesure.
+ * Le bloc `seasonal` REMPLI a sa propre fixture,
+ * `energy_seasonal_2026_11_28.json` (F29) : le cas synthétique d'origine
+ * supposait une forme que le back ne sert pas.
  *
  *     node scripts/check-energy.mjs
  */
@@ -376,56 +374,50 @@ check('le libellé nie explicitement la panne', seasonal.unavailableReasonLabel.
 check('et aucun vocabulaire d’incident ne s’y ajoute', /erreur|incident|échec|indisponible temporairement/i.test(JSON.stringify(seasonal)), false);
 
 /**
- * LA PROPRIÉTÉ QUI COMPTE — LE JOUR OÙ LA CLÉ EST POSÉE, LA SECTION SE REMPLIT
- * SANS AUTRE CHANGEMENT DU FRONT.
- *
- * SEUL CAS SYNTHÉTIQUE DE CE FICHIER, et il est là pour ça. Forme documentée
- * par le back (`docs/eia-energy.md` §1) : `seasonal` est indexé PAR SÉRIE, donc
- * une route v2 fausse ne sortirait que ses propres séries en
- * `series_unreachable` sans faire tomber le bloc. Le rendu itère sur les séries
- * SERVIES et ne connaît aucune liste de clés écrite côté front — c'est ce que
- * cette vérification prouve.
+ * LE BLOC REMPLI (F29), SUR LA MESURE. La clé a été posée et le bloc sort avec
+ * `five_year_average`, `deviation` et `deviation_pct` — PAS avec `value`, la
+ * forme que ce fichier avait supposée : l'écran affichait sept tirets sous un
+ * contrôle vert. Fixture : la vraie route nourrie des CSV publics et de
+ * l'historique EIA, recoupée avec la production sur les sept séries
+ * (`finterminal-back/docs/phase0/eia-saisonnier.md`).
  */
-const SEASONAL_FILLED = {
-  status: 'ok',
-  route_names_verified: true,
-  series: {
-    crude_commercial: {
-      key: 'crude_commercial',
-      label: 'Écart du brut commercial à sa moyenne 5 ans',
-      unit: 'million barrels',
-      status: 'ok',
-      value: -11.4,
-      previous: -9.8,
-      change_1w: -1.6,
-      change_1w_pct: null,
-      change_1w_pct_unavailable_reason: 'negative_base',
-      year_ago: 4.2,
-      change_1y_pct: null,
-      change_1y_pct_unavailable_reason: 'negative_base',
-    },
-    crude_cushing: {
-      key: 'crude_cushing',
-      label: 'Écart de Cushing à sa moyenne 5 ans',
-      unit: 'million barrels',
-      status: 'unavailable',
-      unavailable_reason: 'series_unreachable',
-      value: null,
-    },
-  },
-};
-const filled = seasonalView(SEASONAL_FILLED);
+const SEASONAL_PAYLOAD = JSON.parse(
+  readFileSync(join(HERE, 'fixtures', 'energy_seasonal_2026_11_28.json'), 'utf-8')
+).petroleum;
+const filled = petroleumView(SEASONAL_PAYLOAD).seasonal;
+const bySeries = Object.fromEntries(filled.entries.map((e) => [e.key, e]));
 check('un bloc saisonnier rempli sort de l’attente', filled.pending, false);
-check('et rend ses séries servies, sans liste de clés côté front', filled.entries.map((e) => e.key), ['crude_commercial', 'crude_cushing']);
-check('le libellé court local prend le relais quand il existe', filled.entries[0].label, petroleumShortLabel('crude_commercial'));
-check('une série injoignable ne fait pas tomber le bloc', [filled.status, filled.entries[1].status], ['ok', 'unavailable']);
-check('et sa raison est traduite', filled.entries[1].unavailableReasonLabel, 'Série non servie par l’API v2 de l’EIA.');
+check('et rend les sept séries servies', filled.entries.map((e) => e.key), Object.keys(SEASONAL_PAYLOAD.data.blocks.seasonal.series));
+check('sept, aucune avalée', filled.entries.length, 7);
 check(
-  'un écart NÉGATIF à la moyenne garde la règle de base négative',
-  [filled.entries[0].week.percentRefused, filled.entries[0].week.absoluteText],
-  [true, '-1,60 M bbl']
+  'aucune carte ne reste vide ni en tiret',
+  filled.entries.filter((e) => [e.deviationText, e.deviationPctText, e.averageText].some((t) => !t || t === '—')).map((e) => e.key),
+  []
 );
-check('le bloc dit si les noms de route ont été mesurés', filled.routeNamesVerified, true);
+check('stocks : écart en millions de barils', bySeries.crude_commercial.deviationText, '-13,64 M bbl');
+check('et sa proportion', bySeries.crude_commercial.deviationPctText, '-3,15 %');
+check('et la moyenne dont il part', bySeries.crude_commercial.averageText, '432,54 M bbl');
+check('avec ses années', bySeries.crude_commercial.window, '2021-2025');
+check('un écart positif porte son signe', bySeries.gasoline.deviationText, '+5,22 M bbl');
+check('production : en milliers de barils par jour', bySeries.domestic_production.deviationText, '+1 261 kb/j');
+check('raffinage : écart en POINTS', bySeries.refinery_utilization.deviationText, '+6,9 pt');
+check('et proportion relative à côté, distincte', bySeries.refinery_utilization.deviationPctText, '+7,58 %');
+check('libellé court local', bySeries.distillate.label, petroleumShortLabel('distillate'));
+check('la règle de calcul est relayée telle quelle', filled.method, SEASONAL_PAYLOAD.data.blocks.seasonal.method);
+check('le bloc dit que les noms de route sont mesurés', filled.routeNamesVerified, true);
+
+/** Dérivé de la mesure : une série injoignable sort seule, avec sa raison. */
+const partial = seasonalView({
+  ...SEASONAL_PAYLOAD.data.blocks.seasonal,
+  series: {
+    crude_cushing: { key: 'crude_cushing', status: 'unavailable', unavailable_reason: 'series_unreachable' },
+    gasoline: { key: 'gasoline', status: 'unavailable', unavailable_reason: 'insufficient_history' },
+  },
+});
+check('une série injoignable ne fait pas tomber le bloc', [partial.status, partial.entries[0].status], ['ok', 'unavailable']);
+check('et sa raison est traduite', partial.entries[0].unavailableReasonLabel, 'Série non servie par l’API v2 de l’EIA.');
+check('un historique trop court a sa phrase', partial.entries[1].unavailableReasonLabel, 'Historique trop court pour une moyenne sur 5 ans.');
+check('et aucun chiffre n’est fabriqué', [partial.entries[0].deviationText, partial.entries[0].averageText], ['—', '—']);
 
 /* ======================================== PORTEFEUILLE, SANS SIGNAL */
 
@@ -486,6 +478,8 @@ const ENERGY_LABELS = JSON.stringify([
   energyReasonLabel('eia_key_missing'),
   energyReasonLabel('negative_base'),
   energyReasonLabel('series_unreachable'),
+  energyReasonLabel('insufficient_history'),
+  energyReasonLabel('current_value_missing'),
 ]).toLowerCase();
 
 for (const word of FORBIDDEN_ENERGY_WORDS) {
