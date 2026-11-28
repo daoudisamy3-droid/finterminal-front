@@ -201,7 +201,7 @@ function Check({ view }) {
                       {m.isin ? ` · ISIN ${m.isin}` : ''}
                     </p>
                     <p className="text-text-tertiary">
-                      Liste du {m.listDate} · lue le {m.snapshotDate} · <Evidence url={m.evidenceUrl} />
+                      Liste du {m.listDate} · relevée le {m.snapshotDate} · <Evidence url={m.evidenceUrl} />
                     </p>
                   </li>
                 ))}
@@ -233,7 +233,7 @@ function Sources({ view }) {
         <table className="w-full text-sm">
           <thead className="bg-bg-card text-text-secondary text-xs">
             <tr>
-              {['Source', 'Date de la liste', 'Daté par la source', 'Lue le', 'Entrées', 'Dernier passage'].map((h) => (
+              {['Source', 'Date de la liste', 'Daté par la source', 'Liste relevée le', 'Vérifiée le', 'Entrées', 'Dernier passage'].map((h) => (
                 <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
               ))}
             </tr>
@@ -279,6 +279,7 @@ function SourceRow({ s }) {
         <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{s.listDate}</td>
         <td className="px-3 py-2">{s.datesItsFile}</td>
         <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{s.snapshotDate}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{s.checkedOn}</td>
         <td className="px-3 py-2 font-mono font-tabular">{s.rows}</td>
         <td className="px-3 py-2 text-xs">
           {s.outcome ?? '—'}
@@ -287,7 +288,7 @@ function SourceRow({ s }) {
       </tr>
       {(s.note || s.licence) && (
         <tr>
-          <td colSpan={6} className="px-3 pb-2 text-xxs text-text-tertiary">
+          <td colSpan={7}className="px-3 pb-2 text-xxs text-text-tertiary">
             {s.note && <span className="block">{s.note}</span>}
             {s.licence && <span className="block">Licence : {s.licence}</span>}
           </td>
@@ -307,7 +308,7 @@ function Entries({ view }) {
           <table className="w-full text-sm">
             <thead className="bg-bg-card text-text-secondary text-xs">
               <tr>
-                {['Nom publié', 'Source', 'Motif publié', 'Liste du', 'Lue le', 'Pièce'].map((h) => (
+                {['Nom publié', 'Source', 'Motif publié', 'Liste du', 'Liste relevée le', 'Pièce'].map((h) => (
                   <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
                 ))}
               </tr>
