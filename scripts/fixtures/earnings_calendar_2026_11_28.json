@@ -1,0 +1,102 @@
+{
+  "_provenance": "corps par la vraie route /api/v1/ticker/{symbol}/earnings-calendar du back (main), vrai FinnhubClient dont le transport relit les lignes servies par la production le 2026-11-28 (MCP) ; AIXA.DE : Finnhub saute (hors US), source none",
+  "TTAN": {
+    "status": 200,
+    "body": {
+      "source": "finnhub",
+      "data": [
+        {
+          "date": "2027-03-10",
+          "symbol": "TTAN",
+          "actualEarningResult": null,
+          "estimatedEarning": 0.341,
+          "revenueActual": null,
+          "revenueEstimate": 300152023,
+          "quarter": 4,
+          "year": 2027
+        },
+        {
+          "date": "2026-12-03",
+          "symbol": "TTAN",
+          "actualEarningResult": null,
+          "estimatedEarning": 0.2676,
+          "revenueActual": null,
+          "revenueEstimate": 292232611,
+          "quarter": 3,
+          "year": 2027
+        }
+      ],
+      "symbol": "TTAN",
+      "family": "earnings_calendar"
+    }
+  },
+  "EOG": {
+    "status": 200,
+    "body": {
+      "source": "finnhub",
+      "data": [
+        {
+          "date": "2027-05-03",
+          "symbol": "EOG",
+          "actualEarningResult": null,
+          "estimatedEarning": 4.7397,
+          "revenueActual": null,
+          "revenueEstimate": 7909315696,
+          "quarter": 1,
+          "year": 2027
+        },
+        {
+          "date": "2027-02-22",
+          "symbol": "EOG",
+          "actualEarningResult": null,
+          "estimatedEarning": 5.5793,
+          "revenueActual": null,
+          "revenueEstimate": 8563953953,
+          "quarter": 4,
+          "year": 2026
+        },
+        {
+          "date": "2026-11-05",
+          "symbol": "EOG",
+          "actualEarningResult": 4.87,
+          "estimatedEarning": 4.4996,
+          "revenueActual": 8549000000,
+          "revenueEstimate": 7471150285,
+          "quarter": 3,
+          "year": 2026
+        }
+      ],
+      "symbol": "EOG",
+      "family": "earnings_calendar"
+    }
+  },
+  "ARDX": {
+    "status": 200,
+    "body": {
+      "source": "finnhub",
+      "data": [
+        {
+          "date": "2026-11-03",
+          "symbol": "ARDX",
+          "actualEarningResult": 0,
+          "estimatedEarning": -0.0183,
+          "revenueActual": 127655000,
+          "revenueEstimate": 130302409,
+          "quarter": 3,
+          "year": 2026
+        }
+      ],
+      "symbol": "ARDX",
+      "family": "earnings_calendar"
+    }
+  },
+  "AIXA.DE": {
+    "status": 200,
+    "body": {
+      "source": "none",
+      "data": [],
+      "symbol": "AIXA.DE",
+      "family": "earnings_calendar"
+    }
+  }
+}

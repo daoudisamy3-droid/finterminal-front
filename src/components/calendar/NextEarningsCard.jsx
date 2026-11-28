@@ -50,7 +50,9 @@ export default function NextEarningsCard({ symbol, currency = null }) {
           {formatDateLong(nextEarnings.date)}
         </div>
         <div className={`text-sm font-mono ${daysColor}`}>
-          dans {nextEarnings.daysUntil} jour{nextEarnings.daysUntil > 1 ? 's' : ''}
+          {nextEarnings.daysUntil === 0
+            ? 'aujourd’hui'
+            : `dans ${nextEarnings.daysUntil} jour${nextEarnings.daysUntil > 1 ? 's' : ''}`}
         </div>
       </div>
       <div className="border-t border-border pt-3 space-y-1.5 text-sm">

@@ -1878,6 +1878,10 @@ La colonne « Change » lit `fx_rate_source` par `fxRateSource` (`components/por
 
 `FX_CONVERSION_OUT` / `FX_CONVERSION_IN` (back `#656`) : « Change — sortie » / « Change — entrée » dans le menu et le registre, mêmes cases et même garde de signe qu'un retrait (`CASH_MOVEMENTS`), une devise par ligne. Requalifier = modifier la ligne et changer le seul « Sens ». La carte Liquidités les liste à part (`fx_conversions_*` de `cash_diagnostics`), sinon la somme quitterait « Versements » et « Retraits » sans paraître ailleurs. `check:transaction`, `check:cash` ; fixture des vraies routes sur une base d'exemple (`gen_transactions_change_2026_11_28.py`). L'écran ne devine aucune paire.
 
+### Fiche action — la prochaine date de résultats (F35)
+
+Finnhub rend les lignes de `/earnings-calendar` de la plus lointaine à la plus ancienne : `nextEarningsRow` (`utils/tickerData.js`) prend la plus proche à venir, **le jour même compris**, comparée comme un jour et non comme un instant ; la carte de la Synthèse et Événements › Calendrier la lisent toutes deux. Jamais `data[0]`. Tout passé = aucune date. `tests/prochainsResultats.test.jsx` ; fixture de la vraie route, transport Finnhub rejoué (`gen_earnings_calendar_2026_11_28.py`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
