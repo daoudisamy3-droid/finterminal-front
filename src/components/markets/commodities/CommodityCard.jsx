@@ -2,6 +2,7 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import { COMMODITY_LABELS, USX_KEYS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
+import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -23,6 +24,7 @@ export default function CommodityCard({ commodityKey, item }) {
   const label = COMMODITY_LABELS[commodityKey] || commodityKey;
   const hasPrice = display.price !== null && display.price !== undefined && !Number.isNaN(display.price);
   const changeColor = pnlTextHex(C, display.change);
+  const reason = item ? changeReason(item) : null;
 
   return (
     <div
@@ -48,6 +50,7 @@ export default function CommodityCard({ commodityKey, item }) {
             style={{ color: C.textTertiary }}
           >
             {item?.symbol || '—'}
+            {item && ` · ${sessionLabel(item.price_date)}`}
           </div>
         </div>
         <span
@@ -81,6 +84,8 @@ export default function CommodityCard({ commodityKey, item }) {
               </span>
             )}
           </>
+        ) : reason ? (
+          `— (${reason})`
         ) : (
           '—'
         )}

@@ -4,6 +4,8 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import { INDEX_LABELS } from '../labels';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
+import MissingChangeNote from '../shared/MissingChangeNote';
+import { changeReason, sessionDay } from '../../../utils/marketSession';
 import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -23,6 +25,7 @@ const COLUMNS = [
   { key: 'name', label: 'Indice', align: 'left', sortKey: 'name' },
   { key: 'price', label: 'Prix', align: 'right', sortKey: 'price' },
   { key: 'percent_change', label: 'Var. jour', align: 'right', sortKey: 'percent_change' },
+  { key: 'price_date', label: 'Séance', align: 'right', sortKey: 'price_date' },
   { key: 'perf_5d_pct', label: '5j', align: 'right', sortKey: 'perf_5d_pct' },
   { key: 'perf_1mo_pct', label: '1m', align: 'right', sortKey: 'perf_1mo_pct' },
   { key: 'perf_ytd_pct', label: 'YTD', align: 'right', sortKey: 'perf_ytd_pct' },
@@ -136,7 +139,12 @@ export default function IndicesTable({ data }) {
                   ? formatNumber(row.price, row.price >= 1000 ? 2 : 4)
                   : '—'}
               </td>
-              <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.percent_change)}</td>
+              <td className="py-2 px-3 text-right text-[12px]" title={changeReason(row) ?? undefined}>
+                {pctCell(C, row.percent_change)}
+              </td>
+              <td className="py-2 px-3 text-right text-[11px] font-mono font-tabular" style={{ color: C.textSecondary }}>
+                {sessionDay(row.price_date)}
+              </td>
               <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_5d_pct)}</td>
               <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_1mo_pct)}</td>
               <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_ytd_pct)}</td>
@@ -150,6 +158,9 @@ export default function IndicesTable({ data }) {
           ))}
         </tbody>
       </table>
+      <div className="px-3 pb-2">
+        <MissingChangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
+      </div>
     </div>
   );
 }
