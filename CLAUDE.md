@@ -1890,6 +1890,10 @@ Finnhub rend les lignes de `/earnings-calendar` de la plus lointaine à la plus 
 
 `extractDividendsList` et `extractSplitsList` rendent `null` quand rien n'a été lu (route en 503, ou une seule jambe servie à `null`) et `[]` quand la source a répondu sans rien : « Dividendes non lus » / « Splits non lus » d'un côté, « Aucun dividende dans l'historique servi » / « Aucun split historique » de l'autre. Jamais « Cette société ne verse pas de dividende » : aucune réponse ne le dit. Test : `tests/dividendesNonLus.test.jsx`.
 
+### Fiche action — surprises de résultats anciennes (F39)
+
+Yahoo ne sert pour `RIO` que des publications de 2002 à 2008 (`RIO.L` s'arrête en 2016). `EarningsSurprisesTable` dit la période couverte et compte des « publications » (jamais des « trimestres » : RIO publie par semestre) ; quand la plus récente a plus de 18 mois (`surprisesCoverage`), **aucun Beat Rate** et une phrase dit que la source n'a rien de plus récent. Les lignes datées restent. `check:analysts`, `tests/surprisesAnciennes.test.jsx` ; fixture de la vraie route, `yfinance.Ticker` rejoué (`gen_surprises_anciennes_2026_11_28.py`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { computeBeatRate } from '../../utils/tickerData';
+import { computeBeatRate, surprisesCoverage } from '../../utils/tickerData';
 import { formatNumber, formatPercent, formatLargeNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
 export default function EarningsSurprisesTable({ surprises, currency = null }) {
   const currencySymbol = symbolFor(currency);
+  const coverage = surprisesCoverage(surprises);
   const beatRate = useMemo(() => computeBeatRate(surprises), [surprises]);
 
   if (!surprises || surprises.length === 0) {
@@ -36,10 +37,18 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
   return (
     <div className="bg-bg-card border border-border rounded-card overflow-hidden">
       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-text-primary">
-          Surprises historiques ({surprises.length} trimestres)
-        </h3>
-        {beatRate !== null && (
+        <div>
+          {/* « Publications » : RIO publie par semestre, pas par trimestre. */}
+          <h3 className="text-sm font-semibold text-text-primary">
+            Surprises historiques ({coverage.count} publication{coverage.count > 1 ? 's' : ''})
+          </h3>
+          <div className="text-xs text-text-tertiary">
+            {coverage.count > 1
+              ? `Du ${formatDateShort(coverage.oldest)} au ${formatDateShort(coverage.newest)}`
+              : `Le ${formatDateShort(coverage.newest)}`}
+          </div>
+        </div>
+        {!coverage.stale && beatRate !== null && (
           <div className="text-xs">
             <span className="text-text-secondary mr-2">Beat Rate :</span>
             <span
@@ -54,12 +63,18 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
           </div>
         )}
       </div>
+      {coverage.stale && (
+        <p className="px-4 py-2 border-b border-border text-xs text-text-secondary">
+          La source n’a aucune publication plus récente que le {formatDateShort(coverage.newest)} : pas de Beat
+          Rate sur des résultats aussi anciens.
+        </p>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-border">
               <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
-                Trimestre
+                Publication
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
                 EPS Estimé
