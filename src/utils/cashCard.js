@@ -139,9 +139,9 @@ export function cashCardView({
  * de change réalisée, et les confondre ferait passer une dérive pour une
  * erreur.
  *
- * Chaque terme est omis quand sa valeur manque : le back met les six
- * composantes à `null` d'un coup dès qu'un mouvement n'est pas convertible, et
- * une ligne « — » n'apprendrait rien.
+ * Chaque terme est omis quand sa valeur manque : le back met les composantes à
+ * `null` d'un coup dès qu'un mouvement n'est pas convertible, et une ligne « — »
+ * n'apprendrait rien.
  */
 function diagnosticTerms(diagnostics) {
   if (!diagnostics) return [];
@@ -160,6 +160,12 @@ function diagnosticTerms(diagnostics) {
     isMissing(d.withdrawals_eur)
       ? null
       : `Retraits : ${eur(d.withdrawals_eur)}${count(d.withdrawals_count)}.`,
+    isMissing(d.fx_conversions_out_eur)
+      ? null
+      : `Changes, sorties : ${eur(d.fx_conversions_out_eur)}${count(d.fx_conversions_out_count)}.`,
+    isMissing(d.fx_conversions_in_eur)
+      ? null
+      : `Changes, entrées : ${eur(d.fx_conversions_in_eur)}${count(d.fx_conversions_in_count)}.`,
     isMissing(d.purchases_eur) ? null : `Achats : ${eur(d.purchases_eur)}.`,
     isMissing(d.sales_eur) ? null : `Ventes : ${eur(d.sales_eur)}.`,
     isMissing(d.dividends_eur) ? null : `Dividendes : ${eur(d.dividends_eur)}.`,

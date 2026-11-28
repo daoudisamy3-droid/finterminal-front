@@ -14,6 +14,8 @@
  *     node scripts/check-transaction-form.mjs
  */
 
+import { readFileSync } from 'node:fs';
+
 import {
   clientErrors,
   fieldErrors,
@@ -210,12 +212,14 @@ check('son libellé français est « Retrait »', TRANSACTION_TYPES.WITHDRAWAL, 
 // type que le front ignore s'affiche en tiret, indiscernable d'une absence.
 // C'est ce tiret que ce contrôle interdit pour le retrait.
 check('la table ne rend PAS le tiret du type inconnu', transactionTypeLabel('WITHDRAWAL'), 'Retrait');
-check('les cinq types du back sont tous mappés', Object.keys(TRANSACTION_TYPES), [
+// Cinq puis SEPT : le back `#656` (D65-2a) sert les deux jambes d'un change.
+// La liste reste exacte et ordonnée, c'est elle qui fait le menu.
+check('les sept types du back sont tous mappés', Object.keys(TRANSACTION_TYPES), [
   'BUY', 'SELL', 'DIVIDEND', 'DEPOSIT', 'WITHDRAWAL',
+  'FX_CONVERSION_OUT', 'FX_CONVERSION_IN',
 ]);
-// Non-régression : un sixième type que le back ne sert pas (la conversion de
-// devise, hors périmètre) doit rester INCONNU du front plutôt que d'être
-// deviné. C'est le tiret qui est la bonne réponse là.
+// Non-régression : un type que le back ne sert pas doit rester INCONNU du
+// front plutôt que d'être deviné. C'est le tiret qui est la bonne réponse là.
 check('un type que le back ne sert pas reste inconnu', transactionTypeLabel('CURRENCY_CONVERSION'), null);
 check('et un type absurde aussi', transactionTypeLabel('RETRAIT'), null);
 
@@ -400,6 +404,49 @@ check(
   'le refus « ni quantity ni unit_price » marque les deux cases',
   Object.keys(fieldErrors(refusOrdreSurRetrait)).sort(),
   ['quantity', 'unit_price']
+);
+
+// --- les deux jambes d'un change (F33) -------------------------------------
+//
+// Fixture des VRAIES routes (`gen_transactions_change_2026_11_28.py`) : un
+// retrait et un versement en dollars requalifiés par `PUT`.
+
+console.log('\nChange — les deux jambes');
+
+const change = JSON.parse(
+  readFileSync(new URL('./fixtures/transactions_change_2026_11_28.json', import.meta.url), 'utf8')
+);
+
+check('chaque type servi par le registre a un libellé', change.rows.map((r) => transactionTypeLabel(r.transaction_type)), [
+  'Versement', 'Change — sortie', 'Change — entrée',
+]);
+check('la sortie est un mouvement de trésorerie', isCashMovement('FX_CONVERSION_OUT'), true);
+check('l entrée aussi', isCashMovement('FX_CONVERSION_IN'), true);
+
+// REQUALIFIER est le geste de ce lot : la ligne servie est rouverte dans le
+// formulaire (null devient ''), seul le type change, et le corps ne doit porter
+// ni le ticker CASH ni un champ d'ordre.
+const servie = Object.fromEntries(
+  Object.entries(change.rows[1]).map(([k, v]) => [k, v ?? ''])
+);
+check('requalifier envoie la même forme qu un retrait', transactionPayload(servie), {
+  date: '2026-03-03',
+  transaction_type: 'FX_CONVERSION_OUT',
+  currency: 'EUR',
+  net_cash_flow: 72.74,
+  notes: null,
+});
+check('une sortie négative est bloquée avant le back', clientErrors({ ...servie, net_cash_flow: '-10' }), {
+  net_cash_flow: 'le sens est porté par le type, saisir le montant sorti en positif',
+});
+check('une entrée sans montant le nomme', clientErrors({ ...servie, transaction_type: 'FX_CONVERSION_IN', net_cash_flow: '' }), {
+  net_cash_flow: 'le montant entré est obligatoire',
+});
+check('le back refuse la même saisie en 422', change.refused.status, 422);
+check(
+  'et son refus atterrit sous le montant',
+  Object.keys(fieldErrors({ response: { data: change.refused.body } })),
+  ['net_cash_flow']
 );
 
 console.log(

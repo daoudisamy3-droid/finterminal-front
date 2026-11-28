@@ -1872,6 +1872,10 @@ Carte en tête de `SecFilingsPane`, sur `GET /ticker/{s}/tenk-sections` (back `#
 
 La colonne « Change » lit `fx_rate_source` par `fxRateSource` (`components/portfolio/labels.js`) : `auto_bce` « BCE », `auto_cours` « cours du moment », `manual` « saisi », `auto` « auto » (lignes anciennes, source non notée), avec une explication au survol. Source absente ou inconnue : le taux seul. `check:fx-rate-source`, `tests/fxRateSource.test.jsx` ; fixture des vraies routes sur une base d'exemple, réseau réel (`gen_transactions_fx_source_2026_11_28.py`).
 
+### Portefeuille › Transactions — les deux jambes d'un change (F33)
+
+`FX_CONVERSION_OUT` / `FX_CONVERSION_IN` (back `#656`) : « Change — sortie » / « Change — entrée » dans le menu et le registre, mêmes cases et même garde de signe qu'un retrait (`CASH_MOVEMENTS`), une devise par ligne. Requalifier = modifier la ligne et changer le seul « Sens ». La carte Liquidités les liste à part (`fx_conversions_*` de `cash_diagnostics`), sinon la somme quitterait « Versements » et « Retraits » sans paraître ailleurs. `check:transaction`, `check:cash` ; fixture des vraies routes sur une base d'exemple (`gen_transactions_change_2026_11_28.py`). L'écran ne devine aucune paire.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

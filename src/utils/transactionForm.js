@@ -44,8 +44,12 @@ export function suggestedNet(type, quantity, unitPrice, fees) {
   return String(Math.round(net * 100) / 100);
 }
 
+// Dit sous la case « Sens » quand le type est une jambe de change.
+const CHANGE_HINT = 'Une ligne par devise. Un change n’est pas compté comme versement.';
+
 /**
- * Les deux mouvements de TRÉSORERIE, et le vocabulaire de chacun.
+ * Les mouvements de TRÉSORERIE, et le vocabulaire de chacun : versement,
+ * retrait, et les deux jambes d'un change (F33, back `#656`).
  *
  * Le back leur impose exactement le même contrat (`CASH_MOVEMENTS` dans
  * `app/routes/portfolio.py`) : `net_cash_flow` **strictement positif**, ni
@@ -61,6 +65,8 @@ export function suggestedNet(type, quantity, unitPrice, fees) {
 export const CASH_MOVEMENTS = {
   DEPOSIT: { participle: 'versé', amountLabel: 'Montant versé' },
   WITHDRAWAL: { participle: 'retiré', amountLabel: 'Montant retiré' },
+  FX_CONVERSION_OUT: { participle: 'sorti', amountLabel: 'Montant sorti', hint: CHANGE_HINT },
+  FX_CONVERSION_IN: { participle: 'entré', amountLabel: 'Montant entré', hint: CHANGE_HINT },
 };
 
 /** Le type est-il un mouvement de trésorerie plutôt qu'un ordre ? */
