@@ -80,8 +80,8 @@ function SplitsTable({ rows }) {
                 {r.exchange}
               </td>
               <td className="py-2 px-3 text-xs text-text-secondary">
-                {r.ratio !== null ? (
-                  <span className="font-mono font-tabular text-[13px] text-text-primary">{r.ratio}</span>
+                {r.ratioText !== null ? (
+                  <span className="font-mono font-tabular text-[13px] text-text-primary">{r.ratioText}</span>
                 ) : (
                   <span className="text-xxs text-text-tertiary">— · {r.ratioReason ?? 'raison non servie'}</span>
                 )}

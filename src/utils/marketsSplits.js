@@ -87,6 +87,16 @@ export function exchangeText(oldShares, newShares) {
   return `${a} → ${b}`;
 }
 
+/**
+ * Rapport au format français, en chiffres SIGNIFICATIFS : le back en sert sept,
+ * et deux décimales écriraient « 0,00 » pour 1 pour 2 975 211 (`3676.T`,
+ * 3,361106e-07). `Intl` écrit toujours en notation décimale.
+ */
+export function ratioText(ratio) {
+  if (!isNumber(ratio)) return null;
+  return new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 7 }).format(ratio);
+}
+
 function rowView(s) {
   const ratio = isNumber(s.ratio) ? s.ratio : null;
   return {
@@ -99,6 +109,7 @@ function rowView(s) {
     newShares: isNumber(s.new_shares) ? s.new_shares : null,
     exchange: exchangeText(s.old_shares, s.new_shares),
     ratio,
+    ratioText: ratioText(ratio),
     direction: typeof s.direction === 'string' ? s.direction : null,
     directionLabel: directionLabel(s.direction),
     // Un rapport lisible ne porte pas de raison ; un rapport nul porte la sienne.

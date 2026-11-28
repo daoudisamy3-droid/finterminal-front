@@ -1896,6 +1896,10 @@ Finnhub rend les lignes de `/earnings-calendar` de la plus lointaine à la plus 
 
 Yahoo ne sert pour `RIO` que des publications de 2002 à 2008 (`RIO.L` s'arrête en 2016). `EarningsSurprisesTable` dit la période couverte et compte des « publications » (jamais des « trimestres » : RIO publie par semestre) ; quand la plus récente a plus de 18 mois (`surprisesCoverage`), **aucun Beat Rate** et une phrase dit que la source n'a rien de plus récent. Les lignes datées restent. `check:analysts`, `tests/surprisesAnciennes.test.jsx` ; fixture de la vraie route, `yfinance.Ticker` rejoué (`gen_surprises_anciennes_2026_11_28.py`).
 
+### Marchés › IPO & splits — le « Rapport » au format français (F41)
+
+`ratioText` (`utils/marketsSplits.js`) : virgule décimale, sept chiffres SIGNIFICATIFS (ce que le back sert depuis D74, `#678`), jamais deux décimales — 1 pour 2 975 211 s'écrit « 0,0000003361106 », ni « 0 » ni notation scientifique. La colonne « Actions : avant → après » ne change pas. `check:markets-splits` ; fixture de la vraie route `splits_calendar_2026_11_28.json` (`gen_splits_calendar_2026_11_28.py`, réseau réel).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
