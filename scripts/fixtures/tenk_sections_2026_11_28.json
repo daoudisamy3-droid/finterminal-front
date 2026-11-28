@@ -1,0 +1,545 @@
+{
+  "_provenance": "jeu ecrit par le vrai job scripts.refresh_tenk_sections.run (vraie SEC) dans une base SQLite en memoire, corps de la vraie route /api/v1/ticker/{s}/tenk-sections (vrai EDGARService) ; lu le 2026-11-28 05:08 UTC ; EOG_unreadable et store_unreachable sont simules ; voir gen_tenk_sections_2026_11_28.py",
+  "EOG": {
+    "source": "tenk_sections_store",
+    "data": {
+      "basis": "volume_only",
+      "titles_available": false,
+      "tenk_count": 27,
+      "checked_on": "2026-11-28",
+      "checked_age_days": 0,
+      "stale": false,
+      "stale_after_days": 10,
+      "detail": null,
+      "latest_reason": null,
+      "previous_reason": null,
+      "latest": {
+        "accession_no": "0000821189-26-000054",
+        "filing_date": "2026-02-24",
+        "period_of_report": "2025-12-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+        "read_on": "2026-11-28",
+        "status": "read",
+        "unread_reason": null,
+        "detail": null,
+        "items": {
+          "1": {
+            "chars": 57236,
+            "cause": null
+          },
+          "1A": {
+            "chars": 67666,
+            "cause": null
+          },
+          "1C": {
+            "chars": 4400,
+            "cause": null
+          },
+          "7": {
+            "chars": 70193,
+            "cause": null
+          },
+          "7A": {
+            "chars": null,
+            "cause": "under_1000_chars"
+          }
+        }
+      },
+      "previous": {
+        "accession_no": "0000821189-25-000011",
+        "filing_date": "2025-02-27",
+        "period_of_report": "2024-12-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118925000011/eog-20241231.htm",
+        "read_on": "2026-11-28",
+        "status": "read",
+        "unread_reason": null,
+        "detail": null,
+        "items": {
+          "1": {
+            "chars": 58607,
+            "cause": null
+          },
+          "1A": {
+            "chars": 70595,
+            "cause": null
+          },
+          "1C": {
+            "chars": 4456,
+            "cause": null
+          },
+          "7": {
+            "chars": 64245,
+            "cause": null
+          },
+          "7A": {
+            "chars": null,
+            "cause": "under_1000_chars"
+          }
+        }
+      },
+      "sections": [
+        {
+          "item": "1",
+          "label": "Activité",
+          "latest_chars": 57236,
+          "previous_chars": 58607,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": -1371,
+          "change_pct": -2.3,
+          "change_reason": null
+        },
+        {
+          "item": "1A",
+          "label": "Facteurs de risque",
+          "latest_chars": 67666,
+          "previous_chars": 70595,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": -2929,
+          "change_pct": -4.1,
+          "change_reason": null
+        },
+        {
+          "item": "1C",
+          "label": "Cybersécurité",
+          "latest_chars": 4400,
+          "previous_chars": 4456,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": -56,
+          "change_pct": -1.3,
+          "change_reason": null
+        },
+        {
+          "item": "7",
+          "label": "Rapport de gestion (MD&A)",
+          "latest_chars": 70193,
+          "previous_chars": 64245,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": 5948,
+          "change_pct": 9.3,
+          "change_reason": null
+        },
+        {
+          "item": "7A",
+          "label": "Risques de marché",
+          "latest_chars": null,
+          "previous_chars": null,
+          "latest_cause": "under_1000_chars",
+          "previous_cause": "under_1000_chars",
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_refused"
+        }
+      ]
+    },
+    "symbol": "EOG",
+    "family": "tenk_sections"
+  },
+  "ARDX": {
+    "source": "tenk_sections_store",
+    "data": {
+      "basis": "volume_only",
+      "titles_available": false,
+      "tenk_count": 12,
+      "checked_on": "2026-11-28",
+      "checked_age_days": 0,
+      "stale": false,
+      "stale_after_days": 10,
+      "detail": null,
+      "latest_reason": null,
+      "previous_reason": null,
+      "latest": {
+        "accession_no": "0001437402-26-000013",
+        "filing_date": "2026-02-19",
+        "period_of_report": "2025-12-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000013/ardx-20251231.htm",
+        "read_on": "2026-11-28",
+        "status": "read",
+        "unread_reason": null,
+        "detail": null,
+        "items": {
+          "1": {
+            "chars": 76313,
+            "cause": null
+          },
+          "1A": {
+            "chars": 197817,
+            "cause": null
+          },
+          "1C": {
+            "chars": 5559,
+            "cause": null
+          },
+          "7": {
+            "chars": 40647,
+            "cause": null
+          },
+          "7A": {
+            "chars": 3270,
+            "cause": null
+          }
+        }
+      },
+      "previous": {
+        "accession_no": "0001628280-25-006653",
+        "filing_date": "2025-02-20",
+        "period_of_report": "2024-12-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/1437402/000162828025006653/ardx-20241231.htm",
+        "read_on": "2026-11-28",
+        "status": "read",
+        "unread_reason": null,
+        "detail": null,
+        "items": {
+          "1": {
+            "chars": 72731,
+            "cause": null
+          },
+          "1A": {
+            "chars": 179051,
+            "cause": null
+          },
+          "1C": {
+            "chars": 5102,
+            "cause": null
+          },
+          "7": {
+            "chars": 37057,
+            "cause": null
+          },
+          "7A": {
+            "chars": 3353,
+            "cause": null
+          }
+        }
+      },
+      "sections": [
+        {
+          "item": "1",
+          "label": "Activité",
+          "latest_chars": 76313,
+          "previous_chars": 72731,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": 3582,
+          "change_pct": 4.9,
+          "change_reason": null
+        },
+        {
+          "item": "1A",
+          "label": "Facteurs de risque",
+          "latest_chars": 197817,
+          "previous_chars": 179051,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": 18766,
+          "change_pct": 10.5,
+          "change_reason": null
+        },
+        {
+          "item": "1C",
+          "label": "Cybersécurité",
+          "latest_chars": 5559,
+          "previous_chars": 5102,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": 457,
+          "change_pct": 9.0,
+          "change_reason": null
+        },
+        {
+          "item": "7",
+          "label": "Rapport de gestion (MD&A)",
+          "latest_chars": 40647,
+          "previous_chars": 37057,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": 3590,
+          "change_pct": 9.7,
+          "change_reason": null
+        },
+        {
+          "item": "7A",
+          "label": "Risques de marché",
+          "latest_chars": 3270,
+          "previous_chars": 3353,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": -83,
+          "change_pct": -2.5,
+          "change_reason": null
+        }
+      ]
+    },
+    "symbol": "ARDX",
+    "family": "tenk_sections"
+  },
+  "NAVN": {
+    "source": "tenk_sections_store",
+    "data": {
+      "basis": "volume_only",
+      "titles_available": false,
+      "tenk_count": 1,
+      "checked_on": "2026-11-28",
+      "checked_age_days": 0,
+      "stale": false,
+      "stale_after_days": 10,
+      "detail": null,
+      "latest_reason": null,
+      "previous_reason": "single_10k_filed",
+      "latest": {
+        "accession_no": "0001628280-26-023250",
+        "filing_date": "2026-04-02",
+        "period_of_report": "2026-01-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/1639723/000162828026023250/navn-20260131.htm",
+        "read_on": "2026-11-28",
+        "status": "read",
+        "unread_reason": null,
+        "detail": null,
+        "items": {
+          "1": {
+            "chars": null,
+            "cause": "summary_only"
+          },
+          "1A": {
+            "chars": null,
+            "cause": "summary_only"
+          },
+          "1C": {
+            "chars": 8091,
+            "cause": null
+          },
+          "7": {
+            "chars": 73855,
+            "cause": null
+          },
+          "7A": {
+            "chars": 3384,
+            "cause": null
+          }
+        }
+      },
+      "previous": null,
+      "sections": [
+        {
+          "item": "1",
+          "label": "Activité",
+          "latest_chars": null,
+          "previous_chars": null,
+          "latest_cause": "summary_only",
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_refused"
+        },
+        {
+          "item": "1A",
+          "label": "Facteurs de risque",
+          "latest_chars": null,
+          "previous_chars": null,
+          "latest_cause": "summary_only",
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_refused"
+        },
+        {
+          "item": "1C",
+          "label": "Cybersécurité",
+          "latest_chars": 8091,
+          "previous_chars": null,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "no_previous_10k"
+        },
+        {
+          "item": "7",
+          "label": "Rapport de gestion (MD&A)",
+          "latest_chars": 73855,
+          "previous_chars": null,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "no_previous_10k"
+        },
+        {
+          "item": "7A",
+          "label": "Risques de marché",
+          "latest_chars": 3384,
+          "previous_chars": null,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "no_previous_10k"
+        }
+      ]
+    },
+    "symbol": "NAVN",
+    "family": "tenk_sections"
+  },
+  "RIO": {
+    "source": "tenk_sections_store",
+    "data": {
+      "basis": "volume_only",
+      "titles_available": false,
+      "tenk_count": 0,
+      "checked_on": "2026-11-28",
+      "checked_age_days": 0,
+      "stale": false,
+      "stale_after_days": 10,
+      "detail": "Index SEC lu, aucun 10-K déposé : l'émetteur dépose un autre rapport annuel (20-F ou 40-F pour un émetteur étranger), dont les sections ne sont pas lues.",
+      "latest_reason": "no_10k_filed",
+      "previous_reason": "no_10k_filed",
+      "latest": null,
+      "previous": null,
+      "sections": []
+    },
+    "symbol": "RIO",
+    "family": "tenk_sections"
+  },
+  "CRWD": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "not_in_dataset",
+    "detail": "Non lu : le jeu ne couvre que la watchlist et les positions ouvertes, relues chaque samedi à 05:00 UTC ; ce titre n'y est pas encore, ou le job n'a pas encore tourné depuis son ajout.",
+    "sec_listed": true,
+    "symbol": "CRWD",
+    "family": "tenk_sections"
+  },
+  "AIXA.DE": {
+    "_http_status": 404,
+    "error": "out_of_coverage",
+    "detail": "Sections du 10-K — AIXA.DE n'est pas un symbole SEC : le jeu ne lit que les 10-K.",
+    "symbol": "AIXA.DE"
+  },
+  "EOG_unreadable": {
+    "source": "tenk_sections_store",
+    "data": {
+      "basis": "volume_only",
+      "titles_available": false,
+      "tenk_count": 27,
+      "checked_on": "2026-11-28",
+      "checked_age_days": 0,
+      "stale": false,
+      "stale_after_days": 10,
+      "detail": null,
+      "latest_reason": null,
+      "previous_reason": null,
+      "latest": {
+        "accession_no": "0000821189-26-000054",
+        "filing_date": "2026-02-24",
+        "period_of_report": "2025-12-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+        "read_on": "2026-11-28",
+        "status": "unreadable",
+        "unread_reason": "AttributeError",
+        "detail": "Non lu : la SEC n'a pas rendu ce 10-K au dernier passage ; il sera relu au passage suivant.",
+        "items": null
+      },
+      "previous": {
+        "accession_no": "0000821189-25-000011",
+        "filing_date": "2025-02-27",
+        "period_of_report": "2024-12-31",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118925000011/eog-20241231.htm",
+        "read_on": "2026-11-28",
+        "status": "read",
+        "unread_reason": null,
+        "detail": null,
+        "items": {
+          "1": {
+            "chars": 58607,
+            "cause": null
+          },
+          "1A": {
+            "chars": 70595,
+            "cause": null
+          },
+          "1C": {
+            "chars": 4456,
+            "cause": null
+          },
+          "7": {
+            "chars": 64245,
+            "cause": null
+          },
+          "7A": {
+            "chars": null,
+            "cause": "under_1000_chars"
+          }
+        }
+      },
+      "sections": [
+        {
+          "item": "1",
+          "label": "Activité",
+          "latest_chars": null,
+          "previous_chars": 58607,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_unread"
+        },
+        {
+          "item": "1A",
+          "label": "Facteurs de risque",
+          "latest_chars": null,
+          "previous_chars": 70595,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_unread"
+        },
+        {
+          "item": "1C",
+          "label": "Cybersécurité",
+          "latest_chars": null,
+          "previous_chars": 4456,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_unread"
+        },
+        {
+          "item": "7",
+          "label": "Rapport de gestion (MD&A)",
+          "latest_chars": null,
+          "previous_chars": 64245,
+          "latest_cause": null,
+          "previous_cause": null,
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_unread"
+        },
+        {
+          "item": "7A",
+          "label": "Risques de marché",
+          "latest_chars": null,
+          "previous_chars": null,
+          "latest_cause": null,
+          "previous_cause": "under_1000_chars",
+          "change_chars": null,
+          "change_pct": null,
+          "change_reason": "latest_unread"
+        }
+      ]
+    },
+    "symbol": "EOG",
+    "family": "tenk_sections"
+  },
+  "store_unreachable": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "store_unreachable",
+    "symbol": "EOG",
+    "family": "tenk_sections"
+  }
+}

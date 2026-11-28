@@ -138,7 +138,6 @@ describe('couverture des routes (F2-k)', () => {
       'GET /api/v1/ticker/{symbol}/fails-to-deliver',
       'GET /api/v1/ticker/{symbol}/presented-statements',
       'GET /api/v1/ticker/{symbol}/revenue-segments',
-      'GET /api/v1/ticker/{symbol}/tenk-sections',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
@@ -168,7 +167,9 @@ describe('couverture des routes (F2-k)', () => {
     // R52-2 : `/halal-etf-costs` (back #545) entre au gel ET à l'écran dans le
     // même lot (128 → 129) ; quatre routes du même gel passent en attente de
     // leur ligne (1 → 5).
-    expect(out).toContain('affichees : 129 / exclues : 9 / en attente : 5 / orphelines : 0');
+    // R47-2 (2026-11-28) : `/tenk-sections` passe d'en attente à affichée
+    // (129 → 130, attente 5 → 4), le jeu étant écrit en production.
+    expect(out).toContain('affichees : 130 / exclues : 9 / en attente : 4 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
