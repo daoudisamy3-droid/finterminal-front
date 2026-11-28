@@ -2,14 +2,13 @@
  * Portefeuille — taux EUR/USD du jour et indices et matières des positions
  * (F2-f) — sur le payload RÉEL.
  *
- * Fixture : `fixtures/portfolio_fx_macro_2026_11_22.json`, produite par les
- * VRAIES routes `GET /api/v1/portfolio/fx/eurusd` (vrai `FXService`, réseau
- * réel ; puis le service muet, `rate: null`) et `GET /api/v1/portfolio/macro-context`
- * (vrai `YFinanceService`, cinq lignes d'EXEMPLE, puis un portefeuille vide)
- * — `gen_portfolio_fx_macro_2026_11_22.py`. Le taux du gel (1,0969723463058472)
- * est IDENTIQUE au corps de production lu au MCP (`portfolio_fx_eurusd`) le
- * même jour ; le corps de production du contexte macro a la même forme (il
- * liste les vraies lignes : il n'est pas figé).
+ * Fixtures : `fixtures/portfolio_fx_2026_11_28.json`, la VRAIE route
+ * `GET /api/v1/portfolio/fx/eurusd` après le back `#646` (vrai `FXService`,
+ * réseau réel ; heure absente et source muette simulées) —
+ * `gen_portfolio_fx_2026_11_28.py` ; `portfolio_fx_macro_2026_11_22.json`, la
+ * VRAIE route `GET /api/v1/portfolio/macro-context` (vrai `YFinanceService`,
+ * cinq lignes d'EXEMPLE, puis un portefeuille vide) —
+ * `gen_portfolio_fx_macro_2026_11_22.py`.
  *
  *     node scripts/check-fx-macro.mjs
  */
@@ -18,11 +17,12 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { readEurUsd, eurUsdView, macroContextView, FX_NO_SOURCE } from '../src/utils/fxEurUsd.js';
+import { readEurUsd, eurUsdView, macroContextView, fxProvenance } from '../src/utils/fxEurUsd.js';
 import { NAV } from '../src/navigation/manifest.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_fx_macro_2026_11_22.json'), 'utf-8'));
+const SPOT = JSON.parse(readFileSync(join(HERE, 'fixtures', 'portfolio_fx_2026_11_28.json'), 'utf-8'));
 const read = (p) => readFileSync(join(HERE, '..', p), 'utf-8');
 
 let failures = 0;
@@ -40,23 +40,34 @@ function check(label, actual, expected) {
 const ok = { isLoading: false, isError: false };
 
 console.log('— Taux EUR/USD : lu tel que servi');
-check('statut 200', FX.fx._http_status, 200);
-check('rate servi au bit près', readEurUsd(FX.fx.body)?.rate, 1.0969723463058472);
-check('usd_to_eur servi au bit près', readEurUsd(FX.fx.body)?.usdToEur, 0.9116000083024789);
+check('statut 200', SPOT.fx._http_status, 200);
+check('rate servi au bit près', readEurUsd(SPOT.fx.body)?.rate, 1.0938525);
+check('usd_to_eur servi au bit près', readEurUsd(SPOT.fx.body)?.usdToEur, 0.9142000406819019);
 check('objet vide → null', readEurUsd({}), null);
 check('undefined → null', readEurUsd(undefined), null);
 check('rate chaîne → null (jamais converti)', readEurUsd({ rate: '1.1' }), null);
 check('usd_to_eur absent → null, rate gardé', readEurUsd({ rate: 1.1 }), { rate: 1.1, usdToEur: null });
 
 console.log('— Taux EUR/USD : quatre états');
-check('source muette : 200', FX.fx_silent._http_status, 200);
-check('source muette : rate null servi', FX.fx_silent.body.rate, null);
-check('source muette → silent', eurUsdView(FX.fx_silent.body, ok).state, 'silent');
+check('source muette : 200', SPOT.fx_silent._http_status, 200);
+check('source muette : rate null servi', SPOT.fx_silent.body.rate, null);
+check('source muette → silent', eurUsdView(SPOT.fx_silent.body, ok).state, 'silent');
 check('chargement', eurUsdView(undefined, { isLoading: true }).state, 'loading');
-check('erreur', eurUsdView(FX.fx.body, { isError: true }).state, 'failed');
+check('erreur', eurUsdView(SPOT.fx.body, { isError: true }).state, 'failed');
 check('corps absent → failed', eurUsdView(undefined, ok).state, 'failed');
-check('contenu', eurUsdView(FX.fx.body, ok), { state: 'ok', rate: 1.0969723463058472, usdToEur: 0.9116000083024789 });
-check('phrase de la source verbatim', FX_NO_SOURCE, 'Source et date non servies par le back');
+check('contenu', eurUsdView(SPOT.fx.body, ok), { state: 'ok', rate: 1.0938525, usdToEur: 0.9142000406819019 });
+
+console.log('— Taux EUR/USD : source et heure');
+check('source et heure servies, tranchées', fxProvenance(SPOT.fx.body), {
+  source: 'spot yfinance',
+  asOf: '27/11/2026 à 22:29 UTC',
+});
+check('heure absente → « — », la source reste', fxProvenance(SPOT.fx_no_time.body), { source: 'spot yfinance', asOf: '—' });
+check('source muette → deux « — »', fxProvenance(SPOT.fx_silent.body), { source: '—', asOf: '—' });
+check('serveur d’avant #646 → deux « — »', fxProvenance(FX.fx.body), { source: '—', asOf: '—' });
+check('source inconnue : aucun code machine', fxProvenance({ fx_source: 'autre' }).source, '—');
+check('sans décalage servi, « UTC » n’est pas écrit', fxProvenance({ fx_as_of: '2026-11-27T22:29:46' }).asOf, '27/11/2026 à 22:29');
+check('autre décalage : heure telle quelle, sans « UTC »', fxProvenance({ fx_as_of: '2026-11-27T23:29:46+01:00' }).asOf, '27/11/2026 à 23:29');
 
 console.log('— Contexte macro');
 const v = macroContextView(FX.macro.body, ok);

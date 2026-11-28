@@ -1,14 +1,13 @@
 import { DataUnavailable, LoadingSkeleton } from '../ui';
 import { useEurUsd } from '../../hooks/useEurUsd';
-import { eurUsdView, FX_NO_SOURCE } from '../../utils/fxEurUsd';
+import { eurUsdView, fxProvenance } from '../../utils/fxEurUsd';
 import { formatNumber } from '../../utils/format';
 
 /**
  * Taux EUR/USD du jour, aide à la saisie d'une transaction (F2-f).
  *
- * Placé en Transactions et PAS en Synthèse : la route ne sert ni source ni
- * date, alors qu'un taux n'est jamais montré seul. La Synthèse garde celui de
- * `/summary`, qui porte les deux. Ici la phrase le dit, verbatim.
+ * Placé en Transactions, près de la saisie. Un taux n'est jamais montré seul :
+ * sa source et l'heure de son relevé sont écrites dessous (F30).
  * Monté au défilement : `enabled` vient de la `LazySection` qui l'enveloppe.
  */
 export default function EurUsdCard({ enabled = true }) {
@@ -17,6 +16,7 @@ export default function EurUsdCard({ enabled = true }) {
 
   if (view.state === 'loading') return <LoadingSkeleton className="h-16" />;
   if (view.state === 'failed') return <DataUnavailable reason="Impossible de charger le taux EUR/USD du jour" />;
+  const from = fxProvenance(query.data);
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4 space-y-1" data-testid="eurusd-card">
@@ -28,7 +28,9 @@ export default function EurUsdCard({ enabled = true }) {
           1 EUR = {formatNumber(view.rate, 4)} USD · 1 USD = {formatNumber(view.usdToEur, 4)} EUR
         </p>
       )}
-      <p className="text-xxs text-text-tertiary">{FX_NO_SOURCE}.</p>
+      <p className="text-xxs text-text-tertiary">
+        Source : {from.source} · relevé : {from.asOf}
+      </p>
     </div>
   );
 }

@@ -1,0 +1,33 @@
+{
+  "_provenance": "route reelle get_fx_eurusd du back (main au 2026-11-28, apres #646), appelee par HTTP le 2026-11-28 ; fx = vrai FXService (reseau reel), fx_no_time et fx_silent = get_eurusd_snapshot remplace ; voir gen_portfolio_fx_2026_11_28.py",
+  "fx": {
+    "_http_status": 200,
+    "body": {
+      "pair": "EURUSD",
+      "rate": 1.0938525,
+      "usd_to_eur": 0.9142000406819019,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-11-27T22:29:46+00:00"
+    }
+  },
+  "fx_no_time": {
+    "_http_status": 200,
+    "body": {
+      "pair": "EURUSD",
+      "rate": 1.0938525,
+      "usd_to_eur": 0.9142000406819019,
+      "fx_source": "yfinance",
+      "fx_as_of": null
+    }
+  },
+  "fx_silent": {
+    "_http_status": 200,
+    "body": {
+      "pair": "EURUSD",
+      "rate": null,
+      "usd_to_eur": null,
+      "fx_source": null,
+      "fx_as_of": null
+    }
+  }
+}

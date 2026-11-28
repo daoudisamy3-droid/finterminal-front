@@ -6,8 +6,7 @@
  * est fait côté back) ; le front ne divise rien.
  */
 
-/** Phrase rendue telle quelle : la route ne sert ni source ni date. */
-export const FX_NO_SOURCE = 'Source et date non servies par le back';
+import { fxSourceLabel } from '../components/portfolio/labels.js';
 
 function finite(v) {
   return typeof v === 'number' && Number.isFinite(v) ? v : null;
@@ -21,6 +20,21 @@ export function readEurUsd(payload) {
   const rate = finite(payload?.rate);
   if (rate === null) return null;
   return { rate, usdToEur: finite(payload?.usd_to_eur) };
+}
+
+/**
+ * D'où vient le taux et de quand il date (`fx_source`, `fx_as_of`, back `#646`).
+ * L'heure est TRANCHÉE dans l'ISO servi, jamais convertie ; « UTC » n'est écrit
+ * que si l'ISO le porte. Absence, source inconnue ou serveur d'avant : « — ».
+ */
+export function fxProvenance(payload) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?(Z|\+00:00)?/.exec(
+    typeof payload?.fx_as_of === 'string' ? payload.fx_as_of : ''
+  );
+  return {
+    source: fxSourceLabel(payload?.fx_source) ?? '—',
+    asOf: m ? `${m[3]}/${m[2]}/${m[1]} à ${m[4]}${m[5] ? ' UTC' : ''}` : '—',
+  };
 }
 
 /** États de la carte du taux : loading, failed, silent, ok. */
