@@ -220,6 +220,7 @@ export const NAV = [
           get(`${T}/filing-alerts`),
           get(`${T}/filings`),
           get(`${T}/filings/search`),
+          get(`${T}/tenk-sections`),
         ],
       },
     ],
@@ -697,8 +698,6 @@ export const PENDING_ROUTES = {
     "Ligne R35-2 du back (chiffre d'affaires par segment et par zone, dans Fondamentaux) : la fixture exige un jeu écrit en production, premier passage le 2026-11-30.",
   [get(`${T}/fails-to-deliver`)]:
     "Ligne R40-2 du back (défauts de livraison, dans Smart Money) : la fixture exige un jeu écrit en production (service cron-fails-to-deliver à créer).",
-  [get(`${T}/tenk-sections`)]:
-    "Ligne R47-2 du back (sections du 10-K, dans News & Filings) : la fixture exige un jeu écrit en production (service cron-tenk-sections à créer).",
 };
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;

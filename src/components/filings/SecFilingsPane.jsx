@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, FileSearch, Search } from 'lucide-react';
 import { DataUnavailable, EmptyState, LoadingSkeleton } from '../ui';
 import ScreenerPagination from '../screener/ScreenerPagination';
+import TenkSectionsCard from './TenkSectionsCard';
 import { useTickerFilings } from '../../hooks/useTickerFilings';
 import { useTickerFilingsSearch } from '../../hooks/useTickerFilingsSearch';
 import {
@@ -409,7 +410,18 @@ function Card({ title, aside, children }) {
   );
 }
 
+// Le volume des sections du 10-K a sa propre requête, au-dessus : il reste
+// quand la liste des dépôts tombe, et l'inverse.
 export default function SecFilingsPane({ symbol }) {
+  return (
+    <div className="space-y-4">
+      <TenkSectionsCard symbol={symbol} />
+      <FilingsPanels symbol={symbol} />
+    </div>
+  );
+}
+
+function FilingsPanels({ symbol }) {
   const { data: view, isLoading, isError } = useTickerFilings(symbol);
 
   if (isLoading) {

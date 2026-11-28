@@ -909,6 +909,8 @@ export const TICKER_FAMILIES = {
   // `submissions` déjà caché par `/filings` : aucun appel SEC de plus. 404
   // `out_of_coverage` hors US (intercepté), 404 nu sur un symbole inconnu.
   COMMENT_LETTERS: 'comment-letters',
+  // Volume des sections du 10-K (back #543), lu dans un jeu hebdomadaire.
+  TENK_SECTIONS: 'tenk-sections',
   // Alertes de dépôt SEC (`docs/filing-alerts.md`). Dixième famille derrière
   // `_require_us_coverage` : 404 `out_of_coverage` hors US, avant tout réseau.
   // `months` (1-120) et `limit` (1-400) sont refusés en 422 hors bornes, et

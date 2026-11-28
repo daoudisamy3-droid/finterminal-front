@@ -18,6 +18,8 @@ const FX = load('filings_search_filtree_2026_11_23.json');
 const { searchHook, listHook } = vi.hoisted(() => ({ searchHook: vi.fn(), listHook: vi.fn() }));
 vi.mock('../src/hooks/useTickerFilings', () => ({ useTickerFilings: listHook }));
 vi.mock('../src/hooks/useTickerFilingsSearch', () => ({ useTickerFilingsSearch: searchHook }));
+// Le bloc des sections du 10-K (R47-2) a ses propres tests (`tenkSections.test.jsx`).
+vi.mock('../src/components/filings/TenkSectionsCard', () => ({ default: () => null }));
 
 import SecFilingsPane from '../src/components/filings/SecFilingsPane';
 

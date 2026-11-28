@@ -1864,6 +1864,10 @@ Depuis le back `#601`, la transaction déclarée par deux dépôts Form 4 (un fo
 
 Depuis le back `#638`/`#639`, chaque entrée de `/markets/indices|forex|commodities` et de `/portfolio/macro-context` porte `price_date` et, quand `percent_change` est `null`, `change_unavailable_reason`. `utils/marketSession.js` (pur) : date tranchée dans la chaîne (« Séance du 27/11 », « Séance non datée »), deux raisons traduites, un code inconnu gardé. `MissingChangeNote` nomme sous un bloc les cours sans variation. Règles : **aucune flèche sans variation** (`null >= 0` vaut vrai : l'EUR/USD en montrait une montante) ; **aucun sentiment sur zéro variation** (les bandeaux auraient dit « Risk-Off ») ; la moyenne des indices dit combien elle en compte. Le bandeau défilant ne date pas ses cours. `check:markets-session`, `tests/marketsSession.test.jsx` ; fixture de la vraie route `markets_session_2026_11_28.json` (variations retirées d'un champ réel pour des symboles nommés dans `_withheld`).
 
+### Volume des sections du 10-K (Événements › Dépôts SEC, R47-2)
+
+Carte en tête de `SecFilingsPane`, sur `GET /ticker/{s}/tenk-sections` (back `#543`, jeu reconstruit chaque samedi), **sa propre requête**. `utils/tenkSections.js` (pur), `components/filings/TenkSectionsCard.jsx` et `tenkSectionsLabels.js`, `npm run check:tenk-sections`, `tests/tenkSections.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_tenk_sections_2026_11_28.py` (« non lu » et base injoignable simulés). Règles : **un volume, jamais un contenu** (« la section a gagné X % en volume », jamais « nouveaux risques », aucune couleur) ; écarts et longueurs SERVIS ; un `null` porte sa cause ; 20-F = zéro 10-K dit avec la phrase du serveur ; titre hors du jeu (watchlist et positions seules) = phrase du serveur.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -79,6 +79,7 @@
     "check:auditor": "node scripts/check-auditor.mjs",
     "check:atm": "node scripts/check-atm.mjs",
     "check:comment-letters": "node scripts/check-comment-letters.mjs",
+    "check:tenk-sections": "node scripts/check-tenk-sections.mjs",
     "check:proxy-circular": "node scripts/check-proxy-circular.mjs",
     "check:meeting-votes": "node scripts/check-meeting-votes.mjs",
     "check:filings-filtree": "node scripts/check-filings-filtree.mjs",
