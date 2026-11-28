@@ -134,7 +134,7 @@ section('Production — /exclusions/sources');
   check('sept lues sur sept', v.readCount, 7);
   check('libellé SERVI, pas celui de la table', v.sources[0].label, 'AFSC Investigate — jeu public');
   check('AFSC : âge de la LISTE, pas de notre lecture', v.sources[0].listDate, '31/07/2025 (il y a 473 j)');
-  check('lue le : notre lecture, à part', v.sources[0].snapshotDate, '08/11/2026');
+  check('relevée le : notre écriture, à part',v.sources[0].snapshotDate, '08/11/2026');
   check('OHCHR muette : sa dernière liste reste servie, dit', v.sources[1].outcome, SOURCE_OUTCOMES.unreachable);
   check('erreur servie verbatim', v.sources[1].error, PROD.sources.data.sources[1].last_error);
   check('KLP : drapeau « daté par la source » dit tel quel', v.sources[2].datesItsFile, 'non');
@@ -165,6 +165,19 @@ section('Base d’exemple — /exclusions/sources, les quatre issues et la sourc
   const h = structuredClone(PROD.sources);
   h.data.refused[0].source = 'inconnue';
   check('source écartée inconnue → libellé générique, motif gardé', [sourcesView(h).refused[0].label, sourcesView(h).refused[0].reason], ['source écartée', PROD.sources.data.refused[0].reason]);
+}
+
+// =============================================================================
+section('/exclusions/sources — relevée le et vérifiée le (checked_on)');
+{
+  const FX2 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'exclusions_sources_2026_11_28.json'), 'utf-8'));
+  const byKey = Object.fromEntries(sourcesView(FX2.sources).sources.map((s) => [s.key, s]));
+  check('liste inchangée : relevée et vérifiée sont deux jours', [byKey.afsc.snapshotDate, byKey.afsc.checkedOn], ['08/11/2026', '14/11/2026']);
+  check('source jamais lue : tiret, jamais la date du jour', byKey.un_sc.checkedOn, '—');
+  check('réponse sans le champ (production du 16/11) → tiret, jamais la date de relevé', sourcesView(PROD.sources).sources[0].checkedOn, '—');
+  const page = read('src/pages/ExclusionsPage.jsx');
+  check('les deux colonnes sont nommées', ["'Liste relevée le'", "'Vérifiée le'", 's.checkedOn'].every((t) => page.includes(t)), true);
+  check('plus aucun « lue le » à l’écran', /lue le/i.test(page), false);
 }
 
 // =============================================================================

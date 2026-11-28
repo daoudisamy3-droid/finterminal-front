@@ -175,6 +175,8 @@ export function sourcesView(payload, query = {}) {
       // Le drapeau servi, dit tel quel : la date de liste ne vient pas toujours du fichier.
       datesItsFile: s.dates_its_file === true ? 'oui' : s.dates_its_file === false ? 'non' : '—',
       snapshotDate: day(s.snapshot_date),
+      // Le jour du dernier téléchargement : `snapshot_date` ne bouge que si la liste change.
+      checkedOn: day(s.checked_on),
       rows: int(s.rows),
       outcome: neverRead ? SOURCE_NEVER_READ : SOURCE_OUTCOMES[s.last_outcome] ?? null,
       neverRead,
