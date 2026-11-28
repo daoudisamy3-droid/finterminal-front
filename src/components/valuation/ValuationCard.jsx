@@ -27,6 +27,8 @@ export default function ValuationCard({ title, icon: Icon, metrics }) {
                 m.value
               )
             }
+            // La raison d'une valeur retenue, à côté de son « — » (F40).
+            comparison={m.note ? <span className="text-text-tertiary">{m.note}</span> : undefined}
           />
         ))}
       </div>

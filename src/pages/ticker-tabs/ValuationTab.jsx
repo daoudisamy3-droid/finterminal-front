@@ -43,6 +43,7 @@ import {
   VALUATION_DEFAULT_YEARS,
 } from '../../components/valuation/labels';
 import { formatNumber, formatPercent, formatCurrency } from '../../utils/format';
+import { evEbitdaMultiple } from '../../utils/infoAmounts';
 import { formatDateShort } from '../../utils/date';
 
 const num = (v, decimals = 1) =>
@@ -169,6 +170,7 @@ function MultiplesView({ upperSymbol }) {
   }
 
   // CARTE 1 — Valorisation
+  const evEbitda = evEbitdaMultiple(ratios);
   const valuationMetrics = ratios
     ? [
         { label: 'P/E TTM', value: num(ratios.peTtm) },
@@ -187,7 +189,7 @@ function MultiplesView({ upperSymbol }) {
                 : undefined
               : undefined,
         },
-        { label: 'EV/EBITDA', value: num(ratios.evEbitda) },
+        { label: 'EV/EBITDA', value: num(evEbitda.value), note: evEbitda.note },
         { label: 'EV/Revenue', value: num(ratios.evRevenue) },
         { label: 'Beta (5A)', value: num(quote?.beta || ratios.beta, 2) },
       ]

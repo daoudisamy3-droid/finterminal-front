@@ -31,8 +31,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import { extractRatios } from '../src/utils/tickerData.js';
-import { infoAmountsView } from '../src/utils/infoAmounts.js';
+import { evEbitdaMultiple, infoAmountsView } from '../src/utils/infoAmounts.js';
 import {
+  EV_EBITDA_NEGATIVE_BASE_NOTE,
   FLOAT_EXCEEDS_NOTE,
   INFO_AMOUNTS_REASONS,
   INFO_AMOUNTS_REASONS_SHORT,
@@ -158,6 +159,17 @@ check('corps sans bloc (voie FMP, back d’avant #274) : non servi, rien invent�
   check('zéro servi : un zéro, jamais une absence', [row(view(z), 'freeCashflow').text.startsWith('0'), row(view(z), 'freeCashflow').absenceText], [true, null]);
   const n = { ...base, data: { ...base.data, amounts: { ...base.data.amounts, totalDebt: null } } };
   check('null non retenu : « non servi par la source »', row(view(n), 'totalDebt').absenceText, NOT_SERVED_TEXT);
+}
+
+// F40 : le multiple EV/EBITDA de la carte Valorisation.
+{
+  const F40 = load('ratios_ev_ebitda_2026_11_28.json');
+  const multiple = (cle) => evEbitdaMultiple(extractRatios(F40[cle]));
+  check('TTAN : EBITDA -74 085 000 servi, le multiple -96,285 est retenu', multiple('TTAN'), { value: null, note: EV_EBITDA_NEGATIVE_BASE_NOTE });
+  check('EOG : EBITDA positif, le multiple servi', multiple('EOG'), { value: F40.EOG.data.enterpriseToEbitda, note: null });
+  check('valeur d’entreprise négative, EBITDA positif : le multiple reste', multiple('ev_negative:EOG'), { value: F40['ev_negative:EOG'].data.enterpriseToEbitda, note: null });
+  check('sans bloc `amounts` : base inconnue, rien n’est retiré', multiple('no_amounts:TTAN'), { value: -96.285, note: null });
+  check('rien à lire : ni valeur ni phrase', evEbitdaMultiple(null), { value: null, note: null });
 }
 
 // 11. Le code servi.
