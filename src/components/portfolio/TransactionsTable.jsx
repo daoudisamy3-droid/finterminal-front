@@ -14,7 +14,7 @@ import {
 } from '../../utils/fees';
 import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
-import { transactionTypeLabel } from './labels';
+import { fxRateSource, transactionTypeLabel } from './labels';
 
 /**
  * La table `transactions` à l'écran — la source de vérité du module.
@@ -237,20 +237,26 @@ export default function TransactionsTable() {
       key: 'fx_rate_to_eur',
       label: 'Change',
       align: 'right',
-      // Le taux ET sa provenance. `fx_rate_source` distingue un taux résolu
-      // automatiquement d'un taux saisi à la main — c'est exactement le champ
-      // que la restauration falsifiait avant back #61.
+      // Le taux ET sa provenance (`fx_rate_source`) — c'est exactement le
+      // champ que la restauration falsifiait avant back #61. Une source
+      // absente ou inconnue laisse le taux seul.
       render: (row) => {
         if (row.fx_rate_to_eur === null) {
           return <span className="text-text-tertiary">—</span>;
         }
         if (row.currency === 'EUR') return <span className="text-text-tertiary">—</span>;
+        const source = fxRateSource(row.fx_rate_source);
         return (
           <div className="flex flex-col items-end">
             <span>{formatNumber(row.fx_rate_to_eur, 6)}</span>
-            <span className="text-xxs text-text-tertiary font-sans normal-case">
-              {row.fx_rate_source === 'manual' ? 'saisi' : 'auto'}
-            </span>
+            {source && (
+              <span
+                className="text-xxs text-text-tertiary font-sans normal-case"
+                title={source.title}
+              >
+                {source.label}
+              </span>
+            )}
           </div>
         );
       },
