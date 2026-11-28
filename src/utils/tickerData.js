@@ -856,9 +856,11 @@ export function computeBeatRate(surprises) {
   return beats / valid.length;
 }
 
+// `null` = non lu (aucune réponse, ou la source n'a pas rendu cette jambe) ;
+// `[]` = la source a répondu sans aucun versement. Les deux ne se disent pas pareil.
 export function extractDividendsList(response) {
-  if (!response || !response.data) return [];
-  const d = response.data;
+  const d = response?.data;
+  if (!d) return null;
   let raw = null;
 
   if (d.dividends && Array.isArray(d.dividends)) {
@@ -883,7 +885,7 @@ export function extractDividendsList(response) {
     }));
   }
 
-  if (!raw) return [];
+  if (!raw) return null;
 
   return raw
     .filter((d) => d.date && d.amount > 0)
@@ -891,8 +893,8 @@ export function extractDividendsList(response) {
 }
 
 export function extractSplitsList(response) {
-  if (!response || !response.data) return [];
-  const d = response.data;
+  const d = response?.data;
+  if (!d) return null;
 
   if (d.splits && Array.isArray(d.splits)) {
     return d.splits
@@ -916,7 +918,7 @@ export function extractSplitsList(response) {
       .sort((a, b) => new Date(b.date) - new Date(a.date));
   }
 
-  return [];
+  return null;
 }
 
 export function extractNextEarningsV2(response) {
