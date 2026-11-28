@@ -1,6 +1,7 @@
 import { formatNumber } from '../../../utils/format';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { tintOf } from '../../../theme/useThemeColors';
+import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -10,8 +11,10 @@ function pctText(value) {
   return `${sign}${formatNumber(value, 2)} %`;
 }
 
-function KpiCard({ label, price, currency, change, borderColor, accent = false }) {
+function KpiCard({ label, price, currency, entry, borderColor, accent = false }) {
   const C = useMarketColors();
+  const change = entry?.percent_change;
+  const reason = entry ? changeReason(entry) : null;
   return (
     <div
       className="rounded-card p-3.5 px-4 flex flex-col gap-1 transition-colors"
@@ -47,6 +50,12 @@ function KpiCard({ label, price, currency, change, borderColor, accent = false }
       >
         {pctText(change)}
       </div>
+      {entry && (
+        <div className="text-[11px]" style={{ color: C.textTertiary, fontFamily: SANS }}>
+          {sessionLabel(entry.price_date)}
+          {reason && ` · ${reason}`}
+        </div>
+      )}
     </div>
   );
 }
@@ -63,12 +72,12 @@ export default function CommoditiesKpiBanner({ data }) {
   const total = entries.length;
   const upCount = entries.filter(([, v]) => v.percent_change >= 0).length;
   const ratio = total > 0 ? upCount / total : 0;
-  let sentimentLabel = 'Mitigé';
+  let sentimentLabel = total > 0 ? 'Mitigé' : '—';
   let sentimentColor = C.textSecondary;
   if (ratio > 0.6) {
     sentimentLabel = 'Demande forte';
     sentimentColor = C.greenMid;
-  } else if (ratio < 0.4) {
+  } else if (total > 0 && ratio < 0.4) {
     sentimentLabel = 'Demande faible';
     sentimentColor = C.redMid;
   }
@@ -79,21 +88,21 @@ export default function CommoditiesKpiBanner({ data }) {
         label="Or"
         price={gold?.price !== undefined ? formatNumber(gold.price, 2) : '—'}
         currency="USD"
-        change={gold?.percent_change}
+        entry={gold}
         borderColor={pnlTextHex(C, gold?.percent_change)}
       />
       <KpiCard
         label="Pétrole WTI"
         price={wti?.price !== undefined ? formatNumber(wti.price, 2) : '—'}
         currency="USD"
-        change={wti?.percent_change}
+        entry={wti}
         borderColor={pnlTextHex(C, wti?.percent_change)}
       />
       <KpiCard
         label="Cuivre"
         price={copper?.price !== undefined ? formatNumber(copper.price, 2) : '—'}
         currency="USD"
-        change={copper?.percent_change}
+        entry={copper}
         borderColor={pnlTextHex(C, copper?.percent_change)}
       />
       <div

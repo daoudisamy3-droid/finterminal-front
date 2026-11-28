@@ -1860,6 +1860,10 @@ Depuis le back `#598`, une ligne de Form 4 déclarée à 0 titre sort de `transa
 
 Depuis le back `#601`, la transaction déclarée par deux dépôts Form 4 (un fonds et son administrateur) ne compte qu'une fois ; `signal.n_duplicate_excluded` dit combien de lignes sortent. `DuplicateNote` l'écrit sous celle des zéros quand le compte est > 0 ; à 0 ou absent, rien. Fixture de la vraie route : `insiders_doublons_2026_11_27.json` (TTAN 6, NAVN 18, EOG 0), `tests/initiesDoublons.test.jsx`.
 
+### Marchés — la séance de chaque cours, et la variation absente (F28)
+
+Depuis le back `#638`/`#639`, chaque entrée de `/markets/indices|forex|commodities` et de `/portfolio/macro-context` porte `price_date` et, quand `percent_change` est `null`, `change_unavailable_reason`. `utils/marketSession.js` (pur) : date tranchée dans la chaîne (« Séance du 27/11 », « Séance non datée »), deux raisons traduites, un code inconnu gardé. `MissingChangeNote` nomme sous un bloc les cours sans variation. Règles : **aucune flèche sans variation** (`null >= 0` vaut vrai : l'EUR/USD en montrait une montante) ; **aucun sentiment sur zéro variation** (les bandeaux auraient dit « Risk-Off ») ; la moyenne des indices dit combien elle en compte. Le bandeau défilant ne date pas ses cours. `check:markets-session`, `tests/marketsSession.test.jsx` ; fixture de la vraie route `markets_session_2026_11_28.json` (variations retirées d'un champ réel pour des symboles nommés dans `_withheld`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

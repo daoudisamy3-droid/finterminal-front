@@ -1,6 +1,8 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import { TICKER_INDUSTRY_LABELS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
+import { sessionLabel } from '../../../utils/marketSession';
+import MissingChangeNote from './MissingChangeNote';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -79,7 +81,7 @@ function IndexCard({ position }) {
       <HeaderRow ticker={position.ticker} company={position.company} currency={position.currency} />
       <div style={{ borderTop: `0.5px solid ${C.cardBorder}`, paddingTop: '10px' }}>
         <div className="text-[11px]" style={{ color: C.textTertiary }}>
-          {idx.name}
+          <span>{idx.name}</span> <span>· {sessionLabel(idx.price_date)}</span>
         </div>
         <div className="flex items-baseline justify-between gap-3 mt-1">
           <span
@@ -128,7 +130,7 @@ function CommoditiesCard({ position }) {
         {position.commodities.map((c) => (
           <div key={c.symbol} className="flex items-baseline justify-between gap-3">
             <span className="text-[11px]" style={{ color: C.textTertiary }}>
-              {c.name}
+              <span>{c.name}</span> <span>· {sessionLabel(c.price_date)}</span>
             </span>
             <div className="flex items-baseline gap-3">
               <span
@@ -178,6 +180,11 @@ export default function PortfolioConnections({ data, linkType, title }) {
           )
         )}
       </div>
+      <MissingChangeNote
+        items={positions
+          .flatMap((p) => (linkType === 'index' ? [p.index_ref] : p.commodities))
+          .map((e) => ({ label: e.name, entry: e }))}
+      />
     </section>
   );
 }

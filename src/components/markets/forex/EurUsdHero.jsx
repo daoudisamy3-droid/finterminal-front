@@ -2,6 +2,7 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import PositionBar from '../shared/PositionBar';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { veil } from '../../../theme/useThemeColors';
+import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -36,7 +37,8 @@ export default function EurUsdHero({ data }) {
   }
 
   const pctColor = pnlTextHex(C, pair.percent_change);
-  const changeArrow = pair.percent_change >= 0 ? '▲' : '▼';
+  const reason = changeReason(pair);
+  const changeArrow = reason ? null : pair.percent_change >= 0 ? '▲' : '▼';
 
   return (
     <div
@@ -62,6 +64,9 @@ export default function EurUsdHero({ data }) {
             style={{ color: C.textPrimary }}
           >
             EUR / USD
+          </div>
+          <div className="text-[11px]" style={{ color: C.textTertiary }}>
+            {sessionLabel(pair.price_date)}
           </div>
           <div
             className="font-semibold leading-none mt-2"
@@ -91,9 +96,14 @@ export default function EurUsdHero({ data }) {
             className="text-[13px] font-semibold inline-flex items-center gap-1"
             style={{ color: pctColor, fontFamily: SANS }}
           >
-            <span className="text-[10px]">{changeArrow}</span>
+            {changeArrow && <span className="text-[10px]">{changeArrow}</span>}
             {formatPercent(pair.percent_change, { alreadyPercent: true })}
           </span>
+          {reason && (
+            <span className="text-[11px]" style={{ color: C.textSecondary }}>
+              Variation : {reason}
+            </span>
+          )}
         </div>
       </div>
 

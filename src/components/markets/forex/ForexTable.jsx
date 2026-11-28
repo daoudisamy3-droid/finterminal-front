@@ -3,6 +3,8 @@ import { ChevronUp, ChevronDown } from 'lucide-react';
 import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
+import MissingChangeNote from '../shared/MissingChangeNote';
+import { changeReason, sessionDay } from '../../../utils/marketSession';
 import { decimalsFor } from './forexUtils';
 import { useMarketColors, pnlTextHex } from '../colors';
 
@@ -30,6 +32,7 @@ const COLUMNS = [
   { key: 'name', label: 'Paire', align: 'left', sortKey: 'name' },
   { key: 'price', label: 'Prix', align: 'right', sortKey: 'price' },
   { key: 'percent_change', label: 'Var. jour', align: 'right', sortKey: 'percent_change' },
+  { key: 'price_date', label: 'Séance', align: 'right', sortKey: 'price_date' },
   { key: 'perf_5d_pct', label: '5j', align: 'right', sortKey: 'perf_5d_pct' },
   { key: 'perf_1mo_pct', label: '1m', align: 'right', sortKey: 'perf_1mo_pct' },
   { key: 'position_in_52w_pct', label: 'Plage 52 sem.', align: 'left', sortKey: 'position_in_52w_pct' },
@@ -134,7 +137,12 @@ export default function ForexTable({ data }) {
                   ? formatNumber(row.price, decimalsFor(row.price))
                   : '—'}
               </td>
-              <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.percent_change)}</td>
+              <td className="py-2 px-3 text-right text-[12px]" title={changeReason(row) ?? undefined}>
+                {pctCell(C, row.percent_change)}
+              </td>
+              <td className="py-2 px-3 text-right text-[11px] font-mono font-tabular" style={{ color: C.textSecondary }}>
+                {sessionDay(row.price_date)}
+              </td>
               <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_5d_pct)}</td>
               <td className="py-2 px-3 text-right text-[12px]">{pctCell(C, row.perf_1mo_pct)}</td>
               <td className="py-2 px-3 text-left">
@@ -147,6 +155,9 @@ export default function ForexTable({ data }) {
           ))}
         </tbody>
       </table>
+      <div className="px-3 pb-2">
+        <MissingChangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
+      </div>
     </div>
   );
 }

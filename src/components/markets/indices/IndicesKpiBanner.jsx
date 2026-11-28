@@ -2,6 +2,7 @@ import { formatPercent, formatNumber } from '../../../utils/format';
 import { INDEX_LABELS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { tintOf } from '../../../theme/useThemeColors';
+import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -53,12 +54,12 @@ export default function IndicesKpiBanner({ data }) {
   const upCount = entries.filter(([, v]) => v.percent_change >= 0).length;
   const upRatio = total > 0 ? upCount / total : 0;
 
-  let sentimentLabel = 'Mitigé';
+  let sentimentLabel = total > 0 ? 'Mitigé' : '—';
   let sentimentColor = C.textSecondary;
   if (upRatio > 0.6) {
     sentimentLabel = 'Risk-On';
     sentimentColor = C.greenMid;
-  } else if (upRatio < 0.4) {
+  } else if (total > 0 && upRatio < 0.4) {
     sentimentLabel = 'Risk-Off';
     sentimentColor = C.redMid;
   }
@@ -88,16 +89,20 @@ export default function IndicesKpiBanner({ data }) {
         label="VIX (volatilité)"
         value={vix?.price !== undefined ? formatNumber(vix.price, 2) : '—'}
         footer={
-          <span style={{ color: pnlTextHex(C, vix?.percent_change) }}>
-            {pctText(vix?.percent_change)}
-          </span>
+          <>
+            <span style={{ color: pnlTextHex(C, vix?.percent_change) }} title={changeReason(vix) ?? undefined}>
+              {pctText(vix?.percent_change)}
+            </span>
+            {vix && <span> · {sessionLabel(vix.price_date)}</span>}
+            {changeReason(vix) && <span className="block">{changeReason(vix)}</span>}
+          </>
         }
         borderColor={C.amber}
       />
       <KpiCard
         label="Perf moyenne jour"
         value={<span style={{ color: avgColor }}>{pctText(avgPerf)}</span>}
-        footer="Moyenne des 12 indices"
+        footer={`Moyenne de ${total} indices, hors VIX`}
         borderColor={avgColor}
       />
       <KpiCard

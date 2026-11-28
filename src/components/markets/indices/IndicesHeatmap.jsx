@@ -1,6 +1,7 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import { INDEX_LABELS, INDEX_REGIONS, REGION_LABELS } from '../labels';
 import { heatmapColors, useMarketColors } from '../colors';
+import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 function formatPriceFR(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
@@ -23,6 +24,7 @@ function HeatmapTile({ indexKey, item }) {
     <button
       type="button"
       onClick={handleClick}
+      title={changeReason(item) ?? undefined}
       className="rounded-card p-3 flex flex-col gap-1 text-left transition-transform hover:scale-[1.02]"
       style={{ backgroundColor: bg, color: fg }}
     >
@@ -38,6 +40,7 @@ function HeatmapTile({ indexKey, item }) {
       >
         {formatPercent(pct, { alreadyPercent: true })}
       </span>
+      {item && <span className="text-[10px]">{sessionLabel(item.price_date)}</span>}
     </button>
   );
 }
