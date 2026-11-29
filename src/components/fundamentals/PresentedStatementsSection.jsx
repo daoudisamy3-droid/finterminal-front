@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { DataUnavailable, LoadingSkeleton } from '../ui';
 import CoverageRefusal from '../coverage/CoverageRefusal';
 import { absenceLine, headerLine, staleLine, statementView } from '../../utils/presentedStatements';
-import { STATEMENTS } from './presentedStatementsLabels';
+import { COMPUTED_LEGEND, COMPUTED_MARK, STATEMENTS } from './presentedStatementsLabels';
 
 const TITLE = 'Comptes tels que publiés';
 
@@ -39,6 +39,7 @@ export default function PresentedStatementsSection({ result }) {
       <div className="space-y-1 text-xxs text-text-secondary leading-relaxed">
         <p>{headerLine(data)}</p>
         {stale && <p>{stale}</p>}
+        {view.rows.some((r) => r.cells?.some((c) => c.computed)) && <p>{COMPUTED_LEGEND}</p>}
       </div>
       <div className="flex flex-wrap gap-1" role="group" aria-label="État affiché">
         {STATEMENTS.map((s) => (
@@ -71,7 +72,7 @@ function Shell({ children }) {
         <h3 className="text-sm font-semibold text-text-primary">{TITLE}</h3>
         <p className="text-xxs text-text-tertiary mt-0.5 leading-relaxed">
           Les lignes et les libellés de l'émetteur, dans la langue du dépôt, sur ses derniers
-          rapports annuels. Montants tels que déposés, devise non précisée. Quand un exercice est
+          rapports annuels. Montants lus dans les dépôts, devise non précisée. Quand un exercice est
           repris par un rapport plus récent, c'est le chiffre récent qui est écrit.
         </p>
       </div>
@@ -143,6 +144,9 @@ function Line({ row, columns }) {
           <span className="font-mono font-tabular text-text-primary" title={cell.origin ?? undefined}>
             {cell.text}
           </span>
+          {cell.computed && (
+            <span className="block text-xxs text-text-tertiary">{COMPUTED_MARK}</span>
+          )}
           {cell.restated && (
             <span className="block text-xxs text-text-tertiary" title={cell.restated.source}>
               retraité · publié d’abord <span className="font-mono font-tabular">{cell.restated.first}</span>

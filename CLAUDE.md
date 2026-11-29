@@ -1904,6 +1904,7 @@ Yahoo ne sert pour `RIO` que des publications de 2002 à 2008 (`RIO.L` s'arrête
 
 Cinquième vue de Financiers (`/actions/:s/financiers/publies`), sur `GET /ticker/{s}/presented-statements` (back `#517`, `#691`, `#692` ; jeu reconstruit le dimanche, watchlist et positions seules). `utils/presentedStatements.js` (pur), `components/fundamentals/PresentedStatementsSection.jsx` et `presentedStatementsLabels.js`, `npm run check:presented-statements`, `tests/presentedStatements.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_presented_statements_2026_11_29.py` (périmé et base injoignable simulés). Règles :
 - **La valeur servie, jamais retournée ni convertie, sans devise** (la route n'en sert pas) ; montants en entier, `—` pour un exercice sans valeur.
+- **`rows[].computed` (F42, back `#695`)** : la cellule porte « somme calculée » et une légende l'explique, seulement quand l'état affiché en a une. Champ absent (jeu écrit avant) : rien d'affiché, jamais « publié » ; l'en-tête ne dit plus « tels que déposés ».
 - **`presented_sign: -1`** = « présentée en déduction » ; **`same_label_concepts`** = deux lignes, jamais fusionnées ; **`restated`** = « retraité » sur la cellule avec le premier chiffre publié.
 - **`sign_flip: true` n'est jamais « retraité »** : « signe publié différent d'un dépôt à l'autre », au niveau de la ligne.
 - Les rubriques de structure XBRL (`[Table]`, `[Axis]`, `[Member]`…) ne sont pas affichées ; les libellés restent ceux du dépôt, en anglais.
