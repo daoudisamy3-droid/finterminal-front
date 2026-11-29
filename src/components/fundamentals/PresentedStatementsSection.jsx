@@ -59,7 +59,10 @@ export default function PresentedStatementsSection({ result }) {
       {view.columns.length === 0 ? (
         <p className="text-xs text-text-secondary">Aucun exercice lisible pour cet état.</p>
       ) : (
-        <StatementTable view={view} />
+        <>
+          <p className="text-xxs text-text-secondary">{view.currencyLine}</p>
+          <StatementTable view={view} />
+        </>
       )}
     </Shell>
   );
@@ -72,8 +75,8 @@ function Shell({ children }) {
         <h3 className="text-sm font-semibold text-text-primary">{TITLE}</h3>
         <p className="text-xxs text-text-tertiary mt-0.5 leading-relaxed">
           Les lignes et les libellés de l'émetteur, dans la langue du dépôt, sur ses derniers
-          rapports annuels. Montants lus dans les dépôts, devise non précisée. Quand un exercice est
-          repris par un rapport plus récent, c'est le chiffre récent qui est écrit.
+          rapports annuels. Montants et monnaie lus dans les dépôts, sans conversion. Quand un
+          exercice est repris par un rapport plus récent, c'est le chiffre récent qui est écrit.
         </p>
       </div>
       {children}
@@ -126,6 +129,7 @@ function Line({ row, columns }) {
       <td className="py-1.5 pr-3 text-text-secondary">
         <div style={indent(row.level)} className={row.total ? 'font-semibold' : undefined}>
           <span title={row.concept}>{row.label}</span>
+          {row.unitNote && <Note>{row.unitNote}</Note>}
           {row.deducted && <Note>présentée en déduction</Note>}
           {row.recodedAs.length > 0 && (
             <Note title={row.recodedAs.join(', ')}>
@@ -144,6 +148,7 @@ function Line({ row, columns }) {
           <span className="font-mono font-tabular text-text-primary" title={cell.origin ?? undefined}>
             {cell.text}
           </span>
+          {cell.unit && <span className="block text-xxs text-text-tertiary">{cell.unit}</span>}
           {cell.computed && (
             <span className="block text-xxs text-text-tertiary">{COMPUTED_MARK}</span>
           )}

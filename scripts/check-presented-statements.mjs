@@ -7,7 +7,7 @@
  *
  *   presented_statements_2026_11_29.json — produit par
  *   `scripts/fixtures/gen_presented_statements_2026_11_29.py`, lancé depuis le
- *   back (`main` après #695) : jeu écrit par le vrai job depuis la SEC dans une
+ *   back (`main` après #698) : jeu écrit par le vrai job depuis la SEC dans une
  *   base SQLite en mémoire, corps de la vraie route.
  *
  *     EOG    cinq 10-K : chiffre d'affaires de contrats en somme calculée (D78),
@@ -16,8 +16,9 @@
  *     CRWD   charge d'intérêts recodée.
  *     VOXR   40-F : des changements de signe (`sign_flip`).
  *     AAPL   cotée à la SEC, hors du jeu. AIXA.DE : 404 `out_of_coverage`.
+ *     NVO    20-F en couronnes danoises (F43).
  *     SIMULÉS : EOG_stale (30 jours plus tard), store_unreachable, EOG_avant_d78
- *     (EOG sans la clé `computed`).
+ *     (EOG sans la clé `computed`), EOG_avant_d79 (sans la clé `units`).
  */
 
 import { readFileSync } from 'node:fs';
@@ -130,6 +131,39 @@ check('base injoignable', absenceLine(view('store_unreachable')).includes('injoi
 check('motif inconnu gardé', absenceLine({ reason: 'x_y', detail: null }), 'Motif servi : x_y');
 check('hors SEC : refus', view('AIXA.DE').unavailable, true);
 check('raison du serveur', view('AIXA.DE').refusal.reason, FIX['AIXA.DE'].detail);
+
+console.log('\nunités (D79, F43)');
+const ligneDevise = (key, statement) => statementView(view(key), statement).currencyLine;
+check('EOG : des dollars, nommés', ligneDevise('EOG', 'IncomeStatement'),
+  'Montants en USD (dollar des États-Unis), sauf mention sur la ligne.');
+check('NVO : des couronnes, sur les trois états',
+  STATEMENTS.map((s) => ligneDevise('NVO', s.key)),
+  STATEMENTS.map(() => 'Montants en DKK (couronne danoise), sauf mention sur la ligne.'));
+check('jeu sans le champ : jamais « dollars »',
+  STATEMENTS.map((s) => ligneDevise('EOG_avant_d79', s.key)),
+  STATEMENTS.map(() => 'Devise non précisée.'));
+const mentions = (key) => STATEMENTS.flatMap((s) =>
+  statementView(view(key), s.key).rows.flatMap((r) => (r.unitNote ? [r.unitNote] : [])));
+check('jeu sans le champ : aucune mention de ligne', mentions('EOG_avant_d79'), []);
+check('EOG : par action et nombre d’actions', [...new Set(mentions('EOG'))].sort(),
+  ['en USD par action', 'nombre d’actions']);
+check('NVO : par action en couronnes', [...new Set(mentions('NVO'))], ['en DKK par action']);
+// Une ligne par unité hors devise du tableau, comptée sur le corps servi.
+const horsDevise = (key, code) => STATEMENTS.reduce((n, s) => n + FIX[key].data.statements[s.key].rows
+  .filter((r) => !r.abstract && (r.values ?? []).some((v, i) => v !== null && r.units[i] !== code)).length, 0);
+for (const [key, code] of [['EOG', 'USD'], ['RIO', 'USD'], ['CRWD', 'USD'], ['VOXR', 'USD'], ['NVO', 'DKK']]) {
+  check(`${key} : chaque ligne d’une autre unité est dite`, mentions(key).length, horsDevise(key, code));
+}
+// SIMULÉ en mémoire : aucun émetteur du panel ne change d'unité d'une colonne à
+// l'autre (Phase 0 D79, U4) ; la règle est prouvée sur un corps modifié.
+const mixte = JSON.parse(JSON.stringify(FIX.NVO));
+mixte.data.statements.IncomeStatement.rows.find((r) => r.concept === 'ifrs-full_Revenue').units[1] = 'EUR';
+const vueMixte = statementView(extractPresentedStatements(mixte), 'IncomeStatement');
+check('deux devises : dites en tête', vueMixte.currencyLine,
+  'Plusieurs devises dans ce tableau (DKK, EUR) : écrites sur chaque ligne.');
+check('deux unités sur une ligne : écrites par cellule',
+  vueMixte.rows.find((r) => r.concept === 'ifrs-full_Revenue').cells.slice(0, 2).map((c) => c.unit),
+  ['en DKK', 'en EUR']);
 
 console.log('\nécran');
 const financiers = NAV.find((t) => t.key === 'actions').tickerSubs.find((s) => s.key === 'financiers');

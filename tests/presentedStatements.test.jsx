@@ -90,6 +90,32 @@ describe('Tels que publiés, sur la vraie route', () => {
     expect(row('us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax')).toBeNull();
   });
 
+  it('EOG : la devise du tableau est dite, le par action et le nombre d’actions sur leur ligne', () => {
+    show('EOG');
+    expect(page()).toContain('Montants en USD (dollar des États-Unis), sauf mention sur la ligne.');
+    expect(page()).not.toContain('devise non précisée');
+    expect(flat(row('us-gaap_EarningsPerShareBasic').textContent)).toContain('en USD par action');
+    expect(flat(row('us-gaap_WeightedAverageNumberOfSharesOutstandingBasic').textContent)).toContain('nombre d’actions');
+    expect(flat(row('us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax').textContent)).not.toContain('en USD');
+  });
+
+  it('NVO : des couronnes danoises, jamais des dollars', () => {
+    show('NVO');
+    expect(page()).toContain('Montants en DKK (couronne danoise)');
+    expect(page()).not.toContain('USD');
+    expect(flat(row('ifrs-full_BasicEarningsLossPerShare').textContent)).toContain('en DKK par action');
+    fireEvent.click(screen.getByRole('button', { name: 'Bilan' }));
+    expect(page()).toContain('Montants en DKK (couronne danoise)');
+  });
+
+  it('jeu écrit avant les unités : devise non précisée, jamais « dollars »', () => {
+    show('EOG_avant_d79');
+    expect(page()).toContain('Devise non précisée');
+    expect(page()).not.toContain('USD');
+    expect(page().toLowerCase()).not.toContain('dollar');
+    expect(page()).not.toContain('par action, en');
+  });
+
   it('jeu périmé : l’âge de la dernière vérification est écrit', () => {
     show('EOG_stale');
     expect(page()).toContain('pas revérifiés depuis 30 jours');
