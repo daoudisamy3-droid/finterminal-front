@@ -26,13 +26,34 @@ const show = (key) => render(<PresentedStatementsSection result={served(key)} />
 afterEach(cleanup);
 
 describe('Tels que publiés, sur la vraie route', () => {
-  it('EOG : la valeur du dépôt récent, le premier chiffre publié dit à côté', () => {
+  it('EOG : une somme calculée est dite sur la cellule, jamais « retraitée »', () => {
     show('EOG');
     const revenue = flat(row('us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax').textContent);
     expect(revenue).toContain('19 669 000 000');
-    expect(revenue).toContain('retraité · publié d’abord 18 642 000 000');
+    expect(revenue.match(/somme calculée/g)).toHaveLength(5);
+    expect(revenue).not.toContain('retraité');
+    expect(flat(row('us-gaap_EarningsPerShareBasic').textContent)).not.toContain('somme calculée');
+    expect(page()).toContain('ne publie pas ce montant tel quel');
+    expect(page()).not.toContain('Montants tels que déposés');
     expect(page()).toContain('10-K déposé le 24/02/2026');
     expect(page()).toContain('31/12/2025');
+  });
+
+  it('RIO : le premier chiffre publié reste dit, la somme du capital est marquée au bilan', () => {
+    show('RIO');
+    const exploration = flat(row('ifrs-full_ExpenseArisingFromExplorationForAndEvaluationOfMineralResources').textContent);
+    expect(exploration).toContain('719 000 000');
+    expect(exploration).toContain('retraité · publié d’abord 726 000 000');
+    expect(page()).not.toContain('somme calculée');
+    fireEvent.click(screen.getByRole('button', { name: 'Bilan' }));
+    expect(flat(row('ifrs-full_IssuedCapital').textContent).match(/somme calculée/g)).toHaveLength(5);
+  });
+
+  it('jeu écrit avant la marque : rien n’est affiché, rien n’est dit « publié »', () => {
+    show('EOG_avant_d78');
+    expect(flat(row('us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax').textContent)).toContain('19 669 000 000');
+    expect(page().toLowerCase()).not.toContain('somme calculée');
+    expect(page()).not.toContain('Montants tels que déposés');
   });
 
   it('EOG : une ligne en déduction est dite, jamais retournée', () => {

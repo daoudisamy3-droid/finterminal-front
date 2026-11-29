@@ -74,6 +74,9 @@ const rowView = (row, columns, filings) => {
   // Un signe contraire n'est pas un chiffre corrigé : dit sur la ligne, jamais
   // sur la cellule (D77).
   const flipped = restated.filter((r) => r.sign_flip === true);
+  // Colonnes sans fait publié : la valeur est une somme faite à la lecture
+  // (D78). Champ absent (jeu écrit avant) : rien n'est marqué.
+  const computed = row.computed ?? [];
   return {
     concept: row.concept,
     label: row.label ?? row.concept,
@@ -90,6 +93,7 @@ const rowView = (row, columns, filings) => {
         key: col.fiscal_year_end,
         text: amountText(row.values?.[i]),
         origin: origin ? `${filingLine(filings, origin)} (${origin})` : null,
+        computed: computed.includes(i),
         restated: entry
           ? {
               first: amountText(entry.first_reported),

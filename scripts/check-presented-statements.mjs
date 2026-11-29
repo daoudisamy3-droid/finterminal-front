@@ -7,15 +7,17 @@
  *
  *   presented_statements_2026_11_29.json — produit par
  *   `scripts/fixtures/gen_presented_statements_2026_11_29.py`, lancé depuis le
- *   back (`main` après #692) : jeu écrit par le vrai job depuis la SEC dans une
+ *   back (`main` après #695) : jeu écrit par le vrai job depuis la SEC dans une
  *   base SQLite en mémoire, corps de la vraie route.
  *
- *     EOG    cinq 10-K : chiffre d'affaires 2021 retraité, « Capitalized » en
- *            déduction.
+ *     EOG    cinq 10-K : chiffre d'affaires de contrats en somme calculée (D78),
+ *            « Capitalized » en déduction.
+ *     RIO    20-F : retraitements publiés, capital en somme calculée.
  *     CRWD   charge d'intérêts recodée.
  *     VOXR   40-F : des changements de signe (`sign_flip`).
  *     AAPL   cotée à la SEC, hors du jeu. AIXA.DE : 404 `out_of_coverage`.
- *     SIMULÉS : EOG_stale (30 jours plus tard), store_unreachable.
+ *     SIMULÉS : EOG_stale (30 jours plus tard), store_unreachable, EOG_avant_d78
+ *     (EOG sans la clé `computed`).
  */
 
 import { readFileSync } from 'node:fs';
@@ -68,7 +70,7 @@ check('un zéro servi', amountText(0), '0');
 check('un zéro négatif', amountText(-0), '0');
 check('une absence', amountText(null), '—');
 
-console.log('\nEOG : retraitement, déduction, en-tête');
+console.log('\nEOG : somme calculée, déduction, en-tête');
 const eog = view('EOG');
 check('servi', eog.available, true);
 check('en-tête', headerLine(eog), 'Dernier 10-K déposé le 24/02/2026 · vérifié à la SEC le 29/11/2026');
@@ -79,9 +81,23 @@ check('cinq exercices, le plus récent à gauche', income.columns.map((c) => c.e
 ]);
 const revenue = line('EOG', 'IncomeStatement', 'us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax');
 check('valeur du dépôt récent', revenue.cells[4].text, '19 669 000 000');
-check('premier chiffre publié', revenue.cells[4].restated.first, '18 642 000 000');
-check('un seul exercice retraité', revenue.cells.filter((c) => c.restated).length, 1);
+check('une somme calculée n’est jamais « retraitée »', revenue.cells.filter((c) => c.restated).length, 0);
+check('les cinq exercices sont marqués', revenue.cells.map((c) => c.computed), [true, true, true, true, true]);
 check('aucun changement de signe', revenue.signFlipDates, []);
+const computedCells = (key) => STATEMENTS.flatMap((s) =>
+  statementView(view(key), s.key).rows.flatMap((r) => (r.cells ?? []).filter((c) => c.computed))).length;
+const servedComputed = (key) => STATEMENTS.reduce(
+  (n, s) => n + FIX[key].data.statements[s.key].rows.reduce((m, r) => m + (r.computed ?? []).length, 0), 0);
+console.log('\nsommes calculées (D78)');
+check('EOG : chaque cellule servie est marquée', computedCells('EOG'), servedComputed('EOG'));
+check('EOG : il y en a', servedComputed('EOG'), 10);
+check('RIO : chaque cellule servie est marquée', computedCells('RIO'), servedComputed('RIO'));
+check('RIO : il y en a', servedComputed('RIO'), 5);
+check('VOXR : aucune', computedCells('VOXR'), 0);
+check('jeu sans le champ : aucune marque', computedCells('EOG_avant_d78'), 0);
+const exploration = line('RIO', 'IncomeStatement', 'ifrs-full_ExpenseArisingFromExplorationForAndEvaluationOfMineralResources');
+check('RIO : premier chiffre publié', exploration.cells[4].restated.first, '726 000 000');
+check('un seul exercice retraité', exploration.cells.filter((c) => c.restated).length, 1);
 const capitalized = line('EOG', 'IncomeStatement', 'us-gaap_InterestCostsCapitalizedAdjustment');
 check('en déduction', capitalized.deducted, true);
 check('jamais retournée', capitalized.cells[0].text, '86 000 000');
