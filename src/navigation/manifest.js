@@ -98,6 +98,8 @@ export const NAV = [
           { key: 'historique-long', label: 'Historique long', screen: tick('fundamentals').path },
           // R2-3 : le témoin 10-Q de la SEC à côté des trimestres Yahoo.
           { key: 'trimestres', label: 'Trimestres 10-Q', screen: tick('fundamentals').path },
+          // R34-2 : les états annuels tels que l'émetteur les présente.
+          { key: 'publies', label: 'Tels que publiés', screen: tick('fundamentals').path },
           { key: 'qualite', label: 'Qualité', screen: tick('quality').path },
         ],
         screens: [tick('fundamentals'), tick('quality')],
@@ -106,6 +108,7 @@ export const NAV = [
           get(`${T}/fundamentals/ttm`),
           get(`${T}/fundamentals/long`),
           get(`${T}/fundamentals/quarters`),
+          get(`${T}/presented-statements`),
           get(`${T}/quality`),
           // R39-2 : lettres de commentaires de la SEC, dernier bloc de Qualité.
           get(`${T}/comment-letters`),
@@ -695,8 +698,6 @@ export const PENDING_ROUTES = {
     "Ligne F24 du back (communiqué de résultats et MD&A dans Résultats & Calendrier), à ouvrir : la route est servie depuis le lot 13-2b (back #486), aucun écran ne la lit encore.",
   // Gel régénéré à R52-2 (back 47ec4c6) : quatre routes servies dont l'écran
   // attend un jeu écrit en production pour produire sa fixture.
-  [get(`${T}/presented-statements`)]:
-    "Ligne R34-2 du back (états tels que présentés, dans Fondamentaux) : la fixture exige un jeu écrit en production, premier passage le 2026-11-29.",
   [get(`${T}/revenue-segments`)]:
     "Ligne R35-2 du back (chiffre d'affaires par segment et par zone, dans Fondamentaux) : la fixture exige un jeu écrit en production, premier passage le 2026-11-30.",
   [get(`${T}/fails-to-deliver`)]:

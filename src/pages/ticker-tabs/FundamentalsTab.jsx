@@ -8,6 +8,8 @@ import {
   useTickerFundamentalsQuarterly,
 } from '../../hooks/useTickerFundamentalsQuarters';
 import Quarters10qSection from '../../components/fundamentals/Quarters10qSection';
+import { useTickerPresentedStatements } from '../../hooks/useTickerPresentedStatements';
+import PresentedStatementsSection from '../../components/fundamentals/PresentedStatementsSection';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import FundamentalsTable from '../../components/fundamentals/FundamentalsTable';
 import RevenueMarginsChart from '../../components/fundamentals/RevenueMarginsChart';
@@ -40,7 +42,18 @@ export default function FundamentalsTab({ view }) {
   const upperSymbol = (symbol || '').toUpperCase();
   if (view === 'historique-long') return <LongHistoryView symbol={upperSymbol} />;
   if (view === 'trimestres') return <QuartersView symbol={upperSymbol} />;
+  if (view === 'publies') return <PresentedView symbol={upperSymbol} />;
   return <StatementsView symbol={upperSymbol} />;
+}
+
+// R34-2 : les états tels que l'émetteur les présente (/presented-statements).
+function PresentedView({ symbol }) {
+  const result = useTickerPresentedStatements(symbol);
+  return (
+    <div className="p-6 space-y-6">
+      <PresentedStatementsSection key={symbol} result={result} />
+    </div>
+  );
 }
 
 // R2-3 : le témoin 10-Q (/fundamentals/quarters) et, à côté, les trimestres

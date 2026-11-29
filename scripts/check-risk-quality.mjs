@@ -115,6 +115,8 @@ check('Qualité est la vue qui suit les comptes publiés, dans Financiers', FINA
   'etats',
   'historique-long',
   'trimestres',
+  // R34-2 : les comptes tels que publiés, avant Qualité qui reste la dernière.
+  'publies',
   'qualite',
 ]);
 // Les douze écrans de fiche d'avant ont chacun une place : aucun n'est perdu.
