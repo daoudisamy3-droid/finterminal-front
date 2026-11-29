@@ -1,7 +1,7 @@
 """Produit `scripts/fixtures/presented_statements_2026_11_29.json` du front (R34-2).
 
 Copie ici pour la tracabilite ; il ne tourne PAS depuis le front. Lance depuis
-la racine de `finterminal-back` (`main` apres `#695`) :
+la racine de `finterminal-back` (`main` apres `#698`) :
 
     .venv/Scripts/python <ce fichier> <chemin du json>
 
@@ -13,10 +13,12 @@ n'est ecrit a la main.
 
 Cas : EOG (ligne recodee, ligne en deduction, sommes calculees), RIO (20-F,
 retraitements, sommes calculees), CRWD (charge d'interets recodee),
-VOXR, AAPL (cote a la SEC, hors du jeu), AIXA.DE (404).
+VOXR, NVO (20-F en couronnes danoises, F43), AAPL (cote a la SEC, hors du jeu),
+AIXA.DE (404).
 SIMULES, une modification chacun : EOG_stale (jour de lecture avance de 30
 jours), store_unreachable (aucune base), EOG_avant_d78 (le corps d'EOG sans la
-cle `computed` de ses lignes, forme d'un jeu ecrit avant `#695`).
+cle `computed` de ses lignes, forme d'un jeu ecrit avant `#695`), EOG_avant_d79
+(sans la cle `units`, forme d'un jeu ecrit avant `#698`).
 """
 
 import asyncio
@@ -43,8 +45,8 @@ from app.routes import presented_statements as route  # noqa: E402
 from app.services.edgar import EDGARService  # noqa: E402
 from scripts import refresh_presented_statements as job  # noqa: E402
 
-WRITTEN = ["EOG", "RIO", "CRWD", "VOXR"]
-SERVED = ["EOG", "RIO", "CRWD", "VOXR", "AAPL", "AIXA.DE"]
+WRITTEN = ["EOG", "RIO", "CRWD", "VOXR", "NVO"]
+SERVED = ["EOG", "RIO", "CRWD", "VOXR", "NVO", "AAPL", "AIXA.DE"]
 
 
 def build_app():
@@ -87,7 +89,7 @@ def main(out_path):
         "jeu ecrit par le vrai job scripts.refresh_presented_statements.run (vraie SEC) dans une base "
         "SQLite en memoire, corps de la vraie route /api/v1/ticker/{s}/presented-statements (vrai "
         "EDGARService) ; lu le " + datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        + " ; EOG_stale, store_unreachable et EOG_avant_d78 sont simules ; "
+        + " ; EOG_stale, store_unreachable EOG_avant_d78 et EOG_avant_d79 sont simules ; "
         + "voir gen_presented_statements_2026_11_29.py")}
     engines = []
     with TestClient(build_app()) as client:
@@ -107,6 +109,11 @@ def main(out_path):
         for row in statement["rows"]:
             row.pop("computed", None)
     out["EOG_avant_d78"] = older
+    unitless = json.loads(json.dumps(out["EOG"]))
+    for statement in unitless["data"]["statements"].values():
+        for row in statement["rows"]:
+            row.pop("units", None)
+    out["EOG_avant_d79"] = unitless
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     for k, b in out.items():
