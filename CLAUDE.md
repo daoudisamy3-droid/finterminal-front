@@ -1900,6 +1900,14 @@ Yahoo ne sert pour `RIO` que des publications de 2002 à 2008 (`RIO.L` s'arrête
 
 `ratioText` (`utils/marketsSplits.js`) : virgule décimale, sept chiffres SIGNIFICATIFS (ce que le back sert depuis D74, `#678`), jamais deux décimales — 1 pour 2 975 211 s'écrit « 0,0000003361106 », ni « 0 » ni notation scientifique. La colonne « Actions : avant → après » ne change pas. `check:markets-splits` ; fixture de la vraie route `splits_calendar_2026_11_28.json` (`gen_splits_calendar_2026_11_28.py`, réseau réel).
 
+### Comptes tels que publiés (Financiers › Tels que publiés, R34-2)
+
+Cinquième vue de Financiers (`/actions/:s/financiers/publies`), sur `GET /ticker/{s}/presented-statements` (back `#517`, `#691`, `#692` ; jeu reconstruit le dimanche, watchlist et positions seules). `utils/presentedStatements.js` (pur), `components/fundamentals/PresentedStatementsSection.jsx` et `presentedStatementsLabels.js`, `npm run check:presented-statements`, `tests/presentedStatements.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_presented_statements_2026_11_29.py` (périmé et base injoignable simulés). Règles :
+- **La valeur servie, jamais retournée ni convertie, sans devise** (la route n'en sert pas) ; montants en entier, `—` pour un exercice sans valeur.
+- **`presented_sign: -1`** = « présentée en déduction » ; **`same_label_concepts`** = deux lignes, jamais fusionnées ; **`restated`** = « retraité » sur la cellule avec le premier chiffre publié.
+- **`sign_flip: true` n'est jamais « retraité »** : « signe publié différent d'un dépôt à l'autre », au niveau de la ligne.
+- Les rubriques de structure XBRL (`[Table]`, `[Axis]`, `[Member]`…) ne sont pas affichées ; les libellés restent ceux du dépôt, en anglais.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

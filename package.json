@@ -41,6 +41,7 @@
     "check:spread": "node scripts/check-roic-wacc-spread.mjs",
     "check:ttm": "node scripts/check-ttm.mjs",
     "check:quarters-10q": "node scripts/check-quarters-10q.mjs",
+    "check:presented-statements": "node scripts/check-presented-statements.mjs",
     "check:screener-global": "node scripts/check-screener-global.mjs",
     "check:screener-ff48": "node scripts/check-screener-ff48.mjs",
     "check:risk-contribution": "node scripts/check-risk-contribution.mjs",
