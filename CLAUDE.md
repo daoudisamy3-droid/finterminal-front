@@ -1918,6 +1918,10 @@ Bloc dans la carte « Performance », sous les quatre tuiles, sur le bloc `bridg
 
 Bloc juste sous « D'où vient la performance », sur le bloc `active_contribution` du MÊME payload (forme v4, back `#730`) : aucune requête de plus. `utils/activeContribution.js` (pur), `components/portfolio/ActiveContributionBlock.jsx` et `activeContributionLabels.js`, `npm run check:active-contribution`, `tests/contributionEcart.test.jsx`. Fixture de la vraie route sur un portefeuille d'EXEMPLE (AIXA.DE + AIXA.F même ISIN, JNJ sans ISIN), sources réelles ; refus SIMULÉ (`gen_portfolio_contribution_2026_11_30.py`). Règles : **une contribution (Carino) n'est jamais seule**, sa différence avec Menchero est dans la colonne voisine et la pire ligne donne les deux chiffres ; **« apporté au TWR » est une colonne à part**, jamais additionnée à l'écart ; aucune ligne de total ; ordre servi ; le regroupement par ISIN est dit à côté ; `note` jamais affichée (F45) ; une méthode inconnue = aucun tableau ; aucune couleur de gain ou de perte.
 
+### Portefeuille › Performance — les textes de la carte écrits pour l'écran (F47)
+
+`assumptions`, `value_change.note` et `money_weighted.mirr_vs_xirr_note` citent des noms de champs, des routes et des chemins du back : ils ne sont plus recopiés. `components/portfolio/performanceAssumptionsLabels.js` porte la liste des hypothèses (formules et conventions comprises) et les deux phrases. La liste n'est montrée que si `method.formula` est celle qu'elle décrit ; sinon une phrase. `money_weighted.note` ne cite aucun champ et reste verbatim. **Une hypothèse changée au back se recopie ici à la main** : seule la formule est surveillée. `tests/textesPerformance.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

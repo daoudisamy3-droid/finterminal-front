@@ -27,6 +27,7 @@
 import { formatCurrency, formatNumber, formatPercent } from './format.js';
 import { performanceBridgeView } from './performanceBridge.js';
 import { activeContributionView } from './activeContribution.js';
+import { performanceAssumptions } from '../components/portfolio/performanceAssumptionsLabels.js';
 import {
   drawdownView,
   formatByKind,
@@ -93,10 +94,9 @@ function ownBlockRows(block) {
  *
  * ## La conséquence arithmétique est SERVIE, pas déduite ici
  *
- * `mirr_vs_xirr_pp` est servi (−19,22 points mesurés le 2026-10-10), et le
- * back sert aussi la phrase qui dit ce que cet écart mesure : la distance entre
- * les taux DÉCLARÉS et le taux interne du portefeuille, et rien d'autre. Les
- * deux sont rendus tels quels. Le front ne soustrait rien et ne compare rien :
+ * `mirr_vs_xirr_pp` est servi (−19,22 points mesurés le 2026-10-10) et rendu
+ * tel quel. La phrase servie à côté cite un nom de champ et un chemin du dépôt :
+ * l'écran a la sienne (F47). Le front ne soustrait rien et ne compare rien :
  * `mirrBelowXirr` est un booléen tiré de deux champs servis, et il ne sert qu'à
  * choisir entre deux formulations factuelles — jamais à écrire un verdict.
  *
@@ -178,7 +178,6 @@ function mirrView(mw) {
     formula: mw.mirr_formula ?? null,
     // SERVI, jamais soustrait ici.
     vsXirrText: formatByKind(mw.mirr_vs_xirr_pp, 'points'),
-    vsXirrNote: mw.mirr_vs_xirr_note ?? null,
     mirrBelowXirr: below,
   };
 }
@@ -251,7 +250,6 @@ export function portfolioPerformanceView(payload) {
           firstText: formatCurrency(vc.first_value_eur, 'EUR'),
           lastText: formatCurrency(vc.last_value_eur, 'EUR'),
           changeText: formatByKind(vc.change_pct, 'pct'),
-          note: vc.note ?? null,
         }
       : null,
     portfolio: {
@@ -300,7 +298,7 @@ export function portfolioPerformanceView(payload) {
       mergedSessions: cov.merged_sessions ?? null,
       cashFlows: cov.cash_flows ?? null,
     },
-    assumptions: Array.isArray(payload.assumptions) ? payload.assumptions : [],
+    assumptions: performanceAssumptions(payload),
     fxSource: payload.fx_source ?? null,
     bridge: performanceBridgeView(payload.bridge),
     activeContribution: activeContributionView(payload.active_contribution),

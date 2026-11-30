@@ -7,6 +7,11 @@ import { formatNumber } from '../../utils/format';
 import { MetricValue } from '../risk/RiskCard';
 import PerformanceBridgeBlock from './PerformanceBridgeBlock';
 import ActiveContributionBlock from './ActiveContributionBlock';
+import {
+  MIRR_GAP_SENTENCE,
+  UNKNOWN_METHOD,
+  VALUE_CHANGE_SENTENCE,
+} from './performanceAssumptionsLabels';
 
 function Shell({ children, right }) {
   return (
@@ -73,10 +78,9 @@ function DetailLine({ label, children }) {
  *
  * ## CE QUI EST SERVI, ET CE QUE LE FRONT NE FAIT PAS
  *
- * `mirr_vs_xirr_pp` est SERVI (−19,22 pt mesuré le 2026-10-10) et la phrase qui
- * dit ce que cet écart mesure l'est aussi : la distance entre les taux DÉCLARÉS
- * et le taux interne du portefeuille, et rien d'autre. Les deux sont rendus
- * tels quels. Le front ne soustrait rien, ne classe rien, et `mirrBelowXirr` ne
+ * `mirr_vs_xirr_pp` est SERVI (−19,22 pt mesuré le 2026-10-10) et rendu tel
+ * quel ; la phrase qui dit ce qu'il mesure est celle de l'écran (F47 : la phrase
+ * servie cite un nom de champ). Le front ne soustrait rien, ne classe rien, et `mirrBelowXirr` ne
  * choisit qu'entre deux formulations de SENS — « plus bas que » ou « plus haut
  * que » — jamais entre deux jugements.
  *
@@ -239,10 +243,7 @@ function MirrBlock({ mirr }) {
             l’hypothèse posée, lisible comme telle, et ce n’est pas une quatrième mesure.
           </p>
         )}
-        {/* La phrase du back, rendue VERBATIM : c'est elle qui dit ce que
-            l'écart mesure, et la reformuler ferait diverger deux descriptions
-            du même compromis. */}
-        {mirr.vsXirrNote && <p>{mirr.vsXirrNote}</p>}
+        {!mirr.unavailable && <p>{MIRR_GAP_SENTENCE}</p>}
         {/* U+2212 n'a pas de glyphe en `font-mono` : la formule servie par le
             back n'utilise que des traits d'union ASCII. */}
         {mirr.formula && <p className="font-mono">{mirr.formula}</p>}
@@ -423,9 +424,9 @@ export default function PerformanceCard() {
             réinvestissement POSÉS, nommés sous le chiffre. Les trois ne répondent pas à la même question
             et ne se ramènent pas l’une à l’autre.
           </p>
-          {/* Phrases du back, rendues telles quelles. */}
+          {/* Phrase du back, rendue telle quelle : elle ne cite aucun champ. */}
           {mw?.note && <p>{mw.note}</p>}
-          {vc?.note && <p>{vc.note}</p>}
+          {vc && <p>{VALUE_CHANGE_SENTENCE}</p>}
         </div>
 
         {/* D'OÙ VIENT LE TWR (F44) : même payload, aucune requête de plus. */}
@@ -485,11 +486,15 @@ export default function PerformanceCard() {
           </div>
         </div>
 
-        <ExpandableNote
-          label={`Hypothèses de calcul (${formatNumber(view.assumptions.length, 0)})`}
-          items={view.assumptions}
-          intro={view.formula ? <span className="font-mono">{view.formula}</span> : null}
-        />
+        {view.assumptions ? (
+          <ExpandableNote
+            label={`Hypothèses de calcul (${formatNumber(view.assumptions.length, 0)})`}
+            items={view.assumptions}
+            intro={view.formula ? <span className="font-mono">{view.formula}</span> : null}
+          />
+        ) : (
+          <p className="text-xxs text-text-tertiary">{UNKNOWN_METHOD}</p>
+        )}
       </div>
     </Shell>
   );

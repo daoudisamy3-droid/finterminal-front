@@ -800,9 +800,11 @@ check(
   ['isLoading', 'unavailable', 'isError'].every((s) => JSX.includes(s)),
   true
 );
+// F47 : `mirr_vs_xirr_note` cite un champ et un chemin du dépôt, l'écran a sa
+// phrase ; `money_weighted.note` n'en cite aucun et reste verbatim.
 check(
-  'et la note du back est rendue VERBATIM, jamais reformulée',
-  /mirr\.vsXirrNote/.test(JSX) && /mw\?\.note/.test(JSX),
+  'la note d’écart n’est plus recopiée, la note pondérée par l’argent reste verbatim',
+  !/vsXirrNote/.test(JSX) && /MIRR_GAP_SENTENCE/.test(JSX) && /mw\?\.note/.test(JSX),
   true
 );
 check(
