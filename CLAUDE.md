@@ -1910,6 +1910,10 @@ Cinquième vue de Financiers (`/actions/:s/financiers/publies`), sur `GET /ticke
 - **`sign_flip: true` n'est jamais « retraité »** : « signe publié différent d'un dépôt à l'autre », au niveau de la ligne.
 - Les rubriques de structure XBRL (`[Table]`, `[Axis]`, `[Member]`…) ne sont pas affichées ; les libellés restent ceux du dépôt, en anglais.
 
+### Portefeuille › Performance — d'où vient la performance (F44)
+
+Bloc dans la carte « Performance », sous les quatre tuiles, sur le bloc `bridge` du MÊME payload `/portfolio/performance` (forme v3, back `#727`) : aucune requête de plus. `utils/performanceBridge.js` (pur), `components/portfolio/PerformanceBridgeBlock.jsx` et `performanceBridgeLabels.js`, `npm run check:performance-bridge`, `tests/pontPerformance.test.jsx`. Fixture de la vraie route sur un portefeuille d'EXEMPLE, sources réelles (`gen_portfolio_bridge_2026_11_30.py` ; BCE muette et pont refusé simulés). Règles : **quatre TWR dans l'ordre servi, jamais une marche sans ses bornes** (`range_by_order_pp`) ; rien n'est additionné ni soustrait ; une étape inconnue = aucun tableau (un pont amputé ne retombe sur rien) ; raison inconnue = son code ; clé absente = rien ; 0 pt d'une ligne en euros reste un zéro mesuré ; le fixing BCE est à côté, il ne remplace pas le TWR ; aucune couleur de gain ou de perte.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
