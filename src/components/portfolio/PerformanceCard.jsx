@@ -5,6 +5,7 @@ import { horizonWarningText } from '../../utils/portfolioPerformance';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { MetricValue } from '../risk/RiskCard';
+import PerformanceBridgeBlock from './PerformanceBridgeBlock';
 
 function Shell({ children, right }) {
   return (
@@ -425,6 +426,9 @@ export default function PerformanceCard() {
           {mw?.note && <p>{mw.note}</p>}
           {vc?.note && <p>{vc.note}</p>}
         </div>
+
+        {/* D'OÙ VIENT LE TWR (F44) : même payload, aucune requête de plus. */}
+        <PerformanceBridgeBlock bridge={view.bridge} />
 
         {/* LE MIRR, APRÈS la phrase qui dit ce que chaque mesure suppose, et
             non dans la rangée de tuiles : son hypothèse voyage avec lui. */}

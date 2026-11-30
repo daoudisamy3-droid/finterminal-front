@@ -25,6 +25,7 @@
  */
 
 import { formatCurrency, formatNumber, formatPercent } from './format.js';
+import { performanceBridgeView } from './performanceBridge.js';
 import {
   drawdownView,
   formatByKind,
@@ -300,6 +301,7 @@ export function portfolioPerformanceView(payload) {
     },
     assumptions: Array.isArray(payload.assumptions) ? payload.assumptions : [],
     fxSource: payload.fx_source ?? null,
+    bridge: performanceBridgeView(payload.bridge),
   };
 }
 

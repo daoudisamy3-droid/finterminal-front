@@ -1,0 +1,1244 @@
+{
+  "_provenance": "route reelle get_performance du back (main apres #727, forme v3), appelee par HTTP sur une base SQLite d'exemple, sources reelles, le 2026-11-30 ; fixing muet et pont refuse SIMULES ; voir gen_portfolio_bridge_2026_11_30.py",
+  "content": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v3",
+      "base_currency": "EUR",
+      "as_of": "2026-11-29",
+      "computed_at": "2026-11-30T03:28:30Z",
+      "method": {
+        "returns": "time_weighted_daily",
+        "formula": "r_t = (V_t + S_t) / (V_{t-1} + B_t) - 1",
+        "flow_timing": {
+          "BUY": "start_of_session",
+          "SELL": "end_of_session",
+          "DIVIDEND": "end_of_session"
+        },
+        "statistics_calendar": "union_then_merged",
+        "annualization_factor": 252,
+        "day_count": "ACT/365F",
+        "min_observations": {
+          "volatility_tracking_error_var_95": 189,
+          "var_99": 504,
+          "beta_correlation": 378,
+          "mean_based_ratios": 756
+        }
+      },
+      "benchmark": {
+        "symbol": "ISDW.L",
+        "name": "iShares MSCI World Islamic UCITS ETF USD",
+        "currency": "USD",
+        "price_series": "close_total_return",
+        "converted_to": "EUR",
+        "reference_close_date": "2026-03-06",
+        "carried_forward_sessions": 4,
+        "twr_cumulative_pct": 13.669652822983824,
+        "twr_annualized_pct": 19.460768209267965,
+        "observations": 184,
+        "volatility_annualized_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 189
+        },
+        "drawdown": {
+          "first_session": "2026-03-10",
+          "last_session": "2026-11-27",
+          "sessions": 184,
+          "max_drawdown_pct": -13.448998262506983,
+          "peak_date": "2026-10-06",
+          "trough_date": "2026-11-25",
+          "recovered": false,
+          "recovery_date": null,
+          "recovery_sessions": null,
+          "peak_to_recovery_days": null,
+          "current_drawdown_pct": -9.093193615277716,
+          "current_peak_date": "2026-10-06",
+          "unavailable_reason": null
+        },
+        "var": {
+          "horizon_sessions": 1,
+          "method": "historical_order_statistic",
+          "levels": {
+            "95": {
+              "level": 0.95,
+              "observations": 184,
+              "observations_required": 189,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 10,
+              "unavailable_reason": "insufficient_history"
+            },
+            "99": {
+              "level": 0.99,
+              "observations": 184,
+              "observations_required": 504,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 2,
+              "unavailable_reason": "insufficient_history"
+            }
+          },
+          "ten_day": null,
+          "ten_day_unavailable_reason": "not_defensible"
+        },
+        "sharpe": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "sortino": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "calmar": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "unavailable_reason": null
+      },
+      "risk_free": {
+        "series": "EST.B.EU000A2X2A25.WT",
+        "name": "€STR",
+        "source": "ECB",
+        "day_count": "ACT/360",
+        "mean_annual_pct": 2.162435483870968,
+        "first_date": "2026-03-09",
+        "last_date": "2026-11-26",
+        "unavailable_reason": null
+      },
+      "money_weighted": {
+        "source": "/portfolio/summary",
+        "note": "XIRR et MIRR = rendements PONDÉRÉS PAR L'ARGENT, valorisés aux prix de marché de l'instant ; le MIRR sous une hypothèse de réinvestissement EXPLICITE, le XIRR sans aucune. Le TWR est pondéré par le TEMPS et arrêté à la dernière séance close. Les TROIS ne mesurent pas la même chose, ne se réconcilient pas et ne se classent pas.",
+        "xirr": 0.566877004654381,
+        "xirr_unavailable_reason": null,
+        "xirr_valuation_date": "2026-11-27",
+        "xirr_window_days": 263,
+        "xirr_day_count": "ACT/365F",
+        "xirr_horizon_warning": true,
+        "xirr_first_cash_flow": "2026-03-09",
+        "terminal_value_eur": 627.5255658251347,
+        "mirr": 0.485935552160788,
+        "mirr_unavailable_reason": null,
+        "mirr_window_days": 263,
+        "mirr_first_cash_flow": "2026-03-09",
+        "mirr_cash_flows": 8,
+        "mirr_valuation_date": "2026-11-27",
+        "mirr_day_count": "ACT/365F",
+        "mirr_annualized": true,
+        "mirr_horizon_warning": true,
+        "mirr_horizon_warning_below_days": 365,
+        "mirr_finance_rate": 0.02162435483870968,
+        "mirr_finance_rate_source": "estr",
+        "mirr_finance_rate_overridden": false,
+        "mirr_reinvestment_rate": 0.02162435483870968,
+        "mirr_reinvestment_rate_source": "estr",
+        "mirr_reinvestment_rate_overridden": false,
+        "mirr_rate_assumption": {
+          "series": "EST.B.EU000A2X2A25.WT",
+          "name": "€STR",
+          "author": "Banque centrale européenne (BCE)",
+          "source": "ECB",
+          "day_count": "ACT/360",
+          "method": "taux à court terme en euros (€STR) : moyenne des taux de la fenêtre du portefeuille, telle qu'elle est servie dans `risk_free.mean_annual_pct` du même payload. Lue à la BCE à chaque appel, jamais figée en constante — son âge vaut `as_of` moins `risk_free.last_date`.",
+          "reference_url": "https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT",
+          "measurement_doc": "docs/phase0/portfolio-mirr.md",
+          "mean_annual_pct": 2.162435483870968,
+          "first_date": "2026-03-09",
+          "last_date": "2026-11-26",
+          "age_days": 1
+        },
+        "mirr_formula": "mirr = (VF(flux positifs au taux de reinvestissement) / -VA(flux negatifs au taux de financement))^(1/n) - 1, n en annees ACT/365F",
+        "mirr_vs_xirr_pp": -8.094145249359297,
+        "mirr_vs_xirr_note": "Le MIRR est pondéré par l'ARGENT comme le XIRR, mais sous une hypothèse de réinvestissement EXPLICITE, là où le XIRR escompte tous les flux au taux qu'il cherche. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart servi dans `mirr_vs_xirr_pp` mesure donc la distance entre les taux DÉCLARÉS et le taux interne du portefeuille, et rien d'autre. Un taux de réinvestissement plus bas que le taux interne donne mécaniquement un MIRR plus bas que le XIRR. Les trois mesures du payload ne se réconcilient pas et ne se classent pas : le TWR pondère le TEMPS, le XIRR et le MIRR l'ARGENT, le MIRR seul déclare ce que deviennent les flux. Mesures détaillées dans docs/phase0/portfolio-mirr.md."
+      },
+      "assumptions": [
+        "Rendements HORS FLUX (TWR quotidien) : r = (V_t + ventes et dividendes du jour) / (V_{t-1} + achats du jour) − 1. Achats placés en début de séance, ventes et dividendes en fin de séance ; montants en euros au taux de la transaction, frais compris.",
+        "La valeur du portefeuille est celle de /portfolio/history : clôtures ajustées des seuls splits, change EUR/USD yfinance de fin de journée, dividendes comptés à leur date de PAIEMENT saisie (la baisse de cours du détachement tombe donc un autre jour que le coupon).",
+        "Versements et retraits n'entrent pas : ils déplacent de la trésorerie, pas des titres. La performance mesurée est celle des TITRES.",
+        "Statistiques sur rendements de clôture à clôture, à partir de la deuxième séance ; les séances où une ligne (ou le benchmark) est reportée sont composées avec la séance fraîche suivante.",
+        "Annualisation par √252 par observation, y compris pour une observation fusionnée sur deux séances.",
+        "Benchmark ISDW.L en rendement total (distributions réinvesties, série yfinance — ligne en USD, non concernée par le défaut des lignes en pence), converti en euros au change de /portfolio/history.",
+        "Taux sans risque : €STR (BCE), capitalisé par jour calendaire en ACT/360, dernier taux publié à la date ou avant. Base EUR, donc pas de taux américain.",
+        "Sharpe = moyenne(r − rf) / écart-type(r − rf) × √252 ; Sortino = moyenne(r − rf) × 252 / (√(moyenne(min(r − rf, 0)²)) × √252) ; Calmar = TWR annualisé / |drawdown maximal| ; bêta et corrélation sur rendements BRUTS ; tracking error = écart-type(r_p − r_b) × √252 ; ratio d'information = moyenne(r_p − r_b) × 252 / tracking error ; alpha de Jensen = [moyenne(r_p − rf) − β × moyenne(r_b − rf)] × 252 ; Treynor = moyenne(r_p − rf) × 252 / β.",
+        "Drawdown mesuré à partir de la clôture de la première séance, sur l'indice de richesse du TWR — jamais sur la courbe de valeur.",
+        "MIRR : taux de financement ET taux de réinvestissement posés à l'€STR moyen de la fenêtre, celui que `risk_free.mean_annual_pct` sert dans ce même payload. Deux hypothèses distinctes qui prennent la même valeur pour deux raisons mesurées : les achats sont financés par de la trésorerie en euros (aucun emprunt, aucun levier dans le modèle de transactions), et les produits de vente et dividendes ne sont PAS replacés automatiquement — ils dorment en liquidités sur le compte. Les deux taux sont surchargeables par requête, et le taux servi reste dans la réponse. Mesures : docs/phase0/portfolio-mirr.md.",
+        "MIRR et XIRR lisent les MÊMES flux (`typed_portfolio_cash_flows`), la MÊME valeur terminale et la MÊME date de valorisation, toutes relues de /portfolio/summary et jamais redérivées ici. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart des deux mesures est donc la distance entre les taux déclarés et le taux interne, et rien d'autre."
+      ],
+      "unavailable_reason": null,
+      "coverage": {
+        "first_session": "2026-03-09",
+        "last_session": "2026-11-27",
+        "sessions": 189,
+        "twr_returns": 189,
+        "statistics_returns": 181,
+        "merged_sessions": 7,
+        "pending_tail_sessions": 0,
+        "cash_flows": 7,
+        "cash_flows_moved_to_next_session": 0,
+        "cash_flows_after_window": 0
+      },
+      "twr": {
+        "cumulative_pct": 63.51682456109344,
+        "annualized_pct": 97.87409617287146,
+        "window_days": 263,
+        "annualized": true,
+        "horizon_warning": true,
+        "horizon_warning_below_days": 365
+      },
+      "value_change": {
+        "first_value_eur": 305.5451623179211,
+        "last_value_eur": 626.674049575551,
+        "change_pct": 105.10030164493122,
+        "note": "Variation de la courbe de VALEUR, versements compris : ce n'est PAS une performance. La performance est `twr`."
+      },
+      "portfolio": {
+        "observations": 181,
+        "volatility_annualized_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 189
+        },
+        "drawdown": {
+          "first_session": "2026-03-10",
+          "last_session": "2026-11-27",
+          "sessions": 181,
+          "max_drawdown_pct": -16.67975156114383,
+          "peak_date": "2026-06-22",
+          "trough_date": "2026-09-15",
+          "recovered": false,
+          "recovery_date": null,
+          "recovery_sessions": null,
+          "peak_to_recovery_days": null,
+          "current_drawdown_pct": -12.297335705500178,
+          "current_peak_date": "2026-06-22",
+          "unavailable_reason": null
+        },
+        "var": {
+          "horizon_sessions": 1,
+          "method": "historical_order_statistic",
+          "levels": {
+            "95": {
+              "level": 0.95,
+              "observations": 181,
+              "observations_required": 189,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 10,
+              "unavailable_reason": "insufficient_history"
+            },
+            "99": {
+              "level": 0.99,
+              "observations": 181,
+              "observations_required": 504,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 2,
+              "unavailable_reason": "insufficient_history"
+            }
+          },
+          "ten_day": null,
+          "ten_day_unavailable_reason": "not_defensible"
+        },
+        "sharpe": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        },
+        "sortino": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        },
+        "calmar": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        }
+      },
+      "relative": {
+        "merged_sessions": 9,
+        "pending_tail_sessions": 0,
+        "observations": 179,
+        "beta": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "beta_standard_error": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "correlation": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "r_squared": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "tracking_error_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 189
+        },
+        "information_ratio": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        },
+        "jensen_alpha_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        },
+        "treynor": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        }
+      },
+      "history_source": {
+        "price_series": "close_split_adjusted_only",
+        "calendar_rule": "union",
+        "stale_price_policy": "carry_forward",
+        "max_carry_forward_days": 10,
+        "fx_rule": "backward_lookup",
+        "fx_max_staleness_days": 0,
+        "silent_sources": [],
+        "period_requested": "1y"
+      },
+      "fx_source": "yfinance",
+      "bridge": {
+        "unavailable_reason": null,
+        "order": [
+          "price_local_gross",
+          "dividends",
+          "fx",
+          "fees"
+        ],
+        "fx_source": "yfinance",
+        "states_twr_pct": {
+          "price_local_gross": 57.741828501282136,
+          "plus_dividends": 58.31645023779615,
+          "plus_fx": 65.40953905556977,
+          "net_of_fees": 63.51682456109344
+        },
+        "steps_pp": {
+          "price_local_gross": 57.741828501282136,
+          "dividends": 0.5746217365140112,
+          "fx": 7.093088817773619,
+          "fees": -1.8927144944763228
+        },
+        "range_by_order_pp": {
+          "dividends": {
+            "served": 0.5746217365140112,
+            "min": 0.5680470290152329,
+            "max": 0.5999780790237423,
+            "range": 0.03193105000850949
+          },
+          "fx": {
+            "served": 7.093088817773619,
+            "min": 6.986733881867217,
+            "max": 7.093088817773619,
+            "range": 0.10635493590640266
+          },
+          "fees": {
+            "served": -1.8927144944763228,
+            "min": -1.8927144944763228,
+            "max": -1.8048505944412483,
+            "range": 0.0878639000350745
+          }
+        },
+        "fees_eur": 3.98935,
+        "fees_source": "transactions.fees",
+        "orders": 5,
+        "orders_with_fees": 4,
+        "dividends_eur": 2.45875,
+        "fx_by_line_pp": {
+          "AIXA.DE": 0.0,
+          "JNJ": 3.671466768827629,
+          "KO": 3.4216220489459297
+        },
+        "fx_by_line_link": "carino",
+        "ecb_fixing": {
+          "unavailable_reason": null,
+          "fx_source": "ecb_reference_rate",
+          "twr_net_pct": 63.19665992555754,
+          "gap_vs_served_twr_pp": -0.32016463553590313,
+          "steps_pp": {
+            "price_local_gross": 57.80298887738917,
+            "dividends": 0.5742927443900072,
+            "fx": 6.708733896139975,
+            "fees": -1.8893555923616105
+          },
+          "fx_by_line_pp": {
+            "AIXA.DE": 0.0,
+            "JNJ": 3.759667640621825,
+            "KO": 2.949066255517768
+          },
+          "rate_days_compared": 187,
+          "rate_gap_median_pct": 0.14905445067405765,
+          "rate_gap_max_pct": 1.1545954974369943
+        },
+        "note": "Quatre TWR réels, dans cet ordre : cours seuls en devise locale bruts de frais, + dividendes, + change, − frais = le TWR servi. Chaque marche est la différence de deux TWR. Un pont composé n'est pas additif : la taille d'une marche dépend de l'ordre, d'où `range_by_order_pp`. Change au change yfinance de fin de journée, celui du TWR servi ; le fixing BCE est servi à côté avec son écart, il ne remplace pas la chaîne."
+      }
+    }
+  },
+  "ecb_unavailable": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v3",
+      "base_currency": "EUR",
+      "as_of": "2026-11-29",
+      "computed_at": "2026-11-30T03:28:40Z",
+      "method": {
+        "returns": "time_weighted_daily",
+        "formula": "r_t = (V_t + S_t) / (V_{t-1} + B_t) - 1",
+        "flow_timing": {
+          "BUY": "start_of_session",
+          "SELL": "end_of_session",
+          "DIVIDEND": "end_of_session"
+        },
+        "statistics_calendar": "union_then_merged",
+        "annualization_factor": 252,
+        "day_count": "ACT/365F",
+        "min_observations": {
+          "volatility_tracking_error_var_95": 189,
+          "var_99": 504,
+          "beta_correlation": 378,
+          "mean_based_ratios": 756
+        }
+      },
+      "benchmark": {
+        "symbol": "ISDW.L",
+        "name": "iShares MSCI World Islamic UCITS ETF USD",
+        "currency": "USD",
+        "price_series": "close_total_return",
+        "converted_to": "EUR",
+        "reference_close_date": "2026-03-06",
+        "carried_forward_sessions": 4,
+        "twr_cumulative_pct": 13.669652822983934,
+        "twr_annualized_pct": 19.460768209268142,
+        "observations": 184,
+        "volatility_annualized_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 189
+        },
+        "drawdown": {
+          "first_session": "2026-03-10",
+          "last_session": "2026-11-27",
+          "sessions": 184,
+          "max_drawdown_pct": -13.448998262506983,
+          "peak_date": "2026-10-06",
+          "trough_date": "2026-11-25",
+          "recovered": false,
+          "recovery_date": null,
+          "recovery_sessions": null,
+          "peak_to_recovery_days": null,
+          "current_drawdown_pct": -9.093193615277706,
+          "current_peak_date": "2026-10-06",
+          "unavailable_reason": null
+        },
+        "var": {
+          "horizon_sessions": 1,
+          "method": "historical_order_statistic",
+          "levels": {
+            "95": {
+              "level": 0.95,
+              "observations": 184,
+              "observations_required": 189,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 10,
+              "unavailable_reason": "insufficient_history"
+            },
+            "99": {
+              "level": 0.99,
+              "observations": 184,
+              "observations_required": 504,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 2,
+              "unavailable_reason": "insufficient_history"
+            }
+          },
+          "ten_day": null,
+          "ten_day_unavailable_reason": "not_defensible"
+        },
+        "sharpe": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "sortino": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "calmar": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "unavailable_reason": null
+      },
+      "risk_free": {
+        "series": "EST.B.EU000A2X2A25.WT",
+        "name": "€STR",
+        "source": "ECB",
+        "day_count": "ACT/360",
+        "mean_annual_pct": 2.162435483870968,
+        "first_date": "2026-03-09",
+        "last_date": "2026-11-26",
+        "unavailable_reason": null
+      },
+      "money_weighted": {
+        "source": "/portfolio/summary",
+        "note": "XIRR et MIRR = rendements PONDÉRÉS PAR L'ARGENT, valorisés aux prix de marché de l'instant ; le MIRR sous une hypothèse de réinvestissement EXPLICITE, le XIRR sans aucune. Le TWR est pondéré par le TEMPS et arrêté à la dernière séance close. Les TROIS ne mesurent pas la même chose, ne se réconcilient pas et ne se classent pas.",
+        "xirr": 0.566877004654381,
+        "xirr_unavailable_reason": null,
+        "xirr_valuation_date": "2026-11-27",
+        "xirr_window_days": 263,
+        "xirr_day_count": "ACT/365F",
+        "xirr_horizon_warning": true,
+        "xirr_first_cash_flow": "2026-03-09",
+        "terminal_value_eur": 627.5255658251347,
+        "mirr": 0.485935552160788,
+        "mirr_unavailable_reason": null,
+        "mirr_window_days": 263,
+        "mirr_first_cash_flow": "2026-03-09",
+        "mirr_cash_flows": 8,
+        "mirr_valuation_date": "2026-11-27",
+        "mirr_day_count": "ACT/365F",
+        "mirr_annualized": true,
+        "mirr_horizon_warning": true,
+        "mirr_horizon_warning_below_days": 365,
+        "mirr_finance_rate": 0.02162435483870968,
+        "mirr_finance_rate_source": "estr",
+        "mirr_finance_rate_overridden": false,
+        "mirr_reinvestment_rate": 0.02162435483870968,
+        "mirr_reinvestment_rate_source": "estr",
+        "mirr_reinvestment_rate_overridden": false,
+        "mirr_rate_assumption": {
+          "series": "EST.B.EU000A2X2A25.WT",
+          "name": "€STR",
+          "author": "Banque centrale européenne (BCE)",
+          "source": "ECB",
+          "day_count": "ACT/360",
+          "method": "taux à court terme en euros (€STR) : moyenne des taux de la fenêtre du portefeuille, telle qu'elle est servie dans `risk_free.mean_annual_pct` du même payload. Lue à la BCE à chaque appel, jamais figée en constante — son âge vaut `as_of` moins `risk_free.last_date`.",
+          "reference_url": "https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT",
+          "measurement_doc": "docs/phase0/portfolio-mirr.md",
+          "mean_annual_pct": 2.162435483870968,
+          "first_date": "2026-03-09",
+          "last_date": "2026-11-26",
+          "age_days": 1
+        },
+        "mirr_formula": "mirr = (VF(flux positifs au taux de reinvestissement) / -VA(flux negatifs au taux de financement))^(1/n) - 1, n en annees ACT/365F",
+        "mirr_vs_xirr_pp": -8.094145249359297,
+        "mirr_vs_xirr_note": "Le MIRR est pondéré par l'ARGENT comme le XIRR, mais sous une hypothèse de réinvestissement EXPLICITE, là où le XIRR escompte tous les flux au taux qu'il cherche. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart servi dans `mirr_vs_xirr_pp` mesure donc la distance entre les taux DÉCLARÉS et le taux interne du portefeuille, et rien d'autre. Un taux de réinvestissement plus bas que le taux interne donne mécaniquement un MIRR plus bas que le XIRR. Les trois mesures du payload ne se réconcilient pas et ne se classent pas : le TWR pondère le TEMPS, le XIRR et le MIRR l'ARGENT, le MIRR seul déclare ce que deviennent les flux. Mesures détaillées dans docs/phase0/portfolio-mirr.md."
+      },
+      "assumptions": [
+        "Rendements HORS FLUX (TWR quotidien) : r = (V_t + ventes et dividendes du jour) / (V_{t-1} + achats du jour) − 1. Achats placés en début de séance, ventes et dividendes en fin de séance ; montants en euros au taux de la transaction, frais compris.",
+        "La valeur du portefeuille est celle de /portfolio/history : clôtures ajustées des seuls splits, change EUR/USD yfinance de fin de journée, dividendes comptés à leur date de PAIEMENT saisie (la baisse de cours du détachement tombe donc un autre jour que le coupon).",
+        "Versements et retraits n'entrent pas : ils déplacent de la trésorerie, pas des titres. La performance mesurée est celle des TITRES.",
+        "Statistiques sur rendements de clôture à clôture, à partir de la deuxième séance ; les séances où une ligne (ou le benchmark) est reportée sont composées avec la séance fraîche suivante.",
+        "Annualisation par √252 par observation, y compris pour une observation fusionnée sur deux séances.",
+        "Benchmark ISDW.L en rendement total (distributions réinvesties, série yfinance — ligne en USD, non concernée par le défaut des lignes en pence), converti en euros au change de /portfolio/history.",
+        "Taux sans risque : €STR (BCE), capitalisé par jour calendaire en ACT/360, dernier taux publié à la date ou avant. Base EUR, donc pas de taux américain.",
+        "Sharpe = moyenne(r − rf) / écart-type(r − rf) × √252 ; Sortino = moyenne(r − rf) × 252 / (√(moyenne(min(r − rf, 0)²)) × √252) ; Calmar = TWR annualisé / |drawdown maximal| ; bêta et corrélation sur rendements BRUTS ; tracking error = écart-type(r_p − r_b) × √252 ; ratio d'information = moyenne(r_p − r_b) × 252 / tracking error ; alpha de Jensen = [moyenne(r_p − rf) − β × moyenne(r_b − rf)] × 252 ; Treynor = moyenne(r_p − rf) × 252 / β.",
+        "Drawdown mesuré à partir de la clôture de la première séance, sur l'indice de richesse du TWR — jamais sur la courbe de valeur.",
+        "MIRR : taux de financement ET taux de réinvestissement posés à l'€STR moyen de la fenêtre, celui que `risk_free.mean_annual_pct` sert dans ce même payload. Deux hypothèses distinctes qui prennent la même valeur pour deux raisons mesurées : les achats sont financés par de la trésorerie en euros (aucun emprunt, aucun levier dans le modèle de transactions), et les produits de vente et dividendes ne sont PAS replacés automatiquement — ils dorment en liquidités sur le compte. Les deux taux sont surchargeables par requête, et le taux servi reste dans la réponse. Mesures : docs/phase0/portfolio-mirr.md.",
+        "MIRR et XIRR lisent les MÊMES flux (`typed_portfolio_cash_flows`), la MÊME valeur terminale et la MÊME date de valorisation, toutes relues de /portfolio/summary et jamais redérivées ici. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart des deux mesures est donc la distance entre les taux déclarés et le taux interne, et rien d'autre."
+      ],
+      "unavailable_reason": null,
+      "coverage": {
+        "first_session": "2026-03-09",
+        "last_session": "2026-11-27",
+        "sessions": 189,
+        "twr_returns": 189,
+        "statistics_returns": 181,
+        "merged_sessions": 7,
+        "pending_tail_sessions": 0,
+        "cash_flows": 7,
+        "cash_flows_moved_to_next_session": 0,
+        "cash_flows_after_window": 0
+      },
+      "twr": {
+        "cumulative_pct": 63.51682456109344,
+        "annualized_pct": 97.87409617287146,
+        "window_days": 263,
+        "annualized": true,
+        "horizon_warning": true,
+        "horizon_warning_below_days": 365
+      },
+      "value_change": {
+        "first_value_eur": 305.5451623179211,
+        "last_value_eur": 626.674049575551,
+        "change_pct": 105.10030164493122,
+        "note": "Variation de la courbe de VALEUR, versements compris : ce n'est PAS une performance. La performance est `twr`."
+      },
+      "portfolio": {
+        "observations": 181,
+        "volatility_annualized_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 189
+        },
+        "drawdown": {
+          "first_session": "2026-03-10",
+          "last_session": "2026-11-27",
+          "sessions": 181,
+          "max_drawdown_pct": -16.67975156114383,
+          "peak_date": "2026-06-22",
+          "trough_date": "2026-09-15",
+          "recovered": false,
+          "recovery_date": null,
+          "recovery_sessions": null,
+          "peak_to_recovery_days": null,
+          "current_drawdown_pct": -12.297335705500178,
+          "current_peak_date": "2026-06-22",
+          "unavailable_reason": null
+        },
+        "var": {
+          "horizon_sessions": 1,
+          "method": "historical_order_statistic",
+          "levels": {
+            "95": {
+              "level": 0.95,
+              "observations": 181,
+              "observations_required": 189,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 10,
+              "unavailable_reason": "insufficient_history"
+            },
+            "99": {
+              "level": 0.99,
+              "observations": 181,
+              "observations_required": 504,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 2,
+              "unavailable_reason": "insufficient_history"
+            }
+          },
+          "ten_day": null,
+          "ten_day_unavailable_reason": "not_defensible"
+        },
+        "sharpe": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        },
+        "sortino": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        },
+        "calmar": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        }
+      },
+      "relative": {
+        "merged_sessions": 9,
+        "pending_tail_sessions": 0,
+        "observations": 179,
+        "beta": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "beta_standard_error": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "correlation": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "r_squared": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "tracking_error_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 189
+        },
+        "information_ratio": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        },
+        "jensen_alpha_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        },
+        "treynor": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        }
+      },
+      "history_source": {
+        "price_series": "close_split_adjusted_only",
+        "calendar_rule": "union",
+        "stale_price_policy": "carry_forward",
+        "max_carry_forward_days": 10,
+        "fx_rule": "backward_lookup",
+        "fx_max_staleness_days": 0,
+        "silent_sources": [],
+        "period_requested": "1y"
+      },
+      "fx_source": "yfinance",
+      "bridge": {
+        "unavailable_reason": null,
+        "order": [
+          "price_local_gross",
+          "dividends",
+          "fx",
+          "fees"
+        ],
+        "fx_source": "yfinance",
+        "states_twr_pct": {
+          "price_local_gross": 57.741828501282136,
+          "plus_dividends": 58.31645023779615,
+          "plus_fx": 65.40953905556977,
+          "net_of_fees": 63.51682456109344
+        },
+        "steps_pp": {
+          "price_local_gross": 57.741828501282136,
+          "dividends": 0.5746217365140112,
+          "fx": 7.093088817773619,
+          "fees": -1.8927144944763228
+        },
+        "range_by_order_pp": {
+          "dividends": {
+            "served": 0.5746217365140112,
+            "min": 0.5680470290152329,
+            "max": 0.5999780790237423,
+            "range": 0.03193105000850949
+          },
+          "fx": {
+            "served": 7.093088817773619,
+            "min": 6.986733881867217,
+            "max": 7.093088817773619,
+            "range": 0.10635493590640266
+          },
+          "fees": {
+            "served": -1.8927144944763228,
+            "min": -1.8927144944763228,
+            "max": -1.8048505944412483,
+            "range": 0.0878639000350745
+          }
+        },
+        "fees_eur": 3.98935,
+        "fees_source": "transactions.fees",
+        "orders": 5,
+        "orders_with_fees": 4,
+        "dividends_eur": 2.45875,
+        "fx_by_line_pp": {
+          "AIXA.DE": 0.0,
+          "JNJ": 3.671466768827629,
+          "KO": 3.4216220489459297
+        },
+        "fx_by_line_link": "carino",
+        "ecb_fixing": {
+          "unavailable_reason": "ecb_rates_unavailable"
+        },
+        "note": "Quatre TWR réels, dans cet ordre : cours seuls en devise locale bruts de frais, + dividendes, + change, − frais = le TWR servi. Chaque marche est la différence de deux TWR. Un pont composé n'est pas additif : la taille d'une marche dépend de l'ordre, d'où `range_by_order_pp`. Change au change yfinance de fin de journée, celui du TWR servi ; le fixing BCE est servi à côté avec son écart, il ne remplace pas la chaîne."
+      }
+    }
+  },
+  "bridge_refused": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v3",
+      "base_currency": "EUR",
+      "as_of": "2026-11-29",
+      "computed_at": "2026-11-30T03:28:48Z",
+      "method": {
+        "returns": "time_weighted_daily",
+        "formula": "r_t = (V_t + S_t) / (V_{t-1} + B_t) - 1",
+        "flow_timing": {
+          "BUY": "start_of_session",
+          "SELL": "end_of_session",
+          "DIVIDEND": "end_of_session"
+        },
+        "statistics_calendar": "union_then_merged",
+        "annualization_factor": 252,
+        "day_count": "ACT/365F",
+        "min_observations": {
+          "volatility_tracking_error_var_95": 189,
+          "var_99": 504,
+          "beta_correlation": 378,
+          "mean_based_ratios": 756
+        }
+      },
+      "benchmark": {
+        "symbol": "ISDW.L",
+        "name": "iShares MSCI World Islamic UCITS ETF USD",
+        "currency": "USD",
+        "price_series": "close_total_return",
+        "converted_to": "EUR",
+        "reference_close_date": "2026-03-06",
+        "carried_forward_sessions": 4,
+        "twr_cumulative_pct": 13.669652822983824,
+        "twr_annualized_pct": 19.460768209267965,
+        "observations": 184,
+        "volatility_annualized_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 189
+        },
+        "drawdown": {
+          "first_session": "2026-03-10",
+          "last_session": "2026-11-27",
+          "sessions": 184,
+          "max_drawdown_pct": -13.448998262506983,
+          "peak_date": "2026-10-06",
+          "trough_date": "2026-11-25",
+          "recovered": false,
+          "recovery_date": null,
+          "recovery_sessions": null,
+          "peak_to_recovery_days": null,
+          "current_drawdown_pct": -9.093193615277716,
+          "current_peak_date": "2026-10-06",
+          "unavailable_reason": null
+        },
+        "var": {
+          "horizon_sessions": 1,
+          "method": "historical_order_statistic",
+          "levels": {
+            "95": {
+              "level": 0.95,
+              "observations": 184,
+              "observations_required": 189,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 10,
+              "unavailable_reason": "insufficient_history"
+            },
+            "99": {
+              "level": 0.99,
+              "observations": 184,
+              "observations_required": 504,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 2,
+              "unavailable_reason": "insufficient_history"
+            }
+          },
+          "ten_day": null,
+          "ten_day_unavailable_reason": "not_defensible"
+        },
+        "sharpe": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "sortino": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "calmar": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 184,
+          "observations_required": 756
+        },
+        "unavailable_reason": null
+      },
+      "risk_free": {
+        "series": "EST.B.EU000A2X2A25.WT",
+        "name": "€STR",
+        "source": "ECB",
+        "day_count": "ACT/360",
+        "mean_annual_pct": 2.162435483870968,
+        "first_date": "2026-03-09",
+        "last_date": "2026-11-26",
+        "unavailable_reason": null
+      },
+      "money_weighted": {
+        "source": "/portfolio/summary",
+        "note": "XIRR et MIRR = rendements PONDÉRÉS PAR L'ARGENT, valorisés aux prix de marché de l'instant ; le MIRR sous une hypothèse de réinvestissement EXPLICITE, le XIRR sans aucune. Le TWR est pondéré par le TEMPS et arrêté à la dernière séance close. Les TROIS ne mesurent pas la même chose, ne se réconcilient pas et ne se classent pas.",
+        "xirr": 0.566877004654381,
+        "xirr_unavailable_reason": null,
+        "xirr_valuation_date": "2026-11-27",
+        "xirr_window_days": 263,
+        "xirr_day_count": "ACT/365F",
+        "xirr_horizon_warning": true,
+        "xirr_first_cash_flow": "2026-03-09",
+        "terminal_value_eur": 627.5255658251347,
+        "mirr": 0.485935552160788,
+        "mirr_unavailable_reason": null,
+        "mirr_window_days": 263,
+        "mirr_first_cash_flow": "2026-03-09",
+        "mirr_cash_flows": 8,
+        "mirr_valuation_date": "2026-11-27",
+        "mirr_day_count": "ACT/365F",
+        "mirr_annualized": true,
+        "mirr_horizon_warning": true,
+        "mirr_horizon_warning_below_days": 365,
+        "mirr_finance_rate": 0.02162435483870968,
+        "mirr_finance_rate_source": "estr",
+        "mirr_finance_rate_overridden": false,
+        "mirr_reinvestment_rate": 0.02162435483870968,
+        "mirr_reinvestment_rate_source": "estr",
+        "mirr_reinvestment_rate_overridden": false,
+        "mirr_rate_assumption": {
+          "series": "EST.B.EU000A2X2A25.WT",
+          "name": "€STR",
+          "author": "Banque centrale européenne (BCE)",
+          "source": "ECB",
+          "day_count": "ACT/360",
+          "method": "taux à court terme en euros (€STR) : moyenne des taux de la fenêtre du portefeuille, telle qu'elle est servie dans `risk_free.mean_annual_pct` du même payload. Lue à la BCE à chaque appel, jamais figée en constante — son âge vaut `as_of` moins `risk_free.last_date`.",
+          "reference_url": "https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT",
+          "measurement_doc": "docs/phase0/portfolio-mirr.md",
+          "mean_annual_pct": 2.162435483870968,
+          "first_date": "2026-03-09",
+          "last_date": "2026-11-26",
+          "age_days": 1
+        },
+        "mirr_formula": "mirr = (VF(flux positifs au taux de reinvestissement) / -VA(flux negatifs au taux de financement))^(1/n) - 1, n en annees ACT/365F",
+        "mirr_vs_xirr_pp": -8.094145249359297,
+        "mirr_vs_xirr_note": "Le MIRR est pondéré par l'ARGENT comme le XIRR, mais sous une hypothèse de réinvestissement EXPLICITE, là où le XIRR escompte tous les flux au taux qu'il cherche. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart servi dans `mirr_vs_xirr_pp` mesure donc la distance entre les taux DÉCLARÉS et le taux interne du portefeuille, et rien d'autre. Un taux de réinvestissement plus bas que le taux interne donne mécaniquement un MIRR plus bas que le XIRR. Les trois mesures du payload ne se réconcilient pas et ne se classent pas : le TWR pondère le TEMPS, le XIRR et le MIRR l'ARGENT, le MIRR seul déclare ce que deviennent les flux. Mesures détaillées dans docs/phase0/portfolio-mirr.md."
+      },
+      "assumptions": [
+        "Rendements HORS FLUX (TWR quotidien) : r = (V_t + ventes et dividendes du jour) / (V_{t-1} + achats du jour) − 1. Achats placés en début de séance, ventes et dividendes en fin de séance ; montants en euros au taux de la transaction, frais compris.",
+        "La valeur du portefeuille est celle de /portfolio/history : clôtures ajustées des seuls splits, change EUR/USD yfinance de fin de journée, dividendes comptés à leur date de PAIEMENT saisie (la baisse de cours du détachement tombe donc un autre jour que le coupon).",
+        "Versements et retraits n'entrent pas : ils déplacent de la trésorerie, pas des titres. La performance mesurée est celle des TITRES.",
+        "Statistiques sur rendements de clôture à clôture, à partir de la deuxième séance ; les séances où une ligne (ou le benchmark) est reportée sont composées avec la séance fraîche suivante.",
+        "Annualisation par √252 par observation, y compris pour une observation fusionnée sur deux séances.",
+        "Benchmark ISDW.L en rendement total (distributions réinvesties, série yfinance — ligne en USD, non concernée par le défaut des lignes en pence), converti en euros au change de /portfolio/history.",
+        "Taux sans risque : €STR (BCE), capitalisé par jour calendaire en ACT/360, dernier taux publié à la date ou avant. Base EUR, donc pas de taux américain.",
+        "Sharpe = moyenne(r − rf) / écart-type(r − rf) × √252 ; Sortino = moyenne(r − rf) × 252 / (√(moyenne(min(r − rf, 0)²)) × √252) ; Calmar = TWR annualisé / |drawdown maximal| ; bêta et corrélation sur rendements BRUTS ; tracking error = écart-type(r_p − r_b) × √252 ; ratio d'information = moyenne(r_p − r_b) × 252 / tracking error ; alpha de Jensen = [moyenne(r_p − rf) − β × moyenne(r_b − rf)] × 252 ; Treynor = moyenne(r_p − rf) × 252 / β.",
+        "Drawdown mesuré à partir de la clôture de la première séance, sur l'indice de richesse du TWR — jamais sur la courbe de valeur.",
+        "MIRR : taux de financement ET taux de réinvestissement posés à l'€STR moyen de la fenêtre, celui que `risk_free.mean_annual_pct` sert dans ce même payload. Deux hypothèses distinctes qui prennent la même valeur pour deux raisons mesurées : les achats sont financés par de la trésorerie en euros (aucun emprunt, aucun levier dans le modèle de transactions), et les produits de vente et dividendes ne sont PAS replacés automatiquement — ils dorment en liquidités sur le compte. Les deux taux sont surchargeables par requête, et le taux servi reste dans la réponse. Mesures : docs/phase0/portfolio-mirr.md.",
+        "MIRR et XIRR lisent les MÊMES flux (`typed_portfolio_cash_flows`), la MÊME valeur terminale et la MÊME date de valorisation, toutes relues de /portfolio/summary et jamais redérivées ici. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart des deux mesures est donc la distance entre les taux déclarés et le taux interne, et rien d'autre."
+      ],
+      "unavailable_reason": null,
+      "coverage": {
+        "first_session": "2026-03-09",
+        "last_session": "2026-11-27",
+        "sessions": 189,
+        "twr_returns": 189,
+        "statistics_returns": 181,
+        "merged_sessions": 7,
+        "pending_tail_sessions": 0,
+        "cash_flows": 7,
+        "cash_flows_moved_to_next_session": 0,
+        "cash_flows_after_window": 0
+      },
+      "twr": {
+        "cumulative_pct": 63.51682456109344,
+        "annualized_pct": 97.87409617287146,
+        "window_days": 263,
+        "annualized": true,
+        "horizon_warning": true,
+        "horizon_warning_below_days": 365
+      },
+      "value_change": {
+        "first_value_eur": 305.5451623179211,
+        "last_value_eur": 626.674049575551,
+        "change_pct": 105.10030164493122,
+        "note": "Variation de la courbe de VALEUR, versements compris : ce n'est PAS une performance. La performance est `twr`."
+      },
+      "portfolio": {
+        "observations": 181,
+        "volatility_annualized_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 189
+        },
+        "drawdown": {
+          "first_session": "2026-03-10",
+          "last_session": "2026-11-27",
+          "sessions": 181,
+          "max_drawdown_pct": -16.67975156114383,
+          "peak_date": "2026-06-22",
+          "trough_date": "2026-09-15",
+          "recovered": false,
+          "recovery_date": null,
+          "recovery_sessions": null,
+          "peak_to_recovery_days": null,
+          "current_drawdown_pct": -12.297335705500178,
+          "current_peak_date": "2026-06-22",
+          "unavailable_reason": null
+        },
+        "var": {
+          "horizon_sessions": 1,
+          "method": "historical_order_statistic",
+          "levels": {
+            "95": {
+              "level": 0.95,
+              "observations": 181,
+              "observations_required": 189,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 10,
+              "unavailable_reason": "insufficient_history"
+            },
+            "99": {
+              "level": 0.99,
+              "observations": 181,
+              "observations_required": 504,
+              "var_pct": null,
+              "cvar_pct": null,
+              "tail_observations": 2,
+              "unavailable_reason": "insufficient_history"
+            }
+          },
+          "ten_day": null,
+          "ten_day_unavailable_reason": "not_defensible"
+        },
+        "sharpe": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        },
+        "sortino": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        },
+        "calmar": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 181,
+          "observations_required": 756
+        }
+      },
+      "relative": {
+        "merged_sessions": 9,
+        "pending_tail_sessions": 0,
+        "observations": 179,
+        "beta": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "beta_standard_error": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "correlation": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "r_squared": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 378
+        },
+        "tracking_error_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 189
+        },
+        "information_ratio": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        },
+        "jensen_alpha_pct": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        },
+        "treynor": {
+          "value": null,
+          "unavailable_reason": "insufficient_history",
+          "observations": 179,
+          "observations_required": 756
+        }
+      },
+      "history_source": {
+        "price_series": "close_split_adjusted_only",
+        "calendar_rule": "union",
+        "stale_price_policy": "carry_forward",
+        "max_carry_forward_days": 10,
+        "fx_rule": "backward_lookup",
+        "fx_max_staleness_days": 0,
+        "silent_sources": [],
+        "period_requested": "1y"
+      },
+      "fx_source": "yfinance",
+      "bridge": {
+        "unavailable_reason": "bridge_curve_mismatch",
+        "order": [
+          "price_local_gross",
+          "dividends",
+          "fx",
+          "fees"
+        ],
+        "note": "Quatre TWR réels, dans cet ordre : cours seuls en devise locale bruts de frais, + dividendes, + change, − frais = le TWR servi. Chaque marche est la différence de deux TWR. Un pont composé n'est pas additif : la taille d'une marche dépend de l'ordre, d'où `range_by_order_pp`. Change au change yfinance de fin de journée, celui du TWR servi ; le fixing BCE est servi à côté avec son écart, il ne remplace pas la chaîne."
+      }
+    }
+  },
+  "empty": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v3",
+      "base_currency": "EUR",
+      "as_of": "2026-11-29",
+      "computed_at": "2026-11-30T03:28:52Z",
+      "method": {
+        "returns": "time_weighted_daily",
+        "formula": "r_t = (V_t + S_t) / (V_{t-1} + B_t) - 1",
+        "flow_timing": {
+          "BUY": "start_of_session",
+          "SELL": "end_of_session",
+          "DIVIDEND": "end_of_session"
+        },
+        "statistics_calendar": "union_then_merged",
+        "annualization_factor": 252,
+        "day_count": "ACT/365F",
+        "min_observations": {
+          "volatility_tracking_error_var_95": 189,
+          "var_99": 504,
+          "beta_correlation": 378,
+          "mean_based_ratios": 756
+        }
+      },
+      "benchmark": {
+        "symbol": "ISDW.L",
+        "name": "iShares MSCI World Islamic UCITS ETF USD",
+        "currency": "USD",
+        "price_series": "close_total_return",
+        "converted_to": "EUR"
+      },
+      "risk_free": {
+        "series": "EST.B.EU000A2X2A25.WT",
+        "name": "€STR",
+        "source": "ECB",
+        "day_count": "ACT/360",
+        "mean_annual_pct": null,
+        "first_date": null,
+        "last_date": null,
+        "unavailable_reason": null
+      },
+      "money_weighted": {
+        "source": "/portfolio/summary",
+        "note": "XIRR et MIRR = rendements PONDÉRÉS PAR L'ARGENT, valorisés aux prix de marché de l'instant ; le MIRR sous une hypothèse de réinvestissement EXPLICITE, le XIRR sans aucune. Le TWR est pondéré par le TEMPS et arrêté à la dernière séance close. Les TROIS ne mesurent pas la même chose, ne se réconcilient pas et ne se classent pas.",
+        "xirr": null,
+        "xirr_unavailable_reason": "no_cash_flow",
+        "xirr_valuation_date": "2026-11-30",
+        "xirr_window_days": null,
+        "xirr_day_count": "ACT/365F",
+        "xirr_horizon_warning": false,
+        "xirr_first_cash_flow": null,
+        "terminal_value_eur": null,
+        "mirr": null,
+        "mirr_unavailable_reason": "no_valuation",
+        "mirr_window_days": null,
+        "mirr_first_cash_flow": null,
+        "mirr_cash_flows": 0,
+        "mirr_valuation_date": "2026-11-30",
+        "mirr_day_count": null,
+        "mirr_annualized": true,
+        "mirr_horizon_warning": null,
+        "mirr_horizon_warning_below_days": 365,
+        "mirr_finance_rate": null,
+        "mirr_reinvestment_rate": null,
+        "mirr_vs_xirr_pp": null
+      },
+      "assumptions": [
+        "Rendements HORS FLUX (TWR quotidien) : r = (V_t + ventes et dividendes du jour) / (V_{t-1} + achats du jour) − 1. Achats placés en début de séance, ventes et dividendes en fin de séance ; montants en euros au taux de la transaction, frais compris.",
+        "La valeur du portefeuille est celle de /portfolio/history : clôtures ajustées des seuls splits, change EUR/USD yfinance de fin de journée, dividendes comptés à leur date de PAIEMENT saisie (la baisse de cours du détachement tombe donc un autre jour que le coupon).",
+        "Versements et retraits n'entrent pas : ils déplacent de la trésorerie, pas des titres. La performance mesurée est celle des TITRES.",
+        "Statistiques sur rendements de clôture à clôture, à partir de la deuxième séance ; les séances où une ligne (ou le benchmark) est reportée sont composées avec la séance fraîche suivante.",
+        "Annualisation par √252 par observation, y compris pour une observation fusionnée sur deux séances.",
+        "Benchmark ISDW.L en rendement total (distributions réinvesties, série yfinance — ligne en USD, non concernée par le défaut des lignes en pence), converti en euros au change de /portfolio/history.",
+        "Taux sans risque : €STR (BCE), capitalisé par jour calendaire en ACT/360, dernier taux publié à la date ou avant. Base EUR, donc pas de taux américain.",
+        "Sharpe = moyenne(r − rf) / écart-type(r − rf) × √252 ; Sortino = moyenne(r − rf) × 252 / (√(moyenne(min(r − rf, 0)²)) × √252) ; Calmar = TWR annualisé / |drawdown maximal| ; bêta et corrélation sur rendements BRUTS ; tracking error = écart-type(r_p − r_b) × √252 ; ratio d'information = moyenne(r_p − r_b) × 252 / tracking error ; alpha de Jensen = [moyenne(r_p − rf) − β × moyenne(r_b − rf)] × 252 ; Treynor = moyenne(r_p − rf) × 252 / β.",
+        "Drawdown mesuré à partir de la clôture de la première séance, sur l'indice de richesse du TWR — jamais sur la courbe de valeur.",
+        "MIRR : taux de financement ET taux de réinvestissement posés à l'€STR moyen de la fenêtre, celui que `risk_free.mean_annual_pct` sert dans ce même payload. Deux hypothèses distinctes qui prennent la même valeur pour deux raisons mesurées : les achats sont financés par de la trésorerie en euros (aucun emprunt, aucun levier dans le modèle de transactions), et les produits de vente et dividendes ne sont PAS replacés automatiquement — ils dorment en liquidités sur le compte. Les deux taux sont surchargeables par requête, et le taux servi reste dans la réponse. Mesures : docs/phase0/portfolio-mirr.md.",
+        "MIRR et XIRR lisent les MÊMES flux (`typed_portfolio_cash_flows`), la MÊME valeur terminale et la MÊME date de valorisation, toutes relues de /portfolio/summary et jamais redérivées ici. Quand les deux taux posés valent le XIRR, le MIRR vaut le XIRR : l'écart des deux mesures est donc la distance entre les taux déclarés et le taux interne, et rien d'autre."
+      ],
+      "unavailable_reason": "no_transaction",
+      "history_source": {
+        "price_series": "close_split_adjusted_only",
+        "calendar_rule": "union",
+        "stale_price_policy": "carry_forward",
+        "max_carry_forward_days": 10,
+        "fx_rule": "backward_lookup",
+        "fx_max_staleness_days": null,
+        "silent_sources": null,
+        "period_requested": null
+      },
+      "fx_source": "yfinance",
+      "bridge": {
+        "unavailable_reason": "no_transaction",
+        "order": [
+          "price_local_gross",
+          "dividends",
+          "fx",
+          "fees"
+        ],
+        "note": "Quatre TWR réels, dans cet ordre : cours seuls en devise locale bruts de frais, + dividendes, + change, − frais = le TWR servi. Chaque marche est la différence de deux TWR. Un pont composé n'est pas additif : la taille d'une marche dépend de l'ordre, d'où `range_by_order_pp`. Change au change yfinance de fin de journée, celui du TWR servi ; le fixing BCE est servi à côté avec son écart, il ne remplace pas la chaîne."
+      }
+    }
+  }
+}
