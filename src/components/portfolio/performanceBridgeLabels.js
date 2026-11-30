@@ -12,6 +12,9 @@ export const BRIDGE_STEPS = {
   fees: { label: '− Frais observés', state: 'net_of_fees' },
 };
 
+export const BRIDGE_FX_SOURCE =
+  'Le TWR affiché et la marche de change utilisent les taux de change de fin de journée de Yahoo Finance.';
+
 export const BRIDGE_REASONS = {
   bridge_curve_mismatch:
     'Le pont ne retrouve pas la courbe de valeur du portefeuille : il n’est pas servi plutôt que d’expliquer un autre chiffre.',

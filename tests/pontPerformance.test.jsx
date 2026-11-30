@@ -34,6 +34,19 @@ describe('Portefeuille › Performance : d’où vient la performance', () => {
     expect(row(container, 'step', 'fx').getByText(/^de \+.* pt à \+.* pt$/)).toBeTruthy();
   });
 
+  // F45 : `bridge.note` est écrite pour la machine (elle cite un champ).
+  it('la note du back n’est pas recopiée, le change utilisé est dit en français', () => {
+    for (const body of [FX.content.body, FX.ecb_unavailable.body]) {
+      const { unmount } = show(body);
+      // Le bloc seul : d'autres phrases de la carte sont hors de cette ligne.
+      const bloc = screen.getByText(TITRE).parentElement;
+      expect(bloc.textContent).not.toMatch(/range_by_order_pp|`/);
+      expect(bloc.textContent).not.toContain(body.bridge.note);
+      expect(screen.getByText(/taux de change de fin de journée de Yahoo Finance/)).toBeTruthy();
+      unmount();
+    }
+  });
+
   it('un change de ligne à zéro reste un zéro mesuré', () => {
     const { container } = show(FX.content.body);
     expect(row(container, 'line', 'AIXA.DE').getAllByText('0,00 pt').length).toBe(2);

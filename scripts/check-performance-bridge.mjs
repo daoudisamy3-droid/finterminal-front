@@ -42,7 +42,8 @@ check('lignes dans l’ordre servi', view.lines.map((l) => l.ticker).join() === 
 check('un change nul reste « 0,00 pt »', view.lines.find((l) => l.ticker === 'AIXA.DE').text === '0,00 pt');
 check('le lien de Carino est nommé', view.linkIsCarino === true);
 check('fixing BCE à côté, avec son écart', view.ecb.unavailable === null && view.ecb.gapText === '-0,32 pt');
-check('note du back telle quelle', view.note === raw.note);
+// F45 : `note` cite un nom de champ, elle ne va pas à l'écran.
+check('la note du back n’entre pas dans la vue', !('note' in view));
 
 const noEcb = performanceBridgeView(FX.ecb_unavailable.body.bridge);
 check('BCE muette : pont gardé', noEcb.state === 'content' && noEcb.steps.length === 4);

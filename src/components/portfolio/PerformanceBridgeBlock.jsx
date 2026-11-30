@@ -1,4 +1,5 @@
 import { formatNumber } from '../../utils/format';
+import { BRIDGE_FX_SOURCE } from './performanceBridgeLabels';
 
 const TH = 'py-1 px-2 text-xxs font-normal uppercase tracking-wider text-text-tertiary';
 const NUM = 'py-1.5 px-2 text-right font-mono font-tabular text-xs whitespace-nowrap';
@@ -148,8 +149,9 @@ export default function PerformanceBridgeBlock({ bridge }) {
         )}
       </div>
 
-      {/* La phrase du back, rendue telle quelle. */}
-      {bridge.note && <p className="text-xxs text-text-tertiary leading-relaxed">{bridge.note}</p>}
+      {/* `bridge.note` n'est pas recopiée : elle cite un nom de champ (F45). Elle seule
+          disait quel change sert la chaîne. */}
+      <p className="text-xxs text-text-tertiary leading-relaxed">{BRIDGE_FX_SOURCE}</p>
     </Frame>
   );
 }
