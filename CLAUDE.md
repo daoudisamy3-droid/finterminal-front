@@ -1922,6 +1922,10 @@ Bloc juste sous « D'où vient la performance », sur le bloc `active_contributi
 
 `assumptions`, `value_change.note` et `money_weighted.mirr_vs_xirr_note` citent des noms de champs, des routes et des chemins du back : ils ne sont plus recopiés. `components/portfolio/performanceAssumptionsLabels.js` porte la liste des hypothèses (formules et conventions comprises) et les deux phrases. La liste n'est montrée que si `method.formula` est celle qu'elle décrit ; sinon une phrase. `money_weighted.note` ne cite aucun champ et reste verbatim. **Une hypothèse changée au back se recopie ici à la main** : seule la formule est surveillée. `tests/textesPerformance.test.jsx`. **F48** : la source d'un taux posé du MIRR est un code (`estr`, `caller`), écrit par `rateSourceLabel` — « €STR », rien pour `caller` (« imposé par l’appelant » le dit déjà), un code inconnu tel quel.
 
+### Portefeuille › Transactions — le titre rempli depuis l'ISIN (F49)
+
+Dans `TransactionForm`, dès 12 caractères d'ISIN : `GET /portfolio/isin/{isin}` (back `#743`), clé `['portfolio','isin',code]`. `utils/isinTicker.js` (pur), `IsinTickerHint.jsx`, `hooks/useIsinTicker.js`, `npm run check:isin-ticker`, `tests/tickerDepuisIsin.test.jsx`. Fixture de la vraie route sur une base d'exemple (`gen_isin_ticker_2026_11_30.py`). Règles : **le titre ne se remplit que d'une opération déjà saisie** ; les cotations de l'univers sont des boutons, aucune choisie, avec la phrase servie sur les ADR ; **une frappe n'est jamais écrasée** et le titre posé par l'ISIN part quand l'ISIN change ; la clé de contrôle est jugée par la route (422 affiché avant l'envoi), jamais recalculée ; **en modification aucun refus n'est annoncé** (la route compte la ligne en cours, le back l'écarte) ; lecture en échec : la case reste libre.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

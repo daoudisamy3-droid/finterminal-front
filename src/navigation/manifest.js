@@ -303,9 +303,11 @@ export const NAV = [
         // `GET /screener` : l'autocomplétion du symbole dans le formulaire ;
         // `/summary` : les positions clôturées, sous le registre ;
         // `/fx/eurusd` (F2-f) : le taux du jour, aide à la saisie ;
-        // `POST /import` (F2-g) : l'import Excel, au clic seulement.
+        // `POST /import` (F2-g) : l'import Excel, au clic seulement ;
+        // `/isin/{isin}` (F49) : le titre rempli depuis l'ISIN à la saisie.
         backRoutes: [
           get(`${P}/fx/eurusd`),
+          get(`${P}/isin/{isin}`),
           `POST ${P}/import`,
           get(`${P}/transactions`),
           `POST ${P}/transactions`,

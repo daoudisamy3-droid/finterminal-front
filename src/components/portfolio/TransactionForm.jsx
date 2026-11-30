@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import SymbolAutocomplete from './SymbolAutocomplete';
+import IsinTickerHint from './IsinTickerHint';
 import { TRANSACTION_TYPES as TYPE_LABELS } from './labels';
 import { useCreateTransaction, useUpdateTransaction } from '../../hooks/useTransactions';
+import { useIsinTicker } from '../../hooks/useIsinTicker';
+import { isinQuery, isinView, nextTicker } from '../../utils/isinTicker';
 import {
   CASH_MOVEMENTS,
   clientErrors,
@@ -155,6 +158,25 @@ export default function TransactionForm({ initial, onDone }) {
 
   const set = (key) => (event) =>
     setForm((current) => ({ ...current, [key]: event.target.value }));
+
+  // L'ISIN tapé remplit le titre quand il a déjà été saisi. `autoTicker` retient
+  // ce que l'ISIN a posé : changer l'ISIN le retire, une frappe n'est jamais
+  // écrasée. L'effet ne suit que la LECTURE, sans quoi vider la case à la main
+  // la remplirait aussitôt.
+  const isinCode = isCash ? null : isinQuery(form.isin);
+  const isinTicker = useIsinTicker(isinCode);
+  const isinData = isinCode ? isinTicker.data : undefined;
+  const autoTicker = useRef(null);
+  useEffect(() => {
+    const next = nextTicker(form.ticker, autoTicker.current, isinView(isinData));
+    autoTicker.current = next.auto;
+    if (next.ticker !== form.ticker) setForm((c) => ({ ...c, ticker: next.ticker }));
+  }, [isinCode, isinData]);
+
+  const pickFromIsin = ({ symbol, name }) => {
+    autoTicker.current = symbol;
+    setForm((c) => ({ ...c, ticker: symbol, company: c.company || (name ?? '') }));
+  };
 
   // La construction du corps vit dans `transactionPayload` — sortie d'ici pour
   // la même raison que la suggestion de net : la faute qu'on ne voit pas en
@@ -343,6 +365,18 @@ export default function TransactionForm({ initial, onDone }) {
           <input className={INPUT_CLASS} value={form.notes} onChange={set('notes')} />
         </Field>
       </div>
+
+      {isinCode && (
+        <div aria-live="polite">
+          <IsinTickerHint
+            query={isinTicker}
+            view={isinView(isinData)}
+            ticker={form.ticker}
+            editing={editing}
+            onPick={pickFromIsin}
+          />
+        </div>
+      )}
 
       {banner && (
         <p className="text-xs text-semantic-negative leading-relaxed">{banner}</p>

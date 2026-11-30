@@ -172,7 +172,9 @@ describe('couverture des routes (F2-k)', () => {
     // (129 → 130, attente 5 → 4), le jeu étant écrit en production.
     // R34-2 (2026-11-29) : `/presented-statements` passe d'en attente à
     // affichée (130 → 131, attente 4 → 3).
-    expect(out).toContain('affichees : 131 / exclues : 9 / en attente : 3 / orphelines : 0');
+    // F49 (2026-11-30) : `/portfolio/isin/{isin}` (back #743) entre au gel ET à
+    // l'écran dans le même lot, lue par le formulaire de saisie (131 → 132).
+    expect(out).toContain('affichees : 132 / exclues : 9 / en attente : 3 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
