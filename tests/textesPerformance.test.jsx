@@ -48,6 +48,30 @@ describe('Portefeuille › Performance : aucun texte écrit pour la machine', ()
     expect(text).toContain('Treynor = moyenne(r_p − rf) × 252 / β');
   });
 
+  // F48 — la source des taux posés est un code servi (`estr`, `caller`).
+  it('la source des taux s’écrit « €STR », jamais le code', () => {
+    expect(BODY.money_weighted.mirr_finance_rate_source).toBe('estr');
+    const text = show(BODY).container.textContent;
+    expect(text).toMatch(/%\s·\s€STR/);
+    expect(text).not.toMatch(/·\s*estr/);
+  });
+
+  it('un taux imposé ne montre pas son code, un code inconnu reste tel quel', () => {
+    const text = show({
+      ...BODY,
+      money_weighted: {
+        ...BODY.money_weighted,
+        mirr_finance_rate_source: 'caller',
+        mirr_finance_rate_overridden: true,
+        mirr_reinvestment_rate: BODY.money_weighted.mirr_reinvestment_rate * 2,
+        mirr_reinvestment_rate_source: 'sofr',
+      },
+    }).container.textContent;
+    expect(text).toContain('imposé par l’appelant');
+    expect(text).not.toContain('caller');
+    expect(text).toMatch(/·\ssofr/);
+  });
+
   it('une formule inconnue : aucune hypothèse décrite, une phrase', () => {
     show({ ...BODY, method: { ...BODY.method, formula: 'autre' } });
     expect(screen.queryByRole('button', { name: /Hypothèses de calcul/ })).toBeNull();

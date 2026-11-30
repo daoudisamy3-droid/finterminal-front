@@ -11,6 +11,7 @@ import {
   MIRR_GAP_SENTENCE,
   UNKNOWN_METHOD,
   VALUE_CHANGE_SENTENCE,
+  rateSourceLabel,
 } from './performanceAssumptionsLabels';
 
 function Shell({ children, right }) {
@@ -100,6 +101,8 @@ function MirrBlock({ mirr }) {
   if (!mirr) return null;
 
   const a = mirr.assumption;
+  const financeSource = rateSourceLabel(mirr.financeRateSource);
+  const reinvestmentSource = rateSourceLabel(mirr.reinvestmentRateSource);
 
   return (
     <div className="border border-border rounded-card bg-bg p-3 space-y-3">
@@ -144,7 +147,7 @@ function MirrBlock({ mirr }) {
               <span className="font-mono font-tabular text-text-primary">
                 {mirr.financeRateText}
               </span>
-              {mirr.financeRateSource && <> · {mirr.financeRateSource}</>}
+              {financeSource && <> · {financeSource}</>}
               {mirr.financeRateOverridden === true && <> · imposé par l’appelant</>}
             </DetailLine>
           ) : (
@@ -153,14 +156,14 @@ function MirrBlock({ mirr }) {
                 <span className="font-mono font-tabular text-text-primary">
                   {mirr.financeRateText}
                 </span>
-                {mirr.financeRateSource && <> · {mirr.financeRateSource}</>}
+                {financeSource && <> · {financeSource}</>}
                 {mirr.financeRateOverridden === true && <> · imposé par l’appelant</>}
               </DetailLine>
               <DetailLine label="Taux de réinvestissement">
                 <span className="font-mono font-tabular text-text-primary">
                   {mirr.reinvestmentRateText}
                 </span>
-                {mirr.reinvestmentRateSource && <> · {mirr.reinvestmentRateSource}</>}
+                {reinvestmentSource && <> · {reinvestmentSource}</>}
                 {mirr.reinvestmentRateOverridden === true && <> · imposé par l’appelant</>}
               </DetailLine>
             </>
