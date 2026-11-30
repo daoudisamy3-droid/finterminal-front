@@ -100,6 +100,8 @@ export const NAV = [
           { key: 'trimestres', label: 'Trimestres 10-Q', screen: tick('fundamentals').path },
           // R34-2 : les états annuels tels que l'émetteur les présente.
           { key: 'publies', label: 'Tels que publiés', screen: tick('fundamentals').path },
+          // R35-2 : d'où vient le chiffre d'affaires, tel que publié.
+          { key: 'segments', label: 'Segments et zones', screen: tick('fundamentals').path },
           { key: 'qualite', label: 'Qualité', screen: tick('quality').path },
         ],
         screens: [tick('fundamentals'), tick('quality')],
@@ -109,6 +111,7 @@ export const NAV = [
           get(`${T}/fundamentals/long`),
           get(`${T}/fundamentals/quarters`),
           get(`${T}/presented-statements`),
+          get(`${T}/revenue-segments`),
           get(`${T}/quality`),
           // R39-2 : lettres de commentaires de la SEC, dernier bloc de Qualité.
           get(`${T}/comment-letters`),
@@ -700,8 +703,6 @@ export const PENDING_ROUTES = {
     "Ligne F24 du back (communiqué de résultats et MD&A dans Résultats & Calendrier), à ouvrir : la route est servie depuis le lot 13-2b (back #486), aucun écran ne la lit encore.",
   // Gel régénéré à R52-2 (back 47ec4c6) : quatre routes servies dont l'écran
   // attend un jeu écrit en production pour produire sa fixture.
-  [get(`${T}/revenue-segments`)]:
-    "Ligne R35-2 du back (chiffre d'affaires par segment et par zone, dans Fondamentaux) : la fixture exige un jeu écrit en production, premier passage le 2026-11-30.",
   [get(`${T}/fails-to-deliver`)]:
     "Ligne R40-2 du back (défauts de livraison, dans Smart Money) : la fixture exige un jeu écrit en production (service cron-fails-to-deliver à créer).",
 };

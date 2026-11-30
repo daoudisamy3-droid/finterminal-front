@@ -22,6 +22,7 @@ vi.mock('../src/hooks/useTickerFundamentals', () => hook('useTickerFundamentals'
 vi.mock('../src/hooks/useTickerFundamentalsLong', () => hook('useTickerFundamentalsLong'));
 vi.mock('../src/hooks/useTickerFundamentalsTtm', () => hook('useTickerFundamentalsTtm'));
 vi.mock('../src/hooks/useTickerPresentedStatements', () => hook('useTickerPresentedStatements'));
+vi.mock('../src/hooks/useTickerRevenueSegments', () => hook('useTickerRevenueSegments'));
 vi.mock('../src/hooks/useTickerFundamentalsQuarters', () => ({
   ...hook('useTickerFundamentalsQuarters'),
   ...hook('useTickerFundamentalsQuarterly'),
@@ -41,6 +42,7 @@ import { useTickerOffExchange } from '../src/hooks/useTickerOffExchange';
 import { useTickerFundamentals } from '../src/hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../src/hooks/useTickerFundamentalsLong';
 import { useTickerFundamentalsTtm } from '../src/hooks/useTickerFundamentalsTtm';
+import { useTickerRevenueSegments } from '../src/hooks/useTickerRevenueSegments';
 import { useTickerPresentedStatements } from '../src/hooks/useTickerPresentedStatements';
 import {
   useTickerFundamentalsQuarters,
@@ -56,6 +58,7 @@ const DETENTION = {
 };
 const FINANCIERS = {
   useTickerPresentedStatements,
+  useTickerRevenueSegments,
   useTickerFundamentals,
   useTickerFundamentalsLong,
   useTickerFundamentalsTtm,
@@ -116,6 +119,7 @@ describe('Financiers : États et Historique long ne lisent pas les mêmes routes
     ['historique-long', ['useTickerFundamentalsLong']],
     ['trimestres', ['useTickerFundamentalsQuarters', 'useTickerFundamentalsQuarterly']],
     ['publies', ['useTickerPresentedStatements']],
+    ['segments', ['useTickerRevenueSegments']],
     [undefined, ['useTickerFundamentals', 'useTickerFundamentalsTtm']],
   ])('vue %s -> %j', (view, expected) => {
     mount(FundamentalsTab, view);

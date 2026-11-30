@@ -1926,6 +1926,14 @@ Bloc juste sous « D'où vient la performance », sur le bloc `active_contributi
 
 Dans `TransactionForm`, dès 12 caractères d'ISIN : `GET /portfolio/isin/{isin}` (back `#743`), clé `['portfolio','isin',code]`. `utils/isinTicker.js` (pur), `IsinTickerHint.jsx`, `hooks/useIsinTicker.js`, `npm run check:isin-ticker`, `tests/tickerDepuisIsin.test.jsx`. Fixture de la vraie route sur une base d'exemple (`gen_isin_ticker_2026_11_30.py`). Règles : **le titre ne se remplit que d'une opération déjà saisie** ; les cotations de l'univers sont des boutons, aucune choisie, avec la phrase servie sur les ADR ; **une frappe n'est jamais écrasée** et le titre posé par l'ISIN part quand l'ISIN change ; la clé de contrôle est jugée par la route (422 affiché avant l'envoi), jamais recalculée ; **en modification aucun refus n'est annoncé** (la route compte la ligne en cours, le back l'écarte) ; lecture en échec : la case reste libre.
 
+### Segments et zones (Financiers › Segments et zones, R35-2)
+
+Sixième vue de Financiers (`/actions/:s/financiers/segments`), sur `GET /ticker/{s}/revenue-segments` (back R35-1b ; jeu reconstruit le lundi, watchlist et positions seules, un exercice par appel). `utils/revenueSegments.js` (pur), `components/fundamentals/RevenueSegmentsSection.jsx` et `revenueSegmentsLabels.js`, hook `useTickerRevenueSegments.js` (`keepPreviousData` : la vue est montée par titre, `key`), `npm run check:revenue-segments`, `tests/revenueSegments.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_revenue_segments_2026_11_30.py` (périmé et base injoignable simulés) ; TMDX et MPWR recoupés au MCP de production le même jour. Règles :
+- **Aucune somme, aucune part, aucun tri** : les lignes se recouvrent (TMDX : le segment seul reprend le total des deux zones ; NVO publie des zones imbriquées). Un tableau par combinaison d'axes, dans l'ordre du dépôt.
+- **Le code technique est écrit sous chaque nom** (le libellé du dépôt peut être faux) ; la classe d'axe vient de `axes`, jamais du libellé.
+- **Les lignes au-delà de deux dimensions sont comptées** (`not_listed`) et demandées par « Tout afficher » (`max_dimensions=10`).
+- **Quatre absences** : dépôt lu sans découpage (`covered: false`, un zéro lu), titre hors du jeu (phrase du serveur), base injoignable, hors SEC (404).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

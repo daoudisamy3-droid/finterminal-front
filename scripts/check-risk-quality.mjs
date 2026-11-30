@@ -117,6 +117,8 @@ check('Qualité est la vue qui suit les comptes publiés, dans Financiers', FINA
   'trimestres',
   // R34-2 : les comptes tels que publiés, avant Qualité qui reste la dernière.
   'publies',
+  // R35-2 : le chiffre d'affaires par segment et par zone.
+  'segments',
   'qualite',
 ]);
 // Les douze écrans de fiche d'avant ont chacun une place : aucun n'est perdu.
