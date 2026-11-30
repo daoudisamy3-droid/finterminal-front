@@ -18,6 +18,15 @@ export const VALUE_CHANGE_SENTENCE =
 export const MIRR_GAP_SENTENCE =
   'L’écart au XIRR mesure la distance entre les taux posés et le taux interne du portefeuille, et rien d’autre : si les deux taux posés valaient le XIRR, le MIRR vaudrait le XIRR. Les trois mesures ne se réconcilient pas et ne se classent pas.';
 
+/**
+ * F48 — source servie d'un taux posé du MIRR. `caller` ne s'écrit pas : la
+ * ligne dit déjà « imposé par l’appelant ». Un code inconnu reste tel quel.
+ */
+export function rateSourceLabel(code) {
+  if (code === 'caller') return null;
+  return code === 'estr' ? '€STR' : code;
+}
+
 /** `null` : méthode inconnue. */
 export function performanceAssumptions(payload) {
   if (payload?.method?.formula !== KNOWN_FORMULA) return null;
