@@ -6,6 +6,7 @@ import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { MetricValue } from '../risk/RiskCard';
 import PerformanceBridgeBlock from './PerformanceBridgeBlock';
+import ActiveContributionBlock from './ActiveContributionBlock';
 
 function Shell({ children, right }) {
   return (
@@ -429,6 +430,12 @@ export default function PerformanceCard() {
 
         {/* D'OÙ VIENT LE TWR (F44) : même payload, aucune requête de plus. */}
         <PerformanceBridgeBlock bridge={view.bridge} />
+
+        {/* CE QUE CHAQUE LIGNE APPORTE À L'ÉCART AVEC L'INDICE (F46), même payload. */}
+        <ActiveContributionBlock
+          contribution={view.activeContribution}
+          benchmarkSymbol={view.benchmark.symbol}
+        />
 
         {/* LE MIRR, APRÈS la phrase qui dit ce que chaque mesure suppose, et
             non dans la rangée de tuiles : son hypothèse voyage avec lui. */}
