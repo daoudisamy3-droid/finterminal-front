@@ -1,0 +1,325 @@
+{
+  "_provenance": "route reelle GET /portfolio/isin/{isin} du back (main au 2026-11-30, apres #743), le 2026-11-30 ; base SQLite en memoire, operations d'exemple, cotations univers recopiees de docs/phase0/isin-ticker.json ; voir gen_isin_ticker_2026_11_30.py",
+  "cases": {
+    "entered": {
+      "status": 200,
+      "body": {
+        "isin": "DE000A0WMPJ6",
+        "ticker": "AIXA.DE",
+        "source": "transactions",
+        "ticker_unavailable_reason": null,
+        "entered_tickers": [
+          "AIXA.DE"
+        ],
+        "proposals": [
+          {
+            "symbol": "0NP9.IL",
+            "name": null,
+            "exchange": "IOB",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.DE",
+            "name": null,
+            "exchange": "GER",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.DU",
+            "name": null,
+            "exchange": "DUS",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.F",
+            "name": null,
+            "exchange": "FRA",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.HA",
+            "name": null,
+            "exchange": "HAN",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.HM",
+            "name": null,
+            "exchange": "HAM",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.MU",
+            "name": null,
+            "exchange": "MUN",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXA.SG",
+            "name": null,
+            "exchange": "STU",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXT.VI",
+            "name": null,
+            "exchange": "VIE",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "AIXXF",
+            "name": null,
+            "exchange": "PNK",
+            "mic": null,
+            "chosen": false
+          }
+        ],
+        "proposals_note": "Cotations de l'univers portant cet ISIN : des propositions, aucune n'est choisie. Pour un certificat de dépôt (ADR), la liste peut ne pas contenir le bon ticker."
+      }
+    },
+    "several": {
+      "status": 200,
+      "body": {
+        "isin": "US26875P1012",
+        "ticker": null,
+        "source": null,
+        "ticker_unavailable_reason": "several_tickers",
+        "entered_tickers": [
+          "EO5.F",
+          "EOG"
+        ],
+        "proposals": [
+          {
+            "symbol": "0IDR.L",
+            "name": null,
+            "exchange": "LSE",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "E1OG34.SA",
+            "name": null,
+            "exchange": "SAO",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EO5.BE",
+            "name": null,
+            "exchange": "BER",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EO5.DE",
+            "name": null,
+            "exchange": "GER",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EO5.DU",
+            "name": null,
+            "exchange": "DUS",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EO5.F",
+            "name": null,
+            "exchange": "FRA",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EO5.MU",
+            "name": null,
+            "exchange": "MUN",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EO5.SG",
+            "name": null,
+            "exchange": "STU",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EOG",
+            "name": null,
+            "exchange": "NYQ",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EOG.MX",
+            "name": null,
+            "exchange": "MEX",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "EOGR.VI",
+            "name": null,
+            "exchange": "VIE",
+            "mic": null,
+            "chosen": false
+          }
+        ],
+        "proposals_note": "Cotations de l'univers portant cet ISIN : des propositions, aucune n'est choisie. Pour un certificat de dépôt (ADR), la liste peut ne pas contenir le bon ticker."
+      }
+    },
+    "never": {
+      "status": 200,
+      "body": {
+        "isin": "US22788C1053",
+        "ticker": null,
+        "source": null,
+        "ticker_unavailable_reason": "never_entered",
+        "entered_tickers": [],
+        "proposals": [
+          {
+            "symbol": "0A3N.L",
+            "name": null,
+            "exchange": "LSE",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "45C.BE",
+            "name": null,
+            "exchange": "BER",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "45C.DU",
+            "name": null,
+            "exchange": "DUS",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "45C.F",
+            "name": null,
+            "exchange": "FRA",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "45C.MU",
+            "name": null,
+            "exchange": "MUN",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "CRWD",
+            "name": null,
+            "exchange": "NMS",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "CRWD.MX",
+            "name": null,
+            "exchange": "MEX",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "US22788C1053.SG",
+            "name": null,
+            "exchange": "STU",
+            "mic": null,
+            "chosen": false
+          }
+        ],
+        "proposals_note": "Cotations de l'univers portant cet ISIN : des propositions, aucune n'est choisie. Pour un certificat de dépôt (ADR), la liste peut ne pas contenir le bon ticker."
+      }
+    },
+    "adr": {
+      "status": 200,
+      "body": {
+        "isin": "US7672041008",
+        "ticker": null,
+        "source": null,
+        "ticker_unavailable_reason": "never_entered",
+        "entered_tickers": [],
+        "proposals": [
+          {
+            "symbol": "RIOA.BE",
+            "name": null,
+            "exchange": "BER",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "RIOA.DU",
+            "name": null,
+            "exchange": "DUS",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "RIOA.HA",
+            "name": null,
+            "exchange": "HAN",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "RIOA.HM",
+            "name": null,
+            "exchange": "HAM",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "RIOA.MU",
+            "name": null,
+            "exchange": "MUN",
+            "mic": null,
+            "chosen": false
+          },
+          {
+            "symbol": "RIOA.SG",
+            "name": null,
+            "exchange": "STU",
+            "mic": null,
+            "chosen": false
+          }
+        ],
+        "proposals_note": "Cotations de l'univers portant cet ISIN : des propositions, aucune n'est choisie. Pour un certificat de dépôt (ADR), la liste peut ne pas contenir le bon ticker."
+      }
+    },
+    "empty": {
+      "status": 200,
+      "body": {
+        "isin": "CA92919F1036",
+        "ticker": null,
+        "source": null,
+        "ticker_unavailable_reason": "never_entered",
+        "entered_tickers": [],
+        "proposals": [],
+        "proposals_note": "Cotations de l'univers portant cet ISIN : des propositions, aucune n'est choisie. Pour un certificat de dépôt (ADR), la liste peut ne pas contenir le bon ticker."
+      }
+    },
+    "bad_key": {
+      "status": 422,
+      "body": {
+        "detail": "ISIN invalide (clé de contrôle) : 'US7672041009'"
+      }
+    }
+  }
+}

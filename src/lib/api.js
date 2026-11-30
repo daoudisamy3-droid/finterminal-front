@@ -1039,6 +1039,20 @@ export async function updateTransaction({ id, ...payload }) {
   return data;
 }
 
+// Le ticker d'un ISIN (F49). Le 422 d'une clé fausse est une VALEUR : la
+// phrase du back s'affiche avant tout envoi.
+export async function fetchIsinTicker(isin) {
+  try {
+    const { data } = await apiClient.get(`/api/v1/portfolio/isin/${encodeURIComponent(isin)}`);
+    return data;
+  } catch (error) {
+    if (error?.response?.status === 422) {
+      return { invalid: true, detail: error.response.data?.detail };
+    }
+    throw error;
+  }
+}
+
 export async function deleteTransaction(id) {
   const { data } = await apiClient.delete(`/api/v1/portfolio/transactions/${id}`);
   return data;
