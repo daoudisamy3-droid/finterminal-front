@@ -81,6 +81,5 @@ export function performanceBridgeView(bridge) {
     lines: lineRows(bridge.fx_by_line_pp, bridge.ecb_fixing?.fx_by_line_pp),
     linkIsCarino: bridge.fx_by_line_link === 'carino',
     ecb,
-    note: bridge.note ?? null,
   };
 }
