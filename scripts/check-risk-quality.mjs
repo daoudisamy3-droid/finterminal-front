@@ -312,7 +312,8 @@ check('variation de valeur, versements compris', [perf.valueChange.changeText, p
   '71,29 €',
   '295,29 €',
 ]);
-check('note de valeur verbatim', perf.valueChange.note.includes('versements compris'), true);
+// F47 : `value_change.note` cite `twr`, l'écran a sa propre phrase.
+check('la note de valeur n’est plus recopiée', perf.valueChange.note, undefined);
 check('drawdown portefeuille non récupéré', [perf.portfolio.drawdown.maxText, perf.portfolio.drawdown.recovery], [
   '-20,66 %',
   'pas encore récupéré',
@@ -336,7 +337,8 @@ check('VaR 99 en attente de 504', perf.portfolio.rows[2].pending, 'disponible à
 check('bêta relatif en attente (131 / 378)', perf.relative.rows[0].pending, 'disponible à partir de 378 observations — 131 aujourd’hui');
 check('huit mesures relatives, toutes en attente', [perf.relative.rows.length, perf.relative.rows.every((r) => r.missing)], [8, true]);
 check('Jensen présent côté portefeuille (et pas côté titre)', perf.relative.rows.some((r) => r.key === 'jensen_alpha_pct'), true);
-check('hypothèses verbatim', perf.assumptions.length, 9);
+// F47 : les hypothèses servies citent des champs et des chemins ; liste de l'écran.
+check('hypothèses de l’écran, sans nom de champ', [perf.assumptions.length, perf.assumptions.some((a) => /`|docs\/|\/portfolio\//.test(a))], [11, false]);
 
 const incomplete = portfolioPerformanceView({
   ...PERF,
