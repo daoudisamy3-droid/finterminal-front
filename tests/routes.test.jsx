@@ -64,7 +64,8 @@ describe('table déduite du manifeste', () => {
     // F2-i : + Actualités › Mes titres et › Dépôts (deux places de plus, aucune retirée).
     // R2-3 : + Financiers › Trimestres 10-Q (une place de plus, aucune retirée).
     // R34-2 : + Financiers › Tels que publiés (une place de plus, aucune retirée).
-    expect(addresses.length).toBe(67);
+    // R35-2 : + Financiers › Segments et zones (une place de plus, aucune retirée).
+    expect(addresses.length).toBe(68);
     for (const [path] of addresses) {
       const m = matchRoutes(routes, path);
       expect(m, path).not.toBeNull();

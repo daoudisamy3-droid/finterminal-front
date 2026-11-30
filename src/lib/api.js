@@ -880,6 +880,10 @@ export const TICKER_FAMILIES = {
   // Back `#517` (R34-1b). États tels que l'émetteur les présente. Hors SEC :
   // 404 `out_of_coverage` ; titre hors du jeu ou base injoignable : 200 nommé.
   PRESENTED_STATEMENTS: 'presented-statements',
+  // Back R35-1b. Chiffre d'affaires par segment et par zone, un exercice par
+  // appel. Hors SEC : 404 `out_of_coverage` ; titre hors du jeu ou base
+  // injoignable : 200 nommé.
+  REVENUE_SEGMENTS: 'revenue-segments',
   OWNERSHIP_FILINGS: 'ownership-filings',
   GOVERNANCE: 'governance',
   SHORT_INTEREST: 'short-interest',

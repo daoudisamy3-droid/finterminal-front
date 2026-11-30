@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
@@ -10,6 +11,8 @@ import {
 import Quarters10qSection from '../../components/fundamentals/Quarters10qSection';
 import { useTickerPresentedStatements } from '../../hooks/useTickerPresentedStatements';
 import PresentedStatementsSection from '../../components/fundamentals/PresentedStatementsSection';
+import { useTickerRevenueSegments } from '../../hooks/useTickerRevenueSegments';
+import RevenueSegmentsSection from '../../components/fundamentals/RevenueSegmentsSection';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import FundamentalsTable from '../../components/fundamentals/FundamentalsTable';
 import RevenueMarginsChart from '../../components/fundamentals/RevenueMarginsChart';
@@ -43,7 +46,20 @@ export default function FundamentalsTab({ view }) {
   if (view === 'historique-long') return <LongHistoryView symbol={upperSymbol} />;
   if (view === 'trimestres') return <QuartersView symbol={upperSymbol} />;
   if (view === 'publies') return <PresentedView symbol={upperSymbol} />;
+  if (view === 'segments') return <SegmentsView key={upperSymbol} symbol={upperSymbol} />;
   return <StatementsView symbol={upperSymbol} />;
+}
+
+// R35-2 : le chiffre d'affaires par segment et par zone (/revenue-segments).
+// Montée par titre (`key`) : l'exercice choisi ne suit pas d'un titre à l'autre.
+function SegmentsView({ symbol }) {
+  const [selection, setSelection] = useState({ fiscalYearEnd: null, all: false });
+  const result = useTickerRevenueSegments(symbol, selection);
+  return (
+    <div className="p-6 space-y-6">
+      <RevenueSegmentsSection result={result} selection={selection} onSelect={setSelection} />
+    </div>
+  );
 }
 
 // R34-2 : les états tels que l'émetteur les présente (/presented-statements).

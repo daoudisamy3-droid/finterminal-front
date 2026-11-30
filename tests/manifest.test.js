@@ -135,10 +135,11 @@ describe('couverture des routes (F2-k)', () => {
     // (R34-2, R35-2, R40-2, R47-2) : en attente de leur ligne, pas exclues.
     // R34-2 (2026-11-29) : `/presented-statements` quitte l'attente, Financiers
     // la lit (jeu écrit en production le 29/11, fixture de la vraie route).
+    // R35-2 (2026-11-30) : `/revenue-segments` passe d'en attente à affichée,
+    // le jeu ayant été écrit en production le 30/11 à 05:02 UTC.
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
       'GET /api/v1/ticker/{symbol}/earnings-documents',
       'GET /api/v1/ticker/{symbol}/fails-to-deliver',
-      'GET /api/v1/ticker/{symbol}/revenue-segments',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
@@ -174,7 +175,9 @@ describe('couverture des routes (F2-k)', () => {
     // affichée (130 → 131, attente 4 → 3).
     // F49 (2026-11-30) : `/portfolio/isin/{isin}` (back #743) entre au gel ET à
     // l'écran dans le même lot, lue par le formulaire de saisie (131 → 132).
-    expect(out).toContain('affichees : 132 / exclues : 9 / en attente : 3 / orphelines : 0');
+    // R35-2 (2026-11-30) : `/revenue-segments` passe d'en attente à affichée
+    // (132 → 133, attente 3 → 2).
+    expect(out).toContain('affichees : 133 / exclues : 9 / en attente : 2 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
