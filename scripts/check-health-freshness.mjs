@@ -2,12 +2,12 @@
  * Barre d'état — fraîcheur des jeux reconstruits par le back (F2-j, tâche 11
  * du lot 2 du labo) — sur le payload RÉEL.
  *
- * Fixture : `fixtures/health_freshness_2026_11_22.json`, produite par la VRAIE
+ * Fixture : `fixtures/health_freshness_2026_12_01.json`, produite par la VRAIE
  * route `GET /api/v1/health` (sans `?deep`) montée avec le vrai routeur, son
  * bloc `freshness` lu sur une base SQLite d'EXEMPLE (un univers fictif à 200
- * puis à 3 jours, les dix autres tables vides), puis sans base —
- * `gen_health_freshness_2026_11_22.py`. Onze jeux, les mêmes onze clés que le
- * `/health` de production lu au MCP le même jour.
+ * puis à 3 jours, les autres tables vides ; puis un versement fictif de 83
+ * jours), puis sans base — `gen_health_freshness_2026_12_01.py`. 19 jeux, les
+ * mêmes 19 clés que le `/health` de production lu au MCP le même jour.
  *
  *     node scripts/check-health-freshness.mjs
  */
@@ -25,7 +25,7 @@ import {
 } from '../src/utils/healthFreshness.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'health_freshness_2026_11_22.json'), 'utf-8'));
+const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'health_freshness_2026_12_01.json'), 'utf-8'));
 const read = (p) => readFileSync(join(HERE, '..', p), 'utf-8');
 
 let failures = 0;
@@ -47,16 +47,16 @@ const DOWN = FX.db_unreachable.body;
 
 console.log('— Les jeux servis ont tous un libellé (relus sur le /health du jour, pas sur la liste du labo)');
 for (const body of [STALE, FRESH, DOWN]) check('statut ok', body.status, 'ok');
-check('onze jeux servis', Object.keys(STALE.freshness).length, 11);
+check('19 jeux servis', Object.keys(STALE.freshness).length, 19);
 check('chaque clé servie a son libellé', Object.keys(STALE.freshness).filter((k) => !FRESHNESS_LABELS[k]), []);
 check('aucun libellé pour une clé non servie', Object.keys(FRESHNESS_LABELS).filter((k) => !(k in STALE.freshness)), []);
 
-console.log('— Univers périmé, dix tables vides');
+console.log('— Univers périmé, autres tables vides');
 const s = summarizeFreshness(STALE);
-check('total = jeux servis', s.total, 11);
+check('total = jeux servis', s.total, 19);
 check('un périmé', s.stale, 1);
 check('aucun frais', s.fresh, 0);
-check('dix d’âge inconnu (no_rows ≠ frais)', s.unknown, 10);
+check('18 d’âge inconnu (no_rows ≠ frais)', s.unknown, 18);
 check('ordre servi gardé', s.items.map((i) => i.key), Object.keys(STALE.freshness));
 const u = s.items.find((i) => i.key === 'universe');
 check('âge servi au jour près', u.ageDays, STALE.freshness.universe.age_days);
@@ -72,26 +72,38 @@ const b = freshnessBadge(s, STALE.timestamp);
 check('mention : 1 PÉRIMÉ', b.text, 'JEUX 1 PÉRIMÉ');
 check('mention en alerte', b.alert, true);
 check('infobulle : commence par l’avertissement', b.title.split('\n')[0], FRESHNESS_INTRO);
-check('infobulle : une ligne par jeu', b.title.split('\n').filter((l) => / j max/.test(l)).length, 11);
-check('infobulle : les inconnus sont dits', b.title.includes('10 jeux d’âge inconnu, comptés ni frais ni périmés'), true);
+check('infobulle : une ligne par jeu', b.title.split('\n').filter((l) => / j max/.test(l)).length, 19);
+check('infobulle : les inconnus sont dits', b.title.includes('18 jeux d’âge inconnu, comptés ni frais ni périmés'), true);
 check('infobulle : relevé en heure de Paris', /relevé le \d\d\/\d\d \d\d:\d\d \(Paris\)$/.test(b.title), true);
 
 console.log('— Univers frais');
 const f = summarizeFreshness(FRESH);
-check('un frais, aucun périmé', [f.fresh, f.stale, f.unknown], [1, 0, 10]);
-check('mention : frais / total (les inconnus ne sont pas frais)', freshnessBadge(f, FRESH.timestamp).text, 'JEUX 1/11');
+check('un frais, aucun périmé', [f.fresh, f.stale, f.unknown], [1, 0, 18]);
+check('mention : frais / total (les inconnus ne sont pas frais)', freshnessBadge(f, FRESH.timestamp).text, 'JEUX 1/19');
 check('pas d’alerte', freshnessBadge(f, FRESH.timestamp).alert, false);
 check('ligne fraîche sans « périmé »', freshnessLine(f.items[0]), `Univers d'actions : 3 j / ${FRESH.freshness.universe.max_age_days} j max`);
 
 console.log('— Base injoignable');
 const d = summarizeFreshness(DOWN);
-check('onze inconnus', [d.total, d.fresh, d.stale, d.unknown], [11, 0, 0, 11]);
+check('19 inconnus', [d.total, d.fresh, d.stale, d.unknown], [19, 0, 0, 19]);
 check('raison servie traduite', freshnessLine(d.items[0]), `Univers d'actions : âge inconnu (base injoignable) / ${DOWN.freshness.universe.max_age_days} j max`);
-check('mention : 0/11, jamais 11/11', freshnessBadge(d, DOWN.timestamp).text, 'JEUX 0/11');
+check('mention : 0/19, jamais 19/19', freshnessBadge(d, DOWN.timestamp).text, 'JEUX 0/19');
+
+console.log('— La saisie à la main n’est pas un jeu reconstruit');
+const e = summarizeFreshness(FX.old_entry.body);
+const entry = e.items.find((i) => i.key === 'transactions_entry');
+check('âge de la dernière opération', [entry.ageDays, entry.stale], [83, true]);
+check(
+  'ligne de la saisie',
+  freshnessLine(entry),
+  `Dernière opération saisie (à la main, aucun passage prévu) : 83 j / ${FX.old_entry.body.freshness.transactions_entry.max_age_days} j max — périmé`,
+);
+check('servie comme suivie à la main', FX.old_entry.body.freshness.transactions_entry.schedule.mode, 'manual');
+check('l’introduction l’excepte', FRESHNESS_INTRO.includes('sauf « Dernière opération saisie »'), true);
 
 console.log('— Cas construits depuis la fixture');
 const allFresh = { ...FRESH, freshness: Object.fromEntries(Object.entries(FRESH.freshness).map(([k, e]) => [k, { ...e, age_days: 1, stale: false, unavailable_reason: null }])) };
-check('tous frais : JEUX 11/11', freshnessBadge(summarizeFreshness(allFresh), FRESH.timestamp).text, 'JEUX 11/11');
+check('tous frais : JEUX 19/19', freshnessBadge(summarizeFreshness(allFresh), FRESH.timestamp).text, 'JEUX 19/19');
 check('tous frais : aucune ligne d’inconnus', freshnessBadge(summarizeFreshness(allFresh), FRESH.timestamp).title.includes('inconnu'), false);
 const twoStale = { ...STALE, freshness: { ...STALE.freshness, universe_b3_listed: { ...STALE.freshness.universe_b3_listed, age_days: 50, stale: true, unavailable_reason: null } } };
 check('deux périmés : pluriel', freshnessBadge(summarizeFreshness(twoStale), STALE.timestamp).text, 'JEUX 2 PÉRIMÉS');

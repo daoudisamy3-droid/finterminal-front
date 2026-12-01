@@ -1,23 +1,25 @@
-"""Produit `scripts/fixtures/health_freshness_2026_11_22.json` du front (F2-j).
+"""Produit `scripts/fixtures/health_freshness_2026_12_01.json` du front (F55).
 
 Copié ici pour la traçabilité ; il ne tourne PAS depuis le front. Lancé depuis
-la racine de `finterminal-back` (`main` au 2026-11-22) :
+la racine de `finterminal-back` (`main` au 2026-12-01) :
 
     .venv/Scripts/python <ce fichier> <chemin du json>
 
 La VRAIE route `GET /api/v1/health` (sans `?deep`, donc aucun appel sortant)
 est montée dans une application FastAPI avec le vrai routeur et appelée par
 HTTP. Son bloc `freshness` lit le module `engine` de `app.routes.health` : il
-est remplacé par un SQLite en mémoire créé par les vraies tables, rempli d'un
-univers d'EXEMPLE (symboles fictifs) — jamais la base de production.
+est remplacé par un SQLite en mémoire créé par les vraies tables, rempli de
+lignes d'EXEMPLE (symboles et montants fictifs) — jamais la base de production.
 
 - `stale_universe` : l'univers d'exemple a 200 jours (seuil servi : 100) →
-  `stale: true` ; les dix autres jeux, tables vides → `no_rows`, `stale: null` ;
+  `stale: true` ; les autres jeux, tables vides → `no_rows`, `stale: null` ;
 - `fresh_universe` : le même univers à 3 jours → `stale: false` ;
+- `old_entry` : univers à 3 jours et un versement fictif saisi, daté de 83 jours
+  → `transactions_entry` périmé ;
 - `db_unreachable` : `engine` à `None` → chaque jeu `database_unreachable`.
 
-La liste des jeux et leurs seuils sont ceux du back du jour (onze jeux) : la
-production lue au MCP le même jour sert les mêmes onze clés.
+La liste des jeux et leurs seuils sont ceux du back du jour (19 jeux) : la
+production lue au MCP le même jour sert les mêmes 19 clés.
 """
 
 import asyncio
@@ -35,7 +37,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 import app.routes.health as health_module
 from app.cache import Cache
-from app.db.models import Base, Universe
+from app.db.models import Base, Transaction, Universe
 
 
 async def call(engine):
@@ -53,7 +55,7 @@ async def call(engine):
         health_module.engine = original
 
 
-async def with_universe(age_days):
+async def with_universe(age_days, entry_age_days=None):
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
@@ -71,6 +73,18 @@ async def with_universe(age_days):
                 ]
             )
         )
+        if entry_age_days is not None:
+            await conn.execute(
+                insert(Transaction).values(
+                    date=date.today() - timedelta(days=entry_age_days),
+                    transaction_type="DEPOSIT",
+                    ticker="CASH",
+                    currency="EUR",
+                    fees=0.0,
+                    net_cash_flow=100.0,
+                    fx_rate_to_eur=1.0,
+                )
+            )
     try:
         return await call(engine)
     finally:
@@ -81,13 +95,14 @@ async def main(out_path):
     today = date.today().isoformat()
     out = {
         "_provenance": (
-            "route reelle GET /api/v1/health du back (main au 2026-11-22), appelee par HTTP, "
+            "route reelle GET /api/v1/health du back (main au 2026-12-01), appelee par HTTP, "
             f"bloc freshness lu sur une base SQLite d'exemple, le {today} ; "
-            "voir gen_health_freshness_2026_11_22.py"
+            "voir gen_health_freshness_2026_12_01.py"
         ),
         "_today": today,
         "stale_universe": await with_universe(200),
         "fresh_universe": await with_universe(3),
+        "old_entry": await with_universe(3, entry_age_days=83),
         "db_unreachable": await call(None),
     }
     with open(out_path, "w", encoding="utf-8") as fh:
