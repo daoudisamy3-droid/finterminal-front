@@ -124,11 +124,21 @@ export function calculatePeriodPerformance(data, days) {
   const last = rows[rows.length - 1];
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - days);
-  const startPoint = rows.find((p) => new Date(p.date) >= cutoff);
+  // « 1 jour » : clôture précédente → dernière. La fenêtre de 24 h ne gardait au
+  // plus que la dernière ligne, comparée à elle-même (RIO, 0,00 %, F57).
+  const startPoint =
+    days === 1 ? rows[rows.length - 2] : rows.find((p) => new Date(p.date) >= cutoff);
   if (!startPoint) return null;
   const priceStart = startPoint.close;
   const priceEnd = last.close;
   const change = priceEnd - priceStart;
   const changePercent = change / priceStart;
-  return { priceStart, priceEnd, change, changePercent };
+  return {
+    priceStart,
+    priceEnd,
+    change,
+    changePercent,
+    startDate: startPoint.date,
+    endDate: last.date,
+  };
 }

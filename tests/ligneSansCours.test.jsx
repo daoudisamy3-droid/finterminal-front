@@ -48,6 +48,7 @@ vi.mock('../src/theme/useThemeColors', async (importOriginal) => {
 const hook = vi.hoisted(() => ({ rows: [] }));
 vi.mock('../src/hooks/useTickerOHLCV', () => ({
   useTickerOHLCV: () => ({ data: hook.rows, isLoading: false, isError: false }),
+  useTickerOHLCVEnvelope: () => ({ data: undefined }),
 }));
 
 import PerformanceTable from '../src/components/prices/PerformanceTable';
