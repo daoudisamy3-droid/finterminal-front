@@ -25,6 +25,9 @@ vi.mock('../src/hooks/useDividendsCalendar', () => ({
   },
 }));
 vi.mock('../src/hooks/usePortfolioSummary', () => ({ usePortfolioSummary: () => state.summary }));
+vi.mock('../src/hooks/useUnrecordedDividends', () => ({
+  useUnrecordedDividends: () => ({ data: undefined, isLoading: true, isError: false }),
+}));
 
 import PortfolioPage from '../src/pages/PortfolioPage';
 

@@ -41,6 +41,7 @@ vi.mock('../src/components/portfolio/TransactionsTable', () => pane('transaction
 vi.mock('../src/components/portfolio/TransactionForm', () => pane('formulaire'));
 vi.mock('../src/components/portfolio/dca/DcaSection', () => pane('dca-versements'));
 vi.mock('../src/components/portfolio/dca/DividendsCalendarCard', () => pane('dividendes-a-venir'));
+vi.mock('../src/components/portfolio/UnrecordedDividends', () => pane('dividendes-non-saisis'));
 
 // `/summary` : chargé par défaut ; un test peut le passer en chargement.
 const { summary } = vi.hoisted(() => ({
@@ -166,13 +167,14 @@ describe('Screener : la vue vient de l’adresse, et elle seule lance ses requê
 // que ses requêtes : Risque n'attend plus /summary, Performance non plus.
 describe('Portefeuille : huit sous-onglets dans l’adresse, un panneau chacun', () => {
   const expected = {
-    synthese: ['entete-performance', 'courbe-valeur', 'liquidites', 'exposition-sectorielle'],
+    // F51 : les non saisis sous « Dividendes perçus », en Synthèse et en DCA.
+    synthese: ['entete-performance', 'courbe-valeur', 'liquidites', 'dividendes-non-saisis', 'exposition-sectorielle'],
     performance: ['carte-performance', 'benchmark'],
     risque: ['risque', 'stress'],
     transactions: ['transactions'],
     // F2-c : l'objectif et les versements, puis le calendrier (les perçus
     // viennent de /summary, rendus en vrai ci-dessous).
-    dca: ['dca-versements', 'dividendes-a-venir'],
+    dca: ['dca-versements', 'dividendes-non-saisis', 'dividendes-a-venir'],
     watchlist: ['watchlist'],
     'fiche-ordre': ['fiche-ordre'],
     taille: ['taille'],

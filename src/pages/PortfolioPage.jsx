@@ -23,6 +23,7 @@ import SizingSection from '../components/portfolio/SizingSection';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
+import UnrecordedDividends from '../components/portfolio/UnrecordedDividends';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
 import DataTable from '../components/table/DataTable';
@@ -448,6 +449,8 @@ function SyntheseContent({ data }) {
             label="Dividendes perçus"
             value={formatCurrency(totals?.dividends_eur, 'EUR')}
           />
+          {/* F51 : le total au-dessus ne compte que ce qui est saisi. */}
+          <UnrecordedDividends />
           <MetricRow
             label="Effet devise"
             value={
@@ -673,6 +676,7 @@ function DcaPanel() {
  */
 function ReceivedDividends() {
   return (
+    <div className="space-y-3">
     <SummaryGate skeleton={<LoadingSkeleton className="h-40" />} reason="Impossible de charger les dividendes perçus">
       {(data) => {
         const lines = (data.open_positions ?? []).filter((p) => p.dividends_native > 0);
@@ -704,5 +708,10 @@ function ReceivedDividends() {
         );
       }}
     </SummaryGate>
+    {/* F51 : hors de la garde, une panne de /summary ne le retire pas. */}
+    <div className="bg-bg-card border border-border rounded-card px-4 py-2 max-w-xl">
+      <UnrecordedDividends />
+    </div>
+    </div>
   );
 }

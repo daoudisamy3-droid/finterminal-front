@@ -279,7 +279,8 @@ export const NAV = [
         // L'accueil `/` d'aujourd'hui (cartes de positions) viendra ici ; en
         // attendant (F1-c), il est monté par 1 ACTIONS › Recherche.
         screens: [{ path: '/portfolio', panel: 'synthese' }],
-        backRoutes: [get(`${P}/summary`), get(`${P}/history`), get(`${P}/benchmark`)],
+        // F51 : les dividendes versés mais pas saisis, sous « Dividendes perçus ».
+        backRoutes: [get(`${P}/summary`), get(`${P}/history`), get(`${P}/benchmark`), get(`${P}/dividends/unrecorded`)],
       },
       {
         key: 'performance',
@@ -332,6 +333,7 @@ export const NAV = [
           `PUT ${P}/dca/target`,
           get(`${P}/summary`),
           get(`${P}/dividends/calendar`),
+          get(`${P}/dividends/unrecorded`),
         ],
       },
       {
@@ -690,6 +692,10 @@ export const EXCLUDED_ROUTES = {
     "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
   [`POST ${P}/transactions/bulk`]: "Restauration complète, qui peut écraser l'historique.",
   [get(`${T}/all`)]: 'Agrégat redondant avec les routes unitaires.',
+  // Gel régénéré à F51 : trois routes fiscales des lots 27 à 29 du back.
+  [get(`${P}/tax-sheet`)]: 'Fiche fiscale (lot 27-1 du back) : aucune ligne d’écran dans la file, lue par le connecteur.',
+  [get(`${P}/dividends/by-country`)]: 'Dividendes par pays (lot 28-1 du back) : aucune ligne d’écran dans la file, lue par le connecteur.',
+  [get(`${P}/capital-gains`)]: 'Plus-values (lot 29-1 du back) : aucune ligne d’écran dans la file, lue par le connecteur.',
 };
 
 // Routes du back qui AURONT un écran, mais dont la ligne de file est bloquée
