@@ -111,6 +111,7 @@ describe('couverture des routes (F2-k)', () => {
       'GET /api/v1/portfolio/dca',
       'PUT /api/v1/portfolio/dca/target',
       'GET /api/v1/portfolio/dividends/calendar',
+      'GET /api/v1/portfolio/dividends/unrecorded',
       'GET /api/v1/ticker/{symbol}/calendar-dates',
       'GET /api/v1/macro/us/series/{series_key}',
       'GET /api/v1/macro/eu/series/{series_key}',
@@ -179,7 +180,9 @@ describe('couverture des routes (F2-k)', () => {
     // R35-2 (2026-11-30) : `/revenue-segments` passe d'en attente à affichée
     // (132 → 133, attente 3 → 2).
     // R45-2 (2026-12-01) : `/earnings-documents` affichée (133 → 134, 2 → 1).
-    expect(out).toContain('affichees : 134 / exclues : 9 / en attente : 1 / orphelines : 0');
+    // F51 (2026-12-01) : `/dividends/unrecorded` affichée (134 → 135) ; les trois
+    // routes fiscales des lots 27 à 29 entrent au gel, sans écran (9 → 12).
+    expect(out).toContain('affichees : 135 / exclues : 12 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

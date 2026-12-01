@@ -1,0 +1,142 @@
+{
+  "_provenance": "route reelle GET /portfolio/dividends/unrecorded du back (main apres #785), le 2026-12-01 ; base SQLite en memoire, operations d'exemple, montants par action du vrai YFinanceService ; voir gen_dividendes_non_saisis_2026_12_01.py",
+  "lines": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "source": "yfinance",
+      "paid_within_days": 41,
+      "missing": [
+        {
+          "ticker": "RIO",
+          "isin": "US7672041008",
+          "ex_date": "2026-08-14",
+          "paid_by": "2026-09-24",
+          "amount_per_share": 2.11,
+          "quantity_held": 2.0,
+          "gross_expected": 4.22,
+          "currency": "USD"
+        },
+        {
+          "ticker": "EOG",
+          "isin": "US26875P1012",
+          "ex_date": "2026-10-16",
+          "paid_by": "2026-11-26",
+          "amount_per_share": 1.02,
+          "quantity_held": 3.0,
+          "gross_expected": 3.06,
+          "currency": "USD"
+        }
+      ],
+      "missing_count": 2,
+      "awaiting": [
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "ex_date": "2026-11-19",
+          "paid_by": "2026-12-30",
+          "amount_per_share": 0.98,
+          "quantity_held": 1.0,
+          "gross_expected": 0.98,
+          "currency": "USD"
+        }
+      ],
+      "unavailable": []
+    }
+  },
+  "mute": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "source": "yfinance",
+      "paid_within_days": 41,
+      "missing": [
+        {
+          "ticker": "EOG",
+          "isin": "US26875P1012",
+          "ex_date": "2026-10-16",
+          "paid_by": "2026-11-26",
+          "amount_per_share": 1.02,
+          "quantity_held": 3.0,
+          "gross_expected": 3.06,
+          "currency": "USD"
+        }
+      ],
+      "missing_count": 1,
+      "awaiting": [
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "ex_date": "2026-11-19",
+          "paid_by": "2026-12-30",
+          "amount_per_share": 0.98,
+          "quantity_held": 1.0,
+          "gross_expected": 0.98,
+          "currency": "USD"
+        }
+      ],
+      "unavailable": [
+        {
+          "tickers": [
+            "RIO"
+          ],
+          "isin": "US7672041008"
+        }
+      ]
+    }
+  },
+  "mute_all_clear": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "source": "yfinance",
+      "paid_within_days": 41,
+      "missing": [],
+      "missing_count": 0,
+      "awaiting": [],
+      "unavailable": [
+        {
+          "tickers": [
+            "RIO"
+          ],
+          "isin": "US7672041008"
+        }
+      ]
+    }
+  },
+  "mixed": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "source": "yfinance",
+      "paid_within_days": 41,
+      "missing": [
+        {
+          "ticker": "RIO",
+          "isin": "US7672041008",
+          "ex_date": "2026-08-14",
+          "paid_by": "2026-09-24",
+          "amount_per_share": 2.11,
+          "quantity_held": 3.0,
+          "gross_expected": 6.33,
+          "currency": null
+        }
+      ],
+      "missing_count": 1,
+      "awaiting": [],
+      "unavailable": []
+    }
+  },
+  "empty": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "source": "yfinance",
+      "paid_within_days": 41,
+      "missing": [],
+      "missing_count": 0,
+      "awaiting": [],
+      "unavailable": []
+    }
+  }
+}

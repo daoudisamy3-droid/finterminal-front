@@ -1,13 +1,13 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "df96306abd2bfe0034ba713abd000a9dd6da1c89",
-    "back_commit_date": "2026-11-30T11:06:52+01:00",
+    "back_commit": "b42ea39d7663627c9f7f954b30eb7f519b902481",
+    "back_commit_date": "2026-12-01T14:21:49+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
-  "api_route_count": 144,
-  "api_path_count": 139,
-  "mcp_tool_count": 124,
+  "api_route_count": 148,
+  "api_path_count": 143,
+  "mcp_tool_count": 128,
   "routes": [
     {
       "method": "GET",
@@ -375,6 +375,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/portfolio/capital-gains",
+      "name": "get_capital_gains",
+      "module": "app.routes.portfolio",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/portfolio/dca",
       "name": "get_dca",
       "module": "app.routes.portfolio",
@@ -396,8 +403,22 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/portfolio/dividends/by-country",
+      "name": "get_dividends_by_country",
+      "module": "app.routes.portfolio",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/portfolio/dividends/calendar",
       "name": "get_dividends_calendar",
+      "module": "app.routes.portfolio",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/dividends/unrecorded",
+      "name": "get_unrecorded_dividends",
       "module": "app.routes.portfolio",
       "include_in_schema": true
     },
@@ -482,6 +503,13 @@
       "method": "GET",
       "path": "/api/v1/portfolio/summary",
       "name": "get_summary",
+      "module": "app.routes.portfolio",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/tax-sheet",
+      "name": "get_tax_sheet",
       "module": "app.routes.portfolio",
       "include_in_schema": true
     },

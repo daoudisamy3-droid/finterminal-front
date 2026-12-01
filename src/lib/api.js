@@ -602,6 +602,12 @@ export async function fetchDividendsCalendar() {
   return data;
 }
 
+// Dividendes versés mais pas saisis (F51). 200 toujours, carnet vide compris.
+export async function fetchUnrecordedDividends() {
+  const { data } = await apiClient.get('/api/v1/portfolio/dividends/unrecorded');
+  return data;
+}
+
 // Taille selon la volatilité (lot 9b du back). La route lit `/portfolio/risk`
 // par le même appel, donc elle hérite de son contrat : 404 `out_of_coverage`
 // quand le portefeuille est vide, traduit en valeur comme `fetchPortfolioRisk`

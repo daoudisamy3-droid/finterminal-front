@@ -68,6 +68,7 @@
     "check:dca": "node scripts/check-dca.mjs",
     "check:calendar-dates": "node scripts/check-calendar-dates.mjs",
     "check:dividends-calendar": "node scripts/check-dividends-calendar.mjs",
+    "check:dividendes-non-saisis": "node scripts/check-dividendes-non-saisis.mjs",
     "check:fx-macro": "node scripts/check-fx-macro.mjs",
     "check:health-freshness": "node scripts/check-health-freshness.mjs",
     "check:import": "node scripts/check-import.mjs",
