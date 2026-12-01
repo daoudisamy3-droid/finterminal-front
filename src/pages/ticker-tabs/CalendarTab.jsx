@@ -1,5 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
+import LazySection from '../../components/macro/LazySection';
+import ForeignReportsCard from '../../components/calendar/ForeignReportsCard';
 import NextEarningsCard from '../../components/calendar/NextEarningsCard';
 import KeyDatesCard from '../../components/calendar/KeyDatesCard';
 import NextDividendCard from '../../components/calendar/NextDividendCard';
@@ -29,6 +31,11 @@ export default function CalendarTab() {
       <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="full" />
 
       <EventsTimeline symbol={upperSymbol} currency={currency} />
+
+      {/* Communiqués 6-K (R45-2) : montés au défilement, la route lit aussi l'index SEC. */}
+      <LazySection id="calendar-foreign-reports">
+        {(visible) => visible && <ForeignReportsCard key={upperSymbol} symbol={upperSymbol} />}
+      </LazySection>
 
       <div className="grid grid-cols-3 gap-4">
         <div className="col-span-2">

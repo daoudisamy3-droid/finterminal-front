@@ -137,8 +137,9 @@ describe('couverture des routes (F2-k)', () => {
     // la lit (jeu écrit en production le 29/11, fixture de la vraie route).
     // R35-2 (2026-11-30) : `/revenue-segments` passe d'en attente à affichée,
     // le jeu ayant été écrit en production le 30/11 à 05:02 UTC.
+    // R45-2 (2026-12-01) : `/earnings-documents` quitte l'attente, le Calendrier
+    // en lit les 6-K (le texte des communiqués et le MD&A restent sans écran).
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
-      'GET /api/v1/ticker/{symbol}/earnings-documents',
       'GET /api/v1/ticker/{symbol}/fails-to-deliver',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
@@ -177,7 +178,8 @@ describe('couverture des routes (F2-k)', () => {
     // l'écran dans le même lot, lue par le formulaire de saisie (131 → 132).
     // R35-2 (2026-11-30) : `/revenue-segments` passe d'en attente à affichée
     // (132 → 133, attente 3 → 2).
-    expect(out).toContain('affichees : 133 / exclues : 9 / en attente : 2 / orphelines : 0');
+    // R45-2 (2026-12-01) : `/earnings-documents` affichée (133 → 134, 2 → 1).
+    expect(out).toContain('affichees : 134 / exclues : 9 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

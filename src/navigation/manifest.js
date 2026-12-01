@@ -230,6 +230,7 @@ export const NAV = [
           get(`${T}/filings`),
           get(`${T}/filings/search`),
           get(`${T}/tenk-sections`),
+          get(`${T}/earnings-documents`),
         ],
       },
     ],
@@ -699,8 +700,6 @@ export const EXCLUDED_ROUTES = {
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
 export const PENDING_ROUTES = {
-  [get(`${T}/earnings-documents`)]:
-    "Ligne F24 du back (communiqué de résultats et MD&A dans Résultats & Calendrier), à ouvrir : la route est servie depuis le lot 13-2b (back #486), aucun écran ne la lit encore.",
   // Gel régénéré à R52-2 (back 47ec4c6) : quatre routes servies dont l'écran
   // attend un jeu écrit en production pour produire sa fixture.
   [get(`${T}/fails-to-deliver`)]:

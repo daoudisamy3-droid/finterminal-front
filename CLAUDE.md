@@ -1934,6 +1934,10 @@ Sixième vue de Financiers (`/actions/:s/financiers/segments`), sur `GET /ticker
 - **Les lignes au-delà de deux dimensions sont comptées** (`not_listed`) et demandées par « Tout afficher » (`max_dimensions=10`).
 - **Quatre absences** : dépôt lu sans découpage (`covered: false`, un zéro lu), titre hors du jeu (phrase du serveur), base injoignable, hors SEC (404).
 
+### Communiqués 6-K (Événements › Calendrier, R45-2)
+
+Carte montée au défilement sous la frise (`<LazySection id="calendar-foreign-reports">`), sur le bloc `foreign_reports` de `GET /ticker/{s}/earnings-documents` (back `#536`, jeu relu le mardi, watchlist et positions seules). `utils/foreignReports.js` (pur), `components/calendar/ForeignReportsCard.jsx` et `foreignReportsLabels.js`, hook `useTickerForeignReports.js`, `npm run check:foreign-reports`, `tests/foreignReports.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_foreign_reports_2026_12_01.py` (retard et base injoignable simulés) ; RIO recoupé au MCP de production le même jour. Règles : **le sujet n'est jamais deviné** (« sujet non extrait », lien vers le document) ; un zéro lu dit « Aucun 6-K déposé depuis … », une absence dit « Non relu » ; `subject_detail` et `zero_meaning` sont écrits pour la machine, jamais affichés ; ordre servi, comptes servis ; cinq dépôts, puis « Voir les N » (`foreign_limit=200`). Le texte des communiqués 10-Q/10-K et le MD&A de la même route n'ont toujours pas d'écran.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
