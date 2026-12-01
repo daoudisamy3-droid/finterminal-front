@@ -1,4 +1,4 @@
-import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
+import { useTickerOHLCV, useTickerOHLCVEnvelope } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import DataTable from '../table/DataTable';
 import { calculatePeriodPerformance, closedRows } from '../../utils/technicalIndicators';
@@ -18,6 +18,8 @@ const PERIODS = [
 
 export default function PerformanceTable({ symbol, currency = null }) {
   const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+  // Même requête : `partial_candles` dit si la dernière ligne est la séance en cours.
+  const { data: envelope } = useTickerOHLCVEnvelope(symbol);
 
   if (isLoading) {
     return (
@@ -41,12 +43,21 @@ export default function PerformanceTable({ symbol, currency = null }) {
   const lastClosed = closedRows(ohlcv).at(-1);
   const lastServed = ohlcv[ohlcv.length - 1];
   const day = (row) => formatDateShort(String(row.date).slice(0, 10));
+  const running = envelope?.partial_candles?.last?.date;
+  // Les deux dates de « 1 jour » : un week-end ou une séance sans cours
+  // l'allonge, et en séance son prix de fin n'est pas encore une clôture.
+  const oneDayDates = (perf) =>
+    `${day({ date: perf.startDate })} → ${day({ date: perf.endDate })}` +
+    (running && String(running).slice(0, 10) === String(perf.endDate).slice(0, 10)
+      ? ' (séance en cours)'
+      : '');
 
   const rows = PERIODS.map((period) => {
     const perf = calculatePeriodPerformance(ohlcv, period.days);
     return {
       id: period.label,
       period: period.label,
+      dates: period.days === 1 && perf ? oneDayDates(perf) : null,
       priceStart: perf?.priceStart,
       priceEnd: perf?.priceEnd,
       change: perf?.change,
@@ -55,7 +66,17 @@ export default function PerformanceTable({ symbol, currency = null }) {
   });
 
   const columns = [
-    { key: 'period', label: 'Période', align: 'left' },
+    {
+      key: 'period',
+      label: 'Période',
+      align: 'left',
+      render: (row) => (
+        <>
+          {row.period}
+          {row.dates && <div className="text-xxs text-text-tertiary">{row.dates}</div>}
+        </>
+      ),
+    },
     {
       key: 'priceStart',
       label: 'Prix début',

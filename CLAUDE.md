@@ -1957,6 +1957,8 @@ Bloc `MomentumBlock` sur les tuiles « Emplois non agricoles » et « Production
 
 Yahoo sert parfois une ligne OHLCV sans aucun prix, volume compris (6525.T le 2026-12-01). `closedRows` (`utils/technicalIndicators.js`) est le filtre : la performance par période et la couleur de la courbe de la Synthèse partent des seules lignes AVEC clôture, rien n'est reporté. Quand la dernière ligne servie est sans cours, `PerformanceTable` dit la date de la clôture utilisée. Fixture de la vraie route : `gen_ohlcv_sans_cours_2026_12_01.py` ; `tests/ligneSansCours.test.jsx`.
 
+**F57 — « 1 jour »** va de la clôture précédente à la dernière ligne avec clôture, jamais d'une fenêtre de 24 h (elle comparait la dernière ligne à elle-même). Les deux dates sont écrites sous le libellé, suivies de « (séance en cours) » quand `partial_candles.last` nomme la ligne de fin (enveloppe lue sur la même requête). Les autres périodes sont inchangées. `gen_ohlcv_un_jour_2026_12_01.py` ; `tests/ligneUnJour.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
