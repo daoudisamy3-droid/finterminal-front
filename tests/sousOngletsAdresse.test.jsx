@@ -44,6 +44,7 @@ vi.mock('../src/components/portfolio/dca/DividendsCalendarCard', () => pane('div
 vi.mock('../src/components/portfolio/UnrecordedDividends', () => pane('dividendes-non-saisis'));
 vi.mock('../src/components/portfolio/CapitalGainsCard', () => pane('plus-values'));
 vi.mock('../src/components/portfolio/DividendsByCountryCard', () => pane('dividendes-pays'));
+vi.mock('../src/components/portfolio/TaxSheetCard', () => pane('fiche-fiscale'));
 
 // `/summary` : chargé par défaut ; un test peut le passer en chargement.
 const { summary } = vi.hoisted(() => ({
@@ -181,7 +182,7 @@ describe('Portefeuille : neuf sous-onglets dans l’adresse, un panneau chacun',
     watchlist: ['watchlist'],
     'fiche-ordre': ['fiche-ordre'],
     taille: ['taille'],
-    fiscalite: ['plus-values', 'dividendes-pays'],
+    fiscalite: ['plus-values', 'dividendes-pays', 'fiche-fiscale'],
   };
   // Les panneaux qui lisent /summary ; les autres ne l'appellent pas du tout.
   const readsSummary = ['synthese', 'transactions', 'dca'];

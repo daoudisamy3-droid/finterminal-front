@@ -185,7 +185,8 @@ describe('couverture des routes (F2-k)', () => {
     // F52 : `/capital-gains` quitte les exclues, Portefeuille › Fiscalité la lit
     // (135 → 136, exclues 12 → 11).
     // F53 : `/dividends/by-country` suit le même chemin (136 → 137, 11 → 10).
-    expect(out).toContain('affichees : 137 / exclues : 10 / en attente : 1 / orphelines : 0');
+    // F54 : `/tax-sheet` suit le même chemin (137 → 138, 10 → 9).
+    expect(out).toContain('affichees : 138 / exclues : 9 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

@@ -1,0 +1,626 @@
+{
+  "_provenance": "route reelle GET /portfolio/tax-sheet du back (main apres #792), le 2026-12-01 ; base SQLite en memoire, operations d'exemple, detachements du vrai YFinanceService ; voir gen_fiche_fiscale_2026_12_01.py",
+  "lines": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "sources_read_on": "2026-11-30",
+      "sources_dir": "docs/sources",
+      "items": [
+        {
+          "item": "pfu_rate",
+          "value": 0.314,
+          "parts": {
+            "income_tax": 0.128,
+            "social": 0.186
+          },
+          "status": "established",
+          "source": "service-public-prelevements-sociaux-2026-11-30.md ; impots-brochure-ir-2026-rcm.md page 4",
+          "note": "12,8 % d'impôt + 18,6 % de prélèvements sociaux, dividendes encaissés depuis le 1.1.2026"
+        },
+        {
+          "item": "social_rate_from",
+          "value": "2026-01-01",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-nouveautes.md page 1",
+          "note": "CSG 9,2 % -> 10,6 % pour les produits de placement"
+        },
+        {
+          "item": "option_bareme",
+          "value": "case 2OP de la 2042",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 4",
+          "note": "option globale ; la fiche ne la conseille pas"
+        },
+        {
+          "item": "dispense_threshold",
+          "value": {
+            "single": 50000,
+            "joint": 75000
+          },
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 1 ; bofip-2778-div-2026-11-30.md § 260",
+          "note": "revenu fiscal de référence de l'avant-dernière année"
+        },
+        {
+          "item": "dispense_deadline",
+          "value": "30 novembre de l'année précédant le paiement",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 1",
+          "note": "attestation remise au payeur ; ne couvre pas les prélèvements sociaux"
+        },
+        {
+          "item": "form_2778_div_deadline",
+          "value": "15 du mois qui suit le paiement",
+          "status": "established",
+          "source": "bofip-2778-div-2026-11-30.md § 10 et § 290",
+          "note": "due par le contribuable si le payeur est hors de France et non mandaté"
+        },
+        {
+          "item": "form_3916_fine",
+          "value": {
+            "per_account": 1500,
+            "non_cooperative_state": 10000
+          },
+          "status": "established",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 2 (BOI-CF-INF-20-10-50 § 10)",
+          "note": "par compte et par année"
+        },
+        {
+          "item": "form_3916_with",
+          "value": "jointe à la 2042",
+          "status": "established",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 200",
+          "note": "une déclaration par compte, même non utilisé depuis 2019"
+        },
+        {
+          "item": "payer_established_in_france",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md § 60",
+          "note": "établi en France si succursale française ET compte-titres géré par elle ; se lit sur le contrat d'ouverture ou un relevé XTB (entité, adresse)"
+        },
+        {
+          "item": "account_abroad_3916",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 120",
+          "note": "aucun paragraphe ne traite la succursale ; même pièce que ci-dessus"
+        },
+        {
+          "item": "ifu_2561_ter",
+          "value": null,
+          "status": "to_verify",
+          "source": "impots-brochure-ir-2026-rcm.md page 1",
+          "note": "délivré par un payeur établi en France ; sinon la 2047 et la 2778-DIV"
+        },
+        {
+          "item": "household_rfr_vs_threshold",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md § 260",
+          "note": "le revenu fiscal de référence n'est pas dans FinTerminal"
+        },
+        {
+          "item": "social_levies_below_threshold_foreign_payer",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md (silence)",
+          "note": "comment se paient les 18,6 % sous le seuil quand le payeur est étranger"
+        },
+        {
+          "item": "form_2042_2027_deadline",
+          "value": null,
+          "status": "to_verify",
+          "source": null,
+          "note": "calendrier de la campagne 2027 non publié au 2026-11-30"
+        }
+      ],
+      "counts": {
+        "established": 8,
+        "to_verify": 6
+      },
+      "french_levy": {
+        "threshold": 0.814,
+        "social_rate_from": "2026-01-01",
+        "judged": [
+          {
+            "ticker": "RIO",
+            "isin": "US7672041008",
+            "ex_date": "2026-03-06",
+            "paid_on": "2026-04-16",
+            "gross_expected_native": 5.08,
+            "received_native": 4.9,
+            "received_over_gross": 0.9646,
+            "proves_no_french_levy": true,
+            "reason": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-04-16",
+            "paid_on": "2026-04-30",
+            "gross_expected_native": 3.06,
+            "received_native": 2.2,
+            "received_over_gross": 0.719,
+            "proves_no_french_levy": false,
+            "reason": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-07-17",
+            "paid_on": "2026-07-31",
+            "gross_expected_native": 3.06,
+            "received_native": 9.0,
+            "received_over_gross": 2.9412,
+            "proves_no_french_levy": null,
+            "reason": "received_above_gross"
+          }
+        ],
+        "proving": 1,
+        "verdict": "no_french_levy_observed"
+      },
+      "schedule_2778_div": {
+        "conditional_on": [
+          "payer_established_in_france",
+          "household_rfr_vs_threshold"
+        ],
+        "weekend_shift_handled": false,
+        "lines": [
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-01-16",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "dividend_not_entered",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 3.06
+          },
+          {
+            "ticker": "RIO",
+            "isin": "US7672041008",
+            "ex_date": "2026-03-06",
+            "paid_on": "2026-04-16",
+            "due_on": "2026-05-15",
+            "due_unavailable_reason": null,
+            "currency": "USD",
+            "received_native": 4.9,
+            "gross_expected_native": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-04-16",
+            "paid_on": "2026-04-30",
+            "due_on": "2026-05-15",
+            "due_unavailable_reason": null,
+            "currency": "USD",
+            "received_native": 2.2,
+            "gross_expected_native": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-07-17",
+            "paid_on": "2026-07-31",
+            "due_on": "2026-08-15",
+            "due_unavailable_reason": null,
+            "currency": "USD",
+            "received_native": 9.0,
+            "gross_expected_native": null
+          },
+          {
+            "ticker": "RIO",
+            "isin": "US7672041008",
+            "ex_date": "2026-08-14",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "dividend_not_entered",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 4.22
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-10-16",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "dividend_not_entered",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 3.06
+          },
+          {
+            "ticker": "MSFT",
+            "isin": "US5949181045",
+            "ex_date": "2026-11-19",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "payment_not_late_yet",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 0.98
+          }
+        ]
+      },
+      "unavailable": []
+    }
+  },
+  "mute": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "sources_read_on": "2026-11-30",
+      "sources_dir": "docs/sources",
+      "items": [
+        {
+          "item": "pfu_rate",
+          "value": 0.314,
+          "parts": {
+            "income_tax": 0.128,
+            "social": 0.186
+          },
+          "status": "established",
+          "source": "service-public-prelevements-sociaux-2026-11-30.md ; impots-brochure-ir-2026-rcm.md page 4",
+          "note": "12,8 % d'impôt + 18,6 % de prélèvements sociaux, dividendes encaissés depuis le 1.1.2026"
+        },
+        {
+          "item": "social_rate_from",
+          "value": "2026-01-01",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-nouveautes.md page 1",
+          "note": "CSG 9,2 % -> 10,6 % pour les produits de placement"
+        },
+        {
+          "item": "option_bareme",
+          "value": "case 2OP de la 2042",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 4",
+          "note": "option globale ; la fiche ne la conseille pas"
+        },
+        {
+          "item": "dispense_threshold",
+          "value": {
+            "single": 50000,
+            "joint": 75000
+          },
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 1 ; bofip-2778-div-2026-11-30.md § 260",
+          "note": "revenu fiscal de référence de l'avant-dernière année"
+        },
+        {
+          "item": "dispense_deadline",
+          "value": "30 novembre de l'année précédant le paiement",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 1",
+          "note": "attestation remise au payeur ; ne couvre pas les prélèvements sociaux"
+        },
+        {
+          "item": "form_2778_div_deadline",
+          "value": "15 du mois qui suit le paiement",
+          "status": "established",
+          "source": "bofip-2778-div-2026-11-30.md § 10 et § 290",
+          "note": "due par le contribuable si le payeur est hors de France et non mandaté"
+        },
+        {
+          "item": "form_3916_fine",
+          "value": {
+            "per_account": 1500,
+            "non_cooperative_state": 10000
+          },
+          "status": "established",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 2 (BOI-CF-INF-20-10-50 § 10)",
+          "note": "par compte et par année"
+        },
+        {
+          "item": "form_3916_with",
+          "value": "jointe à la 2042",
+          "status": "established",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 200",
+          "note": "une déclaration par compte, même non utilisé depuis 2019"
+        },
+        {
+          "item": "payer_established_in_france",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md § 60",
+          "note": "établi en France si succursale française ET compte-titres géré par elle ; se lit sur le contrat d'ouverture ou un relevé XTB (entité, adresse)"
+        },
+        {
+          "item": "account_abroad_3916",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 120",
+          "note": "aucun paragraphe ne traite la succursale ; même pièce que ci-dessus"
+        },
+        {
+          "item": "ifu_2561_ter",
+          "value": null,
+          "status": "to_verify",
+          "source": "impots-brochure-ir-2026-rcm.md page 1",
+          "note": "délivré par un payeur établi en France ; sinon la 2047 et la 2778-DIV"
+        },
+        {
+          "item": "household_rfr_vs_threshold",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md § 260",
+          "note": "le revenu fiscal de référence n'est pas dans FinTerminal"
+        },
+        {
+          "item": "social_levies_below_threshold_foreign_payer",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md (silence)",
+          "note": "comment se paient les 18,6 % sous le seuil quand le payeur est étranger"
+        },
+        {
+          "item": "form_2042_2027_deadline",
+          "value": null,
+          "status": "to_verify",
+          "source": null,
+          "note": "calendrier de la campagne 2027 non publié au 2026-11-30"
+        }
+      ],
+      "counts": {
+        "established": 8,
+        "to_verify": 6
+      },
+      "french_levy": {
+        "threshold": 0.814,
+        "social_rate_from": "2026-01-01",
+        "judged": [
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-04-16",
+            "paid_on": "2026-04-30",
+            "gross_expected_native": 3.06,
+            "received_native": 2.2,
+            "received_over_gross": 0.719,
+            "proves_no_french_levy": false,
+            "reason": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-07-17",
+            "paid_on": "2026-07-31",
+            "gross_expected_native": 3.06,
+            "received_native": 9.0,
+            "received_over_gross": 2.9412,
+            "proves_no_french_levy": null,
+            "reason": "received_above_gross"
+          }
+        ],
+        "proving": 0,
+        "verdict": "undecided"
+      },
+      "schedule_2778_div": {
+        "conditional_on": [
+          "payer_established_in_france",
+          "household_rfr_vs_threshold"
+        ],
+        "weekend_shift_handled": false,
+        "lines": [
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-01-16",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "dividend_not_entered",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 3.06
+          },
+          {
+            "ticker": "RIO",
+            "isin": "US7672041008",
+            "ex_date": null,
+            "paid_on": "2026-04-16",
+            "due_on": "2026-05-15",
+            "due_unavailable_reason": null,
+            "currency": "USD",
+            "received_native": 4.9,
+            "gross_expected_native": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-04-16",
+            "paid_on": "2026-04-30",
+            "due_on": "2026-05-15",
+            "due_unavailable_reason": null,
+            "currency": "USD",
+            "received_native": 2.2,
+            "gross_expected_native": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-07-17",
+            "paid_on": "2026-07-31",
+            "due_on": "2026-08-15",
+            "due_unavailable_reason": null,
+            "currency": "USD",
+            "received_native": 9.0,
+            "gross_expected_native": null
+          },
+          {
+            "ticker": "EOG",
+            "isin": "US26875P1012",
+            "ex_date": "2026-10-16",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "dividend_not_entered",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 3.06
+          },
+          {
+            "ticker": "MSFT",
+            "isin": "US5949181045",
+            "ex_date": "2026-11-19",
+            "paid_on": null,
+            "due_on": null,
+            "due_unavailable_reason": "payment_not_late_yet",
+            "currency": "USD",
+            "received_native": null,
+            "gross_expected_native": 0.98
+          }
+        ]
+      },
+      "unavailable": [
+        {
+          "tickers": [
+            "RIO"
+          ],
+          "isin": "US7672041008"
+        }
+      ]
+    }
+  },
+  "empty": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "sources_read_on": "2026-11-30",
+      "sources_dir": "docs/sources",
+      "items": [
+        {
+          "item": "pfu_rate",
+          "value": 0.314,
+          "parts": {
+            "income_tax": 0.128,
+            "social": 0.186
+          },
+          "status": "established",
+          "source": "service-public-prelevements-sociaux-2026-11-30.md ; impots-brochure-ir-2026-rcm.md page 4",
+          "note": "12,8 % d'impôt + 18,6 % de prélèvements sociaux, dividendes encaissés depuis le 1.1.2026"
+        },
+        {
+          "item": "social_rate_from",
+          "value": "2026-01-01",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-nouveautes.md page 1",
+          "note": "CSG 9,2 % -> 10,6 % pour les produits de placement"
+        },
+        {
+          "item": "option_bareme",
+          "value": "case 2OP de la 2042",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 4",
+          "note": "option globale ; la fiche ne la conseille pas"
+        },
+        {
+          "item": "dispense_threshold",
+          "value": {
+            "single": 50000,
+            "joint": 75000
+          },
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 1 ; bofip-2778-div-2026-11-30.md § 260",
+          "note": "revenu fiscal de référence de l'avant-dernière année"
+        },
+        {
+          "item": "dispense_deadline",
+          "value": "30 novembre de l'année précédant le paiement",
+          "status": "established",
+          "source": "impots-brochure-ir-2026-rcm.md page 1",
+          "note": "attestation remise au payeur ; ne couvre pas les prélèvements sociaux"
+        },
+        {
+          "item": "form_2778_div_deadline",
+          "value": "15 du mois qui suit le paiement",
+          "status": "established",
+          "source": "bofip-2778-div-2026-11-30.md § 10 et § 290",
+          "note": "due par le contribuable si le payeur est hors de France et non mandaté"
+        },
+        {
+          "item": "form_3916_fine",
+          "value": {
+            "per_account": 1500,
+            "non_cooperative_state": 10000
+          },
+          "status": "established",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 2 (BOI-CF-INF-20-10-50 § 10)",
+          "note": "par compte et par année"
+        },
+        {
+          "item": "form_3916_with",
+          "value": "jointe à la 2042",
+          "status": "established",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 200",
+          "note": "une déclaration par compte, même non utilisé depuis 2019"
+        },
+        {
+          "item": "payer_established_in_france",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md § 60",
+          "note": "établi en France si succursale française ET compte-titres géré par elle ; se lit sur le contrat d'ouverture ou un relevé XTB (entité, adresse)"
+        },
+        {
+          "item": "account_abroad_3916",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-comptes-etranger-3916-2026-11-30.md § 120",
+          "note": "aucun paragraphe ne traite la succursale ; même pièce que ci-dessus"
+        },
+        {
+          "item": "ifu_2561_ter",
+          "value": null,
+          "status": "to_verify",
+          "source": "impots-brochure-ir-2026-rcm.md page 1",
+          "note": "délivré par un payeur établi en France ; sinon la 2047 et la 2778-DIV"
+        },
+        {
+          "item": "household_rfr_vs_threshold",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md § 260",
+          "note": "le revenu fiscal de référence n'est pas dans FinTerminal"
+        },
+        {
+          "item": "social_levies_below_threshold_foreign_payer",
+          "value": null,
+          "status": "to_verify",
+          "source": "bofip-2778-div-2026-11-30.md (silence)",
+          "note": "comment se paient les 18,6 % sous le seuil quand le payeur est étranger"
+        },
+        {
+          "item": "form_2042_2027_deadline",
+          "value": null,
+          "status": "to_verify",
+          "source": null,
+          "note": "calendrier de la campagne 2027 non publié au 2026-11-30"
+        }
+      ],
+      "counts": {
+        "established": 8,
+        "to_verify": 6
+      },
+      "french_levy": {
+        "threshold": 0.814,
+        "social_rate_from": "2026-01-01",
+        "judged": [],
+        "proving": 0,
+        "verdict": "undecided"
+      },
+      "schedule_2778_div": {
+        "conditional_on": [
+          "payer_established_in_france",
+          "household_rfr_vs_threshold"
+        ],
+        "weekend_shift_handled": false,
+        "lines": []
+      },
+      "unavailable": []
+    }
+  }
+}

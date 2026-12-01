@@ -22,6 +22,7 @@ import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
 import CapitalGainsCard from '../components/portfolio/CapitalGainsCard';
 import DividendsByCountryCard from '../components/portfolio/DividendsByCountryCard';
+import TaxSheetCard from '../components/portfolio/TaxSheetCard';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
@@ -103,7 +104,7 @@ const PANELS = [
   { id: 'watchlist', Panel: WatchlistSection },
   { id: 'fiche-ordre', Panel: () => <OrderTicketSection active /> },
   { id: 'taille', Panel: () => <SizingSection active /> },
-  // F52, F53 : la déclaration d'impôts, chaque bloc son hook, sans /summary.
+  // F52 à F54 : la déclaration d'impôts, chaque bloc son hook, sans /summary.
   { id: 'fiscalite', Panel: FiscalitePanel },
 ];
 
@@ -112,6 +113,7 @@ function FiscalitePanel() {
     <div className="space-y-6">
       <CapitalGainsCard />
       <DividendsByCountryCard />
+      <TaxSheetCard />
     </div>
   );
 }
