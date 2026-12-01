@@ -74,7 +74,9 @@ const code = [
 check('aucune somme, aucun tri', /\.reduce\(|\.sort\(|\+=\s*r\./.test(code), false);
 check('aucune écriture', /useMutation|\.post\(|\.put\(|createTransaction/i.test(code), false);
 check('aucune couleur sémantique', /semantic-|TrendBadge/.test(code), false);
-check('la page le monte', read('src/pages/PortfolioPage.jsx').includes("{ id: 'fiscalite', Panel: CapitalGainsCard }"), true);
+// F53 : le sous-onglet monte deux blocs, la garde suit le panneau commun.
+const page = read('src/pages/PortfolioPage.jsx');
+check('la page le monte', page.includes("{ id: 'fiscalite', Panel: FiscalitePanel }") && page.includes('<CapitalGainsCard />'), true);
 
 console.log(`\n${failures === 0 ? 'OK' : 'ÉCHEC'} — ${checks - failures}/${checks} vérifications passent`);
 process.exit(failures === 0 ? 0 : 1);

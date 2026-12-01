@@ -367,8 +367,9 @@ export const NAV = [
         key: 'fiscalite',
         label: 'Fiscalité',
         screens: [{ path: '/portfolio', panel: 'fiscalite' }],
-        // F52 : les ventes au format 2074 (back 29-1).
-        backRoutes: [get(`${P}/capital-gains`)],
+        // F52 : les ventes au format 2074 (back 29-1). F53 : les dividendes
+        // par pays pour la 2047 (back 28-1).
+        backRoutes: [get(`${P}/capital-gains`), get(`${P}/dividends/by-country`)],
       },
     ],
   },
@@ -701,7 +702,7 @@ export const EXCLUDED_ROUTES = {
   [get(`${T}/all`)]: 'Agrégat redondant avec les routes unitaires.',
   // Gel régénéré à F51 : trois routes fiscales des lots 27 à 29 du back.
   [get(`${P}/tax-sheet`)]: 'Fiche fiscale (lot 27-1 du back) : aucune ligne d’écran dans la file, lue par le connecteur.',
-  [get(`${P}/dividends/by-country`)]: 'Dividendes par pays (lot 28-1 du back) : aucune ligne d’écran dans la file, lue par le connecteur.',};
+};
 
 // Routes du back qui AURONT un écran, mais dont la ligne de file est bloquée
 // (F2-k, 2026-11-22). Ce n'est pas une exclusion : la décision d'afficher est
