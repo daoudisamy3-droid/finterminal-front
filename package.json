@@ -75,6 +75,7 @@
     "check:macro-revisions": "node scripts/check-macro-revisions.mjs",
     "check:macro-series": "node scripts/check-macro-series.mjs",
     "check:macro-term-premium": "node scripts/check-macro-term-premium.mjs",
+    "check:macro-momentum": "node scripts/check-macro-momentum.mjs",
     "check:tear-sheet": "node scripts/check-tear-sheet.mjs",
     "check:order-ticket": "node scripts/check-order-ticket.mjs",
     "check:sizing": "node scripts/check-sizing.mjs",

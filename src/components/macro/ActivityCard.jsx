@@ -1,5 +1,7 @@
 import { useMarketColors, pnlTextHex } from '../markets/colors';
 import { formatMacroValue, formatObservationDate } from './labels';
+import MomentumBlock from './MomentumBlock';
+import { momentumView } from '../../utils/macroMomentum';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -137,6 +139,7 @@ export function RetailSalesCard({ entry }) {
           </div>
         )}
       </div>
+      <MomentumBlock momentum={momentumView(entry)} />
     </Card>
   );
 }
