@@ -20,6 +20,7 @@ import BenchmarkSection from '../components/portfolio/BenchmarkSection';
 import HalalEtfCostsCard from '../components/portfolio/HalalEtfCostsCard';
 import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
+import CapitalGainsCard from '../components/portfolio/CapitalGainsCard';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
@@ -77,7 +78,7 @@ function PriceStamp({ row }) {
   );
 }
 
-// Les HUIT sous-onglets de 3 PORTEFEUILLE, dans l'ordre du manifeste : la clé
+// Les NEUF sous-onglets de 3 PORTEFEUILLE, dans l'ordre du manifeste : la clé
 // est le `panel` que l'adresse passe (`/portefeuille/risque` → `risque`). La
 // barre est celle de la coquille (F1-f-2) ; la page n'en a plus, et ne garde
 // aucune copie du sous-onglet dans un état local : elle lit `panel` à chaque
@@ -101,6 +102,8 @@ const PANELS = [
   { id: 'watchlist', Panel: WatchlistSection },
   { id: 'fiche-ordre', Panel: () => <OrderTicketSection active /> },
   { id: 'taille', Panel: () => <SizingSection active /> },
+  // F52 : la déclaration d'impôts, son propre hook, sans /summary.
+  { id: 'fiscalite', Panel: CapitalGainsCard },
 ];
 
 // `panel` : le sous-onglet qu'ouvre l'adresse ; inconnu ou absent → Synthèse.
