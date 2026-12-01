@@ -918,6 +918,9 @@ export const TICKER_FAMILIES = {
   COMMENT_LETTERS: 'comment-letters',
   // Volume des sections du 10-K (back #543), lu dans un jeu hebdomadaire.
   TENK_SECTIONS: 'tenk-sections',
+  // Documents de résultats SEC (R45-2) : seul le bloc `foreign_reports` est lu
+  // ici, les 6-K du jeu relu le mardi. Hors US : 404 `out_of_coverage`.
+  EARNINGS_DOCUMENTS: 'earnings-documents',
   // Alertes de dépôt SEC (`docs/filing-alerts.md`). Dixième famille derrière
   // `_require_us_coverage` : 404 `out_of_coverage` hors US, avant tout réseau.
   // `months` (1-120) et `limit` (1-400) sont refusés en 422 hors bornes, et

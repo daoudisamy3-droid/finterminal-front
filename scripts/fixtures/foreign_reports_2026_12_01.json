@@ -1,0 +1,5366 @@
+{
+ "_provenance": "jeu ecrit par le vrai job scripts.refresh_foreign_reports.run (vraie SEC) dans une base SQLite en memoire, corps de la vraie route /api/v1/ticker/{s}/earnings-documents (vrai EDGARService) ; lu le 2026-12-01 08:24 UTC ; RIO_stale et store_unreachable sont simules ; voir gen_foreign_reports_2026_12_01.py",
+ "RIO": {
+  "source": "edgar",
+  "data": {
+   "profile": "foreign",
+   "reports": [],
+   "other_item_202": [],
+   "unavailable_reason": "results_document_not_identifiable_in_index",
+   "cik_source": {
+    "cik": "0000863064",
+    "entity_name": "RIO TINTO PLC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "earnings_documents",
+  "foreign_reports": {
+   "total": 25,
+   "by_form": {
+    "6-K": 25
+   },
+   "reports": [
+    {
+     "accession_no": "0000863064-26-000043",
+     "form": "6-K",
+     "filing_date": "2026-11-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000043/0000863064-26-000043-index.htm",
+     "primary_document": "form6k2026oct.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026oct.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting26oct.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01issue26oct.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d01tasmanianbell_mr.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d02pdmr188.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d07form603notif.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d08form605cessation.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d08pdmr47nason.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d13app3gnotification.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d13app3gnotification.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d13cessation.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22pdmrplans.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d23kangwinan_mr.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d29argentina_mr.htm",
+       "type": "EX-99.13"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000043/",
+     "graphics": 165,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000041",
+     "form": "6-K",
+     "filing_date": "2026-10-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/0000863064-26-000041-index.htm",
+     "primary_document": "form6k2026oct14.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026oct14.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1prodresults.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/",
+     "graphics": 33,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000039",
+     "form": "6-K",
+     "filing_date": "2026-10-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000039/0000863064-26-000039-index.htm",
+     "primary_document": "form6k2026sept.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026sept.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting26sept.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01shareissue26spt.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d08_mrxngarlawanggax.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d10_mrxnyangumartax.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d15app3a1.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d15dividend.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15prospectus.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d16initialholder.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d17app3y.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d17pdmr200.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d23ceasingholder.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d28app3a1.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d28_mrxrevocastx.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d29pdmrspa-uksp.htm",
+       "type": "EX-99.14"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000039/",
+     "graphics": 162,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-059733",
+     "form": "6-K",
+     "filing_date": "2026-09-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026059733/0001628280-26-059733-index.htm",
+     "primary_document": "form6k2026august.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026august.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d03issueofshares.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2d03totalvotingright.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d13tacannoucement.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026059733/",
+     "graphics": 8,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000037",
+     "form": "6-K",
+     "filing_date": "2026-08-03",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000037/0000863064-26-000037-index.htm",
+     "primary_document": "form6k2026july.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026july.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01issueofshares.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d06form603inititialh.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d14app3g148689.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d14app3g193595.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d14app3h.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d14form605ceasesh.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d22pdmrmyshare.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d27yindjibarndi_mr.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d29app3a1.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d29ppt26slides.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d30pdmr300_2.htm",
+       "type": "EX-99.12"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000037/",
+     "graphics": 215,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-050377",
+     "form": "6-K",
+     "filing_date": "2026-07-29",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/0001628280-26-050377-index.htm",
+     "primary_document": "rio-20260630.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "rio-20260630.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "rio-20260630_d2.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000035",
+     "form": "6-K",
+     "filing_date": "2026-07-15",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000035/0000863064-26-000035-index.htm",
+     "primary_document": "form6k2026july15.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026july15.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex991results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000035/",
+     "graphics": 35,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000033",
+     "form": "6-K",
+     "filing_date": "2026-07-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000033/0000863064-26-000033-index.htm",
+     "primary_document": "form6k2026june.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026june.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d01voting26june1.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2d08issueofshares.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d09app3y_wyatt.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex4d09pdmrwyatt.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex5d12baowu_mr.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex6d18appforadmission.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex7d23caterpillar_mr.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex8d30form604.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex9d30mongolialoanrate_mr.htm",
+       "type": "EX-99.9"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000033/",
+     "graphics": 75,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000031",
+     "form": "6-K",
+     "filing_date": "2026-06-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000031/0000863064-26-000031-index.htm",
+     "primary_document": "form6k2026may.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01votingmay26.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d05pdmruksp72.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d06form604vanguard.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d11yindjibarndi_mr.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d12mmsconf26asx.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d12pdmrdivreinvest99.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d18newcosec.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d20embargnotice.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d27govpay.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d29quebecsmelter_mr.htm",
+       "type": "EX-99.10"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000031/",
+     "graphics": 72,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000029",
+     "form": "6-K",
+     "filing_date": "2026-05-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000029/0000863064-26-000029-index.htm",
+     "primary_document": "form6k2026may14.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may14.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1newclo.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000029/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000026",
+     "form": "6-K",
+     "filing_date": "2026-05-06",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000026/0000863064-26-000026-index.htm",
+     "primary_document": "form6k2026may6.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may6.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1chair.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2ceo.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3results.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000026/",
+     "graphics": 9,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000024",
+     "form": "6-K",
+     "filing_date": "2026-05-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000024/0000863064-26-000024-index.htm",
+     "primary_document": "form6k2026apr.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026apr.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting260401.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d07ap3a130percent.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d07dividendrates.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d15ap3g156231.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d15ap3g547933.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d15ap3h340623.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d20app3a1drp.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d21mr_supportqldandnt.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d21pdmrmyshare.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d21pdmrspauksp.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22appforshares.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d23mr_supportwa.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d23pdmrholcztrott.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d24app3ytrott.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d24mr_argylepink.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d30form604change.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000024/",
+     "graphics": 81,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000022",
+     "form": "6-K",
+     "filing_date": "2026-04-21",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000022/0000863064-26-000022-index.htm",
+     "primary_document": "form6k2026apr21.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026apr21.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d21rt1q26results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000022/",
+     "graphics": 34,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000019",
+     "form": "6-K",
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000019/0000863064-26-000019-index.htm",
+     "primary_document": "form6k2026mar.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026mar.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02mar26votingrights.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d02mr_galliumrandd.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d04appforshares.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d04dampierseawater.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d04pdmr_holcz1137.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d06app3g_2159.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d11noticefurthersecuri.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d11mr_rinconfinancing.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d12mr_kennecottfatality.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d12mr_prysmaiancenter.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d13mr_nemaskaupdate.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d16mr_resolutionland.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d20pdmreipbdapsa.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d23form604statestree.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d25queenslandboyne.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d26app3g1013508.htm",
+       "type": "EX-99.16"
+      },
+      {
+       "seq": "18",
+       "description": "EX-99.17",
+       "document": "ex17d26mr_detailstaxespaid.htm",
+       "type": "EX-99.17"
+      },
+      {
+       "seq": "19",
+       "description": "EX-99.18",
+       "document": "ex18d26mr_diavikfinal.htm",
+       "type": "EX-99.18"
+      },
+      {
+       "seq": "20",
+       "description": "EX-99.19",
+       "document": "ex19d27mr_25austsupplier.htm",
+       "type": "EX-99.19"
+      },
+      {
+       "seq": "21",
+       "description": "EX-99.20",
+       "document": "ex20d30mr_cyclonenarelle.htm",
+       "type": "EX-99.20"
+      },
+      {
+       "seq": "22",
+       "description": "EX-99.21",
+       "document": "ex21d31prospectus.htm",
+       "type": "EX-99.21"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000019/",
+     "graphics": 73,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000017",
+     "form": "6-K",
+     "filing_date": "2026-03-20",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000017/0000863064-26-000017-index.htm",
+     "primary_document": "form6k2026mar20.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026mar20.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1notices.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2rtpagm.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3rtlagm.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000017/",
+     "graphics": 44,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000015",
+     "form": "6-K",
+     "filing_date": "2026-03-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000015/0000863064-26-000015-index.htm",
+     "primary_document": "form6k2026feb.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02votngrights26feb.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d03rule29announcemen.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d10form604jpm.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d12app2a475000.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d12form604statestrt.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d12form605jpmcease.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15fatalincidentmr.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d18nemaskamr.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d19agmdates.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d19mineralupdates.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d19mineralupdatestab.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d19app4gkey.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d19app3a1dividend.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d24app3ywyatt.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d24pdmrholcz.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d24pdmrwyatt.htm",
+       "type": "EX-99.16"
+      },
+      {
+       "seq": "18",
+       "description": "EX-99.17",
+       "document": "ex17d26app3g408500.htm",
+       "type": "EX-99.17"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000015/",
+     "graphics": 282,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-009503",
+     "form": "6-K",
+     "filing_date": "2026-02-19",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009503/0001628280-26-009503-index.htm",
+     "primary_document": "form6k_25resultsandarxyeon.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k_25resultsandarxyeon.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ye25-pressreleasex19feb.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "fullyear2025_finalx18feb.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "a20260219_asxxlse2025ann.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "45",
+       "description": "EX-99.4",
+       "document": "a2025annualreport-glossy.pdf",
+       "type": "EX-99.4"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009503/",
+     "graphics": 40,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000012",
+     "form": "6-K",
+     "filing_date": "2026-02-12",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000012/0000863064-26-000012-index.htm",
+     "primary_document": "form6k2026feb12.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb12.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1rtexecchange_isabelle.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000012/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000010",
+     "form": "6-K",
+     "filing_date": "2026-02-05",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000010/0000863064-26-000010-index.htm",
+     "primary_document": "form6k2026feb5.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb5.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex991glencor_no.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000010/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000008",
+     "form": "6-K",
+     "filing_date": "2026-02-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/0000863064-26-000008-index.htm",
+     "primary_document": "form6k2026jan.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026jan.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02voting26jan.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d08keydates.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d09app3g167953.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d09app3g194103.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d09app3h83169.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d13app2a130000.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15amazonnutonmr2.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d15rtbhppilbaramr.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d16form604jpmorgan.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d19form604statestr.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22form8opd.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d22form8opd_collecti.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d22pdmrshareplans.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d29form8ddcunningham.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d29opdamendment.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d30rtchalcovotorantim2.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/",
+     "graphics": 284,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    }
+   ],
+   "limit": 20,
+   "truncated": true,
+   "window_start": "2025-12-01",
+   "checked_on": "2026-12-01",
+   "checked_age_days": 0,
+   "read_on": "2026-12-01",
+   "stale": false,
+   "stale_after_days": 10,
+   "subject_detail": "Le sujet d'un 6-K n'est pas extrait : l'index ne le nomme jamais et aucune règle de forme ne le retrouve dans le document (17 justes sur 30 au mieux, Phase 0 R45-0c). Le document principal et ses pièces sont liés tels que publiés."
+  },
+  "foreign_reports_unavailable_reason": null
+ },
+ "VOXR": {
+  "source": "edgar",
+  "data": {
+   "profile": "foreign",
+   "reports": [],
+   "other_item_202": [],
+   "unavailable_reason": "results_document_not_identifiable_in_index",
+   "cik_source": {
+    "cik": "0001907909",
+    "entity_name": "VOX ROYALTY CORP.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "VOXR",
+  "family": "earnings_documents",
+  "foreign_reports": {
+   "total": 27,
+   "by_form": {
+    "6-K": 27
+   },
+   "reports": [
+    {
+     "accession_no": "0001654954-26-009697",
+     "form": "6-K",
+     "filing_date": "2026-11-12",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426009697/0001654954-26-009697-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "CONSOLIDATED FINANCIAL STATEMENTS",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "MANAGEMENT DISCUSSION AND ANALYSIS",
+       "document": "voxr_ex992.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "CEO",
+       "document": "voxr_ex993.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "CFO",
+       "document": "voxr_ex994.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex995.htm",
+       "type": "EX-99.5"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426009697/",
+     "graphics": 6,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-009495",
+     "form": "6-K",
+     "filing_date": "2026-11-04",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426009495/0001654954-26-009495-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426009495/",
+     "graphics": 3,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-008753",
+     "form": "6-K",
+     "filing_date": "2026-10-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008753/0001654954-26-008753-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008753/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-008589",
+     "form": "6-K",
+     "filing_date": "2026-09-28",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008589/0001654954-26-008589-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008589/",
+     "graphics": 4,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-008331",
+     "form": "6-K",
+     "filing_date": "2026-09-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008331/0001654954-26-008331-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008331/",
+     "graphics": 4,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-008080",
+     "form": "6-K",
+     "filing_date": "2026-09-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008080/0001654954-26-008080-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426008080/",
+     "graphics": 3,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-007768",
+     "form": "6-K",
+     "filing_date": "2026-08-20",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426007768/0001654954-26-007768-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426007768/",
+     "graphics": 4,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-007526",
+     "form": "6-K",
+     "filing_date": "2026-08-12",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426007526/0001654954-26-007526-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "UNAUDITED CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "MANAGEMENT DISCUSSION AND ANALYSIS",
+       "document": "voxr_ex992.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "CERTIFICATION OF INTERIM FILINGS FULL CERTIFICATE CEO",
+       "document": "voxr_ex993.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "CERTIFICATION OF INTERIM FILINGS FULL CERTIFICATE CFO",
+       "document": "voxr_ex994.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex995.htm",
+       "type": "EX-99.5"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426007526/",
+     "graphics": 6,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-006263",
+     "form": "6-K",
+     "filing_date": "2026-06-29",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426006263/0001654954-26-006263-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426006263/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-006221",
+     "form": "6-K",
+     "filing_date": "2026-06-26",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426006221/0001654954-26-006221-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426006221/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-006123",
+     "form": "6-K",
+     "filing_date": "2026-06-23",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426006123/0001654954-26-006123-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426006123/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-005872",
+     "form": "6-K",
+     "filing_date": "2026-06-11",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426005872/0001654954-26-005872-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426005872/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-005432",
+     "form": "6-K",
+     "filing_date": "2026-05-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426005432/0001654954-26-005432-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "ANNUAL GENERAL MEETING OF SHAREHOLDERS",
+       "document": "voxr_ex992.htm",
+       "type": "EX-99.2"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426005432/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-004825",
+     "form": "6-K",
+     "filing_date": "2026-05-13",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426004825/0001654954-26-004825-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "UNAUDITED CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "MANAGEMENT DISCUSSION AND ANALYSIS",
+       "document": "voxr_ex992.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "CERTIFICATION OF INTERIM FILINGS FULL CERTIFICATE CEO",
+       "document": "voxr_ex993.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "CERTIFICATION OF INTERIM FILINGS FULL CERTIFICATE CFO",
+       "document": "voxr_ex994.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex995.htm",
+       "type": "EX-99.5"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426004825/",
+     "graphics": 23,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-004391",
+     "form": "6-K",
+     "filing_date": "2026-05-06",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426004391/0001654954-26-004391-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426004391/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-003960",
+     "form": "6-K",
+     "filing_date": "2026-04-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426003960/0001654954-26-003960-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "NOTICE OF ANNUAL GENERAL MEETING",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "FORM OF PROXY",
+       "document": "voxr_ex992.htm",
+       "type": "EX-99.2"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426003960/",
+     "graphics": 4,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-002977",
+     "form": "6-K",
+     "filing_date": "2026-03-30",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002977/0001654954-26-002977-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002977/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-002307",
+     "form": "6-K",
+     "filing_date": "2026-03-17",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002307/0001654954-26-002307-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "NOTICE OF MEETING",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002307/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-002278",
+     "form": "6-K",
+     "filing_date": "2026-03-16",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002278/0001654954-26-002278-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002278/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001654954-26-002079",
+     "form": "6-K",
+     "filing_date": "2026-03-10",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002079/0001654954-26-002079-index.htm",
+     "primary_document": "voxr_6k.htm",
+     "primary_doc_description": "FORM 6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "FORM 6-K",
+       "document": "voxr_6k.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "PRESS RELEASE",
+       "document": "voxr_ex991.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/1907909/000165495426002079/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    }
+   ],
+   "limit": 20,
+   "truncated": true,
+   "window_start": "2025-12-01",
+   "checked_on": "2026-12-01",
+   "checked_age_days": 0,
+   "read_on": "2026-12-01",
+   "stale": false,
+   "stale_after_days": 10,
+   "subject_detail": "Le sujet d'un 6-K n'est pas extrait : l'index ne le nomme jamais et aucune règle de forme ne le retrouve dans le document (17 justes sur 30 au mieux, Phase 0 R45-0c). Le document principal et ses pièces sont liés tels que publiés."
+  },
+  "foreign_reports_unavailable_reason": null
+ },
+ "EOG": {
+  "source": "edgar",
+  "data": {
+   "profile": "domestic",
+   "reports": [
+    {
+     "form": "10-Q",
+     "report_date": "2026-09-30",
+     "filing_date": "2026-11-05",
+     "accession_number": "0000821189-26-000227",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession_number": "0000821189-26-000226",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-06-30",
+     "filing_date": "2026-08-04",
+     "accession_number": "0000821189-26-000149",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession_number": "0000821189-26-000147",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-03-31",
+     "filing_date": "2026-05-05",
+     "accession_number": "0000821189-26-000104",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-05-05",
+      "accession_number": "0000821189-26-000102",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2025-12-31",
+     "filing_date": "2026-02-24",
+     "accession_number": "0000821189-26-000054",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-02-24",
+      "accession_number": "0000821189-26-000052",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-09-30",
+     "filing_date": "2025-11-06",
+     "accession_number": "0000821189-25-000131",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-11-06",
+      "accession_number": "0000821189-25-000129",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-06-30",
+     "filing_date": "2025-08-07",
+     "accession_number": "0000821189-25-000070",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-08-07",
+      "accession_number": "0000821189-25-000069",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-03-31",
+     "filing_date": "2025-05-01",
+     "accession_number": "0000821189-25-000022",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-05-01",
+      "accession_number": "0000821189-25-000019",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2024-12-31",
+     "filing_date": "2025-02-27",
+     "accession_number": "0000821189-25-000011",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-02-27",
+      "accession_number": "0000821189-25-000010",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    }
+   ],
+   "other_item_202": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-10-08",
+     "accession_number": "0000821189-26-000202",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2026-07-09",
+     "accession_number": "0000821189-26-000140",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2026-04-09",
+     "accession_number": "0000821189-26-000078",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2026-01-12",
+     "accession_number": "0000821189-26-000012",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-10-08",
+     "accession_number": "0000821189-25-000101",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-07-09",
+     "accession_number": "0000821189-25-000036",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-04-10",
+     "accession_number": "0000821189-25-000015",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    }
+   ],
+   "unavailable_reason": null,
+   "cik_source": {
+    "cik": "0000821189",
+    "entity_name": "EOG RESOURCES INC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "EOG",
+  "family": "earnings_documents",
+  "foreign_reports": {
+   "total": 0,
+   "by_form": {},
+   "reports": [],
+   "limit": 20,
+   "truncated": false,
+   "window_start": "2025-12-01",
+   "checked_on": "2026-12-01",
+   "checked_age_days": 0,
+   "read_on": "2026-12-01",
+   "stale": false,
+   "stale_after_days": 10,
+   "subject_detail": "Le sujet d'un 6-K n'est pas extrait : l'index ne le nomme jamais et aucune règle de forme ne le retrouve dans le document (17 justes sur 30 au mieux, Phase 0 R45-0c). Le document principal et ses pièces sont liés tels que publiés.",
+   "zero_meaning": "total 0 = l'index des dépôts de la SEC a été relu pour ce titre à `checked_on` et aucun 6-K n'a été déposé depuis `window_start`. Ce n'est pas une absence de lecture."
+  },
+  "foreign_reports_unavailable_reason": null
+ },
+ "CRWD": {
+  "source": "edgar",
+  "data": {
+   "profile": "domestic",
+   "reports": [
+    {
+     "form": "10-Q",
+     "report_date": "2026-10-31",
+     "filing_date": "2026-11-23",
+     "accession_number": "0001535527-26-000038",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-11-23",
+      "accession_number": "0001535527-26-000035",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-07-31",
+     "filing_date": "2026-08-27",
+     "accession_number": "0001535527-26-000031",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-08-26",
+      "accession_number": "0001535527-26-000029",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-04-30",
+     "filing_date": "2026-06-04",
+     "accession_number": "0001535527-26-000025",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-06-03",
+      "accession_number": "0001535527-26-000022",
+      "cik": null,
+      "items": [
+       "2.02",
+       "8.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2026-01-31",
+     "filing_date": "2026-03-05",
+     "accession_number": "0001535527-26-000010",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-03-03",
+      "accession_number": "0001535527-26-000007",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-10-31",
+     "filing_date": "2025-12-03",
+     "accession_number": "0001535527-25-000033",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-12-02",
+      "accession_number": "0001535527-25-000030",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-07-31",
+     "filing_date": "2025-08-28",
+     "accession_number": "0001535527-25-000025",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-08-27",
+      "accession_number": "0001535527-25-000023",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-04-30",
+     "filing_date": "2025-06-04",
+     "accession_number": "0001535527-25-000019",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-06-03",
+      "accession_number": "0001535527-25-000017",
+      "cik": null,
+      "items": [
+       "2.02",
+       "8.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2025-01-31",
+     "filing_date": "2025-03-10",
+     "accession_number": "0001535527-25-000009",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-03-04",
+      "accession_number": "0001535527-25-000005",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    }
+   ],
+   "other_item_202": [
+    {
+     "form": "8-K",
+     "filing_date": "2025-05-07",
+     "accession_number": "0001104659-25-045244",
+     "cik": null,
+     "items": [
+      "2.02",
+      "2.05",
+      "7.01",
+      "9.01"
+     ],
+     "has_item_901": true
+    }
+   ],
+   "unavailable_reason": null,
+   "cik_source": {
+    "cik": "0001535527",
+    "entity_name": "CrowdStrike Holdings, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "CRWD",
+  "family": "earnings_documents",
+  "foreign_reports": null,
+  "foreign_reports_unavailable_reason": "not_in_dataset",
+  "foreign_reports_detail": "Le jeu ne couvre que la watchlist et les positions ouvertes, relues chaque mardi à 05:00 UTC : ce titre n'y est pas encore, ou ne dépose pas à la SEC. Aucun 6-K n'est affirmé ni écarté."
+ },
+ "AIXA.DE": {
+  "_http_status": 404,
+  "error": "out_of_coverage",
+  "detail": "Documents de résultats SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+  "symbol": "AIXA.DE"
+ },
+ "RIO_all": {
+  "source": "edgar",
+  "data": {
+   "profile": "foreign",
+   "reports": [],
+   "other_item_202": [],
+   "unavailable_reason": "results_document_not_identifiable_in_index",
+   "cik_source": {
+    "cik": "0000863064",
+    "entity_name": "RIO TINTO PLC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "earnings_documents",
+  "foreign_reports": {
+   "total": 25,
+   "by_form": {
+    "6-K": 25
+   },
+   "reports": [
+    {
+     "accession_no": "0000863064-26-000043",
+     "form": "6-K",
+     "filing_date": "2026-11-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000043/0000863064-26-000043-index.htm",
+     "primary_document": "form6k2026oct.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026oct.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting26oct.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01issue26oct.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d01tasmanianbell_mr.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d02pdmr188.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d07form603notif.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d08form605cessation.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d08pdmr47nason.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d13app3gnotification.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d13app3gnotification.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d13cessation.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22pdmrplans.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d23kangwinan_mr.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d29argentina_mr.htm",
+       "type": "EX-99.13"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000043/",
+     "graphics": 165,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000041",
+     "form": "6-K",
+     "filing_date": "2026-10-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/0000863064-26-000041-index.htm",
+     "primary_document": "form6k2026oct14.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026oct14.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1prodresults.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/",
+     "graphics": 33,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000039",
+     "form": "6-K",
+     "filing_date": "2026-10-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000039/0000863064-26-000039-index.htm",
+     "primary_document": "form6k2026sept.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026sept.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting26sept.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01shareissue26spt.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d08_mrxngarlawanggax.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d10_mrxnyangumartax.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d15app3a1.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d15dividend.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15prospectus.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d16initialholder.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d17app3y.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d17pdmr200.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d23ceasingholder.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d28app3a1.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d28_mrxrevocastx.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d29pdmrspa-uksp.htm",
+       "type": "EX-99.14"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000039/",
+     "graphics": 162,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-059733",
+     "form": "6-K",
+     "filing_date": "2026-09-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026059733/0001628280-26-059733-index.htm",
+     "primary_document": "form6k2026august.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026august.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d03issueofshares.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2d03totalvotingright.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d13tacannoucement.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026059733/",
+     "graphics": 8,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000037",
+     "form": "6-K",
+     "filing_date": "2026-08-03",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000037/0000863064-26-000037-index.htm",
+     "primary_document": "form6k2026july.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026july.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01issueofshares.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d06form603inititialh.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d14app3g148689.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d14app3g193595.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d14app3h.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d14form605ceasesh.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d22pdmrmyshare.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d27yindjibarndi_mr.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d29app3a1.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d29ppt26slides.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d30pdmr300_2.htm",
+       "type": "EX-99.12"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000037/",
+     "graphics": 215,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-050377",
+     "form": "6-K",
+     "filing_date": "2026-07-29",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/0001628280-26-050377-index.htm",
+     "primary_document": "rio-20260630.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "rio-20260630.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "rio-20260630_d2.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000035",
+     "form": "6-K",
+     "filing_date": "2026-07-15",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000035/0000863064-26-000035-index.htm",
+     "primary_document": "form6k2026july15.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026july15.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex991results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000035/",
+     "graphics": 35,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000033",
+     "form": "6-K",
+     "filing_date": "2026-07-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000033/0000863064-26-000033-index.htm",
+     "primary_document": "form6k2026june.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026june.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d01voting26june1.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2d08issueofshares.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d09app3y_wyatt.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex4d09pdmrwyatt.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex5d12baowu_mr.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex6d18appforadmission.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex7d23caterpillar_mr.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex8d30form604.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex9d30mongolialoanrate_mr.htm",
+       "type": "EX-99.9"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000033/",
+     "graphics": 75,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000031",
+     "form": "6-K",
+     "filing_date": "2026-06-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000031/0000863064-26-000031-index.htm",
+     "primary_document": "form6k2026may.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01votingmay26.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d05pdmruksp72.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d06form604vanguard.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d11yindjibarndi_mr.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d12mmsconf26asx.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d12pdmrdivreinvest99.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d18newcosec.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d20embargnotice.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d27govpay.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d29quebecsmelter_mr.htm",
+       "type": "EX-99.10"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000031/",
+     "graphics": 72,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000029",
+     "form": "6-K",
+     "filing_date": "2026-05-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000029/0000863064-26-000029-index.htm",
+     "primary_document": "form6k2026may14.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may14.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1newclo.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000029/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000026",
+     "form": "6-K",
+     "filing_date": "2026-05-06",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000026/0000863064-26-000026-index.htm",
+     "primary_document": "form6k2026may6.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may6.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1chair.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2ceo.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3results.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000026/",
+     "graphics": 9,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000024",
+     "form": "6-K",
+     "filing_date": "2026-05-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000024/0000863064-26-000024-index.htm",
+     "primary_document": "form6k2026apr.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026apr.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting260401.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d07ap3a130percent.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d07dividendrates.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d15ap3g156231.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d15ap3g547933.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d15ap3h340623.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d20app3a1drp.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d21mr_supportqldandnt.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d21pdmrmyshare.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d21pdmrspauksp.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22appforshares.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d23mr_supportwa.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d23pdmrholcztrott.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d24app3ytrott.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d24mr_argylepink.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d30form604change.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000024/",
+     "graphics": 81,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000022",
+     "form": "6-K",
+     "filing_date": "2026-04-21",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000022/0000863064-26-000022-index.htm",
+     "primary_document": "form6k2026apr21.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026apr21.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d21rt1q26results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000022/",
+     "graphics": 34,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000019",
+     "form": "6-K",
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000019/0000863064-26-000019-index.htm",
+     "primary_document": "form6k2026mar.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026mar.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02mar26votingrights.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d02mr_galliumrandd.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d04appforshares.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d04dampierseawater.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d04pdmr_holcz1137.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d06app3g_2159.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d11noticefurthersecuri.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d11mr_rinconfinancing.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d12mr_kennecottfatality.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d12mr_prysmaiancenter.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d13mr_nemaskaupdate.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d16mr_resolutionland.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d20pdmreipbdapsa.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d23form604statestree.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d25queenslandboyne.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d26app3g1013508.htm",
+       "type": "EX-99.16"
+      },
+      {
+       "seq": "18",
+       "description": "EX-99.17",
+       "document": "ex17d26mr_detailstaxespaid.htm",
+       "type": "EX-99.17"
+      },
+      {
+       "seq": "19",
+       "description": "EX-99.18",
+       "document": "ex18d26mr_diavikfinal.htm",
+       "type": "EX-99.18"
+      },
+      {
+       "seq": "20",
+       "description": "EX-99.19",
+       "document": "ex19d27mr_25austsupplier.htm",
+       "type": "EX-99.19"
+      },
+      {
+       "seq": "21",
+       "description": "EX-99.20",
+       "document": "ex20d30mr_cyclonenarelle.htm",
+       "type": "EX-99.20"
+      },
+      {
+       "seq": "22",
+       "description": "EX-99.21",
+       "document": "ex21d31prospectus.htm",
+       "type": "EX-99.21"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000019/",
+     "graphics": 73,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000017",
+     "form": "6-K",
+     "filing_date": "2026-03-20",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000017/0000863064-26-000017-index.htm",
+     "primary_document": "form6k2026mar20.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026mar20.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1notices.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2rtpagm.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3rtlagm.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000017/",
+     "graphics": 44,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000015",
+     "form": "6-K",
+     "filing_date": "2026-03-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000015/0000863064-26-000015-index.htm",
+     "primary_document": "form6k2026feb.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02votngrights26feb.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d03rule29announcemen.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d10form604jpm.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d12app2a475000.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d12form604statestrt.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d12form605jpmcease.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15fatalincidentmr.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d18nemaskamr.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d19agmdates.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d19mineralupdates.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d19mineralupdatestab.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d19app4gkey.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d19app3a1dividend.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d24app3ywyatt.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d24pdmrholcz.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d24pdmrwyatt.htm",
+       "type": "EX-99.16"
+      },
+      {
+       "seq": "18",
+       "description": "EX-99.17",
+       "document": "ex17d26app3g408500.htm",
+       "type": "EX-99.17"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000015/",
+     "graphics": 282,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-009503",
+     "form": "6-K",
+     "filing_date": "2026-02-19",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009503/0001628280-26-009503-index.htm",
+     "primary_document": "form6k_25resultsandarxyeon.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k_25resultsandarxyeon.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ye25-pressreleasex19feb.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "fullyear2025_finalx18feb.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "a20260219_asxxlse2025ann.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "45",
+       "description": "EX-99.4",
+       "document": "a2025annualreport-glossy.pdf",
+       "type": "EX-99.4"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009503/",
+     "graphics": 40,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000012",
+     "form": "6-K",
+     "filing_date": "2026-02-12",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000012/0000863064-26-000012-index.htm",
+     "primary_document": "form6k2026feb12.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb12.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1rtexecchange_isabelle.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000012/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000010",
+     "form": "6-K",
+     "filing_date": "2026-02-05",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000010/0000863064-26-000010-index.htm",
+     "primary_document": "form6k2026feb5.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb5.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex991glencor_no.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000010/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000008",
+     "form": "6-K",
+     "filing_date": "2026-02-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/0000863064-26-000008-index.htm",
+     "primary_document": "form6k2026jan.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026jan.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02voting26jan.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d08keydates.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d09app3g167953.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d09app3g194103.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d09app3h83169.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d13app2a130000.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15amazonnutonmr2.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d15rtbhppilbaramr.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d16form604jpmorgan.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d19form604statestr.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22form8opd.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d22form8opd_collecti.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d22pdmrshareplans.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d29form8ddcunningham.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d29opdamendment.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d30rtchalcovotorantim2.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/",
+     "graphics": 284,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000006",
+     "form": "6-K",
+     "filing_date": "2026-01-21",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000006/0000863064-26-000006-index.htm",
+     "primary_document": "form6k2026jan21.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026jan21.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1_2025-q4results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000006/",
+     "graphics": 34,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000004",
+     "form": "6-K",
+     "filing_date": "2026-01-08",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000004/0000863064-26-000004-index.htm",
+     "primary_document": "form6k2026jan08.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026jan08.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "a080126statementregardin.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000004/",
+     "graphics": 4,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000002",
+     "form": "6-K",
+     "filing_date": "2026-01-05",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000002/0000863064-26-000002-index.htm",
+     "primary_document": "form6k2025dec.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2025dec.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting25dec.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01pdmr-woods.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d02nativetitleagrmr_.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d04lithium1initialrp.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d04lithiumsupportinf.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d04nutonmr.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d04pdmr_nason.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d04pdmr-cunningham.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d05catapillarmr_.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d08app3g.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d08app3y.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d08lithiumdeepdive.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d08lithiumprsentatio.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d08gmcocarmr_.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d12yinhawangkaagr.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d16rhodesridgemr_.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000002/",
+     "graphics": 260,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-25-000026",
+     "form": "6-K",
+     "filing_date": "2025-12-04",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306425000026/0000863064-25-000026-index.htm",
+     "primary_document": "form6k20251204capmrktday.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k20251204capmrktday.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1announcement.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2slides.htm",
+       "type": "EX-99.2"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306425000026/",
+     "graphics": 83,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-25-000023",
+     "form": "6-K",
+     "filing_date": "2025-12-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306425000023/0000863064-25-000023-index.htm",
+     "primary_document": "form6k2025nov.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2025nov.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d11canadagrowth.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex1d3nov25votingrights.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d11simandoumr.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex2d13elysismr.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex3d14kucmr.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex4d17calixmr.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex5d18yarwunmr.htm",
+       "type": "EX-99.7"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306425000023/",
+     "graphics": 7,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    }
+   ],
+   "limit": 200,
+   "truncated": false,
+   "window_start": "2025-12-01",
+   "checked_on": "2026-12-01",
+   "checked_age_days": 0,
+   "read_on": "2026-12-01",
+   "stale": false,
+   "stale_after_days": 10,
+   "subject_detail": "Le sujet d'un 6-K n'est pas extrait : l'index ne le nomme jamais et aucune règle de forme ne le retrouve dans le document (17 justes sur 30 au mieux, Phase 0 R45-0c). Le document principal et ses pièces sont liés tels que publiés."
+  },
+  "foreign_reports_unavailable_reason": null
+ },
+ "RIO_stale": {
+  "source": "edgar",
+  "data": {
+   "profile": "foreign",
+   "reports": [],
+   "other_item_202": [],
+   "unavailable_reason": "results_document_not_identifiable_in_index",
+   "cik_source": {
+    "cik": "0000863064",
+    "entity_name": "RIO TINTO PLC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "earnings_documents",
+  "foreign_reports": {
+   "total": 25,
+   "by_form": {
+    "6-K": 25
+   },
+   "reports": [
+    {
+     "accession_no": "0000863064-26-000043",
+     "form": "6-K",
+     "filing_date": "2026-11-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000043/0000863064-26-000043-index.htm",
+     "primary_document": "form6k2026oct.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026oct.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting26oct.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01issue26oct.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d01tasmanianbell_mr.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d02pdmr188.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d07form603notif.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d08form605cessation.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d08pdmr47nason.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d13app3gnotification.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d13app3gnotification.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d13cessation.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22pdmrplans.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d23kangwinan_mr.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d29argentina_mr.htm",
+       "type": "EX-99.13"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000043/",
+     "graphics": 165,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000041",
+     "form": "6-K",
+     "filing_date": "2026-10-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/0000863064-26-000041-index.htm",
+     "primary_document": "form6k2026oct14.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026oct14.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1prodresults.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/",
+     "graphics": 33,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000039",
+     "form": "6-K",
+     "filing_date": "2026-10-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000039/0000863064-26-000039-index.htm",
+     "primary_document": "form6k2026sept.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026sept.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting26sept.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01shareissue26spt.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d08_mrxngarlawanggax.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d10_mrxnyangumartax.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d15app3a1.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d15dividend.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15prospectus.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d16initialholder.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d17app3y.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d17pdmr200.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d23ceasingholder.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d28app3a1.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d28_mrxrevocastx.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d29pdmrspa-uksp.htm",
+       "type": "EX-99.14"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000039/",
+     "graphics": 162,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-059733",
+     "form": "6-K",
+     "filing_date": "2026-09-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026059733/0001628280-26-059733-index.htm",
+     "primary_document": "form6k2026august.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026august.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d03issueofshares.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2d03totalvotingright.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d13tacannoucement.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026059733/",
+     "graphics": 8,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000037",
+     "form": "6-K",
+     "filing_date": "2026-08-03",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000037/0000863064-26-000037-index.htm",
+     "primary_document": "form6k2026july.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026july.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d01issueofshares.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d06form603inititialh.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d14app3g148689.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d14app3g193595.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d14app3h.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d14form605ceasesh.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d22pdmrmyshare.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d27yindjibarndi_mr.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d29app3a1.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d29ppt26slides.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d30pdmr300_2.htm",
+       "type": "EX-99.12"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000037/",
+     "graphics": 215,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-050377",
+     "form": "6-K",
+     "filing_date": "2026-07-29",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/0001628280-26-050377-index.htm",
+     "primary_document": "rio-20260630.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "rio-20260630.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "rio-20260630_d2.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026050377/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000035",
+     "form": "6-K",
+     "filing_date": "2026-07-15",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000035/0000863064-26-000035-index.htm",
+     "primary_document": "form6k2026july15.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026july15.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex991results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000035/",
+     "graphics": 35,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000033",
+     "form": "6-K",
+     "filing_date": "2026-07-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000033/0000863064-26-000033-index.htm",
+     "primary_document": "form6k2026june.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026june.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d01voting26june1.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2d08issueofshares.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3d09app3y_wyatt.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex4d09pdmrwyatt.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex5d12baowu_mr.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex6d18appforadmission.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex7d23caterpillar_mr.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex8d30form604.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex9d30mongolialoanrate_mr.htm",
+       "type": "EX-99.9"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000033/",
+     "graphics": 75,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000031",
+     "form": "6-K",
+     "filing_date": "2026-06-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000031/0000863064-26-000031-index.htm",
+     "primary_document": "form6k2026may.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01votingmay26.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d05pdmruksp72.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d06form604vanguard.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d11yindjibarndi_mr.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d12mmsconf26asx.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d12pdmrdivreinvest99.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d18newcosec.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d20embargnotice.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d27govpay.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d29quebecsmelter_mr.htm",
+       "type": "EX-99.10"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000031/",
+     "graphics": 72,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000029",
+     "form": "6-K",
+     "filing_date": "2026-05-14",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000029/0000863064-26-000029-index.htm",
+     "primary_document": "form6k2026may14.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may14.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1newclo.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000029/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000026",
+     "form": "6-K",
+     "filing_date": "2026-05-06",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000026/0000863064-26-000026-index.htm",
+     "primary_document": "form6k2026may6.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026may6.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1chair.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2ceo.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3results.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000026/",
+     "graphics": 9,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000024",
+     "form": "6-K",
+     "filing_date": "2026-05-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000024/0000863064-26-000024-index.htm",
+     "primary_document": "form6k2026apr.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026apr.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d01voting260401.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d07ap3a130percent.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d07dividendrates.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d15ap3g156231.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d15ap3g547933.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d15ap3h340623.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d20app3a1drp.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d21mr_supportqldandnt.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d21pdmrmyshare.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d21pdmrspauksp.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22appforshares.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d23mr_supportwa.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d23pdmrholcztrott.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d24app3ytrott.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d24mr_argylepink.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d30form604change.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000024/",
+     "graphics": 81,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000022",
+     "form": "6-K",
+     "filing_date": "2026-04-21",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000022/0000863064-26-000022-index.htm",
+     "primary_document": "form6k2026apr21.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026apr21.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1d21rt1q26results.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000022/",
+     "graphics": 34,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000019",
+     "form": "6-K",
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000019/0000863064-26-000019-index.htm",
+     "primary_document": "form6k2026mar.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026mar.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02mar26votingrights.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d02mr_galliumrandd.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d04appforshares.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d04dampierseawater.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d04pdmr_holcz1137.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d06app3g_2159.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d11noticefurthersecuri.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d11mr_rinconfinancing.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d12mr_kennecottfatality.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d12mr_prysmaiancenter.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d13mr_nemaskaupdate.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d16mr_resolutionland.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d20pdmreipbdapsa.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d23form604statestree.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d25queenslandboyne.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d26app3g1013508.htm",
+       "type": "EX-99.16"
+      },
+      {
+       "seq": "18",
+       "description": "EX-99.17",
+       "document": "ex17d26mr_detailstaxespaid.htm",
+       "type": "EX-99.17"
+      },
+      {
+       "seq": "19",
+       "description": "EX-99.18",
+       "document": "ex18d26mr_diavikfinal.htm",
+       "type": "EX-99.18"
+      },
+      {
+       "seq": "20",
+       "description": "EX-99.19",
+       "document": "ex19d27mr_25austsupplier.htm",
+       "type": "EX-99.19"
+      },
+      {
+       "seq": "21",
+       "description": "EX-99.20",
+       "document": "ex20d30mr_cyclonenarelle.htm",
+       "type": "EX-99.20"
+      },
+      {
+       "seq": "22",
+       "description": "EX-99.21",
+       "document": "ex21d31prospectus.htm",
+       "type": "EX-99.21"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000019/",
+     "graphics": 73,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000017",
+     "form": "6-K",
+     "filing_date": "2026-03-20",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000017/0000863064-26-000017-index.htm",
+     "primary_document": "form6k2026mar20.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026mar20.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1notices.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex2rtpagm.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex3rtlagm.htm",
+       "type": "EX-99.3"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000017/",
+     "graphics": 44,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000015",
+     "form": "6-K",
+     "filing_date": "2026-03-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000015/0000863064-26-000015-index.htm",
+     "primary_document": "form6k2026feb.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02votngrights26feb.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d03rule29announcemen.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d10form604jpm.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d12app2a475000.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d12form604statestrt.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d12form605jpmcease.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15fatalincidentmr.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d18nemaskamr.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d19agmdates.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d19mineralupdates.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d19mineralupdatestab.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d19app4gkey.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d19app3a1dividend.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d24app3ywyatt.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d24pdmrholcz.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d24pdmrwyatt.htm",
+       "type": "EX-99.16"
+      },
+      {
+       "seq": "18",
+       "description": "EX-99.17",
+       "document": "ex17d26app3g408500.htm",
+       "type": "EX-99.17"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000015/",
+     "graphics": 282,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0001628280-26-009503",
+     "form": "6-K",
+     "filing_date": "2026-02-19",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009503/0001628280-26-009503-index.htm",
+     "primary_document": "form6k_25resultsandarxyeon.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k_25resultsandarxyeon.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ye25-pressreleasex19feb.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "fullyear2025_finalx18feb.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "a20260219_asxxlse2025ann.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "45",
+       "description": "EX-99.4",
+       "document": "a2025annualreport-glossy.pdf",
+       "type": "EX-99.4"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009503/",
+     "graphics": 40,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000012",
+     "form": "6-K",
+     "filing_date": "2026-02-12",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000012/0000863064-26-000012-index.htm",
+     "primary_document": "form6k2026feb12.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb12.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex1rtexecchange_isabelle.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000012/",
+     "graphics": 2,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000010",
+     "form": "6-K",
+     "filing_date": "2026-02-05",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000010/0000863064-26-000010-index.htm",
+     "primary_document": "form6k2026feb5.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026feb5.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex991glencor_no.htm",
+       "type": "EX-99.1"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000010/",
+     "graphics": 1,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    },
+    {
+     "accession_no": "0000863064-26-000008",
+     "form": "6-K",
+     "filing_date": "2026-02-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/0000863064-26-000008-index.htm",
+     "primary_document": "form6k2026jan.htm",
+     "primary_doc_description": "6-K",
+     "documents": [
+      {
+       "seq": "1",
+       "description": "6-K",
+       "document": "form6k2026jan.htm",
+       "type": "6-K"
+      },
+      {
+       "seq": "2",
+       "description": "EX-99.1",
+       "document": "ex01d02voting26jan.htm",
+       "type": "EX-99.1"
+      },
+      {
+       "seq": "3",
+       "description": "EX-99.2",
+       "document": "ex02d08keydates.htm",
+       "type": "EX-99.2"
+      },
+      {
+       "seq": "4",
+       "description": "EX-99.3",
+       "document": "ex03d09app3g167953.htm",
+       "type": "EX-99.3"
+      },
+      {
+       "seq": "5",
+       "description": "EX-99.4",
+       "document": "ex04d09app3g194103.htm",
+       "type": "EX-99.4"
+      },
+      {
+       "seq": "6",
+       "description": "EX-99.5",
+       "document": "ex05d09app3h83169.htm",
+       "type": "EX-99.5"
+      },
+      {
+       "seq": "7",
+       "description": "EX-99.6",
+       "document": "ex06d13app2a130000.htm",
+       "type": "EX-99.6"
+      },
+      {
+       "seq": "8",
+       "description": "EX-99.7",
+       "document": "ex07d15amazonnutonmr2.htm",
+       "type": "EX-99.7"
+      },
+      {
+       "seq": "9",
+       "description": "EX-99.8",
+       "document": "ex08d15rtbhppilbaramr.htm",
+       "type": "EX-99.8"
+      },
+      {
+       "seq": "10",
+       "description": "EX-99.9",
+       "document": "ex09d16form604jpmorgan.htm",
+       "type": "EX-99.9"
+      },
+      {
+       "seq": "11",
+       "description": "EX-99.10",
+       "document": "ex10d19form604statestr.htm",
+       "type": "EX-99.10"
+      },
+      {
+       "seq": "12",
+       "description": "EX-99.11",
+       "document": "ex11d22form8opd.htm",
+       "type": "EX-99.11"
+      },
+      {
+       "seq": "13",
+       "description": "EX-99.12",
+       "document": "ex12d22form8opd_collecti.htm",
+       "type": "EX-99.12"
+      },
+      {
+       "seq": "14",
+       "description": "EX-99.13",
+       "document": "ex13d22pdmrshareplans.htm",
+       "type": "EX-99.13"
+      },
+      {
+       "seq": "15",
+       "description": "EX-99.14",
+       "document": "ex14d29form8ddcunningham.htm",
+       "type": "EX-99.14"
+      },
+      {
+       "seq": "16",
+       "description": "EX-99.15",
+       "document": "ex15d29opdamendment.htm",
+       "type": "EX-99.15"
+      },
+      {
+       "seq": "17",
+       "description": "EX-99.16",
+       "document": "ex16d30rtchalcovotorantim2.htm",
+       "type": "EX-99.16"
+      }
+     ],
+     "documents_base_url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/",
+     "graphics": 284,
+     "subject": null,
+     "subject_unavailable_reason": "subject_not_extracted"
+    }
+   ],
+   "limit": 20,
+   "truncated": true,
+   "window_start": "2025-11-11",
+   "checked_on": "2026-11-11",
+   "checked_age_days": 20,
+   "read_on": "2026-11-11",
+   "stale": true,
+   "stale_after_days": 10,
+   "subject_detail": "Le sujet d'un 6-K n'est pas extrait : l'index ne le nomme jamais et aucune règle de forme ne le retrouve dans le document (17 justes sur 30 au mieux, Phase 0 R45-0c). Le document principal et ses pièces sont liés tels que publiés."
+  },
+  "foreign_reports_unavailable_reason": null
+ },
+ "store_unreachable": {
+  "source": "edgar",
+  "data": {
+   "profile": "foreign",
+   "reports": [],
+   "other_item_202": [],
+   "unavailable_reason": "results_document_not_identifiable_in_index",
+   "cik_source": {
+    "cik": "0000863064",
+    "entity_name": "RIO TINTO PLC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "earnings_documents",
+  "foreign_reports": null,
+  "foreign_reports_unavailable_reason": "store_unreachable"
+ }
+}
