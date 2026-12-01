@@ -21,7 +21,7 @@ vi.mock('../src/lib/api', async (importOriginal) => ({
 
 import * as api from '../src/lib/api';
 import SEARCH_RIO_TINTO from '../scripts/fixtures/search_rio_tinto_2026_09_18.json';
-import HEALTH_FRESHNESS from '../scripts/fixtures/health_freshness_2026_11_22.json';
+import HEALTH_FRESHNESS from '../scripts/fixtures/health_freshness_2026_12_01.json';
 import TAPE from '../scripts/fixtures/markets_tape_2026_11_23.json';
 import AppShell, { shortcutFor } from '../src/components/shell/AppShell';
 import { commandTarget, promptFor } from '../src/components/shell/CommandLine';
@@ -158,7 +158,7 @@ describe('la coquille montée', () => {
     await waitFor(() => expect(screen.getByTestId('svc-light')).toHaveTextContent('SVC OK'));
   });
 
-  // F2-j : corps de la vraie route `/health` (fixture `health_freshness_2026_11_22.json`).
+  // F2-j : corps de la vraie route `/health` (fixture `health_freshness_2026_12_01.json`).
   it('fraîcheur : « JEUX 1 PÉRIMÉ » en accent, une ligne par jeu en infobulle, aucune requête de plus', async () => {
     vi.mocked(api.fetchHealth).mockResolvedValue(HEALTH_FRESHNESS.stale_universe.body);
     at('/macro/taux');
@@ -170,13 +170,13 @@ describe('la coquille montée', () => {
     expect(api.fetchHealth).toHaveBeenCalledTimes(1);
   });
 
-  it('fraîcheur : tous frais → « JEUX 11/11 », sans accent', async () => {
+  it('fraîcheur : tous frais → « JEUX 19/19 », sans accent', async () => {
     const body = HEALTH_FRESHNESS.fresh_universe.body;
     const allFresh = Object.fromEntries(Object.entries(body.freshness).map(([k, e]) => [k, { ...e, age_days: 1, stale: false }]));
     vi.mocked(api.fetchHealth).mockResolvedValue({ ...body, freshness: allFresh });
     at('/macro/taux');
     const jeux = screen.getByTestId('jeux-light');
-    await waitFor(() => expect(jeux).toHaveTextContent('JEUX 11/11'));
+    await waitFor(() => expect(jeux).toHaveTextContent('JEUX 19/19'));
     expect(jeux).not.toHaveClass('text-accent');
   });
 

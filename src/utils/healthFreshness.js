@@ -4,10 +4,12 @@
 // `npm run check:health-freshness` sur le corps de la vraie route.
 
 /**
- * Libellés des jeux, relus sur le `/health` du 2026-11-22 (onze clés, mêmes en
- * production qu'à la fixture) et non sur la liste du labo, qui en comptait
- * huit. Une clé que le back ajouterait demain n'est jamais tue : elle sort
- * « jeu sans libellé (<clé>) ».
+ * Libellés des jeux, relus sur le `/health` du 2026-12-01 (19 clés, mêmes en
+ * production qu'à la fixture). Une clé que le back ajouterait demain n'est
+ * jamais tue : elle sort « jeu sans libellé (<clé>) ».
+ *
+ * `transactions_entry` n'est pas un jeu reconstruit : son âge est celui de la
+ * dernière opération saisie à la main, et son libellé le dit.
  */
 export const FRESHNESS_LABELS = {
   universe: "Univers d'actions",
@@ -21,6 +23,14 @@ export const FRESHNESS_LABELS = {
   fund_valuation: 'Valorisation du livre du fonds',
   exclusions: "Listes d'exclusion",
   macro_regime_stress: 'Régime de stress macro',
+  discovery_metrics_insiders: 'Métriques de découverte (initiés)',
+  presented_statements: 'Comptes tels que publiés',
+  fails_to_deliver: 'Défauts de livraison',
+  proxy_contests: 'Courses aux procurations',
+  foreign_reports: 'Communiqués 6-K',
+  revenue_segments: 'Segments et zones de revenus',
+  tenk_sections: 'Volume des sections du 10-K',
+  transactions_entry: 'Dernière opération saisie (à la main, aucun passage prévu)',
 };
 
 // Les trois raisons que `app/routes/health.py` sert quand l'âge manque.
@@ -30,7 +40,8 @@ const UNAVAILABLE_LABELS = {
   database_unreachable: 'base injoignable',
 };
 
-export const FRESHNESS_INTRO = 'Âge des jeux de données reconstruits par le back (pas celui des cours)';
+export const FRESHNESS_INTRO = 'Âge des jeux de données reconstruits par le back (pas celui des cours), '
+  + 'sauf « Dernière opération saisie » : c’est ta saisie, rien n’est reconstruit';
 
 const PARIS_STAMP = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'Europe/Paris',
