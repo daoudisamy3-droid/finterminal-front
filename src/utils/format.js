@@ -118,6 +118,22 @@ export function formatCurrency(value, currency = null, decimals = 2) {
 }
 
 /**
+ * Écart en devise, signé : le signe se pose AVANT le symbole (`+$ 3,33`,
+ * `-$ 4,82`), jamais entre le symbole et le montant. `formatCurrency` seul
+ * collait le signe d'un négatif au nombre (`$ -4,82`) pendant que le `+` posé
+ * par l'appelant précédait le symbole : deux conventions dans une colonne (F58).
+ * Une devise suffixée (`GBp`, `CHF`) garde le signe devant le nombre. Un écart
+ * qui s'arrondit à zéro n'a pas de signe.
+ */
+export function formatSignedCurrency(value, currency = null, decimals = 2) {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  const places = currency === 'JPY' ? 0 : decimals;
+  const rounded = Math.round(Math.abs(value) * 10 ** places);
+  const sign = rounded === 0 ? '' : value > 0 ? '+' : '-';
+  return `${sign}${formatCurrency(Math.abs(value), currency, decimals)}`;
+}
+
+/**
  * Grand montant abrégé. Le second paramètre est un SYMBOLE, pas un code ISO —
  * ne pas confondre les deux signatures ; passer un code par
  * `currencySymbol(code)`.

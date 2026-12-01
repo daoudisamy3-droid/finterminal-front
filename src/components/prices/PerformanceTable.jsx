@@ -2,7 +2,7 @@ import { useTickerOHLCV, useTickerOHLCVEnvelope } from '../../hooks/useTickerOHL
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import DataTable from '../table/DataTable';
 import { calculatePeriodPerformance, closedRows } from '../../utils/technicalIndicators';
-import { formatCurrency, formatPercent } from '../../utils/format';
+import { formatCurrency, formatSignedCurrency, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
 const PERIODS = [
@@ -98,10 +98,7 @@ export default function PerformanceTable({ symbol, currency = null }) {
         const color =
           row.change >= 0 ? 'text-semantic-positive' : 'text-semantic-negative';
         return (
-          <span className={color}>
-            {row.change >= 0 ? '+' : ''}
-            {formatCurrency(row.change, currency)}
-          </span>
+          <span className={color}>{formatSignedCurrency(row.change, currency)}</span>
         );
       },
     },
