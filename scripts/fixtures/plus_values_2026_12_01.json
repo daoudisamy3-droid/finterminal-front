@@ -1,0 +1,303 @@
+{
+  "_provenance": "route reelle GET /portfolio/capital-gains du back (main apres #790), le 2026-12-01 ; base SQLite en memoire, operations d'exemple, change du vrai EcbClient ; voir gen_plus_values_2026_12_01.py",
+  "lines": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "form": "2074",
+      "frame": "510",
+      "method": "weighted_average_price_by_isin",
+      "sources_dir": "docs/sources",
+      "fx_set": "ecb_reference",
+      "to_verify": [
+        {
+          "item": "settlement_date_not_entered",
+          "source": "impots-notice-2074-2026.md page 11",
+          "note": "la ligne 512 demande la date de règlement-livraison ; seule la date d'ordre est saisie, ce qui peut changer l'année fin décembre"
+        },
+        {
+          "item": "exchange_rate_source",
+          "source": "bofip-plus-values-pmp-2026-12-01.md § 170 et § 20",
+          "note": "le texte demande le change du jour de l'opération sans nommer de source ; ici le fixing BCE"
+        },
+        {
+          "item": "broker_may_compute",
+          "source": "impots-notice-2074-2026.md page 4",
+          "note": "dispense possible si le courtier a calculé toutes les plus-values ; rien dans FinTerminal ne le dit"
+        }
+      ],
+      "realized_pnl_note": "Le realized_pnl_eur de /portfolio/summary n'est pas ce résultat : il tient le prix de revient par ticker, frais compris, et convertit au change du jour de la lecture. L'écart peut aller jusqu'au signe (docs/phase0/plus-values-2074.md §3).",
+      "lines": [
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": 0.85470085,
+          "l512_date": "2026-05-04",
+          "l514_unit_sale_price_eur": 367.5214,
+          "l515_quantity": 1.0,
+          "l516_gross_sale_eur": 367.52,
+          "l517_sale_fees_eur": 0.85,
+          "l518_net_sale_eur": 366.67,
+          "l520_pmp_eur": 341.9388,
+          "l521_acquisition_price_eur": 341.94,
+          "l522_acquisition_fees_eur": 0.43,
+          "l523_cost_eur": 342.37,
+          "l524_result_eur": 24.3,
+          "unavailable_reason": null,
+          "to_verify": []
+        },
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": 0.86640097,
+          "l512_date": "2026-08-06",
+          "l514_unit_sale_price_eur": 363.8884,
+          "l515_quantity": 0.001,
+          "l516_gross_sale_eur": 0.36,
+          "l517_sale_fees_eur": 0.87,
+          "l518_net_sale_eur": -0.5,
+          "l520_pmp_eur": 341.9388,
+          "l521_acquisition_price_eur": 0.34,
+          "l522_acquisition_fees_eur": 0.0,
+          "l523_cost_eur": 0.34,
+          "l524_result_eur": -0.84,
+          "unavailable_reason": null,
+          "to_verify": [
+            "negative_net_sale"
+          ]
+        },
+        {
+          "ticker": "KO",
+          "isin": "US1912161007",
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": 0.86281277,
+          "l512_date": "2026-09-01",
+          "l514_unit_sale_price_eur": 61.2597,
+          "l515_quantity": 1.0,
+          "l516_gross_sale_eur": 61.26,
+          "l517_sale_fees_eur": 0.86,
+          "l518_net_sale_eur": 60.4,
+          "l520_pmp_eur": 60.3969,
+          "l521_acquisition_price_eur": 60.4,
+          "l522_acquisition_fees_eur": 0.29,
+          "l523_cost_eur": 60.68,
+          "l524_result_eur": -0.29,
+          "unavailable_reason": null,
+          "to_verify": [
+            "same_day_buy_before_sale"
+          ]
+        }
+      ]
+    }
+  },
+  "unavailable": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "form": "2074",
+      "frame": "510",
+      "method": "weighted_average_price_by_isin",
+      "sources_dir": "docs/sources",
+      "fx_set": "ecb_reference",
+      "to_verify": [
+        {
+          "item": "settlement_date_not_entered",
+          "source": "impots-notice-2074-2026.md page 11",
+          "note": "la ligne 512 demande la date de règlement-livraison ; seule la date d'ordre est saisie, ce qui peut changer l'année fin décembre"
+        },
+        {
+          "item": "exchange_rate_source",
+          "source": "bofip-plus-values-pmp-2026-12-01.md § 170 et § 20",
+          "note": "le texte demande le change du jour de l'opération sans nommer de source ; ici le fixing BCE"
+        },
+        {
+          "item": "broker_may_compute",
+          "source": "impots-notice-2074-2026.md page 4",
+          "note": "dispense possible si le courtier a calculé toutes les plus-values ; rien dans FinTerminal ne le dit"
+        }
+      ],
+      "realized_pnl_note": "Le realized_pnl_eur de /portfolio/summary n'est pas ce résultat : il tient le prix de revient par ticker, frais compris, et convertit au change du jour de la lecture. L'écart peut aller jusqu'au signe (docs/phase0/plus-values-2074.md §3).",
+      "lines": [
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": 0.85470085,
+          "l512_date": "2026-05-04",
+          "l514_unit_sale_price_eur": 367.5214,
+          "l515_quantity": 2.0,
+          "l516_gross_sale_eur": 735.04,
+          "l517_sale_fees_eur": 0.85,
+          "l518_net_sale_eur": 734.19,
+          "l520_pmp_eur": null,
+          "l521_acquisition_price_eur": null,
+          "l522_acquisition_fees_eur": null,
+          "l523_cost_eur": null,
+          "l524_result_eur": null,
+          "unavailable_reason": "sale_exceeds_stock",
+          "to_verify": []
+        },
+        {
+          "ticker": "KO",
+          "isin": null,
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": 0.87850303,
+          "l512_date": "2026-07-01",
+          "l514_unit_sale_price_eur": 65.8877,
+          "l515_quantity": 1.0,
+          "l516_gross_sale_eur": 65.89,
+          "l517_sale_fees_eur": 0.88,
+          "l518_net_sale_eur": 65.01,
+          "l520_pmp_eur": null,
+          "l521_acquisition_price_eur": null,
+          "l522_acquisition_fees_eur": null,
+          "l523_cost_eur": null,
+          "l524_result_eur": null,
+          "unavailable_reason": "no_isin",
+          "to_verify": []
+        }
+      ]
+    }
+  },
+  "ecb_mute": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "form": "2074",
+      "frame": "510",
+      "method": "weighted_average_price_by_isin",
+      "sources_dir": "docs/sources",
+      "fx_set": "ecb_reference",
+      "to_verify": [
+        {
+          "item": "settlement_date_not_entered",
+          "source": "impots-notice-2074-2026.md page 11",
+          "note": "la ligne 512 demande la date de règlement-livraison ; seule la date d'ordre est saisie, ce qui peut changer l'année fin décembre"
+        },
+        {
+          "item": "exchange_rate_source",
+          "source": "bofip-plus-values-pmp-2026-12-01.md § 170 et § 20",
+          "note": "le texte demande le change du jour de l'opération sans nommer de source ; ici le fixing BCE"
+        },
+        {
+          "item": "broker_may_compute",
+          "source": "impots-notice-2074-2026.md page 4",
+          "note": "dispense possible si le courtier a calculé toutes les plus-values ; rien dans FinTerminal ne le dit"
+        }
+      ],
+      "realized_pnl_note": "Le realized_pnl_eur de /portfolio/summary n'est pas ce résultat : il tient le prix de revient par ticker, frais compris, et convertit au change du jour de la lecture. L'écart peut aller jusqu'au signe (docs/phase0/plus-values-2074.md §3).",
+      "lines": [
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": null,
+          "l512_date": "2026-05-04",
+          "l514_unit_sale_price_eur": null,
+          "l515_quantity": 1.0,
+          "l516_gross_sale_eur": null,
+          "l517_sale_fees_eur": null,
+          "l518_net_sale_eur": null,
+          "l520_pmp_eur": null,
+          "l521_acquisition_price_eur": null,
+          "l522_acquisition_fees_eur": null,
+          "l523_cost_eur": null,
+          "l524_result_eur": null,
+          "unavailable_reason": "ecb_unavailable",
+          "to_verify": []
+        }
+      ]
+    }
+  },
+  "splits_mute": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "form": "2074",
+      "frame": "510",
+      "method": "weighted_average_price_by_isin",
+      "sources_dir": "docs/sources",
+      "fx_set": "ecb_reference",
+      "to_verify": [
+        {
+          "item": "settlement_date_not_entered",
+          "source": "impots-notice-2074-2026.md page 11",
+          "note": "la ligne 512 demande la date de règlement-livraison ; seule la date d'ordre est saisie, ce qui peut changer l'année fin décembre"
+        },
+        {
+          "item": "exchange_rate_source",
+          "source": "bofip-plus-values-pmp-2026-12-01.md § 170 et § 20",
+          "note": "le texte demande le change du jour de l'opération sans nommer de source ; ici le fixing BCE"
+        },
+        {
+          "item": "broker_may_compute",
+          "source": "impots-notice-2074-2026.md page 4",
+          "note": "dispense possible si le courtier a calculé toutes les plus-values ; rien dans FinTerminal ne le dit"
+        }
+      ],
+      "realized_pnl_note": "Le realized_pnl_eur de /portfolio/summary n'est pas ce résultat : il tient le prix de revient par ticker, frais compris, et convertit au change du jour de la lecture. L'écart peut aller jusqu'au signe (docs/phase0/plus-values-2074.md §3).",
+      "lines": [
+        {
+          "ticker": "MSFT",
+          "isin": "US5949181045",
+          "year": 2026,
+          "currency": "USD",
+          "rate_to_eur": 0.85470085,
+          "l512_date": "2026-05-04",
+          "l514_unit_sale_price_eur": 367.5214,
+          "l515_quantity": 1.0,
+          "l516_gross_sale_eur": 367.52,
+          "l517_sale_fees_eur": 0.85,
+          "l518_net_sale_eur": 366.67,
+          "l520_pmp_eur": 341.9388,
+          "l521_acquisition_price_eur": 341.94,
+          "l522_acquisition_fees_eur": 0.43,
+          "l523_cost_eur": 342.37,
+          "l524_result_eur": 24.3,
+          "unavailable_reason": null,
+          "to_verify": [
+            "splits_unavailable"
+          ]
+        }
+      ]
+    }
+  },
+  "empty": {
+    "_http_status": 200,
+    "body": {
+      "as_of": "2026-12-01",
+      "form": "2074",
+      "frame": "510",
+      "method": "weighted_average_price_by_isin",
+      "sources_dir": "docs/sources",
+      "fx_set": "ecb_reference",
+      "to_verify": [
+        {
+          "item": "settlement_date_not_entered",
+          "source": "impots-notice-2074-2026.md page 11",
+          "note": "la ligne 512 demande la date de règlement-livraison ; seule la date d'ordre est saisie, ce qui peut changer l'année fin décembre"
+        },
+        {
+          "item": "exchange_rate_source",
+          "source": "bofip-plus-values-pmp-2026-12-01.md § 170 et § 20",
+          "note": "le texte demande le change du jour de l'opération sans nommer de source ; ici le fixing BCE"
+        },
+        {
+          "item": "broker_may_compute",
+          "source": "impots-notice-2074-2026.md page 4",
+          "note": "dispense possible si le courtier a calculé toutes les plus-values ; rien dans FinTerminal ne le dit"
+        }
+      ],
+      "realized_pnl_note": "Le realized_pnl_eur de /portfolio/summary n'est pas ce résultat : il tient le prix de revient par ticker, frais compris, et convertit au change du jour de la lecture. L'écart peut aller jusqu'au signe (docs/phase0/plus-values-2074.md §3).",
+      "lines": []
+    }
+  }
+}

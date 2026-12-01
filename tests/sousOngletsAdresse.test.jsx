@@ -42,6 +42,7 @@ vi.mock('../src/components/portfolio/TransactionForm', () => pane('formulaire'))
 vi.mock('../src/components/portfolio/dca/DcaSection', () => pane('dca-versements'));
 vi.mock('../src/components/portfolio/dca/DividendsCalendarCard', () => pane('dividendes-a-venir'));
 vi.mock('../src/components/portfolio/UnrecordedDividends', () => pane('dividendes-non-saisis'));
+vi.mock('../src/components/portfolio/CapitalGainsCard', () => pane('plus-values'));
 
 // `/summary` : chargé par défaut ; un test peut le passer en chargement.
 const { summary } = vi.hoisted(() => ({
@@ -165,7 +166,8 @@ describe('Screener : la vue vient de l’adresse, et elle seule lance ses requê
 // F1-f-2 : l'ancien sous-onglet local « Portefeuille » (toute la page d'un
 // bloc) se découpe en cinq, et chaque adresse ne monte que SON panneau — donc
 // que ses requêtes : Risque n'attend plus /summary, Performance non plus.
-describe('Portefeuille : huit sous-onglets dans l’adresse, un panneau chacun', () => {
+// F52 : un neuvième, Fiscalité.
+describe('Portefeuille : neuf sous-onglets dans l’adresse, un panneau chacun', () => {
   const expected = {
     // F51 : les non saisis sous « Dividendes perçus », en Synthèse et en DCA.
     synthese: ['entete-performance', 'courbe-valeur', 'liquidites', 'dividendes-non-saisis', 'exposition-sectorielle'],
@@ -178,6 +180,7 @@ describe('Portefeuille : huit sous-onglets dans l’adresse, un panneau chacun',
     watchlist: ['watchlist'],
     'fiche-ordre': ['fiche-ordre'],
     taille: ['taille'],
+    fiscalite: ['plus-values'],
   };
   // Les panneaux qui lisent /summary ; les autres ne l'appellent pas du tout.
   const readsSummary = ['synthese', 'transactions', 'dca'];

@@ -608,6 +608,12 @@ export async function fetchUnrecordedDividends() {
   return data;
 }
 
+// Plus-values au format 2074 (F52). 200 toujours, aucune vente comprise.
+export async function fetchCapitalGains() {
+  const { data } = await apiClient.get('/api/v1/portfolio/capital-gains');
+  return data;
+}
+
 // Taille selon la volatilité (lot 9b du back). La route lit `/portfolio/risk`
 // par le même appel, donc elle hérite de son contrat : 404 `out_of_coverage`
 // quand le portefeuille est vide, traduit en valeur comme `fetchPortfolioRisk`
