@@ -1938,6 +1938,10 @@ Sixième vue de Financiers (`/actions/:s/financiers/segments`), sur `GET /ticker
 
 Carte montée au défilement sous la frise (`<LazySection id="calendar-foreign-reports">`), sur le bloc `foreign_reports` de `GET /ticker/{s}/earnings-documents` (back `#536`, jeu relu le mardi, watchlist et positions seules). `utils/foreignReports.js` (pur), `components/calendar/ForeignReportsCard.jsx` et `foreignReportsLabels.js`, hook `useTickerForeignReports.js`, `npm run check:foreign-reports`, `tests/foreignReports.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_foreign_reports_2026_12_01.py` (retard et base injoignable simulés) ; RIO recoupé au MCP de production le même jour. Règles : **le sujet n'est jamais deviné** (« sujet non extrait », lien vers le document) ; un zéro lu dit « Aucun 6-K déposé depuis … », une absence dit « Non relu » ; `subject_detail` et `zero_meaning` sont écrits pour la machine, jamais affichés ; ordre servi, comptes servis ; cinq dépôts, puis « Voir les N » (`foreign_limit=200`). Le texte des communiqués 10-Q/10-K et le MD&A de la même route n'ont toujours pas d'écran.
 
+### Macro — élan 3 mois contre 12 mois (F50)
+
+Bloc `MomentumBlock` sur les tuiles « Emplois non agricoles » et « Production industrielle » (Cycle et récession) et sur la carte « Ventes de détail US », sur `momentum_3m_vs_12m` (back `#780`) : aucune requête de plus. `utils/macroMomentum.js` (pur), `components/macro/momentumLabels.js`, `npm run check:macro-momentum`, `tests/macroMomentum.test.jsx`. Fixture des vraies routes : `gen_macro_momentum_2026_12_01.py`. Règles : écart et rythmes SERVIS, jamais recalculés ; une seule teinte, aucune étiquette ni couleur de gain ; un mois manquant dit sa raison ; la `note` des ventes (dollars courants) est affichée telle quelle ; clé absente = rien.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

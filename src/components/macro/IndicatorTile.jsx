@@ -1,5 +1,6 @@
 import { useMarketColors } from '../markets/colors';
 import Sparkline from './Sparkline';
+import MomentumBlock from './MomentumBlock';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -88,6 +89,8 @@ export default function IndicatorTile({ indicator, dense = false }) {
           </span>
         ))}
       </div>
+
+      <MomentumBlock momentum={indicator.momentum} />
 
       {(seriesId || note) && (
         <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>

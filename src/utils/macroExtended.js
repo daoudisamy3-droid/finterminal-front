@@ -31,6 +31,7 @@
 
 import { formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
+import { momentumView } from './macroMomentum.js';
 import {
   CHANGE_HORIZONS,
   cotCategoryLabel,
@@ -233,6 +234,7 @@ export function indicatorView(entry, key) {
     note: entry.note ?? null,
     rateLike: isRateLike(entry),
     changes: changeViews(entry),
+    momentum: momentumView(entry),
   };
 }
 
