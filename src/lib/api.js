@@ -614,6 +614,12 @@ export async function fetchDividendsByCountry() {
   return data;
 }
 
+// Fiche fiscale du compte et dates 2778-DIV (F54). 200 toujours.
+export async function fetchTaxSheet() {
+  const { data } = await apiClient.get('/api/v1/portfolio/tax-sheet');
+  return data;
+}
+
 // Plus-values au format 2074 (F52). 200 toujours, aucune vente comprise.
 export async function fetchCapitalGains() {
   const { data } = await apiClient.get('/api/v1/portfolio/capital-gains');
