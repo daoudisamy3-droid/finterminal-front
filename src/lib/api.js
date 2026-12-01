@@ -608,6 +608,12 @@ export async function fetchUnrecordedDividends() {
   return data;
 }
 
+// Dividendes par pays, lignes 2047 (F53). 200 toujours, aucun dividende compris.
+export async function fetchDividendsByCountry() {
+  const { data } = await apiClient.get('/api/v1/portfolio/dividends/by-country');
+  return data;
+}
+
 // Plus-values au format 2074 (F52). 200 toujours, aucune vente comprise.
 export async function fetchCapitalGains() {
   const { data } = await apiClient.get('/api/v1/portfolio/capital-gains');

@@ -21,6 +21,7 @@ import HalalEtfCostsCard from '../components/portfolio/HalalEtfCostsCard';
 import OrderTicketSection from '../components/portfolio/OrderTicketSection';
 import SizingSection from '../components/portfolio/SizingSection';
 import CapitalGainsCard from '../components/portfolio/CapitalGainsCard';
+import DividendsByCountryCard from '../components/portfolio/DividendsByCountryCard';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
@@ -102,9 +103,18 @@ const PANELS = [
   { id: 'watchlist', Panel: WatchlistSection },
   { id: 'fiche-ordre', Panel: () => <OrderTicketSection active /> },
   { id: 'taille', Panel: () => <SizingSection active /> },
-  // F52 : la déclaration d'impôts, son propre hook, sans /summary.
-  { id: 'fiscalite', Panel: CapitalGainsCard },
+  // F52, F53 : la déclaration d'impôts, chaque bloc son hook, sans /summary.
+  { id: 'fiscalite', Panel: FiscalitePanel },
 ];
+
+function FiscalitePanel() {
+  return (
+    <div className="space-y-6">
+      <CapitalGainsCard />
+      <DividendsByCountryCard />
+    </div>
+  );
+}
 
 // `panel` : le sous-onglet qu'ouvre l'adresse ; inconnu ou absent → Synthèse.
 export default function PortfolioPage({ panel = 'synthese' }) {
