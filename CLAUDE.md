@@ -1953,6 +1953,10 @@ Carte montée au défilement sous la frise (`<LazySection id="calendar-foreign-r
 
 Bloc `MomentumBlock` sur les tuiles « Emplois non agricoles » et « Production industrielle » (Cycle et récession) et sur la carte « Ventes de détail US », sur `momentum_3m_vs_12m` (back `#780`) : aucune requête de plus. `utils/macroMomentum.js` (pur), `components/macro/momentumLabels.js`, `npm run check:macro-momentum`, `tests/macroMomentum.test.jsx`. Fixture des vraies routes : `gen_macro_momentum_2026_12_01.py`. Règles : écart et rythmes SERVIS, jamais recalculés ; une seule teinte, aucune étiquette ni couleur de gain ; un mois manquant dit sa raison ; la `note` des ventes (dollars courants) est affichée telle quelle ; clé absente = rien.
 
+### Ligne du jour sans cours (F56)
+
+Yahoo sert parfois une ligne OHLCV sans aucun prix, volume compris (6525.T le 2026-12-01). `closedRows` (`utils/technicalIndicators.js`) est le filtre : la performance par période et la couleur de la courbe de la Synthèse partent des seules lignes AVEC clôture, rien n'est reporté. Quand la dernière ligne servie est sans cours, `PerformanceTable` dit la date de la clôture utilisée. Fixture de la vraie route : `gen_ohlcv_sans_cours_2026_12_01.py` ; `tests/ligneSansCours.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

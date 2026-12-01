@@ -112,12 +112,19 @@ export function calculateATR(data, period = 14) {
   return atr;
 }
 
+// Yahoo sert parfois la ligne du jour sans aucun prix (6525.T le 2026-12-01 :
+// volume servi, `Close` null) : elle ne borne ni une performance ni une couleur.
+export function closedRows(data) {
+  return (data ?? []).filter((row) => Number.isFinite(row.close));
+}
+
 export function calculatePeriodPerformance(data, days) {
-  if (!data || data.length < 2) return null;
-  const last = data[data.length - 1];
+  const rows = closedRows(data);
+  if (rows.length < 2) return null;
+  const last = rows[rows.length - 1];
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - days);
-  const startPoint = data.find((p) => new Date(p.date) >= cutoff);
+  const startPoint = rows.find((p) => new Date(p.date) >= cutoff);
   if (!startPoint) return null;
   const priceStart = startPoint.close;
   const priceEnd = last.close;

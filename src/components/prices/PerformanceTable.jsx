@@ -1,8 +1,9 @@
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import DataTable from '../table/DataTable';
-import { calculatePeriodPerformance } from '../../utils/technicalIndicators';
+import { calculatePeriodPerformance, closedRows } from '../../utils/technicalIndicators';
 import { formatCurrency, formatPercent } from '../../utils/format';
+import { formatDateShort } from '../../utils/date';
 
 const PERIODS = [
   { label: '1 jour', days: 1 },
@@ -33,6 +34,13 @@ export default function PerformanceTable({ symbol, currency = null }) {
       </div>
     );
   }
+
+  // Dernière ligne servie sans cours : les prix de fin datent d'avant, et
+  // l'écran le dit. La date est celle de la place (début de la chaîne servie),
+  // pas celle du fuseau du navigateur.
+  const lastClosed = closedRows(ohlcv).at(-1);
+  const lastServed = ohlcv[ohlcv.length - 1];
+  const day = (row) => formatDateShort(String(row.date).slice(0, 10));
 
   const rows = PERIODS.map((period) => {
     const perf = calculatePeriodPerformance(ohlcv, period.days);
@@ -104,6 +112,11 @@ export default function PerformanceTable({ symbol, currency = null }) {
       <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
         Performance par période
       </div>
+      {lastClosed && lastClosed !== lastServed && (
+        <p className="text-xs text-text-secondary mb-2">
+          {`Dernière clôture servie : ${day(lastClosed)}. La ligne du ${day(lastServed)} n’a pas de cours.`}
+        </p>
+      )}
       <DataTable columns={columns} rows={rows} />
     </div>
   );

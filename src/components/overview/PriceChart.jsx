@@ -4,6 +4,7 @@ import { AreaSeries, createChart, LineStyle } from 'lightweight-charts';
 import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
+import { closedRows } from '../../utils/technicalIndicators';
 
 const TIMEFRAMES = ['1S', '1M', '3M', '1A', '5A', 'MAX'];
 
@@ -67,10 +68,9 @@ export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimefra
   }, [ohlcv, timeframe]);
 
   const isPositive = useMemo(() => {
-    if (filteredData.length < 2) return true;
-    const first = filteredData[0].close;
-    const last = filteredData[filteredData.length - 1].close;
-    return last >= first;
+    const rows = closedRows(filteredData);
+    if (rows.length < 2) return true;
+    return rows[rows.length - 1].close >= rows[0].close;
   }, [filteredData]);
 
   useEffect(() => {
