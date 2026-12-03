@@ -9,6 +9,7 @@ import { eurEquivalentView } from './eurEquivalent.js';
 import { extractBlockChanges } from './blockChanges.js';
 import { circularView } from './proxyCircular.js';
 import { meetingVotesView } from './meetingVotes.js';
+import { proxyContestsView } from './proxyContests.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -1348,6 +1349,8 @@ export function extractGovernance(response) {
     circular: circularView(d),
     // R43-2 : résultats de vote du dernier 8-K 5.07 (back #530).
     meetingVotes: meetingVotesView(d),
+    // R42-3 : courses aux procurations (back #528), servies à côté de `data`.
+    contests: proxyContestsView(response),
     unavailableReason: d.unavailable_reason ?? null,
     disclaimer: d.disclaimer ?? null,
   };
