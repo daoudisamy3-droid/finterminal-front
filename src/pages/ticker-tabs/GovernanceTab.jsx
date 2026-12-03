@@ -8,6 +8,7 @@ import CompensationSection from '../../components/governance/CompensationSection
 import VotingProposalsList from '../../components/governance/VotingProposalsList';
 import MeetingVotesBlock from '../../components/governance/MeetingVotesBlock';
 import ProxyCircularBlock from '../../components/governance/ProxyCircularBlock';
+import ProxyContestsBlock from '../../components/governance/ProxyContestsBlock';
 import ProxyFooter from '../../components/governance/ProxyFooter';
 
 /**
@@ -67,6 +68,9 @@ export default function GovernanceTab() {
         executiveCompensation={data.executiveCompensation}
         directorCompensation={data.directorCompensation}
       />
+
+      {/* R42-3 : lu dans le jeu du jeudi, pas dans la circulaire. */}
+      <ProxyContestsBlock contests={data.contests} />
 
       <VotingProposalsList
         proposals={data.votingProposals}
