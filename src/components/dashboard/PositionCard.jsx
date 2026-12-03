@@ -26,7 +26,7 @@ export default function PositionCard({ position }) {
   return (
     <Link
       to={`/ticker/${ticker}`}
-      className="group flex flex-col bg-bg-card border border-border rounded-card p-4 transition-all hover:border-border-hover hover:-translate-y-0.5"
+      className="group flex flex-col bg-bg-card border border-border rounded-card p-4 transition-[transform,border-color] duration-150 ease-out hover:border-border-hover hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">

@@ -4,7 +4,7 @@ import { useSymbolSearch } from '../../hooks/useSymbolSearch';
 
 const INPUT_CLASS =
   'w-full bg-bg border border-border rounded-btn pl-8 pr-2.5 py-1.5 text-sm ' +
-  'font-mono text-text-primary placeholder:text-text-disabled ' +
+  'font-mono text-text-primary placeholder:text-text-tertiary ' +
   'hover:border-border-hover focus:outline-none focus:border-semantic-info ' +
   'transition-colors';
 

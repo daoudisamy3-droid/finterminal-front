@@ -18,7 +18,7 @@ import {
 
 const INPUT_CLASS =
   'w-full bg-bg border border-border rounded-btn px-2.5 py-1.5 text-sm ' +
-  'font-mono font-tabular text-text-primary placeholder:text-text-disabled ' +
+  'font-mono font-tabular text-text-primary placeholder:text-text-tertiary ' +
   'hover:border-border-hover focus:outline-none focus:border-semantic-info ' +
   'transition-colors';
 
@@ -50,7 +50,7 @@ function Field({ label, hint, children }) {
         {label}
       </span>
       {children}
-      {hint && <span className="text-xxs text-text-disabled">{hint}</span>}
+      {hint && <span className="text-xxs text-text-tertiary">{hint}</span>}
     </label>
   );
 }

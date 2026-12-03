@@ -14,14 +14,14 @@
   --ft-border-hover: #2B3443;
   --ft-text-primary: #E6E9EF;
   --ft-text-secondary: #97A1B0;
-  --ft-text-tertiary: #5C6677;
+  --ft-text-tertiary: #788396;
   --ft-text-disabled: #3A4252;
 
   --ft-positive: #2FC580;
   --ft-negative: #F0544F;
   --ft-warning: #FFB800;
   --ft-info: #4DA3FF;
-  --ft-premium: #8B5CF6;
+  --ft-premium: #9367F7;
   --ft-accent: #F5A524;
   --ft-accent-bg: rgba(245,165,36,.10);
   --ft-select: #4DA3FF;
@@ -46,7 +46,7 @@
   --ft-negative-rgb: 240 84 79;
   --ft-warning-rgb: 255 184 0;
   --ft-info-rgb: 77 163 255;
-  --ft-premium-rgb: 139 92 246;
+  --ft-premium-rgb: 147 103 247;
 }
 
 /* Thème clair (Radix Colors, maquettes v15 validées le 2026-11-01). */
@@ -59,17 +59,17 @@
   --ft-border-hover: #CDCED6;
   --ft-text-primary: #1C2024;
   --ft-text-secondary: #60646C;
-  --ft-text-tertiary: #80838D;
+  --ft-text-tertiary: #6A6C76;
   --ft-text-disabled: #B9BBC6;
 
-  --ft-positive: #218358;
+  --ft-positive: #1F7B53;
   --ft-negative: #CE2C31;
-  --ft-warning: #AB6400;
-  --ft-info: #0D74CE;
+  --ft-warning: #9F5D00;
+  --ft-info: #0C6EC3;
   --ft-premium: #6550B9;
-  --ft-accent: #CC4E00;
+  --ft-accent: #BB4700;
   --ft-accent-bg: rgba(247,107,21,.10);
-  --ft-select: #0D74CE;
+  --ft-select: #0C6EC3;
   --ft-select-bg: rgba(13,116,206,.10);
   --ft-positive-bg: #E6F6EB;
   --ft-negative-bg: #FEEBEC;
@@ -82,9 +82,9 @@
   --ft-tape-up: #3DD68C;
   --ft-tape-down: #FF9592;
 
-  --ft-positive-rgb: 33 131 88;
+  --ft-positive-rgb: 31 123 83;
   --ft-negative-rgb: 206 44 49;
-  --ft-warning-rgb: 171 100 0;
-  --ft-info-rgb: 13 116 206;
+  --ft-warning-rgb: 159 93 0;
+  --ft-info-rgb: 12 110 195;
   --ft-premium-rgb: 101 80 185;
 }

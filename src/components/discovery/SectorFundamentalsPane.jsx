@@ -252,7 +252,7 @@ function Content({ visible }) {
         </p>
       )}
 
-      <p className="text-xxs text-text-disabled leading-relaxed">
+      <p className="text-xxs text-text-tertiary leading-relaxed">
         Les valeurs extrêmes ne sont pas écrêtées : un taux de distribution
         maximal de 1 056 686 est réel sur un résultat net proche de zéro. Ce
         sont les quartiles, non les bornes, qui décrivent le secteur.

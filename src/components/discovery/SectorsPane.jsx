@@ -276,7 +276,7 @@ function SectorDetail({ sectorKey, onBack, onIndustry }) {
               label="Cette liste"
             />
             {view.companies.marketBasis && (
-              <p className="text-xxs text-text-disabled">
+              <p className="text-xxs text-text-tertiary">
                 Poids de marché : {view.companies.marketBasis}
               </p>
             )}

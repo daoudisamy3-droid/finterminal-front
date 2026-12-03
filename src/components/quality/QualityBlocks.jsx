@@ -287,7 +287,7 @@ export function RoicBlock({ detail, currency, source = SEC_SOURCE_LINE }) {
 function PassIcon({ passed }) {
   if (passed === true) return <Check size={14} className="text-text-primary" aria-label="critère rempli" />;
   if (passed === false) return <X size={14} className="text-text-tertiary" aria-label="critère non rempli" />;
-  return <Minus size={14} className="text-text-disabled" aria-label="critère non évalué" />;
+  return <Minus size={14} className="text-text-tertiary" aria-label="critère non évalué" />;
 }
 
 export function PiotroskiBlock({ detail, source = SEC_SOURCE_LINE }) {

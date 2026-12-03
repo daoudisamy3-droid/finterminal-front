@@ -22,7 +22,9 @@ export function marketPalette(c) {
     textPrimary: c.textPrimary,
     textSecondary: c.textSecondary,
     textTertiary: c.textTertiary,
-    textMuted: c.textDisabled,
+    // Texte INFORMATIF : jamais le gris « désactivé », qui tombe à 1,8:1 et dit
+    // « inactif » d un contenu qui ne l est pas (F5, HIG accessibility.md).
+    textMuted: c.textTertiary,
     cardBg: withAlpha(c.textPrimary, '08'),
     cardBgHover: withAlpha(c.textPrimary, '0D'),
     cardBorder: withAlpha(c.textPrimary, '14'),

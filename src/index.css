@@ -32,6 +32,24 @@
   }
 }
 
+  /* Retour d'appui (apple-design-motion §1, « Respond on pointer-down ») : la
+     propriété individuelle « scale » se compose avec les translate de Tailwind
+     sans les écraser. Annulé sous prefers-reduced-motion, plus bas. */
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    scale: 0.97;
+  }
+
+  /* Focus clavier des champs (HIG accessibility.md, focus-and-selection.md).
+     Seize fichiers posent « focus:outline-none » et s'en remettent à un bord
+     à peine distinct : au clavier, on ne savait pas où l'on était. L'anneau
+     reprend --ft-select, lisible dans les deux thèmes, et :focus-visible ne le
+     montre PAS au clic de souris. */
+  :where(input, select, textarea):focus-visible {
+    box-shadow: 0 0 0 1px var(--ft-select);
+  }
+}
+
 @layer utilities {
   .font-tabular {
     font-variant-numeric: tabular-nums;
@@ -188,5 +206,18 @@
   }
   .ft-tape-list[aria-hidden="true"] {
     display: none;
+  }
+  /* Plancher d'accessibilité (F5), apple-design-motion §14 et HIG motion.md :
+     les squelettes ne battent plus — une oscillation lente en boucle est
+     précisément ce que ce réglage demande d'arrêter — et l'enfoncement des
+     boutons disparaît. Le bloc du labo annulait aussi zoom et glissement de
+     tailwindcss-animate : cette bibliothèque n'est PAS utilisée ici, donc
+     cette partie serait du code mort et n'est pas portée. */
+  .animate-pulse {
+    animation: none;
+  }
+  button:active,
+  [role="button"]:active {
+    scale: none;
   }
 }

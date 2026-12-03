@@ -42,7 +42,7 @@ export default function SourceBanner({
         )}
         {extra}
         {cached === false && (
-          <p className="text-xxs text-text-disabled">
+          <p className="text-xxs text-text-tertiary">
             Réponse non mise en cache par le serveur — une vue incomplète n’est
             jamais cachée, sa somme de poids serait fausse pendant tout le
             délai d’expiration.
