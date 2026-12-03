@@ -205,6 +205,7 @@ export const NAV = [
           get(`${T}/insiders`),
           get(`${T}/holders`),
           get(`${T}/short-interest`),
+          get(`${T}/fails-to-deliver`),
           get(`${T}/off-exchange`),
           get(`${T}/ownership-filings`),
           get(`${T}/governance`),
@@ -713,12 +714,7 @@ export const EXCLUDED_ROUTES = {
 // refuse un motif sans ligne nommée et une route en attente déjà affichée (le
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
-export const PENDING_ROUTES = {
-  // Gel régénéré à R52-2 (back 47ec4c6) : quatre routes servies dont l'écran
-  // attend un jeu écrit en production pour produire sa fixture.
-  [get(`${T}/fails-to-deliver`)]:
-    "Ligne R40-2 du back (défauts de livraison, dans Smart Money) : la fixture exige un jeu écrit en production (service cron-fails-to-deliver à créer).",
-};
+export const PENDING_ROUTES = {};
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
 

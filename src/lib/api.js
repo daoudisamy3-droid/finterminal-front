@@ -1019,6 +1019,9 @@ export const TICKER_FAMILIES = {
   // Back #342 (R36-1). DDM et résultat résiduel. US seulement : hors US
   // 404 `out_of_coverage`, intercepté par `fetchTickerData`.
   EQUITY_VALUATION: 'equity-valuation',
+  // Back R40-1b. Défauts de livraison de la SEC, lus dans un jeu hebdomadaire
+  // (watchlist et positions). Hors US : 404 `out_of_coverage`, intercepté.
+  FAILS_TO_DELIVER: 'fails-to-deliver',
 };
 
 // `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne

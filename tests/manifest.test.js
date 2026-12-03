@@ -140,9 +140,9 @@ describe('couverture des routes (F2-k)', () => {
     // le jeu ayant été écrit en production le 30/11 à 05:02 UTC.
     // R45-2 (2026-12-01) : `/earnings-documents` quitte l'attente, le Calendrier
     // en lit les 6-K (le texte des communiqués et le MD&A restent sans écran).
-    expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
-      'GET /api/v1/ticker/{symbol}/fails-to-deliver',
-    ]);
+    // R40-2 (2026-12-03) : `/fails-to-deliver` quitte l'attente, Vente à
+    // découvert la lit (jeu écrit en production le 02/12). Plus rien n'attend.
+    expect(Object.keys(PENDING_ROUTES)).toEqual([]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
       // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
@@ -186,7 +186,8 @@ describe('couverture des routes (F2-k)', () => {
     // (135 → 136, exclues 12 → 11).
     // F53 : `/dividends/by-country` suit le même chemin (136 → 137, 11 → 10).
     // F54 : `/tax-sheet` suit le même chemin (137 → 138, 10 → 9).
-    expect(out).toContain('affichees : 138 / exclues : 9 / en attente : 1 / orphelines : 0');
+    // R40-2 (2026-12-03) : `/fails-to-deliver` affichée (138 → 139, 1 → 0).
+    expect(out).toContain('affichees : 139 / exclues : 9 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

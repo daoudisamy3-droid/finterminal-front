@@ -15,6 +15,7 @@ import PlannedSalesTable from '../../components/smart-money/PlannedSalesTable';
 import ShortInterestCard from '../../components/smart-money/ShortInterestCard';
 import ShortInterestChart from '../../components/smart-money/ShortInterestChart';
 import OffExchangeVolumeCard from '../../components/smart-money/OffExchangeVolumeCard';
+import FailsToDeliverCard from '../../components/smart-money/FailsToDeliverCard';
 import LazySection from '../../components/macro/LazySection';
 import { useTickerOffExchange } from '../../hooks/useTickerOffExchange';
 import { formatNumber } from '../../utils/format';
@@ -143,8 +144,17 @@ function HoldersView({ symbol }) {
   return <HoldersPane result={useTickerHolders(symbol)} currency={currency} />;
 }
 
+// Les défauts de livraison (R40-2) sous les positions courtes : leur propre
+// requête, montée au défilement (un an de dates, lu dans notre base).
 function ShortInterestView({ symbol }) {
-  return <ShortInterestPane result={useTickerShortInterest(symbol)} />;
+  return (
+    <>
+      <ShortInterestPane result={useTickerShortInterest(symbol)} />
+      <LazySection id="smart-money-fails-to-deliver">
+        {(visible) => (visible ? <FailsToDeliverCard symbol={symbol} /> : <LoadingSkeleton className="h-64" />)}
+      </LazySection>
+    </>
+  );
 }
 
 function OwnershipView({ symbol }) {

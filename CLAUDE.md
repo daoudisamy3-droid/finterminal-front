@@ -1959,6 +1959,10 @@ Yahoo sert parfois une ligne OHLCV sans aucun prix, volume compris (6525.T le 20
 
 **F57 — « 1 jour »** va de la clôture précédente à la dernière ligne avec clôture, jamais d'une fenêtre de 24 h (elle comparait la dernière ligne à elle-même). Les deux dates sont écrites sous le libellé, suivies de « (séance en cours) » quand `partial_candles.last` nomme la ligne de fin (enveloppe lue sur la même requête). Les autres périodes sont inchangées. `gen_ohlcv_un_jour_2026_12_01.py` ; `tests/ligneUnJour.test.jsx`.
 
+### Défauts de livraison (Détention › Vente à découvert, R40-2)
+
+Carte montée au défilement sous les positions courtes (`<LazySection id="smart-money-fails-to-deliver">`), sur `GET /ticker/{s}/fails-to-deliver` (back R40-1b, jeu reconstruit le mercredi, watchlist et positions seules), **sa propre requête**. `utils/failsToDeliver.js` (pur), `components/smart-money/FailsToDeliverCard.jsx` et `failsToDeliverLabels.js`, hook `useTickerFailsToDeliver.js`, `npm run check:fails-to-deliver`, `tests/failsToDeliver.test.jsx`. Fixture de la vraie route sur un jeu écrit par le vrai job depuis la SEC : `gen_fails_to_deliver_2026_12_03.py` (périmé et base injoignable simulés) ; RS recoupé au MCP de production le même jour. Règles : **un solde, ni un flux ni une position à découvert** ; les deux avertissements de la SEC rendus tels quels ; un `0` se lit « aucune ligne publiée » (zéro cité), deux CUSIP le même jour (PSQH, 13/07/2026) restent côte à côte, jamais additionnés ; ordre servi, dix dernières dates avec une ligne, puis toutes à la demande ; hors US, refus avec la phrase du serveur ; aucun signal, aucune couleur. `zero_meaning` cite un nom de champ : l'écran écrit sa propre phrase.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

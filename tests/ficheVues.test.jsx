@@ -18,6 +18,7 @@ vi.mock('../src/hooks/useTickerHolders', () => hook('useTickerHolders'));
 vi.mock('../src/hooks/useTickerOwnershipFilings', () => hook('useTickerOwnershipFilings'));
 vi.mock('../src/hooks/useTickerShortInterest', () => hook('useTickerShortInterest'));
 vi.mock('../src/hooks/useTickerOffExchange', () => hook('useTickerOffExchange'));
+vi.mock('../src/hooks/useTickerFailsToDeliver', () => hook('useTickerFailsToDeliver'));
 vi.mock('../src/hooks/useTickerFundamentals', () => hook('useTickerFundamentals'));
 vi.mock('../src/hooks/useTickerFundamentalsLong', () => hook('useTickerFundamentalsLong'));
 vi.mock('../src/hooks/useTickerFundamentalsTtm', () => hook('useTickerFundamentalsTtm'));
@@ -39,6 +40,7 @@ import { useTickerHolders } from '../src/hooks/useTickerHolders';
 import { useTickerOwnershipFilings } from '../src/hooks/useTickerOwnershipFilings';
 import { useTickerShortInterest } from '../src/hooks/useTickerShortInterest';
 import { useTickerOffExchange } from '../src/hooks/useTickerOffExchange';
+import { useTickerFailsToDeliver } from '../src/hooks/useTickerFailsToDeliver';
 import { useTickerFundamentals } from '../src/hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../src/hooks/useTickerFundamentalsLong';
 import { useTickerFundamentalsTtm } from '../src/hooks/useTickerFundamentalsTtm';
@@ -55,6 +57,7 @@ const DETENTION = {
   useTickerOwnershipFilings,
   useTickerShortInterest,
   useTickerOffExchange,
+  useTickerFailsToDeliver,
 };
 const FINANCIERS = {
   useTickerPresentedStatements,
@@ -84,7 +87,8 @@ describe('Détention : une vue, un panneau, ses seules requêtes', () => {
   it.each([
     ['inities', ['useTickerInsiders']],
     ['institutions', ['useTickerHolders']],
-    ['vente-a-decouvert', ['useTickerShortInterest']],
+    // R40-2 : les défauts de livraison, sous les positions courtes.
+    ['vente-a-decouvert', ['useTickerShortInterest', 'useTickerFailsToDeliver']],
     ['hors-bourse', ['useTickerOffExchange']],
     ['blocs', ['useTickerOwnershipFilings']],
     [undefined, ['useTickerInsiders']],
