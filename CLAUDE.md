@@ -910,6 +910,13 @@ Pure logic in `utils/filingAlerts.js`, labels in `components/filings/alertLabels
   itself and does not lift at all. They render as two entries with two `kind`s.
 - **An empty window is content, not missing data**, and it says so with the
   back's `disclaimer` verbatim.
+- **The number of types is read from `definitions`** (F60: nine written by hand
+  became wrong when the back served 25, D89) ; every served type has a short
+  title in `ALERT_SHORT_LABELS`. The banner's four lines keep the served order,
+  and the latest filing date's alerts that fall outside them are shown apart
+  (`bannerRows`: ARDX's 2.05 of 03/12/2026 sat behind older 5.02). Fixture of
+  the real route `filing_alerts_2026_12_04.json`
+  (`gen_filing_alerts_2026_12_04.py`), `tests/alertesTypesServis.test.jsx`.
 
 ### Identité déclarée à la SEC (Vue d'ensemble, R7-2)
 

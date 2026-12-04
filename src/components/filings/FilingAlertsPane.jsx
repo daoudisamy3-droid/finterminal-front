@@ -147,7 +147,7 @@ export default function FilingAlertsPane({ symbol, months = 24, limit = 200 }) {
           <DepthLine view={view} />
           <TruncationNotices view={view} />
 
-          {/* Les neuf types dans l'ordre servi par le back, y compris ceux à
+          {/* Les types dans l'ordre servi par le back, y compris ceux à
               zéro : le périmètre se lit en entier. */}
           <div className="flex flex-wrap gap-1.5">
             {view.byType.map((t) => (
@@ -168,10 +168,11 @@ export default function FilingAlertsPane({ symbol, months = 24, limit = 200 }) {
 
           {view.empty ? (
             <p className="text-xs text-text-secondary border border-dashed border-border rounded-card px-3 py-3 leading-relaxed">
-              Aucun dépôt des neuf formes suivies sur la profondeur examinée. Ce n’est pas la même
-              chose que « rien à signaler » : le périmètre est fermé à neuf types, l’index n’a été lu
-              que sur la profondeur indiquée ci-dessus, et un émetteur peut n’avoir déposé aucune de
-              ces formes — un déposant étranger publie des 6-K, qui ne portent pas de liste d’items.
+              Aucun dépôt des {view.definitions.length} formes suivies sur la profondeur examinée. Ce
+              n’est pas la même chose que « rien à signaler » : le périmètre est fermé à{' '}
+              {view.definitions.length} types, l’index n’a été lu que sur la profondeur indiquée
+              ci-dessus, et un émetteur peut n’avoir déposé aucune de ces formes — un déposant
+              étranger publie des 6-K, qui ne portent pas de liste d’items.
             </p>
           ) : (
             <ul className="divide-y divide-border">
@@ -183,7 +184,7 @@ export default function FilingAlertsPane({ symbol, months = 24, limit = 200 }) {
         </div>
       </RiskCard>
 
-      <RiskCard title="Les neuf types suivis" source={SOURCE}>
+      <RiskCard title={`Les ${view.definitions.length} types suivis`} source={SOURCE}>
         <ul className="divide-y divide-border">
           {view.definitions.map((def) => (
             <li key={def.type} className="py-2">

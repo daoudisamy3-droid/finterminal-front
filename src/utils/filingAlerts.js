@@ -1,9 +1,10 @@
 /**
  * Alertes de dépôt SEC — vue PURE de `GET /ticker/{s}/filing-alerts?months=&limit=`.
  *
- * Décision : `finterminal-back/docs/filing-alerts.md`. Neuf types d'événements
- * datés, lus dans l'index `submissions` déjà téléchargé par `/filings`. Aucun
- * document n'est ouvert, aucun texte n'est interprété.
+ * Décision : `finterminal-back/docs/filing-alerts.md`. Des types d'événements
+ * datés (leur nombre se lit dans `definitions`, jamais écrit ici), lus dans
+ * l'index `submissions` déjà téléchargé par `/filings`. Aucun document n'est
+ * ouvert, aucun texte n'est interprété.
  *
  * ## L'ABSENCE D'ALERTE N'EST PAS UNE ABSENCE DE RISQUE
  *
@@ -16,7 +17,7 @@
  * 2. Tous les émetteurs ne déposent pas de 8-K. RIO passe la gate US à cinq
  *    lettres et n'a AUCUN 8-K sur 1 001 dépôts : déposant étranger, il publie
  *    des 6-K, forme libre sans colonne d'items.
- * 3. Le périmètre est fermé à neuf types, listés dans `definitions`.
+ * 3. Le périmètre est fermé aux types listés dans `definitions`.
  *
  * `depthLine` est donc TOUJOURS servie, pas seulement en cas de troncature, et
  * la phrase du back (`disclaimer`) est rendue verbatim.
@@ -111,6 +112,19 @@ export function truncations(coverage, window_) {
 }
 
 /**
+ * Ce que le bandeau montre : les `size` premières alertes dans l'ordre servi,
+ * puis, à part, celles de la date de dépôt la plus récente qui n'y sont pas.
+ * Sans ce second lot, la restructuration d'ARDX du 03/12/2026 (2.05) restait
+ * cachée derrière trois 5.02 plus anciens, lus avant elle.
+ */
+export function bannerRows(view, size) {
+  const preview = view.alerts.slice(0, size);
+  const lastDate = view.byDate[0]?.filedDate ?? null;
+  const latest = view.alerts.filter((a) => a.filedDate === lastDate && !preview.includes(a));
+  return { preview, latest, rest: view.alerts.length - preview.length - latest.length };
+}
+
+/**
  * Vue complète. `state` : `unavailable` (404 out_of_coverage, émetteur non US),
  * `error`, `content`. Une fenêtre sans alerte reste du CONTENU : c'est un fait,
  * pas une donnée manquante.
@@ -156,7 +170,7 @@ export function filingAlertsView(payload) {
   }));
 
   const counts = d.counts_by_type ?? {};
-  // Les neuf types dans l'ordre servi, avec leur compte dans la fenêtre. Les
+  // Les types dans l'ordre servi, avec leur compte dans la fenêtre. Les
   // types à zéro sont GARDÉS : un périmètre fermé qui ne dit pas ce qu'il
   // ferme se lit comme une absence d'événement.
   const byType = definitions.map((def) => ({
