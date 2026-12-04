@@ -443,6 +443,14 @@ export async function fetchMacroUsSeries(seriesKey, params = {}) {
   return data;
 }
 
+// Recherche de séries FRED par mots (F59, back R27-1) : métadonnées seules.
+// 200 avec `source: "none"` quand FRED n'a rien lu ; une question refusée est
+// un 422 dont l'écran rend le `detail`.
+export async function fetchMacroSeriesSearch(q) {
+  const { data } = await apiClient.get('/api/v1/macro/us/series/search', { params: { q } });
+  return data;
+}
+
 export async function fetchMacroEuSeries(seriesKey, params = {}) {
   const { data } = await apiClient.get(`/api/v1/macro/eu/series/${encodeURIComponent(seriesKey)}`, { params });
   return data;
