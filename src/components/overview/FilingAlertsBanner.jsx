@@ -5,10 +5,38 @@ import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { useTickerFilingAlerts } from '../../hooks/useTickerFilingAlerts';
 import { DepthLine, TruncationNotices } from '../filings/FilingAlertsPane';
+import { bannerRows } from '../../utils/filingAlerts';
 
 // Combien d'alertes le bandeau montre avant de renvoyer au détail. Un bandeau
 // qui déroulerait quarante lignes ne serait plus un bandeau.
 const PREVIEW = 4;
+
+function Rows({ alerts }) {
+  return (
+    <ul className="divide-y divide-border">
+      {alerts.map((a) => (
+        <li key={`${a.accession}-${a.type}-${a.item ?? ''}`} className="py-1.5 flex items-start gap-3">
+          <span className="font-mono font-tabular text-xxs text-text-secondary shrink-0 w-[68px]">
+            {formatDateShort(a.filedDate)}
+          </span>
+          <span className="flex-1 min-w-0 text-xs text-text-primary">{a.label}</span>
+          {a.url && (
+            <a
+              href={a.url}
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 inline-flex items-center gap-1 text-xxs text-text-tertiary hover:text-text-primary"
+              title="Page d’index du dépôt sur EDGAR"
+            >
+              {a.form}
+              <ExternalLink size={10} />
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * Bandeau d'alertes de dépôt, en Vue d'ensemble.
@@ -17,8 +45,9 @@ const PREVIEW = 4;
  *
  * `definitions` est servi dans un ordre de lecture fixé à l'avance sur les
  * TYPES d'événement, identique pour tous les émetteurs — « comptes déclarés
- * non utilisables » d'abord, « départ ou arrivée d'un dirigeant » en dernier.
- * Le front le reprend tel quel : il ne pondère rien, ne note rien, et
+ * non utilisables » d'abord. Le dépôt le plus récent, s'il n'est pas dans les
+ * premières lignes, est montré à part, sous sa propre mention (`bannerRows`).
+ * Le front reprend l'ordre tel quel : il ne pondère rien, ne note rien, et
  * n'ajoute aucun adjectif. Deux émetteurs au même rang ne sont pas comparés,
  * parce qu'il n'y a rien à comparer — un type d'événement n'est pas une
  * mesure.
@@ -47,8 +76,7 @@ export default function FilingAlertsBanner({ symbol }) {
   if (!view || view.state !== 'content') return null;
 
   const w = view.window;
-  const preview = view.alerts.slice(0, PREVIEW);
-  const rest = Math.max(0, view.alerts.length - preview.length);
+  const { preview, latest, rest } = bannerRows(view, PREVIEW);
 
   return (
     <div className="bg-bg-card border border-border rounded-card overflow-hidden">
@@ -71,9 +99,10 @@ export default function FilingAlertsBanner({ symbol }) {
       <div className="p-4 space-y-3">
         {view.empty ? (
           <p className="text-xs text-text-secondary leading-relaxed">
-            Aucun dépôt des neuf formes suivies sur la profondeur examinée. Une fenêtre vide n’est
-            pas une fenêtre sûre : le périmètre est fermé à neuf types et l’index n’a été lu que sur
-            la profondeur indiquée ci-dessous.
+            Aucun dépôt des {view.definitions.length} formes suivies sur la profondeur examinée. Une
+            fenêtre vide n’est pas une fenêtre sûre : le périmètre est fermé à{' '}
+            {view.definitions.length} types et l’index n’a été lu que sur la profondeur indiquée
+            ci-dessous.
           </p>
         ) : (
           <>
@@ -91,36 +120,21 @@ export default function FilingAlertsBanner({ symbol }) {
               ))}
             </div>
 
-            <ul className="divide-y divide-border">
-              {preview.map((a) => (
-                <li
-                  key={`${a.accession}-${a.type}-${a.item ?? ''}`}
-                  className="py-1.5 flex items-start gap-3"
-                >
-                  <span className="font-mono font-tabular text-xxs text-text-secondary shrink-0 w-[68px]">
-                    {formatDateShort(a.filedDate)}
-                  </span>
-                  <span className="flex-1 min-w-0 text-xs text-text-primary">{a.label}</span>
-                  {a.url && (
-                    <a
-                      href={a.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1 text-xxs text-text-tertiary hover:text-text-primary"
-                      title="Page d’index du dépôt sur EDGAR"
-                    >
-                      {a.form}
-                      <ExternalLink size={10} />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <Rows alerts={preview} />
+
+            {latest.length > 0 && (
+              <div>
+                <p className="text-xxs text-text-tertiary">
+                  Dépôt le plus récent, hors des lignes ci-dessus
+                </p>
+                <Rows alerts={latest} />
+              </div>
+            )}
 
             {rest > 0 && (
               <p className="text-xxs text-text-tertiary">
-                {formatNumber(rest, 0)} autre(s) alerte(s) dans la fenêtre, listées dans News &amp;
-                Filings.
+                {formatNumber(rest, 0)} autre(s) alerte(s) dans la fenêtre, listées dans Événements
+                › Alertes.
               </p>
             )}
           </>

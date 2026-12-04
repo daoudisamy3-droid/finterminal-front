@@ -1,0 +1,1654 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/filing-alerts?months=24&limit=200 du back (main apres #853), application montee dans le processus, vrai EDGARService (contact SEC du poste) ; lu le 2026-12-04",
+ "ARDX": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "window": {
+     "months_requested": 24,
+     "from": "2024-12-03",
+     "to": "2026-12-04",
+     "limit": 200,
+     "alerts_in_window": 10,
+     "alerts_served": 10,
+     "alerts_hidden": 0,
+     "truncated": false
+    },
+    "alerts": [
+     {
+      "type": "exit_or_disposal_costs",
+      "label": "coûts d'un retrait ou d'un abandon d'activité déclarés",
+      "form": "8-K",
+      "item": "2.05",
+      "filed_date": "2026-12-03",
+      "report_date": "2026-12-01",
+      "accession_number": "0001437402-26-000065",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000065/0001437402-26-000065-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2026-07-02",
+      "report_date": "2026-06-29",
+      "accession_number": "0001437402-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000033/0001437402-26-000033-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-06-17",
+      "report_date": "2026-06-16",
+      "accession_number": "0001437402-26-000029",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000029/0001437402-26-000029-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-12-17",
+      "report_date": "2025-12-17",
+      "accession_number": "0001437402-25-000021",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740225000021/0001437402-25-000021-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-10-14",
+      "report_date": "2025-10-13",
+      "accession_number": "0001437402-25-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740225000008/0001437402-25-000008-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-08-04",
+      "report_date": "2025-08-01",
+      "accession_number": "0001628280-25-037441",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000162828025037441/0001628280-25-037441-index.htm"
+     },
+     {
+      "type": "charter_or_bylaw_amendment",
+      "label": "statuts modifiés ou changement d'exercice comptable",
+      "form": "8-K",
+      "item": "5.03",
+      "filed_date": "2025-08-04",
+      "report_date": "2025-08-01",
+      "accession_number": "0001628280-25-037441",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000162828025037441/0001628280-25-037441-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2025-07-03",
+      "report_date": "2025-06-30",
+      "accession_number": "0001628280-25-034132",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000162828025034132/0001628280-25-034132-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-06-18",
+      "report_date": "2025-06-18",
+      "accession_number": "0001628280-25-032172",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000162828025032172/0001628280-25-032172-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-04-29",
+      "report_date": "2025-04-28",
+      "accession_number": "0001628280-25-020477",
+      "url": "https://www.sec.gov/Archives/edgar/data/1437402/000162828025020477/0001628280-25-020477-index.htm"
+     }
+    ],
+    "counts_by_type": {
+     "accounts_declared_unreliable": 0,
+     "late_financial_report": 0,
+     "annual_report_amended": 0,
+     "quarterly_report_amended": 0,
+     "auditor_change": 0,
+     "cybersecurity_incident": 0,
+     "asset_acquisition_or_disposition": 0,
+     "material_agreement": 1,
+     "officer_or_director_change": 6,
+     "material_agreement_terminated": 0,
+     "bankruptcy_or_receivership": 0,
+     "mine_safety_report": 0,
+     "financial_obligation_created": 1,
+     "obligation_acceleration_trigger": 0,
+     "exit_or_disposal_costs": 1,
+     "material_impairment": 0,
+     "listing_notice": 0,
+     "unregistered_equity_sale": 0,
+     "holder_rights_modified": 0,
+     "control_change": 0,
+     "charter_or_bylaw_amendment": 1,
+     "benefit_plan_trading_suspension": 0,
+     "ethics_code_change": 0,
+     "shell_status_change": 0,
+     "shareholder_director_nominations": 0
+    },
+    "coverage": {
+     "index_source": "submissions.filings.recent",
+     "filings_scanned": 1014,
+     "index_covers_from": "2016-01-14",
+     "index_covers_to": "2026-12-03",
+     "depth_examined_months": 130.7,
+     "window_fully_covered": true,
+     "extra_pages_not_fetched": 1,
+     "filings_in_extra_pages": 176,
+     "eight_k_scanned": 134,
+     "eight_k_without_items": 0,
+     "extraction_truncated": false,
+     "alerts_total_in_index": 55
+    },
+    "entity_name": "ARDELYX, INC.",
+    "definitions": [
+     {
+      "type": "accounts_declared_unreliable",
+      "label": "comptes publiés déclarés non utilisables par l'émetteur",
+      "matched_on": "8-K item 4.02",
+      "reference": "Item 4.02 — Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review"
+     },
+     {
+      "type": "late_financial_report",
+      "label": "comptes déposés en retard (avis de dépassement du délai)",
+      "matched_on": "formes NT",
+      "reference": "Rule 12b-25 — Notification of Late Filing (NT 10-K, NT 10-Q, NT 20-F)"
+     },
+     {
+      "type": "annual_report_amended",
+      "label": "rapport annuel modifié après publication",
+      "matched_on": "formes 10-K/A, 10-KT/A, 20-F/A, 40-F/A",
+      "reference": "Dépôt modificatif d'un rapport annuel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "matched_on": "formes 10-Q/A, 10-QT/A",
+      "reference": "Dépôt modificatif d'un rapport trimestriel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "auditor_change",
+      "label": "changement de commissaire aux comptes",
+      "matched_on": "8-K item 4.01",
+      "reference": "Item 4.01 — Changes in Registrant's Certifying Accountant"
+     },
+     {
+      "type": "cybersecurity_incident",
+      "label": "incident de cybersécurité déclaré",
+      "matched_on": "8-K item 1.05",
+      "reference": "Item 1.05 — Material Cybersecurity Incidents"
+     },
+     {
+      "type": "asset_acquisition_or_disposition",
+      "label": "acquisition ou cession d'actifs déclarée",
+      "matched_on": "8-K item 2.01",
+      "reference": "Item 2.01 — Completion of Acquisition or Disposition of Assets"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.01",
+      "reference": "Item 1.01 — Entry into a Material Definitive Agreement"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "matched_on": "8-K item 5.02",
+      "reference": "Item 5.02 — Departure/Election of Directors or Certain Officers"
+     },
+     {
+      "type": "material_agreement_terminated",
+      "label": "fin d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.02",
+      "reference": "Item 1.02 — Termination of a Material Definitive Agreement"
+     },
+     {
+      "type": "bankruptcy_or_receivership",
+      "label": "procédure de faillite ou de mise sous administration judiciaire déclarée",
+      "matched_on": "8-K item 1.03",
+      "reference": "Item 1.03 — Bankruptcy or Receivership"
+     },
+     {
+      "type": "mine_safety_report",
+      "label": "sécurité minière : arrêt ou manquements répétés déclarés",
+      "matched_on": "8-K item 1.04",
+      "reference": "Item 1.04 — Mine Safety – Reporting of Shutdowns and Patterns of Violations"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "matched_on": "8-K item 2.03",
+      "reference": "Item 2.03 — Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant"
+     },
+     {
+      "type": "obligation_acceleration_trigger",
+      "label": "événement qui avance ou augmente une obligation financière",
+      "matched_on": "8-K item 2.04",
+      "reference": "Item 2.04 — Triggering Events That Accelerate or Increase a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement"
+     },
+     {
+      "type": "exit_or_disposal_costs",
+      "label": "coûts d'un retrait ou d'un abandon d'activité déclarés",
+      "matched_on": "8-K item 2.05",
+      "reference": "Item 2.05 — Costs Associated with Exit or Disposal Activities"
+     },
+     {
+      "type": "material_impairment",
+      "label": "dépréciation d'actifs déclarée significative",
+      "matched_on": "8-K item 2.06",
+      "reference": "Item 2.06 — Material Impairments"
+     },
+     {
+      "type": "listing_notice",
+      "label": "avis de radiation, manquement à une règle de cotation ou changement de place",
+      "matched_on": "8-K item 3.01",
+      "reference": "Item 3.01 — Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing"
+     },
+     {
+      "type": "unregistered_equity_sale",
+      "label": "vente de titres de capital non enregistrés",
+      "matched_on": "8-K item 3.02",
+      "reference": "Item 3.02 — Unregistered Sales of Equity Securities"
+     },
+     {
+      "type": "holder_rights_modified",
+      "label": "droits des porteurs de titres modifiés de façon significative",
+      "matched_on": "8-K item 3.03",
+      "reference": "Item 3.03 — Material Modification to Rights of Security Holders"
+     },
+     {
+      "type": "control_change",
+      "label": "changement de contrôle de la société",
+      "matched_on": "8-K item 5.01",
+      "reference": "Item 5.01 — Changes in Control of Registrant"
+     },
+     {
+      "type": "charter_or_bylaw_amendment",
+      "label": "statuts modifiés ou changement d'exercice comptable",
+      "matched_on": "8-K item 5.03",
+      "reference": "Item 5.03 — Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year"
+     },
+     {
+      "type": "benefit_plan_trading_suspension",
+      "label": "transactions suspendues temporairement dans les plans des salariés",
+      "matched_on": "8-K item 5.04",
+      "reference": "Item 5.04 — Temporary Suspension of Trading Under Registrant’s Employee Benefit Plans"
+     },
+     {
+      "type": "ethics_code_change",
+      "label": "code d'éthique modifié ou dérogation accordée",
+      "matched_on": "8-K item 5.05",
+      "reference": "Item 5.05 — Amendments to the Registrant’s Code of Ethics, or Waiver of a Provision of the Code of Ethics"
+     },
+     {
+      "type": "shell_status_change",
+      "label": "changement du statut de société sans activité",
+      "matched_on": "8-K item 5.06",
+      "reference": "Item 5.06 — Change in Shell Company Status"
+     },
+     {
+      "type": "shareholder_director_nominations",
+      "label": "candidatures d'administrateurs par les actionnaires",
+      "matched_on": "8-K item 5.08",
+      "reference": "Item 5.08 — Shareholder Director Nominations"
+     }
+    ],
+    "excluded_items": [
+     {
+      "item": "2.02",
+      "reason": "publication de résultats — trimestriel et attendu ; servi par `/earnings-surprises` et `/earnings-calendar`"
+     },
+     {
+      "item": "9.01",
+      "reason": "états financiers et pièces jointes — accompagne la majorité des 8-K (19 des 25 de JPM sur 24 mois) et ne porte aucun événement propre"
+     },
+     {
+      "item": "5.07",
+      "reason": "résultats du vote de l'assemblée — annuel et attendu ; servi par `/governance`"
+     },
+     {
+      "item": "7.01",
+      "reason": "communication Reg FD — un communiqué de presse, sans fait qualifié par la SEC"
+     },
+     {
+      "item": "8.01",
+      "reason": "« autres événements » — fourre-tout dont le sens n'est pas défini par la SEC ; le servir reviendrait à qualifier nous-mêmes"
+     },
+     {
+      "item": "6.01",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.02",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.03",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.04",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.05",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.06",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     }
+    ],
+    "disclaimer": "Dépôts SEC listés tels que l'index `submissions` les déclare : forme, date, numéro d'accession et, pour les 8-K, la liste d'items publiée par la SEC. Aucun document n'est ouvert, aucun texte n'est interprété, aucun avis n'est rendu. L'absence d'alerte n'est pas une absence de risque : le périmètre est fermé à 25 types, la profondeur réellement examinée est celle de `coverage.index_covers_from`, et un émetteur peut n'avoir déposé aucune de ces formes.",
+    "cik_source": {
+     "cik": "0001437402",
+     "entity_name": "ARDELYX, INC.",
+     "origin": "company_tickers_json",
+     "substituted": false,
+     "merged": false,
+     "decision_doc": "docs/cik-cinq-familles.md"
+    }
+   },
+   "symbol": "ARDX",
+   "family": "filing_alerts"
+  }
+ },
+ "CORZ": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "window": {
+     "months_requested": 24,
+     "from": "2024-12-03",
+     "to": "2026-12-04",
+     "limit": 200,
+     "alerts_in_window": 39,
+     "alerts_served": 39,
+     "alerts_hidden": 0,
+     "truncated": false
+    },
+    "alerts": [
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-11-30",
+      "report_date": "2026-11-23",
+      "accession_number": "0001839341-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/0001839341-26-000033-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2026-11-30",
+      "report_date": "2026-11-23",
+      "accession_number": "0001839341-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/0001839341-26-000033-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-08-27",
+      "report_date": "2026-08-25",
+      "accession_number": "0001839341-26-000021",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/0001839341-26-000021-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2026-08-27",
+      "report_date": "2026-08-25",
+      "accession_number": "0001839341-26-000021",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000021/0001839341-26-000021-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-07-29",
+      "report_date": "2026-07-29",
+      "accession_number": "0001839341-26-000016",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000016/0001839341-26-000016-index.htm"
+     },
+     {
+      "type": "unregistered_equity_sale",
+      "label": "vente de titres de capital non enregistrés",
+      "form": "8-K",
+      "item": "3.02",
+      "filed_date": "2026-07-28",
+      "report_date": "2026-07-27",
+      "accession_number": "0001839341-26-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000012/0001839341-26-000012-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-05-26",
+      "report_date": "2026-05-26",
+      "accession_number": "0001839341-26-000005",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000005/0001839341-26-000005-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-05-06",
+      "report_date": "2026-04-22",
+      "accession_number": "0001193125-26-208905",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/0001193125-26-208905-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-05-06",
+      "report_date": "2026-05-05",
+      "accession_number": "0001628280-26-030918",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026030918/0001628280-26-030918-index.htm"
+     },
+     {
+      "type": "material_agreement_terminated",
+      "label": "fin d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.02",
+      "filed_date": "2026-05-06",
+      "report_date": "2026-04-22",
+      "accession_number": "0001193125-26-208905",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/0001193125-26-208905-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2026-05-06",
+      "report_date": "2026-04-22",
+      "accession_number": "0001193125-26-208905",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/0001193125-26-208905-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-05-05",
+      "report_date": "2026-04-30",
+      "accession_number": "0001628280-26-030553",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026030553/0001628280-26-030553-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-03-23",
+      "report_date": "2026-03-18",
+      "accession_number": "0001628280-26-020327",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026020327/0001628280-26-020327-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2026-03-23",
+      "report_date": "2026-03-18",
+      "accession_number": "0001628280-26-020327",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026020327/0001628280-26-020327-index.htm"
+     },
+     {
+      "type": "annual_report_amended",
+      "label": "rapport annuel modifié après publication",
+      "form": "10-K/A",
+      "item": null,
+      "filed_date": "2026-03-18",
+      "report_date": "2025-12-31",
+      "accession_number": "0001628280-26-019505",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026019505/0001628280-26-019505-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-03-06",
+      "report_date": "2026-03-04",
+      "accession_number": "0001628280-26-015622",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026015622/0001628280-26-015622-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2026-03-06",
+      "report_date": "2026-03-04",
+      "accession_number": "0001628280-26-015622",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026015622/0001628280-26-015622-index.htm"
+     },
+     {
+      "type": "accounts_declared_unreliable",
+      "label": "comptes publiés déclarés non utilisables par l'émetteur",
+      "form": "8-K",
+      "item": "4.02",
+      "filed_date": "2026-03-02",
+      "report_date": "2026-03-02",
+      "accession_number": "0001628280-26-013214",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013214/0001628280-26-013214-index.htm"
+     },
+     {
+      "type": "annual_report_amended",
+      "label": "rapport annuel modifié après publication",
+      "form": "10-K/A",
+      "item": null,
+      "filed_date": "2026-03-02",
+      "report_date": "2024-12-31",
+      "accession_number": "0001628280-26-013232",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013232/0001628280-26-013232-index.htm"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "form": "10-Q/A",
+      "item": null,
+      "filed_date": "2026-03-02",
+      "report_date": "2025-09-30",
+      "accession_number": "0001628280-26-013301",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013301/0001628280-26-013301-index.htm"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "form": "10-Q/A",
+      "item": null,
+      "filed_date": "2026-03-02",
+      "report_date": "2025-06-30",
+      "accession_number": "0001628280-26-013294",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013294/0001628280-26-013294-index.htm"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "form": "10-Q/A",
+      "item": null,
+      "filed_date": "2026-03-02",
+      "report_date": "2025-03-31",
+      "accession_number": "0001628280-26-013286",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013286/0001628280-26-013286-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K/A",
+      "item": "1.01",
+      "filed_date": "2026-02-19",
+      "report_date": "2026-02-18",
+      "accession_number": "0001140361-26-006133",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000114036126006133/0001140361-26-006133-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K/A",
+      "item": "5.02",
+      "filed_date": "2026-02-19",
+      "report_date": "2026-02-18",
+      "accession_number": "0001140361-26-006133",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000114036126006133/0001140361-26-006133-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2026-02-18",
+      "report_date": "2026-02-18",
+      "accession_number": "0001140361-26-006037",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000114036126006037/0001140361-26-006037-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-02-18",
+      "report_date": "2026-02-18",
+      "accession_number": "0001140361-26-006037",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000114036126006037/0001140361-26-006037-index.htm"
+     },
+     {
+      "type": "material_agreement_terminated",
+      "label": "fin d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.02",
+      "filed_date": "2025-10-30",
+      "report_date": "2025-10-30",
+      "accession_number": "0001140361-25-039808",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000114036125039808/0001140361-25-039808-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2025-07-07",
+      "report_date": "2025-07-07",
+      "accession_number": "0001193125-25-156266",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312525156266/0001193125-25-156266-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-07-07",
+      "report_date": "2025-07-07",
+      "accession_number": "0001193125-25-156266",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312525156266/0001193125-25-156266-index.htm"
+     },
+     {
+      "type": "holder_rights_modified",
+      "label": "droits des porteurs de titres modifiés de façon significative",
+      "form": "8-K",
+      "item": "3.03",
+      "filed_date": "2025-05-27",
+      "report_date": "2025-05-23",
+      "accession_number": "0001628280-25-027960",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025027960/0001628280-25-027960-index.htm"
+     },
+     {
+      "type": "charter_or_bylaw_amendment",
+      "label": "statuts modifiés ou changement d'exercice comptable",
+      "form": "8-K",
+      "item": "5.03",
+      "filed_date": "2025-05-27",
+      "report_date": "2025-05-23",
+      "accession_number": "0001628280-25-027960",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025027960/0001628280-25-027960-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-05-16",
+      "report_date": "2025-05-13",
+      "accession_number": "0001628280-25-026294",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025026294/0001628280-25-026294-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-05-13",
+      "report_date": "2025-05-12",
+      "accession_number": "0001628280-25-025065",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025025065/0001628280-25-025065-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-05-02",
+      "report_date": "2025-04-28",
+      "accession_number": "0001628280-25-021837",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025021837/0001628280-25-021837-index.htm"
+     },
+     {
+      "type": "auditor_change",
+      "label": "changement de commissaire aux comptes",
+      "form": "8-K",
+      "item": "4.01",
+      "filed_date": "2025-03-13",
+      "report_date": "2025-03-12",
+      "accession_number": "0001628280-25-012594",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025012594/0001628280-25-012594-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-03-04",
+      "report_date": "2025-03-02",
+      "accession_number": "0001628280-25-009570",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828025009570/0001628280-25-009570-index.htm"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "form": "8-K",
+      "item": "1.01",
+      "filed_date": "2024-12-05",
+      "report_date": "2024-12-02",
+      "accession_number": "0001628280-24-050080",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024050080/0001628280-24-050080-index.htm"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "form": "8-K",
+      "item": "2.03",
+      "filed_date": "2024-12-05",
+      "report_date": "2024-12-02",
+      "accession_number": "0001628280-24-050080",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024050080/0001628280-24-050080-index.htm"
+     },
+     {
+      "type": "unregistered_equity_sale",
+      "label": "vente de titres de capital non enregistrés",
+      "form": "8-K",
+      "item": "3.02",
+      "filed_date": "2024-12-05",
+      "report_date": "2024-12-02",
+      "accession_number": "0001628280-24-050080",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024050080/0001628280-24-050080-index.htm"
+     }
+    ],
+    "counts_by_type": {
+     "accounts_declared_unreliable": 1,
+     "late_financial_report": 0,
+     "annual_report_amended": 2,
+     "quarterly_report_amended": 3,
+     "auditor_change": 1,
+     "cybersecurity_incident": 0,
+     "asset_acquisition_or_disposition": 0,
+     "material_agreement": 10,
+     "officer_or_director_change": 10,
+     "material_agreement_terminated": 2,
+     "bankruptcy_or_receivership": 0,
+     "mine_safety_report": 0,
+     "financial_obligation_created": 6,
+     "obligation_acceleration_trigger": 0,
+     "exit_or_disposal_costs": 0,
+     "material_impairment": 0,
+     "listing_notice": 0,
+     "unregistered_equity_sale": 2,
+     "holder_rights_modified": 1,
+     "control_change": 0,
+     "charter_or_bylaw_amendment": 1,
+     "benefit_plan_trading_suspension": 0,
+     "ethics_code_change": 0,
+     "shell_status_change": 0,
+     "shareholder_director_nominations": 0
+    },
+    "coverage": {
+     "index_source": "submissions.filings.recent",
+     "filings_scanned": 689,
+     "index_covers_from": "2021-01-08",
+     "index_covers_to": "2026-12-02",
+     "depth_examined_months": 70.8,
+     "window_fully_covered": true,
+     "extra_pages_not_fetched": 0,
+     "filings_in_extra_pages": 0,
+     "eight_k_scanned": 170,
+     "eight_k_without_items": 0,
+     "extraction_truncated": false,
+     "alerts_total_in_index": 122
+    },
+    "entity_name": "Core Scientific, Inc./tx",
+    "definitions": [
+     {
+      "type": "accounts_declared_unreliable",
+      "label": "comptes publiés déclarés non utilisables par l'émetteur",
+      "matched_on": "8-K item 4.02",
+      "reference": "Item 4.02 — Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review"
+     },
+     {
+      "type": "late_financial_report",
+      "label": "comptes déposés en retard (avis de dépassement du délai)",
+      "matched_on": "formes NT",
+      "reference": "Rule 12b-25 — Notification of Late Filing (NT 10-K, NT 10-Q, NT 20-F)"
+     },
+     {
+      "type": "annual_report_amended",
+      "label": "rapport annuel modifié après publication",
+      "matched_on": "formes 10-K/A, 10-KT/A, 20-F/A, 40-F/A",
+      "reference": "Dépôt modificatif d'un rapport annuel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "matched_on": "formes 10-Q/A, 10-QT/A",
+      "reference": "Dépôt modificatif d'un rapport trimestriel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "auditor_change",
+      "label": "changement de commissaire aux comptes",
+      "matched_on": "8-K item 4.01",
+      "reference": "Item 4.01 — Changes in Registrant's Certifying Accountant"
+     },
+     {
+      "type": "cybersecurity_incident",
+      "label": "incident de cybersécurité déclaré",
+      "matched_on": "8-K item 1.05",
+      "reference": "Item 1.05 — Material Cybersecurity Incidents"
+     },
+     {
+      "type": "asset_acquisition_or_disposition",
+      "label": "acquisition ou cession d'actifs déclarée",
+      "matched_on": "8-K item 2.01",
+      "reference": "Item 2.01 — Completion of Acquisition or Disposition of Assets"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.01",
+      "reference": "Item 1.01 — Entry into a Material Definitive Agreement"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "matched_on": "8-K item 5.02",
+      "reference": "Item 5.02 — Departure/Election of Directors or Certain Officers"
+     },
+     {
+      "type": "material_agreement_terminated",
+      "label": "fin d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.02",
+      "reference": "Item 1.02 — Termination of a Material Definitive Agreement"
+     },
+     {
+      "type": "bankruptcy_or_receivership",
+      "label": "procédure de faillite ou de mise sous administration judiciaire déclarée",
+      "matched_on": "8-K item 1.03",
+      "reference": "Item 1.03 — Bankruptcy or Receivership"
+     },
+     {
+      "type": "mine_safety_report",
+      "label": "sécurité minière : arrêt ou manquements répétés déclarés",
+      "matched_on": "8-K item 1.04",
+      "reference": "Item 1.04 — Mine Safety – Reporting of Shutdowns and Patterns of Violations"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "matched_on": "8-K item 2.03",
+      "reference": "Item 2.03 — Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant"
+     },
+     {
+      "type": "obligation_acceleration_trigger",
+      "label": "événement qui avance ou augmente une obligation financière",
+      "matched_on": "8-K item 2.04",
+      "reference": "Item 2.04 — Triggering Events That Accelerate or Increase a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement"
+     },
+     {
+      "type": "exit_or_disposal_costs",
+      "label": "coûts d'un retrait ou d'un abandon d'activité déclarés",
+      "matched_on": "8-K item 2.05",
+      "reference": "Item 2.05 — Costs Associated with Exit or Disposal Activities"
+     },
+     {
+      "type": "material_impairment",
+      "label": "dépréciation d'actifs déclarée significative",
+      "matched_on": "8-K item 2.06",
+      "reference": "Item 2.06 — Material Impairments"
+     },
+     {
+      "type": "listing_notice",
+      "label": "avis de radiation, manquement à une règle de cotation ou changement de place",
+      "matched_on": "8-K item 3.01",
+      "reference": "Item 3.01 — Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing"
+     },
+     {
+      "type": "unregistered_equity_sale",
+      "label": "vente de titres de capital non enregistrés",
+      "matched_on": "8-K item 3.02",
+      "reference": "Item 3.02 — Unregistered Sales of Equity Securities"
+     },
+     {
+      "type": "holder_rights_modified",
+      "label": "droits des porteurs de titres modifiés de façon significative",
+      "matched_on": "8-K item 3.03",
+      "reference": "Item 3.03 — Material Modification to Rights of Security Holders"
+     },
+     {
+      "type": "control_change",
+      "label": "changement de contrôle de la société",
+      "matched_on": "8-K item 5.01",
+      "reference": "Item 5.01 — Changes in Control of Registrant"
+     },
+     {
+      "type": "charter_or_bylaw_amendment",
+      "label": "statuts modifiés ou changement d'exercice comptable",
+      "matched_on": "8-K item 5.03",
+      "reference": "Item 5.03 — Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year"
+     },
+     {
+      "type": "benefit_plan_trading_suspension",
+      "label": "transactions suspendues temporairement dans les plans des salariés",
+      "matched_on": "8-K item 5.04",
+      "reference": "Item 5.04 — Temporary Suspension of Trading Under Registrant’s Employee Benefit Plans"
+     },
+     {
+      "type": "ethics_code_change",
+      "label": "code d'éthique modifié ou dérogation accordée",
+      "matched_on": "8-K item 5.05",
+      "reference": "Item 5.05 — Amendments to the Registrant’s Code of Ethics, or Waiver of a Provision of the Code of Ethics"
+     },
+     {
+      "type": "shell_status_change",
+      "label": "changement du statut de société sans activité",
+      "matched_on": "8-K item 5.06",
+      "reference": "Item 5.06 — Change in Shell Company Status"
+     },
+     {
+      "type": "shareholder_director_nominations",
+      "label": "candidatures d'administrateurs par les actionnaires",
+      "matched_on": "8-K item 5.08",
+      "reference": "Item 5.08 — Shareholder Director Nominations"
+     }
+    ],
+    "excluded_items": [
+     {
+      "item": "2.02",
+      "reason": "publication de résultats — trimestriel et attendu ; servi par `/earnings-surprises` et `/earnings-calendar`"
+     },
+     {
+      "item": "9.01",
+      "reason": "états financiers et pièces jointes — accompagne la majorité des 8-K (19 des 25 de JPM sur 24 mois) et ne porte aucun événement propre"
+     },
+     {
+      "item": "5.07",
+      "reason": "résultats du vote de l'assemblée — annuel et attendu ; servi par `/governance`"
+     },
+     {
+      "item": "7.01",
+      "reason": "communication Reg FD — un communiqué de presse, sans fait qualifié par la SEC"
+     },
+     {
+      "item": "8.01",
+      "reason": "« autres événements » — fourre-tout dont le sens n'est pas défini par la SEC ; le servir reviendrait à qualifier nous-mêmes"
+     },
+     {
+      "item": "6.01",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.02",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.03",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.04",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.05",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.06",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     }
+    ],
+    "disclaimer": "Dépôts SEC listés tels que l'index `submissions` les déclare : forme, date, numéro d'accession et, pour les 8-K, la liste d'items publiée par la SEC. Aucun document n'est ouvert, aucun texte n'est interprété, aucun avis n'est rendu. L'absence d'alerte n'est pas une absence de risque : le périmètre est fermé à 25 types, la profondeur réellement examinée est celle de `coverage.index_covers_from`, et un émetteur peut n'avoir déposé aucune de ces formes.",
+    "cik_source": {
+     "cik": "0001839341",
+     "entity_name": "Core Scientific, Inc./tx",
+     "origin": "company_tickers_json",
+     "substituted": false,
+     "merged": false,
+     "decision_doc": "docs/cik-cinq-familles.md"
+    }
+   },
+   "symbol": "CORZ",
+   "family": "filing_alerts"
+  }
+ },
+ "AAPL": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "window": {
+     "months_requested": 24,
+     "from": "2024-12-03",
+     "to": "2026-12-04",
+     "limit": 200,
+     "alerts_in_window": 7,
+     "alerts_served": 7,
+     "alerts_hidden": 0,
+     "truncated": false
+    },
+    "alerts": [
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K/A",
+      "item": "5.02",
+      "filed_date": "2026-09-01",
+      "report_date": "2026-04-17",
+      "accession_number": "0001140361-26-035325",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126035325/0001140361-26-035325-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-04-20",
+      "report_date": "2026-04-17",
+      "accession_number": "0001140361-26-015711",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126015711/0001140361-26-015711-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2026-01-02",
+      "report_date": "2025-12-30",
+      "accession_number": "0001140361-26-000199",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126000199/0001140361-26-000199-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-12-05",
+      "report_date": "2025-12-04",
+      "accession_number": "0001140361-25-044561",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036125044561/0001140361-25-044561-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-07-25",
+      "report_date": "2025-07-21",
+      "accession_number": "0001140361-25-027340",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036125027340/0001140361-25-027340-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-07-09",
+      "report_date": "2025-07-08",
+      "accession_number": "0001140361-25-025275",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036125025275/0001140361-25-025275-index.htm"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "form": "8-K",
+      "item": "5.02",
+      "filed_date": "2025-01-03",
+      "report_date": "2024-12-30",
+      "accession_number": "0001140361-25-000228",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036125000228/0001140361-25-000228-index.htm"
+     }
+    ],
+    "counts_by_type": {
+     "accounts_declared_unreliable": 0,
+     "late_financial_report": 0,
+     "annual_report_amended": 0,
+     "quarterly_report_amended": 0,
+     "auditor_change": 0,
+     "cybersecurity_incident": 0,
+     "asset_acquisition_or_disposition": 0,
+     "material_agreement": 0,
+     "officer_or_director_change": 7,
+     "material_agreement_terminated": 0,
+     "bankruptcy_or_receivership": 0,
+     "mine_safety_report": 0,
+     "financial_obligation_created": 0,
+     "obligation_acceleration_trigger": 0,
+     "exit_or_disposal_costs": 0,
+     "material_impairment": 0,
+     "listing_notice": 0,
+     "unregistered_equity_sale": 0,
+     "holder_rights_modified": 0,
+     "control_change": 0,
+     "charter_or_bylaw_amendment": 0,
+     "benefit_plan_trading_suspension": 0,
+     "ethics_code_change": 0,
+     "shell_status_change": 0,
+     "shareholder_director_nominations": 0
+    },
+    "coverage": {
+     "index_source": "submissions.filings.recent",
+     "filings_scanned": 1001,
+     "index_covers_from": "2015-10-19",
+     "index_covers_to": "2026-12-03",
+     "depth_examined_months": 133.5,
+     "window_fully_covered": true,
+     "extra_pages_not_fetched": 1,
+     "filings_in_extra_pages": 1287,
+     "eight_k_scanned": 104,
+     "eight_k_without_items": 0,
+     "extraction_truncated": false,
+     "alerts_total_in_index": 23
+    },
+    "entity_name": "Apple Inc.",
+    "definitions": [
+     {
+      "type": "accounts_declared_unreliable",
+      "label": "comptes publiés déclarés non utilisables par l'émetteur",
+      "matched_on": "8-K item 4.02",
+      "reference": "Item 4.02 — Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review"
+     },
+     {
+      "type": "late_financial_report",
+      "label": "comptes déposés en retard (avis de dépassement du délai)",
+      "matched_on": "formes NT",
+      "reference": "Rule 12b-25 — Notification of Late Filing (NT 10-K, NT 10-Q, NT 20-F)"
+     },
+     {
+      "type": "annual_report_amended",
+      "label": "rapport annuel modifié après publication",
+      "matched_on": "formes 10-K/A, 10-KT/A, 20-F/A, 40-F/A",
+      "reference": "Dépôt modificatif d'un rapport annuel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "matched_on": "formes 10-Q/A, 10-QT/A",
+      "reference": "Dépôt modificatif d'un rapport trimestriel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "auditor_change",
+      "label": "changement de commissaire aux comptes",
+      "matched_on": "8-K item 4.01",
+      "reference": "Item 4.01 — Changes in Registrant's Certifying Accountant"
+     },
+     {
+      "type": "cybersecurity_incident",
+      "label": "incident de cybersécurité déclaré",
+      "matched_on": "8-K item 1.05",
+      "reference": "Item 1.05 — Material Cybersecurity Incidents"
+     },
+     {
+      "type": "asset_acquisition_or_disposition",
+      "label": "acquisition ou cession d'actifs déclarée",
+      "matched_on": "8-K item 2.01",
+      "reference": "Item 2.01 — Completion of Acquisition or Disposition of Assets"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.01",
+      "reference": "Item 1.01 — Entry into a Material Definitive Agreement"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "matched_on": "8-K item 5.02",
+      "reference": "Item 5.02 — Departure/Election of Directors or Certain Officers"
+     },
+     {
+      "type": "material_agreement_terminated",
+      "label": "fin d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.02",
+      "reference": "Item 1.02 — Termination of a Material Definitive Agreement"
+     },
+     {
+      "type": "bankruptcy_or_receivership",
+      "label": "procédure de faillite ou de mise sous administration judiciaire déclarée",
+      "matched_on": "8-K item 1.03",
+      "reference": "Item 1.03 — Bankruptcy or Receivership"
+     },
+     {
+      "type": "mine_safety_report",
+      "label": "sécurité minière : arrêt ou manquements répétés déclarés",
+      "matched_on": "8-K item 1.04",
+      "reference": "Item 1.04 — Mine Safety – Reporting of Shutdowns and Patterns of Violations"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "matched_on": "8-K item 2.03",
+      "reference": "Item 2.03 — Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant"
+     },
+     {
+      "type": "obligation_acceleration_trigger",
+      "label": "événement qui avance ou augmente une obligation financière",
+      "matched_on": "8-K item 2.04",
+      "reference": "Item 2.04 — Triggering Events That Accelerate or Increase a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement"
+     },
+     {
+      "type": "exit_or_disposal_costs",
+      "label": "coûts d'un retrait ou d'un abandon d'activité déclarés",
+      "matched_on": "8-K item 2.05",
+      "reference": "Item 2.05 — Costs Associated with Exit or Disposal Activities"
+     },
+     {
+      "type": "material_impairment",
+      "label": "dépréciation d'actifs déclarée significative",
+      "matched_on": "8-K item 2.06",
+      "reference": "Item 2.06 — Material Impairments"
+     },
+     {
+      "type": "listing_notice",
+      "label": "avis de radiation, manquement à une règle de cotation ou changement de place",
+      "matched_on": "8-K item 3.01",
+      "reference": "Item 3.01 — Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing"
+     },
+     {
+      "type": "unregistered_equity_sale",
+      "label": "vente de titres de capital non enregistrés",
+      "matched_on": "8-K item 3.02",
+      "reference": "Item 3.02 — Unregistered Sales of Equity Securities"
+     },
+     {
+      "type": "holder_rights_modified",
+      "label": "droits des porteurs de titres modifiés de façon significative",
+      "matched_on": "8-K item 3.03",
+      "reference": "Item 3.03 — Material Modification to Rights of Security Holders"
+     },
+     {
+      "type": "control_change",
+      "label": "changement de contrôle de la société",
+      "matched_on": "8-K item 5.01",
+      "reference": "Item 5.01 — Changes in Control of Registrant"
+     },
+     {
+      "type": "charter_or_bylaw_amendment",
+      "label": "statuts modifiés ou changement d'exercice comptable",
+      "matched_on": "8-K item 5.03",
+      "reference": "Item 5.03 — Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year"
+     },
+     {
+      "type": "benefit_plan_trading_suspension",
+      "label": "transactions suspendues temporairement dans les plans des salariés",
+      "matched_on": "8-K item 5.04",
+      "reference": "Item 5.04 — Temporary Suspension of Trading Under Registrant’s Employee Benefit Plans"
+     },
+     {
+      "type": "ethics_code_change",
+      "label": "code d'éthique modifié ou dérogation accordée",
+      "matched_on": "8-K item 5.05",
+      "reference": "Item 5.05 — Amendments to the Registrant’s Code of Ethics, or Waiver of a Provision of the Code of Ethics"
+     },
+     {
+      "type": "shell_status_change",
+      "label": "changement du statut de société sans activité",
+      "matched_on": "8-K item 5.06",
+      "reference": "Item 5.06 — Change in Shell Company Status"
+     },
+     {
+      "type": "shareholder_director_nominations",
+      "label": "candidatures d'administrateurs par les actionnaires",
+      "matched_on": "8-K item 5.08",
+      "reference": "Item 5.08 — Shareholder Director Nominations"
+     }
+    ],
+    "excluded_items": [
+     {
+      "item": "2.02",
+      "reason": "publication de résultats — trimestriel et attendu ; servi par `/earnings-surprises` et `/earnings-calendar`"
+     },
+     {
+      "item": "9.01",
+      "reason": "états financiers et pièces jointes — accompagne la majorité des 8-K (19 des 25 de JPM sur 24 mois) et ne porte aucun événement propre"
+     },
+     {
+      "item": "5.07",
+      "reason": "résultats du vote de l'assemblée — annuel et attendu ; servi par `/governance`"
+     },
+     {
+      "item": "7.01",
+      "reason": "communication Reg FD — un communiqué de presse, sans fait qualifié par la SEC"
+     },
+     {
+      "item": "8.01",
+      "reason": "« autres événements » — fourre-tout dont le sens n'est pas défini par la SEC ; le servir reviendrait à qualifier nous-mêmes"
+     },
+     {
+      "item": "6.01",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.02",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.03",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.04",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.05",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.06",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     }
+    ],
+    "disclaimer": "Dépôts SEC listés tels que l'index `submissions` les déclare : forme, date, numéro d'accession et, pour les 8-K, la liste d'items publiée par la SEC. Aucun document n'est ouvert, aucun texte n'est interprété, aucun avis n'est rendu. L'absence d'alerte n'est pas une absence de risque : le périmètre est fermé à 25 types, la profondeur réellement examinée est celle de `coverage.index_covers_from`, et un émetteur peut n'avoir déposé aucune de ces formes.",
+    "cik_source": {
+     "cik": "0000320193",
+     "entity_name": "Apple Inc.",
+     "origin": "company_tickers_json",
+     "substituted": false,
+     "merged": false,
+     "decision_doc": "docs/cik-cinq-familles.md"
+    }
+   },
+   "symbol": "AAPL",
+   "family": "filing_alerts"
+  }
+ },
+ "RIO": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "window": {
+     "months_requested": 24,
+     "from": "2024-12-03",
+     "to": "2026-12-04",
+     "limit": 200,
+     "alerts_in_window": 0,
+     "alerts_served": 0,
+     "alerts_hidden": 0,
+     "truncated": false
+    },
+    "alerts": [],
+    "counts_by_type": {
+     "accounts_declared_unreliable": 0,
+     "late_financial_report": 0,
+     "annual_report_amended": 0,
+     "quarterly_report_amended": 0,
+     "auditor_change": 0,
+     "cybersecurity_incident": 0,
+     "asset_acquisition_or_disposition": 0,
+     "material_agreement": 0,
+     "officer_or_director_change": 0,
+     "material_agreement_terminated": 0,
+     "bankruptcy_or_receivership": 0,
+     "mine_safety_report": 0,
+     "financial_obligation_created": 0,
+     "obligation_acceleration_trigger": 0,
+     "exit_or_disposal_costs": 0,
+     "material_impairment": 0,
+     "listing_notice": 0,
+     "unregistered_equity_sale": 0,
+     "holder_rights_modified": 0,
+     "control_change": 0,
+     "charter_or_bylaw_amendment": 0,
+     "benefit_plan_trading_suspension": 0,
+     "ethics_code_change": 0,
+     "shell_status_change": 0,
+     "shareholder_director_nominations": 0
+    },
+    "coverage": {
+     "index_source": "submissions.filings.recent",
+     "filings_scanned": 1003,
+     "index_covers_from": "2008-02-06",
+     "index_covers_to": "2026-12-01",
+     "depth_examined_months": 225.9,
+     "window_fully_covered": true,
+     "extra_pages_not_fetched": 1,
+     "filings_in_extra_pages": 226,
+     "eight_k_scanned": 0,
+     "eight_k_without_items": 0,
+     "extraction_truncated": false,
+     "alerts_total_in_index": 4
+    },
+    "entity_name": "RIO TINTO PLC",
+    "definitions": [
+     {
+      "type": "accounts_declared_unreliable",
+      "label": "comptes publiés déclarés non utilisables par l'émetteur",
+      "matched_on": "8-K item 4.02",
+      "reference": "Item 4.02 — Non-Reliance on Previously Issued Financial Statements or a Related Audit Report or Completed Interim Review"
+     },
+     {
+      "type": "late_financial_report",
+      "label": "comptes déposés en retard (avis de dépassement du délai)",
+      "matched_on": "formes NT",
+      "reference": "Rule 12b-25 — Notification of Late Filing (NT 10-K, NT 10-Q, NT 20-F)"
+     },
+     {
+      "type": "annual_report_amended",
+      "label": "rapport annuel modifié après publication",
+      "matched_on": "formes 10-K/A, 10-KT/A, 20-F/A, 40-F/A",
+      "reference": "Dépôt modificatif d'un rapport annuel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "quarterly_report_amended",
+      "label": "rapport trimestriel modifié après publication",
+      "matched_on": "formes 10-Q/A, 10-QT/A",
+      "reference": "Dépôt modificatif d'un rapport trimestriel ; l'index ne porte pas son motif"
+     },
+     {
+      "type": "auditor_change",
+      "label": "changement de commissaire aux comptes",
+      "matched_on": "8-K item 4.01",
+      "reference": "Item 4.01 — Changes in Registrant's Certifying Accountant"
+     },
+     {
+      "type": "cybersecurity_incident",
+      "label": "incident de cybersécurité déclaré",
+      "matched_on": "8-K item 1.05",
+      "reference": "Item 1.05 — Material Cybersecurity Incidents"
+     },
+     {
+      "type": "asset_acquisition_or_disposition",
+      "label": "acquisition ou cession d'actifs déclarée",
+      "matched_on": "8-K item 2.01",
+      "reference": "Item 2.01 — Completion of Acquisition or Disposition of Assets"
+     },
+     {
+      "type": "material_agreement",
+      "label": "conclusion d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.01",
+      "reference": "Item 1.01 — Entry into a Material Definitive Agreement"
+     },
+     {
+      "type": "officer_or_director_change",
+      "label": "départ ou arrivée d'un dirigeant ou d'un administrateur",
+      "matched_on": "8-K item 5.02",
+      "reference": "Item 5.02 — Departure/Election of Directors or Certain Officers"
+     },
+     {
+      "type": "material_agreement_terminated",
+      "label": "fin d'un accord déclaré significatif",
+      "matched_on": "8-K item 1.02",
+      "reference": "Item 1.02 — Termination of a Material Definitive Agreement"
+     },
+     {
+      "type": "bankruptcy_or_receivership",
+      "label": "procédure de faillite ou de mise sous administration judiciaire déclarée",
+      "matched_on": "8-K item 1.03",
+      "reference": "Item 1.03 — Bankruptcy or Receivership"
+     },
+     {
+      "type": "mine_safety_report",
+      "label": "sécurité minière : arrêt ou manquements répétés déclarés",
+      "matched_on": "8-K item 1.04",
+      "reference": "Item 1.04 — Mine Safety – Reporting of Shutdowns and Patterns of Violations"
+     },
+     {
+      "type": "financial_obligation_created",
+      "label": "obligation financière créée, au bilan ou hors bilan",
+      "matched_on": "8-K item 2.03",
+      "reference": "Item 2.03 — Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant"
+     },
+     {
+      "type": "obligation_acceleration_trigger",
+      "label": "événement qui avance ou augmente une obligation financière",
+      "matched_on": "8-K item 2.04",
+      "reference": "Item 2.04 — Triggering Events That Accelerate or Increase a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement"
+     },
+     {
+      "type": "exit_or_disposal_costs",
+      "label": "coûts d'un retrait ou d'un abandon d'activité déclarés",
+      "matched_on": "8-K item 2.05",
+      "reference": "Item 2.05 — Costs Associated with Exit or Disposal Activities"
+     },
+     {
+      "type": "material_impairment",
+      "label": "dépréciation d'actifs déclarée significative",
+      "matched_on": "8-K item 2.06",
+      "reference": "Item 2.06 — Material Impairments"
+     },
+     {
+      "type": "listing_notice",
+      "label": "avis de radiation, manquement à une règle de cotation ou changement de place",
+      "matched_on": "8-K item 3.01",
+      "reference": "Item 3.01 — Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing"
+     },
+     {
+      "type": "unregistered_equity_sale",
+      "label": "vente de titres de capital non enregistrés",
+      "matched_on": "8-K item 3.02",
+      "reference": "Item 3.02 — Unregistered Sales of Equity Securities"
+     },
+     {
+      "type": "holder_rights_modified",
+      "label": "droits des porteurs de titres modifiés de façon significative",
+      "matched_on": "8-K item 3.03",
+      "reference": "Item 3.03 — Material Modification to Rights of Security Holders"
+     },
+     {
+      "type": "control_change",
+      "label": "changement de contrôle de la société",
+      "matched_on": "8-K item 5.01",
+      "reference": "Item 5.01 — Changes in Control of Registrant"
+     },
+     {
+      "type": "charter_or_bylaw_amendment",
+      "label": "statuts modifiés ou changement d'exercice comptable",
+      "matched_on": "8-K item 5.03",
+      "reference": "Item 5.03 — Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year"
+     },
+     {
+      "type": "benefit_plan_trading_suspension",
+      "label": "transactions suspendues temporairement dans les plans des salariés",
+      "matched_on": "8-K item 5.04",
+      "reference": "Item 5.04 — Temporary Suspension of Trading Under Registrant’s Employee Benefit Plans"
+     },
+     {
+      "type": "ethics_code_change",
+      "label": "code d'éthique modifié ou dérogation accordée",
+      "matched_on": "8-K item 5.05",
+      "reference": "Item 5.05 — Amendments to the Registrant’s Code of Ethics, or Waiver of a Provision of the Code of Ethics"
+     },
+     {
+      "type": "shell_status_change",
+      "label": "changement du statut de société sans activité",
+      "matched_on": "8-K item 5.06",
+      "reference": "Item 5.06 — Change in Shell Company Status"
+     },
+     {
+      "type": "shareholder_director_nominations",
+      "label": "candidatures d'administrateurs par les actionnaires",
+      "matched_on": "8-K item 5.08",
+      "reference": "Item 5.08 — Shareholder Director Nominations"
+     }
+    ],
+    "excluded_items": [
+     {
+      "item": "2.02",
+      "reason": "publication de résultats — trimestriel et attendu ; servi par `/earnings-surprises` et `/earnings-calendar`"
+     },
+     {
+      "item": "9.01",
+      "reason": "états financiers et pièces jointes — accompagne la majorité des 8-K (19 des 25 de JPM sur 24 mois) et ne porte aucun événement propre"
+     },
+     {
+      "item": "5.07",
+      "reason": "résultats du vote de l'assemblée — annuel et attendu ; servi par `/governance`"
+     },
+     {
+      "item": "7.01",
+      "reason": "communication Reg FD — un communiqué de presse, sans fait qualifié par la SEC"
+     },
+     {
+      "item": "8.01",
+      "reason": "« autres événements » — fourre-tout dont le sens n'est pas défini par la SEC ; le servir reviendrait à qualifier nous-mêmes"
+     },
+     {
+      "item": "6.01",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.02",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.03",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.04",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.05",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     },
+     {
+      "item": "6.06",
+      "reason": "section 6 du formulaire : titres adossés à des actifs seulement"
+     }
+    ],
+    "disclaimer": "Dépôts SEC listés tels que l'index `submissions` les déclare : forme, date, numéro d'accession et, pour les 8-K, la liste d'items publiée par la SEC. Aucun document n'est ouvert, aucun texte n'est interprété, aucun avis n'est rendu. L'absence d'alerte n'est pas une absence de risque : le périmètre est fermé à 25 types, la profondeur réellement examinée est celle de `coverage.index_covers_from`, et un émetteur peut n'avoir déposé aucune de ces formes.",
+    "cik_source": {
+     "cik": "0000863064",
+     "entity_name": "RIO TINTO PLC",
+     "origin": "company_tickers_json",
+     "substituted": false,
+     "merged": false,
+     "decision_doc": "docs/cik-cinq-familles.md"
+    }
+   },
+   "symbol": "RIO",
+   "family": "filing_alerts"
+  }
+ },
+ "AIXA.DE": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Alertes de dépôt SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+   "symbol": "AIXA.DE"
+  }
+ }
+}
