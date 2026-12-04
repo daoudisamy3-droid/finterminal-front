@@ -109,7 +109,8 @@ describe('jetons de la palette', () => {
       expect(C.textPrimary).toBe(t.textPrimary);
       expect(C.textSecondary).toBe(t.textSecondary);
       expect(C.textTertiary).toBe(t.textTertiary);
-      expect(C.textMuted).toBe(t.textDisabled);
+      // F5 : texte informatif, jamais le gris « désactivé » (1,8:1).
+      expect(C.textMuted).toBe(t.textTertiary);
       expect(C.greenMid).toBe(t.positive);
       expect(C.redMid).toBe(t.negative);
       expect(C.amber).toBe(t.accent);
@@ -124,10 +125,11 @@ describe('jetons de la palette', () => {
     });
     it('pnlTextHex et heatmapColors lisent la palette reçue', () => {
       const light = marketPalette(themeOf(':root[data-theme="light"]'));
-      expect(pnlTextHex(light, 0.5)).toBe('#218358');
+      // F5 : gain et texte discret du clair foncés pour atteindre 4,5:1.
+      expect(pnlTextHex(light, 0.5)).toBe('#1F7B53');
       expect(pnlTextHex(light, -0.5)).toBe('#CE2C31');
       expect(pnlTextHex(light, null)).toBe('#60646C');
-      expect(heatmapColors(light, null)).toEqual({ bg: '#1C20240A', fg: '#80838D' });
+      expect(heatmapColors(light, null)).toEqual({ bg: '#1C20240A', fg: '#6A6C76' });
       // Les cases pleines sont des teintes de donnée : identiques dans les deux thèmes.
       expect(heatmapColors(light, 3)).toEqual(heatmapColors(marketPalette(DARK_FALLBACK), 3));
     });

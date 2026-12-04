@@ -117,7 +117,7 @@ describe('CorrelationMatrix (ECharts)', () => {
     const colors = lastOption().visualMap.pieces.map((p) => p.color.toUpperCase());
     // Les paliers forts sont la teinte pure du thème sombre.
     expect(colors[0]).toBe('#4DA3FF');
-    expect(colors[5]).toBe('#8B5CF6');
+    expect(colors[5]).toBe('#9367F7'); // violet éclairci par F5 (4,5:1)
     for (const c of colors) {
       expect(['#2FC580', '#F0544F']).not.toContain(c);
     }
