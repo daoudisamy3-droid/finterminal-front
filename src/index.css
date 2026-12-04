@@ -30,7 +30,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
 
   /* Retour d'appui (apple-design-motion §1, « Respond on pointer-down ») : la
      propriété individuelle « scale » se compose avec les translate de Tailwind
@@ -216,8 +215,10 @@
   .animate-pulse {
     animation: none;
   }
-  button:active,
-  [role="button"]:active {
+  /* Mêmes sélecteurs que la règle d'appui : plus courts, ils perdraient à la
+     spécificité et l'enfoncement resterait. */
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
     scale: none;
   }
 }
