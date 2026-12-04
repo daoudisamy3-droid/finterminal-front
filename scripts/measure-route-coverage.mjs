@@ -424,12 +424,18 @@ const segs = (p) => p.split('/').filter(Boolean);
 const isParam = (s) => /^\{.+\}$/.test(s);
 function matchBack(method, url) {
   const fs = segs(url);
-  return backRoutes.filter((r) => {
+  const found = backRoutes.filter((r) => {
     if (r.method !== method) return false;
     const bs = segs(r.path);
     if (bs.length !== fs.length) return false;
     return bs.every((b, i) => (fs[i] === '{}' ? isParam(b) : !isParam(b) ? b === fs[i] : true));
   });
+  // F59 : `/series/search` répond aussi au gabarit `/series/{series_key}`. Au
+  // back la route écrite en toutes lettres est déclarée avant et l'emporte :
+  // seules les routes aux paramètres les moins nombreux restent.
+  const params = (r) => segs(r.path).filter(isParam).length;
+  const fewest = Math.min(...found.map(params));
+  return found.filter((r) => params(r) === fewest);
 }
 const key = (r) => `${r.method} ${r.path}`;
 
