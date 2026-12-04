@@ -115,6 +115,7 @@ describe('couverture des routes (F2-k)', () => {
       'GET /api/v1/ticker/{symbol}/calendar-dates',
       'GET /api/v1/macro/us/series/{series_key}',
       'GET /api/v1/macro/eu/series/{series_key}',
+      'GET /api/v1/macro/us/series/search',
       'GET /api/v1/portfolio/fx/eurusd',
       'GET /api/v1/portfolio/macro-context',
       'POST /api/v1/portfolio/import',
@@ -187,7 +188,9 @@ describe('couverture des routes (F2-k)', () => {
     // F53 : `/dividends/by-country` suit le même chemin (136 → 137, 11 → 10).
     // F54 : `/tax-sheet` suit le même chemin (137 → 138, 10 → 9).
     // R40-2 (2026-12-03) : `/fails-to-deliver` affichée (138 → 139, 1 → 0).
-    expect(out).toContain('affichees : 139 / exclues : 9 / en attente : 0 / orphelines : 0');
+    // F59 (2026-12-04) : `/macro/us/series/search` (back #845) entre au gel ET à
+    // l'écran dans le même lot, Macro › Séries la lit (139 → 140).
+    expect(out).toContain('affichees : 140 / exclues : 9 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

@@ -542,7 +542,7 @@ export const NAV = [
         label: 'Séries',
         sections: [],
         screens: [{ path: '/macro', panel: 'series' }],
-        backRoutes: [get(`${MA}/us/series/{series_key}`), get(`${MA}/eu/series/{series_key}`)],
+        backRoutes: [get(`${MA}/us/series/{series_key}`), get(`${MA}/eu/series/{series_key}`), get(`${MA}/us/series/search`)],
       },
     ],
   },

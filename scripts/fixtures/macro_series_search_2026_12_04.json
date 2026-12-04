@@ -1,0 +1,455 @@
+{
+  "_provenance": "vraie route macro_series_search du back le 2026-12-04, vrai FredClient dont seul _get relit le gel docs/phase0/recherche-fred-brut.json (lu chez FRED le 2026-12-03T17:36:07Z) ; refus FRED simule ; refus de forme par HTTP sur le vrai routeur ; voir gen_macro_series_search_2026_12_04.py",
+  "unemployment": {
+    "source": "fred",
+    "query": {
+      "q": "unemployment rate",
+      "order_by": "search_rank",
+      "limit": 20
+    },
+    "read_at": "2026-12-04T04:58:08Z",
+    "count": 53486,
+    "returned": 20,
+    "observation_end_over_2y": 1,
+    "note": "Recherche seulement : aucune observation servie. `series_key` non nul = série lisible par /macro/us/series/{series_key} ; nul = trouvée chez FRED, non servie par le terminal. FRED rend aussi des séries arrêtées : lire `observation_end`.",
+    "data": [
+      {
+        "id": "UNRATE",
+        "title": "Unemployment Rate",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1948-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-06 09:43:15-06",
+        "popularity": 93,
+        "series_key": "UNEMPLOYMENT"
+      },
+      {
+        "id": "UNRATENSA",
+        "title": "Unemployment Rate",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1948-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-06 09:43:19-06",
+        "popularity": 54,
+        "series_key": null
+      },
+      {
+        "id": "NROU",
+        "title": "Noncyclical Rate of Unemployment",
+        "frequency": "Quarterly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1949-01-01",
+        "observation_end": "2036-10-01",
+        "last_updated": "2026-02-27 15:05:27-06",
+        "popularity": 64,
+        "series_key": null
+      },
+      {
+        "id": "LNS14024887",
+        "title": "Unemployment Rate - 16-24 Yrs.",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1948-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-06 09:41:18-06",
+        "popularity": 63,
+        "series_key": null
+      },
+      {
+        "id": "LNS14000006",
+        "title": "Unemployment Rate - Black or African American",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1972-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-06 09:42:56-06",
+        "popularity": 62,
+        "series_key": null
+      },
+      {
+        "id": "LNU04024887",
+        "title": "Unemployment Rate - 16-24 Yrs.",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1948-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-06 09:43:10-06",
+        "popularity": 15,
+        "series_key": null
+      },
+      {
+        "id": "LNU04000006",
+        "title": "Unemployment Rate - Black or African American",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1972-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-06 09:41:49-06",
+        "popularity": 19,
+        "series_key": null
+      },
+      {
+        "id": "TXUR",
+        "title": "Unemployment Rate in Texas",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:51:53-06",
+        "popularity": 58,
+        "series_key": null
+      },
+      {
+        "id": "CAUR",
+        "title": "Unemployment Rate in California",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:38:47-06",
+        "popularity": 57,
+        "series_key": null
+      },
+      {
+        "id": "LAUST480000000000003A",
+        "title": "Unemployment Rate in Texas",
+        "frequency": "Annual",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2025-01-01",
+        "last_updated": "2026-04-16 13:08:02-05",
+        "popularity": 17,
+        "series_key": null
+      },
+      {
+        "id": "FLUR",
+        "title": "Unemployment Rate in Florida",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:44:02-06",
+        "popularity": 55,
+        "series_key": null
+      },
+      {
+        "id": "TXURN",
+        "title": "Unemployment Rate in Texas",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:51:57-06",
+        "popularity": 15,
+        "series_key": null
+      },
+      {
+        "id": "CAURN",
+        "title": "Unemployment Rate in California",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:38:33-06",
+        "popularity": 18,
+        "series_key": null
+      },
+      {
+        "id": "LAUST060000000000003A",
+        "title": "Unemployment Rate in California",
+        "frequency": "Annual",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2025-01-01",
+        "last_updated": "2026-04-16 13:07:31-05",
+        "popularity": 16,
+        "series_key": null
+      },
+      {
+        "id": "FLURN",
+        "title": "Unemployment Rate in Florida",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:45:27-06",
+        "popularity": 27,
+        "series_key": null
+      },
+      {
+        "id": "ALUR",
+        "title": "Unemployment Rate in Alabama",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:40:41-06",
+        "popularity": 45,
+        "series_key": null
+      },
+      {
+        "id": "ALURN",
+        "title": "Unemployment Rate in Alabama",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-11-20 09:41:01-06",
+        "popularity": 44,
+        "series_key": null
+      },
+      {
+        "id": "M0892AUSM156SNBR",
+        "title": "Unemployment Rate for United States",
+        "frequency": "Monthly",
+        "units": "Percent",
+        "seasonal_adjustment_short": "SA",
+        "observation_start": "1929-04-01",
+        "observation_end": "1942-06-01",
+        "last_updated": "2012-08-17 14:26:06-05",
+        "popularity": 52,
+        "series_key": null
+      },
+      {
+        "id": "LAUST120000000000003A",
+        "title": "Unemployment Rate in Florida",
+        "frequency": "Annual",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2025-01-01",
+        "last_updated": "2026-04-16 13:10:07-05",
+        "popularity": 10,
+        "series_key": null
+      },
+      {
+        "id": "LAUST010000000000003A",
+        "title": "Unemployment Rate in Alabama",
+        "frequency": "Annual",
+        "units": "Percent",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1976-01-01",
+        "observation_end": "2025-01-01",
+        "last_updated": "2026-04-16 13:08:11-05",
+        "popularity": 26,
+        "series_key": null
+      }
+    ],
+    "cached": false
+  },
+  "wti": {
+    "source": "fred",
+    "query": {
+      "q": "WTI crude oil price",
+      "order_by": "search_rank",
+      "limit": 20
+    },
+    "read_at": "2026-12-04T04:58:08Z",
+    "count": 9,
+    "returned": 9,
+    "observation_end_over_2y": 0,
+    "note": "Recherche seulement : aucune observation servie. `series_key` non nul = série lisible par /macro/us/series/{series_key} ; nul = trouvée chez FRED, non servie par le terminal. FRED rend aussi des séries arrêtées : lire `observation_end`.",
+    "data": [
+      {
+        "id": "DCOILWTICO",
+        "title": "Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma",
+        "frequency": "Daily",
+        "units": "Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1986-01-02",
+        "observation_end": "2026-12-01",
+        "last_updated": "2026-12-02 12:17:34-06",
+        "popularity": 83,
+        "series_key": "WTI_SPOT"
+      },
+      {
+        "id": "MCOILWTICO",
+        "title": "Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma",
+        "frequency": "Monthly",
+        "units": "Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1986-01-01",
+        "observation_end": "2026-11-01",
+        "last_updated": "2026-12-02 12:17:37-06",
+        "popularity": 64,
+        "series_key": null
+      },
+      {
+        "id": "WCOILWTICO",
+        "title": "Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma",
+        "frequency": "Weekly, Ending Friday",
+        "units": "Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1986-01-03",
+        "observation_end": "2026-09-04",
+        "last_updated": "2026-09-10 13:15:35-05",
+        "popularity": 35,
+        "series_key": null
+      },
+      {
+        "id": "ACOILWTICO",
+        "title": "Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma",
+        "frequency": "Annual",
+        "units": "Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1986-01-01",
+        "observation_end": "2025-01-01",
+        "last_updated": "2026-01-07 12:24:45-06",
+        "popularity": 23,
+        "series_key": null
+      },
+      {
+        "id": "WTISPLC",
+        "title": "Spot Crude Oil Price: West Texas Intermediate (WTI)",
+        "frequency": "Monthly",
+        "units": "Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1946-01-01",
+        "observation_end": "2026-11-01",
+        "last_updated": "2026-12-02 12:23:22-06",
+        "popularity": 70,
+        "series_key": null
+      },
+      {
+        "id": "POILWTIUSDM",
+        "title": "Global price of WTI Crude",
+        "frequency": "Monthly",
+        "units": "U.S. Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1992-01-01",
+        "observation_end": "2026-10-01",
+        "last_updated": "2026-12-01 10:58:47-06",
+        "popularity": 52,
+        "series_key": null
+      },
+      {
+        "id": "POILWTIUSDQ",
+        "title": "Global price of WTI Crude",
+        "frequency": "Quarterly",
+        "units": "U.S. Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1992-01-01",
+        "observation_end": "2026-07-01",
+        "last_updated": "2026-12-01 10:58:43-06",
+        "popularity": 32,
+        "series_key": null
+      },
+      {
+        "id": "POILWTIUSDA",
+        "title": "Global price of WTI Crude",
+        "frequency": "Annual",
+        "units": "U.S. Dollars per Barrel",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "1992-01-01",
+        "observation_end": "2025-01-01",
+        "last_updated": "2026-03-24 14:25:51-05",
+        "popularity": 18,
+        "series_key": null
+      },
+      {
+        "id": "NASDAQQUSOI",
+        "title": "Credit Suisse NASDAQ WTI Crude Oil FLOWS 106 Price Return",
+        "frequency": "Daily",
+        "units": "Index",
+        "seasonal_adjustment_short": "NSA",
+        "observation_start": "2016-09-26",
+        "observation_end": "2026-12-02",
+        "last_updated": "2026-12-02 22:44:14-06",
+        "popularity": 3,
+        "series_key": null
+      }
+    ],
+    "cached": false
+  },
+  "none_found": {
+    "source": "fred",
+    "query": {
+      "q": "zzqxjwv",
+      "order_by": "search_rank",
+      "limit": 20
+    },
+    "read_at": "2026-12-04T04:58:08Z",
+    "count": 0,
+    "returned": 0,
+    "observation_end_over_2y": 0,
+    "note": "Recherche seulement : aucune observation servie. `series_key` non nul = série lisible par /macro/us/series/{series_key} ; nul = trouvée chez FRED, non servie par le terminal. FRED rend aussi des séries arrêtées : lire `observation_end`.",
+    "data": [],
+    "cached": false
+  },
+  "no_client": {
+    "source": "none",
+    "query": {
+      "q": "gold price",
+      "order_by": "search_rank",
+      "limit": 20
+    },
+    "read_at": null,
+    "count": null,
+    "returned": 0,
+    "observation_end_over_2y": null,
+    "note": "Recherche seulement : aucune observation servie. `series_key` non nul = série lisible par /macro/us/series/{series_key} ; nul = trouvée chez FRED, non servie par le terminal. FRED rend aussi des séries arrêtées : lire `observation_end`.",
+    "data": []
+  },
+  "no_key": {
+    "source": "none",
+    "query": {
+      "q": "silver price",
+      "order_by": "search_rank",
+      "limit": 20
+    },
+    "read_at": null,
+    "count": null,
+    "returned": 0,
+    "observation_end_over_2y": null,
+    "note": "Recherche seulement : aucune observation servie. `series_key` non nul = série lisible par /macro/us/series/{series_key} ; nul = trouvée chez FRED, non servie par le terminal. FRED rend aussi des séries arrêtées : lire `observation_end`.",
+    "data": []
+  },
+  "fred_refuses": {
+    "status_code": 422,
+    "detail": "FRED refuse la requête : Bad Request. Variable search_text is not valid."
+  },
+  "blank_query": {
+    "status_code": 422,
+    "body": {
+      "detail": "q est vide"
+    }
+  },
+  "query_too_long": {
+    "status_code": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "string_too_long",
+          "loc": [
+            "query",
+            "q"
+          ],
+          "msg": "String should have at most 200 characters",
+          "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ctx": {
+            "max_length": 200
+          }
+        }
+      ]
+    }
+  }
+}

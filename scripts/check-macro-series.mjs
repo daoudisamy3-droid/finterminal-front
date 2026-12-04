@@ -275,9 +275,12 @@ const series = macro.subs.find((s) => s.key === 'series');
 check('sous-onglet Séries en dernier', macro.subs.at(-1).key, 'series');
 check('libellé Séries', series.label, 'Séries');
 check('aucune section de la page', series.sections, []);
-check('les deux routes déclarées', series.backRoutes, [
+// F59 : la recherche de séries (back R27-1) s'ajoute au même sous-onglet ; la
+// liste reste épinglée entière.
+check('les trois routes déclarées', series.backRoutes, [
   'GET /api/v1/macro/us/series/{series_key}',
   'GET /api/v1/macro/eu/series/{series_key}',
+  'GET /api/v1/macro/us/series/search',
 ]);
 
 console.log(`\n${failures === 0 ? 'TOUT PASSE' : `${failures} ÉCHEC(S)`} — ${checks} vérifications\n`);

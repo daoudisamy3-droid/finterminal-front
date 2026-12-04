@@ -23,6 +23,7 @@ import {
 } from '../../../utils/macroSeries';
 import { formatObservationDate } from '../labels';
 import { Card, SectionSkeleton } from '../SectionShell';
+import SeriesSearch from './SeriesSearch';
 import { useThemeColors } from '../../../theme/useThemeColors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -214,6 +215,8 @@ export default function SeriesExplorer() {
 
   return (
     <section data-testid="series-explorer" aria-labelledby="series-title" style={{ fontFamily: SANS }}>
+      <SeriesSearch />
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
         <div className="sm:col-span-2 lg:col-span-3">
           <Field id="series-key" label="Série">
