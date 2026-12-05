@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import F from '../scripts/fixtures/markets_session_2026_11_28.json';
 import W from '../scripts/fixtures/markets_weekend_2026_12_05.json';
+import B from '../scripts/fixtures/forex_base_2026_12_05.json';
 
 import EurUsdHero from '../src/components/markets/forex/EurUsdHero';
 import ForexTable from '../src/components/markets/forex/ForexTable';
@@ -112,6 +113,50 @@ describe('cotation du samedi écartée (F76)', () => {
   it('rien d’écarté : aucune ligne', () => {
     const { container } = render(<EurUsdHero data={W.forex.body.data} />);
     expect(container.textContent).not.toContain('écarté');
+  });
+});
+
+describe('base des performances des devises (F78)', () => {
+  const NY = '17 h à New York';
+  const OUVERTURE = 'proche de l’ouverture du jour, pas sa clôture';
+
+  it('le tableau et la paire de référence disent la clôture de New York', () => {
+    render(
+      <>
+        <EurUsdHero data={B.forex.body.data} />
+        <ForexTable data={B.forex.body.data} />
+      </>,
+    );
+    const notes = screen.getAllByTestId('closes-basis').map((n) => n.textContent);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toMatch(/^Plage sur 52 semaines : /);
+    expect(notes[1]).toMatch(/^5 jours, 1 mois, plage 52 semaines et tendance 30 jours : /);
+    for (const n of notes) {
+      expect(n).toContain(NY);
+      expect(n).not.toContain('Attention');
+    }
+  });
+
+  it('sans barres d’une heure : un avertissement, jamais le code', () => {
+    const { container } = render(<ForexTable data={B.forex_sans_heures.body.data} />);
+    const note = screen.getByTestId('closes-basis').textContent;
+    expect(note).toMatch(/^Attention — /);
+    expect(note).toContain(OUVERTURE);
+    expect(container.textContent).not.toContain('fx_daily_bar_near_open');
+  });
+
+  it('une seule paire en repli : elle est nommée', () => {
+    const data = { ...B.forex.body.data, 'AUD/USD': B.forex_sans_heures.body.data['AUD/USD'] };
+    render(<ForexTable data={data} />);
+    const [a, b] = screen.getAllByTestId('closes-basis').map((n) => n.textContent);
+    const repli = [a, b].find((n) => n.startsWith('Attention'));
+    expect(repli).toContain('(AUD/USD)');
+    expect(repli).not.toContain('EUR/USD');
+  });
+
+  it('serveur d’avant D105 : aucune phrase', () => {
+    render(<ForexTable data={data('forex')} />);
+    expect(screen.queryByTestId('closes-basis')).toBeNull();
   });
 });
 

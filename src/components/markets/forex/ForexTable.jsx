@@ -6,6 +6,7 @@ import PositionBar from '../shared/PositionBar';
 import MissingChangeNote from '../shared/MissingChangeNote';
 import { changeReason, sessionDay } from '../../../utils/marketSession';
 import { decimalsFor } from './forexUtils';
+import ClosesBasisNote from './ClosesBasisNote';
 import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -157,6 +158,12 @@ export default function ForexTable({ data }) {
           ))}
         </tbody>
       </table>
+      <div className="px-3 pt-2">
+        <ClosesBasisNote
+          subject="5 jours, 1 mois, plage 52 semaines et tendance 30 jours"
+          items={sorted.map((row) => ({ label: row.name, entry: row }))}
+        />
+      </div>
       <div className="px-3 pb-2">
         <MissingChangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
       </div>

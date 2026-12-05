@@ -2028,6 +2028,10 @@ Sous « Ventes / capitalisation » (en « points de base », plus « bps »), `I
 
 Sur une liste vide de Finnhub, l'écran dit que Finnhub n'en liste aucune et que ce n'est pas la preuve qu'aucune n'est prévue (back D104-0 : la liste vide n'est établie ni vraie ni fausse). Sur `source: "none"`, `ipoUnavailableSentence` (`utils/ipoCalendar.js`) lit `unavailable_reason` (`client_missing`, `source_unavailable`, `unexpected_shape`) ; raison absente = la phrase d'avant, raison inconnue = son code ; `received_keys` n'est jamais affiché. Fixture de la vraie route, seul le transport HTTP de Finnhub remplacé : `ipo_calendar_2026_12_05.json` (`gen_ipo_calendar_2026_12_05.py`), `check:shown-routes`, `tests/introductionsListeVide.test.jsx`.
 
+### Marchés › Devises — sur quoi reposent les performances (F78)
+
+`closes_basis` (back D105) s'écrit sous la paire de référence (plage 52 semaines) et sous « Toutes les paires » (5 j, 1 m, plage, tendance) : `closesBasisGroups` (`utils/marketSession.js`), `components/markets/forex/ClosesBasisNote.jsx`. `fx_daily_bar_near_open` est un avertissement (ambre, pas une teinte de gain) ; les paires sont nommées quand la base ne vaut pas pour toutes ; base absente : rien ; code inconnu : écrit tel quel. Fixture de la vraie route, `forex_base_2026_12_05.json` (`gen_forex_base_2026_12_05.py` ; barres d'une heure rendues vides pour le repli), `check:markets-session` et `tests/marketsSession.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
