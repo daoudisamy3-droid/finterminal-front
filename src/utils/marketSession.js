@@ -22,7 +22,39 @@ const REPLACEMENTS = {
     'le cours affiché vient de la dernière ligne quotidienne de semaine, faute de barre d’une heure du vendredi',
 };
 
+/** Sur quoi reposent performances, plage d'un an et courbe d'une paire (`closes_basis`, D105). */
+const CLOSES_BASES = {
+  last_hourly_bar_before_17h_new_york: {
+    warning: false,
+    text: 'clôtures d’usage du change, prises à 17 h à New York (dernière barre d’une heure d’avant cette heure)',
+  },
+  fx_daily_bar_near_open: {
+    warning: true,
+    text: 'barres d’une heure manquantes ; la ligne quotidienne de Yahoo utilisée à la place porte un cours proche de l’ouverture du jour, pas sa clôture',
+  },
+};
+
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+
+/**
+ * Les bases servies d'un bloc, regroupées : `[{ text, warning, labels, all }]`.
+ * Base absente : rien ; code inconnu : écrit tel quel. `all` = tout le bloc.
+ */
+export function closesBasisGroups(items) {
+  const list = items ?? [];
+  const byCode = new Map();
+  for (const { label, entry } of list) {
+    const code = entry?.closes_basis;
+    if (!code) continue;
+    if (!byCode.has(code)) byCode.set(code, []);
+    byCode.get(code).push(label);
+  }
+  return [...byCode].map(([code, labels]) => ({
+    ...(CLOSES_BASES[code] ?? { warning: false, text: `base des clôtures : ${code}` }),
+    labels,
+    all: labels.length === list.length,
+  }));
+}
 
 /** « Séance du 27/11 » ; sans date lisible, une phrase, jamais un jour deviné. */
 export function sessionLabel(priceDate) {

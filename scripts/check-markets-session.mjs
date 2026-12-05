@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { changeReason, discardedQuotes, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
+import { changeReason, closesBasisGroups, discardedQuotes, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const F = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_session_2026_11_28.json'), 'utf-8'));
@@ -96,6 +96,26 @@ ok(discardedQuotes(point({ replaced_by: 'xyz' }))[0].replacement === 'remplaceme
 ok(discardedQuotes(point({}))[0].replacement === null, 'remplacement absent : rien d’inventé');
 ok(discardedQuotes([{ label: 'X', entry: { discarded_quote: null } }]).length === 0, 'rien d’écarté, rien à dire');
 ok(discardedQuotes(Object.entries(F.forex.body.data).map(([label, entry]) => ({ label, entry }))).length === 0, 'champ absent, rien à dire');
+
+// --- F78 : sur quoi reposent les performances des devises (`closes_basis`, D105)
+const B = JSON.parse(readFileSync(join(HERE, 'fixtures', 'forex_base_2026_12_05.json'), 'utf-8'));
+const BASES = {
+  forex: { warning: false, mot: '17 h à New York' },
+  forex_sans_heures: { warning: true, mot: 'proche de l’ouverture du jour, pas sa clôture' },
+};
+for (const [key, attendu] of Object.entries(BASES)) {
+  const items = Object.entries(B[key].body.data).map(([label, entry]) => ({ label, entry }));
+  const groups = closesBasisGroups(items);
+  ok(B[key].http_status === 200 && items.length === 10, `${key} : dix paires servies`);
+  ok(groups.length === 1 && groups[0].all === true && groups[0].labels.length === 10, `${key} : une seule base, toutes les paires`);
+  ok(groups[0]?.warning === attendu.warning, `${key} : avertissement ou non`);
+  ok(groups[0]?.text.includes(attendu.mot), `${key} : la base en français`);
+}
+const base = (code) => ({ label: code ?? 'sans', entry: code === undefined ? {} : { closes_basis: code } });
+ok(closesBasisGroups([base('xyz')])[0].text === 'base des clôtures : xyz', 'base inconnue : code gardé');
+ok(closesBasisGroups([base(undefined), base(null)]).length === 0, 'base absente : rien d’inventé');
+const mixte = closesBasisGroups([base('fx_daily_bar_near_open'), base(undefined)]);
+ok(mixte.length === 1 && mixte[0].all === false, 'une paire sans base : les autres sont nommées');
 
 console.log(failed ? `${failed}/${n} vérifications en échec` : `OK — ${n}/${n} vérifications passent`);
 process.exit(failed ? 1 : 0);
