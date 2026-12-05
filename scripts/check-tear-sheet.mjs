@@ -9,7 +9,9 @@
  * ROIC absent sur `current_debt_not_reported`, comme ici.
  *
  * F24 : `fixtures/tear_sheet_2026_11_27.json` (TTAN, 6525.T), même route après
- * back `#593` (`gen_tear_sheet_2026_11_27.py`).
+ * back `#593` (`gen_tear_sheet_2026_11_27.py`). F67 :
+ * `fixtures/tear_sheet_2026_12_05.json` (TTAN), après back `#869`
+ * (`gen_tear_sheet_2026_12_05.py`).
  *
  *     node scripts/check-tear-sheet.mjs
  */
@@ -146,6 +148,17 @@ for (const [symbol, sessions] of [['TTAN', '489'], ['6525.T', '751']]) {
 check('autre chiffre refusé de même : aucune cause inventée', reasonText('out_of_coverage', 'institutions_pct'),
   'Pas disponible pour ce titre : l’outil qui sert ce chiffre ne le couvre pas.');
 
+console.log('\nF67 — un EV/EBITDA retenu sur EBITDA négatif (back #869, shape_version 3)');
+const FX3 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_2026_12_05.json'), 'utf-8'));
+const T3 = rows(tearSheetView(FX3.TTAN.body, ok));
+check('multiple retenu avec sa raison servie',
+  [FX3.TTAN.body.data.shape_version, T3.ev_ebitda.served, T3.ev_ebitda.reasonCode],
+  [3, false, 'non_positive_ebitda']);
+check('la phrase parle du multiple, pas d’une dette', T3.ev_ebitda.reasonText,
+  'Pas de multiple : EBITDA nul ou négatif.');
+check('dette nette / EBITDA garde sa phrase', [T3.net_debt_to_ebitda.reasonCode, T3.net_debt_to_ebitda.reasonText],
+  ['non_positive_ebitda', 'EBITDA nul ou négatif : rapporter une dette à un EBITDA négatif donnerait un multiple négatif sans signification. Les montants restent affichés.']);
+
 console.log('\nEOG — un émetteur US, qualité muette sur le poste');
 const eog = view('EOG');
 const E = rows(eog);
@@ -181,6 +194,7 @@ check('rubrique inconnue : rien à l’écran, pas de clé machine', unknown.rub
 const allRows = [
   ...['AIXA.DE', 'NVO', 'RIO.L', 'TTAN', 'EOG'].map((k) => view(k)),
   ...['TTAN', '6525.T'].map((k) => tearSheetView(FX2[k].body, ok)),
+  tearSheetView(FX3.TTAN.body, ok),
 ].flatMap((v) => Object.values(rows(v)));
 check('aucun chiffre absent sans raison servie', allRows.filter((r) => !r.served && !r.reasonCode).length, 0);
 check('chaque raison servie dans la fixture a sa phrase',

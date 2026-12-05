@@ -78,12 +78,14 @@ export const TEAR_SHEET_REASONS = {
 };
 
 /**
- * La même raison, dite plus précisément sur un concept dont la route n'a qu'un
- * seul motif de refus : `/volatility` ne rend `out_of_coverage` que sous les
- * 1 000 séances de son GARCH (TTAN 489, 6525.T 751).
+ * La même raison, dite plus précisément sur un concept : `/volatility` ne rend
+ * `out_of_coverage` que sous les 1 000 séances de son GARCH (TTAN 489, 6525.T
+ * 751) ; `non_positive_ebitda` sur le multiple (back #869) ne parle pas de
+ * dette, comme le ferait la phrase de l'onglet Qualité.
  */
 export const CONCEPT_REASONS = {
   volatility: { out_of_coverage: 'Historique de cours trop court pour ce calcul.' },
+  ev_ebitda: { non_positive_ebitda: 'Pas de multiple : EBITDA nul ou négatif.' },
 };
 
 export const UNKNOWN_REASON_PREFIX = 'Absent, raison servie :';
