@@ -34,6 +34,7 @@ import { watchlistView } from '../src/utils/watchlist.js';
 import {
   PAID_COLUMNS,
   REASON_INSUFFICIENT_HISTORY,
+  REASON_NON_POSITIVE_EARNINGS,
   REASON_NOT_PUBLISHED,
   REASON_SOURCE_UNAVAILABLE,
   applyCurrency,
@@ -173,6 +174,39 @@ check(
 );
 check('une raison inconnue ne rend rien', metricReasonLabel('zzz'), null);
 check('et une raison absente non plus', metricReasonLabel(null), null);
+
+// =============================================================================
+// 3 bis. F69 — LE P/E VIDE D'UNE SOCIÉTÉ EN PERTE
+// =============================================================================
+
+console.log('\nF69 — société en perte, vraie route après back #874');
+
+const PE = JSON.parse(
+  readFileSync(join(HERE, 'fixtures', 'watchlist_metrics_pe_2026_12_05.json'), 'utf-8')
+).NOMINAL;
+const peRows = metricsBySymbol(PE);
+
+check('forme du payload', PE.shape_version, 'v3');
+for (const symbol of ['TTAN', 'ARDX', 'NAVN']) {
+  check(`${symbol} : la raison servie`, peRows[symbol].peRatio.reason, REASON_NON_POSITIVE_EARNINGS);
+  check(
+    `${symbol} : sa phrase`,
+    peRows[symbol].peRatio.why,
+    'indisponible : société sans bénéfice (bénéfice par action nul ou négatif)'
+  );
+  check(`${symbol} : aucune valeur fabriquée`, peRows[symbol].peRatio.value, null);
+}
+check('un PER servi ne porte aucune phrase', peRows.RS.peRatio.why, null);
+check(
+  'la phrase ne parle pas d’une source muette',
+  metricReasonLabel(REASON_NON_POSITIVE_EARNINGS).includes('source'),
+  false
+);
+check(
+  'et reste distincte de « non publié »',
+  metricReasonLabel(REASON_NON_POSITIVE_EARNINGS) === metricReasonLabel(REASON_NOT_PUBLISHED),
+  false
+);
 
 // =============================================================================
 // 4. `null` ≠ 0, DANS LES DEUX SENS

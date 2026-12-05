@@ -19,12 +19,12 @@
  * le piège a déjà été attrapé côté back, et le nom du champ porte `_pct` pour
  * cette raison. D'où `alreadyPercent: true` partout ici.
  *
- * **2. Trois raisons de `null`, et elles ne disent pas la même chose.**
- * `not_published` : la source a répondu sans le champ — résultat négatif, ou
- * aucun dividende versé. `insufficient_history` : le GARCH n'a pas ses 1 000
- * séances. `source_unavailable` : la source est muette. Seule la dernière
- * vaudrait une nouvelle tentative, et les afficher pareil ferait croire à une
- * panne là où il y a un fait.
+ * **2. Quatre raisons de `null`, et elles ne disent pas la même chose.**
+ * `non_positive_earnings` : PER d'une société en perte. `not_published` : la
+ * source a répondu sans le champ. `insufficient_history` : le GARCH n'a pas ses
+ * 1 000 séances. `source_unavailable` : la source est muette. Seule cette
+ * dernière vaudrait une nouvelle tentative, et les afficher pareil ferait croire
+ * à une panne là où il y a un fait.
  *
  * **3. `null` ≠ 0, encore.** Une volatilité de `0.0` serait un titre qui n'a
  * pas bougé d'un centime en cinq ans — absurde mais MESURABLE ; `null` est une
@@ -46,19 +46,23 @@ import { INDISPONIBLE, INDISPONIBLE_LABEL } from './watchlist.js';
 export const REASON_NOT_PUBLISHED = 'not_published';
 export const REASON_INSUFFICIENT_HISTORY = 'insufficient_history';
 export const REASON_SOURCE_UNAVAILABLE = 'source_unavailable';
+/** PER seul (back `#874`) : le BPA servi est nul ou négatif. */
+export const REASON_NON_POSITIVE_EARNINGS = 'non_positive_earnings';
 
 /**
- * Trois raisons, trois phrases. Elles doivent RESTER distinctes.
+ * Quatre raisons, quatre phrases. Elles doivent RESTER distinctes.
  *
  * Les fondre en « indisponible » ferait disparaître la seule information qui
  * change ce qu'un lecteur peut espérer : `source_unavailable` se retentera
- * demain, les deux autres non — pas avant un changement de l'émetteur, ou
- * avant des années de cotation.
+ * demain, les autres non — pas avant un changement de l'émetteur, ou avant des
+ * années de cotation.
  */
 export const METRIC_UNAVAILABLE_REASONS = {
   [REASON_NOT_PUBLISHED]: 'la source ne publie pas cette valeur',
   [REASON_INSUFFICIENT_HISTORY]: 'historique trop court pour l’estimer',
   [REASON_SOURCE_UNAVAILABLE]: 'la source n’a pas répondu',
+  [REASON_NON_POSITIVE_EARNINGS]:
+    'société sans bénéfice (bénéfice par action nul ou négatif)',
 };
 
 export function metricReasonLabel(reason) {
