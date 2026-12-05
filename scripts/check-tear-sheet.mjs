@@ -11,7 +11,9 @@
  * F24 : `fixtures/tear_sheet_2026_11_27.json` (TTAN, 6525.T), même route après
  * back `#593` (`gen_tear_sheet_2026_11_27.py`). F67 :
  * `fixtures/tear_sheet_2026_12_05.json` (TTAN), après back `#869`
- * (`gen_tear_sheet_2026_12_05.py`).
+ * (`gen_tear_sheet_2026_12_05.py`). F68 :
+ * `fixtures/tear_sheet_pe_2026_12_05.json` (TTAN), après back `#872`
+ * (`gen_tear_sheet_pe_2026_12_05.py`).
  *
  *     node scripts/check-tear-sheet.mjs
  */
@@ -159,6 +161,15 @@ check('la phrase parle du multiple, pas d’une dette', T3.ev_ebitda.reasonText,
 check('dette nette / EBITDA garde sa phrase', [T3.net_debt_to_ebitda.reasonCode, T3.net_debt_to_ebitda.reasonText],
   ['non_positive_ebitda', 'EBITDA nul ou négatif : rapporter une dette à un EBITDA négatif donnerait un multiple négatif sans signification. Les montants restent affichés.']);
 
+console.log('\nF68 — un P/E vide d’une société en perte (back #872, shape_version 4)');
+const FX4 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_pe_2026_12_05.json'), 'utf-8'));
+const T4 = rows(tearSheetView(FX4.TTAN.body, ok));
+check('P/E vide avec sa raison servie',
+  [FX4.TTAN.body.data.shape_version, T4.pe_trailing.served, T4.pe_trailing.reasonCode],
+  [4, false, 'non_positive_earnings']);
+check('la phrase dit la perte, sans parler de dette', T4.pe_trailing.reasonText,
+  'Pas de multiple : résultat net nul ou négatif.');
+
 console.log('\nEOG — un émetteur US, qualité muette sur le poste');
 const eog = view('EOG');
 const E = rows(eog);
@@ -195,6 +206,7 @@ const allRows = [
   ...['AIXA.DE', 'NVO', 'RIO.L', 'TTAN', 'EOG'].map((k) => view(k)),
   ...['TTAN', '6525.T'].map((k) => tearSheetView(FX2[k].body, ok)),
   tearSheetView(FX3.TTAN.body, ok),
+  tearSheetView(FX4.TTAN.body, ok),
 ].flatMap((v) => Object.values(rows(v)));
 check('aucun chiffre absent sans raison servie', allRows.filter((r) => !r.served && !r.reasonCode).length, 0);
 check('chaque raison servie dans la fixture a sa phrase',

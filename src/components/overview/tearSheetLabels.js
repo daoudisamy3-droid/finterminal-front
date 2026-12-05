@@ -81,11 +81,13 @@ export const TEAR_SHEET_REASONS = {
  * La même raison, dite plus précisément sur un concept : `/volatility` ne rend
  * `out_of_coverage` que sous les 1 000 séances de son GARCH (TTAN 489, 6525.T
  * 751) ; `non_positive_ebitda` sur le multiple (back #869) ne parle pas de
- * dette, comme le ferait la phrase de l'onglet Qualité.
+ * dette, comme le ferait la phrase de l'onglet Qualité. Le P/E d'une société
+ * en perte (back #872) n'avait aucune phrase : le code s'affichait.
  */
 export const CONCEPT_REASONS = {
   volatility: { out_of_coverage: 'Historique de cours trop court pour ce calcul.' },
   ev_ebitda: { non_positive_ebitda: 'Pas de multiple : EBITDA nul ou négatif.' },
+  pe_trailing: { non_positive_earnings: 'Pas de multiple : résultat net nul ou négatif.' },
 };
 
 export const UNKNOWN_REASON_PREFIX = 'Absent, raison servie :';
