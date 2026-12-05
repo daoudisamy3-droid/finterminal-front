@@ -2020,6 +2020,10 @@ Sous la phrase de couverture de « Vérifier des titres », sur `coverage.source
 
 Sous « Ventes / capitalisation » (en « points de base », plus « bps »), `InsiderStatsCard` écrit la capitalisation SERVIE (`signal.market_cap_usd`, en dollars par le nom du champ), sa source et sa date (back D102) : `utils/insiderMarketCap.js`. FMP, la voie de la production, ne date rien : « date non donnée par la source » ; le repli yfinance est daté, « UTC » écrit seulement sur un décalage nul. Serveur d'avant D102 : le montant seul. Aucun rapport recalculé, aucune couleur. Fixtures : `insiders_capitalisation_2026_12_05.json` (`gen_insiders_capitalisation_2026_12_05.py`, vraie route, NAVN) et `insiders_capitalisation_prod_2026_12_05.json` (bloc servi en production) ; `tests/initiesCapitalisation.test.jsx` (`check:unit`).
 
+### Marchés — la cotation du samedi écartée (F76)
+
+`change_unavailable_reason: "weekend_quote_discarded"` (back D103) s'écrit en français (`CHANGE_REASONS`), et `DiscardedQuoteNote` (sous les tableaux, via `MissingChangeNote`, et sous la paire de référence) nomme chaque point écarté avec son cours servi, puis d'où vient le cours affiché (`discarded_quote.replaced_by` : barre d'une heure du vendredi, ou dernière ligne quotidienne de semaine ; code inconnu gardé, absent = aucune phrase). Champ absent : rien. `ForexTable` écrit désormais la paire (« EUR/JPY ») et non le code Yahoo que le back sert sous `name`, qui écrasait le libellé. Fixture : `markets_weekend_2026_12_05.json` (`gen_markets_weekend_2026_12_05.py`, vraie route lancée un samedi), `check:markets-session` et `tests/marketsSession.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
