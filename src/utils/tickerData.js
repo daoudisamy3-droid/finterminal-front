@@ -95,6 +95,9 @@ export function extractQuote(response) {
     // Synthèse, qui lit `/ratios`, affichait 39,7. Le P/E se lit dans
     // `extractRatios`, une seule source pour tout l'écran (`check:header-pe`).
     timestamp: pick(d, 'timestamp', 'regularMarketTime'),
+    // Qui a répondu et l'heure du cours (F72) ; la voie FMP ne sert pas l'heure.
+    source: response.source ?? null,
+    pricedAt: pick(d, 'priced_at'),
   };
 }
 

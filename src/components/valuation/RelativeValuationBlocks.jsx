@@ -13,6 +13,7 @@ import { RiskCard } from '../risk/RiskCard';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { StatusNote } from './IntrinsicValueBlocks';
+import BandsCapitalisations from './BandsCapitalisations';
 import { useThemeColors } from '../../theme/useThemeColors';
 
 const SOURCE = 'SEC EDGAR (XBRL) et yfinance — calcul FinTerminal';
@@ -161,7 +162,7 @@ function BandStats({ band }) {
  * années. `n` est donc servi sur chaque bande : un quartile de 14 points ne se
  * lit pas comme un quartile de 20.
  */
-export function ValuationBandsBlock({ view }) {
+export function ValuationBandsBlock({ view, symbol }) {
   return (
     <RiskCard
       title="Bandes historiques de multiples"
@@ -179,6 +180,9 @@ export function ValuationBandsBlock({ view }) {
           </p>
           {view.marketValueShareBasis && (
             <p>Base d’actions de la capitalisation : {view.marketValueShareBasis}.</p>
+          )}
+          {view.marketValueShareBasisCode === 'shares_outstanding_diluted' && (
+            <BandsCapitalisations view={view} symbol={symbol} />
           )}
         </>
       }

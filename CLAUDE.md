@@ -2004,6 +2004,10 @@ Sur le bloc `session_check` de `/volatility`, `/risk-metrics` et `/volatility-co
 
 `non_positive_earnings` (back `#874`, `shape_version` v3) a sa phrase au survol de la case PER (`METRIC_UNAVAILABLE_REASONS`, `utils/watchlistMetrics.js`) ; avant, « raison non servie ». Fixture de la vraie route sur une base d'exemple : `watchlist_metrics_pe_2026_12_05.json` (`gen_watchlist_metrics_pe_2026_12_05.py`), lue par `check:watchlist-metrics`.
 
+### Valorisation › Bandes — les deux capitalisations (F72)
+
+Quand `market_value_share_basis` vaut `shares_outstanding_diluted`, `BandsCapitalisations.jsx` (sous « Base d’actions », pied de la carte) montre la capitalisation des multiples (actions, date du dépôt, date du cours) et celle de `/quote` (source, heure tranchée dans l'ISO). Mesuré au MCP le 2026-12-05 sur NAVN : 2,91 Md $ contre 7,74 Md $. La requête `/quote` est celle de l'en-tête de la fiche (même clé) ; la vue ne la lit que sur cette base. Ni rapport, ni écart, ni multiple recalculé, ni couleur : la correction du calcul est bloquée au back (D32-0). Cotation absente = « — » avec sa raison (`quoteCapitalisationView`). Fixture des vraies routes `bands_capitalisation_2026_12_05.json` (`gen_bands_capitalisation_2026_12_05.py` : NAVN, TTAN, AAPL témoin sur les actions à la clôture), `tests/bandesCapitalisations.test.jsx` (`check:unit`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
