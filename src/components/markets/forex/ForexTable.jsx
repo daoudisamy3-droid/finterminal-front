@@ -48,10 +48,12 @@ export default function ForexTable({ data }) {
 
   const rows = useMemo(() => {
     if (!data) return [];
+    // `name` après l'étalement : le back sert le code Yahoo (« USDCAD=X ») sous
+    // ce même nom, qui écrasait le libellé de la paire.
     return Object.entries(data).map(([key, item]) => ({
+      ...item,
       key,
       name: pairLabel(key, item?.name),
-      ...item,
     }));
   }, [data]);
 

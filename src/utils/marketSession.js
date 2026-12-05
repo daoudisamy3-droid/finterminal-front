@@ -11,6 +11,15 @@ const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})/;
 const CHANGE_REASONS = {
   official_quote_unavailable: 'cotation officielle non servie par la source',
   previous_close_unavailable: 'clôture précédente non servie par la source',
+  weekend_quote_discarded: 'cotation datée d’un samedi, marché fermé, écartée : la veille n’est pas établie',
+};
+
+/** D'où vient le cours affiché à la place du point écarté (`replaced_by`, D103). */
+const REPLACEMENTS = {
+  last_hourly_bar_before_weekly_close:
+    'le cours affiché est le dernier échange du vendredi, lu sur une barre d’une heure d’avant 17 h à New York',
+  last_weekday_daily_bar:
+    'le cours affiché vient de la dernière ligne quotidienne de semaine, faute de barre d’une heure du vendredi',
 };
 
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -36,6 +45,27 @@ export function changeReason(entry) {
   const code = entry.change_unavailable_reason;
   if (!code) return 'aucun motif servi';
   return CHANGE_REASONS[code] ?? code;
+}
+
+/**
+ * Les points écartés d'un bloc (`discarded_quote`), regroupés par jour et par
+ * remplacement : `[{ day, replacement, points: [{ label, price }] }]`. Le cours
+ * est celui servi ; un `replaced_by` absent ne donne aucune phrase.
+ */
+export function discardedQuotes(items) {
+  const lots = new Map();
+  for (const { label, entry } of items ?? []) {
+    const d = entry?.discarded_quote;
+    if (!d) continue;
+    const day = sessionDay(d.price_date);
+    const code = d.replaced_by;
+    const replacement = code ? REPLACEMENTS[code] ?? `remplacement : ${code}` : null;
+    const key = `${day}|${replacement}`;
+    if (!lots.has(key)) lots.set(key, { day, replacement, points: [] });
+    const { points } = lots.get(key);
+    if (!points.some((p) => p.label === label)) points.push({ label, price: isNumber(d.price) ? d.price : null });
+  }
+  return [...lots.values()];
 }
 
 /**

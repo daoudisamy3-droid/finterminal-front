@@ -1,5 +1,6 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import PositionBar from '../shared/PositionBar';
+import DiscardedQuoteNote from '../shared/DiscardedQuoteNote';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { veil } from '../../../theme/useThemeColors';
 import { changeReason, sessionLabel } from '../../../utils/marketSession';
@@ -106,6 +107,12 @@ export default function EurUsdHero({ data }) {
           )}
         </div>
       </div>
+
+      {pair.discarded_quote && (
+        <div className="mt-2 text-[11px]" style={{ color: C.textSecondary }}>
+          <DiscardedQuoteNote items={[{ label: 'EUR / USD', entry: pair }]} />
+        </div>
+      )}
 
       <div
         className="mt-5 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-5"

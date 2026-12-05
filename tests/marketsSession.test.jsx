@@ -3,6 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import F from '../scripts/fixtures/markets_session_2026_11_28.json';
+import W from '../scripts/fixtures/markets_weekend_2026_12_05.json';
 
 import EurUsdHero from '../src/components/markets/forex/EurUsdHero';
 import ForexTable from '../src/components/markets/forex/ForexTable';
@@ -80,6 +81,37 @@ describe('matières premières', () => {
   it('le bandeau date l’or, le WTI et le cuivre', () => {
     render(<CommoditiesKpiBanner data={data('commodities')} />);
     expect(screen.getAllByText('Séance du 27/11')).toHaveLength(3);
+  });
+});
+
+describe('cotation du samedi écartée (F76)', () => {
+  it('le tableau des devises dit pourquoi la variation manque et quel point est écarté', () => {
+    const { container } = render(<ForexTable data={W.forex.body.data} />);
+    expect(container.textContent).not.toContain('weekend_quote_discarded');
+    const note = screen.getByTestId('missing-change').textContent;
+    expect(note).toContain('cotation datée d’un samedi, marché fermé, écartée');
+    expect(note).toContain('Point daté du 05/12 écarté : ');
+    // La paire, pas le code Yahoo que le back sert sous `name`.
+    expect(note).toContain('EUR/JPY (173,25)');
+    expect(note).toContain('AUD/USD (0,6586)');
+    expect(container.textContent).not.toContain('=X');
+    expect(note).toContain('dernier échange du vendredi');
+  });
+
+  it('sans barre d’une heure : la ligne quotidienne est nommée', () => {
+    render(<ForexTable data={W.forex_sans_barre.body.data} />);
+    expect(screen.getByTestId('missing-change').textContent).toContain('dernière ligne quotidienne de semaine');
+  });
+
+  it('la paire de référence le dit aussi quand c’est elle qui est écartée', () => {
+    // Le 05/12 EUR/USD n’était pas visée : le composant reçoit une autre paire servie à sa place.
+    const { container } = render(<EurUsdHero data={{ 'EUR/USD': W.forex.body.data['AUD/USD'] }} />);
+    expect(container.textContent).toContain('Point daté du 05/12 écarté : EUR / USD (0,6586)');
+  });
+
+  it('rien d’écarté : aucune ligne', () => {
+    const { container } = render(<EurUsdHero data={W.forex.body.data} />);
+    expect(container.textContent).not.toContain('écarté');
   });
 });
 

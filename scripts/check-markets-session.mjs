@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { changeReason, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
+import { changeReason, discardedQuotes, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const F = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_session_2026_11_28.json'), 'utf-8'));
@@ -69,6 +69,33 @@ ok(changeReason({ percent_change: 0 }) === null, 'un zéro est une valeur');
 // --- le code : pas de flèche calculée sur une variation absente
 const hero = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'forex', 'EurUsdHero.jsx'), 'utf-8');
 ok(hero.includes('reason ? null : pair.percent_change >= 0'), 'EUR/USD : la flèche exige une variation');
+
+// --- F76 : la cotation du samedi écartée (fixture lue un samedi par la vraie route)
+const W = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_weekend_2026_12_05.json'), 'utf-8'));
+const SAMEDI = 'cotation datée d’un samedi, marché fermé, écartée : la veille n’est pas établie';
+const REMPLACE = {
+  forex: 'le cours affiché est le dernier échange du vendredi, lu sur une barre d’une heure d’avant 17 h à New York',
+  forex_sans_barre: 'le cours affiché vient de la dernière ligne quotidienne de semaine, faute de barre d’une heure du vendredi',
+};
+for (const key of ['forex', 'forex_sans_barre']) {
+  const items = Object.entries(W[key].body.data).map(([label, entry]) => ({ label, entry }));
+  const ecartes = items.filter(({ entry }) => entry.discarded_quote);
+  ok(ecartes.length > 0, `${key} : des cotations écartées`);
+  ok(ecartes.every(({ entry }) => changeReason(entry) === SAMEDI), `${key} : raison en français`);
+  const lots = discardedQuotes(items);
+  ok(lots.length === 1 && lots[0].day === '05/12', `${key} : un seul jour écarté`);
+  ok(lots[0]?.replacement === REMPLACE[key], `${key} : d'où vient le cours affiché`);
+  ok(
+    lots[0]?.points.length === ecartes.length
+      && ecartes.every(({ label, entry }) => lots[0].points.some((p) => p.label === label && p.price === entry.discarded_quote.price)),
+    `${key} : chaque point écarté avec son cours servi`,
+  );
+}
+const point = (extra) => [{ label: 'X', entry: { discarded_quote: { price_date: '2026-12-05', price: 1, ...extra } } }];
+ok(discardedQuotes(point({ replaced_by: 'xyz' }))[0].replacement === 'remplacement : xyz', 'remplacement inconnu : code gardé');
+ok(discardedQuotes(point({}))[0].replacement === null, 'remplacement absent : rien d’inventé');
+ok(discardedQuotes([{ label: 'X', entry: { discarded_quote: null } }]).length === 0, 'rien d’écarté, rien à dire');
+ok(discardedQuotes(Object.entries(F.forex.body.data).map(([label, entry]) => ({ label, entry }))).length === 0, 'champ absent, rien à dire');
 
 console.log(failed ? `${failed}/${n} vérifications en échec` : `OK — ${n}/${n} vérifications passent`);
 process.exit(failed ? 1 : 0);
