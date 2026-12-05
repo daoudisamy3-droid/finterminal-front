@@ -6,6 +6,7 @@ import { LoadingSkeleton, DataUnavailable, ExpandableCalc } from '../ui';
 import { degradedLabel, DEGRADED_REASONS } from '../portfolio/riskLabels';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import SessionCloseLines from '../portfolio/SessionCloseLines';
 
 const PARAM_DECIMALS = 6;
 
@@ -102,6 +103,12 @@ export default function VolatilityCard({ symbol }) {
         {currency || '—'} · séance close du {formatDateShort(asOf)} ·{' '}
         {formatNumber(coverage.returnsUsed, 0)} séances
       </div>
+
+      {data.sessionLines.length > 0 && (
+        <div className="mt-2">
+          <SessionCloseLines lines={data.sessionLines} />
+        </div>
+      )}
 
       {isNull ? (
         reason && <p className="text-xxs text-text-tertiary mt-2">{reason}</p>

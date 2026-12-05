@@ -1990,6 +1990,10 @@ Carte montée au défilement sous les deux cartes « prochain » (`<LazySection 
 
 Sous la bannière de volatilité de la carte « Risque » et dans l'encadré de tête des stress, sur le bloc `session_check` des MÊMES payloads `/portfolio/risk` et `/portfolio/stress/historical` (back D90-1 et D90-2) : aucune requête de plus. `utils/sessionClose.js` (pur, `sessionCloseLines(check, sujet)`, à reprendre pour la fiche en F65), rendu `components/portfolio/SessionCloseLines.jsx`, `tests/clotureManquanteRisque.test.jsx` (`check:unit`). Fixture des deux vraies routes sur un portefeuille d'EXEMPLE, sources réelles, variantes de la dernière séance d'`AIXA.DE` SIMULÉES : `gen_risk_session_2026_12_05.py`. Règles : une phrase par date de clôture, tickers dans l'ordre servi ; **la séance de la clé n'est jamais dite « la clôture manquante »** (la place a coté APRÈS la dernière clôture, pas forcément ce jour-là) ; `complete: true` ou bloc absent n'ajoutent rien ; une ligne non jugée dit « non vérifié » avec son motif, un code inconnu reste écrit.
 
+### Fiche action › Risque — quelle clôture manque (F65)
+
+Sur le bloc `session_check` de `/volatility`, `/risk-metrics` et `/volatility-cones` (back D90-3) : aucune requête de plus. Les trois normalisations (`extractVolatility`, `riskMetricsView`, `volatilityConesView`) passent par `sessionCloseLines` (F64) et rendent `sessionLines`, écrites par `SessionCloseLines` dans la carte GARCH, sous le bandeau de l'indice et au-dessus du tableau des cônes. `/risk-metrics` juge aussi l'INDICE, qui peut être seul en retard. Place sans calendrier (`6525.T`, `^N225`) = « non vérifié » ; un refus 404 de la GARCH ne porte pas le bloc. Fixture des trois vraies routes, variantes de la dernière séance SIMULÉES : `gen_ticker_session_2026_12_05.py` ; `tests/clotureManquanteFiche.test.jsx` (`check:unit`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

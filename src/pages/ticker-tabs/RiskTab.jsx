@@ -6,6 +6,7 @@ import ImpliedVolatilityCard from '../../components/risk/ImpliedVolatilityCard';
 import VolatilityConesCard from '../../components/risk/VolatilityConesCard';
 import IntradayVolatilityCard from '../../components/risk/IntradayVolatilityCard';
 import LazySection from '../../components/macro/LazySection';
+import SessionCloseLines from '../../components/portfolio/SessionCloseLines';
 import {
   BenchmarkStrip,
   DrawdownBlock,
@@ -81,6 +82,7 @@ function MeasuresView({ upperSymbol }) {
     body = (
       <div className="space-y-4">
         <BenchmarkStrip view={view} />
+        <SessionCloseLines lines={view.sessionLines} />
         <DrawdownBlock view={view} />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
           <div className="lg:col-span-2">

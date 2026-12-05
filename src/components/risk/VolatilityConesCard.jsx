@@ -1,6 +1,7 @@
 import { useTickerVolatilityCones } from '../../hooks/useTickerVolatilityCones';
 import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../ui';
 import { RiskCard } from './RiskCard';
+import SessionCloseLines from '../portfolio/SessionCloseLines';
 import {
   conePctText,
   coverageLine,
@@ -152,6 +153,11 @@ export default function VolatilityConesCard({ symbol }) {
         </>
       }
     >
+      {view.sessionLines.length > 0 && (
+        <div className="mb-3">
+          <SessionCloseLines lines={view.sessionLines} />
+        </div>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full border-collapse min-w-[760px]">
           <thead>

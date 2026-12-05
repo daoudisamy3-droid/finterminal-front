@@ -62,6 +62,7 @@
 
 import { formatNumber, formatPercent } from './format.js';
 import { observationsText } from './riskMetrics.js';
+import { sessionCloseLines } from './sessionClose.js';
 
 const isMissing = (v) => v === null || v === undefined || Number.isNaN(v);
 
@@ -207,6 +208,7 @@ export function volatilityConesView(response) {
     state: 'served',
     symbol: d.symbol ?? null,
     asOf: d.as_of ?? null,
+    sessionLines: sessionCloseLines(d.session_check, 'Cônes calculés'),
     computedAt: d.computed_at ?? null,
     currency: d.currency ?? null,
     exchangeTimezone: d.exchange_timezone ?? null,
