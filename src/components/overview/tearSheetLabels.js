@@ -44,7 +44,7 @@ export const CONCEPT_LABELS = {
   target_mean: 'Objectif de cours moyen des analystes',
   analyst_count: 'Nombre d’analystes',
   institutions_pct: 'Détenu par les institutions',
-  insiders_pct: 'Détenu par les dirigeants',
+  insiders_pct: 'Détenu par les initiés',
 };
 
 /** Les huit outils lus par la fiche, pour nommer celui qui n'a pas répondu. */
@@ -88,6 +88,12 @@ export const CONCEPT_REASONS = {
   volatility: { out_of_coverage: 'Historique de cours trop court pour ce calcul.' },
   ev_ebitda: { non_positive_ebitda: 'Pas de multiple : EBITDA nul ou négatif.' },
   pe_trailing: { non_positive_earnings: 'Pas de multiple : résultat net nul ou négatif.' },
+  // Les trois raisons de `/holders` (back #876).
+  insiders_pct: {
+    not_published_by_source: 'La source ne publie pas ce chiffre pour ce titre.',
+    out_of_bounds: 'La source sert une part impossible (hors de 0 à 100 %) : elle n’est pas reprise.',
+    source_unavailable: 'La source n’a pas répondu pour ce chiffre.',
+  },
 };
 
 export const UNKNOWN_REASON_PREFIX = 'Absent, raison servie :';
@@ -114,6 +120,11 @@ export const BETA_NOTE = (benchmark, frequency) =>
     .filter(Boolean)
     .join(', ');
 export const UNKNOWN_NATURE_PREFIX = 'nature servie :';
+// Yahoo compte les gros actionnaires parmi les « initiés » : OXY 26,8 % servis
+// le 2026-12-05, ≈ 0,5 % au groupe des dirigeants et 32,43 % à Berkshire dans
+// son proxy (`docs/phase0/part-dirigeants.md` du back).
+export const INSIDERS_LARGE_HOLDERS_NOTE =
+  'dirigeants, administrateurs et gros actionnaires (aux États-Unis, à partir de 10 % du capital) : ce n’est pas la part des seuls dirigeants';
 export const INSTITUTIONS_ABOVE_100_NOTE =
   'au-delà de 100 % : servi tel quel par la source, jamais borné.';
 

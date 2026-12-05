@@ -8,8 +8,9 @@
  * source, chemin) de chaque chiffre.
  *
  * Trois pièges mesurés sur la fixture, et qui décident du code :
- * - `insiders_pct` est une FRACTION (0,016 → 1,60 %), `institutions_pct` un
- *   POURCENTAGE (62,26 → 62,26 %) : le formateur suit `unit`, jamais le nom ;
+ * - `insiders_pct` était une FRACTION (0,016 → 1,60 %) et sort en POURCENTAGE
+ *   depuis le back #876, `institutions_pct` en pourcentage (62,26 → 62,26 %) :
+ *   le formateur suit `unit`, jamais le nom ;
  * - `volatility` est un GARCH(1,1) à un jour annualisé (`nature`), pas une
  *   volatilité réalisée sur un an : le libellé le dit ;
  * - le cours et l'objectif sont dans la devise de COTATION, les chiffres de
@@ -32,6 +33,7 @@ import {
   BETA_NOTE,
   CONCEPT_LABELS,
   CONCEPT_REASONS,
+  INSIDERS_LARGE_HOLDERS_NOTE,
   INSTITUTIONS_ABOVE_100_NOTE,
   MARKET_STATE_PREFIX,
   MISSING_INPUTS_PREFIX,
@@ -46,6 +48,7 @@ import {
 import { qualityReasonLabel, statusLabel } from '../components/quality/labels.js';
 
 export const GARCH_NATURE = 'garch_1_1_one_day_annualized';
+export const INSIDERS_NATURE = 'insiders_incl_large_holders';
 
 const QUOTE_CURRENCY_AMOUNTS = new Set(['price', 'high_52w', 'low_52w', 'target_mean']);
 const MULTIPLES = new Set(['pe_trailing', 'pe_forward', 'pb', 'ev_ebitda']);
@@ -127,6 +130,9 @@ function notesFor(concept, e) {
   }
   if (concept === 'volatility' && e.nature && e.nature !== GARCH_NATURE) {
     notes.push(`${UNKNOWN_NATURE_PREFIX} ${e.nature}`);
+  }
+  if (concept === 'insiders_pct' && e.nature && !isMissing(e.value)) {
+    notes.push(e.nature === INSIDERS_NATURE ? INSIDERS_LARGE_HOLDERS_NOTE : `${UNKNOWN_NATURE_PREFIX} ${e.nature}`);
   }
   if (concept === 'institutions_pct' && e.unit === 'percent' && typeof e.value === 'number' && e.value > 100) {
     notes.push(INSTITUTIONS_ABOVE_100_NOTE);

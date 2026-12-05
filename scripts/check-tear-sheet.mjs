@@ -13,7 +13,9 @@
  * `fixtures/tear_sheet_2026_12_05.json` (TTAN), après back `#869`
  * (`gen_tear_sheet_2026_12_05.py`). F68 :
  * `fixtures/tear_sheet_pe_2026_12_05.json` (TTAN), après back `#872`
- * (`gen_tear_sheet_pe_2026_12_05.py`).
+ * (`gen_tear_sheet_pe_2026_12_05.py`). F71 :
+ * `fixtures/tear_sheet_inities_2026_12_05.json` (EOG, OXY), après back `#876`
+ * (`gen_tear_sheet_inities_2026_12_05.py`).
  *
  *     node scripts/check-tear-sheet.mjs
  */
@@ -170,6 +172,38 @@ check('P/E vide avec sa raison servie',
 check('la phrase dit la perte, sans parler de dette', T4.pe_trailing.reasonText,
   'Pas de multiple : résultat net nul ou négatif.');
 
+console.log('\nF71 — la part des INITIÉS (back #876, shape_version 5)');
+const FX5 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_inities_2026_12_05.json'), 'utf-8'));
+const INSIDERS_NOTE =
+  'dirigeants, administrateurs et gros actionnaires (aux États-Unis, à partir de 10 % du capital) : ce n’est pas la part des seuls dirigeants';
+const E5 = rows(tearSheetView(FX5.EOG.body, ok));
+const O5 = rows(tearSheetView(FX5.OXY.body, ok));
+check('le libellé dit « initiés »', E5.insiders_pct.label, 'Détenu par les initiés');
+check('EOG : servi en POURCENTAGE, 0,285 → « 0,29 % » (et non 28,50 %)',
+  [FX5.EOG.body.data.shape_version, FX5.EOG.body.data.rubrics.consensus_ownership.insiders_pct.unit, E5.insiders_pct.text],
+  [5, 'percent', '0,29 %']);
+check('OXY : 26,807 → « 26,81 % »', O5.insiders_pct.text, '26,81 %');
+check('la phrase dit que les gros actionnaires y entrent', [E5.insiders_pct.notes, O5.insiders_pct.notes],
+  [[INSIDERS_NOTE], [INSIDERS_NOTE]]);
+check('provenance : lue dans les actionnaires', E5.insiders_pct.provenance,
+  'ticker_holders · yfinance · data.aggregate.insiders_ownership_pct');
+check('une fiche d’avant (profil, sans `nature`) ne reçoit pas la phrase', A.insiders_pct.notes, []);
+const withInsiders = (entry) => {
+  const data = FX5.EOG.body.data;
+  const consensus = { ...data.rubrics.consensus_ownership };
+  consensus.insiders_pct = { ...consensus.insiders_pct, ...entry };
+  return rows(tearSheetView({ data: { ...data, rubrics: { ...data.rubrics, consensus_ownership: consensus } } }, ok)).insiders_pct;
+};
+check('nature inconnue : dite telle que servie', withInsiders({ nature: 'autre' }).notes, ['nature servie : autre']);
+check('valeur absente : aucune phrase sur ce qu’elle compte', withInsiders({ value: null, unavailable_reason: 'out_of_bounds' }).notes, []);
+check('les trois raisons du back ont leur phrase',
+  ['not_published_by_source', 'out_of_bounds', 'source_unavailable'].map((c) => reasonText(c, 'insiders_pct')),
+  [
+    'La source ne publie pas ce chiffre pour ce titre.',
+    'La source sert une part impossible (hors de 0 à 100 %) : elle n’est pas reprise.',
+    'La source n’a pas répondu pour ce chiffre.',
+  ]);
+
 console.log('\nEOG — un émetteur US, qualité muette sur le poste');
 const eog = view('EOG');
 const E = rows(eog);
@@ -207,6 +241,7 @@ const allRows = [
   ...['TTAN', '6525.T'].map((k) => tearSheetView(FX2[k].body, ok)),
   tearSheetView(FX3.TTAN.body, ok),
   tearSheetView(FX4.TTAN.body, ok),
+  ...['EOG', 'OXY'].map((k) => tearSheetView(FX5[k].body, ok)),
 ].flatMap((v) => Object.values(rows(v)));
 check('aucun chiffre absent sans raison servie', allRows.filter((r) => !r.served && !r.reasonCode).length, 0);
 check('chaque raison servie dans la fixture a sa phrase',
