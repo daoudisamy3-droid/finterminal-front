@@ -1063,6 +1063,7 @@ export function valuationBandsView(payload) {
     asOf: d.as_of ?? null,
     priceBasis: priceBasisView(d.price_basis),
     marketValueShareBasis: shareBasisLabel(d.market_value_share_basis),
+    marketValueShareBasisCode: d.market_value_share_basis ?? null,
     marketValueShareBasisReason: valuationReasonLabel(d.market_value_share_basis_reason),
     marketData: {
       loaded: d.market_data?.status === 'loaded',
@@ -1082,6 +1083,32 @@ export function valuationBandsView(payload) {
     coverage: d.coverage ?? null,
     definitions: d.definitions ?? null,
     hasAnyBand: bands.some((b) => (b.distribution?.n ?? 0) > 0),
+  };
+}
+
+/**
+ * F72 — la capitalisation de la cotation (`/quote`), à côté de celle des
+ * multiples. Mesuré le 2026-12-05 sur NAVN : 2,91 Md $ sur la moyenne diluée de
+ * l'exercice de son introduction en bourse, 7,74 Md $ à la cotation. Les deux
+ * sont montrées telles que servies ; aucune n'est jugée ni rapportée à l'autre
+ * (la correction du calcul est bloquée au back, D32-0).
+ *
+ * `state` est l'état de la requête (`isLoading`, `isError`, `data` d'`extractQuote`).
+ */
+export function quoteCapitalisationView(state, currency) {
+  const { data, isLoading, isError } = state ?? {};
+  const missing = (reason) => ({ text: '—', reason, source: null, at: null });
+  if (isLoading) return missing('lecture de la cotation en cours');
+  if (isError) return missing('cotation non lue (source ou serveur injoignable)');
+  if (!data) return missing('la source de la cotation n’a rien rendu');
+  if (data.marketCap === null || data.marketCap === undefined) {
+    return missing('capitalisation non servie par la cotation');
+  }
+  return {
+    text: formatValuation(data.marketCap, 'amount', currency),
+    reason: null,
+    source: data.source ?? null,
+    at: data.pricedAt ?? null,
   };
 }
 
