@@ -1,0 +1,38 @@
+{
+ "_provenance": "vraie route /api/v1/markets/ipo-calendar du back (main apres #887), vrai FinnhubClient, seul son transport HTTP remplace (reponses SIMULEES, pas de cle sur le poste), produit le 2026-12-05T20:29Z ; voir gen_ipo_calendar_2026_12_05.py",
+ "vide": {
+  "http_status": 200,
+  "body": {
+   "source": "finnhub",
+   "data": [],
+   "cached": false
+  }
+ },
+ "forme_inattendue": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "unavailable_reason": "unexpected_shape",
+   "received_keys": [
+    "error"
+   ]
+  }
+ },
+ "source_muette": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "unavailable_reason": "source_unavailable"
+  }
+ },
+ "sans_client": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": [],
+   "unavailable_reason": "client_missing"
+  }
+ }
+}

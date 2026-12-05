@@ -75,15 +75,15 @@ export default function IpoTab() {
   if (view.state === 'unavailable') {
     return (
       <Message title="Calendrier des IPO indisponible">
-        Finnhub n’a pas répondu ou n’est pas configuré sur le serveur. Ce n’est pas
-        l’absence d’introductions en bourse.
+        {view.why} Ce n’est pas l’absence d’introductions en bourse.
       </Message>
     );
   }
   if (view.state === 'empty') {
     return (
-      <Message title="Aucune introduction en bourse annoncée sur les 30 prochains jours">
-        Source : {view.source ?? '—'} · {cacheLabel(view.cached) ?? ''}
+      <Message title="Finnhub ne liste aucune introduction en bourse sur les 30 prochains jours">
+        Ce n’est pas la preuve qu’aucune n’est prévue. Source : {view.source ?? '—'} ·{' '}
+        {cacheLabel(view.cached) ?? ''}
       </Message>
     );
   }
