@@ -15,7 +15,9 @@
  * `fixtures/tear_sheet_pe_2026_12_05.json` (TTAN), après back `#872`
  * (`gen_tear_sheet_pe_2026_12_05.py`). F71 :
  * `fixtures/tear_sheet_inities_2026_12_05.json` (EOG, OXY), après back `#876`
- * (`gen_tear_sheet_inities_2026_12_05.py`).
+ * (`gen_tear_sheet_inities_2026_12_05.py`). F70 :
+ * `fixtures/tear_sheet_volatilite_2026_12_05.json` (AIXA.DE)
+ * (`gen_tear_sheet_volatilite_2026_12_05.py`).
  *
  *     node scripts/check-tear-sheet.mjs
  */
@@ -204,6 +206,14 @@ check('les trois raisons du back ont leur phrase',
     'La source n’a pas répondu pour ce chiffre.',
   ]);
 
+console.log('\nF70 — la volatilité vide d’AIXA.DE : un ajustement dégénéré');
+const FX6 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_volatilite_2026_12_05.json'), 'utf-8'));
+const A6 = rows(tearSheetView(FX6['AIXA.DE'].body, ok));
+check('volatilité vide avec sa raison servie', [A6.volatility.served, A6.volatility.reasonCode], [false, 'degenerate_fit']);
+check('la phrase dit le calcul, ni source muette ni historique court', A6.volatility.reasonText,
+  'Le calcul n’a pas trouvé de réglage exploitable sur cet historique : la source a répondu et l’historique est assez long.');
+check('aucun symbole grec à l’écran', /\p{Script=Greek}/u.test(A6.volatility.reasonText ?? ''), false);
+
 console.log('\nEOG — un émetteur US, qualité muette sur le poste');
 const eog = view('EOG');
 const E = rows(eog);
@@ -242,6 +252,7 @@ const allRows = [
   tearSheetView(FX3.TTAN.body, ok),
   tearSheetView(FX4.TTAN.body, ok),
   ...['EOG', 'OXY'].map((k) => tearSheetView(FX5[k].body, ok)),
+  tearSheetView(FX6['AIXA.DE'].body, ok),
 ].flatMap((v) => Object.values(rows(v)));
 check('aucun chiffre absent sans raison servie', allRows.filter((r) => !r.served && !r.reasonCode).length, 0);
 check('chaque raison servie dans la fixture a sa phrase',
