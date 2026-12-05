@@ -85,7 +85,13 @@ export const TEAR_SHEET_REASONS = {
  * en perte (back #872) n'avait aucune phrase : le code s'affichait.
  */
 export const CONCEPT_REASONS = {
-  volatility: { out_of_coverage: 'Historique de cours trop court pour ce calcul.' },
+  volatility: {
+    out_of_coverage: 'Historique de cours trop court pour ce calcul.',
+    // Servi sur AIXA.DE le 2026-12-05 : le code s'affichait. Les 1 000 séances
+    // sont là (sinon `out_of_coverage`), c'est l'ajustement du GARCH qui sort.
+    degenerate_fit:
+      'Le calcul n’a pas trouvé de réglage exploitable sur cet historique : la source a répondu et l’historique est assez long.',
+  },
   ev_ebitda: { non_positive_ebitda: 'Pas de multiple : EBITDA nul ou négatif.' },
   pe_trailing: { non_positive_earnings: 'Pas de multiple : résultat net nul ou négatif.' },
   // Les trois raisons de `/holders` (back #876).

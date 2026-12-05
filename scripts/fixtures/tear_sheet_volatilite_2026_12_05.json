@@ -1,0 +1,307 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/tear-sheet du back (main), application montee dans le processus, vrai YFinanceService ; poste sans FMP ni SEC ; lu le 2026-12-05",
+  "AIXA.DE": {
+    "http_status": 200,
+    "body": {
+      "source": "composition",
+      "data": {
+        "shape_version": 5,
+        "symbol": "AIXA.DE",
+        "notice": "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : chaque valeur porte l'outil, la source et le chemin qui la servent. Aucune note globale, aucun jugement, aucun avis d'achat.",
+        "rules": {
+          "price_and_market_cap": "ticker_quote seul (le profil FMP peut servir une autre séance)",
+          "beta": "ticker_risk_metrics seul, avec son indice ; hebdomadaire quand titre et indice ne clôturent pas dans le même fuseau",
+          "volatility": "GARCH(1,1) à un jour, annualisé — pas une volatilité réalisée sur un an",
+          "measured_in": "docs/phase0/fiche-synthese.md"
+        },
+        "rubrics": {
+          "identity": {
+            "name": {
+              "value": "AIXTRON SE",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.longName",
+              "unavailable_reason": null
+            },
+            "sector": {
+              "value": "Technology",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.sector",
+              "unavailable_reason": null
+            },
+            "country": {
+              "value": "Germany",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.country",
+              "unavailable_reason": null
+            },
+            "currency": {
+              "value": "EUR",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.currency",
+              "unavailable_reason": null
+            },
+            "exchange": {
+              "value": "XETRA",
+              "tool": "ticker_profile",
+              "source": "yfinance",
+              "path": "data.fullExchangeName",
+              "unavailable_reason": null
+            }
+          },
+          "price": {
+            "price": {
+              "value": 28.68,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].price",
+              "unavailable_reason": null,
+              "priced_at": "2026-12-04T16:35:11+00:00",
+              "market_state": "CLOSED"
+            },
+            "market_cap": {
+              "value": 3234698496,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].marketCap",
+              "unavailable_reason": null
+            },
+            "high_52w": {
+              "value": 62.66,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].yearHigh",
+              "unavailable_reason": null
+            },
+            "low_52w": {
+              "value": 16.315,
+              "tool": "ticker_quote",
+              "source": "yfinance",
+              "path": "data[0].yearLow",
+              "unavailable_reason": null
+            }
+          },
+          "valuation": {
+            "pe_trailing": {
+              "value": 39.833332,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.trailingPE",
+              "unavailable_reason": null
+            },
+            "pe_forward": {
+              "value": 18.199354,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.forwardPE",
+              "unavailable_reason": null
+            },
+            "pb": {
+              "value": 3.1767833,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.priceToBook",
+              "unavailable_reason": null
+            },
+            "ev_ebitda": {
+              "value": 20.962,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.enterpriseToEbitda",
+              "unavailable_reason": null
+            },
+            "dividend_yield": {
+              "value": 0.51,
+              "tool": "ticker_ratios",
+              "source": "yfinance",
+              "path": "data.dividendYield",
+              "unavailable_reason": null,
+              "unit": "percent"
+            }
+          },
+          "quality": {
+            "roic": {
+              "value": null,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].roic.value",
+              "unavailable_reason": "current_debt_not_reported",
+              "fiscal_year": 2025,
+              "currency": "EUR",
+              "missing_inputs": [
+                "current_debt[2025]"
+              ],
+              "unit": "fraction"
+            },
+            "interest_coverage": {
+              "value": 133.51439299123905,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].solvency.interest_coverage.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2025,
+              "currency": "EUR",
+              "missing_inputs": []
+            },
+            "net_debt_to_ebitda": {
+              "value": -0.8530784564769947,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].solvency.net_debt_to_ebitda.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2025,
+              "currency": "EUR",
+              "missing_inputs": []
+            },
+            "piotroski": {
+              "value": 5,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].piotroski.score",
+              "unavailable_reason": null,
+              "fiscal_year": 2025,
+              "currency": "EUR",
+              "missing_inputs": [],
+              "criteria_evaluated": 9,
+              "criteria_total": 9
+            },
+            "altman_z": {
+              "value": 12.861209697378039,
+              "tool": "ticker_quality",
+              "source": "yfinance",
+              "path": "data.years[0].altman.z_double_prime.value",
+              "unavailable_reason": null,
+              "fiscal_year": 2025,
+              "currency": "EUR",
+              "missing_inputs": [],
+              "variant": "z_double_prime"
+            }
+          },
+          "risk": {
+            "volatility": {
+              "value": null,
+              "tool": "ticker_volatility",
+              "source": "yfinance",
+              "path": "data.garch.volatility.annualized_pct",
+              "unavailable_reason": "degenerate_fit",
+              "nature": "garch_1_1_one_day_annualized",
+              "unit": "percent",
+              "currency": "EUR"
+            },
+            "beta": {
+              "value": 1.338800790460191,
+              "tool": "ticker_risk_metrics",
+              "source": "yfinance",
+              "path": "data.regression.daily.beta.value",
+              "unavailable_reason": null,
+              "benchmark": "^GDAXI",
+              "frequency": "daily"
+            },
+            "max_drawdown": {
+              "value": -75.9393238335291,
+              "tool": "ticker_risk_metrics",
+              "source": "yfinance",
+              "path": "data.drawdown.max_drawdown_pct",
+              "unavailable_reason": null,
+              "unit": "percent"
+            }
+          },
+          "consensus_ownership": {
+            "target_mean": {
+              "value": 44.98,
+              "tool": "ticker_price_target",
+              "source": "yfinance",
+              "path": "data[0].targetConsensus",
+              "unavailable_reason": null
+            },
+            "analyst_count": {
+              "value": 15,
+              "tool": "ticker_price_target",
+              "source": "yfinance",
+              "path": "data[0].numberOfAnalystOpinions",
+              "unavailable_reason": null
+            },
+            "institutions_pct": {
+              "value": 62.239,
+              "tool": "ticker_holders",
+              "source": "yfinance",
+              "path": "data.aggregate.institutional_ownership_pct",
+              "unavailable_reason": null,
+              "unit": "percent"
+            },
+            "insiders_pct": {
+              "value": 1.598,
+              "tool": "ticker_holders",
+              "source": "yfinance",
+              "path": "data.aggregate.insiders_ownership_pct",
+              "unavailable_reason": null,
+              "unit": "percent",
+              "nature": "insiders_incl_large_holders"
+            }
+          }
+        },
+        "coverage": {
+          "concepts": 26,
+          "served": 24,
+          "null": 2
+        },
+        "tools": {
+          "ticker_profile": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_quote": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_ratios": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_quality": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_volatility": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_risk_metrics": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_price_target": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          },
+          "ticker_holders": {
+            "http_status": 200,
+            "source": "yfinance",
+            "error": null,
+            "detail": null
+          }
+        },
+        "tools_unavailable": []
+      },
+      "symbol": "AIXA.DE",
+      "family": "tear_sheet"
+    }
+  }
+}
