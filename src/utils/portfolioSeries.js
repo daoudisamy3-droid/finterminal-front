@@ -78,7 +78,8 @@ export function normalizePortfolioHistory(payload) {
 }
 
 /**
- * `/portfolio/benchmark` — forme v3.
+ * `/portfolio/benchmark` — forme v4 (la v3 reste lue : v4 n'ajoute que la
+ * datation du cours de l'indice).
  *
  * Ici `carried_forward` EST un booléen par point, là où `/history` sert une
  * liste. La différence de forme dit la différence de fond : la courbe de valeur
@@ -137,7 +138,19 @@ export function normalizePortfolioBenchmark(payload) {
       units: benchmark.units ?? null,
       firstPriceNative: benchmark.first_price_native ?? null,
       lastPriceNative: benchmark.last_price_native ?? null,
+      // v4 (back D91-1) : de quel jour date ce cours, et d'où il vient.
+      lastPriceDate: benchmark.last_price_date ?? null,
+      lastPriceSource: benchmark.last_price_source ?? null,
+      lastPricePricedAt: benchmark.last_price_priced_at ?? null,
     },
+    // Bloc absent avant la v4 ; `closeBehind: null` = non jugé, jamais « à jour ».
+    sessionCheck: payload.session_check
+      ? {
+          session: payload.session_check.session ?? null,
+          exchangeCalendar: payload.session_check.exchange_calendar ?? null,
+          closeBehind: payload.session_check.close_behind ?? null,
+        }
+      : null,
     // EN POINTS de pourcentage, pas en pourcentage. Le champ est déjà multiplié
     // par 100 côté back : 0,4770 - 0,3857 = 0,0913 sert 9,1310. Le passer à
     // `formatPercent` afficherait « +913,10 % ». Le composant le rend avec

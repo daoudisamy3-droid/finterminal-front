@@ -3,6 +3,7 @@ import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../ui';
 import { usePortfolioBenchmark } from '../../hooks/usePortfolioBenchmark';
 import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { benchmarkPriceLine } from '../../utils/benchmarkPriceDate';
 import {
   benchmarkMethodLabel,
   priceSeriesLabel,
@@ -170,6 +171,7 @@ export default function PerformanceHeader() {
   } = data;
 
   const muted = horizonWarning === true;
+  const priceLine = benchmarkPriceLine(data);
 
   // La fenêtre du taux BENCHMARK se lit à la RACINE : le bloc `benchmark` n'en
   // porte pas. Le bloc `portfolio` en a un, identique — on le lit là où il est
@@ -283,6 +285,11 @@ export default function PerformanceHeader() {
           }
         />
       </div>
+
+      {/* « valorisé au » date le portefeuille ; l'indice a sa propre date (F61). */}
+      {priceLine && (
+        <p className="text-xxs text-text-secondary leading-relaxed">{priceLine}</p>
+      )}
 
       {/* LES RÉSERVES, SERVIES VERBATIM. Elles sont quatre : trois asymétries
           qui jouent toutes en faveur du benchmark, plus l'avertissement
