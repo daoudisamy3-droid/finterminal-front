@@ -23,6 +23,19 @@ function Pct({ value }) {
   );
 }
 
+// F73 : la base est une perte ou zéro — aucun pourcentage, aucune couleur.
+function LossBase({ lossBase }) {
+  return (
+    <>
+      <span className="text-text-secondary">—</span>
+      <span className="block text-xxs text-text-tertiary font-sans">{lossBase.reason}</span>
+      <span className="block text-xxs text-text-tertiary whitespace-nowrap">
+        BPA : {lossBase.amounts}
+      </span>
+    </>
+  );
+}
+
 function Frame({ children, sourceLabel }) {
   return (
     <div className="bg-bg-card border border-border rounded-card overflow-hidden">
@@ -104,7 +117,7 @@ export default function GrowthEstimatesTable({ symbol }) {
                   )}
                 </td>
                 <td className="py-2 px-4 text-right font-mono font-tabular text-[13px]">
-                  <Pct value={row.stock} />
+                  {row.lossBase ? <LossBase lossBase={row.lossBase} /> : <Pct value={row.stock} />}
                 </td>
                 {view.showIndex && (
                   <td className="py-2 px-4 text-right font-mono font-tabular text-[13px]">
@@ -127,7 +140,8 @@ export default function GrowthEstimatesTable({ symbol }) {
         </table>
       </div>
       <p className="px-4 py-2 border-t border-border text-xxs text-text-tertiary leading-relaxed">
-        Croissance publiée par la source, non recalculée. « — » : aucune
+        Croissance publiée par la source, non recalculée. « — »
+        {view.rows.some((r) => r.lossBase) ? ' sans autre mention' : ''} : aucune
         estimation publiée pour la période.{' '}
         {growthIndexNote(view, symbol)}
       </p>

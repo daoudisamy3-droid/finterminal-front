@@ -76,6 +76,15 @@ export function periodLabel(code) {
   return PERIOD_LABELS[code] ?? null;
 }
 
+// F73 : la base d'une croissance n'est pas toujours « l'an passé ». Sur `+1y`
+// c'est la prévision de l'exercice EN COURS (ARDX : −0,213 $), pas un réalisé.
+export const GROWTH_LOSS_REASONS = {
+  '0q': { loss: 'Le même trimestre un an plus tôt était en perte', zero: 'Le même trimestre un an plus tôt avait un BPA nul' },
+  '+1q': { loss: 'Le même trimestre un an plus tôt était en perte', zero: 'Le même trimestre un an plus tôt avait un BPA nul' },
+  '0y': { loss: 'L’exercice précédent était en perte', zero: 'L’exercice précédent avait un BPA nul' },
+  '+1y': { loss: 'L’exercice en cours est attendu en perte', zero: 'L’exercice en cours est attendu avec un BPA nul' },
+};
+
 // Le symbole de référence de `growth-estimates` est AFFICHÉ TEL QUEL (c'est
 // celui que Yahoo sert) ; cette table ne fait qu'y accoler un nom lisible.
 // Mesuré le 2026-09-16 : `SP5` sur AAPL, EOG, RIO, mais aussi RIO.L et AIXA.DE.
