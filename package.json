@@ -46,6 +46,7 @@
     "check:quarters-10q": "node scripts/check-quarters-10q.mjs",
     "check:presented-statements": "node scripts/check-presented-statements.mjs",
     "check:revenue-segments": "node scripts/check-revenue-segments.mjs",
+    "check:earnings-documents": "node scripts/check-earnings-documents.mjs",
     "check:foreign-reports": "node scripts/check-foreign-reports.mjs",
     "check:screener-global": "node scripts/check-screener-global.mjs",
     "check:screener-ff48": "node scripts/check-screener-ff48.mjs",

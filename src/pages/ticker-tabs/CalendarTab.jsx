@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import LazySection from '../../components/macro/LazySection';
+import EarningsDocumentsCard from '../../components/calendar/EarningsDocumentsCard';
 import ForeignReportsCard from '../../components/calendar/ForeignReportsCard';
 import NextEarningsCard from '../../components/calendar/NextEarningsCard';
 import KeyDatesCard from '../../components/calendar/KeyDatesCard';
@@ -26,6 +27,11 @@ export default function CalendarTab() {
         <NextEarningsCard symbol={upperSymbol} currency={reportingCurrency} />
         <NextDividendCard symbol={upperSymbol} currency={currency} />
       </div>
+
+      {/* Rapports et communiqués 10-Q / 10-K (F63) : même requête que les 6-K. */}
+      <LazySection id="calendar-earnings-documents">
+        {(visible) => visible && <EarningsDocumentsCard key={upperSymbol} symbol={upperSymbol} />}
+      </LazySection>
 
       {/* Dates clés (F2-d) : autre source que les deux cartes ci-dessus. */}
       <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="full" />
