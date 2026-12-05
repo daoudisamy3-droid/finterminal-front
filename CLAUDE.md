@@ -2012,6 +2012,10 @@ Quand `market_value_share_basis` vaut `shares_outstanding_diluted`, `BandsCapita
 
 Dans « Croissance attendue du BPA », quand `base_not_positive === true` (back D100), la cellule du titre montre « — » sans couleur, la raison et `BPA : base → prévision` à quatre décimales, dans `eps_currency` (nu si `null`) ; l'indice reste. La phrase suit la période (`GROWTH_LOSS_REASONS`) : sur `+1y` la base est la **prévision** de l'exercice en cours, jamais « l'an passé » ; une base à zéro n'est pas une « perte ». Base non lue ou serveur d'avant D100 : rien ne change. Fixture de la vraie route `growth_perte_2026_12_05.json` (`gen_growth_perte_2026_12_05.py`), `check:analysts`, `tests/croissanceDepuisPerte.test.jsx`.
 
+### Exclusions — lue ne veut pas dire relue (F74)
+
+Sous la phrase de couverture de « Vérifier des titres », sur `coverage.sources_not_reverified` du MÊME payload `/exclusions/check` (back D101) : aucune requête de plus. `notReverifiedLines` (`utils/exclusions.js`) écrit une phrase par source SERVIE, dans l'ordre servi (nom, date de dernière vérification, âge servi, « sa dernière liste lue reste celle utilisée ») ; sans date, « inconnue », jamais un âge. Liste vide ou clé absente (serveur d'avant D101) = rien ; `null` = « le serveur ne dit pas », jamais « toutes relues ». Aucun seuil recopié, aucune couleur. Fixture de la vraie route sur la base d'exemple `exclusions_relecture_2026_12_05.json` (`gen_exclusions_relecture_2026_12_05.py`), `check:exclusions`, `tests/exclusionsNonRelues.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -61,6 +61,9 @@ export const SOURCE_OUTCOMES = {
 
 export const SOURCE_NEVER_READ = 'jamais lue : aucune liste de cette source n’est servie';
 
+/** `/exclusions/check` quand le serveur ne sait pas dire quelles listes il a revérifiées. */
+export const REVERIFICATION_NOT_SAID = 'Le serveur ne dit pas si chaque liste a été vérifiée récemment.';
+
 /** Les refus des trois routes, toutes en 200. */
 export const EXCLUSION_REFUSALS = {
   store_unreachable: {
