@@ -382,6 +382,11 @@ export function PeersBlock({ view }) {
                 </td>
                 <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
                   {m.targetText}
+                  {m.targetReason && (
+                    <span className="block text-xxs text-text-tertiary font-sans leading-snug">
+                      {m.targetReason}
+                    </span>
+                  )}
                 </td>
                 <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
                   {m.peerQ1Text}

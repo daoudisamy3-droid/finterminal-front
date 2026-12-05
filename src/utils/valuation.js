@@ -75,6 +75,7 @@ import {
   statusLabel,
   taxonomyLabel,
   valuationReasonLabel,
+  ownMultipleReasonLabel,
 } from '../components/valuation/labels.js';
 
 export const isMissing = (value) =>
@@ -1105,7 +1106,10 @@ export function relativeValuationView(payload) {
       definition: m?.definition ?? null,
       target: m?.target ?? null,
       targetText: formatValuation(m?.target, 'multiple'),
-      peerMedian: m?.peer_median ?? null,
+      // `reason` ci-dessous parle des PAIRS ; celle-ci de la seule case vide
+      // de l'émetteur.
+      targetReason: isMissing(m?.target) ? ownMultipleReasonLabel(m?.target_reason) : null,
+      peerMedian:m?.peer_median ?? null,
       peerMedianText: formatValuation(m?.peer_median, 'multiple'),
       peerQ1: m?.peer_q1 ?? null,
       peerQ1Text: formatValuation(m?.peer_q1, 'multiple'),

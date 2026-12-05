@@ -1,0 +1,474 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/relative-valuation du back (main apres #870), application montee dans le processus, vrais SEC et Yahoo ; liste des pairs et secteur recopies du MCP (poste sans base), selection null ; lu le 2026-12-05",
+  "TTAN": {
+    "http_status": 200,
+    "body": {
+      "source": "edgar",
+      "data": {
+        "entity_name": "ServiceTitan, Inc.",
+        "cik": "0001638826",
+        "cik_source": {
+          "cik": "0001638826",
+          "entity_name": "ServiceTitan, Inc.",
+          "origin": "company_tickers_json",
+          "substituted": false
+        },
+        "taxonomy": "us-gaap",
+        "currency": "USD",
+        "price_basis": {
+          "usable": true,
+          "reason": null,
+          "presentation_currency": "USD",
+          "quote_currency": "USD",
+          "annual_report_form": "10-K",
+          "price_source": "yfinance",
+          "price_series": "close_split_adjusted_only",
+          "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+          "price_cutoff": "2026-12-04"
+        },
+        "computed_at": "2026-12-05",
+        "peers": {
+          "status": "partial",
+          "peers_requested": [
+            "ACIW",
+            "AGYS",
+            "ALRM",
+            "AMPL",
+            "APPF",
+            "APPN",
+            "ASAN",
+            "AUR",
+            "AVPT",
+            "BILL"
+          ],
+          "peers_comparable": [
+            "ACIW",
+            "AGYS",
+            "ALRM",
+            "AMPL",
+            "APPF",
+            "APPN",
+            "AUR",
+            "AVPT",
+            "BILL"
+          ],
+          "selection": null,
+          "multiples": {
+            "pe": {
+              "definition": "capitalisation / résultat net (part du groupe)",
+              "target": null,
+              "target_reason": "non_positive_earnings",
+              "peer_median": 71.0462472142224,
+              "peer_q1": 33.461477243206154,
+              "peer_q3": 108.23382861040105,
+              "peers_used": [
+                "ACIW",
+                "AGYS",
+                "ALRM",
+                "APPF",
+                "APPN",
+                "AVPT"
+              ],
+              "premium_pct": null,
+              "reason": null
+            },
+            "pfcf": {
+              "definition": "capitalisation / (flux d'exploitation − capex)",
+              "target": 67.54010156857778,
+              "target_reason": null,
+              "peer_median": 41.02008689651262,
+              "peer_q1": 22.552835166443835,
+              "peer_q3": 54.60091418084835,
+              "peers_used": [
+                "ACIW",
+                "AGYS",
+                "ALRM",
+                "AMPL",
+                "APPF",
+                "APPN",
+                "AVPT",
+                "BILL"
+              ],
+              "premium_pct": 64.7,
+              "reason": null
+            },
+            "pb": {
+              "definition": "capitalisation / fonds propres",
+              "target": 4.668496957234398,
+              "target_reason": null,
+              "peer_median": 6.209735825205893,
+              "peer_q1": 3.533180286637886,
+              "peer_q3": 10.251711301939494,
+              "peers_used": [
+                "ACIW",
+                "AGYS",
+                "ALRM",
+                "AMPL",
+                "APPF",
+                "AUR",
+                "AVPT",
+                "BILL"
+              ],
+              "premium_pct": -24.8,
+              "reason": null
+            },
+            "ev_ebitda": {
+              "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+              "target": null,
+              "target_reason": "non_positive_ebitda",
+              "peer_median": null,
+              "peer_q1": null,
+              "peer_q3": null,
+              "peers_used": [
+                "ACIW",
+                "APPN"
+              ],
+              "premium_pct": null,
+              "reason": "fewer_than_three_comparable_peers"
+            }
+          }
+        },
+        "sector": {
+          "status": "missing_inputs",
+          "sector": "Information Technology",
+          "reason": null,
+          "taxonomy": "us-gaap",
+          "year": 2026,
+          "period_end": "2026-01-31",
+          "metrics": {
+            "payout_ratio": {
+              "definition": "dividendes versés / résultat net",
+              "value": null,
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null,
+              "percentile": null,
+              "reason": "fewer_than_twenty_sector_issuers"
+            },
+            "fcf_dividend_coverage": {
+              "definition": "(flux d'exploitation − capex) / dividendes versés",
+              "value": null,
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null,
+              "percentile": null,
+              "reason": "fewer_than_twenty_sector_issuers"
+            },
+            "shares_change_pct": {
+              "definition": "variation du nombre d'actions d'un exercice à l'autre, en %",
+              "value": 119.17407506668319,
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null,
+              "percentile": null,
+              "reason": "fewer_than_twenty_sector_issuers"
+            }
+          },
+          "period_annual": "CY2025",
+          "period_instant": "CY2025Q4I",
+          "frames_requested": 13,
+          "issuers_in_frames": 6653,
+          "issuers_with_sector": 0
+        },
+        "definitions": {
+          "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+          "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+          "source": "docs/relative-valuation.md"
+        }
+      },
+      "symbol": "TTAN",
+      "family": "relative_valuation"
+    }
+  },
+  "MPWR": {
+    "http_status": 200,
+    "body": {
+      "source": "edgar",
+      "data": {
+        "entity_name": "Monolithic Power Systems, Inc.",
+        "cik": "0001280452",
+        "cik_source": {
+          "cik": "0001280452",
+          "entity_name": "Monolithic Power Systems, Inc.",
+          "origin": "company_tickers_json",
+          "substituted": false
+        },
+        "taxonomy": "us-gaap",
+        "currency": "USD",
+        "price_basis": {
+          "usable": true,
+          "reason": null,
+          "presentation_currency": "USD",
+          "quote_currency": "USD",
+          "annual_report_form": "10-K",
+          "price_source": "yfinance",
+          "price_series": "close_split_adjusted_only",
+          "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+          "price_cutoff": "2026-12-04"
+        },
+        "computed_at": "2026-12-05",
+        "peers": {
+          "status": "computed",
+          "peers_requested": [
+            "ADI",
+            "ALAB",
+            "CBRS",
+            "CRDO",
+            "ENTG",
+            "FSLR",
+            "GFS",
+            "KLAC",
+            "LSCC",
+            "MCHP"
+          ],
+          "peers_comparable": [
+            "ADI",
+            "ALAB",
+            "CRDO",
+            "ENTG",
+            "FSLR",
+            "KLAC",
+            "LSCC",
+            "MCHP"
+          ],
+          "selection": null,
+          "multiples": {
+            "pe": {
+              "definition": "capitalisation / résultat net (part du groupe)",
+              "target": 105.00270350810267,
+              "target_reason": null,
+              "peer_median": 71.44133000909518,
+              "peer_q1": 38.00797195581501,
+              "peer_q3": 149.5871942810087,
+              "peers_used": [
+                "ADI",
+                "ALAB",
+                "CRDO",
+                "ENTG",
+                "FSLR",
+                "KLAC",
+                "LSCC",
+                "MCHP"
+              ],
+              "premium_pct": 47.0,
+              "reason": null
+            },
+            "pfcf": {
+              "definition": "capitalisation / (flux d'exploitation − capex)",
+              "target": 97.95627844999868,
+              "target_reason": null,
+              "peer_median": 48.557663643223165,
+              "peer_q1": 36.920949418873306,
+              "peer_q3": 76.23640720025291,
+              "peers_used": [
+                "ADI",
+                "ALAB",
+                "CRDO",
+                "ENTG",
+                "FSLR",
+                "KLAC",
+                "LSCC",
+                "MCHP"
+              ],
+              "premium_pct": 101.7,
+              "reason": null
+            },
+            "pb": {
+              "definition": "capitalisation / fonds propres",
+              "target": 18.47867779140862,
+              "target_reason": null,
+              "peer_median": 7.65498966419897,
+              "peer_q1": 5.1961547825726715,
+              "peer_q3": 25.75127508603958,
+              "peers_used": [
+                "ADI",
+                "ALAB",
+                "CRDO",
+                "ENTG",
+                "FSLR",
+                "KLAC",
+                "LSCC",
+                "MCHP"
+              ],
+              "premium_pct": 141.4,
+              "reason": null
+            },
+            "ev_ebitda": {
+              "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+              "target": null,
+              "target_reason": "missing_inputs",
+              "peer_median": 33.18300677251145,
+              "peer_q1": 19.826339837146612,
+              "peer_q3": 37.4191394472993,
+              "peers_used": [
+                "ENTG",
+                "FSLR",
+                "MCHP"
+              ],
+              "premium_pct": null,
+              "reason": null
+            }
+          }
+        },
+        "sector": {
+          "status": "missing_inputs",
+          "sector": "Information Technology",
+          "reason": null,
+          "taxonomy": "us-gaap",
+          "year": 2025,
+          "period_end": "2025-12-31",
+          "metrics": {
+            "payout_ratio": {
+              "definition": "dividendes versés / résultat net",
+              "value": 0.45825388626881186,
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null,
+              "percentile": null,
+              "reason": "fewer_than_twenty_sector_issuers"
+            },
+            "fcf_dividend_coverage": {
+              "definition": "(flux d'exploitation − capex) / dividendes versés",
+              "value": 2.3391714098111986,
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null,
+              "percentile": null,
+              "reason": "fewer_than_twenty_sector_issuers"
+            },
+            "shares_change_pct": {
+              "definition": "variation du nombre d'actions d'un exercice à l'autre, en %",
+              "value": -1.0770963448346473,
+              "n": 0,
+              "q1": null,
+              "median": null,
+              "q3": null,
+              "percentile": null,
+              "reason": "fewer_than_twenty_sector_issuers"
+            }
+          },
+          "period_annual": "CY2025",
+          "period_instant": "CY2025Q4I",
+          "frames_requested": 13,
+          "issuers_in_frames": 6653,
+          "issuers_with_sector": 0
+        },
+        "definitions": {
+          "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+          "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+          "source": "docs/relative-valuation.md"
+        }
+      },
+      "symbol": "MPWR",
+      "family": "relative_valuation"
+    }
+  },
+  "RIO": {
+    "http_status": 200,
+    "body": {
+      "source": "edgar",
+      "data": {
+        "entity_name": "RIO TINTO PLC",
+        "cik": "0000863064",
+        "cik_source": {
+          "cik": "0000863064",
+          "entity_name": "RIO TINTO PLC",
+          "origin": "company_tickers_json",
+          "substituted": false
+        },
+        "taxonomy": "ifrs-full",
+        "currency": "USD",
+        "price_basis": {
+          "usable": false,
+          "reason": "foreign_private_issuer_adr_ratio_unknown",
+          "presentation_currency": "USD",
+          "quote_currency": null,
+          "annual_report_form": "20-F",
+          "price_source": "yfinance",
+          "price_series": null,
+          "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+          "price_cutoff": "2026-12-04"
+        },
+        "computed_at": "2026-12-05",
+        "peers": {
+          "status": "missing_inputs",
+          "peers_requested": [
+            "BGL",
+            "GMTL",
+            "GSM",
+            "LZM"
+          ],
+          "peers_comparable": [],
+          "selection": null,
+          "multiples": {
+            "pe": {
+              "definition": "capitalisation / résultat net (part du groupe)",
+              "target": null,
+              "target_reason": "foreign_private_issuer_adr_ratio_unknown",
+              "peer_median": null,
+              "peer_q1": null,
+              "peer_q3": null,
+              "peers_used": [],
+              "premium_pct": null,
+              "reason": "fewer_than_three_comparable_peers"
+            },
+            "pfcf": {
+              "definition": "capitalisation / (flux d'exploitation − capex)",
+              "target": null,
+              "target_reason": "foreign_private_issuer_adr_ratio_unknown",
+              "peer_median": null,
+              "peer_q1": null,
+              "peer_q3": null,
+              "peers_used": [],
+              "premium_pct": null,
+              "reason": "fewer_than_three_comparable_peers"
+            },
+            "pb": {
+              "definition": "capitalisation / fonds propres",
+              "target": null,
+              "target_reason": "foreign_private_issuer_adr_ratio_unknown",
+              "peer_median": null,
+              "peer_q1": null,
+              "peer_q3": null,
+              "peers_used": [],
+              "premium_pct": null,
+              "reason": "fewer_than_three_comparable_peers"
+            },
+            "ev_ebitda": {
+              "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+              "target": null,
+              "target_reason": "foreign_private_issuer_adr_ratio_unknown",
+              "peer_median": null,
+              "peer_q1": null,
+              "peer_q3": null,
+              "peers_used": [],
+              "premium_pct": null,
+              "reason": "fewer_than_three_comparable_peers"
+            }
+          }
+        },
+        "sector": {
+          "status": "not_applicable",
+          "sector": "Materials",
+          "reason": "sector_frames_cover_us_gaap_only",
+          "taxonomy": "us-gaap",
+          "year": 2025,
+          "period_end": "2025-12-31",
+          "metrics": {}
+        },
+        "definitions": {
+          "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+          "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+          "source": "docs/relative-valuation.md"
+        }
+      },
+      "symbol": "RIO",
+      "family": "relative_valuation"
+    }
+  }
+}

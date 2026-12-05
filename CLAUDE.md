@@ -889,6 +889,8 @@ which is *served*, remains. A comment in place says why, and `check:spread`
 asserts both that the sentence is gone from the served code and that the comment
 survived. **A hardcoded sentence never contradicts itself.**
 
+**La case de l'émetteur vide dit pourquoi (F66, back `#870`).** Face aux pairs, `target_reason` se rend sous le « — » de la colonne Émetteur, par une table courte et séparée (`OWN_MULTIPLE_REASONS`) ; `reason` reste la phrase des PAIRS, sous l'écart. Case servie, champ absent ou code inconnu : rien. Fixture `relative_valuation_2026_12_05.json` (`gen_relative_valuation_2026_12_05.py` : vraie route, liste des pairs et secteur recopiés du MCP faute de base sur le poste ; TTAN, MPWR, RIO).
+
 ### Filing alerts (`/filing-alerts`)
 
 Banner in Vue d'ensemble, detail as a third view of News & Filings. The call
