@@ -27,6 +27,7 @@
 import { formatCurrency, formatNumber, formatPercent } from './format.js';
 import { performanceBridgeView } from './performanceBridge.js';
 import { activeContributionView } from './activeContribution.js';
+import { performanceSessionLines } from './performanceSession.js';
 import { performanceAssumptions } from '../components/portfolio/performanceAssumptionsLabels.js';
 import {
   drawdownView,
@@ -302,6 +303,7 @@ export function portfolioPerformanceView(payload) {
     fxSource: payload.fx_source ?? null,
     bridge: performanceBridgeView(payload.bridge),
     activeContribution: activeContributionView(payload.active_contribution),
+    sessionLines: performanceSessionLines(payload.session_check),
   };
 }
 
