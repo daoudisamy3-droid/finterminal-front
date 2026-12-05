@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
+import { dayCounts, dayCountsValue } from '../src/utils/dayCounts.js';
 import { changeReason, closesBasisGroups, discardedQuotes, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -116,6 +117,35 @@ ok(closesBasisGroups([base('xyz')])[0].text === 'base des clôtures : xyz', 'bas
 ok(closesBasisGroups([base(undefined), base(null)]).length === 0, 'base absente : rien d’inventé');
 const mixte = closesBasisGroups([base('fx_daily_bar_near_open'), base(undefined)]);
 ok(mixte.length === 1 && mixte[0].all === false, 'une paire sans base : les autres sont nommées');
+
+// --- F80 : les bandeaux servent le compte du jour, aucun jugement tiré de la part de hausses
+const COMPTES = {
+  indices: [12, 0, 0, 0],
+  indices_sans_variation: [11, 0, 0, 1],
+  commodities: [7, 2, 0, 0],
+  commodities_sans_variation: [5, 2, 0, 2],
+};
+for (const [key, [up, down, flat, missing]] of Object.entries(COMPTES)) {
+  const lines = Object.entries(F[key].body.data).filter(([name]) => name !== 'VIX').map(([, e]) => e);
+  const c = dayCounts(lines);
+  ok(c.up === up && c.down === down && c.flat === flat && c.missing === missing, `${key} : comptes`);
+  ok(c.total === up + down + flat + missing, `${key} : chaque ligne est comptée une fois`);
+}
+ok(dayCountsValue(dayCounts([{ percent_change: null }, null])) === '—', 'aucune ligne lisible : un tiret, jamais « 0 hausse »');
+ok(dayCountsValue(dayCounts([])) === '—', 'aucune ligne : un tiret');
+ok(dayCountsValue(dayCounts([{ percent_change: 0 }])) === '0 hausse · 0 baisse', 'un zéro n’est ni une hausse ni une baisse');
+const BANDEAUX = ['indices/IndicesKpiBanner.jsx', 'commodities/CommoditiesKpiBanner.jsx'];
+const JUGEMENTS = /risk-o|demande (forte|faible)|sentiment|mitigé|upratio|\b0\.[46]\b|tintOf|accent=/i;
+ok(['Risk-On', 'Demande faible', 'Mitigé', 'ratio > 0.6'].every((t) => JUGEMENTS.test(t)), 'témoin : le motif reconnaît les anciens textes');
+for (const file of BANDEAUX) {
+  const src = readFileSync(join(HERE, '..', 'src', 'components', 'markets', ...file.split('/')), 'utf-8');
+  ok(!JUGEMENTS.test(src), `${file} : ni qualificatif, ni seuil, ni fond coloré`);
+  ok(src.includes('dayCountsValue('), `${file} : le compte vient du module pur`);
+}
+ok(
+  !readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'indices', 'IndicesKpiBanner.jsx'), 'utf-8').includes('C.greenMid'),
+  'le meilleur du jour : aucune teinte verte fixe',
+);
 
 console.log(failed ? `${failed}/${n} vérifications en échec` : `OK — ${n}/${n} vérifications passent`);
 process.exit(failed ? 1 : 0);
