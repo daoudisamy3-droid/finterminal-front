@@ -34,6 +34,7 @@ import {
   EXCLUSION_SOURCES,
   MATCH_METHODS,
   REFUSED_SOURCES,
+  REVERIFICATION_NOT_SAID,
   SOURCE_NEVER_READ,
   SOURCE_OUTCOMES,
 } from '../components/exclusions/exclusionLabels.js';
@@ -109,6 +110,25 @@ export function membershipView(m) {
   };
 }
 
+/**
+ * Lue ne veut pas dire relue (F74, back D101) : la dernière liste d'une source
+ * muette reste servie. Une phrase par source SERVIE ; liste vide ou champ absent
+ * (serveur d'avant D101) → rien ; `null` ou forme illisible → non dit, jamais
+ * « toutes relues ».
+ */
+function notReverifiedLines(coverage) {
+  const list = coverage.sources_not_reverified;
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) return [REVERIFICATION_NOT_SAID];
+  return list.map((s) => {
+    const name = sourceName(s.source) ?? 'source non répertoriée par l’écran';
+    const when = isMissing(s.checked_on)
+      ? 'date de dernière vérification inconnue'
+      : `dernière vérification le ${day(s.checked_on)}${isMissing(s.age_days) ? '' : ` (il y a ${int(s.age_days)} j)`}`;
+    return `${name} : ${when}. Sa dernière liste lue reste celle utilisée.`;
+  });
+}
+
 /** `/exclusions/check` : une réponse par titre, et ce que vaut chaque « non ». */
 export function checkView(payload, query = {}) {
   if (query.idle) return { state: EXCL_IDLE };
@@ -144,6 +164,7 @@ export function checkView(payload, query = {}) {
     asOf: day(d.as_of),
     complete,
     coverage,
+    notReverified: notReverifiedLines(cov),
     rows,
     definition: d.convention?.what_an_exclusion_is ?? null,
     outOfScope: d.convention?.halal_verdict ?? null,

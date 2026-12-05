@@ -1,0 +1,522 @@
+{
+  "_provenance": "route reelle check_exclusions sur la base SQLite d'exemple (societes et symboles fictifs), seul last_checked_on varie ; not_said = vrai build_check_payload sans les dates. Voir gen_exclusions_relecture_2026_12_05.py",
+  "one_late": {
+    "source": "database",
+    "data": {
+      "as_of": "2026-12-05",
+      "symbols": [
+        {
+          "symbol": "EXA",
+          "excluded": true,
+          "memberships": [
+            {
+              "source": "afsc",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "isin_exact",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": null,
+              "reason": "Divestment Shortlist; Occupations",
+              "list_date": "2025-07-31",
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+              "isin": "US0000000002"
+            },
+            {
+              "source": "klp",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "name_clean",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": "éventail 4",
+              "reason": "Controversial weapons",
+              "list_date": null,
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue",
+              "isin": null
+            }
+          ],
+          "sources_hit": [
+            "afsc",
+            "klp"
+          ]
+        },
+        {
+          "symbol": "EXD",
+          "excluded": false,
+          "memberships": [],
+          "sources_hit": []
+        }
+      ],
+      "coverage": {
+        "sources_total": 7,
+        "sources_checked": [
+          "afsc",
+          "eu_fsf",
+          "klp",
+          "ofac_ns_cmic",
+          "ohchr",
+          "uk_fcdo"
+        ],
+        "sources_missing": [
+          "un_sc"
+        ],
+        "verdict_is_complete": false,
+        "sources_not_reverified": [
+          {
+            "source": "ohchr",
+            "checked_on": "2026-11-08",
+            "age_days": 27
+          }
+        ],
+        "reverification_max_age_days": 10
+      },
+      "convention": {
+        "what_an_exclusion_is": "l'appartenance littérale d'un nom à une liste publiée, citée avec sa date et son URL de preuve — jamais un jugement porté ici",
+        "match_methods": [
+          "isin_exact",
+          "ticker_exact",
+          "name_exact",
+          "name_clean",
+          "approx_human"
+        ],
+        "no_llm_judgement": true,
+        "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa"
+      },
+      "caveats": [
+        "un nom non rapproché reste une exclusion : l'essentiel des listes porte des sociétés non cotées, donc l'absence de symbole n'est pas l'absence d'exclusion",
+        "`name_clean` rapproche des noms, pas des entités juridiques : un éventail élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+        "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus forte disponible reste un nom",
+        "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % de leurs entités : leur silence ne dit rien d'un titre"
+      ],
+      "family": "exclusions"
+    },
+    "family": "exclusions"
+  },
+  "all_fresh": {
+    "source": "database",
+    "data": {
+      "as_of": "2026-12-05",
+      "symbols": [
+        {
+          "symbol": "EXA",
+          "excluded": true,
+          "memberships": [
+            {
+              "source": "afsc",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "isin_exact",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": null,
+              "reason": "Divestment Shortlist; Occupations",
+              "list_date": "2025-07-31",
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+              "isin": "US0000000002"
+            },
+            {
+              "source": "klp",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "name_clean",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": "éventail 4",
+              "reason": "Controversial weapons",
+              "list_date": null,
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue",
+              "isin": null
+            }
+          ],
+          "sources_hit": [
+            "afsc",
+            "klp"
+          ]
+        },
+        {
+          "symbol": "EXD",
+          "excluded": false,
+          "memberships": [],
+          "sources_hit": []
+        }
+      ],
+      "coverage": {
+        "sources_total": 7,
+        "sources_checked": [
+          "afsc",
+          "eu_fsf",
+          "klp",
+          "ofac_ns_cmic",
+          "ohchr",
+          "uk_fcdo"
+        ],
+        "sources_missing": [
+          "un_sc"
+        ],
+        "verdict_is_complete": false,
+        "sources_not_reverified": [],
+        "reverification_max_age_days": 10
+      },
+      "convention": {
+        "what_an_exclusion_is": "l'appartenance littérale d'un nom à une liste publiée, citée avec sa date et son URL de preuve — jamais un jugement porté ici",
+        "match_methods": [
+          "isin_exact",
+          "ticker_exact",
+          "name_exact",
+          "name_clean",
+          "approx_human"
+        ],
+        "no_llm_judgement": true,
+        "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa"
+      },
+      "caveats": [
+        "un nom non rapproché reste une exclusion : l'essentiel des listes porte des sociétés non cotées, donc l'absence de symbole n'est pas l'absence d'exclusion",
+        "`name_clean` rapproche des noms, pas des entités juridiques : un éventail élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+        "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus forte disponible reste un nom",
+        "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % de leurs entités : leur silence ne dit rien d'un titre"
+      ],
+      "family": "exclusions"
+    },
+    "family": "exclusions"
+  },
+  "two_late": {
+    "source": "database",
+    "data": {
+      "as_of": "2026-12-05",
+      "symbols": [
+        {
+          "symbol": "EXA",
+          "excluded": true,
+          "memberships": [
+            {
+              "source": "afsc",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "isin_exact",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": null,
+              "reason": "Divestment Shortlist; Occupations",
+              "list_date": "2025-07-31",
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+              "isin": "US0000000002"
+            },
+            {
+              "source": "klp",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "name_clean",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": "éventail 4",
+              "reason": "Controversial weapons",
+              "list_date": null,
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue",
+              "isin": null
+            }
+          ],
+          "sources_hit": [
+            "afsc",
+            "klp"
+          ]
+        },
+        {
+          "symbol": "EXD",
+          "excluded": false,
+          "memberships": [],
+          "sources_hit": []
+        }
+      ],
+      "coverage": {
+        "sources_total": 7,
+        "sources_checked": [
+          "afsc",
+          "eu_fsf",
+          "klp",
+          "ofac_ns_cmic",
+          "ohchr",
+          "uk_fcdo"
+        ],
+        "sources_missing": [
+          "un_sc"
+        ],
+        "verdict_is_complete": false,
+        "sources_not_reverified": [
+          {
+            "source": "klp",
+            "checked_on": "2026-11-24",
+            "age_days": 11
+          },
+          {
+            "source": "ohchr",
+            "checked_on": "2026-11-08",
+            "age_days": 27
+          }
+        ],
+        "reverification_max_age_days": 10
+      },
+      "convention": {
+        "what_an_exclusion_is": "l'appartenance littérale d'un nom à une liste publiée, citée avec sa date et son URL de preuve — jamais un jugement porté ici",
+        "match_methods": [
+          "isin_exact",
+          "ticker_exact",
+          "name_exact",
+          "name_clean",
+          "approx_human"
+        ],
+        "no_llm_judgement": true,
+        "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa"
+      },
+      "caveats": [
+        "un nom non rapproché reste une exclusion : l'essentiel des listes porte des sociétés non cotées, donc l'absence de symbole n'est pas l'absence d'exclusion",
+        "`name_clean` rapproche des noms, pas des entités juridiques : un éventail élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+        "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus forte disponible reste un nom",
+        "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % de leurs entités : leur silence ne dit rien d'un titre"
+      ],
+      "family": "exclusions"
+    },
+    "family": "exclusions"
+  },
+  "at_limit": {
+    "source": "database",
+    "data": {
+      "as_of": "2026-12-05",
+      "symbols": [
+        {
+          "symbol": "EXA",
+          "excluded": true,
+          "memberships": [
+            {
+              "source": "afsc",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "isin_exact",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": null,
+              "reason": "Divestment Shortlist; Occupations",
+              "list_date": "2025-07-31",
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+              "isin": "US0000000002"
+            },
+            {
+              "source": "klp",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "name_clean",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": "éventail 4",
+              "reason": "Controversial weapons",
+              "list_date": null,
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue",
+              "isin": null
+            }
+          ],
+          "sources_hit": [
+            "afsc",
+            "klp"
+          ]
+        },
+        {
+          "symbol": "EXD",
+          "excluded": false,
+          "memberships": [],
+          "sources_hit": []
+        }
+      ],
+      "coverage": {
+        "sources_total": 7,
+        "sources_checked": [
+          "afsc",
+          "eu_fsf",
+          "klp",
+          "ofac_ns_cmic",
+          "ohchr",
+          "uk_fcdo"
+        ],
+        "sources_missing": [
+          "un_sc"
+        ],
+        "verdict_is_complete": false,
+        "sources_not_reverified": [],
+        "reverification_max_age_days": 10
+      },
+      "convention": {
+        "what_an_exclusion_is": "l'appartenance littérale d'un nom à une liste publiée, citée avec sa date et son URL de preuve — jamais un jugement porté ici",
+        "match_methods": [
+          "isin_exact",
+          "ticker_exact",
+          "name_exact",
+          "name_clean",
+          "approx_human"
+        ],
+        "no_llm_judgement": true,
+        "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa"
+      },
+      "caveats": [
+        "un nom non rapproché reste une exclusion : l'essentiel des listes porte des sociétés non cotées, donc l'absence de symbole n'est pas l'absence d'exclusion",
+        "`name_clean` rapproche des noms, pas des entités juridiques : un éventail élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+        "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus forte disponible reste un nom",
+        "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % de leurs entités : leur silence ne dit rien d'un titre"
+      ],
+      "family": "exclusions"
+    },
+    "family": "exclusions"
+  },
+  "undated": {
+    "source": "database",
+    "data": {
+      "as_of": "2026-12-05",
+      "symbols": [
+        {
+          "symbol": "EXA",
+          "excluded": true,
+          "memberships": [
+            {
+              "source": "afsc",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "isin_exact",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": null,
+              "reason": "Divestment Shortlist; Occupations",
+              "list_date": "2025-07-31",
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+              "isin": "US0000000002"
+            },
+            {
+              "source": "klp",
+              "company_name": "Exemple Défense Inc",
+              "matched_as": "Exemple Défense Inc",
+              "match_method": "name_clean",
+              "match_score": null,
+              "match_validated_at": null,
+              "match_notes": "éventail 4",
+              "reason": "Controversial weapons",
+              "list_date": null,
+              "snapshot_date": "2026-11-08",
+              "evidence_url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue",
+              "isin": null
+            }
+          ],
+          "sources_hit": [
+            "afsc",
+            "klp"
+          ]
+        },
+        {
+          "symbol": "EXD",
+          "excluded": false,
+          "memberships": [],
+          "sources_hit": []
+        }
+      ],
+      "coverage": {
+        "sources_total": 7,
+        "sources_checked": [
+          "afsc",
+          "eu_fsf",
+          "klp",
+          "ofac_ns_cmic",
+          "ohchr",
+          "uk_fcdo"
+        ],
+        "sources_missing": [
+          "un_sc"
+        ],
+        "verdict_is_complete": false,
+        "sources_not_reverified": [
+          {
+            "source": "afsc",
+            "checked_on": null,
+            "age_days": null
+          }
+        ],
+        "reverification_max_age_days": 10
+      },
+      "convention": {
+        "what_an_exclusion_is": "l'appartenance littérale d'un nom à une liste publiée, citée avec sa date et son URL de preuve — jamais un jugement porté ici",
+        "match_methods": [
+          "isin_exact",
+          "ticker_exact",
+          "name_exact",
+          "name_clean",
+          "approx_human"
+        ],
+        "no_llm_judgement": true,
+        "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa"
+      },
+      "caveats": [
+        "un nom non rapproché reste une exclusion : l'essentiel des listes porte des sociétés non cotées, donc l'absence de symbole n'est pas l'absence d'exclusion",
+        "`name_clean` rapproche des noms, pas des entités juridiques : un éventail élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+        "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus forte disponible reste un nom",
+        "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % de leurs entités : leur silence ne dit rien d'un titre"
+      ],
+      "family": "exclusions"
+    },
+    "family": "exclusions"
+  },
+  "not_said": {
+    "source": "database",
+    "data": {
+      "as_of": "2026-12-05",
+      "symbols": [
+        {
+          "symbol": "EXD",
+          "excluded": false,
+          "memberships": [],
+          "sources_hit": []
+        }
+      ],
+      "coverage": {
+        "sources_total": 7,
+        "sources_checked": [
+          "afsc",
+          "ohchr"
+        ],
+        "sources_missing": [
+          "klp",
+          "ofac_ns_cmic",
+          "un_sc",
+          "eu_fsf",
+          "uk_fcdo"
+        ],
+        "verdict_is_complete": false,
+        "sources_not_reverified": null,
+        "reverification_max_age_days": 10
+      },
+      "convention": {
+        "what_an_exclusion_is": "l'appartenance littérale d'un nom à une liste publiée, citée avec sa date et son URL de preuve — jamais un jugement porté ici",
+        "match_methods": [
+          "isin_exact",
+          "ticker_exact",
+          "name_exact",
+          "name_clean",
+          "approx_human"
+        ],
+        "no_llm_judgement": true,
+        "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa"
+      },
+      "caveats": [
+        "un nom non rapproché reste une exclusion : l'essentiel des listes porte des sociétés non cotées, donc l'absence de symbole n'est pas l'absence d'exclusion",
+        "`name_clean` rapproche des noms, pas des entités juridiques : un éventail élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+        "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus forte disponible reste un nom",
+        "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % de leurs entités : leur silence ne dit rien d'un titre"
+      ],
+      "family": "exclusions"
+    },
+    "family": "exclusions"
+  }
+}

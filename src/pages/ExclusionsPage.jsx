@@ -176,6 +176,13 @@ function Check({ view }) {
       <p className={`text-sm border border-border rounded-card p-3 ${view.complete ? 'text-text-secondary' : 'text-text-primary'}`}>
         {view.coverage} <span className="text-text-tertiary">Lu le {view.asOf}.</span>
       </p>
+      {view.notReverified.length > 0 && (
+        <ul className="text-xs text-text-primary space-y-1">
+          {view.notReverified.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
       <div className="space-y-2">
         {view.rows.map((row) => (
           <div key={row.symbol} className="bg-bg-card border border-border rounded-card p-3">
