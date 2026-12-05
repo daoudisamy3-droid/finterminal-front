@@ -1998,6 +1998,10 @@ Sous la bannière de volatilité de la carte « Risque » et dans l'encadré de 
 
 Sur le bloc `session_check` de `/volatility`, `/risk-metrics` et `/volatility-cones` (back D90-3) : aucune requête de plus. Les trois normalisations (`extractVolatility`, `riskMetricsView`, `volatilityConesView`) passent par `sessionCloseLines` (F64) et rendent `sessionLines`, écrites par `SessionCloseLines` dans la carte GARCH, sous le bandeau de l'indice et au-dessus du tableau des cônes. `/risk-metrics` juge aussi l'INDICE, qui peut être seul en retard. Place sans calendrier (`6525.T`, `^N225`) = « non vérifié » ; un refus 404 de la GARCH ne porte pas le bloc. Fixture des trois vraies routes, variantes de la dernière séance SIMULÉES : `gen_ticker_session_2026_12_05.py` ; `tests/clotureManquanteFiche.test.jsx` (`check:unit`).
 
+### Portefeuille › Watchlist — le P/E vide d'une société en perte (F69)
+
+`non_positive_earnings` (back `#874`, `shape_version` v3) a sa phrase au survol de la case PER (`METRIC_UNAVAILABLE_REASONS`, `utils/watchlistMetrics.js`) ; avant, « raison non servie ». Fixture de la vraie route sur une base d'exemple : `watchlist_metrics_pe_2026_12_05.json` (`gen_watchlist_metrics_pe_2026_12_05.py`), lue par `check:watchlist-metrics`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
