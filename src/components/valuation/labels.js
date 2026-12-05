@@ -94,6 +94,35 @@ export function valuationReasonLabel(reason) {
   return VALUATION_REASONS[reason] ?? null;
 }
 
+// --- Pourquoi la case de l'émetteur est vide, face aux pairs ---------------
+//
+// `target_reason` (back #870). Table SÉPARÉE et courte : la phrase tient dans
+// une cellule de tableau, quatre fois de suite chez un déposant étranger, et
+// `no_period_end_share_count` dit ailleurs un simple repli, pas un refus.
+export const OWN_MULTIPLE_REASONS = {
+  non_positive_earnings: 'résultat net nul ou négatif',
+  non_positive_free_cash_flow: 'flux de trésorerie libre nul ou négatif',
+  non_positive_equity: 'fonds propres nuls ou négatifs',
+  non_positive_ebitda: 'EBITDA nul ou négatif',
+  non_positive_enterprise_value: 'valeur d’entreprise nulle ou négative',
+  missing_inputs: 'poste comptable non publié ou non lu',
+  foreign_private_issuer_adr_ratio_unknown:
+    'déposant étranger : ratio entre l’action et l’ADR coté à New York non publié',
+  quote_currency_differs_from_presentation_currency:
+    'cours et comptes en devises différentes, rien n’est converti',
+  no_period_end_share_count: 'nombre d’actions non publié',
+  market_data_not_loaded: 'cours non chargés',
+  no_price_history: 'aucun historique de cours',
+  price_source_unavailable: 'source de prix indisponible',
+  no_close_at_or_before_the_last_closed_session: 'aucune clôture à la dernière séance close',
+  issuer_data_unavailable: 'comptes ou cours de l’émetteur non chargés',
+};
+
+export function ownMultipleReasonLabel(reason) {
+  if (!reason) return null;
+  return OWN_MULTIPLE_REASONS[reason] ?? null;
+}
+
 // --- Bases et provenances --------------------------------------------------
 
 export const SHARE_BASIS_LABELS = {

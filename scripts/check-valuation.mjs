@@ -717,6 +717,41 @@ check('RIO : secteur sans objet, et ce n’est pas un trou de couverture', [
   rioRel.sector.metrics.length,
 ], ['sans objet', true, 0]);
 check('RIO : aucun pair comparable', [rioRel.peers.comparable.length, rioRel.peers.anyShown], [0, false]);
+check('payload sans `target_reason` : aucune phrase fabriquée', rioRel.peers.multiples.map((m) => m.targetReason), [
+  null, null, null, null,
+]);
+
+// La case de l'émetteur vide dit pourquoi (back #870). Payloads de la vraie
+// route, `gen_relative_valuation_2026_12_05.py`.
+console.log('\n/relative-valuation — la case vide de l’émetteur (TTAN, MPWR, RIO)');
+const OWN = JSON.parse(readFileSync(join(HERE, 'fixtures', 'relative_valuation_2026_12_05.json'), 'utf-8'));
+const ownReasons = (symbol) =>
+  relativeValuationView(OWN[symbol].body).peers.multiples.map((m) => [m.key, m.targetText, m.targetReason]);
+check('TTAN : P/E et EV/EBITDA vides, chacun avec sa raison ; les deux servis se taisent', ownReasons('TTAN'), [
+  ['pe', '—', 'résultat net nul ou négatif'],
+  ['pfcf', '67,54×', null],
+  ['pb', '4,67×', null],
+  ['ev_ebitda', '—', 'EBITDA nul ou négatif'],
+]);
+check('MPWR : un poste non lu se dit', ownReasons('MPWR')[3], ['ev_ebitda', '—', 'poste comptable non publié ou non lu']);
+check(
+  'RIO : les quatre cases disent le ratio ADR inconnu',
+  ownReasons('RIO').map((r) => r[2]),
+  Array(4).fill('déposant étranger : ratio entre l’action et l’ADR coté à New York non publié'),
+);
+// Tous les codes que le back sait servir à cet endroit ont une phrase.
+for (const code of [
+  'non_positive_earnings', 'non_positive_free_cash_flow', 'non_positive_equity', 'non_positive_ebitda',
+  'non_positive_enterprise_value', 'missing_inputs', 'foreign_private_issuer_adr_ratio_unknown',
+  'quote_currency_differs_from_presentation_currency', 'no_period_end_share_count', 'market_data_not_loaded',
+  'no_price_history', 'price_source_unavailable', 'no_close_at_or_before_the_last_closed_session',
+  'issuer_data_unavailable',
+]) {
+  check(`${code} : une phrase`, typeof labels.ownMultipleReasonLabel?.(code), 'string');
+}
+check('code inconnu : rien, jamais le code machine', labels.ownMultipleReasonLabel?.('xyz'), null);
+const BLOCKS = readFileSync(join(HERE, '..', 'src', 'components', 'valuation', 'RelativeValuationBlocks.jsx'), 'utf-8');
+check('le tableau rend la raison sous la case de l’émetteur', BLOCKS.includes('{m.targetReason}'), true);
 
 // =============================================================================
 // 9. /shareholder-returns
@@ -996,6 +1031,7 @@ check('un mot accentué se borne aussi', containsWord('le titre est sous-évalu�
 const VOCAB = JSON.stringify([
   labels.STATUS_LABELS,
   labels.VALUATION_REASONS,
+  labels.OWN_MULTIPLE_REASONS,
   labels.SHARE_BASIS_LABELS,
   labels.DEBT_BASIS_LABELS,
   labels.CURRENT_DEBT_BASIS,
