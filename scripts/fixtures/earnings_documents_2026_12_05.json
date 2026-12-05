@@ -1,0 +1,909 @@
+{
+ "_provenance": "corps de la vraie route /api/v1/ticker/{s}/earnings-documents (vrai EDGARService, aucune base), lu le 2026-12-05 07:18 UTC ; textes coupes a 1500 caracteres ; TTAN_unreadable est simule ; voir gen_earnings_documents_2026_12_05.py",
+ "TTAN": {
+  "source": "edgar",
+  "data": {
+   "profile": "domestic",
+   "reports": [
+    {
+     "form": "10-Q",
+     "report_date": "2026-07-31",
+     "filing_date": "2026-09-08",
+     "accession_number": "0001638826-26-000094",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-09-08",
+      "accession_number": "0001638826-26-000093",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-04-30",
+     "filing_date": "2026-06-05",
+     "accession_number": "0001638826-26-000047",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-06-04",
+      "accession_number": "0001638826-26-000044",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2026-01-31",
+     "filing_date": "2026-03-25",
+     "accession_number": "0001638826-26-000028",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-03-12",
+      "accession_number": "0001638826-26-000009",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-10-31",
+     "filing_date": "2025-12-09",
+     "accession_number": "0001193125-25-312847",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-12-04",
+      "accession_number": "0001193125-25-308075",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-07-31",
+     "filing_date": "2025-09-10",
+     "accession_number": "0000950170-25-114005",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-09-04",
+      "accession_number": "0000950170-25-113024",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-04-30",
+     "filing_date": "2025-06-12",
+     "accession_number": "0000950170-25-085509",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-06-05",
+      "accession_number": "0000950170-25-082315",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2025-01-31",
+     "filing_date": "2025-04-02",
+     "accession_number": "0000950170-25-048834",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-03-13",
+      "accession_number": "0000950170-25-038719",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2024-10-31",
+     "filing_date": "2025-01-14",
+     "accession_number": "0000950170-25-005456",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-01-13",
+      "accession_number": "0000950170-25-004818",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    }
+   ],
+   "other_item_202": [],
+   "item_202_after_last_report": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-12-03",
+     "accession_number": "0001638826-26-000122",
+     "cik": null,
+     "items": [
+      "2.02",
+      "9.01"
+     ],
+     "has_item_901": true
+    }
+   ],
+   "unavailable_reason": null,
+   "cik_source": {
+    "cik": "0001638826",
+    "entity_name": "ServiceTitan, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "TTAN",
+  "family": "earnings_documents",
+  "foreign_reports": null,
+  "foreign_reports_unavailable_reason": "store_unreachable"
+ },
+ "EOG": {
+  "source": "edgar",
+  "data": {
+   "profile": "domestic",
+   "reports": [
+    {
+     "form": "10-Q",
+     "report_date": "2026-09-30",
+     "filing_date": "2026-11-05",
+     "accession_number": "0000821189-26-000227",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession_number": "0000821189-26-000226",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-06-30",
+     "filing_date": "2026-08-04",
+     "accession_number": "0000821189-26-000149",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession_number": "0000821189-26-000147",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-03-31",
+     "filing_date": "2026-05-05",
+     "accession_number": "0000821189-26-000104",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-05-05",
+      "accession_number": "0000821189-26-000102",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2025-12-31",
+     "filing_date": "2026-02-24",
+     "accession_number": "0000821189-26-000054",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-02-24",
+      "accession_number": "0000821189-26-000052",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-09-30",
+     "filing_date": "2025-11-06",
+     "accession_number": "0000821189-25-000131",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-11-06",
+      "accession_number": "0000821189-25-000129",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-06-30",
+     "filing_date": "2025-08-07",
+     "accession_number": "0000821189-25-000070",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-08-07",
+      "accession_number": "0000821189-25-000069",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-03-31",
+     "filing_date": "2025-05-01",
+     "accession_number": "0000821189-25-000022",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-05-01",
+      "accession_number": "0000821189-25-000019",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2024-12-31",
+     "filing_date": "2025-02-27",
+     "accession_number": "0000821189-25-000011",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-02-27",
+      "accession_number": "0000821189-25-000010",
+      "cik": null,
+      "items": [
+       "2.02",
+       "7.01",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    }
+   ],
+   "other_item_202": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-10-08",
+     "accession_number": "0000821189-26-000202",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2026-07-09",
+     "accession_number": "0000821189-26-000140",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2026-04-09",
+     "accession_number": "0000821189-26-000078",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2026-01-12",
+     "accession_number": "0000821189-26-000012",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-10-08",
+     "accession_number": "0000821189-25-000101",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-07-09",
+     "accession_number": "0000821189-25-000036",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    },
+    {
+     "form": "8-K",
+     "filing_date": "2025-04-10",
+     "accession_number": "0000821189-25-000015",
+     "cik": null,
+     "items": [
+      "2.02"
+     ],
+     "has_item_901": false
+    }
+   ],
+   "item_202_after_last_report": [],
+   "unavailable_reason": null,
+   "cik_source": {
+    "cik": "0000821189",
+    "entity_name": "EOG RESOURCES INC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "EOG",
+  "family": "earnings_documents",
+  "foreign_reports": null,
+  "foreign_reports_unavailable_reason": "store_unreachable"
+ },
+ "TMDX": {
+  "source": "edgar",
+  "data": {
+   "profile": "domestic",
+   "reports": [
+    {
+     "form": "10-Q",
+     "report_date": "2026-09-30",
+     "filing_date": "2026-11-05",
+     "accession_number": "0001193125-26-449827",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-11-05",
+      "accession_number": "0001193125-26-449729",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-06-30",
+     "filing_date": "2026-08-04",
+     "accession_number": "0001193125-26-332843",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-08-04",
+      "accession_number": "0001193125-26-332767",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2026-03-31",
+     "filing_date": "2026-05-05",
+     "accession_number": "0001193125-26-206453",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-05-05",
+      "accession_number": "0001193125-26-206347",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2025-12-31",
+     "filing_date": "2026-02-24",
+     "accession_number": "0001193125-26-067032",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2026-02-24",
+      "accession_number": "0001193125-26-066953",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-09-30",
+     "filing_date": "2025-10-29",
+     "accession_number": "0001193125-25-256377",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-10-29",
+      "accession_number": "0001193125-25-256326",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-06-30",
+     "filing_date": "2025-07-30",
+     "accession_number": "0000950170-25-100314",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-07-30",
+      "accession_number": "0000950170-25-100228",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-Q",
+     "report_date": "2025-03-31",
+     "filing_date": "2025-05-08",
+     "accession_number": "0000950170-25-067004",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-05-08",
+      "accession_number": "0000950170-25-066916",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    },
+    {
+     "form": "10-K",
+     "report_date": "2024-12-31",
+     "filing_date": "2025-02-27",
+     "accession_number": "0000950170-25-029104",
+     "cik": null,
+     "release": {
+      "form": "8-K",
+      "filing_date": "2025-02-27",
+      "accession_number": "0000950170-25-029071",
+      "cik": null,
+      "items": [
+       "2.02",
+       "9.01"
+      ],
+      "has_item_901": true
+     },
+     "release_unavailable_reason": null
+    }
+   ],
+   "other_item_202": [
+    {
+     "form": "8-K",
+     "filing_date": "2026-02-27",
+     "accession_number": "0001193125-26-079392",
+     "cik": null,
+     "items": [
+      "2.02",
+      "9.01"
+     ],
+     "has_item_901": true
+    }
+   ],
+   "item_202_after_last_report": [],
+   "unavailable_reason": null,
+   "cik_source": {
+    "cik": "0001756262",
+    "entity_name": "TransMedics Group, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "TMDX",
+  "family": "earnings_documents",
+  "foreign_reports": null,
+  "foreign_reports_unavailable_reason": "store_unreachable"
+ },
+ "RIO": {
+  "source": "edgar",
+  "data": {
+   "profile": "foreign",
+   "reports": [],
+   "other_item_202": [],
+   "item_202_after_last_report": [],
+   "unavailable_reason": "results_document_not_identifiable_in_index",
+   "cik_source": {
+    "cik": "0000863064",
+    "entity_name": "RIO TINTO PLC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "earnings_documents",
+  "foreign_reports": null,
+  "foreign_reports_unavailable_reason": "store_unreachable"
+ },
+ "AIXA.DE": {
+  "_http_status": 404,
+  "error": "out_of_coverage",
+  "detail": "Documents de résultats SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US.",
+  "symbol": "AIXA.DE"
+ },
+ "TTAN_pending": {
+  "source": "edgar",
+  "data": {
+   "report": null,
+   "document": "release",
+   "source_document": {
+    "form": "8-K",
+    "filing_date": "2026-12-03",
+    "accession_number": "0001638826-26-000122",
+    "exhibit": "ttan-20261203xexx991.htm",
+    "document_type": "EX-99.1",
+    "edgar_url": "https://www.sec.gov/Archives/edgar/data/1638826/0001638826-26-000122-index.html"
+   },
+   "text": "Document\n\n<img alt=\"logoa.jpg\" src=\"logoa.jpg\">Exhibit 99.1\nServiceTitan Announces Fiscal Third Quarter Financial Results\nLOS ANGELES – December 3, 2026  – ServiceTitan (NASDAQ: TTAN), the software platform that powers the trades, today announced financial results for the fiscal third quarter ended October 31, 2026.\n“I am excited about the outcomes our customers are seeing with Max and what this increasingly means for the foundation of our business,” said Ara Mahdessian, Co-Founder and CEO. “This quarter, we delivered strong financial performance and were proud to host thousands of contractors at Pantheon.”\n“Our organizational velocity is improving and our investments in AI are delivering,” said Vahe Kuzoyan, Co-Founder and President. “We launched a wave of new capabilities at Pantheon, which we believe give our customers the power to thrive with AI. Max is ahead of our expectations; we exited the quarter with ~500 enrolled locations and now expect to exit the fiscal year with nearly 800 enrolled Max locations.”\nFiscal Third Quarter 2027 Financial and Operational Highlights:\n\n                                                              Fiscal Third Quarter 2027                             Fiscal Third Quarter 2026\n                                                                                                    (in millions, except percentages and GTV)\nGross transaction volume (“GTV”) (in billions)(1)                                 $25.3                                    ",
+   "chars": 71377,
+   "part": 1,
+   "parts": 1,
+   "served_bytes": 72443,
+   "unavailable_reason": null,
+   "error_class": null,
+   "cik_source": {
+    "cik": "0001638826",
+    "entity_name": "ServiceTitan, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "_text_trimmed_from": 71377
+  },
+  "symbol": "TTAN",
+  "family": "earnings_documents"
+ },
+ "TTAN_mdna": {
+  "source": "edgar",
+  "data": {
+   "report": {
+    "form": "10-Q",
+    "report_date": "2026-07-31",
+    "filing_date": "2026-09-08",
+    "accession_number": "0001638826-26-000094"
+   },
+   "document": "mdna",
+   "source_document": {
+    "form": "10-Q",
+    "filing_date": "2026-09-08",
+    "accession_number": "0001638826-26-000094",
+    "exhibit": null,
+    "document_type": null,
+    "edgar_url": "https://www.sec.gov/Archives/edgar/data/1638826/0001638826-26-000094-index.html"
+   },
+   "text": null,
+   "chars": null,
+   "part": 1,
+   "parts": null,
+   "served_bytes": null,
+   "unavailable_reason": "document_unreadable",
+   "error_class": "AttributeError",
+   "cik_source": {
+    "cik": "0001638826",
+    "entity_name": "ServiceTitan, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "TTAN",
+  "family": "earnings_documents"
+ },
+ "TTAN_mdna_10k": {
+  "source": "edgar",
+  "data": {
+   "report": {
+    "form": "10-K",
+    "report_date": "2026-01-31",
+    "filing_date": "2026-03-25",
+    "accession_number": "0001638826-26-000028"
+   },
+   "document": "mdna",
+   "source_document": {
+    "form": "10-K",
+    "filing_date": "2026-03-25",
+    "accession_number": "0001638826-26-000028",
+    "exhibit": null,
+    "document_type": null,
+    "edgar_url": "https://www.sec.gov/Archives/edgar/data/1638826/0001638826-26-000028-index.html"
+   },
+   "text": null,
+   "chars": null,
+   "part": 1,
+   "parts": null,
+   "served_bytes": null,
+   "unavailable_reason": "document_unreadable",
+   "error_class": "AttributeError",
+   "cik_source": {
+    "cik": "0001638826",
+    "entity_name": "ServiceTitan, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "TTAN",
+  "family": "earnings_documents"
+ },
+ "TMDX_mdna": {
+  "source": "edgar",
+  "data": {
+   "report": {
+    "form": "10-Q",
+    "report_date": "2026-09-30",
+    "filing_date": "2026-11-05",
+    "accession_number": "0001193125-26-449827"
+   },
+   "document": "mdna",
+   "source_document": {
+    "form": "10-Q",
+    "filing_date": "2026-11-05",
+    "accession_number": "0001193125-26-449827",
+    "exhibit": null,
+    "document_type": null,
+    "edgar_url": "https://www.sec.gov/Archives/edgar/data/1756262/0001193125-26-449827-index.html"
+   },
+   "text": null,
+   "chars": null,
+   "part": 1,
+   "parts": null,
+   "served_bytes": null,
+   "unavailable_reason": "document_unreadable",
+   "error_class": "AttributeError",
+   "cik_source": {
+    "cik": "0001756262",
+    "entity_name": "TransMedics Group, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "TMDX",
+  "family": "earnings_documents"
+ },
+ "EOG_release_1": {
+  "source": "edgar",
+  "data": {
+   "report": {
+    "form": "10-Q",
+    "report_date": "2026-09-30",
+    "filing_date": "2026-11-05",
+    "accession_number": "0000821189-26-000227"
+   },
+   "document": "release",
+   "source_document": {
+    "form": "8-K",
+    "filing_date": "2026-11-05",
+    "accession_number": "0000821189-26-000226",
+    "exhibit": "exh99-1110526.htm",
+    "document_type": "EX-99.1",
+    "edgar_url": "https://www.sec.gov/Archives/edgar/data/821189/0000821189-26-000226-index.html"
+   },
+   "text": "Document\n\nEXHIBIT 99.1\n<img alt=\"a3q2026earningspressreleasg.jpg\" src=\"a3q2026earningspressreleasg.jpg\"><img alt=\"a3q2026earningspressreleasf.jpg\" src=\"a3q2026earningspressreleasf.jpg\"><img alt=\"a3q2026earningspressreleas.jpg\" src=\"a3q2026earningspressreleas.jpg\"><img alt=\"a3q2026earningspressreleasa.jpg\" src=\"a3q2026earningspressreleasa.jpg\"><img alt=\"a3q2026earningspressreleasb.jpg\" src=\"a3q2026earningspressreleasb.jpg\"><img alt=\"a3q2026earningspressreleasd.jpg\" src=\"a3q2026earningspressreleasd.jpg\"><img alt=\"a3q2026earningspressrelease.jpg\" src=\"a3q2026earningspressrelease.jpg\"><img alt=\"a3q2026earningspressreleasc.jpg\" src=\"a3q2026earningspressreleasc.jpg\">\nTable of Contents                                                       \nThird Quarter 2026                                                      \nSupplemental Financial and Operating Data                           Page\nIncome Statements                                                     10\nVolumes and Prices                                                    11\nBalance Sheets                                                        12\nCash Flow Statements                                                  13\nNon-GAAP Financial Measures                                           14\nAdjusted Net Income                                                   15\nNet Income Per Share                                                  19\nAdjusted Net Income Per Share                                         20\nCash Flow from Operations a",
+   "chars": 258921,
+   "part": 1,
+   "parts": 2,
+   "served_bytes": 191906,
+   "unavailable_reason": null,
+   "error_class": null,
+   "cik_source": {
+    "cik": "0000821189",
+    "entity_name": "EOG RESOURCES INC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "_text_trimmed_from": 190632
+  },
+  "symbol": "EOG",
+  "family": "earnings_documents"
+ },
+ "EOG_release_2": {
+  "source": "edgar",
+  "data": {
+   "report": {
+    "form": "10-Q",
+    "report_date": "2026-09-30",
+    "filing_date": "2026-11-05",
+    "accession_number": "0000821189-26-000227"
+   },
+   "document": "release",
+   "source_document": {
+    "form": "8-K",
+    "filing_date": "2026-11-05",
+    "accession_number": "0000821189-26-000226",
+    "exhibit": "exh99-1110526.htm",
+    "document_type": "EX-99.1",
+    "edgar_url": "https://www.sec.gov/Archives/edgar/data/821189/0000821189-26-000226-index.html"
+   },
+   "text": "Revenues, Costs and Margins Per Barrel of Oil Equivalent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              \nIn millions of USD, except Boe and per Boe amounts (Unaudited)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \nEOG believes this presentation may be useful to investors who follow the practice of some industry analysts who review certain components and/",
+   "chars": 258921,
+   "part": 2,
+   "parts": 2,
+   "served_bytes": 69137,
+   "unavailable_reason": null,
+   "error_class": null,
+   "cik_source": {
+    "cik": "0000821189",
+    "entity_name": "EOG RESOURCES INC",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "_text_trimmed_from": 68289
+  },
+  "symbol": "EOG",
+  "family": "earnings_documents"
+ },
+ "TTAN_unreadable": {
+  "source": "edgar",
+  "data": {
+   "report": {
+    "form": "10-Q",
+    "report_date": "2026-04-30",
+    "filing_date": "2026-06-05",
+    "accession_number": "0001638826-26-000047"
+   },
+   "document": "release",
+   "source_document": null,
+   "text": null,
+   "chars": null,
+   "part": 1,
+   "parts": null,
+   "served_bytes": null,
+   "unavailable_reason": "document_unreadable",
+   "error_class": "AttributeError",
+   "cik_source": {
+    "cik": "0001638826",
+    "entity_name": "ServiceTitan, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   }
+  },
+  "symbol": "TTAN",
+  "family": "earnings_documents"
+ }
+}

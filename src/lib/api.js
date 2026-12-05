@@ -74,6 +74,16 @@ export async function fetchTickerData(symbol, family, params) {
   }
 }
 
+// Le texte d'UN document de résultats, en parties. Le back lit la SEC jusqu'à
+// 18 s avant son 503 : le délai d'axios (20 s) serait trop juste.
+export async function fetchTickerEarningsDocument(symbol, params) {
+  const { data } = await apiClient.get(`/api/v1/ticker/${symbol}/earnings-documents`, {
+    params,
+    timeout: 30000,
+  });
+  return data;
+}
+
 export async function fetchPortfolioSummary() {
   const { data } = await apiClient.get('/api/v1/portfolio/summary');
   return data;
@@ -950,8 +960,10 @@ export const TICKER_FAMILIES = {
   COMMENT_LETTERS: 'comment-letters',
   // Volume des sections du 10-K (back #543), lu dans un jeu hebdomadaire.
   TENK_SECTIONS: 'tenk-sections',
-  // Documents de résultats SEC (R45-2) : seul le bloc `foreign_reports` est lu
-  // ici, les 6-K du jeu relu le mardi. Hors US : 404 `out_of_coverage`.
+  // Documents de résultats SEC : la liste des 10-Q / 10-K et leurs communiqués
+  // (F63), plus `foreign_reports`, les 6-K du jeu relu le mardi (R45-2). Le
+  // texte d'un document : `fetchTickerEarningsDocument`. Hors US : 404
+  // `out_of_coverage`.
   EARNINGS_DOCUMENTS: 'earnings-documents',
   // Alertes de dépôt SEC (`docs/filing-alerts.md`). Dixième famille derrière
   // `_require_us_coverage` : 404 `out_of_coverage` hors US, avant tout réseau.
