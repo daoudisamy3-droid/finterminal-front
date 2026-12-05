@@ -1,6 +1,6 @@
 import { formatNumber } from '../../../utils/format';
 import { useMarketColors, pnlTextHex } from '../colors';
-import { tintOf } from '../../../theme/useThemeColors';
+import { dayCounts, dayCountsFooter, dayCountsValue } from '../../../utils/dayCounts';
 import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -11,7 +11,7 @@ function pctText(value) {
   return `${sign}${formatNumber(value, 2)} %`;
 }
 
-function KpiCard({ label, price, currency, entry, borderColor, accent = false }) {
+function KpiCard({ label, price, currency, entry, borderColor }) {
   const C = useMarketColors();
   const change = entry?.percent_change;
   const reason = entry ? changeReason(entry) : null;
@@ -19,7 +19,7 @@ function KpiCard({ label, price, currency, entry, borderColor, accent = false })
     <div
       className="rounded-card p-3.5 px-4 flex flex-col gap-1 transition-colors"
       style={{
-        backgroundColor: accent ? tintOf('positive', 8) : C.cardBg,
+        backgroundColor: C.cardBg,
         border: `0.5px solid ${C.cardBorder}`,
         borderLeft: `3px solid ${borderColor}`,
       }}
@@ -66,21 +66,7 @@ export default function CommoditiesKpiBanner({ data }) {
   const wti = data?.WTI;
   const copper = data?.COPPER;
 
-  const entries = Object.entries(data || {}).filter(
-    ([, v]) => v && typeof v.percent_change === 'number'
-  );
-  const total = entries.length;
-  const upCount = entries.filter(([, v]) => v.percent_change >= 0).length;
-  const ratio = total > 0 ? upCount / total : 0;
-  let sentimentLabel = total > 0 ? 'Mitigé' : '—';
-  let sentimentColor = C.textSecondary;
-  if (ratio > 0.6) {
-    sentimentLabel = 'Demande forte';
-    sentimentColor = C.greenMid;
-  } else if (total > 0 && ratio < 0.4) {
-    sentimentLabel = 'Demande faible';
-    sentimentColor = C.redMid;
-  }
+  const counts = dayCounts(Object.values(data || {}));
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -110,23 +96,24 @@ export default function CommoditiesKpiBanner({ data }) {
         style={{
           backgroundColor: C.cardBg,
           border: `0.5px solid ${C.cardBorder}`,
-          borderLeft: `3px solid ${C.amber}`,
+          borderLeft: `3px solid ${C.textTertiary}`,
         }}
       >
         <div
           className="text-[10px] uppercase tracking-[0.08em] font-medium"
           style={{ color: C.textSecondary, fontFamily: SANS }}
         >
-          Sentiment
+          Matières du jour
         </div>
         <div
+          data-testid="day-counts"
           className="text-[20px] font-semibold leading-tight"
-          style={{ color: sentimentColor, fontFamily: SANS }}
+          style={{ color: C.textPrimary, fontFamily: SANS }}
         >
-          {sentimentLabel}
+          {dayCountsValue(counts)}
         </div>
         <div className="text-[11px]" style={{ color: C.textTertiary, fontFamily: SANS }}>
-          {upCount}/{total} en hausse
+          {dayCountsFooter(counts, `${counts.total} matières premières`, 'inchangée')}
         </div>
       </div>
     </div>

@@ -2036,6 +2036,10 @@ Sur une liste vide de Finnhub, l'écran dit que Finnhub n'en liste aucune et que
 
 Sur un symbole en `=X`, `/ticker/{s}/ohlcv` sert `closes_basis` ou `closes_basis_unavailable_reason` (back D106). `fxClosesNote` (`utils/fxCloses.js`) en fait un avertissement, écrit par `components/prices/FxClosesNote.jsx` sous la courbe de la Synthèse, sous le graphique des cours (bougies quotidiennes seules, pas en 1 h / 4 h) et sous la table des performances ; même requête que les bougies. Champ absent : rien ; code inconnu : écrit tel quel. Les moyennes et indicateurs de `/technicals` ne sont pas visés. Fixture de la vraie route, `ohlcv_change_2026_12_05.json` (`gen_ohlcv_change_2026_12_05.py`), `tests/changeBougies.test.jsx`.
 
+### Marchés — les bandeaux comptent, ils ne jugent pas (F80)
+
+Indices et Matières premières : la case de comptage écrit « N hausses · N baisses », puis les inchangées et les lignes sans variation (`utils/dayCounts.js`, pur). Aucun qualificatif, seuil, teinte de gain ou de perte ni fond coloré : les anciens libellés sortaient de la seule part de hausses, avec des seuils sans mesure (au 04/12/2026 : 3 indices sur 12, 1 matière première sur 9). Zéro ligne lisible = « — » ; un zéro mesuré n'est pas une hausse. « Meilleur du jour » prend la couleur de son signe. `check:markets-session` et `tests/marketsSession.test.jsx`, sur la fixture de F28.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

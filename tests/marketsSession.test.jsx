@@ -62,13 +62,54 @@ describe('tableaux et cases', () => {
     expect(screen.getByText('Moyenne de 11 indices, hors VIX')).toBeTruthy();
   });
 
-  it('aucune variation servie : pas de sentiment inventé', () => {
+  it('aucune variation servie : pas de compte inventé', () => {
     const none = Object.fromEntries(
       Object.entries(data('indices')).map(([k, v]) => [k, { ...v, change: null, percent_change: null }]),
     );
-    const { container } = render(<IndicesKpiBanner data={none} />);
-    expect(container.textContent).not.toContain('Risk-Off');
-    expect(screen.getByText('0/0 indices en hausse')).toBeTruthy();
+    render(<IndicesKpiBanner data={none} />);
+    expect(screen.getByTestId('day-counts').textContent).toBe('—');
+    expect(screen.getByText('Sur 12 indices, hors VIX : 0 inchangé, 12 sans variation')).toBeTruthy();
+  });
+});
+
+describe('comptes du jour sans jugement (F80)', () => {
+  const JUGEMENTS = /Risk-O|Demande (forte|faible)|Sentiment|Mitigé/;
+  const withChange = (key, name, percent_change) => ({
+    ...data(key),
+    [name]: { ...data(key)[name], percent_change },
+  });
+
+  it('les indices : le compte seul, le VIX à part', () => {
+    const { container } = render(<IndicesKpiBanner data={data('indices')} />);
+    expect(screen.getByTestId('day-counts').textContent).toBe('12 hausses · 0 baisse');
+    expect(screen.getByText('Sur 12 indices, hors VIX : 0 inchangé, 0 sans variation')).toBeTruthy();
+    expect(container.textContent).not.toMatch(JUGEMENTS);
+  });
+
+  it('les matières premières : hausses et baisses', () => {
+    const { container } = render(<CommoditiesKpiBanner data={data('commodities')} />);
+    expect(screen.getByTestId('day-counts').textContent).toBe('7 hausses · 2 baisses');
+    expect(screen.getByText('Sur 9 matières premières : 0 inchangée, 0 sans variation')).toBeTruthy();
+    expect(container.textContent).not.toMatch(JUGEMENTS);
+  });
+
+  it('une variation absente et une variation nulle sont comptées à part', () => {
+    render(<CommoditiesKpiBanner data={withChange('commodities_sans_variation', 'SILVER', 0)} />);
+    expect(screen.getByTestId('day-counts').textContent).toBe('4 hausses · 2 baisses');
+    expect(screen.getByText('Sur 9 matières premières : 1 inchangée, 2 sans variation')).toBeTruthy();
+  });
+
+  it('le meilleur du jour prend la couleur de son signe', () => {
+    const falls = Object.fromEntries(
+      Object.entries(data('indices')).map(([k, v]) => [k, { ...v, percent_change: -Math.abs(v.percent_change) }]),
+    );
+    const colorOf = (d) => {
+      const { unmount } = render(<IndicesKpiBanner data={d} />);
+      const color = screen.getByTestId('best-change').style.color;
+      unmount();
+      return color;
+    };
+    expect(colorOf(falls)).not.toBe(colorOf(data('indices')));
   });
 });
 

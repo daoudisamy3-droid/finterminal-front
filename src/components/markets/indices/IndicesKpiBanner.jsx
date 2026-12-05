@@ -1,18 +1,18 @@
 import { formatPercent, formatNumber } from '../../../utils/format';
 import { INDEX_LABELS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
-import { tintOf } from '../../../theme/useThemeColors';
+import { dayCounts, dayCountsFooter, dayCountsValue } from '../../../utils/dayCounts';
 import { changeReason, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-function KpiCard({ label, value, footer, borderColor, accent = false }) {
+function KpiCard({ label, value, footer, borderColor }) {
   const C = useMarketColors();
   return (
     <div
       className="rounded-card p-3.5 px-4 flex flex-col gap-1 transition-colors"
       style={{
-        backgroundColor: accent ? tintOf('positive', 8) : C.cardBg,
+        backgroundColor: C.cardBg,
         border: `0.5px solid ${C.cardBorder}`,
         borderLeft: `3px solid ${borderColor}`,
       }}
@@ -46,24 +46,11 @@ function pctText(value) {
 
 export default function IndicesKpiBanner({ data }) {
   const C = useMarketColors();
-  const entries = Object.entries(data || {}).filter(
-    ([key, v]) => key !== 'VIX' && v && typeof v.percent_change === 'number'
-  );
+  const lines = Object.entries(data || {}).filter(([key]) => key !== 'VIX');
+  const entries = lines.filter(([, v]) => v && typeof v.percent_change === 'number');
+  const counts = dayCounts(lines.map(([, v]) => v));
 
   const total = entries.length;
-  const upCount = entries.filter(([, v]) => v.percent_change >= 0).length;
-  const upRatio = total > 0 ? upCount / total : 0;
-
-  let sentimentLabel = total > 0 ? 'Mitigé' : '—';
-  let sentimentColor = C.textSecondary;
-  if (upRatio > 0.6) {
-    sentimentLabel = 'Risk-On';
-    sentimentColor = C.greenMid;
-  } else if (total > 0 && upRatio < 0.4) {
-    sentimentLabel = 'Risk-Off';
-    sentimentColor = C.redMid;
-  }
-
   const avgPerf =
     total > 0 ? entries.reduce((s, [, v]) => s + v.percent_change, 0) / total : null;
   const avgColor = pnlTextHex(C, avgPerf);
@@ -74,16 +61,17 @@ export default function IndicesKpiBanner({ data }) {
     null
   );
 
+  const bestColor = pnlTextHex(C, bestEntry?.[1].percent_change);
+
   const vix = data?.VIX;
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
       <KpiCard
-        label="Sentiment global"
-        value={<span style={{ color: sentimentColor }}>{sentimentLabel}</span>}
-        footer={`${upCount}/${total} indices en hausse`}
-        borderColor={sentimentColor}
-        accent={upRatio > 0.6}
+        label="Indices du jour"
+        value={<span data-testid="day-counts">{dayCountsValue(counts)}</span>}
+        footer={dayCountsFooter(counts, `${counts.total} indices, hors VIX`, 'inchangé')}
+        borderColor={C.textTertiary}
       />
       <KpiCard
         label="VIX (volatilité)"
@@ -116,12 +104,12 @@ export default function IndicesKpiBanner({ data }) {
         }
         footer={
           bestEntry ? (
-            <span style={{ color: C.greenMid }}>
+            <span data-testid="best-change" style={{ color: bestColor }}>
               {pctText(bestEntry[1].percent_change)}
             </span>
           ) : null
         }
-        borderColor={C.greenMid}
+        borderColor={bestColor}
       />
     </div>
   );
