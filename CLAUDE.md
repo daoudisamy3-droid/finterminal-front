@@ -2024,6 +2024,10 @@ Sous « Ventes / capitalisation » (en « points de base », plus « bps »), `I
 
 `change_unavailable_reason: "weekend_quote_discarded"` (back D103) s'écrit en français (`CHANGE_REASONS`), et `DiscardedQuoteNote` (sous les tableaux, via `MissingChangeNote`, et sous la paire de référence) nomme chaque point écarté avec son cours servi, puis d'où vient le cours affiché (`discarded_quote.replaced_by` : barre d'une heure du vendredi, ou dernière ligne quotidienne de semaine ; code inconnu gardé, absent = aucune phrase). Champ absent : rien. `ForexTable` écrit désormais la paire (« EUR/JPY ») et non le code Yahoo que le back sert sous `name`, qui écrasait le libellé. Fixture : `markets_weekend_2026_12_05.json` (`gen_markets_weekend_2026_12_05.py`, vraie route lancée un samedi), `check:markets-session` et `tests/marketsSession.test.jsx`.
 
+### Marchés › IPO — une liste vide n'est pas « aucune introduction » (F77)
+
+Sur une liste vide de Finnhub, l'écran dit que Finnhub n'en liste aucune et que ce n'est pas la preuve qu'aucune n'est prévue (back D104-0 : la liste vide n'est établie ni vraie ni fausse). Sur `source: "none"`, `ipoUnavailableSentence` (`utils/ipoCalendar.js`) lit `unavailable_reason` (`client_missing`, `source_unavailable`, `unexpected_shape`) ; raison absente = la phrase d'avant, raison inconnue = son code ; `received_keys` n'est jamais affiché. Fixture de la vraie route, seul le transport HTTP de Finnhub remplacé : `ipo_calendar_2026_12_05.json` (`gen_ipo_calendar_2026_12_05.py`), `check:shown-routes`, `tests/introductionsListeVide.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

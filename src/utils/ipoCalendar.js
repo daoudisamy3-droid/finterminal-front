@@ -8,11 +8,13 @@
  *
  * | `source` | `data` | état |
  * |---|---|---|
- * | `"none"` | `[]` | `unavailable` — Finnhub muet ou non configuré |
- * | `"finnhub"` | `[]` | `empty` — Finnhub a répondu, aucune IPO annoncée |
+ * | `"none"` | `[]` | `unavailable` — rien de lu, `unavailable_reason` dit pourquoi |
+ * | `"finnhub"` | `[]` | `empty` — Finnhub n'en liste aucune |
  * | `"finnhub"` | lignes | `ready` |
  *
  * Confondre les deux premiers dirait « aucune IPO » quand on n'a rien pu lire.
+ * Et même `empty` ne dit pas qu'aucune n'est prévue : mesuré au back (D104-0),
+ * la liste vide n'est établie ni comme vraie ni comme fausse.
  *
  * ## Deux faux chiffres de Finnhub, neutralisés
  *
@@ -53,6 +55,19 @@ export const IPO_SOURCES = { finnhub: 'Finnhub' };
 export function ipoSourceLabel(source) {
   if (!source || source === 'none') return null;
   return IPO_SOURCES[source] ?? null;
+}
+
+const IPO_UNAVAILABLE_REASONS = {
+  client_missing: 'Finnhub n’est pas configuré sur le serveur.',
+  source_unavailable: 'La lecture chez Finnhub a échoué.',
+  unexpected_shape: 'Finnhub a répondu dans une forme inattendue.',
+};
+
+/** Pourquoi la liste n'a pas pu être lue. Sans raison servie (avant D104), les
+ *  deux causes que le serveur ne séparait pas. */
+export function ipoUnavailableSentence(reason) {
+  if (!reason) return 'Finnhub n’a pas répondu ou n’est pas configuré sur le serveur.';
+  return IPO_UNAVAILABLE_REASONS[reason] ?? `Raison servie non reconnue : ${reason}.`;
 }
 
 function toNumber(value) {
@@ -118,7 +133,9 @@ export function sortIpoRows(rows) {
 export function ipoView(response, { isLoading = false, isError = false } = {}) {
   if (isLoading) return { state: 'pending' };
   if (isError || !response || typeof response !== 'object') return { state: 'failed' };
-  if (response.source === 'none') return { state: 'unavailable' };
+  if (response.source === 'none') {
+    return { state: 'unavailable', why: ipoUnavailableSentence(response.unavailable_reason) };
+  }
   if (!Array.isArray(response.data)) return { state: 'failed' };
 
   const rows = sortIpoRows(response.data.map(ipoRow));
