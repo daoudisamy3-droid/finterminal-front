@@ -1,0 +1,39 @@
+{
+  "_provenance": "bloc `signal` de NAVN servi par la production (outil MCP ticker_insiders, apres le deploiement de back #884), lu le 2026-12-05 vers 18:36 UTC ; recopie sans les transactions ni le detail 10b5-1",
+  "NAVN": {
+    "source": "edgar",
+    "data": {
+      "transactions": [],
+      "signal": {
+        "verdict": "DISTRIBUTION",
+        "verdict_reason": "abnormal_selling",
+        "net_shares": -3085059,
+        "net_value": -65993640.7993,
+        "shares_acquired": 0,
+        "shares_disposed": 3085059,
+        "value_acquired": 0,
+        "value_disposed": 65993640.7993,
+        "n_buyers": 0,
+        "n_sellers": 5,
+        "distinct_insiders": 5,
+        "zero_sells_flag": false,
+        "n_zero_share_excluded": 0,
+        "n_duplicate_excluded": 18,
+        "selling_intensity_bps": 90.48052454110815,
+        "abnormal_selling_reasons": ["value_vs_market_cap"],
+        "market_cap_usd": 7293684595,
+        "thresholds": {"min_distinct_buyers": 2, "abnormal_selling_bps": 10, "abnormal_selling_min_sellers": 9},
+        "window_start": "2026-06-12",
+        "window_end": "2026-11-02",
+        "window_truncated": false,
+        "window_days_requested": 180,
+        "window_days_effective": 180,
+        "filings_count": 37,
+        "filings_failed": 0,
+        "market_cap_source": "fmp_profile",
+        "market_cap_as_of": null,
+        "market_cap_as_of_unavailable_reason": "source_gives_no_date"
+      }
+    }
+  }
+}

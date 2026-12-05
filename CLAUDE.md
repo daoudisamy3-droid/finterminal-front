@@ -2016,6 +2016,10 @@ Dans « Croissance attendue du BPA », quand `base_not_positive === true` (back 
 
 Sous la phrase de couverture de « Vérifier des titres », sur `coverage.sources_not_reverified` du MÊME payload `/exclusions/check` (back D101) : aucune requête de plus. `notReverifiedLines` (`utils/exclusions.js`) écrit une phrase par source SERVIE, dans l'ordre servi (nom, date de dernière vérification, âge servi, « sa dernière liste lue reste celle utilisée ») ; sans date, « inconnue », jamais un âge. Liste vide ou clé absente (serveur d'avant D101) = rien ; `null` = « le serveur ne dit pas », jamais « toutes relues ». Aucun seuil recopié, aucune couleur. Fixture de la vraie route sur la base d'exemple `exclusions_relecture_2026_12_05.json` (`gen_exclusions_relecture_2026_12_05.py`), `check:exclusions`, `tests/exclusionsNonRelues.test.jsx`.
 
+### Initiés — sur quelle capitalisation les ventes sont rapportées (F75)
+
+Sous « Ventes / capitalisation » (en « points de base », plus « bps »), `InsiderStatsCard` écrit la capitalisation SERVIE (`signal.market_cap_usd`, en dollars par le nom du champ), sa source et sa date (back D102) : `utils/insiderMarketCap.js`. FMP, la voie de la production, ne date rien : « date non donnée par la source » ; le repli yfinance est daté, « UTC » écrit seulement sur un décalage nul. Serveur d'avant D102 : le montant seul. Aucun rapport recalculé, aucune couleur. Fixtures : `insiders_capitalisation_2026_12_05.json` (`gen_insiders_capitalisation_2026_12_05.py`, vraie route, NAVN) et `insiders_capitalisation_prod_2026_12_05.json` (bloc servi en production) ; `tests/initiesCapitalisation.test.jsx` (`check:unit`).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

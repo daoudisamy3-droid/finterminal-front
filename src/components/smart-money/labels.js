@@ -19,6 +19,16 @@ export const ABNORMAL_REASON_LABELS = {
   seller_cluster: 'grappe de vendeurs',
 };
 
+// D'où vient la capitalisation du rapport de ventes, et pourquoi elle peut ne
+// pas être datée (back D102). Un code inconnu s'écrit tel que servi.
+export const MARKET_CAP_SOURCE_LABELS = {
+  fmp_profile: 'profil FMP',
+  yfinance_info: 'Yahoo Finance',
+};
+export const MARKET_CAP_NO_DATE_LABELS = {
+  source_gives_no_date: 'date non donnée par la source',
+};
+
 // Signal de breadth institutionnelle (13F). Vocabulaire volontairement
 // distinct du flux insiders : on compte des détenteurs, pas des actions
 // échangées. Ne jamais réutiliser ACCUMULATION/DISTRIBUTION ici.
