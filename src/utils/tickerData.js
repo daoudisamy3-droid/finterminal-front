@@ -10,6 +10,7 @@ import { extractBlockChanges } from './blockChanges.js';
 import { circularView } from './proxyCircular.js';
 import { meetingVotesView } from './meetingVotes.js';
 import { proxyContestsView } from './proxyContests.js';
+import { sessionCloseLines } from './sessionClose.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -1513,6 +1514,7 @@ export function extractVolatility(response) {
     fxConverted: d.params?.fx_converted ?? null,
     minSessions: d.params?.min_sessions ?? null,
     horizon: d.params?.horizon ?? null,
+    sessionLines: sessionCloseLines(d.session_check, 'Volatilité calculée'),
     coverage: {
       sessions: coverage.sessions ?? null,
       returnsUsed: coverage.returns_used ?? null,

@@ -26,6 +26,7 @@
 
 import { formatNumber, formatPercent } from './format.js';
 import { formatDateShort } from './date.js';
+import { sessionCloseLines } from './sessionClose.js';
 import {
   benchmarkSelectionLabel,
   marketLabel,
@@ -404,6 +405,7 @@ export function riskMetricsView(response) {
     source: response.source ?? null,
     symbol: d.symbol ?? response.symbol ?? null,
     asOf: d.as_of ?? null,
+    sessionLines: sessionCloseLines(d.session_check, 'Mesures calculées'),
     computedAt: d.computed_at ?? null,
     currency: d.currency ?? null,
     timezone: d.exchange_timezone ?? null,
