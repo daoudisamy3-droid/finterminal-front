@@ -2008,6 +2008,10 @@ Sur le bloc `session_check` de `/volatility`, `/risk-metrics` et `/volatility-co
 
 Quand `market_value_share_basis` vaut `shares_outstanding_diluted`, `BandsCapitalisations.jsx` (sous « Base d’actions », pied de la carte) montre la capitalisation des multiples (actions, date du dépôt, date du cours) et celle de `/quote` (source, heure tranchée dans l'ISO). Mesuré au MCP le 2026-12-05 sur NAVN : 2,91 Md $ contre 7,74 Md $. La requête `/quote` est celle de l'en-tête de la fiche (même clé) ; la vue ne la lit que sur cette base. Ni rapport, ni écart, ni multiple recalculé, ni couleur : la correction du calcul est bloquée au back (D32-0). Cotation absente = « — » avec sa raison (`quoteCapitalisationView`). Fixture des vraies routes `bands_capitalisation_2026_12_05.json` (`gen_bands_capitalisation_2026_12_05.py` : NAVN, TTAN, AAPL témoin sur les actions à la clôture), `tests/bandesCapitalisations.test.jsx` (`check:unit`).
 
+### Analystes › Estimations — croissance partie d'une perte (F73)
+
+Dans « Croissance attendue du BPA », quand `base_not_positive === true` (back D100), la cellule du titre montre « — » sans couleur, la raison et `BPA : base → prévision` à quatre décimales, dans `eps_currency` (nu si `null`) ; l'indice reste. La phrase suit la période (`GROWTH_LOSS_REASONS`) : sur `+1y` la base est la **prévision** de l'exercice en cours, jamais « l'an passé » ; une base à zéro n'est pas une « perte ». Base non lue ou serveur d'avant D100 : rien ne change. Fixture de la vraie route `growth_perte_2026_12_05.json` (`gen_growth_perte_2026_12_05.py`), `check:analysts`, `tests/croissanceDepuisPerte.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
