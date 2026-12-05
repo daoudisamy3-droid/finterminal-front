@@ -42,6 +42,7 @@ import {
   intradayView,
 } from '../../utils/ohlcvIntraday';
 import { INTRADAY_LABELS } from './intradayLabels';
+import FxClosesNote from './FxClosesNote';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
@@ -844,6 +845,9 @@ export default function PricesChart({ symbol }) {
           </div>
         )}
       </div>
+
+      {/* Paire de change (F79) : dit des lignes quotidiennes seules. */}
+      {dailyOn && <FxClosesNote symbol={symbol} />}
 
       {profileOn && !overlay && (
         <div className="space-y-0.5 text-xxs text-text-tertiary">

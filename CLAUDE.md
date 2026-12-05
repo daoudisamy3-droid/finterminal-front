@@ -2032,6 +2032,10 @@ Sur une liste vide de Finnhub, l'écran dit que Finnhub n'en liste aucune et que
 
 `closes_basis` (back D105) s'écrit sous la paire de référence (plage 52 semaines) et sous « Toutes les paires » (5 j, 1 m, plage, tendance) : `closesBasisGroups` (`utils/marketSession.js`), `components/markets/forex/ClosesBasisNote.jsx`. `fx_daily_bar_near_open` est un avertissement (ambre, pas une teinte de gain) ; les paires sont nommées quand la base ne vaut pas pour toutes ; base absente : rien ; code inconnu : écrit tel quel. Fixture de la vraie route, `forex_base_2026_12_05.json` (`gen_forex_base_2026_12_05.py` ; barres d'une heure rendues vides pour le repli), `check:markets-session` et `tests/marketsSession.test.jsx`.
 
+### Fiche d'une paire de change — la « clôture » des bougies (F79)
+
+Sur un symbole en `=X`, `/ticker/{s}/ohlcv` sert `closes_basis` ou `closes_basis_unavailable_reason` (back D106). `fxClosesNote` (`utils/fxCloses.js`) en fait un avertissement, écrit par `components/prices/FxClosesNote.jsx` sous la courbe de la Synthèse, sous le graphique des cours (bougies quotidiennes seules, pas en 1 h / 4 h) et sous la table des performances ; même requête que les bougies. Champ absent : rien ; code inconnu : écrit tel quel. Les moyennes et indicateurs de `/technicals` ne sont pas visés. Fixture de la vraie route, `ohlcv_change_2026_12_05.json` (`gen_ohlcv_change_2026_12_05.py`), `tests/changeBougies.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

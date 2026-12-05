@@ -1,6 +1,7 @@
 import { useTickerOHLCV, useTickerOHLCVEnvelope } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import DataTable from '../table/DataTable';
+import FxClosesNote from './FxClosesNote';
 import { calculatePeriodPerformance, closedRows } from '../../utils/technicalIndicators';
 import { formatCurrency, formatSignedCurrency, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
@@ -136,6 +137,7 @@ export default function PerformanceTable({ symbol, currency = null }) {
         </p>
       )}
       <DataTable columns={columns} rows={rows} />
+      <FxClosesNote symbol={symbol} className="mt-2" />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 import { closedRows } from '../../utils/technicalIndicators';
+import FxClosesNote from '../prices/FxClosesNote';
 
 const TIMEFRAMES = ['1S', '1M', '3M', '1A', '5A', 'MAX'];
 
@@ -227,6 +228,8 @@ export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimefra
           </div>
         )}
       </div>
+
+      <FxClosesNote symbol={symbol} className="mt-2 shrink-0" />
     </div>
   );
 }
