@@ -3,6 +3,7 @@ import Panel from '../panel/Panel';
 import { usePortfolioHistoricalStress } from '../../hooks/usePortfolioHistoricalStress';
 import { baseCurrencyLabel } from './labels';
 import { formatDateShort } from '../../utils/date';
+import SessionCloseLines from './SessionCloseLines';
 
 /**
  * Section « Stress tests historiques » — `/portfolio/stress/historical`.
@@ -97,6 +98,8 @@ export default function StressHistoricalSection() {
               {accountCurrency ? ` · impacts lus en ${accountCurrency}` : ''}
             </span>
           </div>
+          {/* Sous la date des poids, qu'une ligne en retard dément (F64). */}
+          <SessionCloseLines lines={view.sessionLines} />
           <p className="text-xs text-text-secondary leading-relaxed max-w-4xl">
             Ces trois épisodes appliquent les poids d’aujourd’hui aux rendements du passé,
             sur une histoire où ce portefeuille n’existait pas. Ils répondent à « ce que

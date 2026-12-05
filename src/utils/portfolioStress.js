@@ -52,6 +52,7 @@
 import { formatNumber, formatPercent } from './format.js';
 import { formatDateShort } from './date.js';
 import { isMissing } from './riskMetrics.js';
+import { sessionCloseLines } from './sessionClose.js';
 import {
   stressMeasureKindLabel,
   stressPriceSeriesLabel,
@@ -344,6 +345,7 @@ export function historicalStressView(payload) {
       note: payload.price_series?.note ?? null,
     },
     weightsCaveat: payload.weights?.caveat ?? null,
+    sessionLines: sessionCloseLines(payload.session_check, 'Poids calculés'),
     note: payload.note ?? null,
     episodes: episodes.map((episode) => episodeView(episode, accountCurrency)),
   };
