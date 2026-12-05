@@ -1978,6 +1978,10 @@ Bloc en tête de `/macro/series`, `components/macro/series/SeriesSearch.jsx`, su
 
 Une ligne sous les trois taux de `PerformanceHeader`, sur les champs `benchmark.last_price_*` et `session_check` de `/portfolio/benchmark` (forme v4, back D91-1) : aucune requête de plus. `utils/benchmarkPriceDate.js` (pur), `tests/dateCoursIndice.test.jsx` (`check:unit`). Fixture de la vraie route sur un portefeuille d'EXEMPLE, sources réelles, variantes d'`ISDW.L` SIMULÉES : `gen_benchmark_date_2026_12_05.py`. Règles : cotation officielle = « cotation officielle de HH:MM UTC, la clôture n'est pas encore publiée », heure tranchée dans l'ISO ; `close_behind === true` nomme Londres et la séance manquante ; un férié n'ajoute rien ; `null` se dit « non vérifié » ; avant la v4, rien. Sous la courbe, la phrase des reports ne met plus un retard sur le seul calendrier.
 
+### Portefeuille › Performance — quelle séance attend sa clôture (F62)
+
+Sous les quatre tuiles de la carte « Performance », sur le bloc `session_check` du MÊME payload `/portfolio/performance` (forme v5, back D91-2) : aucune requête de plus. `utils/performanceSession.js` (pur), `tests/seancePerformance.test.jsx` (`check:unit`). Fixture de la vraie route sur un portefeuille d'EXEMPLE, sources réelles, variantes de la dernière séance SIMULÉES : `gen_performance_session_2026_12_05.py`. Règles : séance exclue = « Performance arrêtée au … : la séance du … attend la clôture de : … » (tickers servis, « l'indice »), ordre servi ; sans `settled_session`, aucune date d'arrêt ; `complete: true` n'ajoute rien ; `null` dit « non vérifié » pour les places nommées ; avant la v5, rien.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
