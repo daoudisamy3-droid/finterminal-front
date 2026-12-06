@@ -2056,6 +2056,10 @@ Les cartes des multiples n'ont plus de teinte sur un NIVEAU (PEG, ROE, marge net
 
 `computeDividendStats` passe par `extractDividendsList`, qui lit les deux formes (liste FMP, dictionnaire Yahoo). La croissance sur 5 ans compare les totaux versés de deux années civiles TERMINÉES, écrits sous la case (EOG : 1,41 $ en 2020, 3,95 $ en 2025, +22,8 %/an ; avec l'année en cours en arrivée, -14,2 %) ; année de départ égale à la première de l'historique, ou une des deux sans versement : « — » et sa raison. L'année en cours sans versement n'interrompt pas la série ; zéro année se dit « 0 an ». `check:dividendes-valorisation`, `tests/dividendesValorisation.test.jsx`, fixture des vraies routes `dividendes_valorisation_2026_12_06.json`.
 
+### Positions courtes — la variation sans teinte (F85)
+
+La variation des ventes à découvert (carte et graphique de Détention › Vente à découvert) garde la couleur du texte : une hausse sortait en rouge et une baisse en vert, un jugement sans source. Le sens est porté par la flèche et le signe. La rupture de série est un avertissement (ambre, trait de repère neutre), pas une perte. `check:couleurs-sans-source`, `tests/ventesADecouvertSansTeinte.test.jsx`, fixture de la vraie route `short_interest_teintes_2026_12_06.json` (`gen_short_interest_teintes_2026_12_06.py` : TMDX, EOG, GORO).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

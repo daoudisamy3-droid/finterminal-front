@@ -16,7 +16,7 @@ import { useThemeColors } from '../../theme/useThemeColors';
 // Tailwind : elles sont lues dans le thème (F3-b).
 const paletteOf = (c) => ({
   line: c.warning,
-  break: c.negative,
+  break: c.textSecondary,
   axis: c.textTertiary,
   grid: c.border,
 });
@@ -93,7 +93,7 @@ function ShortInterestTooltip({ active, payload }) {
         </div>
       )}
       {point.seriesBreak && (
-        <div className="text-semantic-negative">Rupture de série</div>
+        <div className="text-semantic-warning">Rupture de série</div>
       )}
     </div>
   );
@@ -120,7 +120,7 @@ export default function ShortInterestChart({ axis, coverage }) {
         </div>
         {breaks.length > 0 && (
           <div
-            className="text-xxs text-semantic-negative text-right max-w-[60%]"
+            className="text-xxs text-semantic-warning text-right max-w-[60%]"
             title={breaks.map(breakLabel).join(' · ')}
           >
             {breaks.map((brk) => (

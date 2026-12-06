@@ -11,6 +11,9 @@
  * teinte de gain ou de perte est un verdict. Seul le SIGNE d'une variation
  * garde la sienne.
  *
+ * F85 étend la règle à la variation des positions courtes, où le signe lui-même
+ * ne se colore pas (une hausse n'est ni un gain ni une perte).
+ *
  *     node scripts/check-couleurs-sans-source.mjs
  */
 
@@ -64,6 +67,16 @@ if (existsSync(helper)) {
   check('absent : aucune teinte', [signTone(null) ?? null, signTone(undefined) ?? null, signTone(NaN) ?? null], [null, null, null]);
 }
 check('Valorisation : la croissance passe par signTone', TAB.includes('signTone(growth?.rate)'), true);
+
+// 4. F85 : les positions courtes. Une hausse sortait en rouge, une baisse en
+// vert : la teinte disait qu'une hausse des ventes à découvert est mauvaise.
+const shortSrc = (name) => readFileSync(join(SRC, 'components', 'smart-money', name), 'utf-8');
+const CARD = shortSrc('ShortInterestCard.jsx');
+const CHART = shortSrc('ShortInterestChart.jsx');
+const GAIN_LOSS = /semantic-(positive|negative)/;
+check('positions courtes, carte : aucune teinte de gain ou de perte', GAIN_LOSS.test(CARD), false);
+check('positions courtes, graphique : aucune teinte de gain ou de perte', GAIN_LOSS.test(CHART), false);
+check('positions courtes, graphique : aucun trait en teinte de gain ou de perte', /\bc\.(positive|negative)\b/.test(CHART), false);
 
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
