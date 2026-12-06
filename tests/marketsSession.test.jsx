@@ -6,6 +6,8 @@ import F from '../scripts/fixtures/markets_session_2026_11_28.json';
 import W from '../scripts/fixtures/markets_weekend_2026_12_05.json';
 import B from '../scripts/fixtures/forex_base_2026_12_05.json';
 import M from '../scripts/fixtures/markets_fermeture_2026_12_06.json';
+import K from '../scripts/fixtures/commodities_contrat_2026_12_06.json';
+import ClosesBasisNote from '../src/components/markets/forex/ClosesBasisNote';
 
 import EurUsdHero from '../src/components/markets/forex/EurUsdHero';
 import ForexTable from '../src/components/markets/forex/ForexTable';
@@ -224,6 +226,41 @@ describe('base des performances des devises (F78)', () => {
   it('serveur d’avant D105 : aucune phrase', () => {
     render(<ForexTable data={data('forex')} />);
     expect(screen.queryByTestId('closes-basis')).toBeNull();
+  });
+});
+
+describe('contrat suivi par les matières premières (F93)', () => {
+  const items = (d) => Object.entries(d).map(([label, entry]) => ({ label, entry }));
+
+  it('la carte du blé nomme son contrat et son échéance', () => {
+    const { container } = render(<CommodityCard commodityKey="WHEAT" item={K.commodities.body.data.WHEAT} />);
+    expect(screen.getByTestId('futures-contract').textContent).toBe('Contrat ZWH27.CBT, échéance le 12/03/2027');
+    expect(container.textContent).toContain('Depuis janvier');
+    expect(container.textContent).not.toContain('YTD');
+  });
+
+  it('contrat illisible : la carte le dit, sans courbe ni performance', () => {
+    const { container } = render(<CommodityCard commodityKey="NATGAS" item={K.commodities_sans_contrat.body.data.NATGAS} />);
+    expect(screen.getByTestId('futures-contract').textContent).toBe('Contrat coté illisible');
+    expect(container.querySelector('svg')).toBeNull();
+  });
+
+  it('la note de l’onglet dit sur quoi reposent courbe et performances, jamais le code', () => {
+    render(<ClosesBasisNote subject="Courbe" items={items(K.commodities.body.data)} />);
+    const note = screen.getByTestId('closes-basis').textContent;
+    expect(note).toContain('contrat à terme coté');
+    expect(note).not.toContain('listed_contract');
+    expect(note).not.toMatch(/^Attention/);
+  });
+
+  it('contrat illisible partout : un avertissement', () => {
+    render(<ClosesBasisNote subject="Courbe" items={items(K.commodities_sans_contrat.body.data)} />);
+    expect(screen.getByTestId('closes-basis').textContent).toMatch(/^Attention — Courbe : contrat à terme coté illisible/);
+  });
+
+  it('serveur d’avant D118 : ni contrat ni note', () => {
+    render(<CommodityCard commodityKey="GOLD" item={data('commodities').GOLD} />);
+    expect(screen.queryByTestId('futures-contract')).toBeNull();
   });
 });
 

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import { dayCounts, dayCountsValue } from '../src/utils/dayCounts.js';
+import * as MS from '../src/utils/marketSession.js';
 import { changeReason, closesBasisGroups, discardedQuotes, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -162,6 +163,35 @@ ok(
   !readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'indices', 'IndicesKpiBanner.jsx'), 'utf-8').includes('C.greenMid'),
   'le meilleur du jour : aucune teinte verte fixe',
 );
+
+// --- F93 : le contrat à terme suivi par chaque matière première (`futures_contract`, D118)
+// (vraie route lue le 06/12, `gen_commodities_contrat_2026_12_06.py`)
+const K = JSON.parse(readFileSync(join(HERE, 'fixtures', 'commodities_contrat_2026_12_06.json'), 'utf-8'));
+const contractLine = MS.futuresContractLine ?? (() => undefined);
+ok(typeof MS.futuresContractLine === 'function', 'F93 : la ligne du contrat vient du module pur');
+const cotes = Object.entries(K.commodities.body.data).map(([label, entry]) => ({ label, entry }));
+ok(K.commodities.http_status === 200 && cotes.length === 9, 'F93 : neuf matières servies');
+const gCotes = closesBasisGroups(cotes);
+ok(gCotes.length === 1 && gCotes[0].all === true && gCotes[0].warning === false, 'F93 : une seule base, toutes les cartes, sans avertissement');
+ok(gCotes[0]?.text.includes('contrat à terme coté') && gCotes[0]?.text.includes('série continue'), 'F93 : la base en français');
+ok(!gCotes[0]?.text.includes('listed_contract'), 'F93 : aucun code du back à l’écran');
+for (const { label, entry } of cotes) {
+  const { symbol, expires } = entry.futures_contract;
+  const [y, m, d] = expires.split('-');
+  ok(contractLine(entry) === `Contrat ${symbol}, échéance le ${d}/${m}/${y}`, `F93 : ${label} nomme son contrat et son échéance`);
+}
+ok(contractLine(K.commodities.body.data.WHEAT) === 'Contrat ZWH27.CBT, échéance le 12/03/2027', 'F93 : le blé, contrat de mars 2027');
+const illisibles = Object.entries(K.commodities_sans_contrat.body.data).map(([label, entry]) => ({ label, entry }));
+const gIllisibles = closesBasisGroups(illisibles);
+ok(gIllisibles.length === 1 && gIllisibles[0].all === true && gIllisibles[0].warning === true, 'F93 : contrat illisible, un avertissement pour toutes');
+ok(gIllisibles[0]?.text.includes('illisible') && gIllisibles[0]?.text.includes('ni courbe'), 'F93 : dit pourquoi la courbe manque');
+ok(illisibles.every(({ entry }) => contractLine(entry) === 'Contrat coté illisible'), 'F93 : la carte dit que le contrat ne se lit pas');
+ok(contractLine({}) === null && contractLine(null) === null, 'F93 : champ absent, rien');
+ok(contractLine({ futures_contract: { symbol: 'X', expires: null } }) === 'Contrat X, échéance non servie', 'F93 : échéance absente, dite absente');
+const carte = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'commodities', 'CommodityCard.jsx'), 'utf-8');
+ok(carte.includes('futuresContractLine(') && !carte.includes('YTD'), 'F93 : la carte écrit le contrat, « YTD » en français');
+const onglet = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'commodities', 'CommoditiesTab.jsx'), 'utf-8');
+ok(onglet.includes('<ClosesBasisNote'), 'F93 : l’onglet dit sur quoi reposent courbe et performances');
 
 console.log(failed ? `${failed}/${n} vérifications en échec` : `OK — ${n}/${n} vérifications passent`);
 process.exit(failed ? 1 : 0);

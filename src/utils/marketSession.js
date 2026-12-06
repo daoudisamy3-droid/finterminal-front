@@ -26,7 +26,7 @@ const REPLACEMENTS = {
     'le cours affiché vient de la dernière ligne quotidienne de semaine, faute de barre d’une heure du vendredi',
 };
 
-/** Sur quoi reposent performances, plage d'un an et courbe d'une paire (`closes_basis`, D105). */
+/** Sur quoi reposent performances, plage d'un an et courbe d'une paire (`closes_basis`, D105) ou d'une matière première (D118). */
 const CLOSES_BASES = {
   last_hourly_bar_before_17h_new_york: {
     warning: false,
@@ -36,7 +36,28 @@ const CLOSES_BASES = {
     warning: true,
     text: 'barres d’une heure manquantes ; la ligne quotidienne de Yahoo utilisée à la place porte un cours proche de l’ouverture du jour, pas sa clôture',
   },
+  // Back D118 : la série continue `…=F` change d'échéance sans raccord (gaz
+  // naturel depuis janvier −0,9 % sur la série, −22,9 % sur son contrat, 06/12).
+  listed_contract: {
+    warning: false,
+    text: 'clôtures du contrat à terme coté nommé sur chaque carte, pas de la série continue de Yahoo, qui change d’échéance sans raccord',
+  },
+  futures_contract_unavailable: {
+    warning: true,
+    text: 'contrat à terme coté illisible ; la série continue de Yahoo change d’échéance sans raccord, donc ni courbe, ni performance, ni plage d’un an',
+  },
 };
+
+/**
+ * « Contrat ZWH27.CBT, échéance le 12/03/2027 » (`futures_contract`, D118).
+ * Contrat illisible : dit illisible ; champ absent : `null` ; échéance absente : dite absente.
+ */
+export function futuresContractLine(entry) {
+  const contract = entry?.futures_contract;
+  if (!contract?.symbol) return entry?.closes_basis === 'futures_contract_unavailable' ? 'Contrat coté illisible' : null;
+  const m = typeof contract.expires === 'string' ? ISO_DAY.exec(contract.expires) : null;
+  return `Contrat ${contract.symbol}, ${m ? `échéance le ${m[3]}/${m[2]}/${m[1]}` : 'échéance non servie'}`;
+}
 
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 
