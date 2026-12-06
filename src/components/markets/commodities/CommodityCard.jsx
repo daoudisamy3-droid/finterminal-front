@@ -2,7 +2,7 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import { COMMODITY_LABELS, USX_KEYS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
-import { changeReason, sessionLabel } from '../../../utils/marketSession';
+import { changeReason, futuresContractLine, sessionLabel } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -25,6 +25,7 @@ export default function CommodityCard({ commodityKey, item }) {
   const hasPrice = display.price !== null && display.price !== undefined && !Number.isNaN(display.price);
   const changeColor = pnlTextHex(C, display.change);
   const reason = item ? changeReason(item) : null;
+  const contract = futuresContractLine(item);
 
   return (
     <div
@@ -52,6 +53,15 @@ export default function CommodityCard({ commodityKey, item }) {
             {item?.symbol || '—'}
             {item && ` · ${sessionLabel(item.price_date)}`}
           </div>
+          {contract && (
+            <div
+              data-testid="futures-contract"
+              className="text-[10px] font-mono mt-0.5"
+              style={{ color: item?.futures_contract ? C.textTertiary : C.amber }}
+            >
+              {contract}
+            </div>
+          )}
         </div>
         <span
           className="text-[10px] font-medium uppercase tracking-[0.06em]"
@@ -100,7 +110,7 @@ export default function CommodityCard({ commodityKey, item }) {
         style={{ color: C.textTertiary }}
       >
         <div>
-          YTD :{' '}
+          Depuis janvier :{' '}
           <span
             className="font-mono font-tabular"
             style={{ color: pnlTextHex(C, item?.perf_ytd_pct) }}
