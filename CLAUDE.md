@@ -2060,6 +2060,10 @@ Les cartes des multiples n'ont plus de teinte sur un NIVEAU (PEG, ROE, marge net
 
 La variation des ventes à découvert (carte et graphique de Détention › Vente à découvert) garde la couleur du texte : une hausse sortait en rouge et une baisse en vert, un jugement sans source. Le sens est porté par la flèche et le signe. La rupture de série est un avertissement (ambre, trait de repère neutre), pas une perte. `check:couleurs-sans-source`, `tests/ventesADecouvertSansTeinte.test.jsx`, fixture de la vraie route `short_interest_teintes_2026_12_06.json` (`gen_short_interest_teintes_2026_12_06.py` : TMDX, EOG, GORO).
 
+### Surprises de résultats — le taux sans teinte, en français (F89)
+
+Le taux de publications au-dessus de l'attendu (Analystes › Historique) passait au vert au-dessus de 75 % et au rouge sous 50 % : bornes sans source. Il garde la couleur du texte et se lit « Taux de résultats au-dessus de l’attendu : 91,7 % sur 12 publications comparables » (`beatRateSample`, `utils/tickerData.js` : un publié ET un attendu, le dénominateur du taux ; fixture EOG, 11 sur 12 — la ligne à venir est déjà écartée par l'extracteur). En-têtes : « BPA attendu / publié », « CA attendu / publié », « Historique des résultats ». La teinte du signe de la surprise par ligne reste (c'est un signe, pas un seuil). `check:couleurs-sans-source` (section 6) et `tests/tauxSurprisesSansTeinte.test.jsx`, sur la fixture de F39 (vraie route, EOG).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

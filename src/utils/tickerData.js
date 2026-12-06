@@ -861,15 +861,26 @@ export function surprisesCoverage(surprises, now = new Date()) {
   };
 }
 
-export function computeBeatRate(surprises) {
-  if (!surprises || surprises.length === 0) return null;
-  const valid = surprises.filter(
+// Les publications comparables : un publié ET un attendu. C'est le dénominateur
+// du taux, et le bloc l'écrit (F89) : une ligne sans attendu ou sans publié
+// n'entre pas dans le taux, et le lecteur le sait.
+function comparableSurprises(surprises) {
+  if (!surprises) return [];
+  return surprises.filter(
     (s) =>
       s.epsActual !== null &&
       s.epsActual !== undefined &&
       s.epsEstimated !== null &&
       s.epsEstimated !== undefined
   );
+}
+
+export function beatRateSample(surprises) {
+  return comparableSurprises(surprises).length;
+}
+
+export function computeBeatRate(surprises) {
+  const valid = comparableSurprises(surprises);
   if (valid.length === 0) return null;
   const beats = valid.filter((s) => s.epsActual > s.epsEstimated).length;
   return beats / valid.length;
