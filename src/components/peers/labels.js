@@ -69,6 +69,8 @@ export const MARKET_CAP_STATUS = {
     'base d’actions non vérifiée — ADR ou déposant privé étranger, le rapport entre actions déposées et titre coté n’est publié nulle part',
   secondary_ticker_of_the_same_cik:
     'ligne secondaire du même émetteur — la capitalisation appartient à la ligne principale',
+  primary_ticker_undetermined:
+    'émetteur coté sous plusieurs symboles — l’ordre publié par la SEC, qui désigne l’action, n’a pas pu être lu : aucune ligne ne reçoit de capitalisation',
 };
 
 export function marketCapStatusLabel(code) {
