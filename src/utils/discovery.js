@@ -136,7 +136,7 @@ export const MARKET_CAP_STATUS = {
   foreign_private_issuer_adr_ratio_unknown:
     "déposant privé étranger : les comptes portent des actions ordinaires, le cours est celui d'un ADR, et le ratio n'est nulle part dans les données",
   secondary_ticker_of_the_same_cik:
-    "seconde cotation du même émetteur : la capitalisation est portée par la ligne que la SEC cite en premier (GOOGL la porte, GOOG non)",
+    "seconde cotation du même émetteur : la capitalisation est portée par la ligne que la SEC cite en premier",
   primary_ticker_undetermined:
     "émetteur coté sous plusieurs symboles : l'ordre publié par la SEC, qui désigne l'action, n'a pas pu être lu, donc aucune ligne ne reçoit de capitalisation",
   share_count_unavailable: "nombre d'actions absent des dépôts XBRL",
