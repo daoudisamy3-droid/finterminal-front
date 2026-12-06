@@ -257,14 +257,16 @@ section('4. Le statut de capitalisation — une absence NOMMÉE');
   check('statut absent n’a rien à dire', marketCapStatusLabel(null), null);
   check(
     'seconde cotation du même émetteur',
-    marketCapStatusLabel('secondary_ticker_of_the_same_cik')?.includes('GOOGL la porte, GOOG non'),
+    marketCapStatusLabel('secondary_ticker_of_the_same_cik')?.includes('cite en premier'),
     true
   );
-  // D108 : la SEC cite GOOGL en premier. L'ancien exemple (« GOOG la porte »)
-  // disait l'inverse de ce que le back sert.
+  // D108 : la ligne principale est celle que la SEC cite en premier. Aucun
+  // symbole figé dans le libellé : la production sert encore l'ancien choix
+  // (GOOGL « secondaire », relu au MCP le 2026-12-06) jusqu'au prochain
+  // passage `market`, et un exemple nommé serait faux d'un côté ou de l'autre.
   check(
-    'ancien exemple inversé retiré',
-    marketCapStatusLabel('secondary_ticker_of_the_same_cik')?.includes('GOOG la porte'),
+    'aucun exemple de symbole figé',
+    /GOOG/.test(marketCapStatusLabel('secondary_ticker_of_the_same_cik')),
     false
   );
   check(
