@@ -1,0 +1,193 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/insiders du back (main apres #919, cache v9), application montee dans le processus, vrai EDGARService (contact SEC du poste) ; corps entiers ; lu le 2026-12-06 ; voir gen_insiders_plan_2026_12_06.py",
+  "TSM": {
+    "source": "edgar",
+    "data": {
+      "transactions": [
+        {
+          "date": "2026-11-20",
+          "insider": "Lee-Chung Lu",
+          "type": "purchase",
+          "shares": 2000,
+          "price": 60.57,
+          "value": 121140.0,
+          "security_title": "Common Shares (2330.TW)",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-11-20",
+          "insider": "Lee-Chung Lu",
+          "type": "purchase",
+          "shares": 3000,
+          "price": 60.57,
+          "value": 181710.0,
+          "security_title": "Common Shares (2330.TW)",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-11-17",
+          "insider": "Ursula M Burns",
+          "type": "purchase",
+          "shares": 1375,
+          "price": 363.665,
+          "value": 500039.375,
+          "security_title": "American Depositary Shares (TSM) [F1]",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-11-05",
+          "insider": "Michael R Splinter",
+          "type": "purchase",
+          "shares": 840,
+          "price": 357.0,
+          "value": 299880.0,
+          "security_title": "American Depositary Shares (TSM) [F1]",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-11-01",
+          "insider": "Lipen Yuan",
+          "type": "purchase",
+          "shares": 1000,
+          "price": 71.49,
+          "value": 71490.0,
+          "security_title": "Common Shares (2330.TW)",
+          "filing_10b5_1_plan": false
+        }
+      ],
+      "signal": {
+        "verdict": "ACCUMULATION",
+        "verdict_reason": "material_buying",
+        "net_shares": 8215,
+        "net_value": 1174259.375,
+        "shares_acquired": 8215,
+        "shares_disposed": 0,
+        "value_acquired": 1174259.375,
+        "value_disposed": 0.0,
+        "n_buyers": 4,
+        "n_sellers": 0,
+        "distinct_insiders": 4,
+        "zero_sells_flag": true,
+        "n_zero_share_excluded": 0,
+        "n_duplicate_excluded": 0,
+        "n_plan_purchase_excluded": 48,
+        "selling_intensity_bps": null,
+        "abnormal_selling_reasons": [],
+        "rule_10b5_1": {
+          "shares_disposed_planned": 0,
+          "shares_disposed_discretionary": 0,
+          "shares_disposed_plan_unknown": 0,
+          "value_disposed_planned": 0.0,
+          "value_disposed_discretionary": 0.0,
+          "value_disposed_plan_unknown": 0.0,
+          "n_disposals_planned": 0,
+          "n_disposals_discretionary": 0,
+          "n_disposals_plan_unknown": 0
+        },
+        "market_cap_usd": 1858883813376.0,
+        "thresholds": {
+          "min_distinct_buyers": 2,
+          "abnormal_selling_bps": 10.0,
+          "abnormal_selling_min_sellers": 9
+        },
+        "window_start": "2026-11-01",
+        "window_end": "2026-11-20",
+        "window_truncated": true,
+        "window_days_requested": 180,
+        "window_days_effective": 59,
+        "filings_count": 50,
+        "filings_failed": 0,
+        "market_cap_source": "yfinance_info",
+        "market_cap_as_of": "2026-12-04T21:00:02+00:00",
+        "market_cap_as_of_unavailable_reason": null
+      }
+    },
+    "symbol": "TSM",
+    "family": "insiders"
+  },
+  "EOG": {
+    "source": "edgar",
+    "data": {
+      "transactions": [
+        {
+          "date": "2026-09-25",
+          "insider": "Jeffrey R. Leitzell",
+          "type": "sale",
+          "shares": 9039,
+          "price": 140.61,
+          "value": 1270973.79,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": true
+        },
+        {
+          "date": "2026-09-11",
+          "insider": "Michael P Donaldson",
+          "type": "sale",
+          "shares": 7336,
+          "price": 148.0,
+          "value": 1085728.0,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false
+        },
+        {
+          "date": "2026-08-24",
+          "insider": "Ezra Y Yacob",
+          "type": "sale",
+          "shares": 35942,
+          "price": 152.097,
+          "value": 5466670.374000001,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false
+        }
+      ],
+      "signal": {
+        "verdict": "NEUTRE",
+        "verdict_reason": "routine_selling",
+        "net_shares": -52317,
+        "net_value": -7823372.164000001,
+        "shares_acquired": 0,
+        "shares_disposed": 52317,
+        "value_acquired": 0.0,
+        "value_disposed": 7823372.164000001,
+        "n_buyers": 0,
+        "n_sellers": 3,
+        "distinct_insiders": 3,
+        "zero_sells_flag": false,
+        "n_zero_share_excluded": 0,
+        "n_duplicate_excluded": 0,
+        "n_plan_purchase_excluded": 0,
+        "selling_intensity_bps": 1.006532528090942,
+        "abnormal_selling_reasons": [],
+        "rule_10b5_1": {
+          "shares_disposed_planned": 9039,
+          "shares_disposed_discretionary": 43278,
+          "shares_disposed_plan_unknown": 0,
+          "value_disposed_planned": 1270973.79,
+          "value_disposed_discretionary": 6552398.374000001,
+          "value_disposed_plan_unknown": 0.0,
+          "n_disposals_planned": 1,
+          "n_disposals_discretionary": 2,
+          "n_disposals_plan_unknown": 0
+        },
+        "market_cap_usd": 77725974528.0,
+        "thresholds": {
+          "min_distinct_buyers": 2,
+          "abnormal_selling_bps": 10.0,
+          "abnormal_selling_min_sellers": 9
+        },
+        "window_start": "2026-08-24",
+        "window_end": "2026-09-25",
+        "window_truncated": false,
+        "window_days_requested": 180,
+        "window_days_effective": 180,
+        "filings_count": 34,
+        "filings_failed": 0,
+        "market_cap_source": "yfinance_info",
+        "market_cap_as_of": "2026-12-04T21:00:02+00:00",
+        "market_cap_as_of_unavailable_reason": null
+      }
+    },
+    "symbol": "EOG",
+    "family": "insiders"
+  }
+}
