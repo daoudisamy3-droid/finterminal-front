@@ -44,6 +44,7 @@ import {
 } from '../../components/valuation/labels';
 import { formatNumber, formatPercent, formatCurrency } from '../../utils/format';
 import { evEbitdaMultiple } from '../../utils/infoAmounts';
+import { signTone } from '../../utils/signTone';
 import { formatDateShort } from '../../utils/date';
 
 const num = (v, decimals = 1) =>
@@ -177,18 +178,7 @@ function MultiplesView({ upperSymbol }) {
         { label: 'P/E Forward', value: num(ratios.peForward) },
         { label: 'P/B', value: num(ratios.pb) },
         { label: 'P/S', value: num(ratios.ps) },
-        {
-          label: 'PEG',
-          value: num(ratios.peg, 2),
-          color:
-            ratios.peg !== null && !isNaN(ratios.peg)
-              ? ratios.peg < 1
-                ? 'text-semantic-positive'
-                : ratios.peg > 2
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
-        },
+        { label: 'PEG', value: num(ratios.peg, 2) },
         { label: 'EV/EBITDA', value: num(evEbitda.value), note: evEbitda.note },
         { label: 'EV/Revenue', value: num(ratios.evRevenue) },
         { label: 'Beta (5A)', value: num(quote?.beta || ratios.beta, 2) },
@@ -198,36 +188,14 @@ function MultiplesView({ upperSymbol }) {
   // CARTE 2 — Rentabilité
   const profitabilityMetrics = ratios
     ? [
-        {
-          label: 'ROE',
-          value: pct(ratios.roe),
-          color:
-            ratios.roe !== null && !isNaN(ratios.roe)
-              ? ratios.roe > 0.15
-                ? 'text-semantic-positive'
-                : ratios.roe < 0
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
-        },
+        { label: 'ROE', value: pct(ratios.roe) },
         { label: 'ROA', value: pct(ratios.roa) },
         // ROIC : lu dans `/quality` par le bloc « Solidité financière — comptes
         // publiés » ci-dessous (R3-2). La case lisait ici un nom FMP absent de
         // la source servie et restait « — » sur toute cotation.
         { label: 'Marge brute', value: pct(ratios.grossMargin) },
         { label: 'Marge opérationnelle', value: pct(ratios.operatingMargin) },
-        {
-          label: 'Marge nette',
-          value: pct(ratios.netMargin),
-          color:
-            ratios.netMargin !== null && !isNaN(ratios.netMargin)
-              ? ratios.netMargin > 0.1
-                ? 'text-semantic-positive'
-                : ratios.netMargin < 0
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
-        },
+        { label: 'Marge nette', value: pct(ratios.netMargin) },
       ]
     : [];
 
@@ -237,30 +205,8 @@ function MultiplesView({ upperSymbol }) {
 
   const solidityMetrics = ratios
     ? [
-        {
-          label: 'Debt/Equity',
-          value: num(debtEquity, 2),
-          color:
-            debtEquity !== null
-              ? debtEquity < 0.5
-                ? 'text-semantic-positive'
-                : debtEquity > 2
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
-        },
-        {
-          label: 'Current Ratio',
-          value: num(ratios.currentRatio, 2),
-          color:
-            ratios.currentRatio !== null && !isNaN(ratios.currentRatio)
-              ? ratios.currentRatio > 1.5
-                ? 'text-semantic-positive'
-                : ratios.currentRatio < 1
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
-        },
+        { label: 'Debt/Equity', value: num(debtEquity, 2) },
+        { label: 'Current Ratio', value: num(ratios.currentRatio, 2) },
         { label: 'Quick Ratio', value: num(ratios.quickRatio, 2) },
         // Dette / EBITDA et couverture des intérêts : lues dans `/quality`
         // (bloc `solvency`, back #259) par le bloc sous les cartes (R3-2), avec
@@ -284,14 +230,6 @@ function MultiplesView({ upperSymbol }) {
                   decimals: 2,
                 })
               : '—',
-          color:
-            ratios.dividendYield !== null &&
-            ratios.dividendYield !== undefined &&
-            !isNaN(ratios.dividendYield)
-              ? ratios.dividendYield > 3
-                ? 'text-semantic-positive'
-                : undefined
-              : undefined,
         },
         { label: 'Payout Ratio', value: pct(ratios.payoutRatio) },
         {
@@ -304,14 +242,8 @@ function MultiplesView({ upperSymbol }) {
                   decimals: 1,
                 }) + '/an'
               : '—',
-          color:
-            divStats?.growthRate5Y !== null && divStats?.growthRate5Y !== undefined
-              ? divStats.growthRate5Y > 0.05
-                ? 'text-semantic-positive'
-                : divStats.growthRate5Y < 0
-                ? 'text-semantic-negative'
-                : undefined
-              : undefined,
+          // Une variation : seul son signe colore (F83).
+          color: signTone(divStats?.growthRate5Y),
         },
         {
           label: 'Années consécutives',

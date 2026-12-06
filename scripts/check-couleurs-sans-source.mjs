@@ -1,0 +1,70 @@
+/**
+ * F83 — fiche Valorisation et barres de position : des couleurs à seuils.
+ *
+ * ## LE DÉFAUT
+ *
+ * Les cartes peignaient en vert ou en rouge le PEG (< 1 / > 2), le ROE
+ * (> 15 % / < 0), la marge nette (> 10 % / < 0), la dette sur fonds propres
+ * (< 0,5 / > 2), le current ratio (> 1,5 / < 1), le rendement (> 3 %) et la
+ * croissance du dividende (> 5 % / < 0) ; la barre de position sur 52 semaines
+ * changeait de teinte à 80 / 50 / 20 %. Aucun de ces seuils n'a de source : une
+ * teinte de gain ou de perte est un verdict. Seul le SIGNE d'une variation
+ * garde la sienne.
+ *
+ *     node scripts/check-couleurs-sans-source.mjs
+ */
+
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const SRC = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
+const TAB = readFileSync(join(SRC, 'pages', 'ticker-tabs', 'ValuationTab.jsx'), 'utf-8');
+const BAR = readFileSync(join(SRC, 'components', 'markets', 'shared', 'PositionBar.jsx'), 'utf-8');
+
+let failures = 0;
+let checks = 0;
+
+function check(label, actual, expected) {
+  checks += 1;
+  const ok = JSON.stringify(actual) === JSON.stringify(expected);
+  if (!ok) failures += 1;
+  console.log(`${ok ? 'OK ' : 'KO '} ${label}`);
+  if (!ok) {
+    console.log(`     attendu : ${JSON.stringify(expected)}`);
+    console.log(`     obtenu  : ${JSON.stringify(actual)}`);
+  }
+}
+
+const TINT = /semantic-(positive|negative|warning)/;
+
+// 1. Les cartes : aucune teinte écrite, aucun seuil sur un ratio.
+check('Valorisation : aucune teinte de gain ou de perte écrite', TINT.test(TAB), false);
+for (const key of ['peg', 'roe', 'netMargin', 'currentRatio', 'dividendYield']) {
+  check(`aucun seuil sur ratios.${key}`, new RegExp(`ratios\\.${key}\\s*[<>]`).test(TAB), false);
+}
+check('aucun seuil sur debtEquity', /debtEquity\s*[<>]/.test(TAB), false);
+check('aucun seuil sur growthRate5Y', /growthRate5Y\s*[<>]/.test(TAB), false);
+
+// 2. La barre de position : une seule teinte, aucune borne.
+check('barre : aucune teinte de gain, de perte ou d’alerte', TINT.test(BAR), false);
+check('barre : aucune borne 80 / 50 / 20', />=\s*(80|50|20)\b/.test(BAR), false);
+
+// 3. Seul le signe d'une variation garde sa couleur.
+const helper = join(SRC, 'utils', 'signTone.js');
+check('utils/signTone.js existe', existsSync(helper), true);
+if (existsSync(helper)) {
+  const { signTone } = await import(pathToFileURL(helper).href);
+  check('hausse', signTone(0.0001), 'text-semantic-positive');
+  check('baisse', signTone(-0.0001), 'text-semantic-negative');
+  check('hausse forte et faible : la même teinte', signTone(0.4), signTone(0.01));
+  check('zéro mesuré : aucune teinte', signTone(0) ?? null, null);
+  check('absent : aucune teinte', [signTone(null) ?? null, signTone(undefined) ?? null, signTone(NaN) ?? null], [null, null, null]);
+}
+check('Valorisation : la croissance passe par signTone', TAB.includes('signTone(divStats?.growthRate5Y)'), true);
+
+console.log(`\n${checks - failures}/${checks} vérifications passent`);
+if (failures > 0) {
+  console.log(`${failures} échec(s)`);
+  process.exit(1);
+}

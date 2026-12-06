@@ -2048,6 +2048,10 @@ Quatre cartes (`utils/macroSituation.js`, pur) : taux BCE et Fed Funds avec leur
 
 `extractRatios` rend `debtEquity` en RATIO : `debtEquityRatio` tel quel, `debtToEquity` (yfinance, toujours un pourcentage) divisé par 100. Ne jamais deviner une unité sur la valeur : « au-dessus de 5 on divise » affichait 2,88 sur TTAN pour 0,03. `check:dette-fonds-propres`, fixture de la vraie route `ratios_dette_2026_12_06.json`.
 
+### Valorisation et barres de position — aucune couleur à seuil (F83)
+
+Les cartes des multiples n'ont plus de teinte sur un NIVEAU (PEG, ROE, marge nette, dette, current ratio, rendement) : aucune de leurs bornes n'avait de source. Seul le signe d'une variation colore, par `signTone` (`utils/signTone.js`) ; zéro et absence restent nus. `PositionBar` (Marchés) a une seule teinte (`semantic-premium`) : la position est portée par la longueur et le repère. `check:couleurs-sans-source`, `tests/couleursSansSource.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
