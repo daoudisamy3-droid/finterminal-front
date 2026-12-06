@@ -73,7 +73,8 @@ ok(hero.includes('reason ? null : pair.percent_change >= 0'), 'EUR/USD : la flè
 
 // --- F76 : la cotation du samedi écartée (fixture lue un samedi par la vraie route)
 const W = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_weekend_2026_12_05.json'), 'utf-8'));
-const SAMEDI = 'cotation datée d’un samedi, marché fermé, écartée : la veille n’est pas établie';
+// F91 : la phrase ne dit plus « samedi » (D112 dimanche, D115 vendredi soir).
+const SAMEDI = 'cotation publiée marché fermé (du vendredi 17 h au dimanche 17 h à New York), écartée : la veille n’est pas établie';
 const REMPLACE = {
   forex: 'le cours affiché est le dernier échange du vendredi, lu sur une barre d’une heure d’avant 17 h à New York',
   forex_sans_barre: 'le cours affiché vient de la dernière ligne quotidienne de semaine, faute de barre d’une heure du vendredi',
@@ -97,6 +98,21 @@ ok(discardedQuotes(point({ replaced_by: 'xyz' }))[0].replacement === 'remplaceme
 ok(discardedQuotes(point({}))[0].replacement === null, 'remplacement absent : rien d’inventé');
 ok(discardedQuotes([{ label: 'X', entry: { discarded_quote: null } }]).length === 0, 'rien d’écarté, rien à dire');
 ok(discardedQuotes(Object.entries(F.forex.body.data).map(([label, entry]) => ({ label, entry }))).length === 0, 'champ absent, rien à dire');
+
+// --- F91 : écartée un vendredi soir ou un dimanche, pas seulement un samedi
+// (vraie route lue le dimanche 06/12, `gen_markets_fermeture_2026_12_06.py`)
+const M = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_fermeture_2026_12_06.json'), 'utf-8'));
+const fermes = Object.entries(M.forex.body.data).map(([label, entry]) => ({ label, entry }));
+const ecartesM = fermes.filter(({ entry }) => entry.discarded_quote);
+ok(M.forex.http_status === 200 && fermes.length === 10, 'F91 : dix paires servies');
+ok(ecartesM.length === 8 && ecartesM.every(({ entry }) => changeReason(entry) === SAMEDI), 'F91 : huit écartées, une seule raison');
+ok(!SAMEDI.includes('samedi'), 'F91 : la raison ne nomme aucun jour');
+const joursM = Object.fromEntries(discardedQuotes(fermes).map((l) => [l.day, l.points.map((p) => p.label).sort()]));
+ok(Object.keys(joursM).sort().join() === '04/12,05/12,06/12', 'F91 : vendredi, samedi et dimanche nommés à part');
+ok(joursM['04/12']?.join() === 'EUR/GBP,EUR/USD' && joursM['06/12']?.join() === 'GBP/USD', 'F91 : les paires de chaque jour');
+ok(joursM['05/12']?.join() === 'AUD/USD,EUR/CHF,EUR/JPY,NZD/USD,USD/CAD', 'F91 : les cinq du samedi');
+const note = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'shared', 'DiscardedQuoteNote.jsx'), 'utf-8');
+ok(note.includes('publié marché fermé, écarté') && !/du samedi/.test(note), 'F91 : la note dit « publié marché fermé »');
 
 // --- F78 : sur quoi reposent les performances des devises (`closes_basis`, D105)
 const B = JSON.parse(readFileSync(join(HERE, 'fixtures', 'forex_base_2026_12_05.json'), 'utf-8'));

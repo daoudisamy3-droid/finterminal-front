@@ -5,6 +5,7 @@ import { render, screen } from '@testing-library/react';
 import F from '../scripts/fixtures/markets_session_2026_11_28.json';
 import W from '../scripts/fixtures/markets_weekend_2026_12_05.json';
 import B from '../scripts/fixtures/forex_base_2026_12_05.json';
+import M from '../scripts/fixtures/markets_fermeture_2026_12_06.json';
 
 import EurUsdHero from '../src/components/markets/forex/EurUsdHero';
 import ForexTable from '../src/components/markets/forex/ForexTable';
@@ -18,6 +19,7 @@ import PortfolioConnections from '../src/components/markets/shared/PortfolioConn
 const data = (key) => F[key].body.data;
 const NO_PREVIOUS = 'clôture précédente non servie par la source';
 const NO_QUOTE = 'cotation officielle non servie par la source';
+const FERME = 'cotation publiée marché fermé (du vendredi 17 h au dimanche 17 h à New York), écartée : la veille n’est pas établie';
 
 describe('EUR/USD', () => {
   it('dit sa séance et garde la flèche quand la variation est servie', () => {
@@ -131,8 +133,8 @@ describe('cotation du samedi écartée (F76)', () => {
     const { container } = render(<ForexTable data={W.forex.body.data} />);
     expect(container.textContent).not.toContain('weekend_quote_discarded');
     const note = screen.getByTestId('missing-change').textContent;
-    expect(note).toContain('cotation datée d’un samedi, marché fermé, écartée');
-    expect(note).toContain('Point daté du 05/12 écarté : ');
+    expect(note).toContain(FERME);
+    expect(note).toContain('Point daté du 05/12, publié marché fermé, écarté : ');
     // La paire, pas le code Yahoo que le back sert sous `name`.
     expect(note).toContain('EUR/JPY (173,25)');
     expect(note).toContain('AUD/USD (0,6586)');
@@ -148,12 +150,36 @@ describe('cotation du samedi écartée (F76)', () => {
   it('la paire de référence le dit aussi quand c’est elle qui est écartée', () => {
     // Le 05/12 EUR/USD n’était pas visée : le composant reçoit une autre paire servie à sa place.
     const { container } = render(<EurUsdHero data={{ 'EUR/USD': W.forex.body.data['AUD/USD'] }} />);
-    expect(container.textContent).toContain('Point daté du 05/12 écarté : EUR / USD (0,6586)');
+    expect(container.textContent).toContain('Point daté du 05/12, publié marché fermé, écarté : EUR / USD (0,6586)');
   });
 
   it('rien d’écarté : aucune ligne', () => {
     const { container } = render(<EurUsdHero data={W.forex.body.data} />);
     expect(container.textContent).not.toContain('écarté');
+  });
+});
+
+describe('cotation publiée marché fermé, pas seulement un samedi (F91)', () => {
+  // Vraie route lue le dimanche 06/12 (`gen_markets_fermeture_2026_12_06.py`) :
+  // EUR/USD et EUR/GBP datées du vendredi 04/12 après 17 h à New York (D115),
+  // GBP/USD du dimanche 06/12 avant la réouverture (D112), cinq du samedi.
+  const D = M.forex.body.data;
+
+  it('aucune phrase ne dit « samedi » ; chaque jour écarté est nommé', () => {
+    render(<ForexTable data={D} />);
+    const note = screen.getByTestId('missing-change').textContent;
+    expect(note).not.toContain('samedi');
+    expect(note).toContain(FERME);
+    expect(note).toContain('Point daté du 04/12, publié marché fermé, écarté : EUR/USD (1,0830), EUR/GBP (0,8336)');
+    expect(note).toContain('Point daté du 06/12, publié marché fermé, écarté : GBP/USD (1,2988)');
+    expect(note).toContain('Point daté du 05/12, publié marché fermé, écarté : ');
+  });
+
+  it('la paire de référence, écartée un vendredi soir, dit le cours affiché', () => {
+    const { container } = render(<EurUsdHero data={D} />);
+    expect(container.textContent).toContain('Séance du 04/12');
+    expect(container.textContent).toContain(`Variation : ${FERME}`);
+    expect(container.textContent).toContain('Point daté du 04/12, publié marché fermé, écarté : EUR / USD');
   });
 });
 
