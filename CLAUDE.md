@@ -2044,6 +2044,10 @@ Indices et Matières premières : la case de comptage écrit « N hausses · N b
 
 Quatre cartes (`utils/macroSituation.js`, pur) : taux BCE et Fed Funds avec leur date et `change_1y_abs` servi (en points), inflation zone euro avec son écart en points à la cible de 2 % (seule soustraction du front), écart 10 ans − 2 ans en points avec son seul signe (négatif = courbe inversée). Ni qualificatif, ni borne, ni teinte : les anciennes bornes 4 % / 2 %, communes aux deux banques, rendaient « Neutre » pour 2,50 % comme pour 3,88 % (servis le 06/12/2026). Valeur absente = « — » sans ligne. `check:macro-situation` et `tests/macroSituation.test.jsx`, sur `macro_dashboards_2026_09_17.json`.
 
+### Valorisation — dette / fonds propres : l'unité se lit sur la clé (F82)
+
+`extractRatios` rend `debtEquity` en RATIO : `debtEquityRatio` tel quel, `debtToEquity` (yfinance, toujours un pourcentage) divisé par 100. Ne jamais deviner une unité sur la valeur : « au-dessus de 5 on divise » affichait 2,88 sur TTAN pour 0,03. `check:dette-fonds-propres`, fixture de la vraie route `ratios_dette_2026_12_06.json`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

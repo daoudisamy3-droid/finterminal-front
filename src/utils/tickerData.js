@@ -137,6 +137,17 @@ export function extractOHLCV(response) {
   return rows;
 }
 
+// L'unité de la dette / fonds propres se lit sur la CLÉ, jamais sur la valeur
+// (F82) : `debtEquityRatio` est un ratio, `debtToEquity` de yfinance toujours un
+// pourcentage. Deviné « au-dessus de 5 », TTAN (2,877 servi, 0,03 vrai)
+// s'affichait 2,88.
+function debtEquityRatio(d) {
+  const ratio = pick(d, 'debtEquityRatio');
+  if (ratio !== null) return ratio;
+  const percent = pick(d, 'debtToEquity');
+  return percent === null ? null : percent / 100;
+}
+
 export function extractRatios(response) {
   const d = unwrapTickerData(response);
   if (!d) return null;
@@ -156,7 +167,7 @@ export function extractRatios(response) {
     operatingMargin: pick(d, 'operatingProfitMargin', 'operatingMargins'),
     netMargin: pick(d, 'netProfitMargin', 'netMargin', 'profitMargins'),
 
-    debtEquity: pick(d, 'debtEquityRatio', 'debtToEquity'),
+    debtEquity: debtEquityRatio(d),
     currentRatio: pick(d, 'currentRatio'),
     quickRatio: pick(d, 'quickRatio'),
     debtEbitda: pick(d, 'netDebtToEBITDA'),

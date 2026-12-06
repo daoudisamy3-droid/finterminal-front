@@ -232,22 +232,19 @@ function MultiplesView({ upperSymbol }) {
     : [];
 
   // CARTE 3 — Solidité
-  const normalizeDebtEquity = (v) => {
-    if (v === null || v === undefined || isNaN(v)) return null;
-    return v > 5 ? v / 100 : v;
-  };
-  const debtEquityNorm = normalizeDebtEquity(ratios?.debtEquity);
+  // Déjà un ratio : l'unité est tranchée dans `extractRatios` (F82).
+  const debtEquity = ratios?.debtEquity ?? null;
 
   const solidityMetrics = ratios
     ? [
         {
           label: 'Debt/Equity',
-          value: num(debtEquityNorm, 2),
+          value: num(debtEquity, 2),
           color:
-            debtEquityNorm !== null
-              ? debtEquityNorm < 0.5
+            debtEquity !== null
+              ? debtEquity < 0.5
                 ? 'text-semantic-positive'
-                : debtEquityNorm > 2
+                : debtEquity > 2
                 ? 'text-semantic-negative'
                 : undefined
               : undefined,
