@@ -78,6 +78,17 @@ check('positions courtes, carte : aucune teinte de gain ou de perte', GAIN_LOSS.
 check('positions courtes, graphique : aucune teinte de gain ou de perte', GAIN_LOSS.test(CHART), false);
 check('positions courtes, graphique : aucun trait en teinte de gain ou de perte', /\bc\.(positive|negative)\b/.test(CHART), false);
 
+// 5. F88 : les cartes d'inflation. L'IPCH passait du vert au rouge à 1 et 2 points
+// de la cible (bornes sans source), et la ligne « vs an dernier » était peinte à
+// l'envers de son signe : toute inflation positive sortait en rouge.
+const INFLATION = readFileSync(join(SRC, 'components', 'macro', 'InflationCard.jsx'), 'utf-8');
+const INFLATION_SECTION = readFileSync(join(SRC, 'components', 'macro', 'InflationSection.jsx'), 'utf-8');
+check('inflation : aucune teinte verte, orange ou rouge', /C\.(greenMid|redMid|amber|green|red)\b/.test(INFLATION), false);
+check('inflation : aucun écart à la cible de 2 %', /Math\.abs\([^)]*-\s*2(\.0)?\)/.test(INFLATION), false);
+check('inflation : aucune variation peinte à l’envers (invert)', /invert/.test(INFLATION), false);
+check('inflation : la section ne demande plus la teinte de proximité', /highlightProximityTo2/.test(INFLATION + INFLATION_SECTION), false);
+check('inflation : les cibles restent écrites', ['Cible BCE : 2,00 %', 'Cible Fed : 2,00 %'].every((t) => INFLATION_SECTION.includes(t)), true);
+
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
   console.log(`${failures} échec(s)`);
