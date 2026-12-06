@@ -19,7 +19,6 @@ export default function InflationSection({ euData, usData }) {
           entry={euData?.hicp}
           format="percent"
           targetNote="Cible BCE : 2,00 %"
-          highlightProximityTo2
         />
         <InflationCard label="CPI US (indice)" entry={usData?.cpi} format="index" />
         <InflationCard label="Core CPI US" entry={usData?.core_cpi} format="index" />
