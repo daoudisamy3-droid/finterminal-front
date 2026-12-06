@@ -216,6 +216,7 @@ function MultiplesView({ upperSymbol }) {
     : [];
 
   // CARTE 4 — Dividendes
+  const growth = divStats?.growth5Y ?? null;
   const dividendMetrics = ratios
     ? [
         {
@@ -234,20 +235,28 @@ function MultiplesView({ upperSymbol }) {
         { label: 'Payout Ratio', value: pct(ratios.payoutRatio) },
         {
           label: 'Croissance 5A',
-          value:
-            divStats?.growthRate5Y !== null && divStats?.growthRate5Y !== undefined
-              ? formatPercent(divStats.growthRate5Y, {
-                  alreadyPercent: false,
-                  withSign: true,
-                  decimals: 1,
-                }) + '/an'
-              : '—',
+          value: growth
+            ? formatPercent(growth.rate, {
+                alreadyPercent: false,
+                withSign: true,
+                decimals: 1,
+              }) + '/an'
+            : '—',
           // Une variation : seul son signe colore (F83).
-          color: signTone(divStats?.growthRate5Y),
+          color: signTone(growth?.rate),
+          // Les deux années et leurs totaux : un versement exceptionnel s'y voit.
+          note: growth
+            ? `Total versé : ${formatCurrency(growth.fromAmount, currency)} en ${growth.fromYear}, ${formatCurrency(growth.toAmount, currency)} en ${growth.toYear}`
+            : divStats
+              ? 'Pas deux années terminées à comparer'
+              : undefined,
         },
         {
           label: 'Années consécutives',
-          value: divStats?.yearsConsecutive ? `${divStats.yearsConsecutive} ans` : '—',
+          value: divStats
+            ? `${divStats.yearsConsecutive} an${divStats.yearsConsecutive > 1 ? 's' : ''}`
+            : '—',
+          note: divStats ? 'Années civiles avec un versement, dans l’historique servi' : undefined,
         },
         {
           label: 'Dernier dividende',

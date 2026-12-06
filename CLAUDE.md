@@ -2052,6 +2052,10 @@ Quatre cartes (`utils/macroSituation.js`, pur) : taux BCE et Fed Funds avec leur
 
 Les cartes des multiples n'ont plus de teinte sur un NIVEAU (PEG, ROE, marge nette, dette, current ratio, rendement) : aucune de leurs bornes n'avait de source. Seul le signe d'une variation colore, par `signTone` (`utils/signTone.js`) ; zéro et absence restent nus. `PositionBar` (Marchés) a une seule teinte (`semantic-premium`) : la position est portée par la longueur et le repère. `check:couleurs-sans-source`, `tests/couleursSansSource.test.jsx`.
 
+### Valorisation — la carte Dividendes (F84)
+
+`computeDividendStats` passe par `extractDividendsList`, qui lit les deux formes (liste FMP, dictionnaire Yahoo). La croissance sur 5 ans compare les totaux versés de deux années civiles TERMINÉES, écrits sous la case (EOG : 1,41 $ en 2020, 3,95 $ en 2025, +22,8 %/an ; avec l'année en cours en arrivée, -14,2 %) ; année de départ égale à la première de l'historique, ou une des deux sans versement : « — » et sa raison. L'année en cours sans versement n'interrompt pas la série ; zéro année se dit « 0 an ». `check:dividendes-valorisation`, `tests/dividendesValorisation.test.jsx`, fixture des vraies routes `dividendes_valorisation_2026_12_06.json`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

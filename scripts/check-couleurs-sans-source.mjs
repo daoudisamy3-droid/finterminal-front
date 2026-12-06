@@ -44,7 +44,9 @@ for (const key of ['peg', 'roe', 'netMargin', 'currentRatio', 'dividendYield']) 
   check(`aucun seuil sur ratios.${key}`, new RegExp(`ratios\\.${key}\\s*[<>]`).test(TAB), false);
 }
 check('aucun seuil sur debtEquity', /debtEquity\s*[<>]/.test(TAB), false);
-check('aucun seuil sur growthRate5Y', /growthRate5Y\s*[<>]/.test(TAB), false);
+// F84 : la croissance est devenue `growth5Y.rate` (deux années terminées) ; les
+// deux gardes sur elle suivent le champ.
+check('aucun seuil sur la croissance du dividende', /growth\??\.rate\s*[<>]/.test(TAB), false);
 
 // 2. La barre de position : une seule teinte, aucune borne.
 check('barre : aucune teinte de gain, de perte ou d’alerte', TINT.test(BAR), false);
@@ -61,7 +63,7 @@ if (existsSync(helper)) {
   check('zéro mesuré : aucune teinte', signTone(0) ?? null, null);
   check('absent : aucune teinte', [signTone(null) ?? null, signTone(undefined) ?? null, signTone(NaN) ?? null], [null, null, null]);
 }
-check('Valorisation : la croissance passe par signTone', TAB.includes('signTone(divStats?.growthRate5Y)'), true);
+check('Valorisation : la croissance passe par signTone', TAB.includes('signTone(growth?.rate)'), true);
 
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
