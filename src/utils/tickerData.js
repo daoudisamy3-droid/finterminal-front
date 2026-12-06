@@ -529,63 +529,48 @@ function normalizeFundamentalsYF(d) {
   };
 }
 
-export function computeDividendStats(dividendsResponse) {
-  if (!dividendsResponse || !dividendsResponse.data) return null;
-  const d = dividendsResponse.data;
-
-  let dividends = [];
-  if (Array.isArray(d)) {
-    dividends = d;
-  } else if (d.dividends && Array.isArray(d.dividends)) {
-    dividends = d.dividends;
-  } else if (typeof d === 'object') {
-    dividends = Object.entries(d).map(([date, amount]) => ({ date, amount }));
-  }
-
-  if (dividends.length === 0) return null;
-
-  const normalized = dividends
-    .map((div) => ({
-      date: div.date || div.exDividendDate || div.recordDate,
-      amount: parseFloat(div.dividend || div.adjDividend || div.amount || 0),
-    }))
-    .filter((d) => d.date && d.amount > 0)
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-  if (normalized.length === 0) return null;
+// La carte « Dividendes » (F84). Les deux formes de la route passent par
+// `extractDividendsList` : Yahoo sert un dictionnaire date → montant, que la
+// lecture par liste seule laissait de côté (carte vide sur EOG).
+export function computeDividendStats(dividendsResponse, now = new Date()) {
+  const list = extractDividendsList(dividendsResponse); // du plus récent au plus ancien
+  if (!list || list.length === 0) return null;
 
   const byYear = {};
-  normalized.forEach((d) => {
-    const year = new Date(d.date).getFullYear();
-    if (!byYear[year]) byYear[year] = 0;
-    byYear[year] += d.amount;
+  list.forEach((d) => {
+    const year = Number(d.date.slice(0, 4));
+    byYear[year] = (byYear[year] ?? 0) + d.amount;
   });
 
-  const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
-
-  const currentYear = new Date().getFullYear();
+  // L'année en cours n'est pas finie : sans versement, elle n'interrompt rien.
+  const currentYear = now.getFullYear();
   let yearsConsecutive = 0;
-  for (let y = currentYear; y >= years[years.length - 1]; y--) {
-    if (byYear[y] > 0) yearsConsecutive++;
-    else break;
+  for (let y = byYear[currentYear] ? currentYear : currentYear - 1; byYear[y]; y--) {
+    yearsConsecutive++;
   }
 
-  let growthRate5Y = null;
-  if (years.length >= 5) {
-    const recent = byYear[years[0]];
-    const oldFive = byYear[years[4]] || byYear[years[years.length - 1]];
-    if (recent && oldFive && oldFive > 0) {
-      growthRate5Y = Math.pow(recent / oldFive, 1 / 5) - 1;
-    }
-  }
-
-  const last = normalized[normalized.length - 1];
+  // Croissance entre deux années TERMINÉES : l'année en cours comme arrivée
+  // donnait -14,2 % par an sur EOG, contre +22,8 % de 2020 à 2025. L'année de
+  // départ doit suivre la première de l'historique, qui peut être entamée.
+  const toYear = currentYear - 1;
+  const fromYear = toYear - 5;
+  const firstYear = Number(list[list.length - 1].date.slice(0, 4));
+  const growth5Y =
+    firstYear < fromYear && byYear[fromYear] && byYear[toYear]
+      ? {
+          fromYear,
+          toYear,
+          fromAmount: byYear[fromYear],
+          toAmount: byYear[toYear],
+          rate: Math.pow(byYear[toYear] / byYear[fromYear], 1 / 5) - 1,
+        }
+      : null;
 
   return {
     yearsConsecutive,
-    growthRate5Y,
-    lastExDate: last?.date,
-    lastAmount: last?.amount,
+    growth5Y,
+    lastExDate: list[0].date,
+    lastAmount: list[0].amount,
   };
 }
 
