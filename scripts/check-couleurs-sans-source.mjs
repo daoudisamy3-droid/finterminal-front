@@ -97,6 +97,16 @@ check('surprises : aucune teinte de gain ou de perte sur le taux', /beatRateColo
 check('surprises : aucun seuil sur le taux', /beatRate\s*[<>]/.test(SURPRISES), false);
 check('surprises : aucun libellé anglais', /Beat Rate|EPS Estimé|EPS Réel|Historique earnings/.test(SURPRISES), false);
 
+// 7. F90 : la variation du nombre d'institutions détentrices était verte à la
+// hausse et rouge à la baisse. Or la variation brute dérive vers le haut d'un
+// trimestre à l'autre (médiane +3,37 %) : une hausse sous la médiane sortait
+// verte sans en être une. Le compte garde sa flèche et son signe, sans teinte ;
+// le verdict de la source reste sur la carte « breadth ».
+const HOLDERS = shortSrc('HoldersAggregateStats.jsx');
+check('institutions détentrices : aucune teinte de gain ou de perte', GAIN_LOSS.test(HOLDERS), false);
+check('institutions détentrices : plus de fonction de teinte du compte', /countClass/.test(HOLDERS), false);
+check('institutions détentrices : la flèche et le signe restent', HOLDERS.includes('signedCount(') && /[▲▼]/.test(HOLDERS), true);
+
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
   console.log(`${failures} échec(s)`);

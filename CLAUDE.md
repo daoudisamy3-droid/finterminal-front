@@ -2064,6 +2064,10 @@ La variation des ventes à découvert (carte et graphique de Détention › Vent
 
 Le taux de publications au-dessus de l'attendu (Analystes › Historique) passait au vert au-dessus de 75 % et au rouge sous 50 % : bornes sans source. Il garde la couleur du texte et se lit « Taux de résultats au-dessus de l’attendu : 91,7 % sur 12 publications comparables » (`beatRateSample`, `utils/tickerData.js` : un publié ET un attendu, le dénominateur du taux ; fixture EOG, 11 sur 12 — la ligne à venir est déjà écartée par l'extracteur). En-têtes : « BPA attendu / publié », « CA attendu / publié », « Historique des résultats ». La teinte du signe de la surprise par ligne reste (c'est un signe, pas un seuil). `check:couleurs-sans-source` (section 6) et `tests/tauxSurprisesSansTeinte.test.jsx`, sur la fixture de F39 (vraie route, EOG).
 
+### Institutions détentrices — la variation sans teinte (F90)
+
+« Variation QoQ » de l'agrégat institutionnel (Détention › Institutions) passait au vert à la hausse et au rouge à la baisse. Or la variation brute dérive vers le haut d'un trimestre à l'autre (médiane +3,37 %) : une hausse sous la médiane sortait verte sans être une hausse du point de vue de la source. Le compte garde la couleur du texte, avec sa flèche et son signe ; le verdict `BREADTH_*` et la dérive médiane restent sur la carte breadth. `InsiderStatsCard` (`netClass`, montant net en dollars) n'est pas touchée : un signe de montant n'est pas un compte. `check:couleurs-sans-source` (section 7) et `tests/institutionsDetentricesSansTeinte.test.jsx`, fixture de la vraie route `holders_tmdx_2026_12_06.json` (TMDX : 415 contre 429, -14).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -1,0 +1,39 @@
+{
+  "_origine": "corps de ticker_holders(TMDX) lu au MCP FinTerminal le 2026-12-06 (listes de detenteurs retirees : seuls l'agregat et le signal servent a F90)",
+  "source": "sec_bulk",
+  "symbol": "TMDX",
+  "family": "holders",
+  "data": {
+    "breadth_unavailable_reason": null,
+    "as_of_quarter": "2026-Q1",
+    "as_of_source_dataset": "01mar2026-31may2026_form13f",
+    "snapshot_date": "2026-08-18",
+    "aggregate": {
+      "institutional_ownership_pct": 106.399,
+      "insiders_ownership_pct": 3.698,
+      "insiders_ownership_unavailable_reason": null,
+      "investors_holding": 415,
+      "previous_investors_holding": 429,
+      "investors_holding_change_qoq": -14,
+      "sources": {
+        "institutional_ownership_pct": "yfinance",
+        "insiders_ownership_pct": "yfinance",
+        "investors_holding": "sec_bulk",
+        "previous_investors_holding": "sec_bulk",
+        "investors_holding_change_qoq": "sec_bulk"
+      }
+    },
+    "signal": {
+      "verdict": "BREADTH_DOWN",
+      "value": -3.263403263403263,
+      "investors_holding": 415,
+      "previous_investors_holding": 429,
+      "quarter_median_pct_change": 3.3707865168539324,
+      "excess_vs_median": -6.634189780257195,
+      "materiality_threshold": 5,
+      "source": "sec_bulk"
+    },
+    "top_holders": [],
+    "top_mutual_funds": []
+  }
+}

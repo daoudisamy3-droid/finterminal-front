@@ -7,15 +7,6 @@ function signedCount(value) {
   return `${sign}${formatNumber(value, 0)}`;
 }
 
-function countClass(value) {
-  if (value === null || value === undefined || Number.isNaN(value)) {
-    return 'text-text-tertiary';
-  }
-  if (value > 0) return 'text-semantic-positive';
-  if (value < 0) return 'text-semantic-negative';
-  return 'text-text-secondary';
-}
-
 export default function HoldersAggregateStats({ aggregate }) {
   if (!aggregate) return null;
 
@@ -57,15 +48,14 @@ export default function HoldersAggregateStats({ aggregate }) {
         }
       />
       {/* Variation en NOMBRE d'institutions, pas en pourcentage : c'est un
-          compte, le pourcentage vit dans la carte breadth. */}
+          compte, le pourcentage vit dans la carte breadth. Sans teinte : la
+          variation brute dérive vers le haut d'un trimestre à l'autre (médiane
+          +3,37 %), une hausse n'est donc pas un gain ; le verdict de la source
+          (BREADTH_*) est sur la carte breadth, avec la dérive médiane. */}
       <MetricRow
         label="Variation QoQ"
         value={
-          <span
-            className={`inline-flex items-center gap-1 ${countClass(
-              investorsHoldingChangeQoq
-            )}`}
-          >
+          <span className="inline-flex items-center gap-1">
             {arrow && <span className="text-xs">{arrow}</span>}
             <span>{signedCount(investorsHoldingChangeQoq)}</span>
           </span>
