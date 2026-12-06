@@ -2040,6 +2040,10 @@ Sur un symbole en `=X`, `/ticker/{s}/ohlcv` sert `closes_basis` ou `closes_basis
 
 Indices et Matières premières : la case de comptage écrit « N hausses · N baisses », puis les inchangées et les lignes sans variation (`utils/dayCounts.js`, pur). Aucun qualificatif, seuil, teinte de gain ou de perte ni fond coloré : les anciens libellés sortaient de la seule part de hausses, avec des seuils sans mesure (au 04/12/2026 : 3 indices sur 12, 1 matière première sur 9). Zéro ligne lisible = « — » ; un zéro mesuré n'est pas une hausse. « Meilleur du jour » prend la couleur de son signe. `check:markets-session` et `tests/marketsSession.test.jsx`, sur la fixture de F28.
 
+### Macro › Situation — le bandeau mesure, il ne qualifie pas (F81)
+
+Quatre cartes (`utils/macroSituation.js`, pur) : taux BCE et Fed Funds avec leur date et `change_1y_abs` servi (en points), inflation zone euro avec son écart en points à la cible de 2 % (seule soustraction du front), écart 10 ans − 2 ans en points avec son seul signe (négatif = courbe inversée). Ni qualificatif, ni borne, ni teinte : les anciennes bornes 4 % / 2 %, communes aux deux banques, rendaient « Neutre » pour 2,50 % comme pour 3,88 % (servis le 06/12/2026). Valeur absente = « — » sans ligne. `check:macro-situation` et `tests/macroSituation.test.jsx`, sur `macro_dashboards_2026_09_17.json`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
