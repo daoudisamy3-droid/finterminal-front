@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { computeBeatRate, surprisesCoverage } from '../../utils/tickerData';
+import { computeBeatRate, beatRateSample, surprisesCoverage } from '../../utils/tickerData';
 import { formatNumber, formatPercent, formatLargeNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
@@ -12,7 +12,7 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4">
         <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
-          Historique earnings
+          Historique des résultats
         </div>
         <div className="text-text-tertiary text-sm py-6 text-center">
           Aucun historique disponible
@@ -25,14 +25,7 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
     (s) => s.revenueActual !== null && s.revenueActual !== undefined
   );
 
-  const beatRateColor =
-    beatRate === null
-      ? 'text-text-primary'
-      : beatRate > 0.75
-      ? 'text-semantic-positive'
-      : beatRate < 0.5
-      ? 'text-semantic-negative'
-      : 'text-text-primary';
+  const beatRateCount = beatRateSample(surprises);
 
   return (
     <div className="bg-bg-card border border-border rounded-card overflow-hidden">
@@ -50,9 +43,11 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
         </div>
         {!coverage.stale && beatRate !== null && (
           <div className="text-xs">
-            <span className="text-text-secondary mr-2">Beat Rate :</span>
+            <span className="text-text-secondary mr-2">Taux de résultats au-dessus de l’attendu :</span>
+            {/* Aucune teinte : les seuils 75 % et 50 % n'avaient aucune source (F89). */}
             <span
-              className={`font-mono font-tabular font-semibold ${beatRateColor}`}
+              data-testid="taux-au-dessus-attendu"
+              className="font-mono font-tabular font-semibold text-text-primary"
             >
               {formatPercent(beatRate, {
                 alreadyPercent: false,
@@ -60,13 +55,16 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
                 decimals: 1,
               })}
             </span>
+            <span className="text-text-tertiary ml-2">
+              sur {beatRateCount} publication{beatRateCount > 1 ? 's' : ''} comparable{beatRateCount > 1 ? 's' : ''}
+            </span>
           </div>
         )}
       </div>
       {coverage.stale && (
         <p className="px-4 py-2 border-b border-border text-xs text-text-secondary">
-          La source n’a aucune publication plus récente que le {formatDateShort(coverage.newest)} : pas de Beat
-          Rate sur des résultats aussi anciens.
+          La source n’a aucune publication plus récente que le {formatDateShort(coverage.newest)} : pas de taux de
+          résultats au-dessus de l’attendu sur des résultats aussi anciens.
         </p>
       )}
       <div className="overflow-x-auto">
@@ -77,10 +75,10 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
                 Publication
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
-                EPS Estimé
+                BPA attendu
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
-                EPS Réel
+                BPA publié
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
                 Surprise
@@ -88,10 +86,10 @@ export default function EarningsSurprisesTable({ surprises, currency = null }) {
               {hasRevenue && (
                 <>
                   <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
-                    CA Estimé
+                    CA attendu
                   </th>
                   <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-4">
-                    CA Réel
+                    CA publié
                   </th>
                 </>
               )}

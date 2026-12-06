@@ -89,6 +89,14 @@ check('inflation : aucune variation peinte à l’envers (invert)', /invert/.tes
 check('inflation : la section ne demande plus la teinte de proximité', /highlightProximityTo2/.test(INFLATION + INFLATION_SECTION), false);
 check('inflation : les cibles restent écrites', ['Cible BCE : 2,00 %', 'Cible Fed : 2,00 %'].every((t) => INFLATION_SECTION.includes(t)), true);
 
+// 6. F89 : le taux de résultats au-dessus de l'attendu passait au vert au-dessus
+// de 75 % et au rouge sous 50 % (bornes sans source), et ses en-têtes étaient en
+// anglais.
+const SURPRISES = readFileSync(join(SRC, 'components', 'analysts', 'EarningsSurprisesTable.jsx'), 'utf-8');
+check('surprises : aucune teinte de gain ou de perte sur le taux', /beatRateColor/.test(SURPRISES), false);
+check('surprises : aucun seuil sur le taux', /beatRate\s*[<>]/.test(SURPRISES), false);
+check('surprises : aucun libellé anglais', /Beat Rate|EPS Estimé|EPS Réel|Historique earnings/.test(SURPRISES), false);
+
 console.log(`\n${checks - failures}/${checks} vérifications passent`);
 if (failures > 0) {
   console.log(`${failures} échec(s)`);
