@@ -11,7 +11,11 @@ const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})/;
 const CHANGE_REASONS = {
   official_quote_unavailable: 'cotation officielle non servie par la source',
   previous_close_unavailable: 'clôture précédente non servie par la source',
-  weekend_quote_discarded: 'cotation datée d’un samedi, marché fermé, écartée : la veille n’est pas établie',
+  // Back D103 (samedi), D112 (dimanche avant 17 h à New York), D115 (vendredi
+  // à partir de 17 h à New York) : le 06/12, 2 points du vendredi et 1 du
+  // dimanche sur 8 écartés, que « datée d’un samedi » disait faux (F91).
+  weekend_quote_discarded:
+    'cotation publiée marché fermé (du vendredi 17 h au dimanche 17 h à New York), écartée : la veille n’est pas établie',
 };
 
 /** D'où vient le cours affiché à la place du point écarté (`replaced_by`, D103). */
