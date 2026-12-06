@@ -279,6 +279,9 @@ section('4. Le statut de capitalisation — une absence NOMMÉE');
     marketCapStatusLabel('primary_ticker_undetermined')?.includes('aucune ligne'),
     true
   );
+  // D110 : deux raisons neuves, dites avec leur seuil (7 jours, 200 jours).
+  check('cours périmé', marketCapStatusLabel('price_stale')?.includes('7 jours'), true);
+  check('nombre d’actions périmé', marketCapStatusLabel('share_count_stale')?.includes('200 jours'), true);
   check(
     'ADR de déposant étranger',
     marketCapStatusLabel('foreign_private_issuer_adr_ratio_unknown')?.includes('ADR'),
