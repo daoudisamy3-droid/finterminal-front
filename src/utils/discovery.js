@@ -145,6 +145,13 @@ export const MARKET_CAP_STATUS = {
   share_basis_unverified:
     "base d'actions non qualifiée : sans les companyfacts, un 10-K ne se distingue pas d'un 20-F",
   price_unavailable: 'aucun cours de clôture servi pour ce symbole',
+  // D110 : le back ne sert plus de capitalisation sur un cours de plus de 7
+  // jours (le symbole ne cote peut-être plus) ni sur un nombre d'actions de
+  // plus de 200 jours.
+  price_stale:
+    "cours de plus de 7 jours : le symbole ne cote peut-être plus, donc aucune capitalisation n'est calculée",
+  share_count_stale:
+    "nombre d'actions de plus de 200 jours : trop ancien pour une capitalisation d'aujourd'hui",
 };
 
 /** Phrase FR du statut, ou `null` quand il n'y a rien à signaler. */
