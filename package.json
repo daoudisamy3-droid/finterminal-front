@@ -57,6 +57,7 @@
     "check:fund": "node scripts/check-fund.mjs",
     "check:fund-committee": "node scripts/check-fund-committee.mjs",
     "check:header-pe": "node scripts/check-header-pe.mjs",
+    "check:dette-fonds-propres": "node scripts/check-dette-fonds-propres.mjs",
     "check:exclusions": "node scripts/check-exclusions.mjs",
     "check:macro-regime": "node scripts/check-macro-regime.mjs",
     "check:macro-eu-curve": "node scripts/check-macro-eu-curve.mjs",
