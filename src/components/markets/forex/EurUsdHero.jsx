@@ -3,6 +3,7 @@ import PositionBar from '../shared/PositionBar';
 import DiscardedQuoteNote from '../shared/DiscardedQuoteNote';
 import YearRangeNote from '../shared/YearRangeNote';
 import ClosesBasisNote from './ClosesBasisNote';
+import StoppedRowNote from './StoppedRowNote';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { veil } from '../../../theme/useThemeColors';
 import { changeReason, sessionLabel } from '../../../utils/marketSession';
@@ -182,6 +183,7 @@ export default function EurUsdHero({ data }) {
 
       <div className="mt-3">
         <ClosesBasisNote subject="Plage sur 52 semaines" items={[{ label: 'EUR / USD', entry: pair }]} />
+        <StoppedRowNote subject="Plage sur 52 semaines et position" items={[{ label: 'EUR / USD', entry: pair }]} />
         <YearRangeNote items={[{ label: 'EUR / USD', entry: pair }]} />
       </div>
     </div>

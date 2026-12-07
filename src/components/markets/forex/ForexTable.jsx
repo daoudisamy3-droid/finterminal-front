@@ -9,6 +9,7 @@ import YearRangeNote from '../shared/YearRangeNote';
 import { changeReason, sessionDay } from '../../../utils/marketSession';
 import { decimalsFor } from './forexUtils';
 import ClosesBasisNote from './ClosesBasisNote';
+import StoppedRowNote from './StoppedRowNote';
 import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -162,6 +163,10 @@ export default function ForexTable({ data }) {
       </table>
       <div className="px-3 pt-2">
         <ClosesBasisNote
+          subject="5 jours, 1 mois, plage 52 semaines et tendance 30 jours"
+          items={sorted.map((row) => ({ label: row.name, entry: row }))}
+        />
+        <StoppedRowNote
           subject="5 jours, 1 mois, plage 52 semaines et tendance 30 jours"
           items={sorted.map((row) => ({ label: row.name, entry: row }))}
         />

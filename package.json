@@ -122,6 +122,7 @@
     "check:ratios-division": "node scripts/check-ratios-division.mjs",
     "check:ligne-non-valorisee": "node scripts/check-ligne-non-valorisee.mjs",
     "check:impact-devises": "node scripts/check-impact-devises.mjs",
+    "check:devises-soir": "node scripts/check-devises-soir.mjs",
     "check:toutes-lignes": "node scripts/check-toutes-lignes.mjs",
     "check:lazy-routes": "node scripts/check-lazy-routes.mjs",
     "check:unit": "vitest run",

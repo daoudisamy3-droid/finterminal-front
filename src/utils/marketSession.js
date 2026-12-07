@@ -113,6 +113,25 @@ export function closesBasisGroups(items) {
   }));
 }
 
+/**
+ * Les devises dont les lignes s'arrêtent avant le cours affiché (`last_row`,
+ * back D116), par date d'arrêt : `[{ day, labels, all }]`. Du lundi au jeudi, de
+ * 17 h à New York à minuit à Londres (10 paires sur 10 le 07/12 à 22:24 UTC).
+ * `is_price` vrai ou champ absent : rien ; date absente : `day` à `null`.
+ */
+export function stoppedRowGroups(items) {
+  const list = items ?? [];
+  const byDay = new Map();
+  for (const { label, entry } of list) {
+    if (entry?.last_row?.is_price !== false) continue;
+    const m = ISO_DAY.exec(entry.last_row.date ?? '');
+    const day = m ? `${m[3]}/${m[2]}` : null;
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(label);
+  }
+  return [...byDay].map(([day, labels]) => ({ day, labels, all: labels.length === list.length }));
+}
+
 /** « Séance du 27/11 » ; sans date lisible, une phrase, jamais un jour deviné. */
 export function sessionLabel(priceDate) {
   const m = typeof priceDate === 'string' ? ISO_DAY.exec(priceDate) : null;
