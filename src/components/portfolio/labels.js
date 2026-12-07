@@ -9,25 +9,10 @@
 
 // `market_state` de yfinance, servi par ligne dans `/portfolio/summary`. Il
 // dit ce que vaut l'horodatage du prix : en séance, le prix bouge encore ;
-// hors séance, il est figé sur la dernière transaction.
-//
-// Les trois valeurs observées en production sur ce portefeuille sont
-// `REGULAR`, `POST` et `POSTPOST` — les autres sont couvertes parce qu'elles
-// arriveront le jour où la page sera ouverte à une autre heure, pas par
-// spéculation.
-export const MARKET_STATES = {
-  PREPRE: 'avant pré-ouverture',
-  PRE: 'pré-ouverture',
-  REGULAR: 'en séance',
-  POST: 'après-bourse',
-  POSTPOST: 'hors séance',
-  CLOSED: 'place fermée',
-};
-
-export function marketStateLabel(state) {
-  if (!state) return null;
-  return MARKET_STATES[state] ?? null;
-}
+// hors séance, il est figé sur la dernière transaction. La table vit dans
+// `utils/marketState.js` depuis F96 : la Watchlist et la fiche synthèse la
+// lisent aussi.
+export { MARKET_STATES, marketStateLabel } from '../../utils/marketState.js';
 
 // `fx_source` : d'où vient le taux qui convertit la page en euros. Les deux
 // endpoints portefeuille n'utilisent pas la même source, et c'est voulu —
