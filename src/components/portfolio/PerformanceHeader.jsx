@@ -4,6 +4,7 @@ import { usePortfolioBenchmark } from '../../hooks/usePortfolioBenchmark';
 import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { benchmarkPriceLine } from '../../utils/benchmarkPriceDate';
+import { refusePartialRate } from '../../utils/unvaluedLine';
 import {
   benchmarkMethodLabel,
   priceSeriesLabel,
@@ -123,9 +124,13 @@ function RateCard({ label, sublabel, value, windowDays, muted, tone, footer, rea
  * Pour la même raison, `totals.xirr_annualisation_caveat` de `/summary` n'est
  * PAS rendu ici : la 4e réserve de `/benchmark` dit la même chose, et afficher
  * les deux ferait cohabiter deux formulations du même compromis.
+ *
+ * `unpricedLines` (`totals.unpriced_lines` de `/summary`) ne sert qu'à REFUSER un
+ * taux calculé sans la valeur d'une ligne détenue (F103, `refusePartialRate`).
  */
-export default function PerformanceHeader() {
-  const { data, isLoading, isError } = usePortfolioBenchmark();
+export default function PerformanceHeader({ unpricedLines = 0 }) {
+  const { data: served, isLoading, isError } = usePortfolioBenchmark();
+  const data = refusePartialRate(served, unpricedLines);
 
   if (isLoading) return <LoadingSkeleton className="h-[210px]" />;
 

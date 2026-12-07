@@ -11,6 +11,7 @@ import RealizedNotes from '../components/portfolio/RealizedNotes';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { allLinesView } from '../utils/allLines';
 import { realizedView } from '../utils/realizedPnl';
+import { missingValueNote, soldLineNote } from '../utils/unvaluedLine';
 import { formatCurrency } from '../utils/format';
 import { formatDateLong } from '../utils/date';
 
@@ -62,7 +63,7 @@ function DashboardContent({ data }) {
       {isEmpty ? (
         <EmptyHero hasError={!data} />
       ) : (
-        <PortfolioHero totals={totals} />
+        <PortfolioHero totals={totals} missing={missingValueNote(data)} />
       )}
 
       {openPositions.length > 0 && (
@@ -85,7 +86,8 @@ function DashboardContent({ data }) {
   );
 }
 
-function PortfolioHero({ totals }) {
+// `missing` : les lignes que la valeur totale ne compte pas (F103).
+function PortfolioHero({ totals, missing }) {
   const value = totals?.current_value_eur;
   // Lignes vendues comprises (F98) : `total_pnl_eur` ne compte que les ouvertes.
   const all = allLinesView(totals);
@@ -104,13 +106,14 @@ function PortfolioHero({ totals }) {
       </div>
 
       <div className="relative mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div data-testid="portfolio-value">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
             Valeur de mon portefeuille
           </div>
           <div className="font-mono font-semibold text-text-primary font-tabular text-5xl leading-none">
             {formatCurrency(value, 'EUR')}
           </div>
+          {missing && <p className="mt-2 text-xs text-text-secondary">{missing}</p>}
         </div>
 
         <div className="md:text-right" data-testid="all-lines">
@@ -215,6 +218,7 @@ function ClosedPositions({ positions, summary }) {
           {positions.map((pos, idx) => (
             <div
               key={`${pos.ticker}-${idx}`}
+              data-testid="closed-line"
               className="flex items-center justify-between px-4 py-2.5"
             >
               <div className="flex items-center gap-3 min-w-0">
@@ -228,10 +232,15 @@ function ClosedPositions({ positions, summary }) {
                   {pos.currency || '—'}
                 </span>
               </div>
-              <span className={`font-mono font-tabular text-sm ${pnlColor(pos.realized_pnl_eur)}`}>
-                {pos.realized_pnl_eur > 0 ? '+' : ''}
-                {formatCurrency(pos.realized_pnl_eur, 'EUR')}
-              </span>
+              <div className="text-right">
+                <span className={`font-mono font-tabular text-sm ${pnlColor(pos.realized_pnl_eur)}`}>
+                  {pos.realized_pnl_eur > 0 ? '+' : ''}
+                  {formatCurrency(pos.realized_pnl_eur, 'EUR')}
+                </span>
+                {soldLineNote(pos) && (
+                  <div className="text-xxs text-text-tertiary">{soldLineNote(pos)}</div>
+                )}
+              </div>
             </div>
           ))}
         </div>

@@ -120,6 +120,7 @@
     "check:base-52-semaines": "node scripts/check-base-52-semaines.mjs",
     "check:historique-division": "node scripts/check-historique-division.mjs",
     "check:ratios-division": "node scripts/check-ratios-division.mjs",
+    "check:ligne-non-valorisee": "node scripts/check-ligne-non-valorisee.mjs",
     "check:toutes-lignes": "node scripts/check-toutes-lignes.mjs",
     "check:lazy-routes": "node scripts/check-lazy-routes.mjs",
     "check:unit": "vitest run",

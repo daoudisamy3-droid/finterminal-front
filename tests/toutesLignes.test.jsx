@@ -48,7 +48,7 @@ describe.each(SCREENS)('Performance toutes lignes — %s', (_, ui) => {
     serve('no_valuation');
     show(ui);
     expect(block()).toContain('—');
-    expect(block()).toContain('une ligne détenue n’a pas de cours');
+    expect(block()).toContain('une ligne détenue n’est pas valorisée');
     expect(block()).not.toContain('no_valuation');
   });
 
