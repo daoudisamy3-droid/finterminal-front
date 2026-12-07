@@ -35,6 +35,7 @@ import {
   actionLabel,
   analystSourceLabel,
   captureStatusLabel,
+  GROWTH_LOSS_REASONS,
   indexName,
   periodLabel,
   REVISION_METRICS,
@@ -546,6 +547,23 @@ export function changeText(change, kind) {
 const GROWTH_ORDER = ['0q', '+1q', '0y', '+1y', 'LTG'];
 
 /**
+ * F73 (back D100) : sur une base négative ou nulle, la croissance publiée n'en
+ * est pas une (NAVN `0y` : +7 812 % depuis −0,0034 $). Seul `true` signale ;
+ * base non lue ou serveur d'avant D100 → `null`, la cellule ne change pas.
+ * Quatre décimales : à deux, la base de NAVN se lirait « 0,00 ».
+ */
+function growthLossBase(p) {
+  const reasons = GROWTH_LOSS_REASONS[p.period];
+  if (p.base_not_positive !== true || !reasons) return null;
+  const subject = p.stock_base_eps === 0 ? reasons.zero : reasons.loss;
+  const amount = (v) => formatCurrency(v ?? null, p.eps_currency ?? null, 4);
+  return {
+    reason: `${subject} : un pourcentage n’a pas de sens.`,
+    amounts: `${amount(p.stock_base_eps)} → ${amount(p.stock_estimate_eps)}`,
+  };
+}
+
+/**
  * États : `unavailable` (`source: "none"` ou aucune période), `content`.
  * Les valeurs restent des FRACTIONS jusqu'à l'affichage (`formatPercent`).
  */
@@ -567,6 +585,7 @@ export function growthView(response) {
       label: periodLabel(p.period),
       periodEnd: p.source_period_end ?? null,
       stock: p.stock_trend ?? null,
+      lossBase: growthLossBase(p),
       index: p.index_trend ?? null,
       industry: p.industry_trend ?? null,
       sector: p.sector_trend ?? null,

@@ -413,6 +413,13 @@ export default function PerformanceCard() {
           </Tile>
         </div>
 
+        {/* À QUELLE SÉANCE LA COMPARAISON S'ARRÊTE (F62), rien quand tout est écrit. */}
+        {view.sessionLines.map((line) => (
+          <p key={line} className="text-xs text-text-secondary">
+            {line}
+          </p>
+        ))}
+
         <div className="text-xxs text-text-tertiary leading-relaxed space-y-1">
           {/* CE QUE CHACUNE SUPPOSE, nommé mesure par mesure. Les trois ne se
               réconcilient pas : le TWR pèse le TEMPS, le XIRR l'ARGENT, le

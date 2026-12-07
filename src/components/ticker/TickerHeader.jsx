@@ -11,6 +11,7 @@ import {
 import { formatDateRelative } from '../../utils/date';
 import { minorUnitName } from '../coverage/labels';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
+import YearRangeLine from '../prices/YearRangeLine';
 
 const FLAGS = {
   US: '🇺🇸', 'United States': '🇺🇸',
@@ -259,6 +260,7 @@ export default function TickerHeader({ symbol }) {
               </div>
             </div>
           </div>
+          <YearRangeLine basis={quote?.yearRangeBasis} reason={quote?.yearRangeBasisReason} className="mt-1 text-center" />
         </div>
 
         {/* Zone 4 - KPI flash */}

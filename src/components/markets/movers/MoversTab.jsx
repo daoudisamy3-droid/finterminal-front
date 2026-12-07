@@ -4,10 +4,35 @@ import { ListOrdered } from 'lucide-react';
 import { EmptyState, ExpandableNote, LoadingSkeleton } from '../../ui';
 import { useMarketsMovers } from '../../../hooks/useMarketsMovers';
 import { formatCurrency, formatLargeNumber, formatNumber, formatPercent } from '../../../utils/format';
-import { countLine, MOVER_SCREENS, moversView, SCREEN_PARAM, screenFromParam } from '../../../utils/marketsMovers';
+import {
+  countLine,
+  MOVER_SCREENS,
+  moversView,
+  SCREEN_PARAM,
+  screenFromParam,
+  sessionLines,
+} from '../../../utils/marketsMovers';
 import SymbolLink from './SymbolLink';
 
-const HEADS = ['Rang', 'Titre', 'Place', 'Cours', 'Variation du jour', 'Volume du jour', 'Volume moyen 3 mois', 'Capitalisation'];
+const HEADS = ['Rang', 'Titre', 'Place', 'Cours', 'Variation de la séance', 'Volume de la séance', 'Volume moyen 3 mois', 'Capitalisation'];
+
+/**
+ * De quelle séance parle l'écran (F97), en tête : un lundi matin, les
+ * variations sont celles du vendredi. Date servie par le back, jamais calculée.
+ */
+function SessionBox({ session }) {
+  const { title, details } = sessionLines(session);
+  return (
+    <section className="bg-bg-card border border-border rounded-card p-4 space-y-1">
+      <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
+      {details.map((line) => (
+        <p key={line} className="text-xxs text-text-secondary">
+          {line}
+        </p>
+      ))}
+    </section>
+  );
+}
 
 function ScreenPicker({ active, onChange }) {
   return (
@@ -74,13 +99,15 @@ function FilterBox({ filters, screenLabel, screen }) {
   );
 }
 
-function MoversTable({ rows }) {
+function MoversTable({ rows, mixed }) {
+  // Plusieurs séances (ou des lignes sans date) dans l'écran : chaque ligne dit la sienne.
+  const heads = mixed ? [...HEADS, 'Séance'] : HEADS;
   return (
     <div className="w-full overflow-x-auto border border-border rounded-card">
       <table className="w-full border-collapse">
         <thead>
           <tr className="border-b border-border">
-            {HEADS.map((head) => (
+            {heads.map((head) => (
               <th
                 key={head}
                 className="text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 text-left whitespace-nowrap"
@@ -115,6 +142,17 @@ function MoversTable({ rows }) {
                 {/* En dollars par le NOM du champ servi (`market_cap_usd`). */}
                 {formatLargeNumber(r.marketCapUsd, '$')}
               </td>
+              {mixed && (
+                <td
+                  className="py-2 px-3 font-mono font-tabular text-[13px] text-text-secondary whitespace-nowrap"
+                  title={r.sessionDateMissing ?? undefined}
+                >
+                  {r.sessionDate ?? '—'}
+                  {r.sessionDate === null && r.sessionDateMissing && (
+                    <span className="block font-sans text-xxs text-text-tertiary">{r.sessionDateMissing}</span>
+                  )}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -170,6 +208,7 @@ export default function MoversTab() {
   } else {
     body = (
       <div className="space-y-4">
+        <SessionBox session={view.session} />
         <FilterBox filters={view.filters} screenLabel={view.screenLabel} screen={view.screen} />
         {view.state === 'empty' ? (
           <p className="text-xs text-text-secondary">
@@ -181,7 +220,7 @@ export default function MoversTab() {
             <p className="text-xxs text-text-tertiary">
               {countLine(view)} · ordre de Yahoo, non retrié · {view.universe ?? 'univers non servi'}
             </p>
-            <MoversTable rows={view.rows} />
+            <MoversTable rows={view.rows} mixed={view.session.mixed} />
           </>
         )}
         {view.disclaimer && <p className="text-xxs text-text-tertiary">{view.disclaimer}</p>}
@@ -198,6 +237,7 @@ export default function MoversTab() {
         items={[
           'Chaque écran est un classement de Yahoo fait parmi les seuls titres qui passent son filtre : le filtre est montré au-dessus du tableau.',
           'Une variation de séance est un constat, pas une indication de ce qu’il faudrait faire.',
+          'La date de la séance est celle de la dernière cotation de chaque ligne, à l’heure de sa place : avant l’ouverture, c’est la séance précédente.',
           'La capitalisation est en dollars ; le cours est dans la devise servie pour chaque ligne.',
           'Cotations américaines seulement, relues au plus toutes les 15 minutes.',
         ]}

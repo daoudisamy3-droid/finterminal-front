@@ -69,6 +69,13 @@ export const MARKET_CAP_STATUS = {
     'base d’actions non vérifiée — ADR ou déposant privé étranger, le rapport entre actions déposées et titre coté n’est publié nulle part',
   secondary_ticker_of_the_same_cik:
     'ligne secondaire du même émetteur — la capitalisation appartient à la ligne principale',
+  primary_ticker_undetermined:
+    'émetteur coté sous plusieurs symboles — l’ordre publié par la SEC, qui désigne l’action, n’a pas pu être lu : aucune ligne ne reçoit de capitalisation',
+  // D110 : mêmes deux raisons que `utils/discovery.js`, dites du côté des pairs.
+  price_stale:
+    'cours de plus de 7 jours — le symbole ne cote peut-être plus : aucune capitalisation n’est calculée',
+  share_count_stale:
+    'nombre d’actions de plus de 200 jours — trop ancien pour une capitalisation d’aujourd’hui',
 };
 
 export function marketCapStatusLabel(code) {

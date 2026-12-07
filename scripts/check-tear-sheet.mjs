@@ -9,7 +9,15 @@
  * ROIC absent sur `current_debt_not_reported`, comme ici.
  *
  * F24 : `fixtures/tear_sheet_2026_11_27.json` (TTAN, 6525.T), même route après
- * back `#593` (`gen_tear_sheet_2026_11_27.py`).
+ * back `#593` (`gen_tear_sheet_2026_11_27.py`). F67 :
+ * `fixtures/tear_sheet_2026_12_05.json` (TTAN), après back `#869`
+ * (`gen_tear_sheet_2026_12_05.py`). F68 :
+ * `fixtures/tear_sheet_pe_2026_12_05.json` (TTAN), après back `#872`
+ * (`gen_tear_sheet_pe_2026_12_05.py`). F71 :
+ * `fixtures/tear_sheet_inities_2026_12_05.json` (EOG, OXY), après back `#876`
+ * (`gen_tear_sheet_inities_2026_12_05.py`). F70 :
+ * `fixtures/tear_sheet_volatilite_2026_12_05.json` (AIXA.DE)
+ * (`gen_tear_sheet_volatilite_2026_12_05.py`).
  *
  *     node scripts/check-tear-sheet.mjs
  */
@@ -59,7 +67,7 @@ check('aucun outil muet', aixa.toolsUnavailable, []);
 check('devise de cotation EUR, lue dans la fiche', aixa.quoteCurrency, 'EUR');
 check('cours 31,23 € (devise de cotation)', A.price.text, '31,23 €');
 check('heure du cours tranchée dans l’ISO, en UTC', A.price.notes[0], 'relevé le 16/11/2026 à 16:35 UTC');
-check('état de séance brut', A.price.notes[1], 'état de séance PRE');
+check('état de séance traduit littéralement (F96)', A.price.notes[1], 'état de séance : pré-ouverture');
 check('capitalisation 3,52 Md €', A.market_cap.text, '3,52 Md €');
 check('rendement servi en pourcentage : 0,47 → « 0,47 % »', A.dividend_yield.text, '0,47 %');
 check('ROIC absent : raison servie, phrase de l’onglet Qualité',
@@ -143,8 +151,77 @@ for (const [symbol, sessions] of [['TTAN', '489'], ['6525.T', '751']]) {
   check(`${symbol} : le motif chiffré servi suit (${sessions} séances)`,
     new RegExp(`^${sessions} séances exploitables, 1000 requises`).test(vol2.toolDetail ?? ''), true);
 }
+console.log('\nF96 — l’état de séance traduit littéralement, code inconnu tel quel');
+const etat = (k) => rows(tearSheetView(FX2[k].body, ok)).price.notes.find((n) => n.startsWith('état de séance'));
+check('TTAN : PREPRE écrit « avant pré-ouverture »', etat('TTAN'), 'état de séance : avant pré-ouverture');
+check('6525.T : REGULAR écrit « en séance »', etat('6525.T'), 'état de séance : en séance');
+const prixInconnu = JSON.parse(JSON.stringify(FX2.TTAN.body));
+prixInconnu.data.rubrics[Object.keys(prixInconnu.data.rubrics).find((r) => prixInconnu.data.rubrics[r].price)].price.market_state = 'HALTED';
+check('code inconnu : écrit tel quel', rows(tearSheetView(prixInconnu, ok)).price.notes.find((n) => n.startsWith('état de séance')),
+  'état de séance : HALTED');
+
 check('autre chiffre refusé de même : aucune cause inventée', reasonText('out_of_coverage', 'institutions_pct'),
   'Pas disponible pour ce titre : l’outil qui sert ce chiffre ne le couvre pas.');
+
+console.log('\nF67 — un EV/EBITDA retenu sur EBITDA négatif (back #869, shape_version 3)');
+const FX3 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_2026_12_05.json'), 'utf-8'));
+const T3 = rows(tearSheetView(FX3.TTAN.body, ok));
+check('multiple retenu avec sa raison servie',
+  [FX3.TTAN.body.data.shape_version, T3.ev_ebitda.served, T3.ev_ebitda.reasonCode],
+  [3, false, 'non_positive_ebitda']);
+check('la phrase parle du multiple, pas d’une dette', T3.ev_ebitda.reasonText,
+  'Pas de multiple : EBITDA nul ou négatif.');
+check('dette nette / EBITDA garde sa phrase', [T3.net_debt_to_ebitda.reasonCode, T3.net_debt_to_ebitda.reasonText],
+  ['non_positive_ebitda', 'EBITDA nul ou négatif : rapporter une dette à un EBITDA négatif donnerait un multiple négatif sans signification. Les montants restent affichés.']);
+
+console.log('\nF68 — un P/E vide d’une société en perte (back #872, shape_version 4)');
+const FX4 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_pe_2026_12_05.json'), 'utf-8'));
+const T4 = rows(tearSheetView(FX4.TTAN.body, ok));
+check('P/E vide avec sa raison servie',
+  [FX4.TTAN.body.data.shape_version, T4.pe_trailing.served, T4.pe_trailing.reasonCode],
+  [4, false, 'non_positive_earnings']);
+check('la phrase dit la perte, sans parler de dette', T4.pe_trailing.reasonText,
+  'Pas de multiple : résultat net nul ou négatif.');
+
+console.log('\nF71 — la part des INITIÉS (back #876, shape_version 5)');
+const FX5 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_inities_2026_12_05.json'), 'utf-8'));
+const INSIDERS_NOTE =
+  'dirigeants, administrateurs et gros actionnaires (aux États-Unis, à partir de 10 % du capital) : ce n’est pas la part des seuls dirigeants';
+const E5 = rows(tearSheetView(FX5.EOG.body, ok));
+const O5 = rows(tearSheetView(FX5.OXY.body, ok));
+check('le libellé dit « initiés »', E5.insiders_pct.label, 'Détenu par les initiés');
+check('EOG : servi en POURCENTAGE, 0,285 → « 0,29 % » (et non 28,50 %)',
+  [FX5.EOG.body.data.shape_version, FX5.EOG.body.data.rubrics.consensus_ownership.insiders_pct.unit, E5.insiders_pct.text],
+  [5, 'percent', '0,29 %']);
+check('OXY : 26,807 → « 26,81 % »', O5.insiders_pct.text, '26,81 %');
+check('la phrase dit que les gros actionnaires y entrent', [E5.insiders_pct.notes, O5.insiders_pct.notes],
+  [[INSIDERS_NOTE], [INSIDERS_NOTE]]);
+check('provenance : lue dans les actionnaires', E5.insiders_pct.provenance,
+  'ticker_holders · yfinance · data.aggregate.insiders_ownership_pct');
+check('une fiche d’avant (profil, sans `nature`) ne reçoit pas la phrase', A.insiders_pct.notes, []);
+const withInsiders = (entry) => {
+  const data = FX5.EOG.body.data;
+  const consensus = { ...data.rubrics.consensus_ownership };
+  consensus.insiders_pct = { ...consensus.insiders_pct, ...entry };
+  return rows(tearSheetView({ data: { ...data, rubrics: { ...data.rubrics, consensus_ownership: consensus } } }, ok)).insiders_pct;
+};
+check('nature inconnue : dite telle que servie', withInsiders({ nature: 'autre' }).notes, ['nature servie : autre']);
+check('valeur absente : aucune phrase sur ce qu’elle compte', withInsiders({ value: null, unavailable_reason: 'out_of_bounds' }).notes, []);
+check('les trois raisons du back ont leur phrase',
+  ['not_published_by_source', 'out_of_bounds', 'source_unavailable'].map((c) => reasonText(c, 'insiders_pct')),
+  [
+    'La source ne publie pas ce chiffre pour ce titre.',
+    'La source sert une part impossible (hors de 0 à 100 %) : elle n’est pas reprise.',
+    'La source n’a pas répondu pour ce chiffre.',
+  ]);
+
+console.log('\nF70 — la volatilité vide d’AIXA.DE : un ajustement dégénéré');
+const FX6 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'tear_sheet_volatilite_2026_12_05.json'), 'utf-8'));
+const A6 = rows(tearSheetView(FX6['AIXA.DE'].body, ok));
+check('volatilité vide avec sa raison servie', [A6.volatility.served, A6.volatility.reasonCode], [false, 'degenerate_fit']);
+check('la phrase dit le calcul, ni source muette ni historique court', A6.volatility.reasonText,
+  'Le calcul n’a pas trouvé de réglage exploitable sur cet historique : la source a répondu et l’historique est assez long.');
+check('aucun symbole grec à l’écran', /\p{Script=Greek}/u.test(A6.volatility.reasonText ?? ''), false);
 
 console.log('\nEOG — un émetteur US, qualité muette sur le poste');
 const eog = view('EOG');
@@ -181,6 +258,10 @@ check('rubrique inconnue : rien à l’écran, pas de clé machine', unknown.rub
 const allRows = [
   ...['AIXA.DE', 'NVO', 'RIO.L', 'TTAN', 'EOG'].map((k) => view(k)),
   ...['TTAN', '6525.T'].map((k) => tearSheetView(FX2[k].body, ok)),
+  tearSheetView(FX3.TTAN.body, ok),
+  tearSheetView(FX4.TTAN.body, ok),
+  ...['EOG', 'OXY'].map((k) => tearSheetView(FX5[k].body, ok)),
+  tearSheetView(FX6['AIXA.DE'].body, ok),
 ].flatMap((v) => Object.values(rows(v)));
 check('aucun chiffre absent sans raison servie', allRows.filter((r) => !r.served && !r.reasonCode).length, 0);
 check('chaque raison servie dans la fixture a sa phrase',

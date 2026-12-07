@@ -42,7 +42,12 @@ import {
   intradayView,
 } from '../../utils/ohlcvIntraday';
 import { INTRADAY_LABELS } from './intradayLabels';
+// Bougies d'une semaine et d'un mois (F95) : même sélecteur, même requête.
+import { DEFAULT_LONG_WINDOW, LONG_WINDOWS, longView } from '../../utils/ohlcvLong';
+import { LONG_LABELS } from './longLabels';
+import FxClosesNote, { FxClosesText } from './FxClosesNote';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -94,6 +99,9 @@ function paletteOf(c) {
 
 const EMPTY = [];
 
+// Clôture absente (F95) : un point sans valeur, la place reste vide.
+const closePoint = (d) => (d.close === null ? { time: d.time } : { time: d.time, value: d.close });
+
 const BASE_CHART_OPTIONS = {
   layout: {
     background: { color: 'transparent' },
@@ -131,6 +139,23 @@ function themeOptions(p) {
   };
 }
 
+// Bougies nommées une à une, repliées : jusqu'à 35 sur AIXA.DE en mois.
+function CandleList({ lines, label }) {
+  if (lines.length === 0) return null;
+  return (
+    <details>
+      <summary className="cursor-pointer">
+        {lines.length} bougie{lines.length > 1 ? 's' : ''} {label}
+      </summary>
+      <ul className="pl-4 font-mono font-tabular">
+        {lines.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export default function PricesChart({ symbol }) {
   const [timeframe, setTimeframe] = useState('1A');
   const [chartType, setChartType] = useState('candle');
@@ -138,22 +163,26 @@ export default function PricesChart({ symbol }) {
   const [profileGeom, setProfileGeom] = useState({ bars: [], plotWidth: 0 });
   const [activeIndicators, setActiveIndicators] = useState(new Set(['volume']));
   const [intradayWindow, setIntradayWindow] = useState(DEFAULT_INTRADAY_WINDOW);
+  const [longWindow, setLongWindow] = useState(DEFAULT_LONG_WINDOW);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const intervalKey = intervalFromParam(searchParams.get('bougie'));
   const interval = intervalOf(intervalKey);
-  const intraday = interval.timeframe !== null;
+  const dailyOn = interval.timeframe === null;
+  const intraday = interval.minutes !== null;
+  const long = !dailyOn && !intraday;
   const intradayQuery = useTickerOHLCVIntraday(
     symbol,
     interval.timeframe,
-    INTRADAY_PERIOD
+    long ? interval.period : INTRADAY_PERIOD
   );
   const iview = useMemo(
-    () =>
-      intraday
-        ? intradayView(intradayQuery.data, { intervalKey, windowKey: intradayWindow })
-        : null,
-    [intraday, intradayQuery.data, intervalKey, intradayWindow]
+    () => {
+      if (intraday) return intradayView(intradayQuery.data, { intervalKey, windowKey: intradayWindow });
+      if (long) return longView(intradayQuery.data, { intervalKey, windowKey: longWindow[intervalKey] });
+      return null;
+    },
+    [intraday, long, intradayQuery.data, intervalKey, intradayWindow, longWindow]
   );
   const chooseInterval = (key) => {
     const next = new URLSearchParams(searchParams);
@@ -176,15 +205,16 @@ export default function PricesChart({ symbol }) {
   const colorsRef = useRef(COLORS);
   colorsRef.current = COLORS;
 
-  const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+  const { data: ohlcv, isLoading, isError, error } = useTickerOHLCV(symbol);
   const techQuery = useTickerTechnicals(symbol);
   const tech = useMemo(
     () =>
       technicalsView(techQuery.data, {
         isLoading: techQuery.isLoading,
         isError: techQuery.isError,
+        error: techQuery.error,
       }),
-    [techQuery.data, techQuery.isLoading, techQuery.isError]
+    [techQuery.data, techQuery.isLoading, techQuery.isError, techQuery.error]
   );
 
   const filteredData = useMemo(() => {
@@ -219,12 +249,11 @@ export default function PricesChart({ symbol }) {
 
   // En intraday, `time` est l'heure murale de la place posée en UTC (secondes) :
   // l'axe l'affiche telle quelle, aucune conversion de fuseau.
-  const chartData = intraday
-    ? iview?.state === 'ok'
+  const chartData = dailyOn
+    ? dailyChartData
+    : iview?.state === 'ok'
       ? iview.candles
-      : EMPTY
-    : dailyChartData;
-  const dailyOn = !intraday;
+      : EMPTY;
   const rsiOn = activeIndicators.has('rsi') && dailyOn;
   const macdOn = activeIndicators.has('macd') && dailyOn;
   const profileOn = activeOverlays.has('vprofile') && dailyOn;
@@ -318,14 +347,17 @@ export default function PricesChart({ symbol }) {
   useEffect(() => {
     const charts = Object.values(chartsRef.current).filter(Boolean);
     if (charts.length < 2) return;
-    const syncHandlers = charts.map((chart, i) => {
+    const syncHandlers = charts.map((chart) => {
       const handler = (range) => {
         // Un panneau vidé (bougies 1 h en chargement) annonce une plage nulle ;
         // la v5 la refuse (`range.from` lu sans garde) et la page tombait en
         // passant de 1J à 1H, mesuré dans Chromium le 2026-11-24.
         if (range === null) return;
-        charts.forEach((other, j) => {
-          if (i !== j) other.timeScale().setVisibleLogicalRange(range);
+        // Panneaux VIVANTS, relus à chaque fois : RSI et MACD sont retirés après
+        // cet effet en quittant le jour, et déplacer un panneau retiré lève
+        // « Object is disposed » (Chromium, 2026-12-07, de 1J à Semaine).
+        Object.values(chartsRef.current).forEach((other) => {
+          if (other !== chart) other.timeScale().setVisibleLogicalRange(range);
         });
       };
       chart.timeScale().subscribeVisibleLogicalRangeChange(handler);
@@ -336,7 +368,7 @@ export default function PricesChart({ symbol }) {
         chart.timeScale().unsubscribeVisibleLogicalRangeChange(handler)
       );
     };
-  }, [activeIndicators, intraday]);
+  }, [activeIndicators, dailyOn]);
 
   // Heure sur l'axe en intraday seulement.
   useEffect(() => {
@@ -370,10 +402,11 @@ export default function PricesChart({ symbol }) {
       });
       // La barre en cours est grisée : ni hausse ni baisse tant qu'elle bouge.
       series.setData(
-        chartData.map(({ partial, ...d }) =>
-          partial
-            ? { ...d, color: COLORS.partial, borderColor: COLORS.partial, wickColor: COLORS.partial }
-            : d
+        chartData.map(({ partial, gap, ...d }) =>
+          gap ? { time: d.time }
+            : partial
+              ? { ...d, color: COLORS.partial, borderColor: COLORS.partial, wickColor: COLORS.partial }
+              : d
         )
       );
     } else if (chartType === 'line') {
@@ -381,7 +414,7 @@ export default function PricesChart({ symbol }) {
         color: COLORS.positive,
         lineWidth: 2,
       });
-      series.setData(chartData.map((d) => ({ time: d.time, value: d.close })));
+      series.setData(chartData.map(closePoint));
     } else {
       series = chart.addSeries(AreaSeries, {
         lineColor: COLORS.positive,
@@ -389,10 +422,15 @@ export default function PricesChart({ symbol }) {
         topColor: withAlpha(COLORS.positive, '40'),
         bottomColor: withAlpha(COLORS.positive, '00'),
       });
-      series.setData(chartData.map((d) => ({ time: d.time, value: d.close })));
+      series.setData(chartData.map(closePoint));
     }
     seriesRef.current.main = series;
     chart.timeScale().fitContent();
+    // `fitContent` s'arrête à la dernière bougie TRACÉE : sans prix, la dernière
+    // perdait sa place et le volume se décalait d'un cran.
+    if (chartData[chartData.length - 1].gap) {
+      chart.timeScale().setVisibleLogicalRange({ from: -0.5, to: chartData.length - 0.5 });
+    }
   }, [chartData, chartType, COLORS]);
 
   // Profil de volume : barres posées par-dessus le tracé, alignées sur
@@ -429,7 +467,7 @@ export default function PricesChart({ symbol }) {
   }, [profile, chartData, chartType, profileOn]);
 
   // Overlays (MA50, MA200, Bollinger) — séries QUOTIDIENNES de `/technicals`,
-  // jamais posées sur des barres de 1 h ou 4 h.
+  // jamais posées sur des bougies d'une autre granularité.
   useEffect(() => {
     const chart = chartsRef.current.main;
     if (!chart) return;
@@ -504,13 +542,16 @@ export default function PricesChart({ symbol }) {
       time: d.time,
       value: d.volume,
       color: withAlpha(
-        d.partial ? COLORS.partial : d.close >= d.open ? COLORS.positive : COLORS.negative,
+        d.partial || d.gap ? COLORS.partial : d.close >= d.open ? COLORS.positive : COLORS.negative,
         '60'
       ),
     }));
 
     if (chartsRef.current.volume) {
       seriesRef.current.volume?.setData(volumeData);
+      // Recadré comme le graphique principal : synchronisé, il lui imposait son
+      // ancien zoom (EOG, 10 ans de semaines demandés, 2022 à 2026 affichés).
+      chartsRef.current.volume.timeScale().fitContent();
       return;
     }
     const chart = createChart(volumeContainerRef.current, {
@@ -524,6 +565,7 @@ export default function PricesChart({ symbol }) {
       priceFormat: { type: 'volume' },
     });
     series.setData(volumeData);
+    chart.timeScale().fitContent();
     chartsRef.current.volume = chart;
     seriesRef.current.volume = series;
   }, [activeIndicators, chartData, intraday, COLORS]);
@@ -671,20 +713,25 @@ export default function PricesChart({ symbol }) {
   // est créé une fois, au montage, et changer de granularité ne doit pas le
   // perdre. Chargement, panne et absence se posent PAR-DESSUS le tracé vide.
   let overlay = null;
-  if (intraday) {
+  if (!dailyOn) {
     if (intradayQuery.isLoading) overlay = { kind: 'loading' };
-    else if (intradayQuery.isError) overlay = { kind: 'error', reason: INTRADAY_LABELS.error };
+    // En semaine et en mois, un titre inconnu répond 404 : une absence, pas une panne.
+    else if (long && intradayQuery.error?.response?.status === 404)
+      overlay = { kind: 'error', reason: INTRADAY_LABELS.none };
+    else if (intradayQuery.isError)
+      overlay = { kind: 'error', reason: truncatedDetail(intradayQuery.error) ?? INTRADAY_LABELS.error };
     else if (iview?.state === 'none') overlay = { kind: 'error', reason: INTRADAY_LABELS.none };
     else if (iview?.state === 'empty') overlay = { kind: 'error', reason: INTRADAY_LABELS.emptyWindow };
   } else if (isLoading) {
     overlay = { kind: 'loading' };
   } else if (isError || chartData.length === 0) {
-    overlay = { kind: 'error', reason: 'Aucune donnée OHLCV disponible' };
+    overlay = { kind: 'error', reason: truncatedDetail(error) ?? 'Aucune donnée OHLCV disponible' };
   }
 
   // Les bougies restent si les indicateurs tombent : la panne est dite à part.
-  // En intraday les indicateurs sont masqués : leurs notes aussi.
-  const techNotes = dailyOn ? chartNotes(tech, firstTime) : [];
+  // Hors quotidien les indicateurs sont masqués : leurs notes aussi. Historique
+  // amputé : la phrase est déjà à la place des bougies, pas deux fois.
+  const techNotes = dailyOn && truncatedDetail(error) === null ? chartNotes(tech, firstTime) : [];
   const windowOptions = INTRADAY_WINDOWS.map((w) => w.label);
   const windowLabel =
     (INTRADAY_WINDOWS.find((w) => w.key === intradayWindow) ?? INTRADAY_WINDOWS[1]).label;
@@ -783,6 +830,12 @@ export default function PricesChart({ symbol }) {
               )
             }
           />
+        ) : long ? (
+          <TimeframeToggle
+            options={LONG_WINDOWS[intervalKey].map((w) => w.label)}
+            value={longWindow[intervalKey]}
+            onChange={(label) => setLongWindow((prev) => ({ ...prev, [intervalKey]: label }))}
+          />
         ) : (
           <TimeframeToggle
             options={TIMEFRAMES}
@@ -792,12 +845,14 @@ export default function PricesChart({ symbol }) {
         )}
       </div>
 
-      {intraday && iview && (
+      {iview && (
         <div className="space-y-0.5 text-xxs text-text-tertiary">
           <div>{iview.masked}</div>
           {iview.notes.map((n) => (
             <div key={n}>{n}</div>
           ))}
+          {long && <CandleList lines={iview.gaps} label={LONG_LABELS.gaps} />}
+          {long && <CandleList lines={iview.corrections} label={LONG_LABELS.corrections} />}
         </div>
       )}
 
@@ -844,6 +899,10 @@ export default function PricesChart({ symbol }) {
           </div>
         )}
       </div>
+
+      {/* Paire de change (F79) : chaque granularité a sa phrase, sauf 1 h et 4 h. */}
+      {dailyOn && <FxClosesNote symbol={symbol} />}
+      {long && <FxClosesText body={intradayQuery.data} />}
 
       {profileOn && !overlay && (
         <div className="space-y-0.5 text-xxs text-text-tertiary">

@@ -257,9 +257,31 @@ section('4. Le statut de capitalisation — une absence NOMMÉE');
   check('statut absent n’a rien à dire', marketCapStatusLabel(null), null);
   check(
     'seconde cotation du même émetteur',
-    marketCapStatusLabel('secondary_ticker_of_the_same_cik')?.includes('GOOG'),
+    marketCapStatusLabel('secondary_ticker_of_the_same_cik')?.includes('cite en premier'),
     true
   );
+  // D108 : la ligne principale est celle que la SEC cite en premier. Aucun
+  // symbole figé dans le libellé : la production sert encore l'ancien choix
+  // (GOOGL « secondaire », relu au MCP le 2026-12-06) jusqu'au prochain
+  // passage `market`, et un exemple nommé serait faux d'un côté ou de l'autre.
+  check(
+    'aucun exemple de symbole figé',
+    /GOOG/.test(marketCapStatusLabel('secondary_ticker_of_the_same_cik')),
+    false
+  );
+  check(
+    'ligne principale non déterminée',
+    marketCapStatusLabel('primary_ticker_undetermined')?.includes('SEC'),
+    true
+  );
+  check(
+    'ligne principale non déterminée : aucune capitalisation devinée',
+    marketCapStatusLabel('primary_ticker_undetermined')?.includes('aucune ligne'),
+    true
+  );
+  // D110 : deux raisons neuves, dites avec leur seuil (7 jours, 200 jours).
+  check('cours périmé', marketCapStatusLabel('price_stale')?.includes('7 jours'), true);
+  check('nombre d’actions périmé', marketCapStatusLabel('share_count_stale')?.includes('200 jours'), true);
   check(
     'ADR de déposant étranger',
     marketCapStatusLabel('foreign_private_issuer_adr_ratio_unknown')?.includes('ADR'),

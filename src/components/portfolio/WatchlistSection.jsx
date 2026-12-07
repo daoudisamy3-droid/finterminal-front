@@ -6,6 +6,7 @@ import WatchlistChart from './WatchlistChart';
 import WatchlistComposition from './WatchlistComposition';
 import WatchlistCalendar from './WatchlistCalendar';
 import WatchlistFilings from './WatchlistFilings';
+import YearRangeLine from '../prices/YearRangeLine';
 import {
   addErrorMessage,
   useAddToWatchlist,
@@ -424,6 +425,7 @@ export default function WatchlistSection() {
           . Les variations sont des rendements de prix, hors dividendes.
         </p>
       )}
+      {!view.isEmpty && <YearRangeLine basis={view.yearRangeBasis} reason={view.yearRangeBasisReason} />}
 
       {/* --- Ce que valent les trois colonnes payantes ------------------- */}
       {!view.isEmpty && metricsNotice(metrics) && (

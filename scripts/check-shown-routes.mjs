@@ -487,6 +487,27 @@ section('IPO — cas construits');
   check('petit nombre', formatCount(12), '12');
 }
 
+section('IPO — liste vide ou illisible (F77, vraie route)');
+
+{
+  const R = load('ipo_calendar_2026_12_05.json');
+  check('liste vide de Finnhub → empty', ipoView(R.vide.body).state, 'empty');
+  const why = (name) => ipoView(R[name].body).why;
+  check('forme inattendue dite', why('forme_inattendue'), 'Finnhub a répondu dans une forme inattendue.');
+  check('lecture échouée dite', why('source_muette'), 'La lecture chez Finnhub a échoué.');
+  check('client absent dit', why('sans_client'), 'Finnhub n’est pas configuré sur le serveur.');
+  check(
+    'sans raison → la phrase d’avant',
+    ipoView({ source: 'none', data: [] }).why,
+    'Finnhub n’a pas répondu ou n’est pas configuré sur le serveur.'
+  );
+  check(
+    'raison inconnue → son code',
+    ipoView({ source: 'none', data: [], unavailable_reason: 'x' }).why,
+    'Raison servie non reconnue : x.'
+  );
+}
+
 // =============================================================================
 
 console.log(

@@ -11,9 +11,107 @@ const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})/;
 const CHANGE_REASONS = {
   official_quote_unavailable: 'cotation officielle non servie par la source',
   previous_close_unavailable: 'clôture précédente non servie par la source',
+  // Back D103 (samedi), D112 (dimanche avant 17 h à New York), D115 (vendredi
+  // à partir de 17 h à New York) : le 06/12, 2 points du vendredi et 1 du
+  // dimanche sur 8 écartés, que « datée d’un samedi » disait faux (F91).
+  weekend_quote_discarded:
+    'cotation publiée marché fermé (du vendredi 17 h au dimanche 17 h à New York), écartée : la veille n’est pas établie',
 };
 
+/** D'où vient le cours affiché à la place du point écarté (`replaced_by`, D103). */
+const REPLACEMENTS = {
+  last_hourly_bar_before_weekly_close:
+    'le cours affiché est le dernier échange du vendredi, lu sur une barre d’une heure d’avant 17 h à New York',
+  last_weekday_daily_bar:
+    'le cours affiché vient de la dernière ligne quotidienne de semaine, faute de barre d’une heure du vendredi',
+};
+
+/** Sur quoi reposent performances, plage d'un an et courbe d'une paire (`closes_basis`, D105) ou d'une matière première (D118). */
+const CLOSES_BASES = {
+  last_hourly_bar_before_17h_new_york: {
+    warning: false,
+    text: 'clôtures d’usage du change, prises à 17 h à New York (dernière barre d’une heure d’avant cette heure)',
+  },
+  fx_daily_bar_near_open: {
+    warning: true,
+    text: 'barres d’une heure manquantes ; la ligne quotidienne de Yahoo utilisée à la place porte un cours proche de l’ouverture du jour, pas sa clôture',
+  },
+  // Back D118 : la série continue `…=F` change d'échéance sans raccord (gaz
+  // naturel depuis janvier −0,9 % sur la série, −22,9 % sur son contrat, 06/12).
+  listed_contract: {
+    warning: false,
+    text: 'clôtures du contrat à terme coté nommé sur chaque carte, pas de la série continue de Yahoo, qui change d’échéance sans raccord',
+  },
+  futures_contract_unavailable: {
+    warning: true,
+    text: 'contrat à terme coté illisible ; la série continue de Yahoo change d’échéance sans raccord, donc ni courbe, ni performance, ni plage d’un an',
+  },
+};
+
+/**
+ * Contre quoi la variation du jour est calculée (`change_basis`, back D120 et
+ * D126). `previous_close` (la veille officielle) ne donne aucune phrase : au
+ * 07/12 vers 04:50 UTC, 31 lignes sur 32 l'étaient, USD/CAD seule en
+ * `yahoo_change_percent`.
+ */
+const CHANGE_BASES = {
+  yahoo_change_percent:
+    'la veille servie par Yahoo était le cours lui-même ; la variation est le pourcentage publié par Yahoo, et la clôture de la veille en est déduite',
+  previous_daily_row:
+    'la place attend le premier cours de sa séance ; variation de la dernière séance cotée, contre la clôture quotidienne qui la précède',
+};
+
+/**
+ * Les variations servies d'un bloc dont la base n'est pas la veille
+ * officielle, regroupées : `[{ text, labels }]`. Base absente ou variation
+ * absente : rien (une variation absente a déjà sa raison) ; code inconnu : écrit tel quel.
+ */
+export function changeBasisGroups(items) {
+  const byCode = new Map();
+  for (const { label, entry } of items ?? []) {
+    const code = entry?.change_basis;
+    if (!code || code === 'previous_close' || !isNumber(entry.percent_change)) continue;
+    if (!byCode.has(code)) byCode.set(code, []);
+    if (!byCode.get(code).includes(label)) byCode.get(code).push(label);
+  }
+  return [...byCode].map(([code, labels]) => ({
+    text: CHANGE_BASES[code] ?? `base de la variation : ${code}`,
+    labels,
+  }));
+}
+
+/**
+ * « Contrat ZWH27.CBT, échéance le 12/03/2027 » (`futures_contract`, D118).
+ * Contrat illisible : dit illisible ; champ absent : `null` ; échéance absente : dite absente.
+ */
+export function futuresContractLine(entry) {
+  const contract = entry?.futures_contract;
+  if (!contract?.symbol) return entry?.closes_basis === 'futures_contract_unavailable' ? 'Contrat coté illisible' : null;
+  const m = typeof contract.expires === 'string' ? ISO_DAY.exec(contract.expires) : null;
+  return `Contrat ${contract.symbol}, ${m ? `échéance le ${m[3]}/${m[2]}/${m[1]}` : 'échéance non servie'}`;
+}
+
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+
+/**
+ * Les bases servies d'un bloc, regroupées : `[{ text, warning, labels, all }]`.
+ * Base absente : rien ; code inconnu : écrit tel quel. `all` = tout le bloc.
+ */
+export function closesBasisGroups(items) {
+  const list = items ?? [];
+  const byCode = new Map();
+  for (const { label, entry } of list) {
+    const code = entry?.closes_basis;
+    if (!code) continue;
+    if (!byCode.has(code)) byCode.set(code, []);
+    byCode.get(code).push(label);
+  }
+  return [...byCode].map(([code, labels]) => ({
+    ...(CLOSES_BASES[code] ?? { warning: false, text: `base des clôtures : ${code}` }),
+    labels,
+    all: labels.length === list.length,
+  }));
+}
 
 /** « Séance du 27/11 » ; sans date lisible, une phrase, jamais un jour deviné. */
 export function sessionLabel(priceDate) {
@@ -36,6 +134,27 @@ export function changeReason(entry) {
   const code = entry.change_unavailable_reason;
   if (!code) return 'aucun motif servi';
   return CHANGE_REASONS[code] ?? code;
+}
+
+/**
+ * Les points écartés d'un bloc (`discarded_quote`), regroupés par jour et par
+ * remplacement : `[{ day, replacement, points: [{ label, price }] }]`. Le cours
+ * est celui servi ; un `replaced_by` absent ne donne aucune phrase.
+ */
+export function discardedQuotes(items) {
+  const lots = new Map();
+  for (const { label, entry } of items ?? []) {
+    const d = entry?.discarded_quote;
+    if (!d) continue;
+    const day = sessionDay(d.price_date);
+    const code = d.replaced_by;
+    const replacement = code ? REPLACEMENTS[code] ?? `remplacement : ${code}` : null;
+    const key = `${day}|${replacement}`;
+    if (!lots.has(key)) lots.set(key, { day, replacement, points: [] });
+    const { points } = lots.get(key);
+    if (!points.some((p) => p.label === label)) points.push({ label, price: isNumber(d.price) ? d.price : null });
+  }
+  return [...lots.values()];
 }
 
 /**

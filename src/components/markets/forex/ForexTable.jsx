@@ -4,8 +4,11 @@ import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
 import MissingChangeNote from '../shared/MissingChangeNote';
+import ChangeBasisNote from '../shared/ChangeBasisNote';
+import YearRangeNote from '../shared/YearRangeNote';
 import { changeReason, sessionDay } from '../../../utils/marketSession';
 import { decimalsFor } from './forexUtils';
+import ClosesBasisNote from './ClosesBasisNote';
 import { useMarketColors, pnlTextHex } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -48,10 +51,12 @@ export default function ForexTable({ data }) {
 
   const rows = useMemo(() => {
     if (!data) return [];
+    // `name` après l'étalement : le back sert le code Yahoo (« USDCAD=X ») sous
+    // ce même nom, qui écrasait le libellé de la paire.
     return Object.entries(data).map(([key, item]) => ({
+      ...item,
       key,
       name: pairLabel(key, item?.name),
-      ...item,
     }));
   }, [data]);
 
@@ -155,8 +160,16 @@ export default function ForexTable({ data }) {
           ))}
         </tbody>
       </table>
+      <div className="px-3 pt-2">
+        <ClosesBasisNote
+          subject="5 jours, 1 mois, plage 52 semaines et tendance 30 jours"
+          items={sorted.map((row) => ({ label: row.name, entry: row }))}
+        />
+      </div>
       <div className="px-3 pb-2">
+        <YearRangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
         <MissingChangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
+        <ChangeBasisNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
       </div>
     </div>
   );

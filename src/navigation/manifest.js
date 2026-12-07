@@ -444,7 +444,7 @@ export const NAV = [
       },
       {
         key: 'mouvements',
-        label: 'Mouvements du jour',
+        label: 'Mouvements de la séance',
         screens: [{ path: '/markets', panel: 'movers' }],
         backRoutes: [get(`${M}/movers`)],
       },

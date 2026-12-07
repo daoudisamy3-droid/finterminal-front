@@ -1,10 +1,13 @@
 import { LoadingSkeleton, DataUnavailable } from '../../ui';
 import CommoditiesKpiBanner from './CommoditiesKpiBanner';
 import CommodityCard from './CommodityCard';
+import ClosesBasisNote from '../forex/ClosesBasisNote';
 import PortfolioConnections from '../shared/PortfolioConnections';
+import ChangeBasisNote from '../shared/ChangeBasisNote';
+import YearRangeNote from '../shared/YearRangeNote';
 import { useMarketsCommodities } from '../../../hooks/useMarketsCommodities';
 import { usePortfolioMacroContext } from '../../../hooks/usePortfolioMacroContext';
-import { COMMODITY_CATEGORIES } from '../labels';
+import { COMMODITY_CATEGORIES, COMMODITY_LABELS } from '../labels';
 import { useMarketColors } from '../colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -73,6 +76,17 @@ export default function CommoditiesTab() {
           <CommodityCard commodityKey="WHEAT" item={data?.WHEAT} />
           <CommodityCard commodityKey="CORN" item={data?.CORN} />
         </div>
+      </div>
+
+      {/* D118 : sur quoi reposent courbe, « Depuis janvier » et « 52 sem ». */}
+      <div style={{ marginBottom: '28px' }}>
+        <ClosesBasisNote
+          subject="Courbe, « Depuis janvier » et « 52 sem »"
+          items={Object.entries(data).map(([k, entry]) => ({ label: COMMODITY_LABELS[k] || k, entry }))}
+        />
+        <YearRangeNote items={Object.entries(data).map(([k, entry]) => ({ label: COMMODITY_LABELS[k] || k, entry }))} />
+        {/* D120 : le week-end, la variation peut être le pourcentage publié par Yahoo (F94). */}
+        <ChangeBasisNote items={Object.entries(data).map(([k, entry]) => ({ label: COMMODITY_LABELS[k] || k, entry }))} />
       </div>
 
       {macroCtx.data && (

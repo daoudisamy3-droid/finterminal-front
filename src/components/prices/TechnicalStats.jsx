@@ -9,6 +9,7 @@ import {
   technicalsView,
 } from '../../utils/technicals';
 import { TECHNICALS_ERROR, TECHNICALS_MALFORMED } from './technicalsLabels';
+import YearRangeLine from './YearRangeLine';
 
 // Les moyennes, le RSI, le MACD et l'ATR sont LUS dans `/technicals` (back
 // #334), plus calculés ici : l'ancien bloc prenait les moyennes de `/quote`
@@ -41,6 +42,7 @@ export default function TechnicalStats({ symbol, currency = null }) {
         <>
           <MetricRow label="Plus haut 52S" value={formatCurrency(quote.yearHigh, currency)} />
           <MetricRow label="Plus bas 52S" value={formatCurrency(quote.yearLow, currency)} />
+          <YearRangeLine basis={quote.yearRangeBasis} reason={quote.yearRangeBasisReason} className="my-1" />
         </>
       ) : null}
 

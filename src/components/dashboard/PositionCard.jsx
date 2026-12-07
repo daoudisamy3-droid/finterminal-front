@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { TrendBadge } from '../ui';
 import { formatCurrency } from '../../utils/format';
+import { unvaluedLine } from '../../utils/unvaluedLine';
 
 function pnlColor(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return 'text-text-secondary';
@@ -15,13 +16,11 @@ export default function PositionCard({ position }) {
     currency,
     current_value_eur,
     capital_pnl_pct,
-    capital_pnl_eur,
-    dividends_eur,
-    fx_effect_eur,
+    // Le total SERVI, comme en Synthèse (F103) : la carte additionnait ses termes
+    // avec `?? 0`, et une ligne sans valeur y affichait « 0,00 € » en vert.
+    total_pnl_eur: totalPnlEur,
   } = position;
-
-  const totalPnlEur =
-    (capital_pnl_eur ?? 0) + (dividends_eur ?? 0) + (fx_effect_eur ?? 0);
+  const unvalued = unvaluedLine(position);
 
   return (
     <Link
@@ -45,6 +44,7 @@ export default function PositionCard({ position }) {
       <div className="mt-4 font-mono text-2xl font-semibold text-text-primary font-tabular">
         {formatCurrency(current_value_eur, 'EUR')}
       </div>
+      {unvalued && <div className="text-xxs text-text-secondary">{unvalued.short}</div>}
 
       <div className="mt-2 flex items-center justify-between">
         <TrendBadge value={capital_pnl_pct} />

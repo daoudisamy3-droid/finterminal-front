@@ -1,7 +1,7 @@
 // F58 : la colonne « Variation » de « Performance par période » écrivait
 // « +$ 3,33 » pour une hausse et « $ -4,82 » pour une baisse. Une seule
 // convention : le signe avant le symbole.
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, onTestFinished } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -53,6 +53,13 @@ describe('F58 — signe de la colonne Variation', () => {
   });
 
   it('sur RIO (fixture de la vraie route) : aucune ligne n’écrit « $ -… » ni « $ +… »', () => {
+    // Les périodes se comptent depuis l'heure courante : le 07/12, la semaine
+    // ne gardait plus que la dernière ligne de cette fixture du 01/12, écart
+    // nul et sans signe (CI rouge de front#244). L'heure est donc celle de la
+    // lecture, en séance de New York ; seul `Date` est figé.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-01T18:00:00Z'));
+    onTestFinished(() => vi.useRealTimers());
     hook.body = RIO;
     render(<PerformanceTable symbol="RIO" currency="USD" />);
     const rows = extractOHLCV(RIO);

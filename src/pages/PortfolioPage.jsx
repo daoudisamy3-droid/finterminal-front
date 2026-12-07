@@ -26,6 +26,8 @@ import TaxSheetCard from '../components/portfolio/TaxSheetCard';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
+import AllLinesDetails from '../components/portfolio/AllLinesDetails';
+import RealizedNotes from '../components/portfolio/RealizedNotes';
 import UnrecordedDividends from '../components/portfolio/UnrecordedDividends';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
@@ -36,6 +38,9 @@ import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { allLinesView } from '../utils/allLines';
+import { openLineRealizedText, realizedView } from '../utils/realizedPnl';
+import { missingValueNote, soldLineNote, unvaluedLine, unvaluedNotes } from '../utils/unvaluedLine';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -79,6 +84,20 @@ function PriceStamp({ row }) {
     </span>
   );
 }
+
+/** La valeur d'une cellule, et une note dessous quand il y en a une. */
+function NotedCell({ value, note }) {
+  if (!note) return value;
+  return (
+    <div className="flex flex-col items-end">
+      <span>{value}</span>
+      <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">{note}</span>
+    </div>
+  );
+}
+
+// F103 : divisions non lues, la quantité et le PRU ne sont pas à l'échelle du cours.
+const ordersNote = (row) => (unvaluedLine(row)?.fromOrders ? 'd’après les ordres' : null);
 
 // Les NEUF sous-onglets de 3 PORTEFEUILLE, dans l'ordre du manifeste : la clé
 // est le `panel` que l'adresse passe (`/portefeuille/risque` → `risque`). La
@@ -189,6 +208,11 @@ function SyntheseContent({ data }) {
     open_positions,
     totals,
   } = data;
+  // Lignes vendues comprises (F98) : `total_pnl_eur` ne compte que les ouvertes.
+  const all = allLinesView(totals);
+  const realized = realizedView(data);
+  const missing = missingValueNote(data);
+  const unvalued = unvaluedNotes(open_positions);
 
   const positionColumns = [
     {
@@ -218,7 +242,9 @@ function SyntheseContent({ data }) {
       key: 'quantity',
       label: 'Qté',
       align: 'right',
-      render: (row) => formatNumber(row.quantity, row.quantity < 10 ? 4 : 2),
+      render: (row) => (
+        <NotedCell value={formatNumber(row.quantity, row.quantity < 10 ? 4 : 2)} note={ordersNote(row)} />
+      ),
     },
     {
       key: 'pru_native',
@@ -228,7 +254,9 @@ function SyntheseContent({ data }) {
       // montants rangerait 7 327 pence au-dessus de 158 $. Pas de tri sur les
       // trois colonnes natives ; les colonnes en euros, elles, se trient.
       sortable: false,
-      render: (row) => formatCurrency(row.pru_native, row.currency),
+      render: (row) => (
+        <NotedCell value={formatCurrency(row.pru_native, row.currency)} note={ordersNote(row)} />
+      ),
     },
     {
       key: 'invested_eur',
@@ -256,7 +284,10 @@ function SyntheseContent({ data }) {
       key: 'current_value_eur',
       label: 'Valeur €',
       align: 'right',
-      render: (row) => formatCurrency(row.current_value_eur, 'EUR'),
+      // F103 : pourquoi la valeur manque, dit là où elle manque.
+      render: (row) => (
+        <NotedCell value={formatCurrency(row.current_value_eur, 'EUR')} note={unvaluedLine(row)?.short} />
+      ),
     },
     {
       // Le poids vient de `/summary`, PAS de `/risk`. Les deux existent et
@@ -337,8 +368,23 @@ function SyntheseContent({ data }) {
       label: 'P&L total €',
       align: 'right',
       render: (row) => {
+        // F99 : une ligne allégée porte le résultat de ses ventes (D132), qui
+        // n'est PAS dans le montant au-dessus — et reste dit quand ce montant
+        // manque (mesuré sur la fixture : RIO, dividende non saisi, « — »).
+        const sold = openLineRealizedText(row);
+        const soldLine = sold && (
+          <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
+            {sold}
+          </span>
+        );
         if (row.total_pnl_eur === null || row.total_pnl_eur === undefined) {
-          return <span className="text-text-tertiary">—</span>;
+          if (!soldLine) return <span className="text-text-tertiary">—</span>;
+          return (
+            <div className="flex flex-col items-end">
+              <span className="text-text-tertiary">—</span>
+              {soldLine}
+            </div>
+          );
         }
         return (
           <div className="flex flex-col items-end">
@@ -349,6 +395,7 @@ function SyntheseContent({ data }) {
             <span className="text-xxs text-text-tertiary font-sans normal-case">
               {formatPercent(row.total_pnl_pct_eur)}
             </span>
+            {soldLine}
           </div>
         );
       },
@@ -393,7 +440,7 @@ function SyntheseContent({ data }) {
           vient poser à cette page. Les deux blocs sont AUTONOMES — leurs
           propres hooks, leurs propres états — donc une panne de /history ou
           de /benchmark ne peut pas emporter le portefeuille lui-même. */}
-      <PerformanceHeader />
+      <PerformanceHeader unpricedLines={totals?.unpriced_lines} />
       <PortfolioValueChart />
 
       {/* BLOC RÉSUMÉ GLOBAL
@@ -405,24 +452,24 @@ function SyntheseContent({ data }) {
           gagne : quatre `MetricRow` sur un quart de largeur étaient serrés,
           ils tiennent sur une demie. */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <KPICard
-          label="Valeur actuelle"
-          value={formatCurrency(totals?.current_value_eur, 'EUR')}
-        />
+        <div className="grid" data-testid="portfolio-value">
+          <KPICard
+            label="Valeur actuelle"
+            value={formatCurrency(totals?.current_value_eur, 'EUR')}
+            footer={missing}
+          />
+        </div>
         <KPICard
           label="Investi total"
           value={formatCurrency(totals?.invested_eur, 'EUR')}
         />
-        <KPICard
-          label="P&L total"
-          value={
-            <span className={pnlColor(totals?.total_pnl_eur)}>
-              {totals?.total_pnl_eur > 0 ? '+' : ''}
-              {formatCurrency(totals?.total_pnl_eur, 'EUR')}
-            </span>
-          }
-          footer={<TrendBadge value={totals?.total_pnl_pct} />}
-        />
+        <div className="grid" data-testid="all-lines">
+          <KPICard
+            label="P&L total depuis l’origine"
+            value={<span className={pnlColor(all.pnlEur)}>{all.pnlText}</span>}
+            footer={<AllLinesDetails view={all} />}
+          />
+        </div>
         {/* LES TROIS CHAMPS CASH VIVENT DANS `totals`, PAS À LA RACINE —
             `fx_as_of`, lui, EST à la racine. Confondre les deux est un défaut
             RÉEL, mesuré le 2026-08-23 : lus à la racine, les trois arrivent en
@@ -480,11 +527,19 @@ function SyntheseContent({ data }) {
           <MetricRow
             label="P&L réalisé (vendues)"
             value={
-              <span className={pnlColor(totals?.realized_pnl_eur)}>
-                {formatCurrency(totals?.realized_pnl_eur, 'EUR')}
+              <span className={pnlColor(realized.value)}>
+                {formatCurrency(realized.value, 'EUR')}
               </span>
             }
           />
+          {/* F99 : la règle de change du montant (D132 : chaque opération à
+              son change), et les ventes de lignes encore détenues qu'il compte. */}
+          <RealizedNotes view={realized} />
+          {missing && (
+            <p className="mt-2 text-xxs text-text-tertiary leading-relaxed">
+              Plus-value et effet devise : {missing.charAt(0).toLowerCase() + missing.slice(1)}
+            </p>
+          )}
         </div>
       </div>
 
@@ -517,6 +572,11 @@ function SyntheseContent({ data }) {
             phrase, 100 % sur trois lignes de quatre se lit comme un
             portefeuille complet. Rien ne s'affiche quand tout est valorisé —
             un avertissement permanent finit par ne plus être lu. */}
+        {unvalued.map((text) => (
+          <p key={text} className="text-xxs text-text-secondary mt-2 leading-relaxed">
+            {text}
+          </p>
+        ))}
         {totals?.unpriced_lines > 0 && (
           <p className="text-xxs text-text-tertiary mt-2 leading-relaxed">
             {totals.unpriced_lines === 1
@@ -636,6 +696,7 @@ function ClosedPositions({ positions }) {
         {positions.map((pos, idx) => (
           <div
             key={`${pos.ticker}-${idx}`}
+            data-testid="closed-line"
             className="flex items-center justify-between px-4 py-3 hover:bg-bg-hover transition-colors"
           >
             <div className="flex items-center gap-3">
@@ -653,7 +714,7 @@ function ClosedPositions({ positions }) {
               )}`}
             >
               {pos.realized_pnl_eur > 0 ? '+' : ''}
-              {formatCurrency(pos.realized_pnl_eur, 'EUR')}
+              <NotedCell value={formatCurrency(pos.realized_pnl_eur, 'EUR')} note={soldLineNote(pos)} />
             </span>
           </div>
         ))}

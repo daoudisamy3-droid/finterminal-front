@@ -1,5 +1,6 @@
 import { missingChanges } from '../../../utils/marketSession';
 import { useMarketColors } from '../colors';
+import DiscardedQuoteNote from './DiscardedQuoteNote';
 
 /** Sous un bloc : quelles variations manquent, et pourquoi. Rien si aucune. */
 export default function MissingChangeNote({ items }) {
@@ -13,6 +14,7 @@ export default function MissingChangeNote({ items }) {
           Variation du jour « — » pour {labels.join(', ')} : {reason}.
         </p>
       ))}
+      <DiscardedQuoteNote items={items} />
     </div>
   );
 }

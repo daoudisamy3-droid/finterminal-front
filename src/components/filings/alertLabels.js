@@ -29,6 +29,23 @@ export const ALERT_SHORT_LABELS = {
   asset_acquisition_or_disposition: 'Acquisition ou cession d’actifs',
   material_agreement: 'Accord déclaré significatif',
   officer_or_director_change: 'Dirigeant ou administrateur',
+  // Les seize rubriques servies depuis D89 : le raccourci du titre officiel.
+  material_agreement_terminated: 'Fin d’un accord significatif',
+  bankruptcy_or_receivership: 'Faillite ou administration judiciaire',
+  mine_safety_report: 'Sécurité minière',
+  financial_obligation_created: 'Obligation financière créée',
+  obligation_acceleration_trigger: 'Obligation avancée ou augmentée',
+  exit_or_disposal_costs: 'Coûts de retrait d’activité',
+  material_impairment: 'Dépréciation d’actifs',
+  listing_notice: 'Avis sur la cotation',
+  unregistered_equity_sale: 'Titres non enregistrés vendus',
+  holder_rights_modified: 'Droits des porteurs modifiés',
+  control_change: 'Changement de contrôle',
+  charter_or_bylaw_amendment: 'Statuts ou exercice modifiés',
+  benefit_plan_trading_suspension: 'Plans des salariés suspendus',
+  ethics_code_change: 'Code d’éthique',
+  shell_status_change: 'Statut de société sans activité',
+  shareholder_director_nominations: 'Candidatures par les actionnaires',
 };
 
 export function alertShortLabel(type) {

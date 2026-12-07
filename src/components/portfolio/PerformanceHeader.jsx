@@ -3,6 +3,8 @@ import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../ui';
 import { usePortfolioBenchmark } from '../../hooks/usePortfolioBenchmark';
 import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { benchmarkPriceLine } from '../../utils/benchmarkPriceDate';
+import { refusePartialRate } from '../../utils/unvaluedLine';
 import {
   benchmarkMethodLabel,
   priceSeriesLabel,
@@ -122,9 +124,13 @@ function RateCard({ label, sublabel, value, windowDays, muted, tone, footer, rea
  * Pour la même raison, `totals.xirr_annualisation_caveat` de `/summary` n'est
  * PAS rendu ici : la 4e réserve de `/benchmark` dit la même chose, et afficher
  * les deux ferait cohabiter deux formulations du même compromis.
+ *
+ * `unpricedLines` (`totals.unpriced_lines` de `/summary`) ne sert qu'à REFUSER un
+ * taux calculé sans la valeur d'une ligne détenue (F103, `refusePartialRate`).
  */
-export default function PerformanceHeader() {
-  const { data, isLoading, isError } = usePortfolioBenchmark();
+export default function PerformanceHeader({ unpricedLines = 0 }) {
+  const { data: served, isLoading, isError } = usePortfolioBenchmark();
+  const data = refusePartialRate(served, unpricedLines);
 
   if (isLoading) return <LoadingSkeleton className="h-[210px]" />;
 
@@ -170,6 +176,7 @@ export default function PerformanceHeader() {
   } = data;
 
   const muted = horizonWarning === true;
+  const priceLine = benchmarkPriceLine(data);
 
   // La fenêtre du taux BENCHMARK se lit à la RACINE : le bloc `benchmark` n'en
   // porte pas. Le bloc `portfolio` en a un, identique — on le lit là où il est
@@ -283,6 +290,11 @@ export default function PerformanceHeader() {
           }
         />
       </div>
+
+      {/* « valorisé au » date le portefeuille ; l'indice a sa propre date (F61). */}
+      {priceLine && (
+        <p className="text-xxs text-text-secondary leading-relaxed">{priceLine}</p>
+      )}
 
       {/* LES RÉSERVES, SERVIES VERBATIM. Elles sont quatre : trois asymétries
           qui jouent toutes en faveur du benchmark, plus l'avertissement

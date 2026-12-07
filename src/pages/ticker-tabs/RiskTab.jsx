@@ -6,6 +6,7 @@ import ImpliedVolatilityCard from '../../components/risk/ImpliedVolatilityCard';
 import VolatilityConesCard from '../../components/risk/VolatilityConesCard';
 import IntradayVolatilityCard from '../../components/risk/IntradayVolatilityCard';
 import LazySection from '../../components/macro/LazySection';
+import SessionCloseLines from '../../components/portfolio/SessionCloseLines';
 import {
   BenchmarkStrip,
   DrawdownBlock,
@@ -15,6 +16,7 @@ import {
 } from '../../components/risk/RiskBlocks';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 
 /**
  * Onglet Risque — `/risk-metrics` (back PR #102) et la volatilité GARCH.
@@ -50,7 +52,7 @@ export default function RiskTab({ view }) {
 }
 
 function MeasuresView({ upperSymbol }) {
-  const { data: view, isLoading, isError } = useTickerRiskMetrics(upperSymbol);
+  const { data: view, isLoading, isError, error } = useTickerRiskMetrics(upperSymbol);
 
   let body;
   if (isLoading) {
@@ -75,12 +77,18 @@ function MeasuresView({ upperSymbol }) {
     );
   } else if (isError || !view) {
     body = (
-      <DataUnavailable reason="Les mesures de risque n’ont pas pu être calculées (source de prix injoignable). Réessaie plus tard." />
+      <DataUnavailable
+        reason={
+          truncatedDetail(error) ??
+          'Les mesures de risque n’ont pas pu être calculées (source de prix injoignable). Réessaie plus tard.'
+        }
+      />
     );
   } else {
     body = (
       <div className="space-y-4">
         <BenchmarkStrip view={view} />
+        <SessionCloseLines lines={view.sessionLines} />
         <DrawdownBlock view={view} />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
           <div className="lg:col-span-2">

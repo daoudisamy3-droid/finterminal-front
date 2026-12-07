@@ -1,13 +1,8 @@
 import { formatNumber } from '../../../utils/format';
 
-function fillClass(pct) {
-  if (pct === null || pct === undefined || Number.isNaN(pct)) return 'bg-text-tertiary';
-  if (pct >= 80) return 'bg-semantic-positive';
-  if (pct >= 50) return 'bg-semantic-positive/60';
-  if (pct >= 20) return 'bg-semantic-warning';
-  return 'bg-semantic-negative';
-}
-
+// Une position dans une fourchette est une coordonnée : la longueur et le repère
+// la portent, la teinte ne change pas (F83 : les bornes 80 / 50 / 20 % allaient
+// du vert au rouge sans aucune source).
 export default function PositionBar({ positionPct, width = 80, label = true }) {
   if (positionPct === null || positionPct === undefined || Number.isNaN(positionPct)) {
     return <span className="text-text-tertiary text-xxs">—</span>;
@@ -21,7 +16,7 @@ export default function PositionBar({ positionPct, width = 80, label = true }) {
         style={{ width: `${width}px` }}
       >
         <div
-          className={`absolute inset-y-0 left-0 ${fillClass(clamped)}`}
+          className="absolute inset-y-0 left-0 bg-semantic-premium"
           style={{ width: `${clamped}%` }}
         />
         <div

@@ -1,0 +1,21 @@
+{
+  "_provenance": "extrait du corps de /exclusions/check?symbols=RIO,NVO,EOG en production, lu au MCP le 2026-12-05 vers 17:37 UTC apres le deploiement du back #882 : as_of, symbols et coverage recopies ; convention et caveats non figes",
+  "source": "database",
+  "family": "exclusions",
+  "data": {
+    "as_of": "2026-12-05",
+    "symbols": [
+      { "symbol": "RIO", "excluded": false, "memberships": [], "sources_hit": [] },
+      { "symbol": "NVO", "excluded": false, "memberships": [], "sources_hit": [] },
+      { "symbol": "EOG", "excluded": false, "memberships": [], "sources_hit": [] }
+    ],
+    "coverage": {
+      "sources_total": 7,
+      "sources_checked": ["afsc", "eu_fsf", "klp", "ofac_ns_cmic", "ohchr", "uk_fcdo", "un_sc"],
+      "sources_missing": [],
+      "verdict_is_complete": true,
+      "sources_not_reverified": [{ "source": "ohchr", "checked_on": "2026-11-08", "age_days": 27 }],
+      "reverification_max_age_days": 10
+    }
+  }
+}

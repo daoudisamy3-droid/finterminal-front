@@ -20,10 +20,10 @@ describe('surprises de résultats : période couverte et publications anciennes'
     monter('RIO');
     expect(screen.getByText('Surprises historiques (11 publications)')).toBeTruthy();
     expect(screen.getByText('Du 31/01/2002 au 26/08/2008')).toBeTruthy();
-    expect(screen.queryByText(/Beat Rate :/)).toBeNull();
+    expect(screen.queryByText(/Taux de résultats au-dessus de l’attendu :/)).toBeNull();
     expect(
       screen.getByText(
-        'La source n’a aucune publication plus récente que le 26/08/2008 : pas de Beat Rate sur des résultats aussi anciens.',
+        'La source n’a aucune publication plus récente que le 26/08/2008 : pas de taux de résultats au-dessus de l’attendu sur des résultats aussi anciens.',
       ),
     ).toBeTruthy();
     // Les lignes datées restent lisibles.
@@ -33,14 +33,14 @@ describe('surprises de résultats : période couverte et publications anciennes'
   it('RIO.L : même règle, dernière publication en 2016', () => {
     monter('RIO.L');
     expect(screen.getByText('Surprises historiques (4 publications)')).toBeTruthy();
-    expect(screen.queryByText(/Beat Rate :/)).toBeNull();
+    expect(screen.queryByText(/Taux de résultats au-dessus de l’attendu :/)).toBeNull();
   });
 
   it('EOG, à jour : le taux reste, avec la période, sans le mot « trimestre » au titre', () => {
     monter('EOG');
     expect(screen.getByText('Surprises historiques (12 publications)')).toBeTruthy();
     expect(screen.getByText('Du 22/02/2024 au 05/11/2026')).toBeTruthy();
-    expect(screen.getByText('Beat Rate :')).toBeTruthy();
+    expect(screen.getByText('Taux de résultats au-dessus de l’attendu :')).toBeTruthy();
     expect(screen.queryByText(/aucune publication plus récente/)).toBeNull();
   });
 });

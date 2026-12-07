@@ -25,6 +25,7 @@
  */
 
 import { formatCurrency, formatLargeNumber, formatNumber, formatPercent } from './format.js';
+import { marketStateText } from './marketState.js';
 
 /** Les quatre écrans que le back accepte, dans l'ordre de sa liste. */
 export const MOVER_SCREENS = [
@@ -63,15 +64,15 @@ function filterLine(key, value) {
     case 'region':
       return value === 'us' ? 'cotations américaines seulement' : `région : ${value}`;
     case 'min_change_percent':
-      return `variation du jour : plancher ${formatPercent(value, { alreadyPercent: true })}`;
+      return `variation de la séance : plancher ${formatPercent(value, { alreadyPercent: true })}`;
     case 'max_change_percent':
-      return `variation du jour : plafond ${formatPercent(value, { alreadyPercent: true })}`;
+      return `variation de la séance : plafond ${formatPercent(value, { alreadyPercent: true })}`;
     case 'min_intraday_market_cap_usd':
       return `capitalisation : plancher ${amountUsd(value)}`;
     case 'min_intraday_price_usd':
       return `cours : plancher ${isNumber(value) ? formatCurrency(value, 'USD') : value}`;
     case 'min_day_volume':
-      return `volume du jour : plancher ${isNumber(value) ? formatNumber(value, 0) : value}`;
+      return `volume de la séance : plancher ${isNumber(value) ? formatNumber(value, 0) : value}`;
     case 'min_average_volume_3m':
       return `volume moyen sur 3 mois : plancher ${isNumber(value) ? formatNumber(value, 0) : value}`;
     case 'no_market_cap_floor':
@@ -98,8 +99,135 @@ export function filtersView(filters) {
   return { served: true, lines, missingFloors };
 }
 
-function rowView(q, index) {
+/**
+ * De quelle séance parle l'écran (F97, back D130 `#946`).
+ *
+ * Mesuré le lundi 2026-12-07 avant l'ouverture de New York : les « hausses du
+ * jour » étaient celles du vendredi 04/12, sur 400 lignes sur 400, et rien ne le
+ * disait. La date est celle SERVIE (`session_date`, lue par le back au fuseau de
+ * la place) et tranchée dans la chaîne : aucune horloge du navigateur.
+ */
+const SESSION_MISSING_REASONS = {
+  source_time_missing: 'heure de cotation non servie par Yahoo',
+  exchange_timezone_missing: 'fuseau de la place non servi par Yahoo',
+  exchange_timezone_unknown: 'fuseau de la place inconnu du serveur',
+};
+
+const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const INSTANT_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/;
+
+/** « 2026-12-04 » → « 04/12/2026 » ; toute autre forme → `null`. */
+function dayText(iso) {
+  const m = typeof iso === 'string' ? DAY_RE.exec(iso) : null;
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : null;
+}
+
+/** « 2026-12-07T10:18:40Z » → « 07/12/2026 à 10:18 UTC » ; seul un ISO en Z est lu. */
+function utcInstantText(iso) {
+  const m = typeof iso === 'string' && iso.endsWith('Z') ? INSTANT_RE.exec(iso) : null;
+  return m ? `${m[3]}/${m[2]}/${m[1]} à ${m[4]}:${m[5]} UTC` : null;
+}
+
+function missingReasonText(code) {
+  if (typeof code !== 'string' || code === '') return null;
+  return SESSION_MISSING_REASONS[code] ?? code;
+}
+
+function plural(n, word) {
+  return `${n} ${word}${n > 1 ? 's' : ''}`;
+}
+
+/**
+ * Les états de séance servis par ligne, comptés dans l'ordre d'apparition,
+ * traduits mot pour mot (F96) ; un état absent est compté « non servi ».
+ */
+function statesOf(rows) {
+  const counts = new Map();
+  for (const r of rows) {
+    const key = r.marketState ?? null;
+    counts.set(key, counts.has(key) ? counts.get(key) + 1 : 1);
+  }
+  return [...counts].map(([state, n]) => ({ label: state === null ? 'non servi' : marketStateText(state), rows: n }));
+}
+
+/**
+ * Les séances de lignes données, dans l'ORDRE SERVI de `sessions` : la bande ne
+ * garde que cinq lignes, et ses dates peuvent ne pas être celles des 25.
+ */
+function sessionsOfRows(served, rows) {
+  return served
+    .map((date) => ({ date, rows: rows.filter((r) => r.sessionDate === date).length }))
+    .filter((s) => s.rows > 0);
+}
+
+function buildSession(served, rows, readAt) {
+  const undated = rows.filter((r) => r.sessionDate === null);
+  const reasons = [...new Set(undated.map((r) => r.sessionDateMissing).filter((x) => x !== null))];
+  const sessions = sessionsOfRows(served, rows);
   return {
+    served: true,
+    servedDates: served,
+    sessions,
+    undated: undated.length,
+    undatedReasons: reasons,
+    mixed: sessions.length > 1 || (undated.length > 0 && sessions.length > 0),
+    states: statesOf(rows),
+    readAt,
+  };
+}
+
+function sessionView(data, rows) {
+  if (!Array.isArray(data.sessions)) return { served: false, mixed: false };
+  const served = data.sessions
+    .map((s) => (s && typeof s === 'object' ? dayText(s.date) : null))
+    .filter((d) => d !== null);
+  return buildSession(served, rows, utcInstantText(data.read_at));
+}
+
+/**
+ * Le titre et les détails de séance d'un écran, écrits en tête de l'onglet et
+ * de la bande. Plusieurs séances sont dites avec leur nombre de lignes ; une
+ * date absente est dite avec sa raison ; un serveur qui ne date rien (avant
+ * D130) ne laisse jamais croire que ce sont les chiffres du jour.
+ */
+export function sessionLines(session) {
+  if (!session || !session.served) {
+    return {
+      title: 'Date de la séance non servie : ces variations peuvent être celles d’une séance précédente',
+      details: [],
+    };
+  }
+  let title;
+  if (session.sessions.length === 0) {
+    title = 'Séance non datée';
+  } else if (session.sessions.length === 1) {
+    const s = session.sessions[0];
+    title = session.undated > 0 ? `Séance du ${s.date} (${plural(s.rows, 'ligne')})` : `Séance du ${s.date}`;
+  } else {
+    title = `Plusieurs séances dans cet écran : ${session.sessions
+      .map((s) => `${s.date} (${plural(s.rows, 'ligne')})`)
+      .join(', ')}`;
+  }
+  const details = [];
+  if (session.undated > 0 && session.sessions.length > 0) {
+    const why = session.undatedReasons.length > 0 ? ` : ${session.undatedReasons.join(', ')}` : '';
+    details.push(`${plural(session.undated, 'ligne')} sans date de séance${why}`);
+  }
+  if (session.states.length > 0) {
+    details.push(
+      `État de séance servi : ${session.states.map((s) => `${s.label} (${plural(s.rows, 'ligne')})`).join(', ')}`
+    );
+  }
+  if (session.readAt) details.push(`Lu chez Yahoo le ${session.readAt}`);
+  return { title, details };
+}
+
+function rowView(q, index) {
+  const sessionDate = dayText(q.session_date);
+  return {
+    sessionDate,
+    sessionDateMissing: sessionDate === null ? missingReasonText(q.session_date_missing_reason) : null,
+    marketState: typeof q.market_state === 'string' && q.market_state !== '' ? q.market_state : null,
     rank: index + 1,
     symbol: typeof q.symbol === 'string' ? q.symbol : null,
     name: typeof q.name === 'string' ? q.name : null,
@@ -149,6 +277,7 @@ export function moversView(body, { isLoading = false, isError = false } = {}) {
     matchesTotal: isNumber(data.matches_total) ? data.matches_total : null,
     shown: rows.length,
     rows,
+    session: sessionView(data, rows),
     universe: UNIVERSE_LABELS[body.universe] ?? (typeof body.universe === 'string' ? body.universe : null),
     disclaimer: typeof body.disclaimer === 'string' ? body.disclaimer : null,
   };
@@ -192,5 +321,9 @@ export const STRIP_SIZE = 5;
 export function stripView(view) {
   if (!view || view.state !== 'ready') return view;
   const rows = view.rows.slice(0, STRIP_SIZE);
-  return { ...view, rows, shown: rows.length };
+  // La séance dite est celle des cinq lignes montrées, pas celle des 25 lues.
+  const session = view.session?.served
+    ? buildSession(view.session.servedDates, rows, view.session.readAt)
+    : view.session;
+  return { ...view, rows, shown: rows.length, session };
 }

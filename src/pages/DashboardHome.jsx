@@ -2,12 +2,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import {
   SectionHeader,
-  TrendBadge,
   DataUnavailable,
   LoadingSkeleton,
 } from '../components/ui';
 import PositionCard from '../components/dashboard/PositionCard';
+import AllLinesDetails from '../components/portfolio/AllLinesDetails';
+import RealizedNotes from '../components/portfolio/RealizedNotes';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
+import { allLinesView } from '../utils/allLines';
+import { realizedView } from '../utils/realizedPnl';
+import { missingValueNote, soldLineNote } from '../utils/unvaluedLine';
 import { formatCurrency } from '../utils/format';
 import { formatDateLong } from '../utils/date';
 
@@ -59,7 +63,7 @@ function DashboardContent({ data }) {
       {isEmpty ? (
         <EmptyHero hasError={!data} />
       ) : (
-        <PortfolioHero totals={totals} />
+        <PortfolioHero totals={totals} missing={missingValueNote(data)} />
       )}
 
       {openPositions.length > 0 && (
@@ -74,7 +78,7 @@ function DashboardContent({ data }) {
       )}
 
       {closedPositions.length > 0 && (
-        <ClosedPositions positions={closedPositions} totals={totals} />
+        <ClosedPositions positions={closedPositions} summary={data} />
       )}
 
       <PopularTickers />
@@ -82,10 +86,11 @@ function DashboardContent({ data }) {
   );
 }
 
-function PortfolioHero({ totals }) {
+// `missing` : les lignes que la valeur totale ne compte pas (F103).
+function PortfolioHero({ totals, missing }) {
   const value = totals?.current_value_eur;
-  const pnlEur = totals?.total_pnl_eur;
-  const pnlPct = totals?.total_pnl_pct;
+  // Lignes vendues comprises (F98) : `total_pnl_eur` ne compte que les ouvertes.
+  const all = allLinesView(totals);
 
   return (
     <section className="relative overflow-hidden bg-bg-card border border-border rounded-card p-8 min-h-[280px] flex flex-col justify-between animate-[fade-in_300ms_ease-out]">
@@ -101,27 +106,27 @@ function PortfolioHero({ totals }) {
       </div>
 
       <div className="relative mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div data-testid="portfolio-value">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
             Valeur de mon portefeuille
           </div>
           <div className="font-mono font-semibold text-text-primary font-tabular text-5xl leading-none">
             {formatCurrency(value, 'EUR')}
           </div>
+          {missing && <p className="mt-2 text-xs text-text-secondary">{missing}</p>}
         </div>
 
-        <div className="md:text-right">
+        <div className="md:text-right" data-testid="all-lines">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
             Performance totale depuis l'origine
           </div>
           <div
-            className={`font-mono font-semibold font-tabular text-2xl leading-tight ${pnlColor(pnlEur)}`}
+            className={`font-mono font-semibold font-tabular text-2xl leading-tight ${pnlColor(all.pnlEur)}`}
           >
-            {pnlEur > 0 ? '+' : ''}
-            {formatCurrency(pnlEur, 'EUR')}
+            {all.pnlText}
           </div>
-          <div className="mt-1 md:flex md:justify-end">
-            <TrendBadge value={pnlPct} />
+          <div className="mt-1">
+            <AllLinesDetails view={all} />
           </div>
         </div>
       </div>
@@ -181,8 +186,11 @@ function EmptyHero({ hasError }) {
   );
 }
 
-function ClosedPositions({ positions, totals }) {
-  const realized = totals?.realized_pnl_eur;
+function ClosedPositions({ positions, summary }) {
+  // F99 : la règle de change du total, et les ventes de lignes encore
+  // détenues qu'il compte (D132) — elles ne sont pas dans la liste ci-dessous.
+  const view = realizedView(summary);
+  const realized = view.value;
 
   return (
     <section>
@@ -210,6 +218,7 @@ function ClosedPositions({ positions, totals }) {
           {positions.map((pos, idx) => (
             <div
               key={`${pos.ticker}-${idx}`}
+              data-testid="closed-line"
               className="flex items-center justify-between px-4 py-2.5"
             >
               <div className="flex items-center gap-3 min-w-0">
@@ -223,13 +232,19 @@ function ClosedPositions({ positions, totals }) {
                   {pos.currency || '—'}
                 </span>
               </div>
-              <span className={`font-mono font-tabular text-sm ${pnlColor(pos.realized_pnl_eur)}`}>
-                {pos.realized_pnl_eur > 0 ? '+' : ''}
-                {formatCurrency(pos.realized_pnl_eur, 'EUR')}
-              </span>
+              <div className="text-right">
+                <span className={`font-mono font-tabular text-sm ${pnlColor(pos.realized_pnl_eur)}`}>
+                  {pos.realized_pnl_eur > 0 ? '+' : ''}
+                  {formatCurrency(pos.realized_pnl_eur, 'EUR')}
+                </span>
+                {soldLineNote(pos) && (
+                  <div className="text-xxs text-text-tertiary">{soldLineNote(pos)}</div>
+                )}
+              </div>
             </div>
           ))}
         </div>
+        <RealizedNotes view={view} className="px-4 py-2.5 border-t border-border" />
       </div>
     </section>
   );

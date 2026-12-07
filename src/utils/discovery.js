@@ -136,13 +136,22 @@ export const MARKET_CAP_STATUS = {
   foreign_private_issuer_adr_ratio_unknown:
     "déposant privé étranger : les comptes portent des actions ordinaires, le cours est celui d'un ADR, et le ratio n'est nulle part dans les données",
   secondary_ticker_of_the_same_cik:
-    "seconde cotation du même émetteur : la capitalisation est portée par la ligne principale (GOOG la porte, GOOGL non)",
+    "seconde cotation du même émetteur : la capitalisation est portée par la ligne que la SEC cite en premier",
+  primary_ticker_undetermined:
+    "émetteur coté sous plusieurs symboles : l'ordre publié par la SEC, qui désigne l'action, n'a pas pu être lu, donc aucune ligne ne reçoit de capitalisation",
   share_count_unavailable: "nombre d'actions absent des dépôts XBRL",
   non_common_share_ticker:
     "ce symbole n'est pas une action ordinaire (préférentielle, bon de souscription, unit)",
   share_basis_unverified:
     "base d'actions non qualifiée : sans les companyfacts, un 10-K ne se distingue pas d'un 20-F",
   price_unavailable: 'aucun cours de clôture servi pour ce symbole',
+  // D110 : le back ne sert plus de capitalisation sur un cours de plus de 7
+  // jours (le symbole ne cote peut-être plus) ni sur un nombre d'actions de
+  // plus de 200 jours.
+  price_stale:
+    "cours de plus de 7 jours : le symbole ne cote peut-être plus, donc aucune capitalisation n'est calculée",
+  share_count_stale:
+    "nombre d'actions de plus de 200 jours : trop ancien pour une capitalisation d'aujourd'hui",
 };
 
 /** Phrase FR du statut, ou `null` quand il n'y a rien à signaler. */

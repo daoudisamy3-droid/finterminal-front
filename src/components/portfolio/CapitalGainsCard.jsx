@@ -43,9 +43,13 @@ function Content({ view }) {
       )}
       {view.hasRealizedPnlNote && (
         <p className="text-xxs text-text-tertiary leading-relaxed">
-          Le résultat de la ligne 524 n’est pas le « P&L réalisé (vendues) » de la Synthèse :
-          celui-ci tient le prix de revient par titre, frais compris, et convertit au change du jour
-          de la lecture. L’écart peut aller jusqu’au signe.
+          {/* F99 : depuis D132, le réalisé de la Synthèse n'est plus au change
+              du jour ; l'écart vient du change (BCE ici, celui saisi là-bas)
+              et du prix de revient. Mesuré le 07/12 : NVO +0,13 € contre −0,64 €. */}
+          Le résultat de la ligne 524 n’est pas le « P&L réalisé (vendues) » de la Synthèse : ici,
+          chaque opération est convertie au change BCE de son jour ; là-bas, au change enregistré
+          avec l’opération, et le prix de revient est celui du titre, frais compris. L’écart peut
+          aller jusqu’au signe. La déclaration suit la 2074 : ce sont les montants de ce tableau.
         </p>
       )}
       {view.toVerify.length > 0 && (

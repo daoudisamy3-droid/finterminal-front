@@ -447,6 +447,25 @@ check('teinte : signe seul', [growthTone(-0.0186), growthTone(0), growthTone(nul
   'positive',
 ]);
 
+// F73 : une croissance partie d'une perte ou de zéro n'est pas un pourcentage.
+const PERTE = JSON.parse(readFileSync(join(HERE, 'fixtures', 'growth_perte_2026_12_05.json'), 'utf-8'));
+const pNavn = growthView(PERTE.NAVN);
+const pArdx = growthView(PERTE.ARDX);
+const line = (view, period) => view.rows.find((r) => r.period === period);
+check('NAVN : seul l’exercice en cours part d’une perte', pNavn.rows.map((r) => r.lossBase !== null), [false, false, true, false, false]);
+check('NAVN 0y : base, prévision et devise servies', line(pNavn, '0y').lossBase.amounts, '$ -0,0034 → $ 0,2622');
+check('NAVN 0y : la phrase dit l’exercice précédent', line(pNavn, '0y').lossBase.reason, 'L’exercice précédent était en perte : un pourcentage n’a pas de sens.');
+check('ARDX +1y : la base est l’exercice en cours, encore attendu', line(pArdx, '+1y').lossBase.reason, 'L’exercice en cours est attendu en perte : un pourcentage n’a pas de sens.');
+check('ARDX 0q : une base nulle n’est pas dite « perte »', line(pArdx, '0q').lossBase.reason, 'Le même trimestre un an plus tôt avait un BPA nul : un pourcentage n’a pas de sens.');
+check('AIXA.DE +1q : devise servie', growthView(PERTE['AIXA.DE']).rows[1].lossBase.amounts, '-0,1900 € → 0,3234 €');
+check('AAPL : aucune ligne signalée', growthView(PERTE.AAPL).rows.every((r) => r.lossBase === null), true);
+check('serveur d’avant la base : aucune ligne signalée', gRio.rows.every((r) => r.lossBase === null), true);
+const sansDevise = growthView({
+  source: 'yfinance',
+  data: { periods: [{ ...PERTE.NAVN.data.periods[2], eps_currency: null }] },
+});
+check('sans devise : montants nus', sansDevise.rows[0].lossBase.amounts, '-0,0034 → 0,2622');
+
 // F39 : période couverte, et publications trop anciennes pour un taux.
 const OLD = JSON.parse(readFileSync(join(HERE, 'fixtures', 'surprises_anciennes_2026_11_28.json'), 'utf-8'));
 const NOW = new Date('2026-11-28T15:00:00Z');

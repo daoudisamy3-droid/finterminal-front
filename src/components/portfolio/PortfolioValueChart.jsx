@@ -10,6 +10,7 @@ import { DataUnavailable, LoadingSkeleton } from '../ui';
 import { usePortfolioHistory } from '../../hooks/usePortfolioHistory';
 import { usePortfolioBenchmark } from '../../hooks/usePortfolioBenchmark';
 import { mergeValueSeries } from '../../utils/portfolioSeries';
+import { carriedBenchmarkSentence } from '../../utils/benchmarkPriceDate';
 import { formatCurrency, formatNumber } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import {
@@ -364,14 +365,7 @@ export default function PortfolioValueChart() {
             {carriedPortfolio > 1 ? 's' : ''} d’un point.
           </p>
         )}
-        {(carriedBenchmark ?? 0) > 0 && (
-          <p>
-            {formatNumber(carriedBenchmark, 0)} séance
-            {carriedBenchmark > 1 ? 's' : ''} du benchmark dans le même cas — la
-            place de cotation de {bench?.symbol ?? 'l’ETF'} n’ouvre pas les mêmes
-            jours que celles du portefeuille.
-          </p>
-        )}
+        {carriedBenchmarkSentence(bench) && <p>{carriedBenchmarkSentence(bench)}</p>}
 
         {/* La phrase du back, VERBATIM. Elle dit pourquoi cette courbe n'est pas
             une performance, ce qu'une pente laisse spontanément croire. */}

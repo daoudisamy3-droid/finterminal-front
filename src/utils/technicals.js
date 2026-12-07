@@ -15,6 +15,7 @@
  */
 
 import { formatCurrency, formatNumber } from './format.js';
+import { truncatedDetail } from './truncatedHistory.js';
 import {
   AS_OF_PREFIX,
   CLOSE_BASIS_LABELS,
@@ -91,9 +92,11 @@ export function readTechnicals(body) {
 }
 
 /** Quatre états, dans l'ordre du dépôt : chargement, absence nommée, erreur, contenu. */
-export function technicalsView(body, { isLoading, isError }) {
+export function technicalsView(body, { isLoading, isError, error }) {
   if (isLoading) return { state: 'loading' };
   if (body?.unavailable) return { state: 'unavailable', detail: body.detail ?? null };
+  const truncated = isError && !body ? truncatedDetail(error) : null;
+  if (truncated) return { state: 'unavailable', detail: truncated };
   if (isError || !body) return { state: 'error' };
   const read = readTechnicals(body);
   if (!read) return { state: 'malformed' };

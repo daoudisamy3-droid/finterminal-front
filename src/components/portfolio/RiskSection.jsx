@@ -10,6 +10,8 @@ import CorrelationMatrix, { hasCorrelation } from './CorrelationMatrix';
 import GarchVolatilityTable from './GarchVolatilityTable';
 import { accountCurrencyBlock } from './riskViews';
 import { riskContributionView } from '../../utils/riskContribution';
+import { sessionCloseLines } from '../../utils/sessionClose';
+import SessionCloseLines from './SessionCloseLines';
 
 /**
  * Section Risque — mesure, jamais allocation.
@@ -69,6 +71,10 @@ export default function RiskSection() {
     <Panel title="Risque">
       <div className="space-y-4">
         <RiskVolatilityBanner portfolio={portfolio} asOf={as_of} />
+
+        {/* SOUS LA DATE QU'ELLE CORRIGE : la bannière date le risque de la
+            séance de la clé, une ligne peut s'arrêter avant (F64). */}
+        <SessionCloseLines lines={sessionCloseLines(data.session_check)} />
 
         {/* DIRECTEMENT SOUS LE TOTAL QU'ELLE DÉCOUPE. La bannière au-dessus
             sert la volatilité du bloc ; cette carte dit d'où elle vient, ligne

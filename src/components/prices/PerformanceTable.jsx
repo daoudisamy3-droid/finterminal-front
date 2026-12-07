@@ -1,9 +1,11 @@
 import { useTickerOHLCV, useTickerOHLCVEnvelope } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import DataTable from '../table/DataTable';
+import FxClosesNote from './FxClosesNote';
 import { calculatePeriodPerformance, closedRows } from '../../utils/technicalIndicators';
 import { formatCurrency, formatSignedCurrency, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 
 const PERIODS = [
   { label: '1 jour', days: 1 },
@@ -17,7 +19,7 @@ const PERIODS = [
 ];
 
 export default function PerformanceTable({ symbol, currency = null }) {
-  const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+  const { data: ohlcv, isLoading, isError, error } = useTickerOHLCV(symbol);
   // Même requête : `partial_candles` dit si la dernière ligne est la séance en cours.
   const { data: envelope } = useTickerOHLCVEnvelope(symbol);
 
@@ -32,7 +34,7 @@ export default function PerformanceTable({ symbol, currency = null }) {
   if (isError || !ohlcv || ohlcv.length === 0) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4">
-        <DataUnavailable reason="Performance non calculable" />
+        <DataUnavailable reason={truncatedDetail(error) ?? 'Performance non calculable'} />
       </div>
     );
   }
@@ -136,6 +138,7 @@ export default function PerformanceTable({ symbol, currency = null }) {
         </p>
       )}
       <DataTable columns={columns} rows={rows} />
+      <FxClosesNote symbol={symbol} className="mt-2" />
     </div>
   );
 }

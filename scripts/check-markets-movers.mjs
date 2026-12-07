@@ -1,5 +1,5 @@
 /**
- * Mouvements du jour (R56-2) — sur le payload RÉEL.
+ * Mouvements de la séance (R56-2, F97) — sur le payload RÉEL.
  *
  * Fixture : `fixtures/markets_movers_2026_11_17.json`, produite par la vraie
  * route `GET /api/v1/markets/movers` du back et son vrai
@@ -25,6 +25,7 @@ import {
   moversView,
   SCREEN_PARAM,
   screenFromParam,
+  sessionLines,
   STRIP_SCREENS,
   STRIP_SIZE,
   stripView,
@@ -34,6 +35,9 @@ import { formatCurrency, formatLargeNumber, formatPercent } from '../src/utils/f
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_movers_2026_11_17.json'), 'utf-8'));
+// F97 : la même route après D130 (back `#946`), lue le lundi 2026-12-07 à
+// 10:18 UTC, avant l'ouverture de New York (`gen_markets_movers_seance_2026_12_07.py`).
+const FS = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_movers_seance_2026_12_07.json'), 'utf-8'));
 const FILES = [
   'src/utils/marketsMovers.js',
   'src/components/markets/movers/MoversTab.jsx',
@@ -43,6 +47,7 @@ const FILES = [
   'src/pages/MarketsPage.jsx',
 ];
 const SRC = FILES.map((p) => readFileSync(join(HERE, '..', p), 'utf-8'));
+const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 
 let failures = 0;
 let checks = 0;
@@ -87,16 +92,16 @@ check('hausses : SLS en tête à +156,36 %',
   [g.rows[0].symbol, formatPercent(g.rows[0].changePercent, { alreadyPercent: true })], ['SLS', '+156,36 %']);
 check('hausses : le filtre en phrases, dans l’ordre servi', g.filters.lines, [
   'cotations américaines seulement',
-  'variation du jour : plancher +3,00 %',
+  'variation de la séance : plancher +3,00 %',
   'capitalisation : plancher 2,00 Md $',
   'cours : plancher $ 5,00',
   // Séparateur de milliers de `fr-FR` : l'espace fine insécable U+202F.
-  'volume du jour : plancher 15 000',
+  'volume de la séance : plancher 15 000',
 ]);
 check('hausses : aucun plancher manquant', g.filters.missingFloors, []);
 check('compte : affichées sur total', countLine(g), '25 lignes affichées sur 37 qui passent le filtre');
 const l = view('day_losers');
-check('baisses : plafond de variation signé', l.filters.lines[1], 'variation du jour : plafond -2,50 %');
+check('baisses : plafond de variation signé', l.filters.lines[1], 'variation de la séance : plafond -2,50 %');
 check('baisses : 388 lignes passent le filtre', l.matchesTotal, 388);
 
 console.log('\nUn plancher absent se dit (mesuré)');
@@ -187,8 +192,70 @@ check('la bande est montée au défilement, sous les indices',
   /<IndicesTab \/>\s*<LazySection id="apercu-mouvements">/.test(SRC[5]), true);
 check('le filtre est montré dans la bande', /Filtre de Yahoo/.test(SRC[3]), true);
 
+console.log('\nDe quelle séance parle l’écran (F97, back D130)');
+const vs = (k) => moversView(FS[k], ok);
+const sg = vs('day_gainers');
+for (const s of SCREENS) {
+  check(`${s} : 25 lignes, toutes de la séance du vendredi 04/12 (lu le lundi avant l’ouverture)`,
+    sessionLines(vs(s).session).title, 'Séance du 04/12/2026');
+}
+check('hausses : l’état servi traduit, compté, et l’heure de lecture tranchée dans l’ISO',
+  sessionLines(sg.session).details,
+  ['État de séance servi : pré-ouverture (25 lignes)', 'Lu chez Yahoo le 07/12/2026 à 10:18 UTC']);
+check('hausses : un seul jour, pas de colonne « Séance »', sg.session.mixed, false);
+check('hausses : la date de chaque ligne est celle servie',
+  sg.rows.map((r) => r.sessionDate), FS.day_gainers.data.quotes.map(() => '04/12/2026'));
+const deux = vs('DEUX_SEANCES');
+check('deux séances (ligne dérivée) : dites, avec leur nombre de lignes, dans l’ordre servi',
+  sessionLines(deux.session).title,
+  'Plusieurs séances dans cet écran : 04/12/2026 (15 lignes), 07/12/2026 (10 lignes)');
+check('deux séances : la colonne « Séance » apparaît', deux.session.mixed, true);
+check('deux séances : chaque ligne garde sa date',
+  [deux.rows[0].sessionDate, deux.rows[24].sessionDate], ['07/12/2026', '04/12/2026']);
+check('deux séances : ordre servi, jamais retrié par date',
+  deux.rows.map((r) => r.symbol), FS.DEUX_SEANCES.data.quotes.map((q) => q.symbol));
+const sd = vs('SANS_DATE');
+check('date absente : dite, avec le nombre de lignes datées',
+  sessionLines(sd.session).title, 'Séance du 04/12/2026 (22 lignes)');
+check('date absente : le nombre et la raison traduite',
+  sessionLines(sd.session).details[0], '3 lignes sans date de séance : heure de cotation non servie par Yahoo');
+check('date absente : la ligne garde « — » et sa raison, jamais une date devinée',
+  [sd.rows[0].sessionDate, sd.rows[0].sessionDateMissing], [null, 'heure de cotation non servie par Yahoo']);
+check('date absente : la colonne « Séance » apparaît', sd.session.mixed, true);
+const avant = vs('AVANT_D130');
+check('serveur d’avant D130 : la date est dite non servie, jamais supposée du jour',
+  [avant.session.served, sessionLines(avant.session).title],
+  [false, 'Date de la séance non servie : ces variations peuvent être celles d’une séance précédente']);
+check('fixture de R56 (avant D130) : même phrase', sessionLines(g.session).title,
+  'Date de la séance non servie : ces variations peuvent être celles d’une séance précédente');
+const touteNonDatee = moversView({ ...FS.SANS_DATE, data: { ...FS.SANS_DATE.data, sessions: [], rows_without_session_date: 25 } }, ok);
+check('aucune ligne datée : « Séance non datée »', sessionLines(touteNonDatee.session).title, 'Séance non datée');
+check('raison inconnue : code gardé',
+  moversView({ ...FS.SANS_DATE, data: { ...FS.SANS_DATE.data, quotes: [{ ...FS.SANS_DATE.data.quotes[0], session_date_missing_reason: 'fuseau_bizarre' }] } }, ok)
+    .rows[0].sessionDateMissing, 'fuseau_bizarre');
+const etatInconnu = moversView({ ...FS.day_gainers, data: { ...FS.day_gainers.data,
+  quotes: FS.day_gainers.data.quotes.slice(0, 3).map((q, i) => ({ ...q, market_state: ['PRE', 'XYZ', null][i] })) } }, ok);
+check('état inconnu écrit tel quel, état absent dit non servi',
+  sessionLines(etatInconnu.session).details[0],
+  'État de séance servi : pré-ouverture (1 ligne), XYZ (1 ligne), non servi (1 ligne)');
+check('heure de lecture absente : rien d’inventé',
+  sessionLines(moversView({ ...FS.day_gainers, data: { ...FS.day_gainers.data, read_at: null } }, ok).session).details,
+  ['État de séance servi : pré-ouverture (25 lignes)']);
+check('la bande compte les séances de SES cinq lignes, dans l’ordre servi',
+  sessionLines(stripView(deux).session).title, 'Séance du 07/12/2026');
+check('la bande : état compté sur ses cinq lignes',
+  sessionLines(stripView(sg).session).details[0], 'État de séance servi : pré-ouverture (5 lignes)');
+check('la bande d’un serveur d’avant D130 dit aussi la date non servie',
+  stripView(avant).session.served, false);
+check('« du jour » remplacé par « de la séance » à l’écran',
+  [/Variation de la séance/.test(SRC[1]), /Volume de la séance/.test(SRC[1]), /Mouvements de la séance/.test(SRC[3]),
+    SRC.map(stripComments).some((s) => /du jour/.test(s))], [true, true, true, false]);
+check('la date est rendue en tête de l’onglet et de la bande',
+  [/sessionLines\(/.test(SRC[1]), /sessionLines\(/.test(SRC[3])], [true, true]);
+check('aucune horloge du navigateur dans la logique ni le rendu',
+  /new Date|Date\.now|toLocale|Intl\.DateTimeFormat/.test(SRC.map(stripComments).join('\n')), false);
+
 console.log('\nAucun verdict, aucune couleur de gain ou de perte, aucun tri');
-const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 const code = SRC.map(stripComments).join('\n');
 const JUDGMENT = ['signal', 'opportunité', 'haussier', 'baissier', 'bullish', 'bearish', 'alerte', 'danger',
   'acheter', 'vendre', 'achat', 'vente', 'recommande', 'gagnant', 'perdant', 'palmarès', 'flop', 'surperformance'];

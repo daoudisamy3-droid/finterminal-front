@@ -51,7 +51,20 @@ function InsidersPane({ result, currency }) {
       <InsiderTransactionsTable transactions={transactions} currency={currency} />
       <ZeroShareNote count={signal.n_zero_share_excluded} />
       <DuplicateNote count={signal.n_duplicate_excluded} />
+      <PlanPurchaseNote count={signal.n_plan_purchase_excluded} />
     </>
+  );
+}
+
+// F92 : un achat fait par un plan (achat des salariés, dividendes réinvestis)
+// n'est pas un dirigeant qui achète ; le back l'écarte (D117) et dit combien.
+function PlanPurchaseNote({ count }) {
+  if (!(count > 0)) return null;
+  const plural = count > 1;
+  return (
+    <p className="text-xs text-text-tertiary">
+      {`${formatNumber(count, 0)} achat${plural ? 's' : ''} fait${plural ? 's' : ''} par un plan (achat des salariés, dividendes réinvestis) sur la fenêtre : écarté${plural ? 's' : ''} du tableau et des comptes.`}
+    </p>
   );
 }
 

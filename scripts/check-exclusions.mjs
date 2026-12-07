@@ -112,6 +112,34 @@ section('Base d’exemple — /exclusions/check, une source jamais lue');
 }
 
 // =============================================================================
+section('/exclusions/check — les listes lues mais pas relues (F74)');
+{
+  const R = JSON.parse(readFileSync(join(HERE, 'fixtures', 'exclusions_relecture_2026_12_05.json'), 'utf-8'));
+  const stale = (k) => checkView(R[k]).notReverified;
+  check('une source en retard : nom français, date, âge, liste toujours utilisée', stale('one_late'),
+    [`${EXCLUSION_SOURCES.ohchr} : dernière vérification le 08/11/2026 (il y a 27 j). Sa dernière liste lue reste celle utilisée.`]);
+  check('deux sources : une phrase chacune, ordre SERVI', stale('two_late').map((l) => l.split(' : ')[0]),
+    [EXCLUSION_SOURCES.klp, EXCLUSION_SOURCES.ohchr]);
+  check('liste vide → aucune phrase', stale('all_fresh'), []);
+  check('à la limite servie (10 j) → aucune phrase', stale('at_limit'), []);
+  check('source sans date de vérification : dit, jamais un âge', stale('undated'),
+    [`${EXCLUSION_SOURCES.afsc} : date de dernière vérification inconnue. Sa dernière liste lue reste celle utilisée.`]);
+  check('null → non dit, jamais « toutes relues »', stale('not_said'),
+    ['Le serveur ne dit pas si chaque liste a été vérifiée récemment.']);
+  check('serveur d’avant le champ (production du 16/11) → rien', checkView(PROD.check).notReverified, []);
+  const g = structuredClone(R.one_late);
+  g.data.coverage.sources_not_reverified[0].source = 'inconnue';
+  check('source inconnue → jamais la clé brute', checkView(g).notReverified[0].startsWith('source non répertoriée par l’écran : '), true);
+  const h = structuredClone(R.one_late);
+  h.data.coverage.sources_not_reverified = 'oui';
+  check('forme illisible → non dit', checkView(h).notReverified, stale('not_said'));
+  const P = JSON.parse(readFileSync(join(HERE, 'fixtures', 'exclusions_relecture_prod_2026_12_05.json'), 'utf-8'));
+  check('production du 05/12 : OHCHR dite, mêmes mots que la vraie route', checkView(P).notReverified, stale('one_late'));
+  check('la couverture reste celle servie', checkView(P).coverage, 'Les 7 listes suivies ont été lues.');
+  check('la page écrit ces phrases',read('src/pages/ExclusionsPage.jsx').includes('view.notReverified'), true);
+}
+
+// =============================================================================
 section('Base injoignable — sortie des vraies routes');
 {
   for (const k of ['check', 'sources', 'entries']) {

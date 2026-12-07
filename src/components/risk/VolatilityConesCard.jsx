@@ -1,6 +1,7 @@
 import { useTickerVolatilityCones } from '../../hooks/useTickerVolatilityCones';
 import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../ui';
 import { RiskCard } from './RiskCard';
+import SessionCloseLines from '../portfolio/SessionCloseLines';
 import {
   conePctText,
   coverageLine,
@@ -11,6 +12,7 @@ import {
 } from '../../utils/volatilityCones';
 import { formatNumber } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 
 const TH = 'text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-2';
 const TD = 'py-2 px-2 text-right font-mono font-tabular text-[13px] whitespace-nowrap';
@@ -50,7 +52,7 @@ const TD = 'py-2 px-2 text-right font-mono font-tabular text-[13px] whitespace-n
  * sémantiques, les flèches et tout littéral de couleur dans ce fichier.
  */
 export default function VolatilityConesCard({ symbol }) {
-  const { data: view, isLoading, isError } = useTickerVolatilityCones(symbol);
+  const { data: view, isLoading, isError, error } = useTickerVolatilityCones(symbol);
 
   const title = 'Cônes de volatilité réalisée';
 
@@ -117,7 +119,12 @@ export default function VolatilityConesCard({ symbol }) {
   if (isError || !view || view.state !== 'served') {
     return (
       <RiskCard title={title}>
-        <DataUnavailable reason="Les cônes n’ont pas pu être calculés (source de prix injoignable). Réessaie plus tard." />
+        <DataUnavailable
+          reason={
+            truncatedDetail(error) ??
+            'Les cônes n’ont pas pu être calculés (source de prix injoignable). Réessaie plus tard.'
+          }
+        />
       </RiskCard>
     );
   }
@@ -152,6 +159,11 @@ export default function VolatilityConesCard({ symbol }) {
         </>
       }
     >
+      {view.sessionLines.length > 0 && (
+        <div className="mb-3">
+          <SessionCloseLines lines={view.sessionLines} />
+        </div>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full border-collapse min-w-[760px]">
           <thead>

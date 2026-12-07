@@ -409,10 +409,13 @@ check('une clé inconnue rend null, jamais le code machine', [
   peerLabels.marketCapStatusLabel('inventé'),
   peerLabels.selectionRegimeLabel('inventé'),
 ], [null, null, null, null]);
-check('les quatre statuts mesurés sont couverts', Object.keys(peerLabels.MARKET_CAP_STATUS).sort(), [
+check('les sept statuts servis sont couverts', Object.keys(peerLabels.MARKET_CAP_STATUS).sort(), [
   'computed',
+  'price_stale',
+  'primary_ticker_undetermined',
   'secondary_ticker_of_the_same_cik',
   'share_basis_unverified',
+  'share_count_stale',
   'share_count_unavailable',
 ]);
 

@@ -75,6 +75,7 @@ import {
   statusLabel,
   taxonomyLabel,
   valuationReasonLabel,
+  ownMultipleReasonLabel,
 } from '../components/valuation/labels.js';
 
 export const isMissing = (value) =>
@@ -1062,6 +1063,7 @@ export function valuationBandsView(payload) {
     asOf: d.as_of ?? null,
     priceBasis: priceBasisView(d.price_basis),
     marketValueShareBasis: shareBasisLabel(d.market_value_share_basis),
+    marketValueShareBasisCode: d.market_value_share_basis ?? null,
     marketValueShareBasisReason: valuationReasonLabel(d.market_value_share_basis_reason),
     marketData: {
       loaded: d.market_data?.status === 'loaded',
@@ -1084,9 +1086,58 @@ export function valuationBandsView(payload) {
   };
 }
 
+/**
+ * F72 — la capitalisation de la cotation (`/quote`), à côté de celle des
+ * multiples. Mesuré le 2026-12-05 sur NAVN : 2,91 Md $ sur la moyenne diluée de
+ * l'exercice de son introduction en bourse, 7,74 Md $ à la cotation. Les deux
+ * sont montrées telles que servies ; aucune n'est jugée ni rapportée à l'autre
+ * (la correction du calcul est bloquée au back, D32-0).
+ *
+ * `state` est l'état de la requête (`isLoading`, `isError`, `data` d'`extractQuote`).
+ */
+export function quoteCapitalisationView(state, currency) {
+  const { data, isLoading, isError } = state ?? {};
+  const missing = (reason) => ({ text: '—', reason, source: null, at: null });
+  if (isLoading) return missing('lecture de la cotation en cours');
+  if (isError) return missing('cotation non lue (source ou serveur injoignable)');
+  if (!data) return missing('la source de la cotation n’a rien rendu');
+  if (data.marketCap === null || data.marketCap === undefined) {
+    return missing('capitalisation non servie par la cotation');
+  }
+  return {
+    text: formatValuation(data.marketCap, 'amount', currency),
+    reason: null,
+    source: data.source ?? null,
+    at: data.pricedAt ?? null,
+  };
+}
+
 // =============================================================================
 // 3. /relative-valuation — pairs et percentiles sectoriels
 // =============================================================================
+
+/**
+ * Les pairs sans aucun multiple, donc hors des médianes (`peers_not_comparable`,
+ * back D136), dans l'ordre servi. Une raison commune aux quatre multiples se dit
+ * une fois ; sinon chacune nomme les siens. Clé absente (serveur d'avant) : rien.
+ */
+function peersNotComparable(served) {
+  return Object.entries(served ?? {}).map(([symbol, reasons]) => {
+    const byText = new Map();
+    for (const key of MULTIPLE_ORDER.filter((k) => k in (reasons ?? {}))) {
+      const text = ownMultipleReasonLabel(reasons[key]) ?? 'raison non précisée';
+      byText.set(text, [...(byText.get(text) ?? []), MULTIPLE_LABELS[key]]);
+    }
+    const groups = [...byText];
+    return {
+      symbol,
+      reason:
+        groups.length > 1
+          ? groups.map(([text, names]) => `${names.join(', ')} : ${text}`).join(' ; ')
+          : groups[0]?.[0] ?? 'raison non précisée',
+    };
+  });
+}
 
 export function relativeValuationView(payload) {
   const unavailable = unavailableView(payload);
@@ -1105,7 +1156,10 @@ export function relativeValuationView(payload) {
       definition: m?.definition ?? null,
       target: m?.target ?? null,
       targetText: formatValuation(m?.target, 'multiple'),
-      peerMedian: m?.peer_median ?? null,
+      // `reason` ci-dessous parle des PAIRS ; celle-ci de la seule case vide
+      // de l'émetteur.
+      targetReason: isMissing(m?.target) ? ownMultipleReasonLabel(m?.target_reason) : null,
+      peerMedian:m?.peer_median ?? null,
       peerMedianText: formatValuation(m?.peer_median, 'multiple'),
       peerQ1: m?.peer_q1 ?? null,
       peerQ1Text: formatValuation(m?.peer_q1, 'multiple'),
@@ -1175,6 +1229,7 @@ export function relativeValuationView(payload) {
       statusText: statusLabel(p?.status),
       requested: p?.peers_requested ?? [],
       comparable: p?.peers_comparable ?? [],
+      notComparable: peersNotComparable(p?.peers_not_comparable),
       // Le MÊME bloc que celui de l'enveloppe de `/peers`, recopié par le back
       // et jamais recalculé — donc lu par le MÊME module ici
       // (`utils/peersSelection.js`). Deux lecteurs diraient deux choses d'une

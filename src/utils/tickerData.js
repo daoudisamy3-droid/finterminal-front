@@ -10,6 +10,7 @@ import { extractBlockChanges } from './blockChanges.js';
 import { circularView } from './proxyCircular.js';
 import { meetingVotesView } from './meetingVotes.js';
 import { proxyContestsView } from './proxyContests.js';
+import { sessionCloseLines } from './sessionClose.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -83,6 +84,9 @@ export function extractQuote(response) {
     marketCap: pick(d, 'marketCap'),
     yearHigh: pick(d, 'yearHigh', 'fiftyTwoWeekHigh'),
     yearLow: pick(d, 'yearLow', 'fiftyTwoWeekLow'),
+    // Clôtures ou séance (back D133), lu par `yearRangeLine`.
+    yearRangeBasis: pick(d, 'high_low_52w_basis'),
+    yearRangeBasisReason: pick(d, 'high_low_52w_basis_unavailable_reason'),
     priceAvg50: pick(d, 'priceAvg50', 'fiftyDayAverage'),
     priceAvg200: pick(d, 'priceAvg200', 'twoHundredDayAverage'),
     volume: pick(d, 'volume', 'regularMarketVolume'),
@@ -94,6 +98,9 @@ export function extractQuote(response) {
     // Synthèse, qui lit `/ratios`, affichait 39,7. Le P/E se lit dans
     // `extractRatios`, une seule source pour tout l'écran (`check:header-pe`).
     timestamp: pick(d, 'timestamp', 'regularMarketTime'),
+    // Qui a répondu et l'heure du cours (F72) ; la voie FMP ne sert pas l'heure.
+    source: response.source ?? null,
+    pricedAt: pick(d, 'priced_at'),
   };
 }
 
@@ -133,6 +140,17 @@ export function extractOHLCV(response) {
   return rows;
 }
 
+// L'unité de la dette / fonds propres se lit sur la CLÉ, jamais sur la valeur
+// (F82) : `debtEquityRatio` est un ratio, `debtToEquity` de yfinance toujours un
+// pourcentage. Deviné « au-dessus de 5 », TTAN (2,877 servi, 0,03 vrai)
+// s'affichait 2,88.
+function debtEquityRatio(d) {
+  const ratio = pick(d, 'debtEquityRatio');
+  if (ratio !== null) return ratio;
+  const percent = pick(d, 'debtToEquity');
+  return percent === null ? null : percent / 100;
+}
+
 export function extractRatios(response) {
   const d = unwrapTickerData(response);
   if (!d) return null;
@@ -152,7 +170,7 @@ export function extractRatios(response) {
     operatingMargin: pick(d, 'operatingProfitMargin', 'operatingMargins'),
     netMargin: pick(d, 'netProfitMargin', 'netMargin', 'profitMargins'),
 
-    debtEquity: pick(d, 'debtEquityRatio', 'debtToEquity'),
+    debtEquity: debtEquityRatio(d),
     currentRatio: pick(d, 'currentRatio'),
     quickRatio: pick(d, 'quickRatio'),
     debtEbitda: pick(d, 'netDebtToEBITDA'),
@@ -514,63 +532,48 @@ function normalizeFundamentalsYF(d) {
   };
 }
 
-export function computeDividendStats(dividendsResponse) {
-  if (!dividendsResponse || !dividendsResponse.data) return null;
-  const d = dividendsResponse.data;
-
-  let dividends = [];
-  if (Array.isArray(d)) {
-    dividends = d;
-  } else if (d.dividends && Array.isArray(d.dividends)) {
-    dividends = d.dividends;
-  } else if (typeof d === 'object') {
-    dividends = Object.entries(d).map(([date, amount]) => ({ date, amount }));
-  }
-
-  if (dividends.length === 0) return null;
-
-  const normalized = dividends
-    .map((div) => ({
-      date: div.date || div.exDividendDate || div.recordDate,
-      amount: parseFloat(div.dividend || div.adjDividend || div.amount || 0),
-    }))
-    .filter((d) => d.date && d.amount > 0)
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-  if (normalized.length === 0) return null;
+// La carte « Dividendes » (F84). Les deux formes de la route passent par
+// `extractDividendsList` : Yahoo sert un dictionnaire date → montant, que la
+// lecture par liste seule laissait de côté (carte vide sur EOG).
+export function computeDividendStats(dividendsResponse, now = new Date()) {
+  const list = extractDividendsList(dividendsResponse); // du plus récent au plus ancien
+  if (!list || list.length === 0) return null;
 
   const byYear = {};
-  normalized.forEach((d) => {
-    const year = new Date(d.date).getFullYear();
-    if (!byYear[year]) byYear[year] = 0;
-    byYear[year] += d.amount;
+  list.forEach((d) => {
+    const year = Number(d.date.slice(0, 4));
+    byYear[year] = (byYear[year] ?? 0) + d.amount;
   });
 
-  const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
-
-  const currentYear = new Date().getFullYear();
+  // L'année en cours n'est pas finie : sans versement, elle n'interrompt rien.
+  const currentYear = now.getFullYear();
   let yearsConsecutive = 0;
-  for (let y = currentYear; y >= years[years.length - 1]; y--) {
-    if (byYear[y] > 0) yearsConsecutive++;
-    else break;
+  for (let y = byYear[currentYear] ? currentYear : currentYear - 1; byYear[y]; y--) {
+    yearsConsecutive++;
   }
 
-  let growthRate5Y = null;
-  if (years.length >= 5) {
-    const recent = byYear[years[0]];
-    const oldFive = byYear[years[4]] || byYear[years[years.length - 1]];
-    if (recent && oldFive && oldFive > 0) {
-      growthRate5Y = Math.pow(recent / oldFive, 1 / 5) - 1;
-    }
-  }
-
-  const last = normalized[normalized.length - 1];
+  // Croissance entre deux années TERMINÉES : l'année en cours comme arrivée
+  // donnait -14,2 % par an sur EOG, contre +22,8 % de 2020 à 2025. L'année de
+  // départ doit suivre la première de l'historique, qui peut être entamée.
+  const toYear = currentYear - 1;
+  const fromYear = toYear - 5;
+  const firstYear = Number(list[list.length - 1].date.slice(0, 4));
+  const growth5Y =
+    firstYear < fromYear && byYear[fromYear] && byYear[toYear]
+      ? {
+          fromYear,
+          toYear,
+          fromAmount: byYear[fromYear],
+          toAmount: byYear[toYear],
+          rate: Math.pow(byYear[toYear] / byYear[fromYear], 1 / 5) - 1,
+        }
+      : null;
 
   return {
     yearsConsecutive,
-    growthRate5Y,
-    lastExDate: last?.date,
-    lastAmount: last?.amount,
+    growth5Y,
+    lastExDate: list[0].date,
+    lastAmount: list[0].amount,
   };
 }
 
@@ -861,15 +864,26 @@ export function surprisesCoverage(surprises, now = new Date()) {
   };
 }
 
-export function computeBeatRate(surprises) {
-  if (!surprises || surprises.length === 0) return null;
-  const valid = surprises.filter(
+// Les publications comparables : un publié ET un attendu. C'est le dénominateur
+// du taux, et le bloc l'écrit (F89) : une ligne sans attendu ou sans publié
+// n'entre pas dans le taux, et le lecteur le sait.
+function comparableSurprises(surprises) {
+  if (!surprises) return [];
+  return surprises.filter(
     (s) =>
       s.epsActual !== null &&
       s.epsActual !== undefined &&
       s.epsEstimated !== null &&
       s.epsEstimated !== undefined
   );
+}
+
+export function beatRateSample(surprises) {
+  return comparableSurprises(surprises).length;
+}
+
+export function computeBeatRate(surprises) {
+  const valid = comparableSurprises(surprises);
   if (valid.length === 0) return null;
   const beats = valid.filter((s) => s.epsActual > s.epsEstimated).length;
   return beats / valid.length;
@@ -1513,6 +1527,7 @@ export function extractVolatility(response) {
     fxConverted: d.params?.fx_converted ?? null,
     minSessions: d.params?.min_sessions ?? null,
     horizon: d.params?.horizon ?? null,
+    sessionLines: sessionCloseLines(d.session_check, 'Volatilité calculée'),
     coverage: {
       sessions: coverage.sessions ?? null,
       returnsUsed: coverage.returns_used ?? null,

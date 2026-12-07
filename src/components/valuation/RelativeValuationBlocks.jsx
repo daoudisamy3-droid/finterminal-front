@@ -13,6 +13,7 @@ import { RiskCard } from '../risk/RiskCard';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { StatusNote } from './IntrinsicValueBlocks';
+import BandsCapitalisations from './BandsCapitalisations';
 import { useThemeColors } from '../../theme/useThemeColors';
 
 const SOURCE = 'SEC EDGAR (XBRL) et yfinance — calcul FinTerminal';
@@ -119,12 +120,14 @@ function BandChart({ band, history }) {
   );
 }
 
-function BandStats({ band }) {
+function BandStats({ band, priced }) {
   const d = band.distribution;
   if (!d || d.n === 0) {
     return (
       <p className="text-xxs text-text-tertiary">
-        Aucun exercice ne porte ce multiple : la distribution n’existe pas.
+        {priced
+          ? 'Aucun exercice ne porte ce multiple : la distribution n’existe pas.'
+          : 'Distribution non calculée : elle demande les cours de clôture.'}
       </p>
     );
   }
@@ -161,7 +164,7 @@ function BandStats({ band }) {
  * années. `n` est donc servi sur chaque bande : un quartile de 14 points ne se
  * lit pas comme un quartile de 20.
  */
-export function ValuationBandsBlock({ view }) {
+export function ValuationBandsBlock({ view, symbol }) {
   return (
     <RiskCard
       title="Bandes historiques de multiples"
@@ -179,6 +182,9 @@ export function ValuationBandsBlock({ view }) {
           </p>
           {view.marketValueShareBasis && (
             <p>Base d’actions de la capitalisation : {view.marketValueShareBasis}.</p>
+          )}
+          {view.marketValueShareBasisCode === 'shares_outstanding_diluted' && (
+            <BandsCapitalisations view={view} symbol={symbol} />
           )}
         </>
       }
@@ -235,7 +241,7 @@ export function ValuationBandsBlock({ view }) {
 
             {!band.shown && <StatusNote view={band} />}
 
-            <BandStats band={band} />
+            <BandStats band={band} priced={view.priceBasis?.usable} />
             <BandChart
               band={band}
               history={view.chart.map((row) => ({ year: row.year, value: row[band.key] ?? null }))}
@@ -338,6 +344,19 @@ export function PeersBlock({ view }) {
       <div className="text-xxs text-text-tertiary mb-3">
         {p.requested.length} pair(s) interrogé(s), {p.comparable.length} comparable(s) :{' '}
         <span className="font-mono">{p.comparable.join(', ') || '—'}</span>
+        {p.notComparable.length > 0 && (
+          <div className="mt-1">
+            {p.notComparable.length} pair{p.notComparable.length > 1 ? 's' : ''} sans aucun multiple, hors
+            des médianes :
+            <ul>
+              {p.notComparable.map((peer) => (
+                <li key={peer.symbol}>
+                  <span className="font-mono">{peer.symbol}</span> : {peer.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="overflow-x-auto">
@@ -382,6 +401,11 @@ export function PeersBlock({ view }) {
                 </td>
                 <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
                   {m.targetText}
+                  {m.targetReason && (
+                    <span className="block text-xxs text-text-tertiary font-sans leading-snug">
+                      {m.targetReason}
+                    </span>
+                  )}
                 </td>
                 <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
                   {m.peerQ1Text}

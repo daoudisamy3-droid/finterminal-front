@@ -1,5 +1,6 @@
 import { formatLargeNumber, formatNumber, currencySymbol as symbolFor } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { marketCapView } from '../../utils/insiderMarketCap';
 import { ABNORMAL_REASON_LABELS, VERDICT_REASON_LABELS } from './labels';
 
 const VERDICT_MAP = {
@@ -54,6 +55,7 @@ export default function InsiderStatsCard({ signal, currency = null }) {
     signal.selling_intensity_bps === undefined
       ? null
       : signal.selling_intensity_bps;
+  const marketCap = marketCapView(signal);
   const thresholdBps = signal.thresholds?.abnormal_selling_bps ?? null;
   const thresholdSellers =
     signal.thresholds?.abnormal_selling_min_sellers ?? null;
@@ -86,12 +88,12 @@ export default function InsiderStatsCard({ signal, currency = null }) {
             </div>
           )}
           {intensity !== null && (
-            <div className="flex justify-between text-xs">
+            <div className="flex justify-between gap-3 text-xs" data-testid="insider-ratio">
               <span className="text-text-secondary">
                 Ventes / capitalisation
               </span>
-              <span className="font-mono font-tabular text-text-primary">
-                {formatNumber(intensity, 2)} bps
+              <span className="font-mono font-tabular text-text-primary text-right">
+                {formatNumber(intensity, 2)} points de base
                 {thresholdBps !== null && (
                   <span className="text-text-tertiary">
                     {' '}
@@ -99,6 +101,20 @@ export default function InsiderStatsCard({ signal, currency = null }) {
                   </span>
                 )}
               </span>
+            </div>
+          )}
+          {intensity !== null && marketCap && (
+            <div data-testid="insider-market-cap">
+              <div className="flex justify-between gap-3 text-xs">
+                <span className="text-text-secondary">Capitalisation utilisée</span>
+                <span className="font-mono font-tabular text-text-primary">
+                  {/* En dollars par le NOM du champ servi (`market_cap_usd`). */}
+                  {formatLargeNumber(marketCap.amount, '$')}
+                </span>
+              </div>
+              {marketCap.provenance && (
+                <div className="text-xxs text-text-tertiary">{marketCap.provenance}</div>
+              )}
             </div>
           )}
           {thresholdSellers !== null && (

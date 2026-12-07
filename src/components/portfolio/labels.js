@@ -9,25 +9,10 @@
 
 // `market_state` de yfinance, servi par ligne dans `/portfolio/summary`. Il
 // dit ce que vaut l'horodatage du prix : en séance, le prix bouge encore ;
-// hors séance, il est figé sur la dernière transaction.
-//
-// Les trois valeurs observées en production sur ce portefeuille sont
-// `REGULAR`, `POST` et `POSTPOST` — les autres sont couvertes parce qu'elles
-// arriveront le jour où la page sera ouverte à une autre heure, pas par
-// spéculation.
-export const MARKET_STATES = {
-  PREPRE: 'avant pré-ouverture',
-  PRE: 'pré-ouverture',
-  REGULAR: 'en séance',
-  POST: 'après-bourse',
-  POSTPOST: 'hors séance',
-  CLOSED: 'place fermée',
-};
-
-export function marketStateLabel(state) {
-  if (!state) return null;
-  return MARKET_STATES[state] ?? null;
-}
+// hors séance, il est figé sur la dernière transaction. La table vit dans
+// `utils/marketState.js` depuis F96 : la Watchlist et la fiche synthèse la
+// lisent aussi.
+export { MARKET_STATES, marketStateLabel } from '../../utils/marketState.js';
 
 // `fx_source` : d'où vient le taux qui convertit la page en euros. Les deux
 // endpoints portefeuille n'utilisent pas la même source, et c'est voulu —
@@ -130,6 +115,35 @@ export function cashUnavailableReasonLabel(reason) {
   return CASH_UNAVAILABLE_REASONS[reason] ?? null;
 }
 
+// `totals.all_lines.unavailable_reason` de `/portfolio/summary` (back D131).
+export const ALL_LINES_REASONS = {
+  fx_unknown: 'une opération n’a pas de taux de change enregistré',
+  no_valuation: 'une ligne détenue n’est pas valorisée',
+  no_cash_flow: 'aucun achat ni vente saisi',
+};
+
+export function allLinesReasonLabel(reason) {
+  if (!reason) return null;
+  return ALL_LINES_REASONS[reason] ?? null;
+}
+
+// `open_positions[].valuation_unavailable_reason` de `/portfolio/summary` (back
+// D137, `v17`). `short` tient dans une cellule, `long` finit une phrase.
+export const UNVALUED_REASONS = {
+  split_plan_unavailable: {
+    short: 'divisions d’actions non lues',
+    long: 'ses divisions d’actions n’ont pas pu être lues ; la quantité et le prix de revient affichés sont ceux des ordres saisis, sans correction',
+  },
+  price_unavailable: { short: 'cours non reçu', long: 'son cours n’a pas été reçu' },
+  fx_unavailable: {
+    short: 'taux de change non reçu',
+    long: 'le taux de change qui la convertit en euros n’a pas été reçu',
+  },
+};
+
+// Une raison ajoutée au back sans passer ici : le manque est dit, pas le code.
+export const UNVALUED_UNKNOWN = { short: 'raison non précisée', long: 'raison non précisée' };
+
 // `UNREPRESENTABLE_MOVEMENTS` et `unrepresentableMovementLabel` ont été
 // SUPPRIMÉS ici, parce que le champ qu'ils traduisaient a disparu du payload.
 // Le back a retiré `cash_diagnostics.unrepresentable_movements` avec sa garde
@@ -205,6 +219,7 @@ export const SERIES_UNAVAILABLE_REASONS = {
   no_cash_flow: 'aucun flux à rejouer : il n’y a rien à comparer.',
   fx_unknown:
     'un flux n’est pas convertible en euros : la comparaison est refusée entière plutôt qu’amputée.',
+  no_valuation: 'Non calculé : une ligne détenue n’est pas valorisée.',
 };
 
 export function seriesUnavailableReasonLabel(reason) {

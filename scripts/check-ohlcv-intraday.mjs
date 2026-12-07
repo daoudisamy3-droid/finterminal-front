@@ -67,13 +67,14 @@ check('aucune barre en cours servie un dimanche', KEYS.map((k) => body(k).partia
 check('inconnu : source none, data vide', [body('INCONNU_1hour').source, body('INCONNU_1hour').data], ['none', []]);
 
 console.log('Granularité lue dans l’adresse');
-check('trois granularités : 1J, 1H, 4H', CANDLE_INTERVALS.map((c) => c.label), ['1J', '1H', '4H']);
-check('timeframe envoyé au back', CANDLE_INTERVALS.map((c) => c.timeframe), [null, '1hour', '4hour']);
+// Semaine et mois (F95) : `check:ohlcv-semaine-mois`.
+check('granularités : 1J, 1H, 4H, puis semaine et mois', CANDLE_INTERVALS.map((c) => c.label), ['1J', '1H', '4H', 'Semaine', 'Mois']);
+check('timeframe envoyé au back', CANDLE_INTERVALS.map((c) => c.timeframe), [null, '1hour', '4hour', '1week', '1month']);
 check('?bougie=1h → 1h, 4h → 4h', [intervalFromParam('1h'), intervalFromParam('4h')], ['1h', '4h']);
 check('absente, inconnue ou vocabulaire du back → 1j', [intervalFromParam(null), intervalFromParam('2h'), intervalFromParam('1hour')], ['1j', '1j', '1j']);
 check('profondeur demandée : 3mo', INTRADAY_PERIOD, '3mo');
 check('le hook met timeframe et period dans la clé', HOOK.includes("queryKey: ['ticker', symbol, 'ohlcv', timeframe, period]"), true);
-check('le hook ne part que sur une granularité intraday', HOOK.includes('enabled: !!symbol && !!timeframe'), true);
+check('le hook ne part pas en quotidien', HOOK.includes('enabled: !!symbol && !!timeframe'), true);
 check('la clé quotidienne est intacte (partagée avec Synthèse)', HOOK.includes("queryKey: ['ticker', symbol, 'ohlcv'],"), true);
 check('le graphique lit ?bougie= et écrit en replace', CHART.includes("searchParams.get('bougie')") && CHART.includes('{ replace: true }'), true);
 
@@ -152,7 +153,7 @@ console.log('Indicateurs quotidiens masqués, jamais recalculés');
 check('RSI et MACD ne montent qu’en quotidien', CHART.includes("const rsiOn = activeIndicators.has('rsi') && dailyOn") && CHART.includes("const macdOn = activeIndicators.has('macd') && dailyOn"), true);
 check('moyennes et Bollinger : retirées hors quotidien', CHART.includes('if (chartData.length === 0 || !dailyOn) return;'), true);
 check('profil de volume : quotidien seulement', CHART.includes("const profileOn = activeOverlays.has('vprofile') && dailyOn"), true);
-check('aucun calcul d’indicateur dans le module', /sma|ema|rsi|macd|bollinger/i.test(UTIL.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), false);
+check('aucun calcul d’indicateur dans le module', /sma|ema(?!ine)|rsi|macd|bollinger/i.test(UTIL.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), false);
 
 console.log('Aucun jugement');
 const SERVED = [LABELS, UTIL].join('\n').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');

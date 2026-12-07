@@ -8,6 +8,7 @@ import {
   moversPath,
   moversView,
   screenLabel,
+  sessionLines,
   STRIP_SCREENS,
   stripView,
 } from '../../../utils/marketsMovers';
@@ -44,8 +45,14 @@ function StripColumn({ screen, enabled }) {
       </p>
     );
   } else {
+    // La séance des cinq lignes montrées (F97) : un lundi matin, c'est le vendredi.
+    const session = sessionLines(view.session);
     body = (
       <>
+        <p className="text-xs text-text-primary">{session.title}</p>
+        {session.details.length > 0 && (
+          <p className="text-xxs text-text-secondary">{session.details.join(' · ')}</p>
+        )}
         <p className="text-xxs text-text-tertiary">
           Filtre de Yahoo : {view.filters.served ? view.filters.lines.join(' · ') : 'non servi'}
         </p>
@@ -93,7 +100,7 @@ function StripColumn({ screen, enabled }) {
 export default function MoversStrip({ enabled = true }) {
   return (
     <div className="space-y-2">
-      <h2 className="text-[10px] uppercase tracking-[0.08em] font-medium text-text-secondary">Mouvements du jour</h2>
+      <h2 className="text-[10px] uppercase tracking-[0.08em] font-medium text-text-secondary">Mouvements de la séance</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {STRIP_SCREENS.map((s) => (
           <StripColumn key={s} screen={s} enabled={enabled} />

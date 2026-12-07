@@ -44,7 +44,7 @@ export const CONCEPT_LABELS = {
   target_mean: 'Objectif de cours moyen des analystes',
   analyst_count: 'Nombre d’analystes',
   institutions_pct: 'Détenu par les institutions',
-  insiders_pct: 'Détenu par les dirigeants',
+  insiders_pct: 'Détenu par les initiés',
 };
 
 /** Les huit outils lus par la fiche, pour nommer celui qui n'a pas répondu. */
@@ -67,6 +67,8 @@ export const TOOL_LABELS = {
  */
 export const TEAR_SHEET_REASONS = {
   tool_unavailable: 'L’outil qui sert ce chiffre n’a pas répondu.',
+  // L'outil a répondu : son refus (503) est relayé `tool_unavailable` (F101).
+  history_truncated: 'Historique de cours incomplet chez la source.',
   no_source_answered: 'Aucune source n’a répondu pour ce chiffre.',
   not_served_by_source: 'Non servi par la source.',
   source_shape_not_mapped: 'Cette source sert une autre forme de donnée : le chiffre n’est pas lu, plutôt que de mélanger deux définitions.',
@@ -78,12 +80,28 @@ export const TEAR_SHEET_REASONS = {
 };
 
 /**
- * La même raison, dite plus précisément sur un concept dont la route n'a qu'un
- * seul motif de refus : `/volatility` ne rend `out_of_coverage` que sous les
- * 1 000 séances de son GARCH (TTAN 489, 6525.T 751).
+ * La même raison, dite plus précisément sur un concept : `/volatility` ne rend
+ * `out_of_coverage` que sous les 1 000 séances de son GARCH (TTAN 489, 6525.T
+ * 751) ; `non_positive_ebitda` sur le multiple (back #869) ne parle pas de
+ * dette, comme le ferait la phrase de l'onglet Qualité. Le P/E d'une société
+ * en perte (back #872) n'avait aucune phrase : le code s'affichait.
  */
 export const CONCEPT_REASONS = {
-  volatility: { out_of_coverage: 'Historique de cours trop court pour ce calcul.' },
+  volatility: {
+    out_of_coverage: 'Historique de cours trop court pour ce calcul.',
+    // Servi sur AIXA.DE le 2026-12-05 : le code s'affichait. Les 1 000 séances
+    // sont là (sinon `out_of_coverage`), c'est l'ajustement du GARCH qui sort.
+    degenerate_fit:
+      'Le calcul n’a pas trouvé de réglage exploitable sur cet historique : la source a répondu et l’historique est assez long.',
+  },
+  ev_ebitda: { non_positive_ebitda: 'Pas de multiple : EBITDA nul ou négatif.' },
+  pe_trailing: { non_positive_earnings: 'Pas de multiple : résultat net nul ou négatif.' },
+  // Les trois raisons de `/holders` (back #876).
+  insiders_pct: {
+    not_published_by_source: 'La source ne publie pas ce chiffre pour ce titre.',
+    out_of_bounds: 'La source sert une part impossible (hors de 0 à 100 %) : elle n’est pas reprise.',
+    source_unavailable: 'La source n’a pas répondu pour ce chiffre.',
+  },
 };
 
 export const UNKNOWN_REASON_PREFIX = 'Absent, raison servie :';
@@ -110,6 +128,11 @@ export const BETA_NOTE = (benchmark, frequency) =>
     .filter(Boolean)
     .join(', ');
 export const UNKNOWN_NATURE_PREFIX = 'nature servie :';
+// Yahoo compte les gros actionnaires parmi les « initiés » : OXY 26,8 % servis
+// le 2026-12-05, ≈ 0,5 % au groupe des dirigeants et 32,43 % à Berkshire dans
+// son proxy (`docs/phase0/part-dirigeants.md` du back).
+export const INSIDERS_LARGE_HOLDERS_NOTE =
+  'dirigeants, administrateurs et gros actionnaires (aux États-Unis, à partir de 10 % du capital) : ce n’est pas la part des seuls dirigeants';
 export const INSTITUTIONS_ABOVE_100_NOTE =
   'au-delà de 100 % : servi tel quel par la source, jamais borné.';
 

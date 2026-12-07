@@ -24,12 +24,17 @@
  */
 
 import { INTRADAY_LABELS, PARTIAL_REASONS } from '../components/prices/intradayLabels.js';
+import { LONG_LABELS } from '../components/prices/longLabels.js';
 
 /** Granularités offertes. `1j` est la bougie quotidienne d'avant ce lot. */
 export const CANDLE_INTERVALS = [
   { key: '1j', label: INTRADAY_LABELS.daily, timeframe: null, minutes: null },
   { key: '1h', label: INTRADAY_LABELS.hour, timeframe: '1hour', minutes: 60 },
   { key: '4h', label: INTRADAY_LABELS.fourHours, timeframe: '4hour', minutes: 240 },
+  // F95, lues par `ohlcvLong.js`. Profondeur bornée : en `max`, Yahoo date
+  // certaines semaines d'un autre jour que le lundi (back D128).
+  { key: 'semaine', label: LONG_LABELS.week, timeframe: '1week', minutes: null, period: '10y' },
+  { key: 'mois', label: LONG_LABELS.month, timeframe: '1month', minutes: null, period: '20y' },
 ];
 
 /** Profondeur demandée au back en intraday (une requête par granularité). */

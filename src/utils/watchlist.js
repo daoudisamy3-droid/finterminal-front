@@ -273,6 +273,8 @@ export function watchlistView(payload) {
       hiddenCount: 0,
       maxSymbols: null,
       priceSeries: null,
+      yearRangeBasis: null,
+      yearRangeBasisReason: null,
       sectorClassification: null,
       note: null,
       lastCloseDate: null,
@@ -294,6 +296,9 @@ export function watchlistView(payload) {
     hiddenCount,
     maxSymbols: payload.max_symbols ?? null,
     priceSeries: payload.price_series ?? null,
+    // Base de la bande et de la position sur 52 semaines (back D133).
+    yearRangeBasis: payload.high_low_52w_basis ?? null,
+    yearRangeBasisReason: payload.high_low_52w_basis_unavailable_reason ?? null,
     // Le bloc qui DATE la classification. Il ne porte aucun compte — le back
     // n'agrège rien ici — juste la taxonomie, la source et l'âge de
     // l'instantané, les trois choses qu'une ligne ne peut pas dire seule.

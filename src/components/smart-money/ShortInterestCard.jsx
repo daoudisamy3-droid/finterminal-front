@@ -13,13 +13,6 @@ import {
 const isMissing = (value) =>
   value === null || value === undefined || Number.isNaN(value);
 
-function changeClass(value) {
-  if (isMissing(value)) return 'text-text-tertiary';
-  if (value > 0) return 'text-semantic-negative';
-  if (value < 0) return 'text-semantic-positive';
-  return 'text-text-secondary';
-}
-
 // Days to cover : le back sert le VRAI quotient `SI / ADV`. Celui de FINRA est
 // borné à [1 ; 999,99] et écrase 40 % des lignes de marchés listés — AMC
 // affiche « 1 » pour 0,79. On montre le recalculé, et la mention dit que
@@ -132,11 +125,10 @@ export default function ShortInterestCard({ latest, coverage }) {
             </>
           ) : (
             <>
-              <div
-                className={`font-mono font-tabular text-base inline-flex items-center gap-1 ${changeClass(
-                  changePercent
-                )}`}
-              >
+              {/* F85 : couleur du texte dans les deux sens. Aucune source ne dit
+                  qu'une hausse des ventes à découvert est bonne ou mauvaise ;
+                  le sens est porté par la flèche et le signe. */}
+              <div className="font-mono font-tabular text-text-primary text-base inline-flex items-center gap-1">
                 {arrow && <span className="text-xs">{arrow}</span>}
                 <span>
                   {formatPercent(changePercent, {

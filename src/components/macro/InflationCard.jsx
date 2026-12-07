@@ -3,39 +3,17 @@ import { formatMacroValue, formatObservationDate } from './labels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-function inflationHicpColor(C, value) {
-  if (value === null || value === undefined || Number.isNaN(value)) {
-    return C.textSecondary;
-  }
-  const distance = Math.abs(value - 2.0);
-  if (distance <= 1.0) return C.greenMid;
-  if (distance <= 2.0) return C.amber;
-  return C.redMid;
-}
-
-function trendColor(C, change, { invert = false } = {}) {
-  if (change === null || change === undefined || Number.isNaN(change)) {
-    return C.textSecondary;
-  }
-  const isRising = change > 0;
-  if (invert) {
-    return isRising ? C.redMid : C.greenMid;
-  }
-  return isRising ? C.greenMid : C.redMid;
-}
-
+// F88 : aucune teinte de verdict. L'écart à la cible n'a pas de borne publiée, et
+// une hausse de l'inflation n'est ni un gain ni une perte : la valeur et la
+// variation sur un an gardent la couleur du texte, la cible reste écrite.
 export default function InflationCard({
   label,
   entry,
   format,
   targetNote,
-  highlightProximityTo2 = false,
 }) {
   const C = useMarketColors();
   const value = entry?.value;
-  const valueColor = highlightProximityTo2
-    ? inflationHicpColor(C, value)
-    : C.textPrimary;
 
   const change1y = entry?.change_1y_pct ?? entry?.change_1y_abs;
   const trendIsPercent = entry?.change_1y_pct !== null && entry?.change_1y_pct !== undefined;
@@ -59,7 +37,7 @@ export default function InflationCard({
       </div>
       <div
         className="text-[22px] font-semibold leading-none"
-        style={{ color: valueColor, letterSpacing: '-0.02em' }}
+        style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
       >
         {formatMacroValue(value, format)}
       </div>
@@ -73,7 +51,7 @@ export default function InflationCard({
         {change1y !== null && change1y !== undefined && !Number.isNaN(change1y) ? (
           <div
             className="text-[11px]"
-            style={{ color: trendColor(C, change1y, { invert: true }) }}
+            style={{ color: C.textSecondary }}
           >
             {trendIsPercent
               ? `${formatMacroValue(change1y, 'percent_signed')} vs an dernier`
