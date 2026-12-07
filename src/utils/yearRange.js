@@ -13,7 +13,8 @@ const BASES = {
   intraday: { line: 'touchés en séance, pas en clôture', note: 'touché en séance, pas en clôture' },
 };
 
-// `build_enriched_quote` compte le cours du moment parmi les clôtures.
+// `build_enriched_quote` compte le cours du moment parmi les clôtures, sauf
+// quand `last_row.is_price` vaut `false` (devises, le soir : back D116, F105).
 const MARKET_CLOSE = 'ceux des clôtures (cours du moment compris), pas des cours touchés en séance';
 
 const REASONS = {
@@ -49,7 +50,9 @@ export function yearRangeGroups(items) {
   for (const { label, entry } of list) {
     const basis = entry?.high_low_52w_basis;
     const text =
-      basis === 'close' ? MARKET_CLOSE : textOf(basis, entry?.high_low_52w_basis_unavailable_reason, 'line');
+      basis === 'close' && entry.last_row?.is_price !== false
+        ? MARKET_CLOSE
+        : textOf(basis, entry?.high_low_52w_basis_unavailable_reason, 'line');
     if (!text) continue;
     if (!byText.has(text)) byText.set(text, []);
     byText.get(text).push(label);
