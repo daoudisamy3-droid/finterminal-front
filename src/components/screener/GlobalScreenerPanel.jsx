@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Globe2, RotateCcw, SearchX, Ban } from 'lucide-react';
 import { DataUnavailable, ExpandableNote, LoadingSkeleton } from '../ui';
 import GlobalScreenerTable from './GlobalScreenerTable';
+import YearRangeLine from '../prices/YearRangeLine';
 import {
   useGlobalScreener,
   useGlobalScreenerOptions,
@@ -608,6 +609,7 @@ export default function GlobalScreenerPanel() {
                 order={sorting.order}
                 onSort={handleSort}
               />
+              <YearRangeLine basis={contract.yearRangeBasis} reason={contract.yearRangeBasisReason} />
 
               {/* LES UNITÉS DE LA PAGE, COMPTÉES. Une capitalisation dont
                   l'unité majeure n'a pas été mesurée n'est pas une erreur :
