@@ -71,7 +71,7 @@ console.log('\nUne absence a sa raison en français');
 const mute = view('no_valuation');
 check('ligne sans cours : total absent', [mute.pnlEur, mute.pnlPct, mute.parts[0].text], [null, null, '—']);
 check('ligne sans cours : la part vendue reste connue', mute.parts[1].value, totals('no_valuation').all_lines.closed_lines_eur);
-check('ligne sans cours : la raison', mute.reason, 'Non calculé : une ligne détenue n’a pas de cours.');
+check('ligne sans cours : la raison', mute.reason, 'Non calculé : une ligne détenue n’est pas valorisée.');
 const fx = view('fx_unknown');
 check('ordre sans change : tout est absent', [fx.pnlEur, fx.pnlPct, ...fx.parts.map((p) => p.text), fx.basis], [null, null, '—', '—', null]);
 check('ordre sans change : la raison', fx.reason, 'Non calculé : une opération n’a pas de taux de change enregistré.');

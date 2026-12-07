@@ -1,4 +1,5 @@
 import { formatCurrency } from './format.js';
+import { splitsUnread } from './unvaluedLine.js';
 
 /**
  * Le « P&L réalisé » de `/portfolio/summary` (F99, back D132 `#951`).
@@ -30,7 +31,8 @@ const signed = (v) => `${v > 0 ? '+' : ''}${formatCurrency(v, 'EUR')}`;
  *
  * - `rule` : la règle de change du montant, dite seulement quand la forme la
  *   fixe (`v16` et après : celle de chaque opération ; avant : celle du jour) ;
- * - `reason` : pourquoi le total est absent, seulement quand la forme le sait ;
+ * - `reason` : pourquoi le total est absent, seulement quand la forme le sait
+ *   (`v17` : les divisions d'actions d'un titre vendu n'ont pas été lues) ;
  * - `partialSales` : les lignes ENCORE DÉTENUES au résultat de vente non nul,
  *   comptées dans le total mais absentes de la liste des lignes clôturées ;
  * - `partialNote` : la phrase qui les nomme, ou null.
@@ -46,10 +48,17 @@ export function realizedView(summary) {
         .map((p) => ({ ticker: p.ticker, value: p.realized_pnl_eur, text: signed(p.realized_pnl_eur) }))
     : [];
 
+  const unread = [...(summary?.open_positions ?? []), ...(summary?.closed_positions ?? [])]
+    .filter(splitsUnread)
+    .map((p) => p.ticker);
+  const cause = unread.length
+    ? `Non calculé : les divisions d’actions de ${unread.join(', ')} n’ont pas été lues.`
+    : NO_RATE;
+
   return {
     value: finite(value) ? value : null,
     rule: version === null ? null : perOperation ? RULE_OPERATION : RULE_READING,
-    reason: perOperation && !finite(value) ? NO_RATE : null,
+    reason: perOperation && !finite(value) ? cause : null,
     partialSales,
     partialNote: partialSales.length
       ? `Compte aussi les ventes de lignes encore détenues : ${partialSales
@@ -65,6 +74,7 @@ export function realizedView(summary) {
  * vente n'a pas de taux : la cellule n'affiche alors rien de plus.
  */
 export function openLineRealizedText(row) {
+  if (splitsUnread(row)) return 'Déjà vendu : non calculé';
   const v = row?.realized_pnl_eur;
   if (!finite(v) || v === 0) return null;
   // PAS « dont » : `total_pnl_eur` porte sur ce qui reste détenu, sans ce

@@ -86,7 +86,7 @@ export const MONEY_WEIGHTED_REASONS = {
     'Tous les flux au même jour, ou valorisation antérieure au premier flux : la durée d’exposition est nulle, donc le taux annualisé n’existe pas. Ce n’est pas 0 %, c’est indéfini.',
   did_not_converge: 'La recherche du taux n’a pas convergé dans les bornes admises.',
   no_valuation:
-    'Aucune valeur terminale : sans la valeur du portefeuille à la date de valorisation, les flux ne se referment pas.',
+    'Valeur du portefeuille inconnue : au moins une ligne détenue n’est pas valorisée, et sans elle les flux ne se referment pas.',
   fx_unknown:
     'Taux de change inconnu sur au moins une transaction : les flux en euros ne peuvent pas être reconstitués.',
   no_negative_cash_flow:

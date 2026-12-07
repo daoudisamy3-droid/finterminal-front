@@ -118,7 +118,7 @@ export function cashUnavailableReasonLabel(reason) {
 // `totals.all_lines.unavailable_reason` de `/portfolio/summary` (back D131).
 export const ALL_LINES_REASONS = {
   fx_unknown: 'une opération n’a pas de taux de change enregistré',
-  no_valuation: 'une ligne détenue n’a pas de cours',
+  no_valuation: 'une ligne détenue n’est pas valorisée',
   no_cash_flow: 'aucun achat ni vente saisi',
 };
 
@@ -126,6 +126,23 @@ export function allLinesReasonLabel(reason) {
   if (!reason) return null;
   return ALL_LINES_REASONS[reason] ?? null;
 }
+
+// `open_positions[].valuation_unavailable_reason` de `/portfolio/summary` (back
+// D137, `v17`). `short` tient dans une cellule, `long` finit une phrase.
+export const UNVALUED_REASONS = {
+  split_plan_unavailable: {
+    short: 'divisions d’actions non lues',
+    long: 'ses divisions d’actions n’ont pas pu être lues ; la quantité et le prix de revient affichés sont ceux des ordres saisis, sans correction',
+  },
+  price_unavailable: { short: 'cours non reçu', long: 'son cours n’a pas été reçu' },
+  fx_unavailable: {
+    short: 'taux de change non reçu',
+    long: 'le taux de change qui la convertit en euros n’a pas été reçu',
+  },
+};
+
+// Une raison ajoutée au back sans passer ici : le manque est dit, pas le code.
+export const UNVALUED_UNKNOWN = { short: 'raison non précisée', long: 'raison non précisée' };
 
 // `UNREPRESENTABLE_MOVEMENTS` et `unrepresentableMovementLabel` ont été
 // SUPPRIMÉS ici, parce que le champ qu'ils traduisaient a disparu du payload.
@@ -202,6 +219,7 @@ export const SERIES_UNAVAILABLE_REASONS = {
   no_cash_flow: 'aucun flux à rejouer : il n’y a rien à comparer.',
   fx_unknown:
     'un flux n’est pas convertible en euros : la comparaison est refusée entière plutôt qu’amputée.',
+  no_valuation: 'Non calculé : une ligne détenue n’est pas valorisée.',
 };
 
 export function seriesUnavailableReasonLabel(reason) {
