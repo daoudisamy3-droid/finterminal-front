@@ -12,6 +12,8 @@
 // un mot qui qualifierait l'émetteur. `scripts/check-risk-quality.mjs`
 // verrouille l'absence de ces mots dans les tables ci-dessous.
 
+import { TRUNCATED_PRICES, TRUNCATED_PRICES_SHORT } from '../../utils/truncatedHistory.js';
+
 export const STATUS_LABELS = {
   computed: 'calculé',
   partial: 'partiel',
@@ -42,6 +44,10 @@ export const QUALITY_REASONS = {
     'Aucune clôture boursière dans les 7 jours précédant la fin d’exercice.',
   market_data_not_loaded:
     'Cours de bourse non chargés pour cet émetteur (voir la provenance du prix).',
+  price_history_truncated: TRUNCATED_PRICES,
+  price_source_unavailable: 'La source de cours n’a pas répondu.',
+  price_source_not_configured: 'Source de cours non configurée sur le serveur.',
+  no_price_history: 'Aucun historique de cours servi par la source.',
   non_positive_equity:
     'Fonds propres nuls ou négatifs : le ratio n’est pas défini (une perte sur des fonds propres négatifs donnerait un ROE positif).',
   non_positive_revenue: 'Chiffre d’affaires nul ou négatif : le ratio n’est pas défini.',
@@ -133,6 +139,7 @@ export const MARKET_DATA_REASONS = {
   price_source_not_configured: 'source de prix non configurée',
   price_source_unavailable:
     'source de prix indisponible : seuls le Z d’origine et le critère d’émission d’actions en dépendent',
+  price_history_truncated: `${TRUNCATED_PRICES_SHORT} : seuls le Z d’origine et le critère d’émission d’actions en dépendent`,
   no_price_history: 'aucun historique de cours servi par la source',
   // AJOUTÉ PAR L'OUVERTURE HORS US, et c'est une ÉCONOMIE, pas un manque.
   // Le seul score de cette famille qui lise un cours est l'Altman Z d'ORIGINE,

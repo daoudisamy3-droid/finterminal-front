@@ -1116,6 +1116,29 @@ export function quoteCapitalisationView(state, currency) {
 // 3. /relative-valuation — pairs et percentiles sectoriels
 // =============================================================================
 
+/**
+ * Les pairs sans aucun multiple, donc hors des médianes (`peers_not_comparable`,
+ * back D136), dans l'ordre servi. Une raison commune aux quatre multiples se dit
+ * une fois ; sinon chacune nomme les siens. Clé absente (serveur d'avant) : rien.
+ */
+function peersNotComparable(served) {
+  return Object.entries(served ?? {}).map(([symbol, reasons]) => {
+    const byText = new Map();
+    for (const key of MULTIPLE_ORDER.filter((k) => k in (reasons ?? {}))) {
+      const text = ownMultipleReasonLabel(reasons[key]) ?? 'raison non précisée';
+      byText.set(text, [...(byText.get(text) ?? []), MULTIPLE_LABELS[key]]);
+    }
+    const groups = [...byText];
+    return {
+      symbol,
+      reason:
+        groups.length > 1
+          ? groups.map(([text, names]) => `${names.join(', ')} : ${text}`).join(' ; ')
+          : groups[0]?.[0] ?? 'raison non précisée',
+    };
+  });
+}
+
 export function relativeValuationView(payload) {
   const unavailable = unavailableView(payload);
   if (unavailable) return unavailable;
@@ -1206,6 +1229,7 @@ export function relativeValuationView(payload) {
       statusText: statusLabel(p?.status),
       requested: p?.peers_requested ?? [],
       comparable: p?.peers_comparable ?? [],
+      notComparable: peersNotComparable(p?.peers_not_comparable),
       // Le MÊME bloc que celui de l'enveloppe de `/peers`, recopié par le back
       // et jamais recalculé — donc lu par le MÊME module ici
       // (`utils/peersSelection.js`). Deux lecteurs diraient deux choses d'une

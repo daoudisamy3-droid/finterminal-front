@@ -222,7 +222,11 @@ export function roicView(year, currency) {
 
 // --- Piotroski --------------------------------------------------------------------
 
-export function piotroskiView(year) {
+/**
+ * `marketReason` : la raison servie de l'absence de cours. Le plan de splits
+ * vient de la même lecture : `split_plan_unavailable` seul tairait la cause.
+ */
+export function piotroskiView(year, marketReason = null) {
   const b = year?.piotroski ?? null;
   const score = scoreView(b, 'count');
   const evaluated = b?.criteria_evaluated ?? null;
@@ -233,6 +237,10 @@ export function piotroskiView(year) {
     return {
       ...def,
       ...cv,
+      reason:
+        c?.reason === 'split_plan_unavailable'
+          ? [cv.reason, qualityReasonLabel(marketReason)].filter(Boolean).join(' ')
+          : cv.reason,
       // Tri-état : `passed: null` = non évalué, jamais « échoué ».
       passed: cv.shown ? c.passed ?? null : null,
     };
@@ -480,6 +488,7 @@ export function qualityView(response) {
     marketData: {
       status: md.status ?? null,
       loaded: md.status === 'loaded',
+      reasonCode: md.reason ?? null,
       reason: marketDataReasonLabel(md.reason),
       source: md.source ?? null,
       quoteCurrency: md.quote_currency ?? null,
@@ -512,7 +521,7 @@ export function yearDetail(view, fiscalYear) {
     periodEnd: year.fiscal_period_end ?? null,
     dupont: dupontView(year),
     roic: roicView(year, view.currency),
-    piotroski: piotroskiView(year),
+    piotroski: piotroskiView(year, view.marketData.reasonCode),
     altman: altmanView(year, view.definitions, view.currency),
     beneish: beneishView(year, view.definitions),
     sloan: sloanView(year),

@@ -1,0 +1,3665 @@
+{
+ "_provenance": "vraies routes du back (main apres #960, D136), vrais services (reseau), lu le 2026-12-07T17:09Z ; SITM divise ce jour, RC le lendemain ; liste des pairs et secteur recopies du MCP (poste sans base), selection null ; panne_* DERIVES (SITM, source de prix coupee) ; voir gen_ratios_division_2026_12_07.py",
+ "bandes": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "computed_at": "2026-12-07",
+    "currency": "USD",
+    "market_value_share_basis": "shares_outstanding_end",
+    "market_value_share_basis_reason": null,
+    "price_basis": {
+     "usable": false,
+     "reason": "price_history_truncated",
+     "presentation_currency": "USD",
+     "quote_currency": null,
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": null,
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_history_truncated",
+     "source": "yfinance"
+    },
+    "status": "undefined",
+    "as_of": null,
+    "bands": {
+     "pe": {
+      "definition": "capitalisation / résultat net (part du groupe)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "pfcf": {
+      "definition": "capitalisation / (flux d'exploitation − capex)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "pb": {
+      "definition": "capitalisation / fonds propres",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "ev_ebitda": {
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     }
+    },
+    "current": {
+     "year": 2025,
+     "market_value_of_equity": null,
+     "reason": "price_history_truncated",
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    "history": [
+     {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "market_value_of_equity": null,
+      "market_value_reason": "price_history_truncated",
+      "multiples": {
+       "pe": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / résultat net (part du groupe)"
+       },
+       "pfcf": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / (flux d'exploitation − capex)"
+       },
+       "pb": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / fonds propres"
+       },
+       "ev_ebitda": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+       }
+      }
+     },
+     {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "market_value_of_equity": null,
+      "market_value_reason": "price_history_truncated",
+      "multiples": {
+       "pe": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / résultat net (part du groupe)"
+       },
+       "pfcf": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / (flux d'exploitation − capex)"
+       },
+       "pb": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / fonds propres"
+       },
+       "ev_ebitda": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+       }
+      }
+     }
+    ],
+    "coverage": {
+     "years_served": 2,
+     "years_min": 2017,
+     "years_max": 2025,
+     "inputs_used": [
+      "net_income",
+      "stockholders_equity",
+      "operating_cash_flow",
+      "capex",
+      "operating_income",
+      "depreciation_amortization",
+      "long_term_debt",
+      "debt_current",
+      "long_term_debt_current",
+      "short_term_borrowings",
+      "cash_and_equivalents",
+      "shares_outstanding_end"
+     ],
+     "inputs_missing": [
+      "long_term_debt"
+     ]
+    },
+    "definitions": {
+     "pe": "capitalisation / résultat net (part du groupe)",
+     "pfcf": "capitalisation / (flux d'exploitation − capex)",
+     "pb": "capitalisation / fonds propres",
+     "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "SITM",
+   "family": "valuation_bands"
+  }
+ },
+ "bandes_veille": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "READY CAPITAL CORPORATION",
+    "cik": "0001527590",
+    "cik_source": {
+     "cik": "0001527590",
+     "entity_name": "READY CAPITAL CORPORATION",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "computed_at": "2026-12-07",
+    "currency": "USD",
+    "market_value_share_basis": "shares_outstanding_end",
+    "market_value_share_basis_reason": null,
+    "price_basis": {
+     "usable": false,
+     "reason": "price_history_truncated",
+     "presentation_currency": "USD",
+     "quote_currency": null,
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": null,
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_history_truncated",
+     "source": "yfinance"
+    },
+    "status": "undefined",
+    "as_of": null,
+    "bands": {
+     "pe": {
+      "definition": "capitalisation / résultat net (part du groupe)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "pfcf": {
+      "definition": "capitalisation / (flux d'exploitation − capex)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "pb": {
+      "definition": "capitalisation / fonds propres",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "ev_ebitda": {
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     }
+    },
+    "current": {
+     "year": 2025,
+     "market_value_of_equity": null,
+     "reason": "price_history_truncated",
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_history_truncated",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    "history": [
+     {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "market_value_of_equity": null,
+      "market_value_reason": "price_history_truncated",
+      "multiples": {
+       "pe": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / résultat net (part du groupe)"
+       },
+       "pfcf": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / (flux d'exploitation − capex)"
+       },
+       "pb": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / fonds propres"
+       },
+       "ev_ebitda": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+       }
+      }
+     },
+     {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "market_value_of_equity": null,
+      "market_value_reason": "price_history_truncated",
+      "multiples": {
+       "pe": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / résultat net (part du groupe)"
+       },
+       "pfcf": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / (flux d'exploitation − capex)"
+       },
+       "pb": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "capitalisation / fonds propres"
+       },
+       "ev_ebitda": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+       }
+      }
+     }
+    ],
+    "coverage": {
+     "years_served": 2,
+     "years_min": 2011,
+     "years_max": 2025,
+     "inputs_used": [
+      "net_income",
+      "stockholders_equity",
+      "operating_cash_flow",
+      "capex",
+      "operating_income",
+      "depreciation_amortization",
+      "long_term_debt",
+      "debt_current",
+      "long_term_debt_current",
+      "short_term_borrowings",
+      "cash_and_equivalents",
+      "shares_outstanding_end"
+     ],
+     "inputs_missing": [
+      "capex",
+      "operating_income"
+     ]
+    },
+    "definitions": {
+     "pe": "capitalisation / résultat net (part du groupe)",
+     "pfcf": "capitalisation / (flux d'exploitation − capex)",
+     "pb": "capitalisation / fonds propres",
+     "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "RC",
+   "family": "valuation_bands"
+  }
+ },
+ "rendement": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "computed_at": "2026-12-07",
+    "currency": "USD",
+    "shares_concept": "shares_outstanding_diluted",
+    "shares_concept_reason": null,
+    "market_value_share_basis": "shares_outstanding_end",
+    "market_value_share_basis_reason": null,
+    "price_basis": {
+     "usable": false,
+     "reason": "price_history_truncated",
+     "presentation_currency": "USD",
+     "quote_currency": null,
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": null,
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_history_truncated",
+     "source": "yfinance"
+    },
+    "status": "undefined",
+    "years": [
+     {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "dividends_paid": null,
+      "share_repurchases_gross": null,
+      "share_issuance_proceeds": 468683000.0,
+      "net_buybacks": {
+       "value": null,
+       "basis": null
+      },
+      "cash_returned_to_shareholders": null,
+      "market_value_of_equity": null,
+      "shareholder_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "cash_returned[2025]"
+       ],
+       "definition": "(dividendes versés + rachats nets) / capitalisation"
+      },
+      "dividend_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2025]"
+       ],
+       "definition": "dividendes versés / capitalisation"
+      },
+      "buyback_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "net_buybacks[2025]"
+       ],
+       "definition": "rachats nets / capitalisation"
+      },
+      "payout_ratio": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2025]",
+        "share_repurchases[2025]"
+       ],
+       "definition": "dividendes versés / résultat net"
+      },
+      "fcf_dividend_coverage": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2025]",
+        "share_repurchases[2025]"
+       ],
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "free_cash_flow": null
+      },
+      "shares": {
+       "concept": "shares_outstanding_diluted",
+       "value": 24967000.0,
+       "previous": 23118000.0,
+       "change_pct": 7.998096721169651,
+       "direction": "dilution"
+      }
+     },
+     {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "dividends_paid": null,
+      "share_repurchases_gross": null,
+      "share_issuance_proceeds": 50509000.0,
+      "net_buybacks": {
+       "value": null,
+       "basis": null
+      },
+      "cash_returned_to_shareholders": null,
+      "market_value_of_equity": null,
+      "shareholder_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "cash_returned[2024]"
+       ],
+       "definition": "(dividendes versés + rachats nets) / capitalisation"
+      },
+      "dividend_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2024]"
+       ],
+       "definition": "dividendes versés / capitalisation"
+      },
+      "buyback_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "net_buybacks[2024]"
+       ],
+       "definition": "rachats nets / capitalisation"
+      },
+      "payout_ratio": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2024]",
+        "share_repurchases[2024]"
+       ],
+       "definition": "dividendes versés / résultat net"
+      },
+      "fcf_dividend_coverage": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2024]",
+        "share_repurchases[2024]"
+       ],
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "free_cash_flow": null
+      },
+      "shares": {
+       "concept": "shares_outstanding_diluted",
+       "value": 23118000.0,
+       "previous": 22188000.0,
+       "change_pct": 4.191454840454299,
+       "direction": "dilution"
+      }
+     }
+    ],
+    "coverage": {
+     "years_served": 2,
+     "years_min": 2018,
+     "years_max": 2025,
+     "years_with_shareholder_yield": 0,
+     "inputs_used": [
+      "capex",
+      "dividends_paid",
+      "net_income",
+      "operating_cash_flow",
+      "share_issuance_proceeds",
+      "share_repurchases",
+      "shares_outstanding_diluted",
+      "shares_outstanding_end"
+     ],
+     "inputs_missing": [
+      "dividends_paid",
+      "share_repurchases"
+     ]
+    },
+    "definitions": {
+     "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+     "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+     "payout_ratio": "dividendes versés / résultat net",
+     "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+     "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "SITM",
+   "family": "shareholder_returns"
+  }
+ },
+ "qualite": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "balance_sheet": "classified",
+    "issuer": {
+     "sic": 3674,
+     "sic_description": "Semiconductors & Related Devices"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_history_truncated",
+     "source": "yfinance"
+    },
+    "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+    "ratios_unit": "fraction (0.25 = 25 %)",
+    "definitions": {
+     "dupont_3": {
+      "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+      "inputs": [
+       "net_income[t]",
+       "revenues[t]",
+       "assets[t]",
+       "stockholders_equity[t]"
+      ],
+      "doc": "docs/quality-scores.md#dupont-3",
+      "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+     },
+     "dupont_5": {
+      "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+      "inputs": [
+       "net_income[t]",
+       "pretax_income[t]",
+       "operating_income[t]",
+       "revenues[t]",
+       "assets[t]",
+       "stockholders_equity[t]"
+      ],
+      "doc": "docs/quality-scores.md#dupont-5",
+      "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+     },
+     "roic": {
+      "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+      "inputs": [
+       "operating_income[t]",
+       "income_tax[t]",
+       "pretax_income[t]",
+       "stockholders_equity[t]",
+       "long_term_debt[t]",
+       "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+       "cash_and_equivalents[t]"
+      ],
+      "doc": "docs/quality-scores.md#roic",
+      "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+     },
+     "piotroski": {
+      "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+      "inputs": [
+       "net_income[t, t-1]",
+       "operating_cash_flow[t]",
+       "assets[t, t-1, t-2]",
+       "long_term_debt[t, t-1]",
+       "assets_current[t, t-1]",
+       "liabilities_current[t, t-1]",
+       "shares_outstanding_end[t, t-1]",
+       "gross_profit[t, t-1]",
+       "revenues[t, t-1]"
+      ],
+      "doc": "docs/quality-scores.md#piotroski",
+      "reference": "Piotroski (2000), Journal of Accounting Research 38"
+     },
+     "altman_z": {
+      "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+      "reference_thresholds": [
+       1.81,
+       2.99
+      ],
+      "calibration_population": "industriels cotés (SIC 2000-3999)",
+      "inputs": [
+       "assets_current[t]",
+       "liabilities_current[t]",
+       "retained_earnings[t]",
+       "operating_income[t]",
+       "liabilities[t]",
+       "revenues[t]",
+       "assets[t]",
+       "shares_outstanding_end[t]",
+       "cours de clôture à la fin d'exercice"
+      ],
+      "doc": "docs/quality-scores.md#altman-z",
+      "reference": "Altman (1968), Journal of Finance 23(4)"
+     },
+     "altman_z2": {
+      "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+      "reference_thresholds": [
+       1.1,
+       2.6
+      ],
+      "calibration_population": "non-industriels et émetteurs émergents",
+      "inputs": [
+       "assets_current[t]",
+       "liabilities_current[t]",
+       "retained_earnings[t]",
+       "operating_income[t]",
+       "stockholders_equity[t]",
+       "liabilities[t]",
+       "assets[t]"
+      ],
+      "doc": "docs/quality-scores.md#altman-z2",
+      "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+     },
+     "beneish": {
+      "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+      "inputs": [
+       "accounts_receivable[t, t-1]",
+       "revenues[t, t-1]",
+       "gross_profit[t, t-1]",
+       "assets_current[t, t-1]",
+       "ppe_net[t, t-1]",
+       "assets[t, t-1]",
+       "depreciation_amortization[t, t-1]",
+       "sga[t, t-1]",
+       "liabilities_current[t, t-1]",
+       "long_term_debt[t, t-1]",
+       "net_income[t]",
+       "operating_cash_flow[t]"
+      ],
+      "reference_thresholds": [
+       -1.78
+      ],
+      "doc": "docs/quality-scores.md#beneish",
+      "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+     },
+     "sloan_cash_flow": {
+      "formula": "(NI − CFO) / actif moyen",
+      "inputs": [
+       "net_income[t]",
+       "operating_cash_flow[t]",
+       "assets[t, t-1]"
+      ],
+      "doc": "docs/quality-scores.md#sloan-cash-flow",
+      "reference": "Sloan (1996), The Accounting Review 71(3)"
+     },
+     "sloan_balance_sheet": {
+      "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+      "inputs": [
+       "assets_current[t, t-1]",
+       "cash_and_equivalents[t, t-1]",
+       "liabilities_current[t, t-1]",
+       "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+       "income_taxes_payable[t, t-1]",
+       "depreciation_amortization[t]",
+       "assets[t, t-1]"
+      ],
+      "doc": "docs/quality-scores.md#sloan-balance-sheet",
+      "reference": "Sloan (1996), The Accounting Review 71(3)"
+     },
+     "interest_coverage": {
+      "formula": "EBIT / charge d'intérêts",
+      "inputs": [
+       "operating_income[t]",
+       "interest_expense[t]"
+      ],
+      "doc": "docs/quality-scores.md#interest-coverage",
+      "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+     },
+     "net_debt_to_ebitda": {
+      "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+      "inputs": [
+       "operating_income[t]",
+       "depreciation_amortization[t]",
+       "long_term_debt[t]",
+       "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+       "cash_and_equivalents[t]"
+      ],
+      "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+      "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+     },
+     "gross_debt_to_ebitda": {
+      "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+      "inputs": [
+       "operating_income[t]",
+       "depreciation_amortization[t]",
+       "long_term_debt[t]",
+       "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+      ],
+      "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+      "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+     }
+    },
+    "input_tags": {
+     "net_income": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:NetIncomeLoss"
+      }
+     ],
+     "revenues": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+      }
+     ],
+     "assets": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:Assets"
+      }
+     ],
+     "stockholders_equity": [
+      {
+       "from": 2017,
+       "to": 2025,
+       "tag": "us-gaap:StockholdersEquity"
+      }
+     ],
+     "pretax_income": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      }
+     ],
+     "operating_income": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:OperatingIncomeLoss"
+      }
+     ],
+     "income_tax": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:IncomeTaxExpenseBenefit"
+      }
+     ],
+     "long_term_debt": [],
+     "debt_current": [],
+     "long_term_debt_current": [
+      {
+       "from": 2018,
+       "to": 2019,
+       "tag": "us-gaap:LongTermDebtCurrent"
+      }
+     ],
+     "short_term_borrowings": [
+      {
+       "from": 2018,
+       "to": 2019,
+       "tag": "us-gaap:ShortTermBorrowings"
+      }
+     ],
+     "cash_and_equivalents": [
+      {
+       "from": 2020,
+       "to": 2025,
+       "tag": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+      }
+     ],
+     "operating_cash_flow": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+      }
+     ],
+     "assets_current": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:AssetsCurrent"
+      }
+     ],
+     "liabilities_current": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:LiabilitiesCurrent"
+      }
+     ],
+     "shares_outstanding_end": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:CommonStockSharesOutstanding"
+      }
+     ],
+     "gross_profit": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:GrossProfit"
+      }
+     ],
+     "retained_earnings": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:RetainedEarningsAccumulatedDeficit"
+      }
+     ],
+     "liabilities": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:Liabilities"
+      }
+     ],
+     "accounts_receivable": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:AccountsReceivableNetCurrent"
+      }
+     ],
+     "ppe_net": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:PropertyPlantAndEquipmentNet"
+      }
+     ],
+     "depreciation_amortization": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:DepreciationDepletionAndAmortization"
+      }
+     ],
+     "sga": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:SellingGeneralAndAdministrativeExpense"
+      }
+     ],
+     "income_taxes_payable": [],
+     "interest_expense": [
+      {
+       "from": 2018,
+       "to": 2020,
+       "tag": "us-gaap:InterestExpense"
+      }
+     ]
+    },
+    "years": [
+     {
+      "fiscal_year": 2025,
+      "fiscal_period_end": "2025-12-31",
+      "dupont": {
+       "three_factor": {
+        "value": -0.037107479618260795,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "dupont_3",
+        "net_margin": -0.13133839466111552,
+        "asset_turnover": 0.252305748285895,
+        "equity_multiplier": 1.1198055323469833
+       },
+       "five_factor": {
+        "value": null,
+        "status": "undefined",
+        "reason": "non_positive_pretax_or_operating_income",
+        "missing_inputs": [],
+        "definition": "dupont_5",
+        "tax_burden": null,
+        "interest_burden": null,
+        "operating_margin": null,
+        "asset_turnover": null,
+        "equity_multiplier": null
+       }
+      },
+      "roic": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": "current_debt_not_reported",
+       "missing_inputs": [
+        "long_term_debt[2025]",
+        "current_debt[2025]"
+       ],
+       "definition": "roic",
+       "nopat": null,
+       "invested_capital": null,
+       "tax_rate_effective": null,
+       "tax_rate_applied": null,
+       "tax_rate_bounded": null,
+       "current_debt_basis": null
+      },
+      "piotroski": {
+       "value": 6,
+       "status": "partial",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "long_term_debt[2025]"
+       ],
+       "definition": "piotroski",
+       "score": 6,
+       "criteria_evaluated": 7,
+       "criteria_total": 9,
+       "complete": false,
+       "criteria": {
+        "roa_positive": {
+         "value": -0.048480212077621675,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_positive": {
+         "value": 0.09848365856497307,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "roa_improving": {
+         "value": 0.049872916012299026,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_exceeds_net_income": {
+         "value": 0.14696387064259475,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "leverage_not_increasing": {
+         "value": null,
+         "passed": null,
+         "status": "missing_inputs",
+         "reason": null,
+         "missing_inputs": [
+          "long_term_debt[2025]",
+          "long_term_debt[2024]"
+         ]
+        },
+        "current_ratio_improving": {
+         "value": 6.2835318639202855,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "no_share_issuance": {
+         "value": null,
+         "passed": null,
+         "status": "undefined",
+         "reason": "split_plan_unavailable",
+         "missing_inputs": []
+        },
+        "gross_margin_improving": {
+         "value": 0.020164124284784996,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "asset_turnover_improving": {
+         "value": 0.15613650710276814,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        }
+       }
+      },
+      "altman": {
+       "z": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "altman_z",
+        "x1": null,
+        "x2": null,
+        "x3": null,
+        "x4": null,
+        "x5": null,
+        "position": null,
+        "market_value_of_equity": null
+       },
+       "z_double_prime": {
+        "value": 12.234444480861557,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "altman_z2",
+        "x1": 0.6683205903457097,
+        "x2": -0.17371141863861794,
+        "x3": -0.05173248762839857,
+        "x4": 8.346859952208032,
+        "position": "above_upper_reference_threshold"
+       }
+      },
+      "beneish": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2025]",
+        "long_term_debt[2024]"
+       ],
+       "definition": "beneish",
+       "variables": {
+        "dsri": 0.731449038845066,
+        "gmi": 0.9623580581368346,
+        "aqi": 0.6356032480853911,
+        "sgi": 1.6115680054465533,
+        "depi": 0.9660414710908649,
+        "sgai": 0.7076590565035121,
+        "lvgi": null,
+        "tata": -0.1004534644732096
+       },
+       "missing_variables": [
+        "lvgi"
+       ],
+       "position": null
+      },
+      "sloan": {
+       "cash_flow": {
+        "value": -0.11933707031103044,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "sloan_cash_flow"
+       },
+       "balance_sheet": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": "current_debt_not_reported",
+        "missing_inputs": [
+         "income_taxes_payable[2025]",
+         "income_taxes_payable[2024]",
+         "current_debt[2025]",
+         "current_debt[2024]"
+        ],
+        "definition": "sloan_balance_sheet",
+        "current_debt_basis": null
+       }
+      },
+      "solvency": {
+       "interest_coverage": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "interest_expense[2025]"
+        ],
+        "definition": "interest_coverage"
+       },
+       "net_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2025]"
+        ],
+        "definition": "net_debt_to_ebitda"
+       },
+       "gross_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2025]"
+        ],
+        "definition": "gross_debt_to_ebitda"
+       },
+       "ebitda": -26789000.0,
+       "gross_debt": null,
+       "net_debt": null,
+       "current_debt_basis": null,
+       "current_debt_reason": "current_debt_not_reported"
+      }
+     },
+     {
+      "fiscal_year": 2024,
+      "fiscal_period_end": "2024-12-31",
+      "dupont": {
+       "three_factor": {
+        "value": -0.133769413150136,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "dupont_3",
+        "net_margin": -0.4617779246856145,
+        "asset_turnover": 0.2290467693983563,
+        "equity_multiplier": 1.2647348435586285
+       },
+       "five_factor": {
+        "value": null,
+        "status": "undefined",
+        "reason": "non_positive_pretax_or_operating_income",
+        "missing_inputs": [],
+        "definition": "dupont_5",
+        "tax_burden": null,
+        "interest_burden": null,
+        "operating_margin": null,
+        "asset_turnover": null,
+        "equity_multiplier": null
+       }
+      },
+      "roic": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": "current_debt_not_reported",
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "current_debt[2024]"
+       ],
+       "definition": "roic",
+       "nopat": null,
+       "invested_capital": null,
+       "tax_rate_effective": null,
+       "tax_rate_applied": null,
+       "tax_rate_bounded": null,
+       "current_debt_basis": null
+      },
+      "piotroski": {
+       "value": 4,
+       "status": "partial",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2023]",
+        "long_term_debt[2024]"
+       ],
+       "definition": "piotroski",
+       "score": 4,
+       "criteria_evaluated": 7,
+       "criteria_total": 9,
+       "complete": false,
+       "criteria": {
+        "roa_positive": {
+         "value": -0.0983531280899207,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_positive": {
+         "value": 0.024367357618030373,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "roa_improving": {
+         "value": 0.008938749514606784,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_exceeds_net_income": {
+         "value": 0.12272048570795108,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "leverage_not_increasing": {
+         "value": null,
+         "passed": null,
+         "status": "missing_inputs",
+         "reason": null,
+         "missing_inputs": [
+          "long_term_debt[2024]",
+          "long_term_debt[2023]"
+         ]
+        },
+        "current_ratio_improving": {
+         "value": -0.11730689139590937,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "no_share_issuance": {
+         "value": null,
+         "passed": null,
+         "status": "undefined",
+         "reason": "split_plan_unavailable",
+         "missing_inputs": []
+        },
+        "gross_margin_improving": {
+         "value": -0.05456503135691337,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "asset_turnover_improving": {
+         "value": 0.02115483046967539,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        }
+       }
+      },
+      "altman": {
+       "z": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_history_truncated",
+        "missing_inputs": [],
+        "definition": "altman_z",
+        "x1": null,
+        "x2": null,
+        "x3": null,
+        "x4": null,
+        "x5": null,
+        "position": null,
+        "market_value_of_equity": null
+       },
+       "z_double_prime": {
+        "value": 5.649782019487456,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "altman_z2",
+        "x1": 0.4922386234842518,
+        "x2": -0.20566037522642291,
+        "x3": -0.13022072208994992,
+        "x4": 3.777364500107968,
+        "position": "above_upper_reference_threshold"
+       }
+      },
+      "beneish": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "long_term_debt[2023]"
+       ],
+       "definition": "beneish",
+       "variables": {
+        "dsri": 1.241622878287627,
+        "gmi": 1.1058450069951602,
+        "aqi": 1.0151690273614205,
+        "sgi": 1.4076864847596757,
+        "depi": 0.8523915415903418,
+        "sgai": 0.8642370179953248,
+        "lvgi": null,
+        "tata": -0.13197334565782143
+       },
+       "missing_variables": [
+        "lvgi"
+       ],
+       "position": null
+      },
+      "sloan": {
+       "cash_flow": {
+        "value": -0.1271788405143735,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "sloan_cash_flow"
+       },
+       "balance_sheet": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": "current_debt_not_reported",
+        "missing_inputs": [
+         "income_taxes_payable[2024]",
+         "income_taxes_payable[2023]",
+         "current_debt[2024]",
+         "current_debt[2023]"
+        ],
+        "definition": "sloan_balance_sheet",
+        "current_debt_basis": null
+       }
+      },
+      "solvency": {
+       "interest_coverage": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "interest_expense[2024]"
+        ],
+        "definition": "interest_coverage"
+       },
+       "net_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2024]"
+        ],
+        "definition": "net_debt_to_ebitda"
+       },
+       "gross_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2024]"
+        ],
+        "definition": "gross_debt_to_ebitda"
+       },
+       "ebitda": -85168000.0,
+       "gross_debt": null,
+       "net_debt": null,
+       "current_debt_basis": null,
+       "current_debt_reason": "current_debt_not_reported"
+      }
+     }
+    ],
+    "coverage": {
+     "years_available": 8,
+     "years_served": 2,
+     "scores_computed": {
+      "dupont_3": 8,
+      "dupont_5": 2,
+      "roic": 0,
+      "piotroski_complete": 0,
+      "piotroski_any": 7,
+      "altman_z": 0,
+      "altman_z2": 8,
+      "beneish": 0,
+      "sloan_cash_flow": 7,
+      "sloan_balance_sheet": 0,
+      "interest_coverage": 3,
+      "net_debt_to_ebitda": 0,
+      "gross_debt_to_ebitda": 0
+     }
+    },
+    "computed_at": "2026-12-07"
+   },
+   "symbol": "SITM",
+   "family": "quality",
+   "shelf_registration": {
+    "source": "sec_submissions",
+    "meaning": "capacity_to_issue_not_an_issuance",
+    "rule": "17 CFR 230.415(a)(5)",
+    "forms_read": [
+     "S-3",
+     "S-3ASR",
+     "F-3",
+     "F-3ASR"
+    ],
+    "as_of": "2026-12-07",
+    "window_start": "2023-12-07",
+    "index_complete_for_window": true,
+    "registrations": [
+     {
+      "form": "S-3ASR",
+      "filing_date": "2024-02-26",
+      "file_number": "333-277373",
+      "accession_number": "0001193125-24-046345",
+      "automatic": true,
+      "effective_date": "2024-02-26",
+      "effective_date_basis": "automatic_shelf_effective_on_filing",
+      "three_year_limit": "2027-02-26",
+      "three_year_limit_unavailable_reason": null
+     }
+    ]
+   },
+   "shelf_registration_unavailable_reason": null,
+   "auditor": {
+    "source": "sec_xbrl_dei",
+    "report": {
+     "form": "10-K",
+     "filing_date": "2026-02-11",
+     "report_date": "2025-12-31",
+     "accession_number": "0001451809-26-000012",
+     "cik": "0001451809",
+     "edgar_url": "https://www.sec.gov/Archives/edgar/data/1451809/0001451809-26-000012-index.html"
+    },
+    "cik_basis": "company_tickers_table",
+    "auditors": [
+     {
+      "name": "Deloitte & Touche LLP",
+      "firm_id": "34",
+      "location": "San Jose, California"
+     }
+    ],
+    "auditors_unavailable_reason": null,
+    "icfr_auditor_attestation": true,
+    "icfr_auditor_attestation_unavailable_reason": null
+   },
+   "auditor_unavailable_reason": null,
+   "atm_program": {
+    "source": "sec_full_text_search",
+    "meaning": "mention_of_an_at_the_market_program_not_an_issuance",
+    "phrases": [
+     "\"at-the-market\"",
+     "\"at the market offering\""
+    ],
+    "as_of": "2026-12-07",
+    "window_start": "2023-12-07",
+    "search_complete": true,
+    "prospectus_supplements": {
+     "forms_read": [
+      "424B5"
+     ],
+     "count": 5,
+     "count_unavailable_reason": null,
+     "filings": [
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2026-05-21",
+       "accession_number": "0001193125-26-233298",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526233298/0001193125-26-233298-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2026-05-19",
+       "accession_number": "0001193125-26-229648",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526229648/0001193125-26-229648-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2025-06-26",
+       "accession_number": "0001193125-25-149105",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312525149105/0001193125-25-149105-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2025-06-24",
+       "accession_number": "0001193125-25-145718",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312525145718/0001193125-25-145718-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2024-02-27",
+       "accession_number": "0001193125-24-047936",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312524047936/0001193125-24-047936-index.htm"
+      }
+     ]
+    },
+    "registrations": {
+     "forms_read": [
+      "S-3",
+      "S-3ASR",
+      "F-3",
+      "F-3ASR"
+     ],
+     "count": 0,
+     "count_unavailable_reason": null,
+     "filings": []
+    }
+   },
+   "atm_program_unavailable_reason": null
+  }
+ },
+ "pairs": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "price_basis": {
+     "usable": false,
+     "reason": "price_history_truncated",
+     "presentation_currency": "USD",
+     "quote_currency": null,
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": null,
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "computed_at": "2026-12-07",
+    "peers": {
+     "status": "computed",
+     "peers_requested": [
+      "FSLR",
+      "SMTC",
+      "MTSI",
+      "SWKS",
+      "CRDO",
+      "RMBS",
+      "AMKR",
+      "LSCC",
+      "VIAV",
+      "SLAB"
+     ],
+     "peers_comparable": [
+      "AMKR",
+      "CRDO",
+      "FSLR",
+      "LSCC",
+      "MTSI",
+      "RMBS",
+      "SLAB",
+      "SMTC",
+      "SWKS",
+      "VIAV"
+     ],
+     "peers_not_comparable": {},
+     "selection": null,
+     "multiples": {
+      "pe": {
+       "definition": "capitalisation / résultat net (part du groupe)",
+       "target": null,
+       "target_reason": "price_history_truncated",
+       "peer_median": 40.14384029355529,
+       "peer_q1": 29.16712239063714,
+       "peer_q3": 61.16923688787202,
+       "peers_used": [
+        "AMKR",
+        "CRDO",
+        "FSLR",
+        "LSCC",
+        "MTSI",
+        "RMBS",
+        "SWKS"
+       ],
+       "premium_pct": null,
+       "reason": null
+      },
+      "pfcf": {
+       "definition": "capitalisation / (flux d'exploitation − capex)",
+       "target": null,
+       "target_reason": "price_history_truncated",
+       "peer_median": 55.04603886386665,
+       "peer_q1": 43.99394901984435,
+       "peer_q3": 84.01226449441427,
+       "peers_used": [
+        "AMKR",
+        "CRDO",
+        "FSLR",
+        "LSCC",
+        "MTSI",
+        "RMBS",
+        "SLAB",
+        "SMTC",
+        "SWKS",
+        "VIAV"
+       ],
+       "premium_pct": null,
+       "reason": null
+      },
+      "pb": {
+       "definition": "capitalisation / fonds propres",
+       "target": null,
+       "target_reason": "price_history_truncated",
+       "peer_median": 6.408793238431663,
+       "peer_q1": 2.9176347712197934,
+       "peer_q3": 9.938646124024567,
+       "peers_used": [
+        "AMKR",
+        "CRDO",
+        "FSLR",
+        "LSCC",
+        "MTSI",
+        "RMBS",
+        "SLAB",
+        "SMTC",
+        "SWKS",
+        "VIAV"
+       ],
+       "premium_pct": null,
+       "reason": null
+      },
+      "ev_ebitda": {
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+       "target": null,
+       "target_reason": "price_history_truncated",
+       "peer_median": 7.485681151421533,
+       "peer_q1": 6.977677026601656,
+       "peer_q3": 27.53693602282403,
+       "peers_used": [
+        "AMKR",
+        "FSLR",
+        "MTSI"
+       ],
+       "premium_pct": null,
+       "reason": null
+      }
+     }
+    },
+    "sector": {
+     "status": "missing_inputs",
+     "sector": "Information Technology",
+     "reason": null,
+     "taxonomy": "us-gaap",
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "metrics": {
+      "payout_ratio": {
+       "definition": "dividendes versés / résultat net",
+       "value": null,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      },
+      "fcf_dividend_coverage": {
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "value": null,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      },
+      "shares_change_pct": {
+       "definition": "variation du nombre d'actions d'un exercice à l'autre, en %",
+       "value": 7.998096721169651,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      }
+     },
+     "period_annual": "CY2025",
+     "period_instant": "CY2025Q4I",
+     "frames_requested": 13,
+     "issuers_in_frames": 6653,
+     "issuers_with_sector": 0
+    },
+    "definitions": {
+     "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+     "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "SITM",
+   "family": "relative_valuation"
+  }
+ },
+ "pairs_un_ampute": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SEMTECH CORP",
+    "cik": "0000088941",
+    "cik_source": {
+     "cik": "0000088941",
+     "entity_name": "SEMTECH CORP",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "price_basis": {
+     "usable": true,
+     "reason": null,
+     "presentation_currency": "USD",
+     "quote_currency": "USD",
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only",
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "computed_at": "2026-12-07",
+    "peers": {
+     "status": "computed",
+     "peers_requested": [
+      "RMBS",
+      "AMKR",
+      "VIAV",
+      "SITM",
+      "SLAB",
+      "FORM",
+      "FSLR",
+      "ALGM",
+      "CRUS",
+      "MTSI"
+     ],
+     "peers_comparable": [
+      "ALGM",
+      "AMKR",
+      "CRUS",
+      "FORM",
+      "FSLR",
+      "MTSI",
+      "RMBS",
+      "SLAB",
+      "VIAV"
+     ],
+     "peers_not_comparable": {
+      "SITM": {
+       "pe": "price_history_truncated",
+       "pfcf": "price_history_truncated",
+       "pb": "price_history_truncated",
+       "ev_ebitda": "price_history_truncated"
+      }
+     },
+     "selection": null,
+     "multiples": {
+      "pe": {
+       "definition": "capitalisation / résultat net (part du groupe)",
+       "target": null,
+       "target_reason": "non_positive_earnings",
+       "peer_median": 29.16712239063714,
+       "peer_q1": 15.76283784122057,
+       "peer_q3": 47.749895806375065,
+       "peers_used": [
+        "AMKR",
+        "CRUS",
+        "FORM",
+        "FSLR",
+        "MTSI",
+        "RMBS"
+       ],
+       "premium_pct": null,
+       "reason": null
+      },
+      "pfcf": {
+       "definition": "capitalisation / (flux d'exploitation − capex)",
+       "target": 56.97398194049531,
+       "target_reason": null,
+       "peer_median": 45.5033997749811,
+       "peer_q1": 25.10986203156799,
+       "peer_q3": 92.32669309717446,
+       "peers_used": [
+        "ALGM",
+        "AMKR",
+        "CRUS",
+        "FORM",
+        "FSLR",
+        "MTSI",
+        "RMBS",
+        "SLAB",
+        "VIAV"
+       ],
+       "premium_pct": 25.2,
+       "reason": null
+      },
+      "pb": {
+       "definition": "capitalisation / fonds propres",
+       "target": 17.762718147980944,
+       "target_reason": null,
+       "peer_median": 5.952421016349581,
+       "peer_q1": 2.6627145595740234,
+       "peer_q3": 6.131541493370268,
+       "peers_used": [
+        "ALGM",
+        "AMKR",
+        "CRUS",
+        "FORM",
+        "FSLR",
+        "MTSI",
+        "RMBS",
+        "SLAB",
+        "VIAV"
+       ],
+       "premium_pct": 198.4,
+       "reason": null
+      },
+      "ev_ebitda": {
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+       "target": null,
+       "target_reason": "missing_inputs",
+       "peer_median": 27.53693602282403,
+       "peer_q1": 7.231679089011594,
+       "peer_q3": 52.54052487401769,
+       "peers_used": [
+        "ALGM",
+        "AMKR",
+        "FSLR",
+        "MTSI"
+       ],
+       "premium_pct": null,
+       "reason": null
+      }
+     }
+    },
+    "sector": {
+     "status": "missing_inputs",
+     "sector": "Information Technology",
+     "reason": null,
+     "taxonomy": "us-gaap",
+     "year": 2026,
+     "period_end": "2026-01-25",
+     "metrics": {
+      "payout_ratio": {
+       "definition": "dividendes versés / résultat net",
+       "value": null,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      },
+      "fcf_dividend_coverage": {
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "value": null,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      },
+      "shares_change_pct": {
+       "definition": "variation du nombre d'actions d'un exercice à l'autre, en %",
+       "value": 23.41703209228277,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      }
+     },
+     "period_annual": "CY2025",
+     "period_instant": "CY2025Q4I",
+     "frames_requested": 13,
+     "issuers_in_frames": 6653,
+     "issuers_with_sector": 0
+    },
+    "definitions": {
+     "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+     "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "SMTC",
+   "family": "relative_valuation"
+  }
+ },
+ "pairs_durables": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "Monolithic Power Systems, Inc.",
+    "cik": "0001280452",
+    "cik_source": {
+     "cik": "0001280452",
+     "entity_name": "Monolithic Power Systems, Inc.",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "price_basis": {
+     "usable": true,
+     "reason": null,
+     "presentation_currency": "USD",
+     "quote_currency": "USD",
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only",
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "computed_at": "2026-12-07",
+    "peers": {
+     "status": "computed",
+     "peers_requested": [
+      "ADI",
+      "ALAB",
+      "CBRS",
+      "CRDO",
+      "ENTG",
+      "FSLR",
+      "GFS",
+      "KLAC",
+      "LSCC",
+      "MCHP"
+     ],
+     "peers_comparable": [
+      "ADI",
+      "ALAB",
+      "CRDO",
+      "ENTG",
+      "FSLR",
+      "KLAC",
+      "LSCC",
+      "MCHP"
+     ],
+     "peers_not_comparable": {
+      "CBRS": {
+       "pe": "issuer_data_unavailable",
+       "pfcf": "issuer_data_unavailable",
+       "pb": "issuer_data_unavailable",
+       "ev_ebitda": "issuer_data_unavailable"
+      },
+      "GFS": {
+       "pe": "foreign_private_issuer_adr_ratio_unknown",
+       "pfcf": "foreign_private_issuer_adr_ratio_unknown",
+       "pb": "foreign_private_issuer_adr_ratio_unknown",
+       "ev_ebitda": "foreign_private_issuer_adr_ratio_unknown"
+      }
+     },
+     "selection": null,
+     "multiples": {
+      "pe": {
+       "definition": "capitalisation / résultat net (part du groupe)",
+       "target": 105.00270350810267,
+       "target_reason": null,
+       "peer_median": 71.44133000909518,
+       "peer_q1": 38.00797195581501,
+       "peer_q3": 149.5871942810087,
+       "peers_used": [
+        "ADI",
+        "ALAB",
+        "CRDO",
+        "ENTG",
+        "FSLR",
+        "KLAC",
+        "LSCC",
+        "MCHP"
+       ],
+       "premium_pct": 47.0,
+       "reason": null
+      },
+      "pfcf": {
+       "definition": "capitalisation / (flux d'exploitation − capex)",
+       "target": 97.95627844999868,
+       "target_reason": null,
+       "peer_median": 48.557663643223165,
+       "peer_q1": 36.920949418873306,
+       "peer_q3": 76.23640720025291,
+       "peers_used": [
+        "ADI",
+        "ALAB",
+        "CRDO",
+        "ENTG",
+        "FSLR",
+        "KLAC",
+        "LSCC",
+        "MCHP"
+       ],
+       "premium_pct": 101.7,
+       "reason": null
+      },
+      "pb": {
+       "definition": "capitalisation / fonds propres",
+       "target": 18.47867779140862,
+       "target_reason": null,
+       "peer_median": 7.65498966419897,
+       "peer_q1": 5.1961547825726715,
+       "peer_q3": 25.75127508603958,
+       "peers_used": [
+        "ADI",
+        "ALAB",
+        "CRDO",
+        "ENTG",
+        "FSLR",
+        "KLAC",
+        "LSCC",
+        "MCHP"
+       ],
+       "premium_pct": 141.4,
+       "reason": null
+      },
+      "ev_ebitda": {
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+       "target": null,
+       "target_reason": "missing_inputs",
+       "peer_median": 33.18300677251145,
+       "peer_q1": 19.826339837146612,
+       "peer_q3": 37.4191394472993,
+       "peers_used": [
+        "ENTG",
+        "FSLR",
+        "MCHP"
+       ],
+       "premium_pct": null,
+       "reason": null
+      }
+     }
+    },
+    "sector": {
+     "status": "missing_inputs",
+     "sector": "Information Technology",
+     "reason": null,
+     "taxonomy": "us-gaap",
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "metrics": {
+      "payout_ratio": {
+       "definition": "dividendes versés / résultat net",
+       "value": 0.45825388626881186,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      },
+      "fcf_dividend_coverage": {
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "value": 2.3391714098111986,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      },
+      "shares_change_pct": {
+       "definition": "variation du nombre d'actions d'un exercice à l'autre, en %",
+       "value": -1.0770963448346473,
+       "n": 0,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "percentile": null,
+       "reason": "fewer_than_twenty_sector_issuers"
+      }
+     },
+     "period_annual": "CY2025",
+     "period_instant": "CY2025Q4I",
+     "frames_requested": 13,
+     "issuers_in_frames": 6653,
+     "issuers_with_sector": 0
+    },
+    "definitions": {
+     "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+     "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "MPWR",
+   "family": "relative_valuation"
+  }
+ },
+ "panne_bandes": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "computed_at": "2026-12-07",
+    "currency": "USD",
+    "market_value_share_basis": "shares_outstanding_end",
+    "market_value_share_basis_reason": null,
+    "price_basis": {
+     "usable": false,
+     "reason": "price_source_unavailable",
+     "presentation_currency": "USD",
+     "quote_currency": null,
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": null,
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_source_unavailable",
+     "source": "yfinance"
+    },
+    "status": "undefined",
+    "as_of": null,
+    "bands": {
+     "pe": {
+      "definition": "capitalisation / résultat net (part du groupe)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "pfcf": {
+      "definition": "capitalisation / (flux d'exploitation − capex)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "pb": {
+      "definition": "capitalisation / fonds propres",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     },
+     "ev_ebitda": {
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+      "current": null,
+      "distribution": {
+       "n": 0,
+       "long_history": false,
+       "min": null,
+       "q1": null,
+       "median": null,
+       "q3": null,
+       "max": null,
+       "current_percentile": null
+      }
+     }
+    },
+    "current": {
+     "year": 2025,
+     "market_value_of_equity": null,
+     "reason": "price_source_unavailable",
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_source_unavailable",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_source_unavailable",
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_source_unavailable",
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "price_source_unavailable",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    "history": [
+     {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "market_value_of_equity": null,
+      "market_value_reason": "price_source_unavailable",
+      "multiples": {
+       "pe": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "capitalisation / résultat net (part du groupe)"
+       },
+       "pfcf": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "capitalisation / (flux d'exploitation − capex)"
+       },
+       "pb": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "capitalisation / fonds propres"
+       },
+       "ev_ebitda": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+       }
+      }
+     },
+     {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "market_value_of_equity": null,
+      "market_value_reason": "price_source_unavailable",
+      "multiples": {
+       "pe": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "capitalisation / résultat net (part du groupe)"
+       },
+       "pfcf": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "capitalisation / (flux d'exploitation − capex)"
+       },
+       "pb": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "capitalisation / fonds propres"
+       },
+       "ev_ebitda": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+       }
+      }
+     }
+    ],
+    "coverage": {
+     "years_served": 2,
+     "years_min": 2017,
+     "years_max": 2025,
+     "inputs_used": [
+      "net_income",
+      "stockholders_equity",
+      "operating_cash_flow",
+      "capex",
+      "operating_income",
+      "depreciation_amortization",
+      "long_term_debt",
+      "debt_current",
+      "long_term_debt_current",
+      "short_term_borrowings",
+      "cash_and_equivalents",
+      "shares_outstanding_end"
+     ],
+     "inputs_missing": [
+      "long_term_debt"
+     ]
+    },
+    "definitions": {
+     "pe": "capitalisation / résultat net (part du groupe)",
+     "pfcf": "capitalisation / (flux d'exploitation − capex)",
+     "pb": "capitalisation / fonds propres",
+     "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "SITM",
+   "family": "valuation_bands"
+  }
+ },
+ "panne_rendement": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "computed_at": "2026-12-07",
+    "currency": "USD",
+    "shares_concept": "shares_outstanding_diluted",
+    "shares_concept_reason": null,
+    "market_value_share_basis": "shares_outstanding_end",
+    "market_value_share_basis_reason": null,
+    "price_basis": {
+     "usable": false,
+     "reason": "price_source_unavailable",
+     "presentation_currency": "USD",
+     "quote_currency": null,
+     "annual_report_form": "10-K",
+     "price_source": "yfinance",
+     "price_series": null,
+     "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+     "price_cutoff": "2026-12-06"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_source_unavailable",
+     "source": "yfinance"
+    },
+    "status": "undefined",
+    "years": [
+     {
+      "year": 2025,
+      "period_end": "2025-12-31",
+      "dividends_paid": null,
+      "share_repurchases_gross": null,
+      "share_issuance_proceeds": 468683000.0,
+      "net_buybacks": {
+       "value": null,
+       "basis": null
+      },
+      "cash_returned_to_shareholders": null,
+      "market_value_of_equity": null,
+      "shareholder_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "cash_returned[2025]"
+       ],
+       "definition": "(dividendes versés + rachats nets) / capitalisation"
+      },
+      "dividend_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2025]"
+       ],
+       "definition": "dividendes versés / capitalisation"
+      },
+      "buyback_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "net_buybacks[2025]"
+       ],
+       "definition": "rachats nets / capitalisation"
+      },
+      "payout_ratio": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2025]",
+        "share_repurchases[2025]"
+       ],
+       "definition": "dividendes versés / résultat net"
+      },
+      "fcf_dividend_coverage": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2025]",
+        "share_repurchases[2025]"
+       ],
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "free_cash_flow": null
+      },
+      "shares": {
+       "concept": "shares_outstanding_diluted",
+       "value": 24967000.0,
+       "previous": 23118000.0,
+       "change_pct": 7.998096721169651,
+       "direction": "dilution"
+      }
+     },
+     {
+      "year": 2024,
+      "period_end": "2024-12-31",
+      "dividends_paid": null,
+      "share_repurchases_gross": null,
+      "share_issuance_proceeds": 50509000.0,
+      "net_buybacks": {
+       "value": null,
+       "basis": null
+      },
+      "cash_returned_to_shareholders": null,
+      "market_value_of_equity": null,
+      "shareholder_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "cash_returned[2024]"
+       ],
+       "definition": "(dividendes versés + rachats nets) / capitalisation"
+      },
+      "dividend_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2024]"
+       ],
+       "definition": "dividendes versés / capitalisation"
+      },
+      "buyback_yield": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "net_buybacks[2024]"
+       ],
+       "definition": "rachats nets / capitalisation"
+      },
+      "payout_ratio": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2024]",
+        "share_repurchases[2024]"
+       ],
+       "definition": "dividendes versés / résultat net"
+      },
+      "fcf_dividend_coverage": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "dividends_paid[2024]",
+        "share_repurchases[2024]"
+       ],
+       "definition": "(flux d'exploitation − capex) / dividendes versés",
+       "free_cash_flow": null
+      },
+      "shares": {
+       "concept": "shares_outstanding_diluted",
+       "value": 23118000.0,
+       "previous": 22188000.0,
+       "change_pct": 4.191454840454299,
+       "direction": "dilution"
+      }
+     }
+    ],
+    "coverage": {
+     "years_served": 2,
+     "years_min": 2018,
+     "years_max": 2025,
+     "years_with_shareholder_yield": 0,
+     "inputs_used": [
+      "capex",
+      "dividends_paid",
+      "net_income",
+      "operating_cash_flow",
+      "share_issuance_proceeds",
+      "share_repurchases",
+      "shares_outstanding_diluted",
+      "shares_outstanding_end"
+     ],
+     "inputs_missing": [
+      "dividends_paid",
+      "share_repurchases"
+     ]
+    },
+    "definitions": {
+     "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+     "net_buybacks": "rachats bruts − produit d'émission d'actions quand l'émetteur le tague, sinon rachats bruts (`basis` le dit)",
+     "payout_ratio": "dividendes versés / résultat net",
+     "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+     "shares_change_pct": "variation du nombre d'actions (shares_outstanding_diluted) d'un exercice à l'autre, en pourcentage",
+     "source": "docs/relative-valuation.md"
+    }
+   },
+   "symbol": "SITM",
+   "family": "shareholder_returns"
+  }
+ },
+ "panne_qualite": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "SiTime Corporation",
+    "cik": "0001451809",
+    "cik_source": {
+     "cik": "0001451809",
+     "entity_name": "SiTime Corporation",
+     "origin": "company_tickers_json",
+     "substituted": false
+    },
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "balance_sheet": "classified",
+    "issuer": {
+     "sic": 3674,
+     "sic_description": "Semiconductors & Related Devices"
+    },
+    "market_data": {
+     "status": "unavailable",
+     "reason": "price_source_unavailable",
+     "source": "yfinance"
+    },
+    "notice": "Scores de la littérature, pas des verdicts. Les seuils sont des références publiées ; aucune conclusion n'en est tirée ici.",
+    "ratios_unit": "fraction (0.25 = 25 %)",
+    "definitions": {
+     "dupont_3": {
+      "formula": "ROE = (NI/Rev) × (Rev/TA) × (TA/E)",
+      "inputs": [
+       "net_income[t]",
+       "revenues[t]",
+       "assets[t]",
+       "stockholders_equity[t]"
+      ],
+      "doc": "docs/quality-scores.md#dupont-3",
+      "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+     },
+     "dupont_5": {
+      "formula": "ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/TA) × (TA/E)",
+      "inputs": [
+       "net_income[t]",
+       "pretax_income[t]",
+       "operating_income[t]",
+       "revenues[t]",
+       "assets[t]",
+       "stockholders_equity[t]"
+      ],
+      "doc": "docs/quality-scores.md#dupont-5",
+      "reference": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier"
+     },
+     "roic": {
+      "formula": "EBIT × (1 − taux effectif borné) / (E + dette LT + dette courante − trésorerie)",
+      "inputs": [
+       "operating_income[t]",
+       "income_tax[t]",
+       "pretax_income[t]",
+       "stockholders_equity[t]",
+       "long_term_debt[t]",
+       "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+       "cash_and_equivalents[t]"
+      ],
+      "doc": "docs/quality-scores.md#roic",
+      "reference": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi"
+     },
+     "piotroski": {
+      "formula": "somme de 9 critères binaires ; score servi avec le nombre de critères évalués",
+      "inputs": [
+       "net_income[t, t-1]",
+       "operating_cash_flow[t]",
+       "assets[t, t-1, t-2]",
+       "long_term_debt[t, t-1]",
+       "assets_current[t, t-1]",
+       "liabilities_current[t, t-1]",
+       "shares_outstanding_end[t, t-1]",
+       "gross_profit[t, t-1]",
+       "revenues[t, t-1]"
+      ],
+      "doc": "docs/quality-scores.md#piotroski",
+      "reference": "Piotroski (2000), Journal of Accounting Research 38"
+     },
+     "altman_z": {
+      "formula": "1,2·X1 + 1,4·X2 + 3,3·X3 + 0,6·X4 + 1,0·X5 ; X4 = capitalisation / passif total",
+      "reference_thresholds": [
+       1.81,
+       2.99
+      ],
+      "calibration_population": "industriels cotés (SIC 2000-3999)",
+      "inputs": [
+       "assets_current[t]",
+       "liabilities_current[t]",
+       "retained_earnings[t]",
+       "operating_income[t]",
+       "liabilities[t]",
+       "revenues[t]",
+       "assets[t]",
+       "shares_outstanding_end[t]",
+       "cours de clôture à la fin d'exercice"
+      ],
+      "doc": "docs/quality-scores.md#altman-z",
+      "reference": "Altman (1968), Journal of Finance 23(4)"
+     },
+     "altman_z2": {
+      "formula": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4 ; X4 = fonds propres comptables / passif total",
+      "reference_thresholds": [
+       1.1,
+       2.6
+      ],
+      "calibration_population": "non-industriels et émetteurs émergents",
+      "inputs": [
+       "assets_current[t]",
+       "liabilities_current[t]",
+       "retained_earnings[t]",
+       "operating_income[t]",
+       "stockholders_equity[t]",
+       "liabilities[t]",
+       "assets[t]"
+      ],
+      "doc": "docs/quality-scores.md#altman-z2",
+      "reference": "Altman (1995) ; Altman & Hotchkiss (2006)"
+     },
+     "beneish": {
+      "formula": "−4,84 + 0,920·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI",
+      "inputs": [
+       "accounts_receivable[t, t-1]",
+       "revenues[t, t-1]",
+       "gross_profit[t, t-1]",
+       "assets_current[t, t-1]",
+       "ppe_net[t, t-1]",
+       "assets[t, t-1]",
+       "depreciation_amortization[t, t-1]",
+       "sga[t, t-1]",
+       "liabilities_current[t, t-1]",
+       "long_term_debt[t, t-1]",
+       "net_income[t]",
+       "operating_cash_flow[t]"
+      ],
+      "reference_thresholds": [
+       -1.78
+      ],
+      "doc": "docs/quality-scores.md#beneish",
+      "reference": "Beneish (1999), Financial Analysts Journal 55(5)"
+     },
+     "sloan_cash_flow": {
+      "formula": "(NI − CFO) / actif moyen",
+      "inputs": [
+       "net_income[t]",
+       "operating_cash_flow[t]",
+       "assets[t, t-1]"
+      ],
+      "doc": "docs/quality-scores.md#sloan-cash-flow",
+      "reference": "Sloan (1996), The Accounting Review 71(3)"
+     },
+     "sloan_balance_sheet": {
+      "formula": "[(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen",
+      "inputs": [
+       "assets_current[t, t-1]",
+       "cash_and_equivalents[t, t-1]",
+       "liabilities_current[t, t-1]",
+       "debt_current | long_term_debt_current | short_term_borrowings [t, t-1]",
+       "income_taxes_payable[t, t-1]",
+       "depreciation_amortization[t]",
+       "assets[t, t-1]"
+      ],
+      "doc": "docs/quality-scores.md#sloan-balance-sheet",
+      "reference": "Sloan (1996), The Accounting Review 71(3)"
+     },
+     "interest_coverage": {
+      "formula": "EBIT / charge d'intérêts",
+      "inputs": [
+       "operating_income[t]",
+       "interest_expense[t]"
+      ],
+      "doc": "docs/quality-scores.md#interest-coverage",
+      "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+     },
+     "net_debt_to_ebitda": {
+      "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+      "inputs": [
+       "operating_income[t]",
+       "depreciation_amortization[t]",
+       "long_term_debt[t]",
+       "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+       "cash_and_equivalents[t]"
+      ],
+      "doc": "docs/quality-scores.md#net-debt-to-ebitda",
+      "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+     },
+     "gross_debt_to_ebitda": {
+      "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+      "inputs": [
+       "operating_income[t]",
+       "depreciation_amortization[t]",
+       "long_term_debt[t]",
+       "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"
+      ],
+      "doc": "docs/quality-scores.md#gross-debt-to-ebitda",
+      "reference": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et Fundamentals of Credit Analysis (dette / EBITDA)"
+     }
+    },
+    "input_tags": {
+     "net_income": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:NetIncomeLoss"
+      }
+     ],
+     "revenues": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+      }
+     ],
+     "assets": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:Assets"
+      }
+     ],
+     "stockholders_equity": [
+      {
+       "from": 2017,
+       "to": 2025,
+       "tag": "us-gaap:StockholdersEquity"
+      }
+     ],
+     "pretax_income": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      }
+     ],
+     "operating_income": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:OperatingIncomeLoss"
+      }
+     ],
+     "income_tax": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:IncomeTaxExpenseBenefit"
+      }
+     ],
+     "long_term_debt": [],
+     "debt_current": [],
+     "long_term_debt_current": [
+      {
+       "from": 2018,
+       "to": 2019,
+       "tag": "us-gaap:LongTermDebtCurrent"
+      }
+     ],
+     "short_term_borrowings": [
+      {
+       "from": 2018,
+       "to": 2019,
+       "tag": "us-gaap:ShortTermBorrowings"
+      }
+     ],
+     "cash_and_equivalents": [
+      {
+       "from": 2020,
+       "to": 2025,
+       "tag": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+      }
+     ],
+     "operating_cash_flow": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+      }
+     ],
+     "assets_current": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:AssetsCurrent"
+      }
+     ],
+     "liabilities_current": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:LiabilitiesCurrent"
+      }
+     ],
+     "shares_outstanding_end": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:CommonStockSharesOutstanding"
+      }
+     ],
+     "gross_profit": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:GrossProfit"
+      }
+     ],
+     "retained_earnings": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:RetainedEarningsAccumulatedDeficit"
+      }
+     ],
+     "liabilities": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:Liabilities"
+      }
+     ],
+     "accounts_receivable": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:AccountsReceivableNetCurrent"
+      }
+     ],
+     "ppe_net": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:PropertyPlantAndEquipmentNet"
+      }
+     ],
+     "depreciation_amortization": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:DepreciationDepletionAndAmortization"
+      }
+     ],
+     "sga": [
+      {
+       "from": 2018,
+       "to": 2025,
+       "tag": "us-gaap:SellingGeneralAndAdministrativeExpense"
+      }
+     ],
+     "income_taxes_payable": [],
+     "interest_expense": [
+      {
+       "from": 2018,
+       "to": 2020,
+       "tag": "us-gaap:InterestExpense"
+      }
+     ]
+    },
+    "years": [
+     {
+      "fiscal_year": 2025,
+      "fiscal_period_end": "2025-12-31",
+      "dupont": {
+       "three_factor": {
+        "value": -0.037107479618260795,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "dupont_3",
+        "net_margin": -0.13133839466111552,
+        "asset_turnover": 0.252305748285895,
+        "equity_multiplier": 1.1198055323469833
+       },
+       "five_factor": {
+        "value": null,
+        "status": "undefined",
+        "reason": "non_positive_pretax_or_operating_income",
+        "missing_inputs": [],
+        "definition": "dupont_5",
+        "tax_burden": null,
+        "interest_burden": null,
+        "operating_margin": null,
+        "asset_turnover": null,
+        "equity_multiplier": null
+       }
+      },
+      "roic": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": "current_debt_not_reported",
+       "missing_inputs": [
+        "long_term_debt[2025]",
+        "current_debt[2025]"
+       ],
+       "definition": "roic",
+       "nopat": null,
+       "invested_capital": null,
+       "tax_rate_effective": null,
+       "tax_rate_applied": null,
+       "tax_rate_bounded": null,
+       "current_debt_basis": null
+      },
+      "piotroski": {
+       "value": 6,
+       "status": "partial",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "long_term_debt[2025]"
+       ],
+       "definition": "piotroski",
+       "score": 6,
+       "criteria_evaluated": 7,
+       "criteria_total": 9,
+       "complete": false,
+       "criteria": {
+        "roa_positive": {
+         "value": -0.048480212077621675,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_positive": {
+         "value": 0.09848365856497307,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "roa_improving": {
+         "value": 0.049872916012299026,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_exceeds_net_income": {
+         "value": 0.14696387064259475,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "leverage_not_increasing": {
+         "value": null,
+         "passed": null,
+         "status": "missing_inputs",
+         "reason": null,
+         "missing_inputs": [
+          "long_term_debt[2025]",
+          "long_term_debt[2024]"
+         ]
+        },
+        "current_ratio_improving": {
+         "value": 6.2835318639202855,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "no_share_issuance": {
+         "value": null,
+         "passed": null,
+         "status": "undefined",
+         "reason": "split_plan_unavailable",
+         "missing_inputs": []
+        },
+        "gross_margin_improving": {
+         "value": 0.020164124284784996,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "asset_turnover_improving": {
+         "value": 0.15613650710276814,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        }
+       }
+      },
+      "altman": {
+       "z": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "altman_z",
+        "x1": null,
+        "x2": null,
+        "x3": null,
+        "x4": null,
+        "x5": null,
+        "position": null,
+        "market_value_of_equity": null
+       },
+       "z_double_prime": {
+        "value": 12.234444480861557,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "altman_z2",
+        "x1": 0.6683205903457097,
+        "x2": -0.17371141863861794,
+        "x3": -0.05173248762839857,
+        "x4": 8.346859952208032,
+        "position": "above_upper_reference_threshold"
+       }
+      },
+      "beneish": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2025]",
+        "long_term_debt[2024]"
+       ],
+       "definition": "beneish",
+       "variables": {
+        "dsri": 0.731449038845066,
+        "gmi": 0.9623580581368346,
+        "aqi": 0.6356032480853911,
+        "sgi": 1.6115680054465533,
+        "depi": 0.9660414710908649,
+        "sgai": 0.7076590565035121,
+        "lvgi": null,
+        "tata": -0.1004534644732096
+       },
+       "missing_variables": [
+        "lvgi"
+       ],
+       "position": null
+      },
+      "sloan": {
+       "cash_flow": {
+        "value": -0.11933707031103044,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "sloan_cash_flow"
+       },
+       "balance_sheet": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": "current_debt_not_reported",
+        "missing_inputs": [
+         "income_taxes_payable[2025]",
+         "income_taxes_payable[2024]",
+         "current_debt[2025]",
+         "current_debt[2024]"
+        ],
+        "definition": "sloan_balance_sheet",
+        "current_debt_basis": null
+       }
+      },
+      "solvency": {
+       "interest_coverage": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "interest_expense[2025]"
+        ],
+        "definition": "interest_coverage"
+       },
+       "net_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2025]"
+        ],
+        "definition": "net_debt_to_ebitda"
+       },
+       "gross_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2025]"
+        ],
+        "definition": "gross_debt_to_ebitda"
+       },
+       "ebitda": -26789000.0,
+       "gross_debt": null,
+       "net_debt": null,
+       "current_debt_basis": null,
+       "current_debt_reason": "current_debt_not_reported"
+      }
+     },
+     {
+      "fiscal_year": 2024,
+      "fiscal_period_end": "2024-12-31",
+      "dupont": {
+       "three_factor": {
+        "value": -0.133769413150136,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "dupont_3",
+        "net_margin": -0.4617779246856145,
+        "asset_turnover": 0.2290467693983563,
+        "equity_multiplier": 1.2647348435586285
+       },
+       "five_factor": {
+        "value": null,
+        "status": "undefined",
+        "reason": "non_positive_pretax_or_operating_income",
+        "missing_inputs": [],
+        "definition": "dupont_5",
+        "tax_burden": null,
+        "interest_burden": null,
+        "operating_margin": null,
+        "asset_turnover": null,
+        "equity_multiplier": null
+       }
+      },
+      "roic": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": "current_debt_not_reported",
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "current_debt[2024]"
+       ],
+       "definition": "roic",
+       "nopat": null,
+       "invested_capital": null,
+       "tax_rate_effective": null,
+       "tax_rate_applied": null,
+       "tax_rate_bounded": null,
+       "current_debt_basis": null
+      },
+      "piotroski": {
+       "value": 4,
+       "status": "partial",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2023]",
+        "long_term_debt[2024]"
+       ],
+       "definition": "piotroski",
+       "score": 4,
+       "criteria_evaluated": 7,
+       "criteria_total": 9,
+       "complete": false,
+       "criteria": {
+        "roa_positive": {
+         "value": -0.0983531280899207,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_positive": {
+         "value": 0.024367357618030373,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "roa_improving": {
+         "value": 0.008938749514606784,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "cfo_exceeds_net_income": {
+         "value": 0.12272048570795108,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "leverage_not_increasing": {
+         "value": null,
+         "passed": null,
+         "status": "missing_inputs",
+         "reason": null,
+         "missing_inputs": [
+          "long_term_debt[2024]",
+          "long_term_debt[2023]"
+         ]
+        },
+        "current_ratio_improving": {
+         "value": -0.11730689139590937,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "no_share_issuance": {
+         "value": null,
+         "passed": null,
+         "status": "undefined",
+         "reason": "split_plan_unavailable",
+         "missing_inputs": []
+        },
+        "gross_margin_improving": {
+         "value": -0.05456503135691337,
+         "passed": false,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        },
+        "asset_turnover_improving": {
+         "value": 0.02115483046967539,
+         "passed": true,
+         "status": "computed",
+         "reason": null,
+         "missing_inputs": []
+        }
+       }
+      },
+      "altman": {
+       "z": {
+        "value": null,
+        "status": "undefined",
+        "reason": "price_source_unavailable",
+        "missing_inputs": [],
+        "definition": "altman_z",
+        "x1": null,
+        "x2": null,
+        "x3": null,
+        "x4": null,
+        "x5": null,
+        "position": null,
+        "market_value_of_equity": null
+       },
+       "z_double_prime": {
+        "value": 5.649782019487456,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "altman_z2",
+        "x1": 0.4922386234842518,
+        "x2": -0.20566037522642291,
+        "x3": -0.13022072208994992,
+        "x4": 3.777364500107968,
+        "position": "above_upper_reference_threshold"
+       }
+      },
+      "beneish": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "long_term_debt[2023]"
+       ],
+       "definition": "beneish",
+       "variables": {
+        "dsri": 1.241622878287627,
+        "gmi": 1.1058450069951602,
+        "aqi": 1.0151690273614205,
+        "sgi": 1.4076864847596757,
+        "depi": 0.8523915415903418,
+        "sgai": 0.8642370179953248,
+        "lvgi": null,
+        "tata": -0.13197334565782143
+       },
+       "missing_variables": [
+        "lvgi"
+       ],
+       "position": null
+      },
+      "sloan": {
+       "cash_flow": {
+        "value": -0.1271788405143735,
+        "status": "computed",
+        "reason": null,
+        "missing_inputs": [],
+        "definition": "sloan_cash_flow"
+       },
+       "balance_sheet": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": "current_debt_not_reported",
+        "missing_inputs": [
+         "income_taxes_payable[2024]",
+         "income_taxes_payable[2023]",
+         "current_debt[2024]",
+         "current_debt[2023]"
+        ],
+        "definition": "sloan_balance_sheet",
+        "current_debt_basis": null
+       }
+      },
+      "solvency": {
+       "interest_coverage": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "interest_expense[2024]"
+        ],
+        "definition": "interest_coverage"
+       },
+       "net_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2024]"
+        ],
+        "definition": "net_debt_to_ebitda"
+       },
+       "gross_debt_to_ebitda": {
+        "value": null,
+        "status": "missing_inputs",
+        "reason": null,
+        "missing_inputs": [
+         "long_term_debt[2024]"
+        ],
+        "definition": "gross_debt_to_ebitda"
+       },
+       "ebitda": -85168000.0,
+       "gross_debt": null,
+       "net_debt": null,
+       "current_debt_basis": null,
+       "current_debt_reason": "current_debt_not_reported"
+      }
+     }
+    ],
+    "coverage": {
+     "years_available": 8,
+     "years_served": 2,
+     "scores_computed": {
+      "dupont_3": 8,
+      "dupont_5": 2,
+      "roic": 0,
+      "piotroski_complete": 0,
+      "piotroski_any": 7,
+      "altman_z": 0,
+      "altman_z2": 8,
+      "beneish": 0,
+      "sloan_cash_flow": 7,
+      "sloan_balance_sheet": 0,
+      "interest_coverage": 3,
+      "net_debt_to_ebitda": 0,
+      "gross_debt_to_ebitda": 0
+     }
+    },
+    "computed_at": "2026-12-07"
+   },
+   "symbol": "SITM",
+   "family": "quality",
+   "shelf_registration": {
+    "source": "sec_submissions",
+    "meaning": "capacity_to_issue_not_an_issuance",
+    "rule": "17 CFR 230.415(a)(5)",
+    "forms_read": [
+     "S-3",
+     "S-3ASR",
+     "F-3",
+     "F-3ASR"
+    ],
+    "as_of": "2026-12-07",
+    "window_start": "2023-12-07",
+    "index_complete_for_window": true,
+    "registrations": [
+     {
+      "form": "S-3ASR",
+      "filing_date": "2024-02-26",
+      "file_number": "333-277373",
+      "accession_number": "0001193125-24-046345",
+      "automatic": true,
+      "effective_date": "2024-02-26",
+      "effective_date_basis": "automatic_shelf_effective_on_filing",
+      "three_year_limit": "2027-02-26",
+      "three_year_limit_unavailable_reason": null
+     }
+    ]
+   },
+   "shelf_registration_unavailable_reason": null,
+   "auditor": {
+    "source": "sec_xbrl_dei",
+    "report": {
+     "form": "10-K",
+     "filing_date": "2026-02-11",
+     "report_date": "2025-12-31",
+     "accession_number": "0001451809-26-000012",
+     "cik": "0001451809",
+     "edgar_url": "https://www.sec.gov/Archives/edgar/data/1451809/0001451809-26-000012-index.html"
+    },
+    "cik_basis": "company_tickers_table",
+    "auditors": [
+     {
+      "name": "Deloitte & Touche LLP",
+      "firm_id": "34",
+      "location": "San Jose, California"
+     }
+    ],
+    "auditors_unavailable_reason": null,
+    "icfr_auditor_attestation": true,
+    "icfr_auditor_attestation_unavailable_reason": null
+   },
+   "auditor_unavailable_reason": null,
+   "atm_program": {
+    "source": "sec_full_text_search",
+    "meaning": "mention_of_an_at_the_market_program_not_an_issuance",
+    "phrases": [
+     "\"at-the-market\"",
+     "\"at the market offering\""
+    ],
+    "as_of": "2026-12-07",
+    "window_start": "2023-12-07",
+    "search_complete": true,
+    "prospectus_supplements": {
+     "forms_read": [
+      "424B5"
+     ],
+     "count": 5,
+     "count_unavailable_reason": null,
+     "filings": [
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2026-05-21",
+       "accession_number": "0001193125-26-233298",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526233298/0001193125-26-233298-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2026-05-19",
+       "accession_number": "0001193125-26-229648",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312526229648/0001193125-26-229648-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2025-06-26",
+       "accession_number": "0001193125-25-149105",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312525149105/0001193125-25-149105-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2025-06-24",
+       "accession_number": "0001193125-25-145718",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312525145718/0001193125-25-145718-index.htm"
+      },
+      {
+       "form": "424B5",
+       "root_form": "424B5",
+       "filing_date": "2024-02-27",
+       "accession_number": "0001193125-24-047936",
+       "url": "https://www.sec.gov/Archives/edgar/data/1451809/000119312524047936/0001193125-24-047936-index.htm"
+      }
+     ]
+    },
+    "registrations": {
+     "forms_read": [
+      "S-3",
+      "S-3ASR",
+      "F-3",
+      "F-3ASR"
+     ],
+     "count": 0,
+     "count_unavailable_reason": null,
+     "filings": []
+    }
+   },
+   "atm_program_unavailable_reason": null
+  }
+ }
+}
