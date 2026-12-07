@@ -47,6 +47,7 @@ import {
 } from '../components/overview/tearSheetLabels.js';
 import { qualityReasonLabel, statusLabel } from '../components/quality/labels.js';
 import { marketStateText } from './marketState.js';
+import { yearRangeNote } from './yearRange.js';
 
 export const GARCH_NATURE = 'garch_1_1_one_day_annualized';
 export const INSIDERS_NATURE = 'insiders_incl_large_holders';
@@ -115,6 +116,10 @@ function notesFor(concept, e) {
     // Traduit mot pour mot (F96), code inconnu tel quel.
     const state = marketStateText(e.market_state);
     if (state) notes.push(`${MARKET_STATE_PREFIX} : ${state}`);
+  }
+  if ((concept === 'high_52w' || concept === 'low_52w') && !isMissing(e.value)) {
+    const n = yearRangeNote(e.high_low_52w_basis, e.high_low_52w_basis_unavailable_reason);
+    if (n) notes.push(n);
   }
   if (e.tool === 'ticker_quality' && !isMissing(e.value)) {
     const n = ACCOUNTS_NOTE(e.fiscal_year ?? null, e.currency ?? null);

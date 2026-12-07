@@ -1,6 +1,7 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import PositionBar from '../shared/PositionBar';
 import DiscardedQuoteNote from '../shared/DiscardedQuoteNote';
+import YearRangeNote from '../shared/YearRangeNote';
 import ClosesBasisNote from './ClosesBasisNote';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { veil } from '../../../theme/useThemeColors';
@@ -181,6 +182,7 @@ export default function EurUsdHero({ data }) {
 
       <div className="mt-3">
         <ClosesBasisNote subject="Plage sur 52 semaines" items={[{ label: 'EUR / USD', entry: pair }]} />
+        <YearRangeNote items={[{ label: 'EUR / USD', entry: pair }]} />
       </div>
     </div>
   );

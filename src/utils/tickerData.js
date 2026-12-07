@@ -84,6 +84,9 @@ export function extractQuote(response) {
     marketCap: pick(d, 'marketCap'),
     yearHigh: pick(d, 'yearHigh', 'fiftyTwoWeekHigh'),
     yearLow: pick(d, 'yearLow', 'fiftyTwoWeekLow'),
+    // Clôtures ou séance (back D133), lu par `yearRangeLine`.
+    yearRangeBasis: pick(d, 'high_low_52w_basis'),
+    yearRangeBasisReason: pick(d, 'high_low_52w_basis_unavailable_reason'),
     priceAvg50: pick(d, 'priceAvg50', 'fiftyDayAverage'),
     priceAvg200: pick(d, 'priceAvg200', 'twoHundredDayAverage'),
     volume: pick(d, 'volume', 'regularMarketVolume'),

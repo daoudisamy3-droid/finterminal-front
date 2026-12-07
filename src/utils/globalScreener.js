@@ -102,6 +102,8 @@ export function contractView(payload) {
       sourceKindLabel: null,
       referential: null,
       referentialLabel: null,
+      yearRangeBasis: null,
+      yearRangeBasisReason: null,
       source: null,
       note: null,
     };
@@ -116,6 +118,8 @@ export function contractView(payload) {
     sourceKindLabel: sourceKindLabel(payload.source_kind),
     referential: payload.referential ?? null,
     referentialLabel: referentialLabel(payload.referential),
+    yearRangeBasis: payload.high_low_52w_basis ?? null,
+    yearRangeBasisReason: payload.high_low_52w_basis_unavailable_reason ?? null,
     source: payload.source ?? null,
     note: payload.note ?? null,
   };
