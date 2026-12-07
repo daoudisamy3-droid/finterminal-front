@@ -1,0 +1,139 @@
+"""Produit `scripts/fixtures/summary_realise_2026_12_07.json` (F99).
+
+Copié ici pour la traçabilité ; il ne tourne PAS depuis le front. Lancé depuis
+la racine de `finterminal-back` (`main` après `#951`, D132) :
+
+    .venv/Scripts/python <ce fichier> <chemin du json>
+
+La VRAIE route `GET /portfolio/summary` est montée avec le vrai routeur et
+appelée par HTTP, sur une base SQLite EN MÉMOIRE (jamais la production) remplie
+d'opérations d'EXEMPLE ; cours, dividendes et change viennent du vrai
+`YFinanceService` et du vrai `FXService` (réseau réel).
+
+Cas :
+- `partial` : RIO achetée deux fois puis allégée (ligne OUVERTE au résultat
+  réalisé non nul), KO achetée puis vendue en entier (ligne fermée), AIXA.DE
+  détenue sans vente ;
+- `fx_unknown` : le carnet `partial`, la vente de KO sans taux de change ;
+- `before_v16` : DÉRIVÉ de `partial`, `shape_version` remis à `v15` et les
+  `realized_pnl_*` des lignes ouvertes retirés (serveur d'avant D132).
+"""
+
+import asyncio
+import copy
+import json
+import os
+import sys
+from datetime import date
+
+sys.path.insert(0, os.getcwd())
+
+import httpx
+from fastapi import FastAPI
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.cache import Cache
+from app.db.database import get_db
+from app.db.models import Base, Transaction
+from app.routes import portfolio as routes
+from app.services.ecb import EcbClient
+from app.services.fx import FXService
+from app.services.portfolio_service import PortfolioService
+from app.services.yfinance_service import YFinanceService
+
+
+def op(d, kind, ticker, quantity, price, currency, fx, fees=1.0):
+    gross = quantity * price
+    return Transaction(
+        date=d, transaction_type=kind, ticker=ticker,
+        company=f"Société d'exemple {ticker}", quantity=quantity, unit_price=price,
+        currency=currency, fees=fees, fx_rate_to_eur=fx,
+        net_cash_flow=-(gross + fees) if kind == "BUY" else gross - fees,
+    )
+
+
+def rio():
+    return [
+        op(date(2026, 3, 2), "BUY", "RIO", 2, 60.0, "USD", 0.86),
+        op(date(2026, 6, 1), "BUY", "RIO", 1, 66.0, "USD", 0.88),
+        op(date(2026, 9, 1), "SELL", "RIO", 1, 72.0, "USD", 0.85),
+    ]
+
+
+def aixa():
+    return op(date(2026, 3, 9), "BUY", "AIXA.DE", 3, 20.0, "EUR", 1.0)
+
+
+def ko(sell_fx=0.85):
+    return [
+        op(date(2026, 4, 1), "BUY", "KO", 2, 75.0, "USD", 0.86),
+        op(date(2026, 5, 4), "SELL", "KO", 2, 70.0, "USD", sell_fx),
+    ]
+
+
+async def call(rows):
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    factory = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+    async with factory() as s:
+        s.add_all(rows)
+        await s.commit()
+    cache = Cache()
+    ecb = EcbClient(cache=cache)
+    fx = FXService(cache=cache, ecb=ecb)
+    yf = YFinanceService(cache=cache)
+    app = FastAPI()
+    app.include_router(routes.router)
+    app.state.portfolio = PortfolioService(cache=cache, fx=fx, yfinance=yf)
+
+    async def _db():
+        async with factory() as db:
+            yield db
+
+    app.dependency_overrides[get_db] = _db
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://exemple") as c:
+        r = await c.get("/api/v1/portfolio/summary", timeout=300)
+    await ecb.close()
+    await engine.dispose()
+    return {"_http_status": r.status_code, "body": r.json()}
+
+
+async def main(out_path):
+    partial = await call([*rio(), aixa(), *ko()])
+    before = copy.deepcopy(partial)
+    before["body"]["shape_version"] = "v15"
+    for pos in before["body"]["open_positions"]:
+        pos.pop("realized_pnl_native", None)
+        pos.pop("realized_pnl_eur", None)
+    before["_derived"] = "partial en v15, sans realized_pnl_* sur les lignes ouvertes"
+    out = {
+        "_provenance": (
+            "route reelle GET /portfolio/summary du back (main apres #951), le "
+            f"{date.today().isoformat()} ; base SQLite en memoire, operations d'exemple, cours et "
+            "change reels ; voir gen_summary_realise_2026_12_07.py"
+        ),
+        "partial": partial,
+        "fx_unknown": await call([*rio(), aixa(), *ko(sell_fx=None)]),
+        "before_v16": before,
+    }
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    for key, case in out.items():
+        if key.startswith("_"):
+            continue
+        body = case["body"]
+        lines = [
+            (p["ticker"], p.get("realized_pnl_eur"))
+            for p in body["open_positions"] + body["closed_positions"]
+        ]
+        sys.stdout.write(
+            f"{key} {case['_http_status']} {body['shape_version']} "
+            f"total={body['totals']['realized_pnl_eur']} {lines}\n"
+        )
+
+
+if __name__ == "__main__":
+    asyncio.run(main(sys.argv[1]))

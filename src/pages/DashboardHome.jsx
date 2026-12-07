@@ -7,8 +7,10 @@ import {
 } from '../components/ui';
 import PositionCard from '../components/dashboard/PositionCard';
 import AllLinesDetails from '../components/portfolio/AllLinesDetails';
+import RealizedNotes from '../components/portfolio/RealizedNotes';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { allLinesView } from '../utils/allLines';
+import { realizedView } from '../utils/realizedPnl';
 import { formatCurrency } from '../utils/format';
 import { formatDateLong } from '../utils/date';
 
@@ -75,11 +77,7 @@ function DashboardContent({ data }) {
       )}
 
       {closedPositions.length > 0 && (
-        <ClosedPositions
-          positions={closedPositions}
-          totals={totals}
-          shapeVersion={data.shape_version}
-        />
+        <ClosedPositions positions={closedPositions} summary={data} />
       )}
 
       <PopularTickers />
@@ -185,8 +183,11 @@ function EmptyHero({ hasError }) {
   );
 }
 
-function ClosedPositions({ positions, totals, shapeVersion }) {
-  const realized = totals?.realized_pnl_eur;
+function ClosedPositions({ positions, summary }) {
+  // F99 : la règle de change du total, et les ventes de lignes encore
+  // détenues qu'il compte (D132) — elles ne sont pas dans la liste ci-dessous.
+  const view = realizedView(summary);
+  const realized = view.value;
 
   return (
     <section>
@@ -234,14 +235,7 @@ function ClosedPositions({ positions, totals, shapeVersion }) {
             </div>
           ))}
         </div>
-        {/* Même règle que le « Détail du P&L » de la Synthèse : en `v15`, deux
-            changes pour les mêmes ventes. La note tombe avec D132. */}
-        {shapeVersion === 'v15' && (
-          <p className="px-4 py-2.5 border-t border-border text-xxs text-text-tertiary leading-relaxed">
-            Montants convertis au change d’aujourd’hui ; « Lignes vendues », plus haut, compte chaque
-            opération au change de son jour.
-          </p>
-        )}
+        <RealizedNotes view={view} className="px-4 py-2.5 border-t border-border" />
       </div>
     </section>
   );

@@ -14,6 +14,13 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import { allLinesView } from '../src/utils/allLines.js';
+import {
+  NO_RATE,
+  RULE_OPERATION,
+  RULE_READING,
+  openLineRealizedText,
+  realizedView,
+} from '../src/utils/realizedPnl.js';
 import { formatCurrency } from '../src/utils/format.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -90,6 +97,56 @@ check('accueil et portefeuille', [home, page].map((s) => s.includes('allLinesVie
 check('plus de totals.total_pnl_*', [home, page].some((s) => /totals\?*\.total_pnl_/.test(s)), false);
 const util = strip(read('src/utils/allLines.js'));
 check('aucune somme dans la vue', /\.reduce\(|total_pnl|realized_pnl|\?\? 0/.test(util), false);
+
+// F99 — le « P&L réalisé » au change de chaque opération (back D132, `v16`).
+// Fixture : `fixtures/summary_realise_2026_12_07.json`, même route, opérations
+// d'exemple (`gen_summary_realise_2026_12_07.py`).
+const RZ = JSON.parse(readFileSync(join(HERE, 'fixtures', 'summary_realise_2026_12_07.json'), 'utf-8'));
+const rz = (k) => realizedView(RZ[k].body);
+
+console.log('\nF99 — la fixture du réalisé sort de la vraie route');
+check('trois réponses à 200', ['partial', 'fx_unknown', 'before_v16'].map((k) => RZ[k]._http_status), [200, 200, 200]);
+check('v16, sauf le serveur d’avant', ['partial', 'fx_unknown', 'before_v16'].map((k) => RZ[k].body.shape_version), ['v16', 'v16', 'v15']);
+
+console.log('\nF99 — le montant servi, sa règle de change');
+const p = rz('partial');
+const pBody = RZ.partial.body;
+check('montant servi, rien de recalculé', p.value, pBody.totals.realized_pnl_eur);
+check('règle dite : chaque opération, hors dividendes', p.rule, RULE_OPERATION);
+check('aucune raison quand il est servi', p.reason, null);
+
+console.log('\nF99 — une ligne encore détenue, allégée, le montre');
+const rio = pBody.open_positions.find((r) => r.ticker === 'RIO');
+check('RIO est ouverte, au résultat de vente non nul', [rio.quantity > 0, rio.realized_pnl_eur !== 0], [true, true]);
+check('elle est nommée sous le total', p.partialSales.map((s) => s.ticker), ['RIO']);
+check('avec son montant servi', p.partialNote, `Compte aussi les ventes de lignes encore détenues : RIO ${signed(rio.realized_pnl_eur)}.`);
+check('sa cellule le dit, hors du P&L de la ligne', openLineRealizedText(rio), `Déjà vendu : ${signed(rio.realized_pnl_eur)}, hors de ce montant`);
+const aixa = pBody.open_positions.find((r) => r.ticker === 'AIXA.DE');
+check('rien vendu : rien de plus (0,00 € servi)', [aixa.realized_pnl_eur, openLineRealizedText(aixa)], [0, null]);
+check('le total compte la vente partielle et la ligne fermée',
+  Math.abs(rio.realized_pnl_eur + pBody.closed_positions[0].realized_pnl_eur - p.value) < 1e-9, true);
+
+console.log('\nF99 — une vente sans taux');
+const f = rz('fx_unknown');
+check('total absent, jamais 0', f.value, null);
+check('la raison en français', f.reason, NO_RATE);
+check('la vente partielle de RIO reste nommée', f.partialSales.map((s) => s.ticker), ['RIO']);
+
+console.log('\nF99 — un serveur d’avant D132 ne reçoit pas la nouvelle règle');
+const b = rz('before_v16');
+check('règle d’avant : le change de la lecture', b.rule, RULE_READING);
+check('aucune vente partielle prêtée', [b.partialSales, b.partialNote], [[], null]);
+check('forme absente : rien d’affirmé', [realizedView({}).rule, realizedView(undefined).reason], [null, null]);
+check('une ligne sans le champ : rien', openLineRealizedText({ ticker: 'X' }), null);
+
+console.log('\nF99 — les notes `v15` ont quitté les deux écrans');
+check('plus aucune garde sur `v15`', [home, page].some((s) => s.includes("'v15'")), false);
+check('plus de « change d’aujourd’hui »', [home, page].some((s) => s.includes('change d’aujourd’hui')), false);
+check('les deux écrans lisent la vue du réalisé', [home, page].map((s) => s.includes('realizedView(') && s.includes('<RealizedNotes')), [true, true]);
+check('la Synthèse montre la vente d’une ligne détenue', page.includes('openLineRealizedText(row)'), true);
+check('RIO : P&L de ligne absent, la vente reste à dire', [rio.total_pnl_eur, openLineRealizedText(rio) !== null], [null, true]);
+const rutil = strip(read('src/utils/realizedPnl.js'));
+check('aucune somme dans la vue du réalisé', /\.reduce\(|\+=|\?\? 0/.test(rutil), false);
 
 console.log(`\n${failures === 0 ? 'OK' : 'ÉCHEC'} — ${checks - failures}/${checks} vérifications passent`);
 process.exit(failures === 0 ? 0 : 1);

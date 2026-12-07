@@ -78,5 +78,14 @@ check('aucune couleur sémantique', /semantic-|TrendBadge/.test(code), false);
 const page = read('src/pages/PortfolioPage.jsx');
 check('la page le monte', page.includes("{ id: 'fiscalite', Panel: FiscalitePanel }") && page.includes('<CapitalGainsCard />'), true);
 
+// F99 : depuis D132, le réalisé de la Synthèse n'est plus au change du jour.
+console.log('\nLa phrase sur le P&L réalisé dit les deux changes (F99)');
+const card = flat(strip(read('src/components/portfolio/CapitalGainsCard.jsx'))).replace(/ +/g, ' ');
+check('plus de « change du jour de la lecture »', card.includes('change du jour de la lecture'), false);
+check('ici : le change BCE de chaque opération', card.includes('chaque opération est convertie au change BCE de son jour'), true);
+check('là-bas : le change enregistré avec l’opération', card.includes('au change enregistré avec l’opération'), true);
+check('la déclaration suit la 2074', card.includes('La déclaration suit la 2074'), true);
+check('toujours sous la note servie', card.includes('view.hasRealizedPnlNote &&'), true);
+
 console.log(`\n${failures === 0 ? 'OK' : 'ÉCHEC'} — ${checks - failures}/${checks} vérifications passent`);
 process.exit(failures === 0 ? 0 : 1);
