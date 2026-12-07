@@ -1,0 +1,1765 @@
+{
+  "_provenance": "route reelle GET /portfolio/summary du back (main apres #949), le 2026-12-07 ; base SQLite en memoire, operations d'exemple, cours et change reels ; voir gen_summary_toutes_lignes_2026_12_07.py",
+  "sold": {
+    "_http_status": 200,
+    "body": {
+      "base_currency": "EUR",
+      "shape_version": "v15",
+      "fx_rate_eurusd": 1.0877842,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-12-07T11:27:11+00:00",
+      "pricing": {
+        "mode": "live",
+        "source": "yfinance",
+        "cache_ttl_seconds": 60,
+        "priced_at_field": "price_priced_at",
+        "note": "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes lignes à la clôture `as_of` : pendant une séance les deux endpoints servent deux prix différents pour la même ligne, et c'est attendu — l'un mesure maintenant, l'autre une séance close et reproductible."
+      },
+      "open_positions": [
+        {
+          "ticker": "AIXA.DE",
+          "company": "Société d'exemple AIXA.DE",
+          "isin": null,
+          "currency": "EUR",
+          "quantity": 3.0,
+          "pru_native": 20.333333333333332,
+          "current_price_native": 28.25,
+          "price_priced_at": "2026-12-07T11:11:52Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "REGULAR",
+          "invested_native": 61.0,
+          "current_value_native": 84.75,
+          "capital_pnl_native": 23.75,
+          "capital_pnl_pct": 0.38934426229508196,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-05-14",
+                "amount_per_share": 0.15,
+                "quantity_held": 3.0,
+                "gross_due_native": 0.44999999999999996,
+                "status": "missing",
+                "age_days": 207,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 0.44999999999999996,
+            "recorded_native": 0,
+            "missing_gross_native": 0.44999999999999996,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 61.0,
+          "current_value_eur": 84.75,
+          "capital_pnl_eur": 23.75,
+          "fx_effect_eur": 0.0,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 1.0,
+          "gross_invested_native": 60.0,
+          "gross_invested_eur": 60.0,
+          "fees_pct_of_gross": 0.016666666666666666,
+          "weighted_buy_fx": 1.0,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 0.36477591258844433,
+          "split_adjusted": false
+        },
+        {
+          "ticker": "RIO",
+          "company": "Société d'exemple RIO",
+          "isin": null,
+          "currency": "USD",
+          "quantity": 2.0,
+          "pru_native": 60.5,
+          "current_price_native": 80.27,
+          "price_priced_at": "2026-12-04T21:00:02Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "PRE",
+          "invested_native": 121.0,
+          "current_value_native": 160.54,
+          "capital_pnl_native": 39.53999999999999,
+          "capital_pnl_pct": 0.32677685950413216,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-08-14",
+                "amount_per_share": 2.11,
+                "quantity_held": 2.0,
+                "gross_due_native": 4.22,
+                "status": "missing",
+                "age_days": 115,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 4.22,
+            "recorded_native": 0,
+            "missing_gross_native": 4.22,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 104.06,
+          "current_value_eur": 147.58441977737863,
+          "capital_pnl_eur": 34.00439999999999,
+          "fx_effect_eur": 9.520019777378646,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 0.86,
+          "gross_invested_native": 120.0,
+          "gross_invested_eur": 103.2,
+          "fees_pct_of_gross": 0.008333333333333333,
+          "weighted_buy_fx": 0.86,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 0.6352240874115557,
+          "split_adjusted": false
+        }
+      ],
+      "closed_positions": [
+        {
+          "ticker": "KO",
+          "company": "Société d'exemple KO",
+          "isin": null,
+          "currency": "USD",
+          "realized_pnl_native": -12.0,
+          "realized_pnl_eur": -11.031599833864107,
+          "dividends_native": 0.0,
+          "dividends_status": "none_detached",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "none_detached",
+            "dividends_native": 0.0,
+            "detachments": [],
+            "detachments_count": 0,
+            "matched_count": 0,
+            "missing_count": 0,
+            "pending_count": 0,
+            "gross_due_native": 0.0,
+            "recorded_native": 0,
+            "missing_gross_native": 0.0,
+            "unmatched_transaction_ids": []
+          },
+          "fees_native": 2.0,
+          "fees_eur": 1.71,
+          "gross_invested_native": 150.0,
+          "gross_invested_eur": 129.0,
+          "split_adjusted": false,
+          "status": "CLOSED"
+        }
+      ],
+      "totals": {
+        "invested_eur": 165.06,
+        "current_value_eur": 232.33441977737863,
+        "capital_pnl_eur": 57.75439999999999,
+        "dividends_eur": 0.0,
+        "fx_effect_eur": 9.520019777378646,
+        "total_pnl_eur": 67.27441977737864,
+        "realized_pnl_eur": -11.031599833864107,
+        "total_pnl_pct": 0.40757554693674203,
+        "unpriced_lines": 0,
+        "all_lines": {
+          "pnl_eur": 55.56441977737863,
+          "pnl_pct": 0.1884050582441972,
+          "pnl_pct_basis": "purchases_eur",
+          "purchases_eur": 294.91999999999996,
+          "open_lines_eur": 67.27441977737863,
+          "closed_lines_eur": -11.709999999999994,
+          "unavailable_reason": null,
+          "lines_with_unrecorded_dividends": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "note": "Ventes + dividendes saisis + valeur actuelle - achats, frais compris, chaque mouvement au change enregistré le jour de son opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : ce dernier convertit au change du jour de la lecture. Le pourcentage porte sur le cumul des achats, argent réinvesti après une vente compris."
+        },
+        "fees_eur": 3.57,
+        "fees_by_currency": {
+          "EUR": 1.0,
+          "USD": 3.0
+        },
+        "gross_invested_eur": 292.2,
+        "fees_pct_of_gross_invested": 0.012217659137577002,
+        "orders": 4,
+        "orders_with_fees": 4,
+        "fees_worst_order": {
+          "transaction_id": 2,
+          "date": "2026-03-09",
+          "ticker": "AIXA.DE",
+          "transaction_type": "BUY",
+          "currency": "EUR",
+          "gross_native": 60.0,
+          "fees_native": 1.0,
+          "ratio": 0.016666666666666666
+        },
+        "fees_pct_of_total_pnl": 0.06424974856757916,
+        "xirr": 0.5470190194218179,
+        "xirr_unavailable_reason": null,
+        "xirr_window_days": 273,
+        "xirr_first_cash_flow": "2026-03-09",
+        "xirr_cash_flows": 5,
+        "xirr_valuation_date": "2026-12-07",
+        "xirr_day_count": "ACT/365F",
+        "xirr_annualized": true,
+        "xirr_horizon_warning": true,
+        "xirr_horizon_warning_below_days": 365,
+        "xirr_amounts_without_net_cash_flow": 0,
+        "xirr_annualisation_caveat": "Taux ANNUALISÉ à partir d'une fenêtre de 273 jours : l'annualisation extrapole et amplifie d'autant plus que la fenêtre est courte. À lire avec `xirr_window_days`, jamais seul. Les versements (DEPOSIT) sont exclus des flux : un versement sur le compte n'est pas un placement.",
+        "dividends_reconciliation": {
+          "detachments": 2,
+          "matched": 0,
+          "missing": 2,
+          "pending": 0,
+          "lines_with_missing": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "lines_unresolved": [],
+          "missing_gross_by_currency": {
+            "EUR": 0.44999999999999996,
+            "USD": 4.22
+          },
+          "pending_gross_by_currency": {},
+          "payment_window_days": 60,
+          "dividends_status_values": {
+            "recorded": "Au moins une transaction DIVIDEND existe sur la ligne. `dividends_native` porte la somme des montants saisis, NETS de retenue à la source.",
+            "none_detached": "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte aucun détachement sur la période de détention. `dividends_native` vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure.",
+            "unrecorded_detachment": "Un dividende a été détaché sur une position détenue et aucune transaction ne lui répond, au-delà de la fenêtre de règlement. `dividends_native` vaut null : le montant touché est inconnu, il n'est pas nul.",
+            "pending_detachment": "Un dividende a été détaché sur une position détenue, aucune transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de rapprochement (`payment_window_days`) court encore. `dividends_native` vaut null : rien ne dit s'il a été touché.",
+            "unknown": "Le calendrier de détachements n'a pas répondu. `dividends_native` vaut null : ni fait, ni absence de fait. À ne pas confondre avec `none_detached`, qui affirme quelque chose sur l'émetteur."
+          },
+          "detachment_status_values": {
+            "matched": "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut.",
+            "pending": "Pas encore rapproché, et la fenêtre de rapprochement (`payment_window_days`) court encore. Ne dit pas si le versement est en retard : `portfolio_missing_dividends` tient un dividende non saisi pour oublié au-delà de 41 jours (`paid_within_days`). `gross_due_native` dit le brut dû.",
+            "missing": "Détaché au-delà de la fenêtre de règlement, sur une position détenue, et toujours aucune saisie. `gross_due_native` dit combien manque."
+          },
+          "note": "Les montants saisis sont NETS de retenue à la source ; le rapprochement sert le brut dû et le net saisi côte à côte et ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à 73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand + Soli)."
+        },
+        "cash_eur": null,
+        "cash_unavailable_reason": "no_deposit_recorded",
+        "cash_diagnostics": {
+          "computed_eur": -176.76999999999998,
+          "deposits_eur": 0.0,
+          "withdrawals_eur": 0.0,
+          "purchases_eur": 294.91999999999996,
+          "sales_eur": 118.14999999999999,
+          "dividends_eur": 0.0,
+          "fx_conversions_out_eur": 0.0,
+          "fx_conversions_in_eur": 0.0,
+          "deposits_count": 0,
+          "withdrawals_count": 0,
+          "fx_conversions_out_count": 0,
+          "fx_conversions_in_count": 0,
+          "pockets_native": {
+            "EUR": -61.0,
+            "USD": -133.0
+          },
+          "spot_usd_to_eur": 0.9192999861553423,
+          "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+        },
+        "currency_exposure": {
+          "basis": "current_value_eur",
+          "total_eur": 232.33441977737863,
+          "unpriced_lines": 0,
+          "by_currency": {
+            "EUR": {
+              "value_eur": 84.75,
+              "pct": 0.36477591258844433
+            },
+            "USD": {
+              "value_eur": 147.58441977737863,
+              "pct": 0.6352240874115557
+            }
+          }
+        },
+        "concentration": {
+          "basis": "current_value_eur",
+          "lines": 2,
+          "hhi": 0.5365711076325761,
+          "equal_weight_hhi": 0.5,
+          "effective_lines": 1.8636858857573129,
+          "max_weight": 0.6352240874115557,
+          "by_isin": {
+            "basis": "isin",
+            "positions": 2,
+            "hhi": 0.5365711076325761,
+            "equal_weight_hhi": 0.5,
+            "effective_positions": 1.8636858857573129,
+            "max_weight": 0.6352240874115557,
+            "merged": [],
+            "lines_without_isin": [
+              "AIXA.DE",
+              "RIO"
+            ]
+          }
+        },
+        "sector_exposure": {
+          "basis": "current_value_eur",
+          "taxonomy": "gics_sector_level_1",
+          "total_eur": 232.33441977737863,
+          "unpriced_lines": 0,
+          "by_sector": {},
+          "unknown": {
+            "value_eur": 232.33441977737863,
+            "pct": 1.0,
+            "lines": 2,
+            "tickers": [
+              "AIXA.DE",
+              "RIO"
+            ]
+          },
+          "note": "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la COMPOSITION de `/watchlist`, qui compte des titres et ne porte aucun argent. La part `unknown` reste dans le dénominateur et n'est JAMAIS répartie sur les autres secteurs. Classification communautaire, servie telle quelle : elle n'alimente aucun signal, aucun verdict, aucun calcul de risque."
+        }
+      }
+    }
+  },
+  "open_only": {
+    "_http_status": 200,
+    "body": {
+      "base_currency": "EUR",
+      "shape_version": "v15",
+      "fx_rate_eurusd": 1.0877842,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-12-07T11:27:11+00:00",
+      "pricing": {
+        "mode": "live",
+        "source": "yfinance",
+        "cache_ttl_seconds": 60,
+        "priced_at_field": "price_priced_at",
+        "note": "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes lignes à la clôture `as_of` : pendant une séance les deux endpoints servent deux prix différents pour la même ligne, et c'est attendu — l'un mesure maintenant, l'autre une séance close et reproductible."
+      },
+      "open_positions": [
+        {
+          "ticker": "AIXA.DE",
+          "company": "Société d'exemple AIXA.DE",
+          "isin": null,
+          "currency": "EUR",
+          "quantity": 3.0,
+          "pru_native": 20.333333333333332,
+          "current_price_native": 28.25,
+          "price_priced_at": "2026-12-07T11:11:52Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "REGULAR",
+          "invested_native": 61.0,
+          "current_value_native": 84.75,
+          "capital_pnl_native": 23.75,
+          "capital_pnl_pct": 0.38934426229508196,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-05-14",
+                "amount_per_share": 0.15,
+                "quantity_held": 3.0,
+                "gross_due_native": 0.44999999999999996,
+                "status": "missing",
+                "age_days": 207,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 0.44999999999999996,
+            "recorded_native": 0,
+            "missing_gross_native": 0.44999999999999996,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 61.0,
+          "current_value_eur": 84.75,
+          "capital_pnl_eur": 23.75,
+          "fx_effect_eur": 0.0,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 1.0,
+          "gross_invested_native": 60.0,
+          "gross_invested_eur": 60.0,
+          "fees_pct_of_gross": 0.016666666666666666,
+          "weighted_buy_fx": 1.0,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 1.0,
+          "split_adjusted": false
+        }
+      ],
+      "closed_positions": [],
+      "totals": {
+        "invested_eur": 61.0,
+        "current_value_eur": 84.75,
+        "capital_pnl_eur": 23.75,
+        "dividends_eur": 0.0,
+        "fx_effect_eur": 0.0,
+        "total_pnl_eur": 23.75,
+        "realized_pnl_eur": 0.0,
+        "total_pnl_pct": 0.38934426229508196,
+        "unpriced_lines": 0,
+        "all_lines": {
+          "pnl_eur": 23.75,
+          "pnl_pct": 0.38934426229508196,
+          "pnl_pct_basis": "purchases_eur",
+          "purchases_eur": 61.0,
+          "open_lines_eur": 23.75,
+          "closed_lines_eur": 0.0,
+          "unavailable_reason": null,
+          "lines_with_unrecorded_dividends": [
+            "AIXA.DE"
+          ],
+          "note": "Ventes + dividendes saisis + valeur actuelle - achats, frais compris, chaque mouvement au change enregistré le jour de son opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : ce dernier convertit au change du jour de la lecture. Le pourcentage porte sur le cumul des achats, argent réinvesti après une vente compris."
+        },
+        "fees_eur": 1.0,
+        "fees_by_currency": {
+          "EUR": 1.0
+        },
+        "gross_invested_eur": 60.0,
+        "fees_pct_of_gross_invested": 0.016666666666666666,
+        "orders": 1,
+        "orders_with_fees": 1,
+        "fees_worst_order": {
+          "transaction_id": 1,
+          "date": "2026-03-09",
+          "ticker": "AIXA.DE",
+          "transaction_type": "BUY",
+          "currency": "EUR",
+          "gross_native": 60.0,
+          "fees_native": 1.0,
+          "ratio": 0.016666666666666666
+        },
+        "fees_pct_of_total_pnl": 0.042105263157894736,
+        "xirr": 0.5521592434889266,
+        "xirr_unavailable_reason": null,
+        "xirr_window_days": 273,
+        "xirr_first_cash_flow": "2026-03-09",
+        "xirr_cash_flows": 2,
+        "xirr_valuation_date": "2026-12-07",
+        "xirr_day_count": "ACT/365F",
+        "xirr_annualized": true,
+        "xirr_horizon_warning": true,
+        "xirr_horizon_warning_below_days": 365,
+        "xirr_amounts_without_net_cash_flow": 0,
+        "xirr_annualisation_caveat": "Taux ANNUALISÉ à partir d'une fenêtre de 273 jours : l'annualisation extrapole et amplifie d'autant plus que la fenêtre est courte. À lire avec `xirr_window_days`, jamais seul. Les versements (DEPOSIT) sont exclus des flux : un versement sur le compte n'est pas un placement.",
+        "dividends_reconciliation": {
+          "detachments": 1,
+          "matched": 0,
+          "missing": 1,
+          "pending": 0,
+          "lines_with_missing": [
+            "AIXA.DE"
+          ],
+          "lines_unresolved": [],
+          "missing_gross_by_currency": {
+            "EUR": 0.44999999999999996
+          },
+          "pending_gross_by_currency": {},
+          "payment_window_days": 60,
+          "dividends_status_values": {
+            "recorded": "Au moins une transaction DIVIDEND existe sur la ligne. `dividends_native` porte la somme des montants saisis, NETS de retenue à la source.",
+            "none_detached": "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte aucun détachement sur la période de détention. `dividends_native` vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure.",
+            "unrecorded_detachment": "Un dividende a été détaché sur une position détenue et aucune transaction ne lui répond, au-delà de la fenêtre de règlement. `dividends_native` vaut null : le montant touché est inconnu, il n'est pas nul.",
+            "pending_detachment": "Un dividende a été détaché sur une position détenue, aucune transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de rapprochement (`payment_window_days`) court encore. `dividends_native` vaut null : rien ne dit s'il a été touché.",
+            "unknown": "Le calendrier de détachements n'a pas répondu. `dividends_native` vaut null : ni fait, ni absence de fait. À ne pas confondre avec `none_detached`, qui affirme quelque chose sur l'émetteur."
+          },
+          "detachment_status_values": {
+            "matched": "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut.",
+            "pending": "Pas encore rapproché, et la fenêtre de rapprochement (`payment_window_days`) court encore. Ne dit pas si le versement est en retard : `portfolio_missing_dividends` tient un dividende non saisi pour oublié au-delà de 41 jours (`paid_within_days`). `gross_due_native` dit le brut dû.",
+            "missing": "Détaché au-delà de la fenêtre de règlement, sur une position détenue, et toujours aucune saisie. `gross_due_native` dit combien manque."
+          },
+          "note": "Les montants saisis sont NETS de retenue à la source ; le rapprochement sert le brut dû et le net saisi côte à côte et ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à 73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand + Soli)."
+        },
+        "cash_eur": null,
+        "cash_unavailable_reason": "no_deposit_recorded",
+        "cash_diagnostics": {
+          "computed_eur": -61.0,
+          "deposits_eur": 0.0,
+          "withdrawals_eur": 0.0,
+          "purchases_eur": 61.0,
+          "sales_eur": 0.0,
+          "dividends_eur": 0.0,
+          "fx_conversions_out_eur": 0.0,
+          "fx_conversions_in_eur": 0.0,
+          "deposits_count": 0,
+          "withdrawals_count": 0,
+          "fx_conversions_out_count": 0,
+          "fx_conversions_in_count": 0,
+          "pockets_native": {
+            "EUR": -61.0
+          },
+          "spot_usd_to_eur": 0.9192999861553423,
+          "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+        },
+        "currency_exposure": {
+          "basis": "current_value_eur",
+          "total_eur": 84.75,
+          "unpriced_lines": 0,
+          "by_currency": {
+            "EUR": {
+              "value_eur": 84.75,
+              "pct": 1.0
+            }
+          }
+        },
+        "concentration": {
+          "basis": "current_value_eur",
+          "lines": 1,
+          "hhi": 1.0,
+          "equal_weight_hhi": 1.0,
+          "effective_lines": 1.0,
+          "max_weight": 1.0,
+          "by_isin": {
+            "basis": "isin",
+            "positions": 1,
+            "hhi": 1.0,
+            "equal_weight_hhi": 1.0,
+            "effective_positions": 1.0,
+            "max_weight": 1.0,
+            "merged": [],
+            "lines_without_isin": [
+              "AIXA.DE"
+            ]
+          }
+        },
+        "sector_exposure": {
+          "basis": "current_value_eur",
+          "taxonomy": "gics_sector_level_1",
+          "total_eur": 84.75,
+          "unpriced_lines": 0,
+          "by_sector": {},
+          "unknown": {
+            "value_eur": 84.75,
+            "pct": 1.0,
+            "lines": 1,
+            "tickers": [
+              "AIXA.DE"
+            ]
+          },
+          "note": "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la COMPOSITION de `/watchlist`, qui compte des titres et ne porte aucun argent. La part `unknown` reste dans le dénominateur et n'est JAMAIS répartie sur les autres secteurs. Classification communautaire, servie telle quelle : elle n'alimente aucun signal, aucun verdict, aucun calcul de risque."
+        }
+      }
+    }
+  },
+  "all_sold": {
+    "_http_status": 200,
+    "body": {
+      "base_currency": "EUR",
+      "shape_version": "v15",
+      "fx_rate_eurusd": 1.0877842,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-12-07T11:27:11+00:00",
+      "pricing": {
+        "mode": "live",
+        "source": "yfinance",
+        "cache_ttl_seconds": 60,
+        "priced_at_field": "price_priced_at",
+        "note": "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes lignes à la clôture `as_of` : pendant une séance les deux endpoints servent deux prix différents pour la même ligne, et c'est attendu — l'un mesure maintenant, l'autre une séance close et reproductible."
+      },
+      "open_positions": [],
+      "closed_positions": [
+        {
+          "ticker": "KO",
+          "company": "Société d'exemple KO",
+          "isin": null,
+          "currency": "USD",
+          "realized_pnl_native": -12.0,
+          "realized_pnl_eur": -11.031599833864107,
+          "dividends_native": 0.0,
+          "dividends_status": "none_detached",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "none_detached",
+            "dividends_native": 0.0,
+            "detachments": [],
+            "detachments_count": 0,
+            "matched_count": 0,
+            "missing_count": 0,
+            "pending_count": 0,
+            "gross_due_native": 0.0,
+            "recorded_native": 0,
+            "missing_gross_native": 0.0,
+            "unmatched_transaction_ids": []
+          },
+          "fees_native": 2.0,
+          "fees_eur": 1.71,
+          "gross_invested_native": 150.0,
+          "gross_invested_eur": 129.0,
+          "split_adjusted": false,
+          "status": "CLOSED"
+        }
+      ],
+      "totals": {
+        "invested_eur": 0.0,
+        "current_value_eur": null,
+        "capital_pnl_eur": 0.0,
+        "dividends_eur": 0.0,
+        "fx_effect_eur": 0.0,
+        "total_pnl_eur": 0.0,
+        "realized_pnl_eur": -11.031599833864107,
+        "total_pnl_pct": null,
+        "unpriced_lines": 0,
+        "all_lines": {
+          "pnl_eur": -11.709999999999994,
+          "pnl_pct": -0.09017403357461878,
+          "pnl_pct_basis": "purchases_eur",
+          "purchases_eur": 129.85999999999999,
+          "open_lines_eur": 0.0,
+          "closed_lines_eur": -11.709999999999994,
+          "unavailable_reason": null,
+          "lines_with_unrecorded_dividends": [],
+          "note": "Ventes + dividendes saisis + valeur actuelle - achats, frais compris, chaque mouvement au change enregistré le jour de son opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : ce dernier convertit au change du jour de la lecture. Le pourcentage porte sur le cumul des achats, argent réinvesti après une vente compris."
+        },
+        "fees_eur": 1.71,
+        "fees_by_currency": {
+          "USD": 2.0
+        },
+        "gross_invested_eur": 129.0,
+        "fees_pct_of_gross_invested": 0.013255813953488372,
+        "orders": 2,
+        "orders_with_fees": 2,
+        "fees_worst_order": {
+          "transaction_id": 2,
+          "date": "2026-05-04",
+          "ticker": "KO",
+          "transaction_type": "SELL",
+          "currency": "USD",
+          "gross_native": 140.0,
+          "fees_native": 1.0,
+          "ratio": 0.007142857142857143
+        },
+        "fees_pct_of_total_pnl": null,
+        "xirr": -0.648395659563509,
+        "xirr_unavailable_reason": null,
+        "xirr_window_days": 250,
+        "xirr_first_cash_flow": "2026-04-01",
+        "xirr_cash_flows": 3,
+        "xirr_valuation_date": "2026-12-07",
+        "xirr_day_count": "ACT/365F",
+        "xirr_annualized": true,
+        "xirr_horizon_warning": true,
+        "xirr_horizon_warning_below_days": 365,
+        "xirr_amounts_without_net_cash_flow": 0,
+        "xirr_annualisation_caveat": "Taux ANNUALISÉ à partir d'une fenêtre de 250 jours : l'annualisation extrapole et amplifie d'autant plus que la fenêtre est courte. À lire avec `xirr_window_days`, jamais seul. Les versements (DEPOSIT) sont exclus des flux : un versement sur le compte n'est pas un placement.",
+        "dividends_reconciliation": {
+          "detachments": 0,
+          "matched": 0,
+          "missing": 0,
+          "pending": 0,
+          "lines_with_missing": [],
+          "lines_unresolved": [],
+          "missing_gross_by_currency": {},
+          "pending_gross_by_currency": {},
+          "payment_window_days": 60,
+          "dividends_status_values": {
+            "recorded": "Au moins une transaction DIVIDEND existe sur la ligne. `dividends_native` porte la somme des montants saisis, NETS de retenue à la source.",
+            "none_detached": "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte aucun détachement sur la période de détention. `dividends_native` vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure.",
+            "unrecorded_detachment": "Un dividende a été détaché sur une position détenue et aucune transaction ne lui répond, au-delà de la fenêtre de règlement. `dividends_native` vaut null : le montant touché est inconnu, il n'est pas nul.",
+            "pending_detachment": "Un dividende a été détaché sur une position détenue, aucune transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de rapprochement (`payment_window_days`) court encore. `dividends_native` vaut null : rien ne dit s'il a été touché.",
+            "unknown": "Le calendrier de détachements n'a pas répondu. `dividends_native` vaut null : ni fait, ni absence de fait. À ne pas confondre avec `none_detached`, qui affirme quelque chose sur l'émetteur."
+          },
+          "detachment_status_values": {
+            "matched": "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut.",
+            "pending": "Pas encore rapproché, et la fenêtre de rapprochement (`payment_window_days`) court encore. Ne dit pas si le versement est en retard : `portfolio_missing_dividends` tient un dividende non saisi pour oublié au-delà de 41 jours (`paid_within_days`). `gross_due_native` dit le brut dû.",
+            "missing": "Détaché au-delà de la fenêtre de règlement, sur une position détenue, et toujours aucune saisie. `gross_due_native` dit combien manque."
+          },
+          "note": "Les montants saisis sont NETS de retenue à la source ; le rapprochement sert le brut dû et le net saisi côte à côte et ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à 73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand + Soli)."
+        },
+        "cash_eur": null,
+        "cash_unavailable_reason": "no_deposit_recorded",
+        "cash_diagnostics": {
+          "computed_eur": -11.709999999999994,
+          "deposits_eur": 0.0,
+          "withdrawals_eur": 0.0,
+          "purchases_eur": 129.85999999999999,
+          "sales_eur": 118.14999999999999,
+          "dividends_eur": 0.0,
+          "fx_conversions_out_eur": 0.0,
+          "fx_conversions_in_eur": 0.0,
+          "deposits_count": 0,
+          "withdrawals_count": 0,
+          "fx_conversions_out_count": 0,
+          "fx_conversions_in_count": 0,
+          "pockets_native": {
+            "USD": -12.0
+          },
+          "spot_usd_to_eur": 0.9192999861553423,
+          "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+        },
+        "currency_exposure": {
+          "basis": "current_value_eur",
+          "total_eur": null,
+          "unpriced_lines": 0,
+          "by_currency": {}
+        },
+        "concentration": {
+          "basis": "current_value_eur",
+          "lines": 0,
+          "hhi": null,
+          "equal_weight_hhi": null,
+          "effective_lines": null,
+          "max_weight": null,
+          "by_isin": {
+            "basis": "isin",
+            "positions": 0,
+            "hhi": null,
+            "equal_weight_hhi": null,
+            "effective_positions": null,
+            "max_weight": null,
+            "merged": [],
+            "lines_without_isin": []
+          }
+        },
+        "sector_exposure": {
+          "basis": "current_value_eur",
+          "taxonomy": "gics_sector_level_1",
+          "total_eur": null,
+          "unpriced_lines": 0,
+          "by_sector": {},
+          "unknown": {
+            "value_eur": 0.0,
+            "pct": null,
+            "lines": 0,
+            "tickers": []
+          },
+          "note": "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la COMPOSITION de `/watchlist`, qui compte des titres et ne porte aucun argent. La part `unknown` reste dans le dénominateur et n'est JAMAIS répartie sur les autres secteurs. Classification communautaire, servie telle quelle : elle n'alimente aucun signal, aucun verdict, aucun calcul de risque."
+        }
+      }
+    }
+  },
+  "no_valuation": {
+    "_http_status": 200,
+    "body": {
+      "base_currency": "EUR",
+      "shape_version": "v15",
+      "fx_rate_eurusd": 1.0877842,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-12-07T11:27:11+00:00",
+      "pricing": {
+        "mode": "live",
+        "source": "yfinance",
+        "cache_ttl_seconds": 60,
+        "priced_at_field": "price_priced_at",
+        "note": "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes lignes à la clôture `as_of` : pendant une séance les deux endpoints servent deux prix différents pour la même ligne, et c'est attendu — l'un mesure maintenant, l'autre une séance close et reproductible."
+      },
+      "open_positions": [
+        {
+          "ticker": "AIXA.DE",
+          "company": "Société d'exemple AIXA.DE",
+          "isin": null,
+          "currency": "EUR",
+          "quantity": 3.0,
+          "pru_native": 20.333333333333332,
+          "current_price_native": 28.25,
+          "price_priced_at": "2026-12-07T11:11:52Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "REGULAR",
+          "invested_native": 61.0,
+          "current_value_native": 84.75,
+          "capital_pnl_native": 23.75,
+          "capital_pnl_pct": 0.38934426229508196,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-05-14",
+                "amount_per_share": 0.15,
+                "quantity_held": 3.0,
+                "gross_due_native": 0.44999999999999996,
+                "status": "missing",
+                "age_days": 207,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 0.44999999999999996,
+            "recorded_native": 0,
+            "missing_gross_native": 0.44999999999999996,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 61.0,
+          "current_value_eur": 84.75,
+          "capital_pnl_eur": 23.75,
+          "fx_effect_eur": 0.0,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 1.0,
+          "gross_invested_native": 60.0,
+          "gross_invested_eur": 60.0,
+          "fees_pct_of_gross": 0.016666666666666666,
+          "weighted_buy_fx": 1.0,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 1.0,
+          "split_adjusted": false
+        },
+        {
+          "ticker": "RIO",
+          "company": "Société d'exemple RIO",
+          "isin": null,
+          "currency": "USD",
+          "quantity": 2.0,
+          "pru_native": 60.5,
+          "current_price_native": null,
+          "price_priced_at": null,
+          "price_source": null,
+          "market_state": null,
+          "invested_native": 121.0,
+          "current_value_native": null,
+          "capital_pnl_native": null,
+          "capital_pnl_pct": null,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-08-14",
+                "amount_per_share": 2.11,
+                "quantity_held": 2.0,
+                "gross_due_native": 4.22,
+                "status": "missing",
+                "age_days": 115,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 4.22,
+            "recorded_native": 0,
+            "missing_gross_native": 4.22,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 104.06,
+          "current_value_eur": null,
+          "capital_pnl_eur": null,
+          "fx_effect_eur": null,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 0.86,
+          "gross_invested_native": 120.0,
+          "gross_invested_eur": 103.2,
+          "fees_pct_of_gross": 0.008333333333333333,
+          "weighted_buy_fx": 0.86,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": null,
+          "split_adjusted": false
+        }
+      ],
+      "closed_positions": [
+        {
+          "ticker": "KO",
+          "company": "Société d'exemple KO",
+          "isin": null,
+          "currency": "USD",
+          "realized_pnl_native": -12.0,
+          "realized_pnl_eur": -11.031599833864107,
+          "dividends_native": 0.0,
+          "dividends_status": "none_detached",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "none_detached",
+            "dividends_native": 0.0,
+            "detachments": [],
+            "detachments_count": 0,
+            "matched_count": 0,
+            "missing_count": 0,
+            "pending_count": 0,
+            "gross_due_native": 0.0,
+            "recorded_native": 0,
+            "missing_gross_native": 0.0,
+            "unmatched_transaction_ids": []
+          },
+          "fees_native": 2.0,
+          "fees_eur": 1.71,
+          "gross_invested_native": 150.0,
+          "gross_invested_eur": 129.0,
+          "split_adjusted": false,
+          "status": "CLOSED"
+        }
+      ],
+      "totals": {
+        "invested_eur": 165.06,
+        "current_value_eur": 84.75,
+        "capital_pnl_eur": 23.75,
+        "dividends_eur": 0.0,
+        "fx_effect_eur": 0.0,
+        "total_pnl_eur": 23.75,
+        "realized_pnl_eur": -11.031599833864107,
+        "total_pnl_pct": 0.1438870713679874,
+        "unpriced_lines": 1,
+        "all_lines": {
+          "pnl_eur": null,
+          "pnl_pct": null,
+          "pnl_pct_basis": "purchases_eur",
+          "purchases_eur": 294.91999999999996,
+          "open_lines_eur": null,
+          "closed_lines_eur": -11.709999999999994,
+          "unavailable_reason": "no_valuation",
+          "lines_with_unrecorded_dividends": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "note": "Ventes + dividendes saisis + valeur actuelle - achats, frais compris, chaque mouvement au change enregistré le jour de son opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : ce dernier convertit au change du jour de la lecture. Le pourcentage porte sur le cumul des achats, argent réinvesti après une vente compris."
+        },
+        "fees_eur": 3.57,
+        "fees_by_currency": {
+          "EUR": 1.0,
+          "USD": 3.0
+        },
+        "gross_invested_eur": 292.2,
+        "fees_pct_of_gross_invested": 0.012217659137577002,
+        "orders": 4,
+        "orders_with_fees": 4,
+        "fees_worst_order": {
+          "transaction_id": 2,
+          "date": "2026-03-09",
+          "ticker": "AIXA.DE",
+          "transaction_type": "BUY",
+          "currency": "EUR",
+          "gross_native": 60.0,
+          "fees_native": 1.0,
+          "ratio": 0.016666666666666666
+        },
+        "fees_pct_of_total_pnl": null,
+        "xirr": -0.7048145071218723,
+        "xirr_unavailable_reason": null,
+        "xirr_window_days": 273,
+        "xirr_first_cash_flow": "2026-03-09",
+        "xirr_cash_flows": 5,
+        "xirr_valuation_date": "2026-12-07",
+        "xirr_day_count": "ACT/365F",
+        "xirr_annualized": true,
+        "xirr_horizon_warning": true,
+        "xirr_horizon_warning_below_days": 365,
+        "xirr_amounts_without_net_cash_flow": 0,
+        "xirr_annualisation_caveat": "Taux ANNUALISÉ à partir d'une fenêtre de 273 jours : l'annualisation extrapole et amplifie d'autant plus que la fenêtre est courte. À lire avec `xirr_window_days`, jamais seul. Les versements (DEPOSIT) sont exclus des flux : un versement sur le compte n'est pas un placement.",
+        "dividends_reconciliation": {
+          "detachments": 2,
+          "matched": 0,
+          "missing": 2,
+          "pending": 0,
+          "lines_with_missing": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "lines_unresolved": [],
+          "missing_gross_by_currency": {
+            "EUR": 0.44999999999999996,
+            "USD": 4.22
+          },
+          "pending_gross_by_currency": {},
+          "payment_window_days": 60,
+          "dividends_status_values": {
+            "recorded": "Au moins une transaction DIVIDEND existe sur la ligne. `dividends_native` porte la somme des montants saisis, NETS de retenue à la source.",
+            "none_detached": "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte aucun détachement sur la période de détention. `dividends_native` vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure.",
+            "unrecorded_detachment": "Un dividende a été détaché sur une position détenue et aucune transaction ne lui répond, au-delà de la fenêtre de règlement. `dividends_native` vaut null : le montant touché est inconnu, il n'est pas nul.",
+            "pending_detachment": "Un dividende a été détaché sur une position détenue, aucune transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de rapprochement (`payment_window_days`) court encore. `dividends_native` vaut null : rien ne dit s'il a été touché.",
+            "unknown": "Le calendrier de détachements n'a pas répondu. `dividends_native` vaut null : ni fait, ni absence de fait. À ne pas confondre avec `none_detached`, qui affirme quelque chose sur l'émetteur."
+          },
+          "detachment_status_values": {
+            "matched": "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut.",
+            "pending": "Pas encore rapproché, et la fenêtre de rapprochement (`payment_window_days`) court encore. Ne dit pas si le versement est en retard : `portfolio_missing_dividends` tient un dividende non saisi pour oublié au-delà de 41 jours (`paid_within_days`). `gross_due_native` dit le brut dû.",
+            "missing": "Détaché au-delà de la fenêtre de règlement, sur une position détenue, et toujours aucune saisie. `gross_due_native` dit combien manque."
+          },
+          "note": "Les montants saisis sont NETS de retenue à la source ; le rapprochement sert le brut dû et le net saisi côte à côte et ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à 73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand + Soli)."
+        },
+        "cash_eur": null,
+        "cash_unavailable_reason": "no_deposit_recorded",
+        "cash_diagnostics": {
+          "computed_eur": -176.76999999999998,
+          "deposits_eur": 0.0,
+          "withdrawals_eur": 0.0,
+          "purchases_eur": 294.91999999999996,
+          "sales_eur": 118.14999999999999,
+          "dividends_eur": 0.0,
+          "fx_conversions_out_eur": 0.0,
+          "fx_conversions_in_eur": 0.0,
+          "deposits_count": 0,
+          "withdrawals_count": 0,
+          "fx_conversions_out_count": 0,
+          "fx_conversions_in_count": 0,
+          "pockets_native": {
+            "EUR": -61.0,
+            "USD": -133.0
+          },
+          "spot_usd_to_eur": 0.9192999861553423,
+          "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+        },
+        "currency_exposure": {
+          "basis": "current_value_eur",
+          "total_eur": 84.75,
+          "unpriced_lines": 1,
+          "by_currency": {
+            "EUR": {
+              "value_eur": 84.75,
+              "pct": 1.0
+            }
+          }
+        },
+        "concentration": {
+          "basis": "current_value_eur",
+          "lines": 1,
+          "hhi": 1.0,
+          "equal_weight_hhi": 1.0,
+          "effective_lines": 1.0,
+          "max_weight": 1.0,
+          "by_isin": {
+            "basis": "isin",
+            "positions": 1,
+            "hhi": 1.0,
+            "equal_weight_hhi": 1.0,
+            "effective_positions": 1.0,
+            "max_weight": 1.0,
+            "merged": [],
+            "lines_without_isin": [
+              "AIXA.DE"
+            ]
+          }
+        },
+        "sector_exposure": {
+          "basis": "current_value_eur",
+          "taxonomy": "gics_sector_level_1",
+          "total_eur": 84.75,
+          "unpriced_lines": 1,
+          "by_sector": {},
+          "unknown": {
+            "value_eur": 84.75,
+            "pct": 1.0,
+            "lines": 1,
+            "tickers": [
+              "AIXA.DE"
+            ]
+          },
+          "note": "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la COMPOSITION de `/watchlist`, qui compte des titres et ne porte aucun argent. La part `unknown` reste dans le dénominateur et n'est JAMAIS répartie sur les autres secteurs. Classification communautaire, servie telle quelle : elle n'alimente aucun signal, aucun verdict, aucun calcul de risque."
+        }
+      }
+    }
+  },
+  "fx_unknown": {
+    "_http_status": 200,
+    "body": {
+      "base_currency": "EUR",
+      "shape_version": "v15",
+      "fx_rate_eurusd": 1.0877842,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-12-07T11:27:11+00:00",
+      "pricing": {
+        "mode": "live",
+        "source": "yfinance",
+        "cache_ttl_seconds": 60,
+        "priced_at_field": "price_priced_at",
+        "note": "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes lignes à la clôture `as_of` : pendant une séance les deux endpoints servent deux prix différents pour la même ligne, et c'est attendu — l'un mesure maintenant, l'autre une séance close et reproductible."
+      },
+      "open_positions": [
+        {
+          "ticker": "AIXA.DE",
+          "company": "Société d'exemple AIXA.DE",
+          "isin": null,
+          "currency": "EUR",
+          "quantity": 3.0,
+          "pru_native": 20.333333333333332,
+          "current_price_native": 28.25,
+          "price_priced_at": "2026-12-07T11:11:52Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "REGULAR",
+          "invested_native": 61.0,
+          "current_value_native": 84.75,
+          "capital_pnl_native": 23.75,
+          "capital_pnl_pct": 0.38934426229508196,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-05-14",
+                "amount_per_share": 0.15,
+                "quantity_held": 3.0,
+                "gross_due_native": 0.44999999999999996,
+                "status": "missing",
+                "age_days": 207,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 0.44999999999999996,
+            "recorded_native": 0,
+            "missing_gross_native": 0.44999999999999996,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 61.0,
+          "current_value_eur": 84.75,
+          "capital_pnl_eur": 23.75,
+          "fx_effect_eur": 0.0,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 1.0,
+          "gross_invested_native": 60.0,
+          "gross_invested_eur": 60.0,
+          "fees_pct_of_gross": 0.016666666666666666,
+          "weighted_buy_fx": 1.0,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 0.36477591258844433,
+          "split_adjusted": false
+        },
+        {
+          "ticker": "RIO",
+          "company": "Société d'exemple RIO",
+          "isin": null,
+          "currency": "USD",
+          "quantity": 2.0,
+          "pru_native": 60.5,
+          "current_price_native": 80.27,
+          "price_priced_at": "2026-12-04T21:00:02Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "PRE",
+          "invested_native": 121.0,
+          "current_value_native": 160.54,
+          "capital_pnl_native": 39.53999999999999,
+          "capital_pnl_pct": 0.32677685950413216,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-08-14",
+                "amount_per_share": 2.11,
+                "quantity_held": 2.0,
+                "gross_due_native": 4.22,
+                "status": "missing",
+                "age_days": 115,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 4.22,
+            "recorded_native": 0,
+            "missing_gross_native": 4.22,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": null,
+          "current_value_eur": 147.58441977737863,
+          "capital_pnl_eur": null,
+          "fx_effect_eur": null,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": null,
+          "gross_invested_native": 120.0,
+          "gross_invested_eur": null,
+          "fees_pct_of_gross": null,
+          "weighted_buy_fx": null,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 0.6352240874115557,
+          "split_adjusted": false
+        }
+      ],
+      "closed_positions": [
+        {
+          "ticker": "KO",
+          "company": "Société d'exemple KO",
+          "isin": null,
+          "currency": "USD",
+          "realized_pnl_native": -12.0,
+          "realized_pnl_eur": -11.031599833864107,
+          "dividends_native": 0.0,
+          "dividends_status": "none_detached",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "none_detached",
+            "dividends_native": 0.0,
+            "detachments": [],
+            "detachments_count": 0,
+            "matched_count": 0,
+            "missing_count": 0,
+            "pending_count": 0,
+            "gross_due_native": 0.0,
+            "recorded_native": 0,
+            "missing_gross_native": 0.0,
+            "unmatched_transaction_ids": []
+          },
+          "fees_native": 2.0,
+          "fees_eur": 1.71,
+          "gross_invested_native": 150.0,
+          "gross_invested_eur": 129.0,
+          "split_adjusted": false,
+          "status": "CLOSED"
+        }
+      ],
+      "totals": {
+        "invested_eur": 61.0,
+        "current_value_eur": 232.33441977737863,
+        "capital_pnl_eur": 23.75,
+        "dividends_eur": 0.0,
+        "fx_effect_eur": 0.0,
+        "total_pnl_eur": 23.75,
+        "realized_pnl_eur": -11.031599833864107,
+        "total_pnl_pct": 0.38934426229508196,
+        "unpriced_lines": 0,
+        "all_lines": {
+          "pnl_eur": null,
+          "pnl_pct": null,
+          "pnl_pct_basis": "purchases_eur",
+          "purchases_eur": null,
+          "open_lines_eur": null,
+          "closed_lines_eur": null,
+          "unavailable_reason": "fx_unknown",
+          "lines_with_unrecorded_dividends": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "note": "Ventes + dividendes saisis + valeur actuelle - achats, frais compris, chaque mouvement au change enregistré le jour de son opération. Ce n'est pas `total_pnl_eur` + `realized_pnl_eur` : ce dernier convertit au change du jour de la lecture. Le pourcentage porte sur le cumul des achats, argent réinvesti après une vente compris."
+        },
+        "fees_eur": null,
+        "fees_by_currency": {
+          "EUR": 1.0,
+          "USD": 3.0
+        },
+        "gross_invested_eur": null,
+        "fees_pct_of_gross_invested": null,
+        "orders": 4,
+        "orders_with_fees": 4,
+        "fees_worst_order": {
+          "transaction_id": 2,
+          "date": "2026-03-09",
+          "ticker": "AIXA.DE",
+          "transaction_type": "BUY",
+          "currency": "EUR",
+          "gross_native": 60.0,
+          "fees_native": 1.0,
+          "ratio": 0.016666666666666666
+        },
+        "fees_pct_of_total_pnl": null,
+        "xirr": null,
+        "xirr_unavailable_reason": "fx_unknown",
+        "xirr_window_days": null,
+        "xirr_first_cash_flow": null,
+        "xirr_cash_flows": 0,
+        "xirr_valuation_date": "2026-12-07",
+        "xirr_day_count": null,
+        "xirr_annualisation_caveat": null,
+        "dividends_reconciliation": {
+          "detachments": 2,
+          "matched": 0,
+          "missing": 2,
+          "pending": 0,
+          "lines_with_missing": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "lines_unresolved": [],
+          "missing_gross_by_currency": {
+            "EUR": 0.44999999999999996,
+            "USD": 4.22
+          },
+          "pending_gross_by_currency": {},
+          "payment_window_days": 60,
+          "dividends_status_values": {
+            "recorded": "Au moins une transaction DIVIDEND existe sur la ligne. `dividends_native` porte la somme des montants saisis, NETS de retenue à la source.",
+            "none_detached": "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte aucun détachement sur la période de détention. `dividends_native` vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure.",
+            "unrecorded_detachment": "Un dividende a été détaché sur une position détenue et aucune transaction ne lui répond, au-delà de la fenêtre de règlement. `dividends_native` vaut null : le montant touché est inconnu, il n'est pas nul.",
+            "pending_detachment": "Un dividende a été détaché sur une position détenue, aucune transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de rapprochement (`payment_window_days`) court encore. `dividends_native` vaut null : rien ne dit s'il a été touché.",
+            "unknown": "Le calendrier de détachements n'a pas répondu. `dividends_native` vaut null : ni fait, ni absence de fait. À ne pas confondre avec `none_detached`, qui affirme quelque chose sur l'émetteur."
+          },
+          "detachment_status_values": {
+            "matched": "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut.",
+            "pending": "Pas encore rapproché, et la fenêtre de rapprochement (`payment_window_days`) court encore. Ne dit pas si le versement est en retard : `portfolio_missing_dividends` tient un dividende non saisi pour oublié au-delà de 41 jours (`paid_within_days`). `gross_due_native` dit le brut dû.",
+            "missing": "Détaché au-delà de la fenêtre de règlement, sur une position détenue, et toujours aucune saisie. `gross_due_native` dit combien manque."
+          },
+          "note": "Les montants saisis sont NETS de retenue à la source ; le rapprochement sert le brut dû et le net saisi côte à côte et ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à 73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand + Soli)."
+        },
+        "cash_eur": null,
+        "cash_unavailable_reason": "no_deposit_recorded",
+        "cash_diagnostics": {
+          "computed_eur": null,
+          "deposits_eur": null,
+          "withdrawals_eur": null,
+          "purchases_eur": null,
+          "sales_eur": null,
+          "dividends_eur": null,
+          "fx_conversions_out_eur": null,
+          "fx_conversions_in_eur": null,
+          "deposits_count": 0,
+          "withdrawals_count": 0,
+          "fx_conversions_out_count": 0,
+          "fx_conversions_in_count": 0,
+          "pockets_native": {
+            "EUR": -61.0,
+            "USD": -133.0
+          },
+          "spot_usd_to_eur": 0.9192999861553423,
+          "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+        },
+        "currency_exposure": {
+          "basis": "current_value_eur",
+          "total_eur": 232.33441977737863,
+          "unpriced_lines": 0,
+          "by_currency": {
+            "EUR": {
+              "value_eur": 84.75,
+              "pct": 0.36477591258844433
+            },
+            "USD": {
+              "value_eur": 147.58441977737863,
+              "pct": 0.6352240874115557
+            }
+          }
+        },
+        "concentration": {
+          "basis": "current_value_eur",
+          "lines": 2,
+          "hhi": 0.5365711076325761,
+          "equal_weight_hhi": 0.5,
+          "effective_lines": 1.8636858857573129,
+          "max_weight": 0.6352240874115557,
+          "by_isin": {
+            "basis": "isin",
+            "positions": 2,
+            "hhi": 0.5365711076325761,
+            "equal_weight_hhi": 0.5,
+            "effective_positions": 1.8636858857573129,
+            "max_weight": 0.6352240874115557,
+            "merged": [],
+            "lines_without_isin": [
+              "AIXA.DE",
+              "RIO"
+            ]
+          }
+        },
+        "sector_exposure": {
+          "basis": "current_value_eur",
+          "taxonomy": "gics_sector_level_1",
+          "total_eur": 232.33441977737863,
+          "unpriced_lines": 0,
+          "by_sector": {},
+          "unknown": {
+            "value_eur": 232.33441977737863,
+            "pct": 1.0,
+            "lines": 2,
+            "tickers": [
+              "AIXA.DE",
+              "RIO"
+            ]
+          },
+          "note": "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la COMPOSITION de `/watchlist`, qui compte des titres et ne porte aucun argent. La part `unknown` reste dans le dénominateur et n'est JAMAIS répartie sur les autres secteurs. Classification communautaire, servie telle quelle : elle n'alimente aucun signal, aucun verdict, aucun calcul de risque."
+        }
+      }
+    }
+  },
+  "before_v15": {
+    "_http_status": 200,
+    "body": {
+      "base_currency": "EUR",
+      "shape_version": "v14",
+      "fx_rate_eurusd": 1.0877842,
+      "fx_source": "yfinance",
+      "fx_as_of": "2026-12-07T11:27:11+00:00",
+      "pricing": {
+        "mode": "live",
+        "source": "yfinance",
+        "cache_ttl_seconds": 60,
+        "priced_at_field": "price_priced_at",
+        "note": "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes lignes à la clôture `as_of` : pendant une séance les deux endpoints servent deux prix différents pour la même ligne, et c'est attendu — l'un mesure maintenant, l'autre une séance close et reproductible."
+      },
+      "open_positions": [
+        {
+          "ticker": "AIXA.DE",
+          "company": "Société d'exemple AIXA.DE",
+          "isin": null,
+          "currency": "EUR",
+          "quantity": 3.0,
+          "pru_native": 20.333333333333332,
+          "current_price_native": 28.25,
+          "price_priced_at": "2026-12-07T11:11:52Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "REGULAR",
+          "invested_native": 61.0,
+          "current_value_native": 84.75,
+          "capital_pnl_native": 23.75,
+          "capital_pnl_pct": 0.38934426229508196,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-05-14",
+                "amount_per_share": 0.15,
+                "quantity_held": 3.0,
+                "gross_due_native": 0.44999999999999996,
+                "status": "missing",
+                "age_days": 207,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 0.44999999999999996,
+            "recorded_native": 0,
+            "missing_gross_native": 0.44999999999999996,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 61.0,
+          "current_value_eur": 84.75,
+          "capital_pnl_eur": 23.75,
+          "fx_effect_eur": 0.0,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 1.0,
+          "gross_invested_native": 60.0,
+          "gross_invested_eur": 60.0,
+          "fees_pct_of_gross": 0.016666666666666666,
+          "weighted_buy_fx": 1.0,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 0.36477591258844433,
+          "split_adjusted": false
+        },
+        {
+          "ticker": "RIO",
+          "company": "Société d'exemple RIO",
+          "isin": null,
+          "currency": "USD",
+          "quantity": 2.0,
+          "pru_native": 60.5,
+          "current_price_native": 80.27,
+          "price_priced_at": "2026-12-04T21:00:02Z",
+          "price_source": "regularMarketPrice",
+          "market_state": "PRE",
+          "invested_native": 121.0,
+          "current_value_native": 160.54,
+          "capital_pnl_native": 39.53999999999999,
+          "capital_pnl_pct": 0.32677685950413216,
+          "dividends_native": null,
+          "dividends_status": "unrecorded_detachment",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "unrecorded_detachment",
+            "dividends_native": null,
+            "detachments": [
+              {
+                "ex_date": "2026-08-14",
+                "amount_per_share": 2.11,
+                "quantity_held": 2.0,
+                "gross_due_native": 4.22,
+                "status": "missing",
+                "age_days": 115,
+                "matched_transaction_id": null,
+                "matched_date": null,
+                "recorded_native": null,
+                "recorded_pct_of_gross": null,
+                "payment_lag_days": null
+              }
+            ],
+            "detachments_count": 1,
+            "matched_count": 0,
+            "missing_count": 1,
+            "pending_count": 0,
+            "gross_due_native": 4.22,
+            "recorded_native": 0,
+            "missing_gross_native": 4.22,
+            "unmatched_transaction_ids": []
+          },
+          "dividend_yield_on_cost_pct": null,
+          "total_return_native": null,
+          "total_return_pct": null,
+          "invested_eur": 104.06,
+          "current_value_eur": 147.58441977737863,
+          "capital_pnl_eur": 34.00439999999999,
+          "fx_effect_eur": 9.520019777378646,
+          "dividends_eur": null,
+          "fees_native": 1.0,
+          "fees_eur": 0.86,
+          "gross_invested_native": 120.0,
+          "gross_invested_eur": 103.2,
+          "fees_pct_of_gross": 0.008333333333333333,
+          "weighted_buy_fx": 0.86,
+          "total_pnl_eur": null,
+          "total_pnl_pct_eur": null,
+          "weight": 0.6352240874115557,
+          "split_adjusted": false
+        }
+      ],
+      "closed_positions": [
+        {
+          "ticker": "KO",
+          "company": "Société d'exemple KO",
+          "isin": null,
+          "currency": "USD",
+          "realized_pnl_native": -12.0,
+          "realized_pnl_eur": -11.031599833864107,
+          "dividends_native": 0.0,
+          "dividends_status": "none_detached",
+          "dividends_reconciliation": {
+            "source": "yfinance",
+            "status": "none_detached",
+            "dividends_native": 0.0,
+            "detachments": [],
+            "detachments_count": 0,
+            "matched_count": 0,
+            "missing_count": 0,
+            "pending_count": 0,
+            "gross_due_native": 0.0,
+            "recorded_native": 0,
+            "missing_gross_native": 0.0,
+            "unmatched_transaction_ids": []
+          },
+          "fees_native": 2.0,
+          "fees_eur": 1.71,
+          "gross_invested_native": 150.0,
+          "gross_invested_eur": 129.0,
+          "split_adjusted": false,
+          "status": "CLOSED"
+        }
+      ],
+      "totals": {
+        "invested_eur": 165.06,
+        "current_value_eur": 232.33441977737863,
+        "capital_pnl_eur": 57.75439999999999,
+        "dividends_eur": 0.0,
+        "fx_effect_eur": 9.520019777378646,
+        "total_pnl_eur": 67.27441977737864,
+        "realized_pnl_eur": -11.031599833864107,
+        "total_pnl_pct": 0.40757554693674203,
+        "unpriced_lines": 0,
+        "fees_eur": 3.57,
+        "fees_by_currency": {
+          "EUR": 1.0,
+          "USD": 3.0
+        },
+        "gross_invested_eur": 292.2,
+        "fees_pct_of_gross_invested": 0.012217659137577002,
+        "orders": 4,
+        "orders_with_fees": 4,
+        "fees_worst_order": {
+          "transaction_id": 2,
+          "date": "2026-03-09",
+          "ticker": "AIXA.DE",
+          "transaction_type": "BUY",
+          "currency": "EUR",
+          "gross_native": 60.0,
+          "fees_native": 1.0,
+          "ratio": 0.016666666666666666
+        },
+        "fees_pct_of_total_pnl": 0.06424974856757916,
+        "xirr": 0.5470190194218179,
+        "xirr_unavailable_reason": null,
+        "xirr_window_days": 273,
+        "xirr_first_cash_flow": "2026-03-09",
+        "xirr_cash_flows": 5,
+        "xirr_valuation_date": "2026-12-07",
+        "xirr_day_count": "ACT/365F",
+        "xirr_annualized": true,
+        "xirr_horizon_warning": true,
+        "xirr_horizon_warning_below_days": 365,
+        "xirr_amounts_without_net_cash_flow": 0,
+        "xirr_annualisation_caveat": "Taux ANNUALISÉ à partir d'une fenêtre de 273 jours : l'annualisation extrapole et amplifie d'autant plus que la fenêtre est courte. À lire avec `xirr_window_days`, jamais seul. Les versements (DEPOSIT) sont exclus des flux : un versement sur le compte n'est pas un placement.",
+        "dividends_reconciliation": {
+          "detachments": 2,
+          "matched": 0,
+          "missing": 2,
+          "pending": 0,
+          "lines_with_missing": [
+            "AIXA.DE",
+            "RIO"
+          ],
+          "lines_unresolved": [],
+          "missing_gross_by_currency": {
+            "EUR": 0.44999999999999996,
+            "USD": 4.22
+          },
+          "pending_gross_by_currency": {},
+          "payment_window_days": 60,
+          "dividends_status_values": {
+            "recorded": "Au moins une transaction DIVIDEND existe sur la ligne. `dividends_native` porte la somme des montants saisis, NETS de retenue à la source.",
+            "none_detached": "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte aucun détachement sur la période de détention. `dividends_native` vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure.",
+            "unrecorded_detachment": "Un dividende a été détaché sur une position détenue et aucune transaction ne lui répond, au-delà de la fenêtre de règlement. `dividends_native` vaut null : le montant touché est inconnu, il n'est pas nul.",
+            "pending_detachment": "Un dividende a été détaché sur une position détenue, aucune transaction DIVIDEND n'est saisie sur la ligne, et la fenêtre de rapprochement (`payment_window_days`) court encore. `dividends_native` vaut null : rien ne dit s'il a été touché.",
+            "unknown": "Le calendrier de détachements n'a pas répondu. `dividends_native` vaut null : ni fait, ni absence de fait. À ne pas confondre avec `none_detached`, qui affirme quelque chose sur l'émetteur."
+          },
+          "detachment_status_values": {
+            "matched": "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut.",
+            "pending": "Pas encore rapproché, et la fenêtre de rapprochement (`payment_window_days`) court encore. Ne dit pas si le versement est en retard : `portfolio_missing_dividends` tient un dividende non saisi pour oublié au-delà de 41 jours (`paid_within_days`). `gross_due_native` dit le brut dû.",
+            "missing": "Détaché au-delà de la fenêtre de règlement, sur une position détenue, et toujours aucune saisie. `gross_due_native` dit combien manque."
+          },
+          "note": "Les montants saisis sont NETS de retenue à la source ; le rapprochement sert le brut dû et le net saisi côte à côte et ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à 73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand + Soli)."
+        },
+        "cash_eur": null,
+        "cash_unavailable_reason": "no_deposit_recorded",
+        "cash_diagnostics": {
+          "computed_eur": -176.76999999999998,
+          "deposits_eur": 0.0,
+          "withdrawals_eur": 0.0,
+          "purchases_eur": 294.91999999999996,
+          "sales_eur": 118.14999999999999,
+          "dividends_eur": 0.0,
+          "fx_conversions_out_eur": 0.0,
+          "fx_conversions_in_eur": 0.0,
+          "deposits_count": 0,
+          "withdrawals_count": 0,
+          "fx_conversions_out_count": 0,
+          "fx_conversions_in_count": 0,
+          "pockets_native": {
+            "EUR": -61.0,
+            "USD": -133.0
+          },
+          "spot_usd_to_eur": 0.9192999861553423,
+          "note": "Solde par POCHE de devise, sans conversion, plus `cash_eur` qui convertit la poche non-EUR au SPOT du jour (`fx_source`/`fx_as_of` à la racine du payload). `computed_eur` est autre chose et reste servi à côté : la somme des FLUX, chacun au taux de SON jour. L'écart entre les deux est la dérive de change réalisée sur les mouvements en devise. Mesuré sur les 46 transactions rapprochées avec le relevé au 2026-09-13 : poche EUR 130,00, poche USD +0,0114 — un ZÉRO MESURÉ qui se sert et ne devient jamais null, dont le centime vient de l'arrondi du produit des quatre ventes fractionnaires. cash_eur 130,01 EUR contre computed_eur 131,41 EUR, soit 1,40 EUR de dérive."
+        },
+        "currency_exposure": {
+          "basis": "current_value_eur",
+          "total_eur": 232.33441977737863,
+          "unpriced_lines": 0,
+          "by_currency": {
+            "EUR": {
+              "value_eur": 84.75,
+              "pct": 0.36477591258844433
+            },
+            "USD": {
+              "value_eur": 147.58441977737863,
+              "pct": 0.6352240874115557
+            }
+          }
+        },
+        "concentration": {
+          "basis": "current_value_eur",
+          "lines": 2,
+          "hhi": 0.5365711076325761,
+          "equal_weight_hhi": 0.5,
+          "effective_lines": 1.8636858857573129,
+          "max_weight": 0.6352240874115557,
+          "by_isin": {
+            "basis": "isin",
+            "positions": 2,
+            "hhi": 0.5365711076325761,
+            "equal_weight_hhi": 0.5,
+            "effective_positions": 1.8636858857573129,
+            "max_weight": 0.6352240874115557,
+            "merged": [],
+            "lines_without_isin": [
+              "AIXA.DE",
+              "RIO"
+            ]
+          }
+        },
+        "sector_exposure": {
+          "basis": "current_value_eur",
+          "taxonomy": "gics_sector_level_1",
+          "total_eur": 232.33441977737863,
+          "unpriced_lines": 0,
+          "by_sector": {},
+          "unknown": {
+            "value_eur": 232.33441977737863,
+            "pct": 1.0,
+            "lines": 2,
+            "tickers": [
+              "AIXA.DE",
+              "RIO"
+            ]
+          },
+          "note": "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la COMPOSITION de `/watchlist`, qui compte des titres et ne porte aucun argent. La part `unknown` reste dans le dénominateur et n'est JAMAIS répartie sur les autres secteurs. Classification communautaire, servie telle quelle : elle n'alimente aucun signal, aucun verdict, aucun calcul de risque."
+        }
+      }
+    },
+    "_derived": "sold sans totals.all_lines"
+  }
+}

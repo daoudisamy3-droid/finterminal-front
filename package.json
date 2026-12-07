@@ -117,6 +117,7 @@
     "check:off-exchange": "node scripts/check-off-exchange.mjs",
     "check:ticker-news": "node scripts/check-ticker-news.mjs",
     "check:intraday-volatility": "node scripts/check-intraday-volatility.mjs",
+    "check:toutes-lignes": "node scripts/check-toutes-lignes.mjs",
     "check:lazy-routes": "node scripts/check-lazy-routes.mjs",
     "check:unit": "vitest run",
     "check:ladle": "npm run ladle:build",
