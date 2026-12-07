@@ -109,6 +109,7 @@
     "check:technicals": "node scripts/check-technicals.mjs",
     "check:volume-profile": "node scripts/check-volume-profile.mjs",
     "check:ohlcv-intraday": "node scripts/check-ohlcv-intraday.mjs",
+    "check:ohlcv-semaine-mois": "node scripts/check-ohlcv-semaine-mois.mjs",
     "check:listing": "node scripts/check-listing.mjs",
     "check:also-viewed": "node scripts/check-also-viewed.mjs",
     "check:equity-valuation": "node scripts/check-equity-valuation.mjs",

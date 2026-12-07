@@ -59,7 +59,7 @@ const ANCIENNES = ['/', '/portfolio', '/markets', '/screener', '/macro', '/monde
 const INCONNUE = '/adresse-inexistante';
 // F2-h : la granularité des bougies vit dans la requête (`?bougie=`), pas dans
 // le manifeste ; ces deux adresses font rendre la branche intraday du graphique.
-const AVEC_REQUETE = [`/actions/${SYMBOLE}/cours?bougie=1h`, `/actions/${SYMBOLE}/cours?bougie=4h`];
+const AVEC_REQUETE = ['1h', '4h', 'semaine', 'mois'].map((b) => `/actions/${SYMBOLE}/cours?bougie=${b}`);
 export const PAGES = [...new Set([...manifestAddresses(), ...ANCIENNES, ...AVEC_REQUETE, INCONNUE])];
 
 // Où une adresse doit aboutir après redirection (préfixe du chemin final).

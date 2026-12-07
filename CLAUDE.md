@@ -1715,6 +1715,14 @@ Lot 2 du labo, tâche 9. Sélecteur « Bougie » 1J / 1H / 4H en tête de `Price
 - **Barre en cours (`partial_candles.last`) grisée**, bougie et volume, et dite avec la fin de son seau ; raison servie sinon. Volume 0 gardé et compté (AIXA.DE : 66 barres sur 594). `source: "none"` (toujours 200) = une phrase, jamais un graphique vide.
 - Fenêtres en **séances servies** (5, 20, 3 mois), jamais en jours devinés. Le conteneur du graphique reste monté dans tous les états (chargement et absence posés par-dessus) : changer de granularité ne perd pas le graphique. Le smoke ouvre `?bougie=1h` et `?bougie=4h`.
 
+### Actions › Cours — bougies d'une semaine et d'un mois (F95)
+
+Deux choix de plus dans « Bougie » : `?bougie=semaine` (`timeframe=1week&period=10y`, fenêtres 1A / 5A / 10A) et `?bougie=mois` (`1month`, `20y`, 5A / 10A / 20A), même hook que 1 h / 4 h. Logique dans `utils/ohlcvLong.js`, libellés dans `components/prices/longLabels.js`, `check:ohlcv-semaine-mois` et `tests/bougiesSemaineMois.test.jsx`. Fixture de la vraie route : `ohlcv_semaine_mois_2026_12_07.json` (`gen_ohlcv_semaine_mois_2026_12_07.py`) ; seule la bougie sans aucun prix y est dérivée, par la vraie fonction du back. Règles :
+- **Jamais `period=max`** : Yahoo y date les semaines de `^GSPC` du dimanche et de `^DJI` du mercredi (back D128).
+- **Une bougie à qui il manque un prix garde sa place, vide** (`{ time }` seul) et elle est nommée ; en ligne ou en aire la clôture reste tracée si elle est servie (7203.T, janvier 2007, sans ouverture). Son volume reste, en gris.
+- `corrected_fields` : les prix repris des séances sont listés bougie par bougie, repliés, dans la fenêtre affichée seule (AIXA.DE en mois : 35 sur 20 ans) ; code inconnu écrit tel quel.
+- Période en cours grisée et dite jusqu'à son dernier jour inclus ; première bougie entamée avant la période lue : dite. Indicateurs quotidiens masqués, comme en 1 h. Paire de change : la phrase de F79 propre à la granularité. Un 404 (titre inconnu) est une absence, pas une panne.
+
 ### Barre d'état — âge des jeux reconstruits (F2-j)
 
 Lot 2 du labo, tâche 11. Mention `JEUX …` entre `SVC` et l'heure de Paris (`FreshnessLight` dans `StatusBar.jsx`), lue sur le bloc `freshness` du MÊME `/api/v1/health` que le voyant (même clé `['service','health']`, **aucune requête de plus** — le test Vitest compte un seul appel). Logique pure dans `utils/healthFreshness.js`, `npm run check:health-freshness` (54 vérifications), trois tests dans `tests/shell.test.jsx`. Fixture : `health_freshness_2026_12_01.json`, sortie de la **vraie route** (sans `?deep`) avec son bloc lu sur une base SQLite d'EXEMPLE (univers fictif à 200 puis 3 jours, autres tables vides ; un versement fictif de 83 jours), puis sans base — `gen_health_freshness_2026_12_01.py`. Règles :
