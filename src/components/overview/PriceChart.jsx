@@ -5,6 +5,7 @@ import { useTickerOHLCV } from '../../hooks/useTickerOHLCV';
 import { LoadingSkeleton, DataUnavailable, TimeframeToggle } from '../ui';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 import { closedRows } from '../../utils/technicalIndicators';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 import FxClosesNote from '../prices/FxClosesNote';
 
 const TIMEFRAMES = ['1S', '1M', '3M', '1A', '5A', 'MAX'];
@@ -55,7 +56,7 @@ export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimefra
   const colorsRef = useRef(colors);
   colorsRef.current = colors;
 
-  const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+  const { data: ohlcv, isLoading, isError, error } = useTickerOHLCV(symbol);
 
   const filteredData = useMemo(() => {
     if (!ohlcv || ohlcv.length === 0) return [];
@@ -197,7 +198,7 @@ export default function PriceChart({ symbol, timeframe: heldTimeframe, onTimefra
   if (isError && (!filteredData || filteredData.length === 0)) {
     return (
       <div className={`${box} flex items-center justify-center`}>
-        <DataUnavailable reason="Aucune donnée OHLCV disponible" />
+        <DataUnavailable reason={truncatedDetail(error) ?? 'Aucune donnée OHLCV disponible'} />
       </div>
     );
   }

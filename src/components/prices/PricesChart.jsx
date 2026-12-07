@@ -47,6 +47,7 @@ import { DEFAULT_LONG_WINDOW, LONG_WINDOWS, longView } from '../../utils/ohlcvLo
 import { LONG_LABELS } from './longLabels';
 import FxClosesNote, { FxClosesText } from './FxClosesNote';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -204,15 +205,16 @@ export default function PricesChart({ symbol }) {
   const colorsRef = useRef(COLORS);
   colorsRef.current = COLORS;
 
-  const { data: ohlcv, isLoading, isError } = useTickerOHLCV(symbol);
+  const { data: ohlcv, isLoading, isError, error } = useTickerOHLCV(symbol);
   const techQuery = useTickerTechnicals(symbol);
   const tech = useMemo(
     () =>
       technicalsView(techQuery.data, {
         isLoading: techQuery.isLoading,
         isError: techQuery.isError,
+        error: techQuery.error,
       }),
-    [techQuery.data, techQuery.isLoading, techQuery.isError]
+    [techQuery.data, techQuery.isLoading, techQuery.isError, techQuery.error]
   );
 
   const filteredData = useMemo(() => {
@@ -716,18 +718,20 @@ export default function PricesChart({ symbol }) {
     // En semaine et en mois, un titre inconnu répond 404 : une absence, pas une panne.
     else if (long && intradayQuery.error?.response?.status === 404)
       overlay = { kind: 'error', reason: INTRADAY_LABELS.none };
-    else if (intradayQuery.isError) overlay = { kind: 'error', reason: INTRADAY_LABELS.error };
+    else if (intradayQuery.isError)
+      overlay = { kind: 'error', reason: truncatedDetail(intradayQuery.error) ?? INTRADAY_LABELS.error };
     else if (iview?.state === 'none') overlay = { kind: 'error', reason: INTRADAY_LABELS.none };
     else if (iview?.state === 'empty') overlay = { kind: 'error', reason: INTRADAY_LABELS.emptyWindow };
   } else if (isLoading) {
     overlay = { kind: 'loading' };
   } else if (isError || chartData.length === 0) {
-    overlay = { kind: 'error', reason: 'Aucune donnée OHLCV disponible' };
+    overlay = { kind: 'error', reason: truncatedDetail(error) ?? 'Aucune donnée OHLCV disponible' };
   }
 
   // Les bougies restent si les indicateurs tombent : la panne est dite à part.
-  // Hors quotidien les indicateurs sont masqués : leurs notes aussi.
-  const techNotes = dailyOn ? chartNotes(tech, firstTime) : [];
+  // Hors quotidien les indicateurs sont masqués : leurs notes aussi. Historique
+  // amputé : la phrase est déjà à la place des bougies, pas deux fois.
+  const techNotes = dailyOn && truncatedDetail(error) === null ? chartNotes(tech, firstTime) : [];
   const windowOptions = INTRADAY_WINDOWS.map((w) => w.label);
   const windowLabel =
     (INTRADAY_WINDOWS.find((w) => w.key === intradayWindow) ?? INTRADAY_WINDOWS[1]).label;

@@ -67,6 +67,8 @@ export const TOOL_LABELS = {
  */
 export const TEAR_SHEET_REASONS = {
   tool_unavailable: 'L’outil qui sert ce chiffre n’a pas répondu.',
+  // L'outil a répondu : son refus (503) est relayé `tool_unavailable` (F101).
+  history_truncated: 'Historique de cours incomplet chez la source.',
   no_source_answered: 'Aucune source n’a répondu pour ce chiffre.',
   not_served_by_source: 'Non servi par la source.',
   source_shape_not_mapped: 'Cette source sert une autre forme de donnée : le chiffre n’est pas lu, plutôt que de mélanger deux définitions.',

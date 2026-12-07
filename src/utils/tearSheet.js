@@ -47,6 +47,7 @@ import {
 } from '../components/overview/tearSheetLabels.js';
 import { qualityReasonLabel, statusLabel } from '../components/quality/labels.js';
 import { marketStateText } from './marketState.js';
+import { HISTORY_TRUNCATED } from './truncatedHistory.js';
 import { yearRangeNote } from './yearRange.js';
 
 export const GARCH_NATURE = 'garch_1_1_one_day_annualized';
@@ -153,10 +154,12 @@ function notesFor(concept, e) {
 
 function rowFor(concept, e, quoteCurrency, tools) {
   const served = !isMissing(e.value);
-  const code = served ? null : e.unavailable_reason ?? null;
   // Outil muet OU refus étiqueté relayé comme raison : la phrase servie
   // (`detail`) dit pourquoi, telle quelle.
   const tool = tools?.[e.tool];
+  const relayed = served ? null : e.unavailable_reason ?? null;
+  const code =
+    relayed === 'tool_unavailable' && tool?.error === HISTORY_TRUNCATED ? HISTORY_TRUNCATED : relayed;
   const toolDetail =
     code && (code === 'tool_unavailable' || code === tool?.error) ? tool?.detail ?? null : null;
   return {
@@ -194,7 +197,7 @@ export function tearSheetView(body, { isLoading = false, isError = false } = {})
         .map(([c, e]) => rowFor(c, e ?? {}, quoteCurrency, data.tools)),
     }));
   const toolsUnavailable = (data.tools_unavailable ?? [])
-    .filter((t) => TOOL_LABELS[t])
+    .filter((t) => TOOL_LABELS[t] && data.tools?.[t]?.error !== HISTORY_TRUNCATED)
     .map((t) => ({
       key: t,
       label: TOOL_LABELS[t],
