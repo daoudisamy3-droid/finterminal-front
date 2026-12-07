@@ -2092,6 +2092,10 @@ Le taux de publications au-dessus de l'attendu (Analystes › Historique) passai
 
 « Variation QoQ » de l'agrégat institutionnel (Détention › Institutions) passait au vert à la hausse et au rouge à la baisse. Or la variation brute dérive vers le haut d'un trimestre à l'autre (médiane +3,37 %) : une hausse sous la médiane sortait verte sans être une hausse du point de vue de la source. Le compte garde la couleur du texte, avec sa flèche et son signe ; le verdict `BREADTH_*` et la dérive médiane restent sur la carte breadth. `InsiderStatsCard` (`netClass`, montant net en dollars) n'est pas touchée : un signe de montant n'est pas un compte. `check:couleurs-sans-source` (section 7) et `tests/institutionsDetentricesSansTeinte.test.jsx`, fixture de la vraie route `holders_tmdx_2026_12_06.json` (TMDX : 415 contre 429, -14).
 
+### État de séance — traduit mot pour mot partout (F96)
+
+`utils/marketState.js` porte la seule table des six codes de `marketState` (`PREPRE` « avant pré-ouverture », `PRE`, `REGULAR` « en séance », `POST` « après-bourse », `POSTPOST` « hors séance », `CLOSED` « place fermée ») ; `components/portfolio/labels.js` la ré-exporte. Le Portefeuille (`marketStateLabel` : code inconnu → rien), la colonne « État de séance » de la Watchlist (`sessionCell`) et la note du cours de la fiche synthèse (« état de séance : … ») la lisent ; ces deux derniers passent par `marketStateText` : code inconnu écrit tel quel, jamais effacé. Traduire mot pour mot n'est pas juger : jamais de résumé en « ouvert / fermé » (le refus de R21-2), aucune couleur, l'heure UTC inchangée ; la cellule garde le code en `value`. Avant, les deux écrans écrivaient le code anglais (au MCP le 07/12 : 6 titres suivis sur 7 en `PREPRE`). `check:watchlist-session` et `check:tear-sheet`, sur les fixtures des vraies routes de R21-2 et F24.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

@@ -67,7 +67,7 @@ check('aucun outil muet', aixa.toolsUnavailable, []);
 check('devise de cotation EUR, lue dans la fiche', aixa.quoteCurrency, 'EUR');
 check('cours 31,23 € (devise de cotation)', A.price.text, '31,23 €');
 check('heure du cours tranchée dans l’ISO, en UTC', A.price.notes[0], 'relevé le 16/11/2026 à 16:35 UTC');
-check('état de séance brut', A.price.notes[1], 'état de séance PRE');
+check('état de séance traduit littéralement (F96)', A.price.notes[1], 'état de séance : pré-ouverture');
 check('capitalisation 3,52 Md €', A.market_cap.text, '3,52 Md €');
 check('rendement servi en pourcentage : 0,47 → « 0,47 % »', A.dividend_yield.text, '0,47 %');
 check('ROIC absent : raison servie, phrase de l’onglet Qualité',
@@ -151,6 +151,15 @@ for (const [symbol, sessions] of [['TTAN', '489'], ['6525.T', '751']]) {
   check(`${symbol} : le motif chiffré servi suit (${sessions} séances)`,
     new RegExp(`^${sessions} séances exploitables, 1000 requises`).test(vol2.toolDetail ?? ''), true);
 }
+console.log('\nF96 — l’état de séance traduit littéralement, code inconnu tel quel');
+const etat = (k) => rows(tearSheetView(FX2[k].body, ok)).price.notes.find((n) => n.startsWith('état de séance'));
+check('TTAN : PREPRE écrit « avant pré-ouverture »', etat('TTAN'), 'état de séance : avant pré-ouverture');
+check('6525.T : REGULAR écrit « en séance »', etat('6525.T'), 'état de séance : en séance');
+const prixInconnu = JSON.parse(JSON.stringify(FX2.TTAN.body));
+prixInconnu.data.rubrics[Object.keys(prixInconnu.data.rubrics).find((r) => prixInconnu.data.rubrics[r].price)].price.market_state = 'HALTED';
+check('code inconnu : écrit tel quel', rows(tearSheetView(prixInconnu, ok)).price.notes.find((n) => n.startsWith('état de séance')),
+  'état de séance : HALTED');
+
 check('autre chiffre refusé de même : aucune cause inventée', reasonText('out_of_coverage', 'institutions_pct'),
   'Pas disponible pour ce titre : l’outil qui sert ce chiffre ne le couvre pas.');
 

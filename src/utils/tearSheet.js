@@ -46,6 +46,7 @@ import {
   UNKNOWN_NATURE_PREFIX,
 } from '../components/overview/tearSheetLabels.js';
 import { qualityReasonLabel, statusLabel } from '../components/quality/labels.js';
+import { marketStateText } from './marketState.js';
 
 export const GARCH_NATURE = 'garch_1_1_one_day_annualized';
 export const INSIDERS_NATURE = 'insiders_incl_large_holders';
@@ -111,7 +112,9 @@ function notesFor(concept, e) {
   if (concept === 'price') {
     const at = isoTimeText(e.priced_at);
     if (at) notes.push(`${PRICED_AT_PREFIX} ${at}`);
-    if (e.market_state) notes.push(`${MARKET_STATE_PREFIX} ${e.market_state}`);
+    // Traduit mot pour mot (F96), code inconnu tel quel.
+    const state = marketStateText(e.market_state);
+    if (state) notes.push(`${MARKET_STATE_PREFIX} : ${state}`);
   }
   if (e.tool === 'ticker_quality' && !isMissing(e.value)) {
     const n = ACCOUNTS_NOTE(e.fiscal_year ?? null, e.currency ?? null);

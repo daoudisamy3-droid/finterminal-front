@@ -41,6 +41,7 @@
 
 import { formatCurrency, formatNumber, formatPercent } from './format.js';
 import { INDISPONIBLE, INDISPONIBLE_LABEL } from './watchlist.js';
+import { marketStateText } from './marketState.js';
 
 /** Le vocabulaire fermé du back, `app/services/watchlist_metrics.py`. */
 export const REASON_NOT_PUBLISHED = 'not_published';
@@ -110,18 +111,17 @@ export function sessionInstantDisplay(iso) {
 }
 
 /**
- * L'état de séance : la valeur BRUTE de `marketState` (`POST`, `POSTPOST`,
- * `PREPRE`…), et son instant à côté. **Aucune traduction en « ouvert » ou
- * « fermé »** (le back n'en fait aucune) et aucune couleur : la valeur s'affiche
- * telle que servie. Les deux champs portent chacun leur raison d'absence ; un
- * état servi sans son instant reste affiché, l'instant dit pourquoi il manque.
+ * L'état de séance : le code servi (`POST`, `POSTPOST`, `PREPRE`…) traduit
+ * mot pour mot par la table du Portefeuille (F96), et son instant à côté.
+ * `value` garde le code. **Aucun résumé en « ouvert » ou « fermé »** et aucune
+ * couleur ; un code inconnu s'écrit tel quel. Les deux champs portent chacun
+ * leur raison d'absence ; un état servi sans son instant reste affiché,
+ * l'instant dit pourquoi il manque.
  */
 function sessionCell(item) {
-  const state =
-    typeof item.market_state === 'string' && item.market_state !== ''
-      ? item.market_state
-      : null;
-  const base = cell(state, state, item.market_state_unavailable_reason);
+  const display = marketStateText(item.market_state);
+  const state = display === null ? null : item.market_state;
+  const base = cell(state, display, item.market_state_unavailable_reason);
   const atDisplay = sessionInstantDisplay(item.market_state_at);
   return {
     ...base,
@@ -283,8 +283,8 @@ export const PAID_COLUMNS = [
     align: 'right',
     sortKey: 'volatility',
   },
-  // Valeur brute, non triable : un tri alphabétique de `POST` / `PREPRE` n'a
-  // aucun sens pour le lecteur (R21-2).
+  // Non triable : un tri alphabétique des états n'a aucun sens pour le
+  // lecteur (R21-2).
   { key: 'marketState', label: 'État de séance', align: 'right' },
 ];
 
@@ -300,9 +300,10 @@ export function metricsNotice(view) {
   return (
     'PER et rendement relevés avec la cotation ; volatilité GARCH(1,1) ' +
     'annualisée, dans la devise de cotation de chaque titre. Le rendement est ' +
-    'servi en pourcentage par la source. L’état de séance est la valeur brute ' +
-    'de la source (POST, POSTPOST, PREPRE…), avec l’heure de la dernière ' +
-    'cotation en UTC : ni traduit en « ouvert » ou « fermé », ni converti.'
+    'servi en pourcentage par la source. L’état de séance est traduit ' +
+    'littéralement depuis la source (« hors séance », « après-bourse »…), avec ' +
+    'l’heure de la dernière cotation en UTC : jamais résumé en « ouvert » ou ' +
+    '« fermé », ni converti.'
   );
 }
 
