@@ -21,7 +21,7 @@ export default function NewsCard({ news }) {
       href={news.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group bg-bg-card border border-border rounded-card p-4 hover:bg-bg-hover hover:border-text-tertiary transition-all flex flex-col sm:flex-row gap-4"
+      className="group bg-bg-card border border-border rounded-card p-4 hover:bg-bg-hover hover:border-text-tertiary transition-colors flex flex-col sm:flex-row gap-4"
     >
       <div className="flex-shrink-0 w-full sm:w-24 h-18 rounded overflow-hidden bg-bg-hover border border-border flex items-center justify-center">
         {news.image ? (

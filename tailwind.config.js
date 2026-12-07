@@ -3,6 +3,12 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      // apple-design-motion §1 : l appui se voit au pointer-down. « colors »
+      // transporte aussi « scale », pour que l enfoncement des boutons posé dans
+      // index.css soit animé plutôt que sec (F5).
+      transitionProperty: {
+        colors: 'color, background-color, border-color, text-decoration-color, fill, stroke, scale',
+      },
       // Ombre du cadre agrandi d'un Panel (F3-c), une par thème dans tokens.css.
       boxShadow: {
         elev: 'var(--ft-shadow-elev)',

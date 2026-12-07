@@ -193,7 +193,7 @@ function SeriesCard({ block }) {
       </div>
 
       <div className="px-4 py-2 border-t border-border space-y-1">
-        <p className="text-xxs text-text-disabled">
+        <p className="text-xxs text-text-tertiary">
           {formatNumber(block.nServed, 0)} points affichés sur{' '}
           {formatNumber(block.nFullSeries, 0)} dans l’histoire complète
           {block.estimatesInFullSeries > 0 && (
