@@ -1,0 +1,392 @@
+{
+ "_provenance": "vraies routes du back (main apres #957, D134), vrais services (reseau), lu le 2026-12-07T15:28Z ; SITM divise ce jour, RC le lendemain ; technicals_sans_calendrier et technicals_panne DERIVES ; voir gen_historique_division_2026_12_07.py",
+ "ohlcv": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "SITM"
+  }
+ },
+ "ohlcv_semaine": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "SITM"
+  }
+ },
+ "technicals": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "SITM"
+  }
+ },
+ "volatility": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 07/12/2021 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "SITM"
+  }
+ },
+ "volatility_cones": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "SITM"
+  }
+ },
+ "risk_metrics": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "SITM"
+  }
+ },
+ "technicals_veille": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de RC existe mais la source n'en rend que 1 bougie(s) depuis le 08/02/2013 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 1 pour 10 datée du 08/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante.",
+   "symbol": "RC"
+  }
+ },
+ "tear_sheet": {
+  "http_status": 200,
+  "body": {
+   "source": "composition",
+   "data": {
+    "shape_version": 6,
+    "symbol": "SITM",
+    "notice": "Sélection de chiffres déjà servis par huit outils, sans aucun recalcul : chaque valeur porte l'outil, la source et le chemin qui la servent. Aucune note globale, aucun jugement, aucun avis d'achat.",
+    "rules": {
+     "price_and_market_cap": "ticker_quote seul (le profil FMP peut servir une autre séance)",
+     "beta": "ticker_risk_metrics seul, avec son indice ; hebdomadaire quand titre et indice ne clôturent pas dans le même fuseau",
+     "volatility": "GARCH(1,1) à un jour, annualisé — pas une volatilité réalisée sur un an",
+     "measured_in": "docs/phase0/fiche-synthese.md"
+    },
+    "rubrics": {
+     "identity": {
+      "name": {
+       "value": "SiTime Corporation",
+       "tool": "ticker_profile",
+       "source": "yfinance",
+       "path": "data.longName",
+       "unavailable_reason": null
+      },
+      "sector": {
+       "value": "Technology",
+       "tool": "ticker_profile",
+       "source": "yfinance",
+       "path": "data.sector",
+       "unavailable_reason": null
+      },
+      "country": {
+       "value": "United States",
+       "tool": "ticker_profile",
+       "source": "yfinance",
+       "path": "data.country",
+       "unavailable_reason": null
+      },
+      "currency": {
+       "value": "USD",
+       "tool": "ticker_profile",
+       "source": "yfinance",
+       "path": "data.currency",
+       "unavailable_reason": null
+      },
+      "exchange": {
+       "value": "NasdaqGM",
+       "tool": "ticker_profile",
+       "source": "yfinance",
+       "path": "data.fullExchangeName",
+       "unavailable_reason": null
+      }
+     },
+     "price": {
+      "price": {
+       "value": 133.335,
+       "tool": "ticker_quote",
+       "source": "yfinance",
+       "path": "data[0].price",
+       "unavailable_reason": null,
+       "priced_at": "2026-12-07T15:27:53+00:00",
+       "market_state": "REGULAR"
+      },
+      "market_cap": {
+       "value": 12084043776,
+       "tool": "ticker_quote",
+       "source": "yfinance",
+       "path": "data[0].marketCap",
+       "unavailable_reason": null
+      },
+      "high_52w": {
+       "value": 300.60333,
+       "tool": "ticker_quote",
+       "source": "yfinance",
+       "path": "data[0].yearHigh",
+       "unavailable_reason": null,
+       "high_low_52w_basis": "intraday",
+       "high_low_52w_basis_unavailable_reason": null
+      },
+      "low_52w": {
+       "value": 101.736664,
+       "tool": "ticker_quote",
+       "source": "yfinance",
+       "path": "data[0].yearLow",
+       "unavailable_reason": null,
+       "high_low_52w_basis": "intraday",
+       "high_low_52w_basis_unavailable_reason": null
+      }
+     },
+     "valuation": {
+      "pe_trailing": {
+       "value": 404.04547,
+       "tool": "ticker_ratios",
+       "source": "yfinance",
+       "path": "data.trailingPE",
+       "unavailable_reason": null
+      },
+      "pe_forward": {
+       "value": 22.047043,
+       "tool": "ticker_ratios",
+       "source": "yfinance",
+       "path": "data.forwardPE",
+       "unavailable_reason": null
+      },
+      "pb": {
+       "value": 3.459204,
+       "tool": "ticker_ratios",
+       "source": "yfinance",
+       "path": "data.priceToBook",
+       "unavailable_reason": null
+      },
+      "ev_ebitda": {
+       "value": 89.635,
+       "tool": "ticker_ratios",
+       "source": "yfinance",
+       "path": "data.enterpriseToEbitda",
+       "unavailable_reason": null
+      },
+      "dividend_yield": {
+       "value": 0.0,
+       "tool": "ticker_ratios",
+       "source": "yfinance",
+       "path": "data.dividendYield",
+       "unavailable_reason": null,
+       "unit": "percent"
+      }
+     },
+     "quality": {
+      "roic": {
+       "value": null,
+       "tool": "ticker_quality",
+       "source": "edgar",
+       "path": "data.years[0].roic.value",
+       "unavailable_reason": "current_debt_not_reported",
+       "fiscal_year": 2025,
+       "currency": "USD",
+       "missing_inputs": [
+        "long_term_debt[2025]",
+        "current_debt[2025]"
+       ],
+       "unit": "fraction"
+      },
+      "interest_coverage": {
+       "value": null,
+       "tool": "ticker_quality",
+       "source": "edgar",
+       "path": "data.years[0].solvency.interest_coverage.value",
+       "unavailable_reason": "missing_inputs",
+       "fiscal_year": 2025,
+       "currency": "USD",
+       "missing_inputs": [
+        "interest_expense[2025]"
+       ]
+      },
+      "net_debt_to_ebitda": {
+       "value": null,
+       "tool": "ticker_quality",
+       "source": "edgar",
+       "path": "data.years[0].solvency.net_debt_to_ebitda.value",
+       "unavailable_reason": "missing_inputs",
+       "fiscal_year": 2025,
+       "currency": "USD",
+       "missing_inputs": [
+        "long_term_debt[2025]"
+       ]
+      },
+      "piotroski": {
+       "value": 6,
+       "tool": "ticker_quality",
+       "source": "edgar",
+       "path": "data.years[0].piotroski.score",
+       "unavailable_reason": null,
+       "fiscal_year": 2025,
+       "currency": "USD",
+       "missing_inputs": [
+        "long_term_debt[2024]",
+        "long_term_debt[2025]"
+       ],
+       "criteria_evaluated": 7,
+       "criteria_total": 9
+      },
+      "altman_z": {
+       "value": 12.234444480861557,
+       "tool": "ticker_quality",
+       "source": "edgar",
+       "path": "data.years[0].altman.z_double_prime.value",
+       "unavailable_reason": null,
+       "fiscal_year": 2025,
+       "currency": "USD",
+       "missing_inputs": [],
+       "variant": "z_double_prime"
+      }
+     },
+     "risk": {
+      "volatility": {
+       "value": null,
+       "tool": "ticker_volatility",
+       "source": null,
+       "path": null,
+       "unavailable_reason": "tool_unavailable"
+      },
+      "beta": {
+       "value": null,
+       "tool": "ticker_risk_metrics",
+       "source": null,
+       "path": null,
+       "unavailable_reason": "tool_unavailable"
+      },
+      "max_drawdown": {
+       "value": null,
+       "tool": "ticker_risk_metrics",
+       "source": null,
+       "path": null,
+       "unavailable_reason": "tool_unavailable"
+      }
+     },
+     "consensus_ownership": {
+      "target_mean": {
+       "value": 233.05528,
+       "tool": "ticker_price_target",
+       "source": "yfinance",
+       "path": "data[0].targetConsensus",
+       "unavailable_reason": null
+      },
+      "analyst_count": {
+       "value": 12,
+       "tool": "ticker_price_target",
+       "source": "yfinance",
+       "path": "data[0].numberOfAnalystOpinions",
+       "unavailable_reason": null
+      },
+      "institutions_pct": {
+       "value": 91.418,
+       "tool": "ticker_holders",
+       "source": "yfinance",
+       "path": "data.aggregate.institutional_ownership_pct",
+       "unavailable_reason": null,
+       "unit": "percent"
+      },
+      "insiders_pct": {
+       "value": 10.741,
+       "tool": "ticker_holders",
+       "source": "yfinance",
+       "path": "data.aggregate.insiders_ownership_pct",
+       "unavailable_reason": null,
+       "unit": "percent",
+       "nature": "insiders_incl_large_holders"
+      }
+     }
+    },
+    "coverage": {
+     "concepts": 26,
+     "served": 20,
+     "null": 6
+    },
+    "tools": {
+     "ticker_profile": {
+      "http_status": 200,
+      "source": "yfinance",
+      "error": null,
+      "detail": null
+     },
+     "ticker_quote": {
+      "http_status": 200,
+      "source": "yfinance",
+      "error": null,
+      "detail": null
+     },
+     "ticker_ratios": {
+      "http_status": 200,
+      "source": "yfinance",
+      "error": null,
+      "detail": null
+     },
+     "ticker_quality": {
+      "http_status": 200,
+      "source": "edgar",
+      "error": null,
+      "detail": null
+     },
+     "ticker_volatility": {
+      "http_status": 503,
+      "source": null,
+      "error": "history_truncated",
+      "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 07/12/2021 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante."
+     },
+     "ticker_risk_metrics": {
+      "http_status": 503,
+      "source": null,
+      "error": "history_truncated",
+      "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Division d'actions de 3 pour 1 datée du 07/12/2026 au calendrier de Yahoo. Mesuré le 07/12/2026 : l'historique manque la veille et le jour d'une division, et il est revenu à la séance suivante."
+     },
+     "ticker_price_target": {
+      "http_status": 200,
+      "source": "yfinance",
+      "error": null,
+      "detail": null
+     },
+     "ticker_holders": {
+      "http_status": 200,
+      "source": "yfinance",
+      "error": null,
+      "detail": null
+     }
+    },
+    "tools_unavailable": [
+     "ticker_volatility",
+     "ticker_risk_metrics"
+    ]
+   },
+   "symbol": "SITM",
+   "family": "tear_sheet"
+  }
+ },
+ "inconnu": {
+  "http_status": 404,
+  "body": {
+   "detail": "Ticker ZZZZNOPE introuvable"
+  }
+ },
+ "technicals_sans_calendrier": {
+  "http_status": 503,
+  "body": {
+   "error": "history_truncated",
+   "detail": "L'historique de SITM existe mais la source n'en rend que 1 bougie(s) depuis le 21/11/2019 : aucune série n'est servie plutôt qu'une série amputée. Calendrier des divisions illisible : cause non établie.",
+   "symbol": "SITM"
+  }
+ },
+ "technicals_panne": {
+  "http_status": 503,
+  "body": {
+   "detail": "Données temporairement indisponibles pour ce ticker (toutes les sources ont échoué)"
+  }
+ }
+}

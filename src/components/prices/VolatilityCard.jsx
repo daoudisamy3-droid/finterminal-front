@@ -6,6 +6,7 @@ import { LoadingSkeleton, DataUnavailable, ExpandableCalc } from '../ui';
 import { degradedLabel, DEGRADED_REASONS } from '../portfolio/riskLabels';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import { truncatedDetail } from '../../utils/truncatedHistory';
 import SessionCloseLines from '../portfolio/SessionCloseLines';
 
 const PARAM_DECIMALS = 6;
@@ -35,7 +36,7 @@ function Header() {
  * H+1 et la volatilité viennent du payload.
  */
 export default function VolatilityCard({ symbol }) {
-  const { data, isLoading, isError } = useTickerVolatility(symbol);
+  const { data, isLoading, isError, error } = useTickerVolatility(symbol);
 
   if (isLoading) {
     return (
@@ -69,7 +70,7 @@ export default function VolatilityCard({ symbol }) {
     return (
       <Shell>
         <Header />
-        <DataUnavailable reason="Volatilité indisponible" />
+        <DataUnavailable reason={truncatedDetail(error) ?? 'Volatilité indisponible'} />
       </Shell>
     );
   }
