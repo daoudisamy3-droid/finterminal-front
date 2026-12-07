@@ -26,6 +26,7 @@ import TaxSheetCard from '../components/portfolio/TaxSheetCard';
 import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
+import AllLinesDetails from '../components/portfolio/AllLinesDetails';
 import UnrecordedDividends from '../components/portfolio/UnrecordedDividends';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
@@ -36,6 +37,7 @@ import LazySection from '../components/macro/LazySection';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { allLinesView } from '../utils/allLines';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -187,8 +189,12 @@ function SyntheseContent({ data }) {
     fx_as_of,
     pricing,
     open_positions,
+    closed_positions,
     totals,
+    shape_version,
   } = data;
+  // Lignes vendues comprises (F98) : `total_pnl_eur` ne compte que les ouvertes.
+  const all = allLinesView(totals);
 
   const positionColumns = [
     {
@@ -413,16 +419,13 @@ function SyntheseContent({ data }) {
           label="Investi total"
           value={formatCurrency(totals?.invested_eur, 'EUR')}
         />
-        <KPICard
-          label="P&L total"
-          value={
-            <span className={pnlColor(totals?.total_pnl_eur)}>
-              {totals?.total_pnl_eur > 0 ? '+' : ''}
-              {formatCurrency(totals?.total_pnl_eur, 'EUR')}
-            </span>
-          }
-          footer={<TrendBadge value={totals?.total_pnl_pct} />}
-        />
+        <div className="grid" data-testid="all-lines">
+          <KPICard
+            label="P&L total depuis l’origine"
+            value={<span className={pnlColor(all.pnlEur)}>{all.pnlText}</span>}
+            footer={<AllLinesDetails view={all} />}
+          />
+        </div>
         {/* LES TROIS CHAMPS CASH VIVENT DANS `totals`, PAS À LA RACINE —
             `fx_as_of`, lui, EST à la racine. Confondre les deux est un défaut
             RÉEL, mesuré le 2026-08-23 : lus à la racine, les trois arrivent en
@@ -485,6 +488,16 @@ function SyntheseContent({ data }) {
               </span>
             }
           />
+          {/* En `v15`, `realized_pnl_eur` est au change du jour de la lecture et
+              le total au change de chaque opération (D131) : deux montants pour
+              les mêmes ventes. La note tombe avec la forme suivante (D132). */}
+          {shape_version === 'v15' && closed_positions?.length > 0 && (
+            <p className="text-xxs text-text-tertiary mt-2 leading-relaxed">
+              Les trois premiers montants portent sur les lignes détenues. Le P&L réalisé est
+              converti au change d’aujourd’hui, alors que le total compte chaque opération au
+              change de son jour : ces montants ne s’additionnent pas au total.
+            </p>
+          )}
         </div>
       </div>
 

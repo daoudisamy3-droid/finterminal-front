@@ -115,6 +115,18 @@ export function cashUnavailableReasonLabel(reason) {
   return CASH_UNAVAILABLE_REASONS[reason] ?? null;
 }
 
+// `totals.all_lines.unavailable_reason` de `/portfolio/summary` (back D131).
+export const ALL_LINES_REASONS = {
+  fx_unknown: 'une opération n’a pas de taux de change enregistré',
+  no_valuation: 'une ligne détenue n’a pas de cours',
+  no_cash_flow: 'aucun achat ni vente saisi',
+};
+
+export function allLinesReasonLabel(reason) {
+  if (!reason) return null;
+  return ALL_LINES_REASONS[reason] ?? null;
+}
+
 // `UNREPRESENTABLE_MOVEMENTS` et `unrepresentableMovementLabel` ont été
 // SUPPRIMÉS ici, parce que le champ qu'ils traduisaient a disparu du payload.
 // Le back a retiré `cash_diagnostics.unrepresentable_movements` avec sa garde

@@ -2,12 +2,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import {
   SectionHeader,
-  TrendBadge,
   DataUnavailable,
   LoadingSkeleton,
 } from '../components/ui';
 import PositionCard from '../components/dashboard/PositionCard';
+import AllLinesDetails from '../components/portfolio/AllLinesDetails';
 import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
+import { allLinesView } from '../utils/allLines';
 import { formatCurrency } from '../utils/format';
 import { formatDateLong } from '../utils/date';
 
@@ -74,7 +75,11 @@ function DashboardContent({ data }) {
       )}
 
       {closedPositions.length > 0 && (
-        <ClosedPositions positions={closedPositions} totals={totals} />
+        <ClosedPositions
+          positions={closedPositions}
+          totals={totals}
+          shapeVersion={data.shape_version}
+        />
       )}
 
       <PopularTickers />
@@ -84,8 +89,8 @@ function DashboardContent({ data }) {
 
 function PortfolioHero({ totals }) {
   const value = totals?.current_value_eur;
-  const pnlEur = totals?.total_pnl_eur;
-  const pnlPct = totals?.total_pnl_pct;
+  // Lignes vendues comprises (F98) : `total_pnl_eur` ne compte que les ouvertes.
+  const all = allLinesView(totals);
 
   return (
     <section className="relative overflow-hidden bg-bg-card border border-border rounded-card p-8 min-h-[280px] flex flex-col justify-between animate-[fade-in_300ms_ease-out]">
@@ -110,18 +115,17 @@ function PortfolioHero({ totals }) {
           </div>
         </div>
 
-        <div className="md:text-right">
+        <div className="md:text-right" data-testid="all-lines">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-2">
             Performance totale depuis l'origine
           </div>
           <div
-            className={`font-mono font-semibold font-tabular text-2xl leading-tight ${pnlColor(pnlEur)}`}
+            className={`font-mono font-semibold font-tabular text-2xl leading-tight ${pnlColor(all.pnlEur)}`}
           >
-            {pnlEur > 0 ? '+' : ''}
-            {formatCurrency(pnlEur, 'EUR')}
+            {all.pnlText}
           </div>
-          <div className="mt-1 md:flex md:justify-end">
-            <TrendBadge value={pnlPct} />
+          <div className="mt-1">
+            <AllLinesDetails view={all} />
           </div>
         </div>
       </div>
@@ -181,7 +185,7 @@ function EmptyHero({ hasError }) {
   );
 }
 
-function ClosedPositions({ positions, totals }) {
+function ClosedPositions({ positions, totals, shapeVersion }) {
   const realized = totals?.realized_pnl_eur;
 
   return (
@@ -230,6 +234,14 @@ function ClosedPositions({ positions, totals }) {
             </div>
           ))}
         </div>
+        {/* Même règle que le « Détail du P&L » de la Synthèse : en `v15`, deux
+            changes pour les mêmes ventes. La note tombe avec D132. */}
+        {shapeVersion === 'v15' && (
+          <p className="px-4 py-2.5 border-t border-border text-xxs text-text-tertiary leading-relaxed">
+            Montants convertis au change d’aujourd’hui ; « Lignes vendues », plus haut, compte chaque
+            opération au change de son jour.
+          </p>
+        )}
       </div>
     </section>
   );
