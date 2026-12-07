@@ -60,28 +60,5 @@ describe.each(SCREENS)('Performance toutes lignes — %s', (_, ui) => {
   });
 });
 
-describe('Positions clôturées de l’accueil', () => {
-  it('disent pourquoi leur total n’est pas celui des « Lignes vendues »', () => {
-    show(SCREENS[0][1]);
-    expect(screen.getByText(/convertis au change d’aujourd’hui/)).toBeTruthy();
-  });
-
-  it('la note ne vaut que pour la forme v15', () => {
-    serve('before_v15');
-    show(SCREENS[0][1]);
-    expect(screen.queryByText(/convertis au change d’aujourd’hui/)).toBeNull();
-  });
-});
-
-describe('Détail du P&L', () => {
-  it('dit que ses lignes ne s’additionnent pas au total', () => {
-    show(SCREENS[1][1]);
-    expect(screen.getByText(/ne s’additionnent pas au total/)).toBeTruthy();
-  });
-
-  it('sans ligne vendue, pas de note', () => {
-    serve('open_only');
-    show(SCREENS[1][1]);
-    expect(screen.queryByText(/ne s’additionnent pas au total/)).toBeNull();
-  });
-});
+// Les notes `v15` sur le change du réalisé sont parties avec F99 (back D132) :
+// `tests/realise.test.jsx` épingle ce qui les remplace.

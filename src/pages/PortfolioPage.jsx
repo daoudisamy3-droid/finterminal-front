@@ -27,6 +27,7 @@ import DcaSection from '../components/portfolio/dca/DcaSection';
 import DividendsCalendarCard from '../components/portfolio/dca/DividendsCalendarCard';
 import EurUsdCard from '../components/portfolio/EurUsdCard';
 import AllLinesDetails from '../components/portfolio/AllLinesDetails';
+import RealizedNotes from '../components/portfolio/RealizedNotes';
 import UnrecordedDividends from '../components/portfolio/UnrecordedDividends';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
@@ -38,6 +39,7 @@ import { usePortfolioSummary } from '../hooks/usePortfolioSummary';
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { allLinesView } from '../utils/allLines';
+import { openLineRealizedText, realizedView } from '../utils/realizedPnl';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -189,12 +191,11 @@ function SyntheseContent({ data }) {
     fx_as_of,
     pricing,
     open_positions,
-    closed_positions,
     totals,
-    shape_version,
   } = data;
   // Lignes vendues comprises (F98) : `total_pnl_eur` ne compte que les ouvertes.
   const all = allLinesView(totals);
+  const realized = realizedView(data);
 
   const positionColumns = [
     {
@@ -343,8 +344,23 @@ function SyntheseContent({ data }) {
       label: 'P&L total €',
       align: 'right',
       render: (row) => {
+        // F99 : une ligne allégée porte le résultat de ses ventes (D132), qui
+        // n'est PAS dans le montant au-dessus — et reste dit quand ce montant
+        // manque (mesuré sur la fixture : RIO, dividende non saisi, « — »).
+        const sold = openLineRealizedText(row);
+        const soldLine = sold && (
+          <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
+            {sold}
+          </span>
+        );
         if (row.total_pnl_eur === null || row.total_pnl_eur === undefined) {
-          return <span className="text-text-tertiary">—</span>;
+          if (!soldLine) return <span className="text-text-tertiary">—</span>;
+          return (
+            <div className="flex flex-col items-end">
+              <span className="text-text-tertiary">—</span>
+              {soldLine}
+            </div>
+          );
         }
         return (
           <div className="flex flex-col items-end">
@@ -355,6 +371,7 @@ function SyntheseContent({ data }) {
             <span className="text-xxs text-text-tertiary font-sans normal-case">
               {formatPercent(row.total_pnl_pct_eur)}
             </span>
+            {soldLine}
           </div>
         );
       },
@@ -483,21 +500,14 @@ function SyntheseContent({ data }) {
           <MetricRow
             label="P&L réalisé (vendues)"
             value={
-              <span className={pnlColor(totals?.realized_pnl_eur)}>
-                {formatCurrency(totals?.realized_pnl_eur, 'EUR')}
+              <span className={pnlColor(realized.value)}>
+                {formatCurrency(realized.value, 'EUR')}
               </span>
             }
           />
-          {/* En `v15`, `realized_pnl_eur` est au change du jour de la lecture et
-              le total au change de chaque opération (D131) : deux montants pour
-              les mêmes ventes. La note tombe avec la forme suivante (D132). */}
-          {shape_version === 'v15' && closed_positions?.length > 0 && (
-            <p className="text-xxs text-text-tertiary mt-2 leading-relaxed">
-              Les trois premiers montants portent sur les lignes détenues. Le P&L réalisé est
-              converti au change d’aujourd’hui, alors que le total compte chaque opération au
-              change de son jour : ces montants ne s’additionnent pas au total.
-            </p>
-          )}
+          {/* F99 : la règle de change du montant (D132 : chaque opération à
+              son change), et les ventes de lignes encore détenues qu'il compte. */}
+          <RealizedNotes view={realized} />
         </div>
       </div>
 
