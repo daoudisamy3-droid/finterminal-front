@@ -120,12 +120,14 @@ function BandChart({ band, history }) {
   );
 }
 
-function BandStats({ band }) {
+function BandStats({ band, priced }) {
   const d = band.distribution;
   if (!d || d.n === 0) {
     return (
       <p className="text-xxs text-text-tertiary">
-        Aucun exercice ne porte ce multiple : la distribution n’existe pas.
+        {priced
+          ? 'Aucun exercice ne porte ce multiple : la distribution n’existe pas.'
+          : 'Distribution non calculée : elle demande les cours de clôture.'}
       </p>
     );
   }
@@ -239,7 +241,7 @@ export function ValuationBandsBlock({ view, symbol }) {
 
             {!band.shown && <StatusNote view={band} />}
 
-            <BandStats band={band} />
+            <BandStats band={band} priced={view.priceBasis?.usable} />
             <BandChart
               band={band}
               history={view.chart.map((row) => ({ year: row.year, value: row[band.key] ?? null }))}
@@ -342,6 +344,19 @@ export function PeersBlock({ view }) {
       <div className="text-xxs text-text-tertiary mb-3">
         {p.requested.length} pair(s) interrogé(s), {p.comparable.length} comparable(s) :{' '}
         <span className="font-mono">{p.comparable.join(', ') || '—'}</span>
+        {p.notComparable.length > 0 && (
+          <div className="mt-1">
+            {p.notComparable.length} pair{p.notComparable.length > 1 ? 's' : ''} sans aucun multiple, hors
+            des médianes :
+            <ul>
+              {p.notComparable.map((peer) => (
+                <li key={peer.symbol}>
+                  <span className="font-mono">{peer.symbol}</span> : {peer.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="overflow-x-auto">
