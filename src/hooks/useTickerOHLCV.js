@@ -24,9 +24,9 @@ export function useTickerOHLCVEnvelope(symbol) {
   });
 }
 
-// Bougies de 1 h ou 4 h (F2-h) : même route, `timeframe` et `period` dans la
+// Bougies de 1 h, 4 h (F2-h), une semaine ou un mois (F95) : même route, `timeframe` et `period` dans la
 // clé, corps brut (le bloc `partial_candles` et la règle d'ajustement sont
-// lus). Ne part que si une granularité intraday est choisie. 15 min : la clé
+// lus). Ne part que si une granularité autre que le jour est choisie. 15 min : la clé
 // de cache de la série tourne à l'heure pleine côté back, et la dernière barre
 // peut être en cours.
 export function useTickerOHLCVIntraday(symbol, timeframe, period) {
