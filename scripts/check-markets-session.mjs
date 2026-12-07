@@ -193,5 +193,34 @@ ok(carte.includes('futuresContractLine(') && !carte.includes('YTD'), 'F93 : la c
 const onglet = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'commodities', 'CommoditiesTab.jsx'), 'utf-8');
 ok(onglet.includes('<ClosesBasisNote'), 'F93 : l’onglet dit sur quoi reposent courbe et performances');
 
+// --- F94 : contre quoi la variation du jour est calculée (`change_basis`, D120 et D126)
+// (vraies routes lues le lundi 07/12 vers 04:50 UTC, `gen_markets_base_2026_12_07.py`)
+const V = JSON.parse(readFileSync(join(HERE, 'fixtures', 'markets_base_2026_12_07.json'), 'utf-8'));
+const changeBasisGroups = MS.changeBasisGroups ?? (() => []);
+ok(typeof MS.changeBasisGroups === 'function', 'F94 : la base de la variation vient du module pur');
+const lignes = (key) => Object.entries(V[key].body.data).map(([label, entry]) => ({ label, entry }));
+for (const key of ['indices', 'commodities', 'forex']) {
+  ok(V[key].http_status === 200 && lignes(key).length > 0, `F94 : ${key} servi`);
+  ok(lignes(key).every(({ entry }) => typeof entry.change_basis === 'string'), `F94 : ${key}, chaque ligne porte sa base`);
+}
+const gIdx = changeBasisGroups(lignes('indices'));
+ok(lignes('indices').every(({ entry }) => entry.change_basis === 'previous_close') && gIdx.length === 0, 'F94 : tout contre la veille officielle, aucune phrase');
+const gFx = changeBasisGroups(lignes('forex'));
+ok(gFx.length === 1 && gFx[0].labels.join() === 'USD/CAD', 'F94 : la seule paire hors veille officielle est nommée, et elle seule');
+ok(gFx[0]?.text.includes('pourcentage publié par Yahoo') && gFx[0]?.text.includes('déduite'), 'F94 : la base de Yahoo en français');
+ok(!gFx[0]?.text.includes('yahoo_change_percent'), 'F94 : aucun code du back à l’écran');
+const vb = (code, pct = 1) => ({ label: code ?? 'sans', entry: { percent_change: pct, ...(code === undefined ? {} : { change_basis: code }) } });
+const gRow = changeBasisGroups([vb('previous_daily_row')]);
+ok(gRow.length === 1 && gRow[0].text.includes('premier cours') && gRow[0].text.includes('clôture quotidienne'), 'F94 : l’indice qui attend son premier cours');
+ok(changeBasisGroups([vb('xyz')])[0]?.text === 'base de la variation : xyz', 'F94 : base inconnue, code gardé');
+ok(changeBasisGroups([vb(undefined), vb(null), vb('previous_close')]).length === 0, 'F94 : base absente ou veille officielle, rien');
+ok(changeBasisGroups([vb('yahoo_change_percent', null)]).length === 0, 'F94 : variation absente, sa raison suffit');
+const noteVar = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'shared', 'ChangeBasisNote.jsx'), 'utf-8');
+ok(!/amber|green|red|semantic-|#[0-9a-f]{3,6}\b/i.test(noteVar), 'F94 : la note n’a aucune teinte');
+for (const file of ['indices/IndicesTable.jsx', 'forex/ForexTable.jsx', 'commodities/CommoditiesTab.jsx']) {
+  const src = readFileSync(join(HERE, '..', 'src', 'components', 'markets', ...file.split('/')), 'utf-8');
+  ok(src.includes('<ChangeBasisNote'), `F94 : ${file} dit contre quoi la variation est calculée`);
+}
+
 console.log(failed ? `${failed}/${n} vérifications en échec` : `OK — ${n}/${n} vérifications passent`);
 process.exit(failed ? 1 : 0);

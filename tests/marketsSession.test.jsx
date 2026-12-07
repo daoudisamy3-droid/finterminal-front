@@ -7,6 +7,7 @@ import W from '../scripts/fixtures/markets_weekend_2026_12_05.json';
 import B from '../scripts/fixtures/forex_base_2026_12_05.json';
 import M from '../scripts/fixtures/markets_fermeture_2026_12_06.json';
 import K from '../scripts/fixtures/commodities_contrat_2026_12_06.json';
+import V from '../scripts/fixtures/markets_base_2026_12_07.json';
 import ClosesBasisNote from '../src/components/markets/forex/ClosesBasisNote';
 
 import EurUsdHero from '../src/components/markets/forex/EurUsdHero';
@@ -271,5 +272,21 @@ describe('liens avec le portefeuille', () => {
     );
     expect(container.textContent).toContain('Brent · Séance du 27/11');
     expect(screen.getByTestId('missing-change').textContent).toContain('Brent');
+  });
+});
+
+// F94 : contre quoi la variation du jour est calculée (`change_basis`, D120 et D126).
+// Vraies routes lues le lundi 07/12 vers 04:50 UTC (`gen_markets_base_2026_12_07.py`).
+describe('base de la variation du jour', () => {
+  it('nomme la seule paire calculée sur le pourcentage de Yahoo', () => {
+    render(<ForexTable data={V.forex.body.data} />);
+    const note = screen.getByTestId('change-basis').textContent;
+    expect(note).toMatch(/^Variation du jour de USD\/CAD : la veille servie par Yahoo était le cours lui-même/);
+    expect(note).not.toContain('EUR/USD');
+  });
+
+  it('tout contre la veille officielle : aucune note', () => {
+    render(<IndicesTable data={V.indices.body.data} />);
+    expect(screen.queryByTestId('change-basis')).toBeNull();
   });
 });

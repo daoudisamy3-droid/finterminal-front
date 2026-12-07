@@ -49,6 +49,38 @@ const CLOSES_BASES = {
 };
 
 /**
+ * Contre quoi la variation du jour est calculée (`change_basis`, back D120 et
+ * D126). `previous_close` (la veille officielle) ne donne aucune phrase : au
+ * 07/12 vers 04:50 UTC, 31 lignes sur 32 l'étaient, USD/CAD seule en
+ * `yahoo_change_percent`.
+ */
+const CHANGE_BASES = {
+  yahoo_change_percent:
+    'la veille servie par Yahoo était le cours lui-même ; la variation est le pourcentage publié par Yahoo, et la clôture de la veille en est déduite',
+  previous_daily_row:
+    'la place attend le premier cours de sa séance ; variation de la dernière séance cotée, contre la clôture quotidienne qui la précède',
+};
+
+/**
+ * Les variations servies d'un bloc dont la base n'est pas la veille
+ * officielle, regroupées : `[{ text, labels }]`. Base absente ou variation
+ * absente : rien (une variation absente a déjà sa raison) ; code inconnu : écrit tel quel.
+ */
+export function changeBasisGroups(items) {
+  const byCode = new Map();
+  for (const { label, entry } of items ?? []) {
+    const code = entry?.change_basis;
+    if (!code || code === 'previous_close' || !isNumber(entry.percent_change)) continue;
+    if (!byCode.has(code)) byCode.set(code, []);
+    if (!byCode.get(code).includes(label)) byCode.get(code).push(label);
+  }
+  return [...byCode].map(([code, labels]) => ({
+    text: CHANGE_BASES[code] ?? `base de la variation : ${code}`,
+    labels,
+  }));
+}
+
+/**
  * « Contrat ZWH27.CBT, échéance le 12/03/2027 » (`futures_contract`, D118).
  * Contrat illisible : dit illisible ; champ absent : `null` ; échéance absente : dite absente.
  */
