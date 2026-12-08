@@ -5,6 +5,8 @@
  * Fixture : `fixtures/ligne_non_valorisee_2026_12_07.json`, produite par les
  * VRAIES routes `/portfolio/summary` et `/portfolio/benchmark` du back (D137)
  * sur des opérations d'EXEMPLE (`gen_ligne_non_valorisee_2026_12_07.py`).
+ * F106 : `fixtures/attente_premier_echange_2026_12_08.json`, mêmes routes après
+ * D140 (`gen_attente_premier_echange_2026_12_08.py`).
  *
  *     node scripts/check-ligne-non-valorisee.mjs
  */
@@ -53,6 +55,23 @@ check('seules les divisions laissent la quantité des ordres', ['split_plan', 'p
 check('raison inconnue : dite, jamais le code', unvaluedLine({ valuation_unavailable_reason: 'autre_code' }).short, 'raison non précisée');
 check('la ligne est nommée sous le tableau', unvaluedNotes(body('price').open_positions), ['NVDA n’est pas valorisée : son cours n’a pas été reçu.']);
 check('tout valorisé ou liste absente : rien', [unvaluedNotes(body('valued').open_positions), unvaluedNotes(undefined)], [[], []]);
+
+console.log('\nF106 : une division sans échange depuis (back D140, `v19`)');
+const SCALE = JSON.parse(readFileSync(join(HERE, 'fixtures', 'attente_premier_echange_2026_12_08.json'), 'utf-8'));
+const scaleBody = (k) => SCALE[k].summary.body;
+const osz = scaleBody('split_scale').open_positions.find((p) => p.ticker === '0SZ.F');
+check('quatre réponses à 200, en v19', ['split_scale', 'valued'].flatMap((k) => [SCALE[k].summary._http_status, SCALE[k].benchmark._http_status, scaleBody(k).shape_version]), [200, 200, 'v19', 200, 200, 'v19']);
+check('la vraie route sert la raison, sans valeur', [osz.valuation_unavailable_reason, osz.current_value_eur], ['split_scale_unknown', null]);
+check('raison courte', unvaluedLine(osz).short, 'en attente du premier échange après une division');
+check('le plan est lu : pas « d’après les ordres »', unvaluedLine(osz).fromOrders, false);
+check('la phrase dit le premier échange', unvaluedNotes(scaleBody('split_scale').open_positions), [
+  '0SZ.F n’est pas valorisée : le titre divise ou vient de diviser ses actions, et aucun échange ne prouve encore que son cours et la quantité détenue sont à la même échelle ; sa valeur revient au premier échange après la division.',
+]);
+check('le total la nomme', missingValueNote(scaleBody('split_scale')), 'Sans 0SZ.F, non valorisée.');
+check('le témoin seul : rien', [unvaluedNotes(scaleBody('valued').open_positions), missingValueNote(scaleBody('valued'))], [[], null]);
+check('les trois autres raisons inchangées', ['split_plan_unavailable', 'price_unavailable', 'fx_unavailable'].map((c) => unvaluedLine({ valuation_unavailable_reason: c }).short), [
+  'divisions d’actions non lues', 'cours non reçu', 'taux de change non reçu',
+]);
 
 console.log('\nUn total partiel se dit partiel');
 check('lignes manquantes nommées', KEYS.map((k) => missingValueNote(body(k))), [
