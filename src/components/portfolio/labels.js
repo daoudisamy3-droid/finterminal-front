@@ -128,7 +128,7 @@ export function allLinesReasonLabel(reason) {
 }
 
 // `open_positions[].valuation_unavailable_reason` de `/portfolio/summary` (back
-// D137, `v17`). `short` tient dans une cellule, `long` finit une phrase.
+// D137, `v17` ; D140, `v19`). `short` tient dans une cellule, `long` finit une phrase.
 export const UNVALUED_REASONS = {
   split_plan_unavailable: {
     short: 'divisions d’actions non lues',
@@ -138,6 +138,13 @@ export const UNVALUED_REASONS = {
   fx_unavailable: {
     short: 'taux de change non reçu',
     long: 'le taux de change qui la convertit en euros n’a pas été reçu',
+  },
+  // Back D140, `v19`. Le plan de divisions EST lu (la quantité est corrigée),
+  // mais le cours ne change pas d'échelle à l'heure de la division : au premier
+  // échange (mesuré le 2026-12-08, `0SZ.F` sans échange de la journée).
+  split_scale_unknown: {
+    short: 'en attente du premier échange après une division',
+    long: 'le titre divise ou vient de diviser ses actions, et aucun échange ne prouve encore que son cours et la quantité détenue sont à la même échelle ; sa valeur revient au premier échange après la division',
   },
 };
 
