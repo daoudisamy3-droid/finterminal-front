@@ -50,7 +50,7 @@ export default function TickerHeader({ symbol }) {
 
   if (profileLoading || quoteLoading) {
     return (
-      <header className="h-[120px] bg-bg border-b border-border px-6 flex items-center sticky top-12 z-10 shrink-0">
+      <header className="h-[120px] bg-bg border-b border-border px-6 flex items-center shrink-0">
         <LoadingSkeleton className="h-16 w-full" />
       </header>
     );
@@ -58,7 +58,7 @@ export default function TickerHeader({ symbol }) {
 
   if (profileError && quoteError) {
     return (
-      <header className="h-[120px] bg-bg border-b border-border px-6 flex items-center sticky top-12 z-10 shrink-0">
+      <header className="h-[120px] bg-bg border-b border-border px-6 flex items-center shrink-0">
         <DataUnavailable reason="Impossible de charger les données du ticker" />
       </header>
     );
@@ -156,7 +156,7 @@ export default function TickerHeader({ symbol }) {
      * La hauteur suit : douze colonnes empilées sur deux ne tiennent pas dans
      * 120 px, donc `min-h` en dessous de `lg` et la hauteur fixe au-dessus.
      */
-    <header className="min-h-[120px] lg:h-[120px] bg-bg border-b border-border px-6 py-3 lg:py-0 flex items-center sticky top-12 z-10 shrink-0">
+    <header className="min-h-[120px] lg:h-[120px] bg-bg border-b border-border px-6 py-3 lg:py-0 flex items-center shrink-0">
       <div className="w-full grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-12 lg:gap-6 items-center">
         {/* Zone 1 - Identité */}
         <div className="col-span-2 lg:col-span-3 flex items-center gap-3 min-w-0">
