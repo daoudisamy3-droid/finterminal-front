@@ -95,6 +95,7 @@ describe('marchés', () => {
     expect(notes()).toHaveLength(2);
     expect(notes()[0]).toContain('(Or)');
     expect(notes()[1]).toContain('(Blé)');
-    expect(notes()[1]).toContain('contrat à terme coté illisible');
+    // F110 : la phrase couvre aussi le contrat nommé mais non coté (back D148).
+    expect(notes()[1]).toContain('la source ne dit pas de façon fiable quel contrat à terme elle cote');
   });
 });

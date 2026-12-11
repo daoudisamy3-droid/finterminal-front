@@ -21,7 +21,7 @@ const REASONS = {
   basis_not_measured_for_source: 'pas mesuré pour cette source',
   not_served_by_source: 'plus haut et plus bas non servis par la source',
   fx_daily_bar_near_open: 'les lignes lues portent un cours proche de l’ouverture, pas une clôture',
-  futures_contract_unavailable: 'contrat à terme coté illisible',
+  futures_contract_unavailable: 'la source ne dit pas de façon fiable quel contrat à terme elle cote',
 };
 
 function textOf(basis, reason, field) {
