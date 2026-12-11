@@ -2136,6 +2136,10 @@ Sur `last_row` (`date`, `value`, `is_price`) du MÊME payload `/markets/forex` (
 
 Quatrième raison de `valuation_unavailable_reason` (back D140 `#973`, `v19`), `split_scale_unknown`, sur le MÊME payload `/portfolio/summary` : aucune requête de plus, une entrée de `UNVALUED_REASONS`. Le titre divise ou vient de diviser, et aucun échange ne prouve encore que le cours et la quantité sont à la même échelle : Yahoo change l'échelle du cours au premier échange, pas à l'heure de la division (mesuré le 08/12, `0SZ.F` sans échange de la journée). Courte « en attente du premier échange après une division », longue qui dit que la valeur revient au premier échange. **Le plan de divisions est lu** : la quantité est corrigée, donc jamais « d'après les ordres » (`fromOrders` reste réservé à `split_plan_unavailable`). Fixture des vraies routes sur des opérations d'exemple, rien de rendu muet : `attente_premier_echange_2026_12_08.json` (`gen_attente_premier_echange_2026_12_08.py` ; `0SZ.F` achetée le 01/12, divisée le 08/12, dernier échange le 07/12 ; `AIXA.DE` témoin). `check:ligne-non-valorisee` étendu, `tests/attentePremierEchange.test.jsx`.
 
+### Fiche — variation du jour retirée après une division (F107)
+
+`previous_close_check.status === "previous_close_not_split_adjusted"` (back D143-1, voie yfinance de `/quote`) : veille et variation arrivent `null` ; `previousCloseNotice` (`utils/tickerData.js`) remplace la ligne de variation de `TickerHeader` par une phrase datée (« division » ou « regroupement » selon `split_ratio`). Rien n'est recalculé. Les autres statuts ne changent rien. Une variation `null` sans ce motif reste « — », sans signe ni couleur. Fixture de la vraie route `quote_veille_division_2026_12_11.json` (`SPAL.NS`, `SPAL.BO`, EOG), `tests/veilleNonDivisee.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
