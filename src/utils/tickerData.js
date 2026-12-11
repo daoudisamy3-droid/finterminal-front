@@ -11,6 +11,7 @@ import { circularView } from './proxyCircular.js';
 import { meetingVotesView } from './meetingVotes.js';
 import { proxyContestsView } from './proxyContests.js';
 import { sessionCloseLines } from './sessionClose.js';
+import { formatDateShort } from './date.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -101,7 +102,21 @@ export function extractQuote(response) {
     // Qui a répondu et l'heure du cours (F72) ; la voie FMP ne sert pas l'heure.
     source: response.source ?? null,
     pricedAt: pick(d, 'priced_at'),
+    // Veille comparée au plan des divisions (back D143-1), voie yfinance seule.
+    previousCloseCheck: pick(d, 'previous_close_check'),
   };
+}
+
+/**
+ * La phrase qui remplace la variation du jour quand le serveur l'a retirée : la
+ * source comparait encore au cours d'avant la division (`SPAL.NS`, −78,25 %
+ * affichés). Tout autre statut ne retire rien : `null`.
+ */
+export function previousCloseNotice(check) {
+  if (check?.status !== 'previous_close_not_split_adjusted') return null;
+  const event = check.split_ratio < 1 ? 'le regroupement' : 'la division';
+  const day = check.split_day ? ` du ${formatDateShort(check.split_day)}` : '';
+  return `Variation du jour non affichée : la source compare encore au cours d’avant ${event} d’actions${day}.`;
 }
 
 export function extractOHLCV(response) {

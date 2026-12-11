@@ -9,6 +9,7 @@ import {
   formatNumber,
 } from '../../utils/format';
 import { formatDateRelative } from '../../utils/date';
+import { previousCloseNotice } from '../../utils/tickerData';
 import { minorUnitName } from '../coverage/labels';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import YearRangeLine from '../prices/YearRangeLine';
@@ -64,8 +65,16 @@ export default function TickerHeader({ symbol }) {
     );
   }
 
-  const isPositive = (quote?.change ?? 0) >= 0;
-  const changeColor = isPositive ? 'text-semantic-positive' : 'text-semantic-negative';
+  // Une variation absente n'a ni signe ni couleur : elle s'affichait « +— (—) »
+  // en vert.
+  const hasChange = quote?.change != null;
+  const isPositive = hasChange && quote.change >= 0;
+  const changeColor = !hasChange
+    ? 'text-text-secondary'
+    : isPositive
+    ? 'text-semantic-positive'
+    : 'text-semantic-negative';
+  const changeNotice = previousCloseNotice(quote?.previousCloseCheck);
   /**
    * LA DEVISE SERVIE, TELLE QUELLE — PAS DE DOLLAR PAR DÉFAUT.
    *
@@ -220,11 +229,15 @@ export default function TickerHeader({ symbol }) {
           <div className="font-mono text-[28px] lg:text-[38px] font-semibold text-text-primary leading-none font-tabular truncate">
             {formatCurrency(quote?.price, currency)}
           </div>
-          <div className={`font-mono text-sm lg:text-base font-medium font-tabular mt-1 break-words ${changeColor}`}>
-            {isPositive ? '+' : ''}
-            {formatCurrency(quote?.change, currency, 2)}{' '}
-            ({formatPercent(quote?.changePercentage, { alreadyPercent: true })})
-          </div>
+          {changeNotice ? (
+            <div className="text-xs text-text-secondary mt-1">{changeNotice}</div>
+          ) : (
+            <div className={`font-mono text-sm lg:text-base font-medium font-tabular mt-1 break-words ${changeColor}`}>
+              {isPositive ? '+' : ''}
+              {formatCurrency(quote?.change, currency, 2)}{' '}
+              ({formatPercent(quote?.changePercentage, { alreadyPercent: true })})
+            </div>
+          )}
           {quote?.timestamp && (
             <div className="text-[10px] text-text-tertiary mt-0.5">
               Mis à jour {formatDateRelative(new Date(quote.timestamp * 1000))}

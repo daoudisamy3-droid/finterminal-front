@@ -1,0 +1,102 @@
+{
+  "_provenance": "route reelle GET /api/v1/ticker/{s}/quote du back (main apres #987), le 2026-12-11T02:46+00:00 ; voir gen_quote_veille_division_2026_12_11.py",
+  "undivided": {
+    "source": "yfinance",
+    "data": [
+      {
+        "symbol": "SPAL.NS",
+        "name": "S. P. APPARELS LIMITED",
+        "price": 214.05,
+        "priced_at": "2026-12-10T10:00:01+00:00",
+        "market_state": "PREPRE",
+        "price_source": "regularMarketPrice",
+        "changePercentage": null,
+        "change": null,
+        "dayLow": 196.8,
+        "dayHigh": 233.95,
+        "yearHigh": 244.38,
+        "yearLow": 120.0,
+        "high_low_52w_basis": "intraday",
+        "high_low_52w_basis_unavailable_reason": null,
+        "marketCap": 26904889344,
+        "volume": 4253091,
+        "avgVolume": 352140,
+        "open": 197.9,
+        "previousClose": null,
+        "previous_close_check": {
+          "status": "previous_close_not_split_adjusted",
+          "split_day": "2026-12-10",
+          "split_ratio": 5.0,
+          "rule": "Veille servie divisée par la dernière clôture quotidienne d'avant le jour du dernier échange : égale au rapport de la division à 2 % près, elle est restée à l'ancienne échelle (D143-0, 6 lectures sur 6, aucune fausse alerte sur 45)."
+        }
+      }
+    ],
+    "symbol": "SPAL.NS",
+    "family": "quote"
+  },
+  "adjusted": {
+    "source": "yfinance",
+    "data": [
+      {
+        "symbol": "SPAL.BO",
+        "name": "S.P. Apparels Limited",
+        "price": 214.85,
+        "priced_at": "2026-12-10T10:25:55+00:00",
+        "market_state": "PREPRE",
+        "price_source": "regularMarketPrice",
+        "changePercentage": 9.271698,
+        "change": 18.230011,
+        "dayLow": 197.0,
+        "dayHigh": 232.95,
+        "yearHigh": 244.02,
+        "yearLow": 117.0,
+        "high_low_52w_basis": "intraday",
+        "high_low_52w_basis_unavailable_reason": null,
+        "marketCap": 27005446144,
+        "volume": 120939,
+        "avgVolume": 21341,
+        "open": 197.0,
+        "previousClose": 196.62,
+        "previous_close_check": {
+          "status": "split_adjusted",
+          "split_day": "2026-12-10",
+          "split_ratio": 5.0,
+          "rule": "Veille servie divisée par la dernière clôture quotidienne d'avant le jour du dernier échange : égale au rapport de la division à 2 % près, elle est restée à l'ancienne échelle (D143-0, 6 lectures sur 6, aucune fausse alerte sur 45)."
+        }
+      }
+    ],
+    "symbol": "SPAL.BO",
+    "family": "quote"
+  },
+  "witness": {
+    "source": "yfinance",
+    "data": [
+      {
+        "symbol": "EOG",
+        "name": "EOG Resources, Inc.",
+        "price": 147.93,
+        "priced_at": "2026-12-10T21:00:02+00:00",
+        "market_state": "POSTPOST",
+        "price_source": "regularMarketPrice",
+        "changePercentage": -1.45227,
+        "change": -2.18001,
+        "dayLow": 147.29,
+        "dayHigh": 151.15,
+        "yearHigh": 165.93,
+        "yearLow": 101.59,
+        "high_low_52w_basis": "intraday",
+        "high_low_52w_basis_unavailable_reason": null,
+        "marketCap": 76699369472,
+        "volume": 3835091,
+        "avgVolume": 3326771,
+        "open": 149.49,
+        "previousClose": 150.11,
+        "previous_close_check": {
+          "status": "no_recent_split"
+        }
+      }
+    ],
+    "symbol": "EOG",
+    "family": "quote"
+  }
+}
