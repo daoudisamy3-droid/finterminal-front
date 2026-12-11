@@ -48,6 +48,8 @@ import { LONG_LABELS } from './longLabels';
 import FxClosesNote, { FxClosesText } from './FxClosesNote';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 import { truncatedDetail } from '../../utils/truncatedHistory';
+// Séance de la veille complétée par la cotation de clôture, ou vide (F109).
+import { closingQuoteNote } from '../../utils/ohlcvVeille';
 
 const TIMEFRAMES = ['1M', '3M', '1A', '5A', 'MAX'];
 
@@ -261,6 +263,7 @@ export default function PricesChart({ symbol }) {
   // Même requête que les bougies, lue avec son enveloppe : séance en cours et
   // règle d'ajustement des prix.
   const { data: ohlcvEnvelope } = useTickerOHLCVEnvelope(symbol);
+  const veilleNote = closingQuoteNote(ohlcvEnvelope);
   const profile = useMemo(
     () => volumeProfile(filteredData, { partial: partialDay(ohlcvEnvelope) }),
     [filteredData, ohlcvEnvelope]
@@ -899,6 +902,8 @@ export default function PricesChart({ symbol }) {
           </div>
         )}
       </div>
+
+      {dailyOn && veilleNote && <div className="text-xxs text-text-tertiary">{veilleNote}</div>}
 
       {/* Paire de change (F79) : chaque granularité a sa phrase, sauf 1 h et 4 h. */}
       {dailyOn && <FxClosesNote symbol={symbol} />}

@@ -1,0 +1,309 @@
+{
+ "_provenance": "vraie route get_ohlcv du back (main apres #1002) ; source REJOUEE depuis le gel D147-0 lu le 2026-12-11 a 06:08 UTC, horloge remise a cet instant ; illisible : lecture de la cotation SIMULEE en panne ; voir gen_ohlcv_veille_2026_12_11.py",
+ "rempli": {
+  "_http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": [
+    {
+     "Date": "2026-12-07T00:00:00+01:00",
+     "Open": 28.049999237060547,
+     "High": 28.469999313354492,
+     "Low": 27.59000015258789,
+     "Close": 27.940000534057617,
+     "Volume": 487542.0
+    },
+    {
+     "Date": "2026-12-08T00:00:00+01:00",
+     "Open": 28.65999984741211,
+     "High": 28.850000381469727,
+     "Low": 28.09000015258789,
+     "Close": 28.09000015258789,
+     "Volume": 498071.0
+    },
+    {
+     "Date": "2026-12-09T00:00:00+01:00",
+     "Open": 28.059999465942383,
+     "High": 29.139999389648438,
+     "Low": 27.639999389648438,
+     "Close": 28.75,
+     "Volume": 820543.0
+    },
+    {
+     "Date": "2026-12-10T00:00:00+01:00",
+     "Open": 28.1,
+     "High": 28.8,
+     "Low": 27.99,
+     "Close": 28.45,
+     "Volume": 678838.0,
+     "corrected_fields": {
+      "Open": "closing_quote",
+      "High": "closing_quote",
+      "Low": "closing_quote",
+      "Close": "closing_quote"
+     },
+     "closing_quote_check": {
+      "status": "filled",
+      "reason": null,
+      "rule": "la derniere seance close de la place, sans cloture, prend ses prix absents de la cotation datee de ce jour a la cloche publiee ou apres, de meme volume (D147-0)",
+      "session": "2026-12-10",
+      "session_close": "2026-12-10T16:30:00+00:00",
+      "quote_time": "2026-12-10T16:35:05+00:00"
+     }
+    }
+   ],
+   "symbol": "AIXA.DE",
+   "family": "ohlcv",
+   "partial_candles": {
+    "interval": "1d",
+    "bucket": "séance de la place",
+    "rule": "la derniere ligne est nommee EN COURS tant que sa date egale la date locale de sa place, lue sur le DECALAGE que la source attache a la ligne ; aucune heure de cloture n'est supposee, donc la bougie reste signalee en cours de la cloche a minuit local — un exces PRUDENT et jamais un silence",
+    "as_of": "2026-12-11",
+    "unit": "date ISO 8601",
+    "first": null,
+    "last": null,
+    "first_unavailable_reason": "quotidien_sans_seau_a_tronquer",
+    "last_unavailable_reason": null
+   },
+   "adjustment_rule": {
+    "default": "source_adj_close",
+    "minor_unit_currencies": [
+     "GBX",
+     "GBp",
+     "ILA",
+     "ZAc"
+    ],
+    "minor_unit_rule": "rebuilt_from_close_and_dividends",
+    "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit",
+    "interval": "1d",
+    "minor_unit_applies": true
+   }
+  }
+ },
+ "stockholm": {
+  "_http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": [
+    {
+     "Date": "2026-12-07T00:00:00+01:00",
+     "Open": 415.6499938964844,
+     "High": 421.6000061035156,
+     "Low": 415.20001220703125,
+     "Close": 419.54998779296875,
+     "Volume": 2247541.0
+    },
+    {
+     "Date": "2026-12-08T00:00:00+01:00",
+     "Open": 422.0,
+     "High": 422.70001220703125,
+     "Low": 418.8999938964844,
+     "Close": 419.3500061035156,
+     "Volume": 2001724.0
+    },
+    {
+     "Date": "2026-12-09T00:00:00+01:00",
+     "Open": 419.8500061035156,
+     "High": 421.0,
+     "Low": 416.8500061035156,
+     "Close": 417.54998779296875,
+     "Volume": 2093807.0
+    },
+    {
+     "Date": "2026-12-10T00:00:00+01:00",
+     "Open": null,
+     "High": null,
+     "Low": null,
+     "Close": null,
+     "Volume": 4130445.0,
+     "corrected_fields": {
+      "Open": "unavailable",
+      "High": "unavailable",
+      "Low": "unavailable",
+      "Close": "unavailable"
+     },
+     "closing_quote_check": {
+      "status": "unavailable",
+      "reason": "quote_before_session_close",
+      "rule": "la derniere seance close de la place, sans cloture, prend ses prix absents de la cotation datee de ce jour a la cloche publiee ou apres, de meme volume (D147-0)",
+      "session": "2026-12-10",
+      "session_close": "2026-12-10T16:30:00+00:00",
+      "quote_time": "2026-12-10T16:29:33+00:00"
+     }
+    }
+   ],
+   "symbol": "INVE-B.ST",
+   "family": "ohlcv",
+   "partial_candles": {
+    "interval": "1d",
+    "bucket": "séance de la place",
+    "rule": "la derniere ligne est nommee EN COURS tant que sa date egale la date locale de sa place, lue sur le DECALAGE que la source attache a la ligne ; aucune heure de cloture n'est supposee, donc la bougie reste signalee en cours de la cloche a minuit local — un exces PRUDENT et jamais un silence",
+    "as_of": "2026-12-11",
+    "unit": "date ISO 8601",
+    "first": null,
+    "last": null,
+    "first_unavailable_reason": "quotidien_sans_seau_a_tronquer",
+    "last_unavailable_reason": null
+   },
+   "adjustment_rule": {
+    "default": "source_adj_close",
+    "minor_unit_currencies": [
+     "GBX",
+     "GBp",
+     "ILA",
+     "ZAc"
+    ],
+    "minor_unit_rule": "rebuilt_from_close_and_dividends",
+    "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit",
+    "interval": "1d",
+    "minor_unit_applies": true
+   }
+  }
+ },
+ "temoin": {
+  "_http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": [
+    {
+     "Date": "2026-12-07T00:00:00-05:00",
+     "Open": 80.0199966430664,
+     "High": 80.41999816894531,
+     "Low": 79.5,
+     "Close": 79.91999816894531,
+     "Volume": 1824500.0
+    },
+    {
+     "Date": "2026-12-08T00:00:00-05:00",
+     "Open": 80.47000122070312,
+     "High": 80.73999786376953,
+     "Low": 79.47000122070312,
+     "Close": 80.05000305175781,
+     "Volume": 2133100.0
+    },
+    {
+     "Date": "2026-12-09T00:00:00-05:00",
+     "Open": 80.8499984741211,
+     "High": 81.5,
+     "Low": 79.6500015258789,
+     "Close": 81.4000015258789,
+     "Volume": 2406800.0
+    },
+    {
+     "Date": "2026-12-10T00:00:00-05:00",
+     "Open": 80.8499984741211,
+     "High": 80.9800033569336,
+     "Low": 78.27999877929688,
+     "Close": 78.30999755859375,
+     "Volume": 3338400.0
+    }
+   ],
+   "symbol": "RIO",
+   "family": "ohlcv",
+   "partial_candles": {
+    "interval": "1d",
+    "bucket": "séance de la place",
+    "rule": "la derniere ligne est nommee EN COURS tant que sa date egale la date locale de sa place, lue sur le DECALAGE que la source attache a la ligne ; aucune heure de cloture n'est supposee, donc la bougie reste signalee en cours de la cloche a minuit local — un exces PRUDENT et jamais un silence",
+    "as_of": "2026-12-11",
+    "unit": "date ISO 8601",
+    "first": null,
+    "last": null,
+    "first_unavailable_reason": "quotidien_sans_seau_a_tronquer",
+    "last_unavailable_reason": null
+   },
+   "adjustment_rule": {
+    "default": "source_adj_close",
+    "minor_unit_currencies": [
+     "GBX",
+     "GBp",
+     "ILA",
+     "ZAc"
+    ],
+    "minor_unit_rule": "rebuilt_from_close_and_dividends",
+    "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit",
+    "interval": "1d",
+    "minor_unit_applies": true
+   }
+  }
+ },
+ "illisible": {
+  "_http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": [
+    {
+     "Date": "2026-12-07T00:00:00+01:00",
+     "Open": 28.049999237060547,
+     "High": 28.469999313354492,
+     "Low": 27.59000015258789,
+     "Close": 27.940000534057617,
+     "Volume": 487542.0
+    },
+    {
+     "Date": "2026-12-08T00:00:00+01:00",
+     "Open": 28.65999984741211,
+     "High": 28.850000381469727,
+     "Low": 28.09000015258789,
+     "Close": 28.09000015258789,
+     "Volume": 498071.0
+    },
+    {
+     "Date": "2026-12-09T00:00:00+01:00",
+     "Open": 28.059999465942383,
+     "High": 29.139999389648438,
+     "Low": 27.639999389648438,
+     "Close": 28.75,
+     "Volume": 820543.0
+    },
+    {
+     "Date": "2026-12-10T00:00:00+01:00",
+     "Open": null,
+     "High": null,
+     "Low": null,
+     "Close": null,
+     "Volume": 678838.0,
+     "corrected_fields": {
+      "Open": "unavailable",
+      "High": "unavailable",
+      "Low": "unavailable",
+      "Close": "unavailable"
+     },
+     "closing_quote_check": {
+      "status": "unavailable",
+      "reason": "quote_unreadable",
+      "rule": "la derniere seance close de la place, sans cloture, prend ses prix absents de la cotation datee de ce jour a la cloche publiee ou apres, de meme volume (D147-0)",
+      "session": null,
+      "session_close": null,
+      "quote_time": null
+     }
+    }
+   ],
+   "symbol": "AIXA.DE",
+   "family": "ohlcv",
+   "partial_candles": {
+    "interval": "1d",
+    "bucket": "séance de la place",
+    "rule": "la derniere ligne est nommee EN COURS tant que sa date egale la date locale de sa place, lue sur le DECALAGE que la source attache a la ligne ; aucune heure de cloture n'est supposee, donc la bougie reste signalee en cours de la cloche a minuit local — un exces PRUDENT et jamais un silence",
+    "as_of": "2026-12-11",
+    "unit": "date ISO 8601",
+    "first": null,
+    "last": null,
+    "first_unavailable_reason": "quotidien_sans_seau_a_tronquer",
+    "last_unavailable_reason": null
+   },
+   "adjustment_rule": {
+    "default": "source_adj_close",
+    "minor_unit_currencies": [
+     "GBX",
+     "GBp",
+     "ILA",
+     "ZAc"
+    ],
+    "minor_unit_rule": "rebuilt_from_close_and_dividends",
+    "reason": "la source applique le coupon d'une ligne cotée en sous-unité (pence, cents, agorot) comme s'il était dans l'unité principale : facteur 100 fois trop petit",
+    "interval": "1d",
+    "minor_unit_applies": true
+   }
+  }
+ }
+}
