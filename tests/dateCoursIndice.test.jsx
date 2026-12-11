@@ -3,6 +3,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import FX from '../scripts/fixtures/benchmark_date_2026_12_05.json';
+import SEANCE from '../scripts/fixtures/benchmark_seance_2026_12_11.json';
 import { normalizePortfolioBenchmark } from '../src/utils/portfolioSeries';
 import { benchmarkPriceLine, carriedBenchmarkSentence } from '../src/utils/benchmarkPriceDate';
 
@@ -80,6 +81,29 @@ describe('Portefeuille › Synthèse : de quel jour date le cours de l’indice'
     expect(line({ ...base, benchmark: naive })).toBe(
       'Cours de l’indice du 04/12/2026 : cotation officielle, la clôture n’est pas encore publiée.',
     );
+  });
+
+  // F111 — back D150, forme v6 : en séance la cotation du jour est servie
+  // `session_quote`, avec son heure.
+  it('cours de séance : date, heure UTC servie, séance dite non close', () => {
+    expect(SEANCE.en_seance.body.benchmark.last_price_source).toBe('session_quote');
+    expect(line(SEANCE.en_seance.body)).toBe(
+      'Cours de l’indice du 11/12/2026 : pris à 15:10 UTC, séance pas encore close.',
+    );
+    show(SEANCE.en_seance.body);
+    expect(screen.getByText(/pris à 15:10 UTC, séance pas encore close/)).toBeTruthy();
+  });
+
+  it('cours de séance sans heure UTC : la séance reste dite non close', () => {
+    const base = SEANCE.en_seance.body;
+    const noTime = { ...base.benchmark, last_price_priced_at: null };
+    expect(line({ ...base, benchmark: noTime })).toBe(
+      'Cours de l’indice du 11/12/2026 : séance pas encore close.',
+    );
+  });
+
+  it('la ligne écrite dans la série reste la date seule', () => {
+    expect(line(SEANCE.serie_ecrite.body)).toBe('Cours de l’indice du 11/12/2026.');
   });
 
   it('la phrase est à l’écran, sous les trois taux', () => {

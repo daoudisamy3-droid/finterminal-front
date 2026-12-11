@@ -2144,6 +2144,10 @@ Quatrième raison de `valuation_unavailable_reason` (back D140 `#973`, `v19`), `
 
 Le jour d'une division, la source peut servir une série déjà divisée qui ne la porte pas encore : le back refuse ce prix (`split_not_yet_in_price_series`, D144). Les cinq tables de Valorisation et de Qualité ont leur phrase (`SPLIT_PENDING` / `SPLIT_PENDING_SHORT`, `utils/truncatedHistory.js`), distincte de la panne et de l'historique amputé ; aucun délai n'est promis. `split_check` (la règle et les deux cours) n'est pas affiché. Fixture des vraies routes `prix_refuse_division_2026_12_11.json` (BLNK, 30 pour 1 ; `gen_prix_refuse_division_2026_12_11.py`), `tests/prixRefuseDivision.test.jsx`.
 
+### Portefeuille — le cours de l'indice pris en séance (F111)
+
+`last_price_source: "session_quote"` (back D150 `#1008`, `v6`) : la ligne de F61 écrit « Cours de l'indice du jj/mm : pris à HH:MM UTC, séance pas encore close. », heure tranchée dans l'ISO ; sans heure UTC, « séance pas encore close » seule. `official_quote` et `daily_series` inchangés. Fixture de la vraie route lue le 11/12 à 15:29 UTC : `benchmark_seance_2026_12_11.json` (`gen_benchmark_seance_2026_12_11.py` ; ligne du jour retirée dans `en_seance`), `tests/dateCoursIndice.test.jsx`. **Non couvert** : quand la série porte déjà une ligne du jour en séance (`daily_series`, lu depuis le poste), l'écran n'écrit que la date, le back ne disant pas qu'elle n'est pas close.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
