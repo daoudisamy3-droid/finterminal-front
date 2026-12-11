@@ -12,7 +12,7 @@
 // un mot qui qualifierait l'émetteur. `scripts/check-risk-quality.mjs`
 // verrouille l'absence de ces mots dans les tables ci-dessous.
 
-import { TRUNCATED_PRICES, TRUNCATED_PRICES_SHORT } from '../../utils/truncatedHistory.js';
+import { SPLIT_PENDING, SPLIT_PENDING_SHORT, TRUNCATED_PRICES, TRUNCATED_PRICES_SHORT } from '../../utils/truncatedHistory.js';
 
 export const STATUS_LABELS = {
   computed: 'calculé',
@@ -45,6 +45,7 @@ export const QUALITY_REASONS = {
   market_data_not_loaded:
     'Cours de bourse non chargés pour cet émetteur (voir la provenance du prix).',
   price_history_truncated: TRUNCATED_PRICES,
+  split_not_yet_in_price_series: SPLIT_PENDING,
   price_source_unavailable: 'La source de cours n’a pas répondu.',
   price_source_not_configured: 'Source de cours non configurée sur le serveur.',
   no_price_history: 'Aucun historique de cours servi par la source.',
@@ -140,6 +141,7 @@ export const MARKET_DATA_REASONS = {
   price_source_unavailable:
     'source de prix indisponible : seuls le Z d’origine et le critère d’émission d’actions en dépendent',
   price_history_truncated: `${TRUNCATED_PRICES_SHORT} : seuls le Z d’origine et le critère d’émission d’actions en dépendent`,
+  split_not_yet_in_price_series: `${SPLIT_PENDING_SHORT} : seuls le Z d’origine et le critère d’émission d’actions en dépendent`,
   no_price_history: 'aucun historique de cours servi par la source',
   // AJOUTÉ PAR L'OUVERTURE HORS US, et c'est une ÉCONOMIE, pas un manque.
   // Le seul score de cette famille qui lise un cours est l'Altman Z d'ORIGINE,

@@ -2140,6 +2140,10 @@ Quatrième raison de `valuation_unavailable_reason` (back D140 `#973`, `v19`), `
 
 `previous_close_check.status === "previous_close_not_split_adjusted"` (back D143-1, voie yfinance de `/quote`) : veille et variation arrivent `null` ; `previousCloseNotice` (`utils/tickerData.js`) remplace la ligne de variation de `TickerHeader` par une phrase datée (« division » ou « regroupement » selon `split_ratio`). Rien n'est recalculé. Les autres statuts ne changent rien. Une variation `null` sans ce motif reste « — », sans signe ni couleur. Fixture de la vraie route `quote_veille_division_2026_12_11.json` (`SPAL.NS`, `SPAL.BO`, EOG), `tests/veilleNonDivisee.test.jsx`.
 
+### Prix refusé le jour d'une division d'actions (F108)
+
+Le jour d'une division, la source peut servir une série déjà divisée qui ne la porte pas encore : le back refuse ce prix (`split_not_yet_in_price_series`, D144). Les cinq tables de Valorisation et de Qualité ont leur phrase (`SPLIT_PENDING` / `SPLIT_PENDING_SHORT`, `utils/truncatedHistory.js`), distincte de la panne et de l'historique amputé ; aucun délai n'est promis. `split_check` (la règle et les deux cours) n'est pas affiché. Fixture des vraies routes `prix_refuse_division_2026_12_11.json` (BLNK, 30 pour 1 ; `gen_prix_refuse_division_2026_12_11.py`), `tests/prixRefuseDivision.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
