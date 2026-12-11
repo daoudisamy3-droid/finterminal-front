@@ -34,6 +34,11 @@ export function benchmarkPriceLine(view) {
     const time = utcTime(lastPricePricedAt);
     return `${base} : cotation officielle${time ? ` de ${time}` : ''}, la clôture n’est pas encore publiée.`;
   }
+  // F111 (back D150, v6) : cotation prise avant la cloche, jamais une clôture.
+  if (lastPriceSource === 'session_quote') {
+    const time = utcTime(lastPricePricedAt);
+    return `${base} : ${time ? `pris à ${time}, ` : ''}séance pas encore close.`;
+  }
   if (check.closeBehind === true) {
     const place = PLACES[check.exchangeCalendar] ?? 'la place de cotation';
     return `${base} : ${place} n’a pas encore publié la clôture du ${formatDateShort(check.session)}.`;

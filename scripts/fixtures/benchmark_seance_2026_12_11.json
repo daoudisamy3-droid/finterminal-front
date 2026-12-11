@@ -1,0 +1,187 @@
+{
+  "_provenance": "route reelle get_benchmark du back (main apres #1008, forme v6), appelee par HTTP sur une base SQLite d'exemple, sources reelles, le 2026-12-11 15:29 UTC, Londres ouverte ; seule la ligne du jour d'ISDW.L est retiree dans en_seance ; voir gen_benchmark_seance_2026_12_11.py",
+  "serie_ecrite": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v6",
+      "base_currency": "EUR",
+      "method": "same_cash_flows_same_dates",
+      "price_series": "close_total_return",
+      "benchmark_symbol": "ISDW.L",
+      "benchmark_currency": "USD",
+      "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+      "valuation_date": "2026-12-11",
+      "cash_flows": 4,
+      "annualized": true,
+      "xirr_window_days": 277,
+      "horizon_warning": true,
+      "horizon_warning_below_days": 365,
+      "amounts_without_net_cash_flow": 0,
+      "portfolio": {
+        "xirr": 0.49707608199919984,
+        "xirr_unavailable_reason": null,
+        "final_value_eur": 676.1330830773427,
+        "xirr_window_days": 277,
+        "first_cash_flow": "2026-03-09"
+      },
+      "benchmark": {
+        "xirr": 0.1577759525671597,
+        "xirr_unavailable_reason": null,
+        "final_value_eur": 565.8988649152317,
+        "units": 10.013506022304508,
+        "first_price_native": 57.98625564575195,
+        "last_price_native": 61.0099983215332,
+        "last_price_date": "2026-12-11",
+        "last_price_source": "daily_series",
+        "last_price_priced_at": null
+      },
+      "session_check": {
+        "session": "2026-12-11",
+        "exchange_calendar": "XLON",
+        "rule": "published_exchange_calendar",
+        "exchange_had_session": true,
+        "close_behind": false
+      },
+      "calendar_rule": "union",
+      "fx_rule": "backward_lookup",
+      "fx_max_staleness_days": 0,
+      "carried_forward_points": 4,
+      "sessions": 199,
+      "points": [
+        {
+          "date": "2026-12-07",
+          "value_eur": 579.6472941649645,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-08",
+          "value_eur": 580.7083445724287,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-09",
+          "value_eur": 583.8762932916164,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-10",
+          "value_eur": 578.710550714592,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-11",
+          "value_eur": 565.8988649152317,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        }
+      ],
+      "delta_annualized_pt": 33.93001294320401,
+      "delta_value_eur": 110.234218162111,
+      "caveats": [
+        "Le benchmark ne paie AUCUN frais de courtage ; le portefeuille en a payé 2,99 € sur 508,40 € achetés bruts (0,59 %). Un DCA réel sur ETF paierait aussi les siens.",
+        "Les distributions du benchmark sont réinvesties BRUTES ; celles du portefeuille sont encaissées NETTES de retenue à la source.",
+        "La simulation suppose que les mêmes montants auraient été versés aux mêmes dates sur un autre support. C'est une hypothèse, pas une mesure.",
+        "Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation amplifie des deux côtés. À lire avec `xirr_window_days`."
+      ],
+      "fx_source": "yfinance",
+      "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit.",
+      "_points_trimmed_to": 5
+    }
+  },
+  "en_seance": {
+    "_http_status": 200,
+    "body": {
+      "shape_version": "v6",
+      "base_currency": "EUR",
+      "method": "same_cash_flows_same_dates",
+      "price_series": "close_total_return",
+      "benchmark_symbol": "ISDW.L",
+      "benchmark_currency": "USD",
+      "benchmark_name": "iShares MSCI World Islamic UCITS ETF USD",
+      "valuation_date": "2026-12-11",
+      "cash_flows": 4,
+      "annualized": true,
+      "xirr_window_days": 277,
+      "horizon_warning": true,
+      "horizon_warning_below_days": 365,
+      "amounts_without_net_cash_flow": 0,
+      "portfolio": {
+        "xirr": 0.4972092226104142,
+        "xirr_unavailable_reason": null,
+        "final_value_eur": 676.1747665756516,
+        "xirr_window_days": 277,
+        "first_cash_flow": "2026-03-09"
+      },
+      "benchmark": {
+        "xirr": 0.1577759986145767,
+        "xirr_unavailable_reason": null,
+        "final_value_eur": 565.8988804838677,
+        "units": 10.013506022304508,
+        "first_price_native": 57.98625564575195,
+        "last_price_native": 61.01,
+        "last_price_date": "2026-12-11",
+        "last_price_source": "session_quote",
+        "last_price_priced_at": "2026-12-11T15:10:52Z"
+      },
+      "session_check": {
+        "session": "2026-12-11",
+        "exchange_calendar": "XLON",
+        "rule": "published_exchange_calendar",
+        "exchange_had_session": true,
+        "close_behind": false
+      },
+      "calendar_rule": "union",
+      "fx_rule": "backward_lookup",
+      "fx_max_staleness_days": 0,
+      "carried_forward_points": 4,
+      "sessions": 199,
+      "points": [
+        {
+          "date": "2026-12-07",
+          "value_eur": 579.6472941649645,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-08",
+          "value_eur": 580.7083445724287,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-09",
+          "value_eur": 583.8762932916164,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-10",
+          "value_eur": 578.710550714592,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        },
+        {
+          "date": "2026-12-11",
+          "value_eur": 565.8988804838677,
+          "units": 10.013506022304508,
+          "carried_forward": false
+        }
+      ],
+      "delta_annualized_pt": 33.94332239958375,
+      "delta_value_eur": 110.27588609178383,
+      "caveats": [
+        "Le benchmark ne paie AUCUN frais de courtage ; le portefeuille en a payé 2,99 € sur 508,40 € achetés bruts (0,59 %). Un DCA réel sur ETF paierait aussi les siens.",
+        "Les distributions du benchmark sont réinvesties BRUTES ; celles du portefeuille sont encaissées NETTES de retenue à la source.",
+        "La simulation suppose que les mêmes montants auraient été versés aux mêmes dates sur un autre support. C'est une hypothèse, pas une mesure.",
+        "Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation amplifie des deux côtés. À lire avec `xirr_window_days`."
+      ],
+      "fx_source": "yfinance",
+      "benchmark_rationale": "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial comme le portefeuille, et trois régimes de marché traversés. SPUS (S&P 500 Sharia, 2019) est plus court et plus étroit.",
+      "_points_trimmed_to": 5
+    }
+  }
+}
