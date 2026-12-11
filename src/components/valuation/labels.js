@@ -15,7 +15,7 @@
 // « rachats » d'actions, et une recherche par sous-chaîne obligerait à
 // réécrire une phrase exacte pour contenter un test.
 
-import { TRUNCATED_PRICES, TRUNCATED_PRICES_SHORT } from '../../utils/truncatedHistory.js';
+import { SPLIT_PENDING, SPLIT_PENDING_SHORT, TRUNCATED_PRICES, TRUNCATED_PRICES_SHORT } from '../../utils/truncatedHistory.js';
 
 // --- Statuts ---------------------------------------------------------------
 //
@@ -88,6 +88,7 @@ export const VALUATION_REASONS = {
     'La variation du besoin en fonds de roulement n’est pas calculée : le poste fournisseurs n’est pas dans les concepts XBRL suivis, et la bâtir sur les seules créances et les seuls stocks serait un calcul à sens unique.',
   market_data_not_loaded: 'Cours de bourse non chargés pour cet émetteur.',
   price_history_truncated: TRUNCATED_PRICES,
+  split_not_yet_in_price_series: SPLIT_PENDING,
   price_source_unavailable: 'La source de cours n’a pas répondu : aucun rapport au cours n’est calculé.',
   price_source_not_configured: 'Source de cours non configurée sur le serveur.',
   no_price_history: 'Aucun historique de cours servi par la source.',
@@ -121,6 +122,7 @@ export const OWN_MULTIPLE_REASONS = {
   no_price_history: 'aucun historique de cours',
   price_source_unavailable: 'source de prix indisponible',
   price_history_truncated: TRUNCATED_PRICES_SHORT,
+  split_not_yet_in_price_series: SPLIT_PENDING_SHORT,
   no_close_at_or_before_the_last_closed_session: 'aucune clôture à la dernière séance close',
   issuer_data_unavailable: 'comptes ou cours non chargés',
 };
@@ -245,6 +247,7 @@ export const MARKET_DATA_REASONS = {
     'non demandés : déposant privé étranger, le ratio ADR n’est pas publié',
   price_source_unavailable: 'source de prix indisponible',
   price_history_truncated: TRUNCATED_PRICES_SHORT,
+  split_not_yet_in_price_series: SPLIT_PENDING_SHORT,
   no_price_history: 'aucun historique de cours servi par la source',
 };
 

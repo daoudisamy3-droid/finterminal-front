@@ -23,6 +23,17 @@ export const TRUNCATED_PRICES =
 export const TRUNCATED_PRICES_SHORT =
   'historique de cours incomplet, comme autour d’une division d’actions (passager)';
 
+/**
+ * L'autre refus du jour d'une division (`split_not_yet_in_price_series`, back
+ * D144, F108) : la série est complète mais déjà divisée, sans la division. Sur
+ * BLNK le 2026-12-11 (30 pour 1), la valeur en bourse sortait 30 fois trop
+ * grande. Aucun délai n'est promis : c'est la source qui enregistre.
+ */
+export const SPLIT_PENDING =
+  'Division d’actions en cours : la source a déjà changé l’échelle des cours sans avoir encore enregistré la division. La valeur en bourse serait fausse, elle n’est pas calculée. C’est passager, et ce n’est pas une panne.';
+export const SPLIT_PENDING_SHORT =
+  'cours déjà divisés par la source sans avoir encore enregistré la division (passager)';
+
 /** La phrase servie, ou `null` pour toute autre erreur. */
 export function truncatedDetail(error) {
   const res = error?.response;
