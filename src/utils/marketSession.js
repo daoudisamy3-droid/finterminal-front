@@ -44,7 +44,9 @@ const CLOSES_BASES = {
   },
   futures_contract_unavailable: {
     warning: true,
-    text: 'contrat à terme coté illisible ; la série continue de Yahoo change d’échéance sans raccord, donc ni courbe, ni performance, ni plage d’un an',
+    // Back D148 : le même code sort quand le contrat ne se lit pas ET quand la
+    // source en nomme un et en cote un autre (7 symboles sur 30, 11/12).
+    text: 'la source ne dit pas de façon fiable quel contrat à terme elle cote ; sa série continue change d’échéance sans raccord, donc ni courbe, ni performance, ni plage d’un an',
   },
 };
 
@@ -82,11 +84,11 @@ export function changeBasisGroups(items) {
 
 /**
  * « Contrat ZWH27.CBT, échéance le 12/03/2027 » (`futures_contract`, D118).
- * Contrat illisible : dit illisible ; champ absent : `null` ; échéance absente : dite absente.
+ * Contrat non établi : dit tel ; champ absent : `null` ; échéance absente : dite absente.
  */
 export function futuresContractLine(entry) {
   const contract = entry?.futures_contract;
-  if (!contract?.symbol) return entry?.closes_basis === 'futures_contract_unavailable' ? 'Contrat coté illisible' : null;
+  if (!contract?.symbol) return entry?.closes_basis === 'futures_contract_unavailable' ? 'Contrat coté non établi' : null;
   const m = typeof contract.expires === 'string' ? ISO_DAY.exec(contract.expires) : null;
   return `Contrat ${contract.symbol}, ${m ? `échéance le ${m[3]}/${m[2]}/${m[1]}` : 'échéance non servie'}`;
 }

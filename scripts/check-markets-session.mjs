@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 
 import { dayCounts, dayCountsValue } from '../src/utils/dayCounts.js';
 import * as MS from '../src/utils/marketSession.js';
+import { yearRangeGroups } from '../src/utils/yearRange.js';
 import { changeReason, closesBasisGroups, discardedQuotes, missingChanges, sessionDay, sessionLabel } from '../src/utils/marketSession.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -184,8 +185,8 @@ ok(contractLine(K.commodities.body.data.WHEAT) === 'Contrat ZWH27.CBT, échéanc
 const illisibles = Object.entries(K.commodities_sans_contrat.body.data).map(([label, entry]) => ({ label, entry }));
 const gIllisibles = closesBasisGroups(illisibles);
 ok(gIllisibles.length === 1 && gIllisibles[0].all === true && gIllisibles[0].warning === true, 'F93 : contrat illisible, un avertissement pour toutes');
-ok(gIllisibles[0]?.text.includes('illisible') && gIllisibles[0]?.text.includes('ni courbe'), 'F93 : dit pourquoi la courbe manque');
-ok(illisibles.every(({ entry }) => contractLine(entry) === 'Contrat coté illisible'), 'F93 : la carte dit que le contrat ne se lit pas');
+ok(gIllisibles[0]?.text.includes('de façon fiable') && gIllisibles[0]?.text.includes('ni courbe'), 'F93 : dit pourquoi la courbe manque');
+ok(illisibles.every(({ entry }) => contractLine(entry) === 'Contrat coté non établi'), 'F93 : la carte dit que le contrat n’est pas établi');
 ok(contractLine({}) === null && contractLine(null) === null, 'F93 : champ absent, rien');
 ok(contractLine({ futures_contract: { symbol: 'X', expires: null } }) === 'Contrat X, échéance non servie', 'F93 : échéance absente, dite absente');
 const carte = readFileSync(join(HERE, '..', 'src', 'components', 'markets', 'commodities', 'CommodityCard.jsx'), 'utf-8');
@@ -221,6 +222,23 @@ for (const file of ['indices/IndicesTable.jsx', 'forex/ForexTable.jsx', 'commodi
   const src = readFileSync(join(HERE, '..', 'src', 'components', 'markets', ...file.split('/')), 'utf-8');
   ok(src.includes('<ChangeBasisNote'), `F94 : ${file} dit contre quoi la variation est calculée`);
 }
+
+// --- F110 : un contrat nommé mais non coté (back D148) a la même base que le contrat non lu
+// (vraie route lue le 11/12, `gen_commodities_desaccord_2026_12_11.py` : Brent seul refusé)
+const D = JSON.parse(readFileSync(join(HERE, 'fixtures', 'commodities_desaccord_2026_12_11.json'), 'utf-8'));
+const desaccord = Object.entries(D.commodities.body.data).map(([label, entry]) => ({ label, entry }));
+const brent = D.commodities.body.data.BRENT;
+const PHRASE = 'la source ne dit pas de façon fiable quel contrat';
+ok(brent.closes_basis === 'futures_contract_unavailable' && brent.perf_5d_pct === null && brent.sparkline_30d.length === 0, 'F110 : le Brent servi sans performance ni courbe, jamais 0');
+ok(brent.price > 0 && typeof brent.percent_change === 'number', 'F110 : cours et variation du jour restent servis');
+const gBrent = closesBasisGroups(desaccord).filter((g) => g.warning);
+ok(gBrent.length === 1 && gBrent[0].labels.join() === 'BRENT' && gBrent[0].all === false, 'F110 : le Brent seul est nommé');
+ok(gBrent[0]?.text.includes(PHRASE) && !gBrent[0]?.text.includes('illisible'), 'F110 : la phrase couvre les deux cas');
+ok(contractLine(brent) === 'Contrat coté non établi', 'F110 : la carte ne dit plus « illisible »');
+const gRange = yearRangeGroups(desaccord).find((g) => g.labels.includes('BRENT'));
+ok(gRange?.text.includes(PHRASE) && !gRange?.text.includes('illisible'), 'F110 : la plage 52 semaines dit la même chose');
+const phrases = [gBrent[0]?.text, gRange?.text, contractLine(brent)].join(' ');
+ok(!phrases.includes('futures_contract') && !/\b(erreur|faux|panne)\b/i.test(phrases), 'F110 : ni code du back, ni verdict');
 
 console.log(failed ? `${failed}/${n} vérifications en échec` : `OK — ${n}/${n} vérifications passent`);
 process.exit(failed ? 1 : 0);

@@ -7,6 +7,7 @@ import W from '../scripts/fixtures/markets_weekend_2026_12_05.json';
 import B from '../scripts/fixtures/forex_base_2026_12_05.json';
 import M from '../scripts/fixtures/markets_fermeture_2026_12_06.json';
 import K from '../scripts/fixtures/commodities_contrat_2026_12_06.json';
+import D from '../scripts/fixtures/commodities_desaccord_2026_12_11.json';
 import V from '../scripts/fixtures/markets_base_2026_12_07.json';
 import ClosesBasisNote from '../src/components/markets/forex/ClosesBasisNote';
 
@@ -240,9 +241,9 @@ describe('contrat suivi par les matières premières (F93)', () => {
     expect(container.textContent).not.toContain('YTD');
   });
 
-  it('contrat illisible : la carte le dit, sans courbe ni performance', () => {
+  it('contrat non établi : la carte le dit, sans courbe ni performance', () => {
     const { container } = render(<CommodityCard commodityKey="NATGAS" item={K.commodities_sans_contrat.body.data.NATGAS} />);
-    expect(screen.getByTestId('futures-contract').textContent).toBe('Contrat coté illisible');
+    expect(screen.getByTestId('futures-contract').textContent).toBe('Contrat coté non établi');
     expect(container.querySelector('svg')).toBeNull();
   });
 
@@ -254,9 +255,18 @@ describe('contrat suivi par les matières premières (F93)', () => {
     expect(note).not.toMatch(/^Attention/);
   });
 
-  it('contrat illisible partout : un avertissement', () => {
+  it('contrat non établi partout : un avertissement', () => {
     render(<ClosesBasisNote subject="Courbe" items={items(K.commodities_sans_contrat.body.data)} />);
-    expect(screen.getByTestId('closes-basis').textContent).toMatch(/^Attention — Courbe : contrat à terme coté illisible/);
+    expect(screen.getByTestId('closes-basis').textContent).toMatch(/^Attention — Courbe : la source ne dit pas de façon fiable quel contrat/);
+  });
+
+  it('Brent coté sur un autre contrat que celui nommé (F110) : lui seul est signalé', () => {
+    render(<ClosesBasisNote subject="Courbe" items={items(D.commodities.body.data)} />);
+    const alerte = screen.getAllByTestId('closes-basis').map((n) => n.textContent).find((t) => t.startsWith('Attention'));
+    expect(alerte).toContain('(BRENT)');
+    expect(alerte).not.toContain('illisible');
+    render(<CommodityCard commodityKey="BRENT" item={D.commodities.body.data.BRENT} />);
+    expect(screen.getByTestId('futures-contract').textContent).toBe('Contrat coté non établi');
   });
 
   it('serveur d’avant D118 : ni contrat ni note', () => {
