@@ -150,9 +150,8 @@ describe('couverture des routes (F2-k)', () => {
     // mondiale quittent l'attente, Matières premières les lit.
     // F114 (2026-12-12) : le catalogue des signaux et sa fiche quittent
     // l'attente, Outils › Signaux publiés les lit.
-    expect(Object.keys(PENDING_ROUTES)).toEqual([
-      'GET /api/v1/ticker/{symbol}/short-volume',
-    ]);
+    // F115 (2026-12-12) : la dernière, le volume vendu à découvert en séance.
+    expect(Object.keys(PENDING_ROUTES)).toEqual([]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
       // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
@@ -205,7 +204,9 @@ describe('couverture des routes (F2-k)', () => {
     // attente 6 → 3).
     // F114 (2026-12-12) : les deux routes du catalogue des signaux (144 → 146,
     // attente 3 → 1).
-    expect(out).toContain('affichees : 146 / exclues : 9 / en attente : 1 / orphelines : 0');
+    // F115 (2026-12-12) : le volume à découvert en séance (146 → 147,
+    // attente 1 → 0).
+    expect(out).toContain('affichees : 147 / exclues : 9 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

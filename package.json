@@ -119,6 +119,7 @@
     "check:equity-valuation": "node scripts/check-equity-valuation.mjs",
     "check:justified-multiples": "node scripts/check-justified-multiples.mjs",
     "check:off-exchange": "node scripts/check-off-exchange.mjs",
+    "check:short-volume": "node scripts/check-short-volume.mjs",
     "check:ticker-news": "node scripts/check-ticker-news.mjs",
     "check:intraday-volatility": "node scripts/check-intraday-volatility.mjs",
     "check:base-52-semaines": "node scripts/check-base-52-semaines.mjs",

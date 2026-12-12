@@ -19,6 +19,7 @@ vi.mock('../src/hooks/useTickerOwnershipFilings', () => hook('useTickerOwnership
 vi.mock('../src/hooks/useTickerShortInterest', () => hook('useTickerShortInterest'));
 vi.mock('../src/hooks/useTickerOffExchange', () => hook('useTickerOffExchange'));
 vi.mock('../src/hooks/useTickerFailsToDeliver', () => hook('useTickerFailsToDeliver'));
+vi.mock('../src/hooks/useTickerShortVolume', () => hook('useTickerShortVolume'));
 vi.mock('../src/hooks/useTickerFundamentals', () => hook('useTickerFundamentals'));
 vi.mock('../src/hooks/useTickerFundamentalsLong', () => hook('useTickerFundamentalsLong'));
 vi.mock('../src/hooks/useTickerFundamentalsTtm', () => hook('useTickerFundamentalsTtm'));
@@ -41,6 +42,7 @@ import { useTickerOwnershipFilings } from '../src/hooks/useTickerOwnershipFiling
 import { useTickerShortInterest } from '../src/hooks/useTickerShortInterest';
 import { useTickerOffExchange } from '../src/hooks/useTickerOffExchange';
 import { useTickerFailsToDeliver } from '../src/hooks/useTickerFailsToDeliver';
+import { useTickerShortVolume } from '../src/hooks/useTickerShortVolume';
 import { useTickerFundamentals } from '../src/hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../src/hooks/useTickerFundamentalsLong';
 import { useTickerFundamentalsTtm } from '../src/hooks/useTickerFundamentalsTtm';
@@ -58,6 +60,7 @@ const DETENTION = {
   useTickerShortInterest,
   useTickerOffExchange,
   useTickerFailsToDeliver,
+  useTickerShortVolume,
 };
 const FINANCIERS = {
   useTickerPresentedStatements,
@@ -88,7 +91,8 @@ describe('Détention : une vue, un panneau, ses seules requêtes', () => {
     ['inities', ['useTickerInsiders']],
     ['institutions', ['useTickerHolders']],
     // R40-2 : les défauts de livraison, sous les positions courtes.
-    ['vente-a-decouvert', ['useTickerShortInterest', 'useTickerFailsToDeliver']],
+    // F115 : le volume à découvert en séance, sous les défauts de livraison.
+    ['vente-a-decouvert', ['useTickerShortInterest', 'useTickerFailsToDeliver', 'useTickerShortVolume']],
     ['hors-bourse', ['useTickerOffExchange']],
     ['blocs', ['useTickerOwnershipFilings']],
     [undefined, ['useTickerInsiders']],
