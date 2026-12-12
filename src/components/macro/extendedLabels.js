@@ -72,6 +72,9 @@ export const MACRO_SECTIONS = [
   // Les détroits (R60-2) suivent l'énergie : une autre route (FMI PortWatch),
   // des comptes de navires et non des stocks — une section d'une requête.
   { id: 'detroits', label: 'Détroits et canaux — passages (FMI)', short: 'Détroits', group: null },
+  // Le risque géopolitique (F119) suit les détroits : un indice tiré de la
+  // presse, une autre route, deux indices sur deux bases — une section à part.
+  { id: 'geopolitique', label: 'Risque géopolitique', short: 'Géopolitique', group: null },
   { id: 'publications', label: 'Prochaines publications', short: 'Publications', group: null },
   { id: 'positionnement', label: 'Positionnement', short: 'Positions', group: null },
   // Les primary dealers (R55-2) suivent le COT : une autre route (NY Fed), un

@@ -2171,3 +2171,7 @@ Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR
 ### Échéancier de la dette (Financiers › Historique long, F116)
 
 `DebtMaturitiesCard` reads `debt_maturities` of `/fundamentals/long` (back R65), no request of its own. Six tranches of ONE fiscal year, dated from `fiscal_period_end` and never from today; a `null` tranche is « — », never 0; no total. `lagYears` > 0 is said (TTAN, OXY: one year behind) together with `long_term_debt` of the latest balance sheet (TTAN: $0 at 2026-01-31 against $105M still scheduled a year before). Every refusal reason has its French sentence; « not filed » is never « no debt ». `npm run check:debt-maturities`, fixtures from the real route.
+
+### Macro — risque géopolitique (F119)
+
+Section après les détroits (Macro › Énergie et matières), sur `GET /macro/geopolitical-risk` (back `#1029`, indice de Caldara et Iacoviello, CC BY), une requête à la fois : quotidien (365 points) par défaut, mensuel (1600, tout depuis 1900) au clic. `utils/macroGeopolitical.js` (pur), `components/macro/GeopoliticalSection.jsx` et `geopoliticalLabels.js`, `npm run check:macro-geopolitical`, fixture de la vraie route (`gen_macro_geopolitical_2026_12_12.py`). Règles : **deux indices, deux bases, jamais raccordés** (`gpr` 1985-2019 = 100, `gprh` 1900-2019 = 100, un graphique chacun) ; le mensuel n’est pas la moyenne du quotidien ; aucune ligne de référence, aucun seuil, aucune teinte ; auteurs, licence et date de la dernière observation affichés.

@@ -15,6 +15,7 @@ import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
 import ChokepointsSection from '../components/macro/ChokepointsSection';
+import GeopoliticalSection from '../components/macro/GeopoliticalSection';
 import RevisionsSection from '../components/macro/RevisionsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
@@ -42,7 +43,7 @@ const PANELS = [
   { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'] },
   { key: 'inflation-activite', sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'] },
   { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'] },
-  { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits'] },
+  { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
   { key: 'agenda', sections: ['publications'] },
   // F2-e : l'explorateur n'est pas une section de la page (aucune ancre, aucune
@@ -260,6 +261,13 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // Risque géopolitique (F119) : l'indice des auteurs, sous les routes
+  // maritimes qu'il accompagne.
+  geopolitique: () => (
+    <LazySection id="geopolitique">
+      {(visible) => <GeopoliticalSection id="geopolitique" title="Risque géopolitique" visible={visible} />}
+    </LazySection>
+  ),
   publications: () => (
     <LazySection id="publications">
       {(visible) => (
@@ -300,7 +308,7 @@ const SECTIONS = {
 };
 
 /**
- * Page Macro — VINGT-TROIS SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT-QUATRE SECTIONS (dont le risque géopolitique, F119, les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :

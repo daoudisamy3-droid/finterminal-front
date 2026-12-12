@@ -45,6 +45,7 @@ vi.mock('../src/components/macro/CalendarSection', () => pane('publications'));
 vi.mock('../src/components/macro/PetroleumSection', () => pane('petrole'));
 vi.mock('../src/components/macro/GasStorageSection', () => pane('gaz'));
 vi.mock('../src/components/macro/ChokepointsSection', () => pane('detroits'));
+vi.mock('../src/components/macro/GeopoliticalSection', () => pane('geopolitique'));
 vi.mock('../src/components/macro/RevisionsSection', () => pane('revisions'));
 vi.mock('../src/components/macro/PositioningSection', () => pane('positionnement'));
 vi.mock('../src/components/macro/PrimaryDealersSection', () => pane('primary-dealers'));
@@ -96,7 +97,7 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
     taux: ['courbe', 'courbe-euro', 'taux-reels', 'credit'],
     'inflation-activite': ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
     'liquidite-stress': ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'],
-    'energie-matieres': ['matieres', 'petrole', 'gaz', 'detroits'],
+    'energie-matieres': ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'],
     positionnement: ['positionnement', 'primary-dealers', 'vendeuses-europe'],
     agenda: ['publications'],
   };

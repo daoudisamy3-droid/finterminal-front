@@ -526,6 +526,13 @@ export async function fetchMacroChokepoints() {
   return data;
 }
 
+// Risque géopolitique (Caldara et Iacoviello, back #1029). Toujours 200
+// (`source: none` et sa raison quand le site des auteurs ne répond pas).
+export async function fetchMacroGeopolitical(frequency, points) {
+  const { data } = await apiClient.get('/api/v1/macro/geopolitical-risk', { params: { frequency, points } });
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.
