@@ -400,6 +400,14 @@ export async function fetchMacroPrimaryDealers() {
   return data;
 }
 
+// Positions vendeuses déclarées au Royaume-Uni et au Danemark (back #1010).
+// Répond toujours 200 (`source: none` et sa raison quand aucun registre n'a
+// répondu) — rien à intercepter ici.
+export async function fetchShortPositionsEurope(params) {
+  const { data } = await apiClient.get('/api/v1/short-positions/aggregated', { params });
+  return data;
+}
+
 // Portefeuille de titres détenus par la Fed (SOMA, NY Fed, back #386) : total,
 // sept postes et profil d'échéances du Trésor, en dollars. Répond toujours 200
 // (`source: none` et sa raison quand rien n'a répondu) — rien à intercepter ici.

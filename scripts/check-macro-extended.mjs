@@ -778,9 +778,12 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // route `/macro/soma/holdings` (NY Fed, pas FRED), une section d'une requête,
 // aucun groupe étendu — la garde du budget FRED ci-dessous est intacte.
 // Logique propre vérifiée par `npm run check:macro-fed-holdings`.
-check('vingt-deux sections', MACRO_SECTIONS.length, 22);
+// Puis 22 → 23 avec les positions vendeuses déclarées au Royaume-Uni et au
+// Danemark (F112) : une route `/short-positions/aggregated` (pas FRED), une
+// section d'une requête, aucun groupe étendu.
+check('vingt-trois sections', MACRO_SECTIONS.length, 23);
 check(
-  'quinze sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'seize sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -798,6 +801,7 @@ check(
     'publications',
     'positionnement',
     'primary-dealers',
+    'vendeuses-europe',
   ]
 );
 check(

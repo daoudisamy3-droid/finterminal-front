@@ -65,6 +65,7 @@
     "check:macro-eu-curve": "node scripts/check-macro-eu-curve.mjs",
     "check:macro-gdpnow": "node scripts/check-macro-gdpnow.mjs",
     "check:macro-primary-dealers": "node scripts/check-macro-primary-dealers.mjs",
+    "check:short-positions-europe": "node scripts/check-short-positions-europe.mjs",
     "check:macro-fed-holdings": "node scripts/check-macro-fed-holdings.mjs",
     "check:fomc": "node scripts/check-fomc.mjs",
     "check:goal-simulator": "node scripts/check-goal-simulator.mjs",
