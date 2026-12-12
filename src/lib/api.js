@@ -276,6 +276,24 @@ export async function fetchMarketsCommodities() {
   return data;
 }
 
+// Cours mensuels de la Banque mondiale (« Pink Sheet »). Les trois routes
+// répondent toujours 200 : `source: "none"` porte la raison. Le catalogue est
+// sans les points ; les notes ne sont rattachées à aucune série.
+export async function fetchPinkSheetCatalogue() {
+  const { data } = await apiClient.get('/api/v1/macro/commodities/pink-sheet');
+  return data;
+}
+
+export async function fetchPinkSheetSeries(key, months) {
+  const { data } = await apiClient.get('/api/v1/macro/commodities/pink-sheet/series', { params: { keys: key, months } });
+  return data;
+}
+
+export async function fetchPinkSheetDefinitions() {
+  const { data } = await apiClient.get('/api/v1/macro/commodities/pink-sheet/definitions');
+  return data;
+}
+
 // Calendrier des IPO, 30 jours glissants, Finnhub seul.
 //
 // Aucune interception : le back ne lève jamais sur ce chemin. Finnhub muet ou

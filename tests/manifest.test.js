@@ -146,10 +146,9 @@ describe('couverture des routes (F2-k)', () => {
     // F112 (2026-12-12) : le gel est régénéré pour les positions vendeuses
     // d'Europe (affichées) ; six routes entrées depuis le 03/12 attendent leur
     // ligne F113 à F115.
+    // F113 (2026-12-12) : les trois routes des cours mensuels de la Banque
+    // mondiale quittent l'attente, Matières premières les lit.
     expect(Object.keys(PENDING_ROUTES)).toEqual([
-      'GET /api/v1/macro/commodities/pink-sheet',
-      'GET /api/v1/macro/commodities/pink-sheet/definitions',
-      'GET /api/v1/macro/commodities/pink-sheet/series',
       'GET /api/v1/research/signals',
       'GET /api/v1/research/signals/{acronym}',
       'GET /api/v1/ticker/{symbol}/short-volume',
@@ -202,7 +201,9 @@ describe('couverture des routes (F2-k)', () => {
     // l'écran dans le même lot, Macro › Séries la lit (139 → 140).
     // F112 (2026-12-12) : `/short-positions/aggregated` affichée (140 → 141),
     // six routes en attente (F113 à F115).
-    expect(out).toContain('affichees : 141 / exclues : 9 / en attente : 6 / orphelines : 0');
+    // F113 (2026-12-12) : les trois routes pink-sheet affichées (141 → 144,
+    // attente 6 → 3).
+    expect(out).toContain('affichees : 144 / exclues : 9 / en attente : 3 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
