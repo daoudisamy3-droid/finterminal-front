@@ -5,6 +5,7 @@ import FomcSection from '../components/news/FomcSection';
 import VirtualList from '../components/virtual/VirtualList';
 import MyTickersFilings from '../components/news/MyTickersFilings';
 import MyTickersNews from '../components/news/MyTickersNews';
+import MorningNote from '../components/news/MorningNote';
 import {
   MARKET_NEWS_MALFORMED,
   MARKET_NEWS_NETWORK,
@@ -79,6 +80,7 @@ const PANELS = [
   { key: 'fomc', Panel: FomcSection },
   { key: 'mes-titres', Panel: MyTickersNews, title: 'Mes titres' },
   { key: 'depots', Panel: MyTickersFilings, title: 'Dépôts de mes positions' },
+  { key: 'note', Panel: MorningNote, title: 'Note du matin' },
 ];
 
 // `panel` : le bloc qu'ouvre l'adresse ; absent ou inconnu, le fil du marché.

@@ -1,12 +1,12 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "515ed3c5d8ed4ec0866f49939fe4eb03aa54269b",
-    "back_commit_date": "2026-12-12T06:15:37+01:00",
+    "back_commit": "b02b638c44dbfe856cf62edecfd58b58bd855671",
+    "back_commit_date": "2026-12-12T17:28:03+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
-  "api_route_count": 156,
-  "api_path_count": 151,
+  "api_route_count": 157,
+  "api_path_count": 152,
   "mcp_tool_count": 136,
   "routes": [
     {
@@ -378,6 +378,13 @@
       "path": "/api/v1/markets/volatility",
       "name": "volatility",
       "module": "app.routes.markets",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/morning-note",
+      "name": "morning_note_route",
+      "module": "app.routes.morning",
       "include_in_schema": true
     },
     {
