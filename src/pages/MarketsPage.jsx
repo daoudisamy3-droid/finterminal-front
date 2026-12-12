@@ -1,7 +1,8 @@
 import IndicesTab from '../components/markets/indices/IndicesTab';
 import ForexTab from '../components/markets/forex/ForexTab';
 import CommoditiesTab from '../components/markets/commodities/CommoditiesTab';
-import IpoTab from '../components/markets/ipo/IpoTab';
+import PinkSheetBlock from '../components/markets/commodities/PinkSheetBlock';
+import IpoTab from'../components/markets/ipo/IpoTab';
 import SplitsCalendarBlock from '../components/markets/ipo/SplitsCalendarBlock';
 import VolatilityTab from '../components/markets/volatility/VolatilityTab';
 import MoversTab from '../components/markets/movers/MoversTab';
@@ -47,6 +48,17 @@ function OverviewPanel() {
   );
 }
 
+function CommoditiesPanel() {
+  // Les cotations à terme, puis les moyennes mensuelles de la Banque mondiale
+  // (F113), derrière un `LazySection` : une panne de l'une ne retire pas l'autre.
+  return (
+    <div className="space-y-6">
+      <CommoditiesTab />
+      <LazySection id="matieres-mensuelles">{(visible) => <PinkSheetBlock visible={visible} />}</LazySection>
+    </div>
+  );
+}
+
 function IpoPanel() {
   // Deux blocs, deux requêtes, deux sources : une panne de Finnhub ne retire
   // pas les splits de Yahoo, et inversement.
@@ -71,7 +83,7 @@ const PANELS = [
   { key: 'sectors', Panel: SectorsPanel },
   { key: 'valuation', Panel: MarketValuationPane },
   { key: 'forex', Panel: ForexTab },
-  { key: 'commodities', Panel: CommoditiesTab },
+  { key: 'commodities', Panel: CommoditiesPanel },
   { key: 'ipo', Panel: IpoPanel },
   { key: 'volatility', Panel: VolatilityTab },
   { key: 'movers', Panel: MoversTab },
@@ -93,7 +105,8 @@ export default function MarketsPage({ panel = 'apercu' }) {
             Marchés Globaux
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Indices, devises et matières premières — données yfinance, cache 5 min · IPO — Finnhub, cache 1 h ·
+            Indices, devises et matières premières — données yfinance, cache 5 min · Cours mensuels des matières —
+            Banque mondiale, cache 24 h · IPO — Finnhub, cache 1 h ·
             Splits à venir — calendrier interne de Yahoo, non officiel ·
             Secteurs — source non officielle, univers US, cache 24 h ; performances sur les fonds SPDR,
             relues toutes les 15 min · Valorisation — page scrapée, cache 24 h ·

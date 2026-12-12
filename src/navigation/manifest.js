@@ -428,7 +428,13 @@ export const NAV = [
         key: 'matieres',
         label: 'Matières premières',
         screens: [{ path: '/markets', panel: 'commodities' }],
-        backRoutes: [get(`${M}/commodities`), get(`${P}/macro-context`)],
+        backRoutes: [
+          get(`${M}/commodities`),
+          get(`${P}/macro-context`),
+          get(`${MA}/commodities/pink-sheet`),
+          get(`${MA}/commodities/pink-sheet/series`),
+          get(`${MA}/commodities/pink-sheet/definitions`),
+        ],
       },
       {
         key: 'ipo',
@@ -719,9 +725,6 @@ export const EXCLUDED_ROUTES = {
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
 export const PENDING_ROUTES = {
-  [get(`${MA}/commodities/pink-sheet`)]: 'F113 : cours mensuels des matières premières (Banque mondiale), écran à construire.',
-  [get(`${MA}/commodities/pink-sheet/definitions`)]: 'F113 : définitions des séries, à montrer avec elles.',
-  [get(`${MA}/commodities/pink-sheet/series`)]: 'F113 : historique d’une série, à montrer avec elles.',
   [get('/api/v1/research/signals')]: 'F114 : catalogue des signaux de la littérature, écran à construire.',
   [get('/api/v1/research/signals/{acronym}')]: 'F114 : fiche d’un signal du catalogue.',
   [get(`${T}/short-volume`)]: 'F115 : volume vendu à découvert en séance (FINRA), vue à construire sur la fiche.',
