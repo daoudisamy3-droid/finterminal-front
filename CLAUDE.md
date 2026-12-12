@@ -2152,6 +2152,10 @@ Le jour d'une division, la source peut servir une série déjà divisée qui ne 
 
 `last_price_source: "session_quote"` (back D150 `#1008`, `v6`) : la ligne de F61 écrit « Cours de l'indice du jj/mm : pris à HH:MM UTC, séance pas encore close. », heure tranchée dans l'ISO ; sans heure UTC, « séance pas encore close » seule. `official_quote` et `daily_series` inchangés. Fixture de la vraie route lue le 11/12 à 15:29 UTC : `benchmark_seance_2026_12_11.json` (`gen_benchmark_seance_2026_12_11.py` ; ligne du jour retirée dans `en_seance`), `tests/dateCoursIndice.test.jsx`. **Non couvert** : quand la série porte déjà une ligne du jour en séance (`daily_series`, lu depuis le poste), l'écran n'écrit que la date, le back ne disant pas qu'elle n'est pas close.
 
+### Outils › Signaux publiés (F114)
+
+Troisième sous-onglet de `/outils` (`/outils/signaux`), sur `GET /research/signals` et `/signals/{acronym}` (back P18, catalogue Open Source Asset Pricing, CC BY 4.0). Logique pure `utils/researchSignals.js`, libellés `components/tools/researchSignalsLabels.js`, rendu `ResearchSignalsSection.jsx`, hook `useResearchSignals.js`, `npm run check:research-signals` et `tests/researchSignals.test.jsx`, fixture des vraies routes (`gen_research_signals_2026_12_12.py`). Règles : la preuve est celle de l'article à sa date (sens servi traduit, attribution affichée) ; `replication_in_op` est la colonne « Predictability in OP », donc la preuve **dans l'article d'origine**, pas une reproduction (celle-ci est `replication_quality`) ; codes traduits mot pour mot, ordre servi, comptes et seuil servis, `null` = « non publié » ; fiche lue au clic, ouverte par `?signal=` ; textes et catégories en anglais, tels que publiés ; aucun mot de conseil, aucune teinte de gain.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

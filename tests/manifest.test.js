@@ -148,9 +148,9 @@ describe('couverture des routes (F2-k)', () => {
     // ligne F113 à F115.
     // F113 (2026-12-12) : les trois routes des cours mensuels de la Banque
     // mondiale quittent l'attente, Matières premières les lit.
+    // F114 (2026-12-12) : le catalogue des signaux et sa fiche quittent
+    // l'attente, Outils › Signaux publiés les lit.
     expect(Object.keys(PENDING_ROUTES)).toEqual([
-      'GET /api/v1/research/signals',
-      'GET /api/v1/research/signals/{acronym}',
       'GET /api/v1/ticker/{symbol}/short-volume',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
@@ -203,7 +203,9 @@ describe('couverture des routes (F2-k)', () => {
     // six routes en attente (F113 à F115).
     // F113 (2026-12-12) : les trois routes pink-sheet affichées (141 → 144,
     // attente 6 → 3).
-    expect(out).toContain('affichees : 144 / exclues : 9 / en attente : 3 / orphelines : 0');
+    // F114 (2026-12-12) : les deux routes du catalogue des signaux (144 → 146,
+    // attente 3 → 1).
+    expect(out).toContain('affichees : 146 / exclues : 9 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
