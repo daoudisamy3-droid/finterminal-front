@@ -592,6 +592,13 @@ export const NAV = [
         screens: [{ path: '/news', panel: 'depots' }],
         backRoutes: [get(`${T}/filing-alerts`), get(`${P}/summary`)],
       },
+      // F118 : le relevé du matin (back R66), composé par une seule route.
+      {
+        key: 'note',
+        label: 'Note du matin',
+        screens: [{ path: '/news', panel: 'note' }],
+        backRoutes: [get('/api/v1/morning-note')],
+      },
     ],
   },
   {

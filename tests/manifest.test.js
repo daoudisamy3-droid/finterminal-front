@@ -206,7 +206,8 @@ describe('couverture des routes (F2-k)', () => {
     // attente 3 → 1).
     // F115 (2026-12-12) : le volume à découvert en séance (146 → 147,
     // attente 1 → 0).
-    expect(out).toContain('affichees : 147 / exclues : 9 / en attente : 0 / orphelines : 0');
+    // F118 (2026-12-12) : la note du matin (147 → 148).
+    expect(out).toContain('affichees : 148 / exclues : 9 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

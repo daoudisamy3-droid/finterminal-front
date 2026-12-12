@@ -452,6 +452,13 @@ export async function fetchMacroFedHoldings() {
   return data;
 }
 
+// Note du matin (back R66). Elle compose six panneaux, dont onze lectures de
+// secteurs en série : les 20 s des autres appels ne suffisent pas à froid.
+export async function fetchMorningNote() {
+  const { data } = await apiClient.get('/api/v1/morning-note', { timeout: 60000 });
+  return data;
+}
+
 // Réunions du FOMC et leurs liens (site du Board, back #391). Répond toujours
 // 200 (`source: none` et sa raison quand la page n'a pas été lue) — rien à
 // intercepter ici.

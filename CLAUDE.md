@@ -2160,6 +2160,10 @@ Troisième sous-onglet de `/outils` (`/outils/signaux`), sur `GET /research/sign
 
 Troisième bloc de `/actions/:s/detention/vente-a-decouvert`, sur `GET /ticker/{s}/short-volume` (back P7, FINRA Reg SHO), 30 séances. Logique pure `utils/shortVolume.js`, libellés `components/smart-money/shortVolumeLabels.js`, rendu `ShortVolumeCard.jsx`, hook `useTickerShortVolume.js`, `npm run check:short-volume`, fixture de la vraie route (`gen_short_volume_2026_12_12.py`). Règles : un volume de séance n'est **pas** la position courte au-dessus, et ne porte que sur les échanges hors bourse déclarés à FINRA, l'écran l'écrit ; la part est la `short_ratio` servie ; `no_rows` et `source: "none"` sont des états distincts, jamais un zéro ; jours sans publication listés, aucun verdict, aucune teinte.
 
+### Actualités › Note du matin (F118)
+
+Fifth sub-tab of ACTUALITÉS (`/actualites/note`), on `GET /api/v1/morning-note` (back R66, D154), one request with its own 60 s timeout (the route composes six panels, eleven sector reads in series) and no retry. Pure logic `utils/morningNote.js`, labels `components/news/morningNoteLabels.js`, rendering `MorningNote.jsx`, `npm run check:morning-note`, `tests/noteDuMatin.test.jsx`, fixture of the real route (`gen_morning_note_2026_12_12.py`; FRED calendar, muted forex and empty watchlist derived). Rules: **served order everywhere, no sort, no tint**; a mute block (`served: false`, its reason) and an empty one (`nothing_in_window`) never read the same; each block says its session and flags `aligned_on_anchor: false`; per-title broker notes keep a title with zero notes and name the skipped non-US listings; analyst price targets are served without currency, printed bare; the back `note`, `opinion_policy` and gap `detail` are written for the machine and not shown (F45).
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
