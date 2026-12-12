@@ -6,6 +6,7 @@ import VirtualList from '../components/virtual/VirtualList';
 import MyTickersFilings from '../components/news/MyTickersFilings';
 import MyTickersNews from '../components/news/MyTickersNews';
 import MorningNote from '../components/news/MorningNote';
+import Agenda from '../components/news/Agenda';
 import {
   MARKET_NEWS_MALFORMED,
   MARKET_NEWS_NETWORK,
@@ -81,6 +82,7 @@ const PANELS = [
   { key: 'mes-titres', Panel: MyTickersNews, title: 'Mes titres' },
   { key: 'depots', Panel: MyTickersFilings, title: 'Dépôts de mes positions' },
   { key: 'note', Panel: MorningNote, title: 'Note du matin' },
+  { key: 'agenda', Panel: Agenda, title: 'Agenda' },
 ];
 
 // `panel` : le bloc qu'ouvre l'adresse ; absent ou inconnu, le fil du marché.
