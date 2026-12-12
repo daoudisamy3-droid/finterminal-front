@@ -600,6 +600,13 @@ export const NAV = [
         screens: [{ path: '/news', panel: 'note' }],
         backRoutes: [get('/api/v1/morning-note')],
       },
+      // F120 : toutes les dates à venir en une liste (back R71).
+      {
+        key: 'agenda',
+        label: 'Agenda',
+        screens: [{ path: '/news', panel: 'agenda' }],
+        backRoutes: [get('/api/v1/agenda')],
+      },
     ],
   },
   {

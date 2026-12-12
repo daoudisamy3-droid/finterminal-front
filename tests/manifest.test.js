@@ -208,7 +208,8 @@ describe('couverture des routes (F2-k)', () => {
     // attente 1 → 0).
     // F118 (2026-12-12) : la note du matin (147 → 148).
     // F119 (2026-12-12) : le risque géopolitique (148 → 149).
-    expect(out).toContain('affichees : 149 / exclues : 9 / en attente : 0 / orphelines : 0');
+    // F120 (2026-12-12) : l’agenda unifié (149 → 150).
+    expect(out).toContain('affichees : 150 / exclues : 9 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

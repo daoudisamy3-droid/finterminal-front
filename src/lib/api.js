@@ -459,6 +459,13 @@ export async function fetchMorningNote() {
   return data;
 }
 
+// Agenda unifié (back R71) : six calendriers lus à la suite, même délai que la
+// note du matin.
+export async function fetchAgenda() {
+  const { data } = await apiClient.get('/api/v1/agenda', { timeout: 60000 });
+  return data;
+}
+
 // Réunions du FOMC et leurs liens (site du Board, back #391). Répond toujours
 // 200 (`source: none` et sa raison quand la page n'a pas été lue) — rien à
 // intercepter ici.

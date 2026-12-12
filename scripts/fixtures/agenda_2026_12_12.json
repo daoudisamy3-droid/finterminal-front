@@ -1,0 +1,1777 @@
+{
+ "_provenance": "vraie route /api/v1/agenda du back (main apres #1031), application montee dans le processus, reseau reel, lu le 2026-12-12T20:20Z ; titres sur une base d'exemple ; complete, macro, muette et vide DERIVES ; voir gen_agenda_2026_12_12.py",
+ "reelle": {
+  "http_status": 200,
+  "body": {
+   "shape_version": "v1",
+   "generated_at": "2026-12-12T20:20:10.589464+00:00",
+   "as_of": "2026-12-12",
+   "window": {
+    "start": "2026-12-12",
+    "end": "2027-03-12",
+    "days": 90
+   },
+   "count": 16,
+   "entries": [
+    {
+     "date": "2026-12-31",
+     "days_until": 19,
+     "family": "dividendes",
+     "kind": "ex_dividend",
+     "label": "Détachement du dividende",
+     "symbol": "VOXR",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "VOXR"
+      ]
+     }
+    },
+    {
+     "date": "2027-01-14",
+     "days_until": 33,
+     "family": "dividendes",
+     "kind": "dividend_payment",
+     "label": "Paiement du dividende",
+     "symbol": "VOXR",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "VOXR"
+      ]
+     }
+    },
+    {
+     "date": "2027-01-15",
+     "days_until": 34,
+     "family": "dividendes",
+     "kind": "ex_dividend",
+     "label": "Détachement du dividende",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "EOG"
+      ]
+     }
+    },
+    {
+     "date": "2027-01-27",
+     "days_until": 46,
+     "family": "fomc",
+     "kind": "fomc_meeting",
+     "label": "Réunion de la Réserve fédérale (dernier jour)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "month": "January",
+      "days": "26-27",
+      "projections": false,
+      "scheduled": true
+     }
+    },
+    {
+     "date": "2027-01-28",
+     "days_until": 47,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "KEX",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-01-28"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-01-29",
+     "days_until": 48,
+     "family": "dividendes",
+     "kind": "dividend_payment",
+     "label": "Paiement du dividende",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "EOG"
+      ]
+     }
+    },
+    {
+     "date": "2027-02-03",
+     "days_until": 53,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "NVO",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-03"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-04",
+     "days_until": 54,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "MPWR",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-04"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-09",
+     "days_until": 59,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "6525.T",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-09"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-17",
+     "days_until": 67,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "RS",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-17"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-18",
+     "days_until": 68,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "ARDX",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-18"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-18",
+     "days_until": 68,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "RIO.L",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-18"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-23",
+     "days_until": 73,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-23"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-03-02",
+     "days_until": 80,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "CRWD",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-03-02"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-03-04",
+     "days_until": 82,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "AIXA.DE",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-03-04"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-03-11",
+     "days_until": 89,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "TTAN",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-03-11"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    }
+   ],
+   "families_served": 4,
+   "families_total": 6,
+   "families": [
+    {
+     "id": "macro",
+     "libelle": "Publications économiques américaines",
+     "panel": "/api/v1/macro/us/calendar",
+     "served": false,
+     "unavailable_reason": "fred_key_missing",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "fomc",
+     "libelle": "Réunions de la banque centrale américaine",
+     "panel": "/api/v1/macro/fomc/meetings",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "federal_reserve",
+     "rows_read": 57,
+     "rows_in_window": 1,
+     "rows_past": 49,
+     "rows_beyond": 7,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-11-17",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "resultats",
+     "libelle": "Résultats des titres détenus ou suivis",
+     "panel": "/api/v1/portfolio/watchlist/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "two_routes",
+     "rows_read": 13,
+     "rows_in_window": 11,
+     "rows_past": 0,
+     "rows_beyond": 2,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-03-29",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "dividendes",
+     "libelle": "Dividendes des titres détenus",
+     "panel": "/api/v1/portfolio/dividends/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "yfinance",
+     "rows_read": 12,
+     "rows_in_window": 4,
+     "rows_past": 4,
+     "rows_beyond": 0,
+     "rows_undated": 4,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-01-29",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "introductions",
+     "libelle": "Introductions en bourse",
+     "panel": "/api/v1/markets/ipo-calendar",
+     "served": false,
+     "unavailable_reason": "source_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "divisions",
+     "libelle": "Divisions et regroupements d'actions des titres détenus ou suivis",
+     "panel": "/api/v1/markets/splits-calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": "nothing_in_window",
+     "source": "yahoo_visualization",
+     "rows_read": 180,
+     "rows_in_window": 0,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 180,
+     "last_date": null,
+     "covered_until": "2027-01-11",
+     "covers_window": false,
+     "partial": [],
+     "silent_symbols": []
+    }
+   ],
+   "note": "Les dates sont celles des panneaux d'origine, aucune n'est recalculée et aucune heure n'est servie. `days_until` se compte depuis `as_of`. Une famille vide porte sa cause : `nothing_in_window` (la source a répondu) ou `source_unavailable` (elle est muette). Après `last_date`, la source n'a encore rien daté : ce n'est pas la preuve qu'il n'y aura rien. `covered_until` est le dernier jour que la famille sait couvrir. Un résultat `estimated` a deux dates dans `candidate_dates`, aucune n'est la bonne : il est rangé à la plus proche. `status` n'existe que pour les résultats, seule famille recoupée entre deux sources."
+  }
+ },
+ "complete": {
+  "http_status": 200,
+  "body": {
+   "shape_version": "v1",
+   "generated_at": "2026-12-12T20:20:14.964441+00:00",
+   "as_of": "2026-12-12",
+   "window": {
+    "start": "2026-12-12",
+    "end": "2027-03-12",
+    "days": 90
+   },
+   "count": 19,
+   "entries": [
+    {
+     "date": "2026-12-13",
+     "days_until": 1,
+     "family": "divisions",
+     "kind": "split_unreadable",
+     "label": "Opération sur le nombre d'actions, rapport non lisible",
+     "symbol": "MPRC.CA",
+     "held": false,
+     "watched": true,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "name": "Egyptian Media Production",
+      "old_shares": 1,
+      "new_shares": 1,
+      "ratio": null,
+      "ratio_unavailable_reason": "one_for_one"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "days_until": 4,
+     "family": "introductions",
+     "kind": "ipo",
+     "label": "Societe Exemple A",
+     "symbol": "EXMA",
+     "held": false,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "exchange": "NASDAQ Global",
+      "price": "14.00-16.00",
+      "numberOfShares": 1000000,
+      "totalSharesValue": 15000000,
+      "status": "expected"
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "days_until": 11,
+     "family": "introductions",
+     "kind": "ipo",
+     "label": "Societe Exemple B",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "exchange": "NASDAQ Global",
+      "price": null,
+      "numberOfShares": 1000000,
+      "totalSharesValue": 15000000,
+      "status": "filed"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "days_until": 19,
+     "family": "dividendes",
+     "kind": "ex_dividend",
+     "label": "Détachement du dividende",
+     "symbol": "VOXR",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "VOXR"
+      ]
+     }
+    },
+    {
+     "date": "2027-01-14",
+     "days_until": 33,
+     "family": "dividendes",
+     "kind": "dividend_payment",
+     "label": "Paiement du dividende",
+     "symbol": "VOXR",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "VOXR"
+      ]
+     }
+    },
+    {
+     "date": "2027-01-15",
+     "days_until": 34,
+     "family": "dividendes",
+     "kind": "ex_dividend",
+     "label": "Détachement du dividende",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "EOG"
+      ]
+     }
+    },
+    {
+     "date": "2027-01-27",
+     "days_until": 46,
+     "family": "fomc",
+     "kind": "fomc_meeting",
+     "label": "Réunion de la Réserve fédérale (dernier jour)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "month": "January",
+      "days": "26-27",
+      "projections": false,
+      "scheduled": true
+     }
+    },
+    {
+     "date": "2027-01-28",
+     "days_until": 47,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "KEX",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-01-28"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-01-29",
+     "days_until": 48,
+     "family": "dividendes",
+     "kind": "dividend_payment",
+     "label": "Paiement du dividende",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "lines": [
+       "EOG"
+      ]
+     }
+    },
+    {
+     "date": "2027-02-03",
+     "days_until": 53,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "NVO",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-03"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-04",
+     "days_until": 54,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "MPWR",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-04"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-09",
+     "days_until": 59,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "6525.T",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-09"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-17",
+     "days_until": 67,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "RS",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-17"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-18",
+     "days_until": 68,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "ARDX",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-18"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-18",
+     "days_until": 68,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "RIO.L",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-18"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-02-23",
+     "days_until": 73,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-02-23"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-03-02",
+     "days_until": 80,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "CRWD",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-03-02"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-03-04",
+     "days_until": 82,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "AIXA.DE",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-03-04"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2027-03-11",
+     "days_until": 89,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "TTAN",
+     "held": false,
+     "watched": true,
+     "status": "single_source",
+     "candidate_dates": [
+      "2027-03-11"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    }
+   ],
+   "families_served": 5,
+   "families_total": 6,
+   "families": [
+    {
+     "id": "macro",
+     "libelle": "Publications économiques américaines",
+     "panel": "/api/v1/macro/us/calendar",
+     "served": false,
+     "unavailable_reason": "fred_key_missing",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "fomc",
+     "libelle": "Réunions de la banque centrale américaine",
+     "panel": "/api/v1/macro/fomc/meetings",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "federal_reserve",
+     "rows_read": 57,
+     "rows_in_window": 1,
+     "rows_past": 49,
+     "rows_beyond": 7,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-11-17",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "resultats",
+     "libelle": "Résultats des titres détenus ou suivis",
+     "panel": "/api/v1/portfolio/watchlist/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "two_routes",
+     "rows_read": 14,
+     "rows_in_window": 11,
+     "rows_past": 0,
+     "rows_beyond": 2,
+     "rows_undated": 1,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-03-29",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": [
+      "MPRC.CA"
+     ]
+    },
+    {
+     "id": "dividendes",
+     "libelle": "Dividendes des titres détenus",
+     "panel": "/api/v1/portfolio/dividends/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "yfinance",
+     "rows_read": 12,
+     "rows_in_window": 4,
+     "rows_past": 4,
+     "rows_beyond": 0,
+     "rows_undated": 4,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-01-29",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "introductions",
+     "libelle": "Introductions en bourse",
+     "panel": "/api/v1/markets/ipo-calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "finnhub",
+     "rows_read": 2,
+     "rows_in_window": 2,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2026-12-23",
+     "covered_until": "2027-01-11",
+     "covers_window": false,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "divisions",
+     "libelle": "Divisions et regroupements d'actions des titres détenus ou suivis",
+     "panel": "/api/v1/markets/splits-calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "yahoo_visualization",
+     "rows_read": 180,
+     "rows_in_window": 1,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 179,
+     "last_date": "2026-12-13",
+     "covered_until": "2027-01-11",
+     "covers_window": false,
+     "partial": [],
+     "silent_symbols": []
+    }
+   ],
+   "note": "Les dates sont celles des panneaux d'origine, aucune n'est recalculée et aucune heure n'est servie. `days_until` se compte depuis `as_of`. Une famille vide porte sa cause : `nothing_in_window` (la source a répondu) ou `source_unavailable` (elle est muette). Après `last_date`, la source n'a encore rien daté : ce n'est pas la preuve qu'il n'y aura rien. `covered_until` est le dernier jour que la famille sait couvrir. Un résultat `estimated` a deux dates dans `candidate_dates`, aucune n'est la bonne : il est rangé à la plus proche. `status` n'existe que pour les résultats, seule famille recoupée entre deux sources."
+  }
+ },
+ "macro": {
+  "http_status": 200,
+  "body": {
+   "shape_version": "v1",
+   "generated_at": "2026-12-12T20:20:17.978241+00:00",
+   "as_of": "2026-09-17",
+   "window": {
+    "start": "2026-09-17",
+    "end": "2026-12-16",
+    "days": 90
+   },
+   "count": 24,
+   "entries": [
+    {
+     "date": "2026-09-17",
+     "days_until": 0,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Inscriptions hebdomadaires au chômage",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "JOBLESS_CLAIMS",
+      "fred_name": "Unemployment Insurance Weekly Claims Report"
+     }
+    },
+    {
+     "date": "2026-09-17",
+     "days_until": 0,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Mises en chantier (New Residential Construction)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "HOUSING_STARTS",
+      "fred_name": "New Residential Construction"
+     }
+    },
+    {
+     "date": "2026-09-18",
+     "days_until": 1,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Production industrielle et utilisation des capacités (G.17)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "INDUSTRIAL_PRODUCTION",
+      "fred_name": "G.17 Industrial Production and Capacity Utilization"
+     }
+    },
+    {
+     "date": "2026-09-24",
+     "days_until": 7,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Inscriptions hebdomadaires au chômage",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "JOBLESS_CLAIMS",
+      "fred_name": "Unemployment Insurance Weekly Claims Report"
+     }
+    },
+    {
+     "date": "2026-09-24",
+     "days_until": 7,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Mises en chantier (New Residential Construction)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "HOUSING_STARTS",
+      "fred_name": "New Residential Construction"
+     }
+    },
+    {
+     "date": "2026-09-25",
+     "days_until": 8,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Confiance des consommateurs (Université du Michigan)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "CONSUMER_SENTIMENT",
+      "fred_name": "Surveys of Consumers"
+     }
+    },
+    {
+     "date": "2026-09-29",
+     "days_until": 12,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Offres d'emploi et rotation (JOLTS)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "JOLTS",
+      "fred_name": "Job Openings and Labor Turnover Survey"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "days_until": 13,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Produit intérieur brut (PIB)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "GDP",
+      "fred_name": "Gross Domestic Product"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "days_until": 13,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Revenus et dépenses des ménages (PCE)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "PCE",
+      "fred_name": "Personal Income and Outlays"
+     }
+    },
+    {
+     "date": "2026-10-01",
+     "days_until": 14,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Inscriptions hebdomadaires au chômage",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "JOBLESS_CLAIMS",
+      "fred_name": "Unemployment Insurance Weekly Claims Report"
+     }
+    },
+    {
+     "date": "2026-10-02",
+     "days_until": 15,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Rapport sur l'emploi (NFP, chômage)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "EMPLOYMENT",
+      "fred_name": "Employment Situation"
+     }
+    },
+    {
+     "date": "2026-10-08",
+     "days_until": 21,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Inscriptions hebdomadaires au chômage",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "JOBLESS_CLAIMS",
+      "fred_name": "Unemployment Insurance Weekly Claims Report"
+     }
+    },
+    {
+     "date": "2026-10-14",
+     "days_until": 27,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Indice des prix à la consommation (CPI)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "CPI",
+      "fred_name": "Consumer Price Index"
+     }
+    },
+    {
+     "date": "2026-10-15",
+     "days_until": 28,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Indice des prix à la production (PPI)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "PPI",
+      "fred_name": "Producer Price Index"
+     }
+    },
+    {
+     "date": "2026-10-15",
+     "days_until": 28,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Inscriptions hebdomadaires au chômage",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "JOBLESS_CLAIMS",
+      "fred_name": "Unemployment Insurance Weekly Claims Report"
+     }
+    },
+    {
+     "date": "2026-10-15",
+     "days_until": 28,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Ventes de détail (estimation avancée)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "RETAIL_SALES",
+      "fred_name": "Advance Monthly Sales for Retail and Food Services"
+     }
+    },
+    {
+     "date": "2026-10-16",
+     "days_until": 29,
+     "family": "macro",
+     "kind": "macro_release",
+     "label": "Production industrielle et utilisation des capacités (G.17)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "key": "INDUSTRIAL_PRODUCTION",
+      "fred_name": "G.17 Industrial Production and Capacity Utilization"
+     }
+    },
+    {
+     "date": "2026-10-28",
+     "days_until": 41,
+     "family": "fomc",
+     "kind": "fomc_meeting",
+     "label": "Réunion de la Réserve fédérale (dernier jour)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "month": "October",
+      "days": "27-28",
+      "projections": false,
+      "scheduled": true
+     }
+    },
+    {
+     "date": "2026-10-29",
+     "days_until": 42,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "AIXA.DE",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2026-10-29"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_does_not_cover_listing",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2026-11-04",
+     "days_until": 48,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "NVO",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2026-11-04"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2026-11-05",
+     "days_until": 49,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "EOG",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2026-11-05"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2026-11-11",
+     "days_until": 55,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "VOXR",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2026-11-11"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2026-11-23",
+     "days_until": 67,
+     "family": "resultats",
+     "kind": "earnings",
+     "label": "Publication de résultats",
+     "symbol": "CRWD",
+     "held": true,
+     "watched": false,
+     "status": "single_source",
+     "candidate_dates": [
+      "2026-11-23"
+     ],
+     "details": {
+      "spread_days": null,
+      "single_source_cause": "other_route_unavailable",
+      "unavailable_reason": null
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "days_until": 83,
+     "family": "fomc",
+     "kind": "fomc_meeting",
+     "label": "Réunion de la Réserve fédérale (dernier jour)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "month": "December",
+      "days": "8-9*",
+      "projections": true,
+      "scheduled": true
+     }
+    }
+   ],
+   "families_served": 5,
+   "families_total": 6,
+   "families": [
+    {
+     "id": "macro",
+     "libelle": "Publications économiques américaines",
+     "panel": "/api/v1/macro/us/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "fred",
+     "rows_read": 17,
+     "rows_in_window": 17,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2026-10-16",
+     "covered_until": "2026-12-16",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "fomc",
+     "libelle": "Réunions de la banque centrale américaine",
+     "panel": "/api/v1/macro/fomc/meetings",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "federal_reserve",
+     "rows_read": 57,
+     "rows_in_window": 2,
+     "rows_past": 47,
+     "rows_beyond": 8,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-11-17",
+     "covered_until": "2026-12-16",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "resultats",
+     "libelle": "Résultats des titres détenus ou suivis",
+     "panel": "/api/v1/portfolio/watchlist/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "two_routes",
+     "rows_read": 13,
+     "rows_in_window": 5,
+     "rows_past": 0,
+     "rows_beyond": 8,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-03-24",
+     "covered_until": "2026-12-16",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "dividendes",
+     "libelle": "Dividendes des titres détenus",
+     "panel": "/api/v1/portfolio/dividends/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": "nothing_in_window",
+     "source": "yfinance",
+     "rows_read": 12,
+     "rows_in_window": 0,
+     "rows_past": 4,
+     "rows_beyond": 4,
+     "rows_undated": 4,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-01-29",
+     "covered_until": "2026-12-16",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "introductions",
+     "libelle": "Introductions en bourse",
+     "panel": "/api/v1/markets/ipo-calendar",
+     "served": false,
+     "unavailable_reason": "source_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "divisions",
+     "libelle": "Divisions et regroupements d'actions des titres détenus ou suivis",
+     "panel": "/api/v1/markets/splits-calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": "nothing_in_window",
+     "source": "yahoo_visualization",
+     "rows_read": 180,
+     "rows_in_window": 0,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 180,
+     "last_date": null,
+     "covered_until": "2026-12-16",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    }
+   ],
+   "note": "Les dates sont celles des panneaux d'origine, aucune n'est recalculée et aucune heure n'est servie. `days_until` se compte depuis `as_of`. Une famille vide porte sa cause : `nothing_in_window` (la source a répondu) ou `source_unavailable` (elle est muette). Après `last_date`, la source n'a encore rien daté : ce n'est pas la preuve qu'il n'y aura rien. `covered_until` est le dernier jour que la famille sait couvrir. Un résultat `estimated` a deux dates dans `candidate_dates`, aucune n'est la bonne : il est rangé à la plus proche. `status` n'existe que pour les résultats, seule famille recoupée entre deux sources."
+  }
+ },
+ "muette": {
+  "http_status": 200,
+  "body": {
+   "shape_version": "v1",
+   "generated_at": "2026-12-12T20:20:17.986390+00:00",
+   "as_of": "2026-12-12",
+   "window": {
+    "start": "2026-12-12",
+    "end": "2027-03-12",
+    "days": 90
+   },
+   "count": 0,
+   "entries": [],
+   "families_served": 0,
+   "families_total": 6,
+   "families": [
+    {
+     "id": "macro",
+     "libelle": "Publications économiques américaines",
+     "panel": "/api/v1/macro/us/calendar",
+     "served": false,
+     "unavailable_reason": "panel_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "fomc",
+     "libelle": "Réunions de la banque centrale américaine",
+     "panel": "/api/v1/macro/fomc/meetings",
+     "served": false,
+     "unavailable_reason": "panel_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "resultats",
+     "libelle": "Résultats des titres détenus ou suivis",
+     "panel": "/api/v1/portfolio/watchlist/calendar",
+     "served": false,
+     "unavailable_reason": "panel_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "dividendes",
+     "libelle": "Dividendes des titres détenus",
+     "panel": "/api/v1/portfolio/dividends/calendar",
+     "served": false,
+     "unavailable_reason": "panel_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "introductions",
+     "libelle": "Introductions en bourse",
+     "panel": "/api/v1/markets/ipo-calendar",
+     "served": false,
+     "unavailable_reason": "panel_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "divisions",
+     "libelle": "Divisions et regroupements d'actions des titres détenus ou suivis",
+     "panel": "/api/v1/markets/splits-calendar",
+     "served": false,
+     "unavailable_reason": "panel_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    }
+   ],
+   "note": "Les dates sont celles des panneaux d'origine, aucune n'est recalculée et aucune heure n'est servie. `days_until` se compte depuis `as_of`. Une famille vide porte sa cause : `nothing_in_window` (la source a répondu) ou `source_unavailable` (elle est muette). Après `last_date`, la source n'a encore rien daté : ce n'est pas la preuve qu'il n'y aura rien. `covered_until` est le dernier jour que la famille sait couvrir. Un résultat `estimated` a deux dates dans `candidate_dates`, aucune n'est la bonne : il est rangé à la plus proche. `status` n'existe que pour les résultats, seule famille recoupée entre deux sources."
+  }
+ },
+ "vide": {
+  "http_status": 200,
+  "body": {
+   "shape_version": "v1",
+   "generated_at": "2026-12-12T20:20:18.178284+00:00",
+   "as_of": "2026-12-12",
+   "window": {
+    "start": "2026-12-12",
+    "end": "2027-03-12",
+    "days": 90
+   },
+   "count": 1,
+   "entries": [
+    {
+     "date": "2027-01-27",
+     "days_until": 46,
+     "family": "fomc",
+     "kind": "fomc_meeting",
+     "label": "Réunion de la Réserve fédérale (dernier jour)",
+     "symbol": null,
+     "held": null,
+     "watched": null,
+     "status": null,
+     "candidate_dates": [],
+     "details": {
+      "month": "January",
+      "days": "26-27",
+      "projections": false,
+      "scheduled": true
+     }
+    }
+   ],
+   "families_served": 4,
+   "families_total": 6,
+   "families": [
+    {
+     "id": "macro",
+     "libelle": "Publications économiques américaines",
+     "panel": "/api/v1/macro/us/calendar",
+     "served": false,
+     "unavailable_reason": "fred_key_missing",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "fomc",
+     "libelle": "Réunions de la banque centrale américaine",
+     "panel": "/api/v1/macro/fomc/meetings",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": null,
+     "source": "federal_reserve",
+     "rows_read": 57,
+     "rows_in_window": 1,
+     "rows_past": 49,
+     "rows_beyond": 7,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": "2027-11-17",
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "resultats",
+     "libelle": "Résultats des titres détenus ou suivis",
+     "panel": "/api/v1/portfolio/watchlist/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": "nothing_in_window",
+     "source": "two_routes",
+     "rows_read": 0,
+     "rows_in_window": 0,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": null,
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "dividendes",
+     "libelle": "Dividendes des titres détenus",
+     "panel": "/api/v1/portfolio/dividends/calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": "nothing_in_window",
+     "source": "yfinance",
+     "rows_read": 0,
+     "rows_in_window": 0,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 0,
+     "last_date": null,
+     "covered_until": "2027-03-12",
+     "covers_window": true,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "introductions",
+     "libelle": "Introductions en bourse",
+     "panel": "/api/v1/markets/ipo-calendar",
+     "served": false,
+     "unavailable_reason": "source_unavailable",
+     "empty_reason": "source_unavailable",
+     "source": null,
+     "rows_read": null,
+     "rows_in_window": null,
+     "rows_past": null,
+     "rows_beyond": null,
+     "rows_undated": null,
+     "rows_out_of_scope": null,
+     "last_date": null,
+     "covered_until": null,
+     "covers_window": null,
+     "partial": [],
+     "silent_symbols": []
+    },
+    {
+     "id": "divisions",
+     "libelle": "Divisions et regroupements d'actions des titres détenus ou suivis",
+     "panel": "/api/v1/markets/splits-calendar",
+     "served": true,
+     "unavailable_reason": null,
+     "empty_reason": "nothing_in_window",
+     "source": "yahoo_visualization",
+     "rows_read": 180,
+     "rows_in_window": 0,
+     "rows_past": 0,
+     "rows_beyond": 0,
+     "rows_undated": 0,
+     "rows_out_of_scope": 180,
+     "last_date": null,
+     "covered_until": "2027-01-11",
+     "covers_window": false,
+     "partial": [],
+     "silent_symbols": []
+    }
+   ],
+   "note": "Les dates sont celles des panneaux d'origine, aucune n'est recalculée et aucune heure n'est servie. `days_until` se compte depuis `as_of`. Une famille vide porte sa cause : `nothing_in_window` (la source a répondu) ou `source_unavailable` (elle est muette). Après `last_date`, la source n'a encore rien daté : ce n'est pas la preuve qu'il n'y aura rien. `covered_until` est le dernier jour que la famille sait couvrir. Un résultat `estimated` a deux dates dans `candidate_dates`, aucune n'est la bonne : il est rangé à la plus proche. `status` n'existe que pour les résultats, seule famille recoupée entre deux sources."
+  }
+ }
+}

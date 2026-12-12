@@ -122,6 +122,7 @@
     "check:off-exchange": "node scripts/check-off-exchange.mjs",
     "check:short-volume": "node scripts/check-short-volume.mjs",
     "check:morning-note": "node scripts/check-morning-note.mjs",
+    "check:agenda": "node scripts/check-agenda.mjs",
     "check:debt-maturities": "node scripts/check-debt-maturities.mjs",
     "check:ticker-news": "node scripts/check-ticker-news.mjs",
     "check:intraday-volatility": "node scripts/check-intraday-volatility.mjs",
