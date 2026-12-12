@@ -1,13 +1,13 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "ce57d48e25cb1c88868d709de6055cd3ad160989",
-    "back_commit_date": "2026-12-03T19:18:05+01:00",
+    "back_commit": "515ed3c5d8ed4ec0866f49939fe4eb03aa54269b",
+    "back_commit_date": "2026-12-12T06:15:37+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
-  "api_route_count": 149,
-  "api_path_count": 144,
-  "mcp_tool_count": 129,
+  "api_route_count": 156,
+  "api_path_count": 151,
+  "mcp_tool_count": 136,
   "routes": [
     {
       "method": "GET",
@@ -97,6 +97,27 @@
       "method": "GET",
       "path": "/api/v1/macro/cftc/positioning",
       "name": "cftc_positioning",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/commodities/pink-sheet",
+      "name": "pink_sheet_catalogue",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/commodities/pink-sheet/definitions",
+      "name": "pink_sheet_definitions",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/commodities/pink-sheet/series",
+      "name": "pink_sheet_series",
       "module": "app.routes.macro",
       "include_in_schema": true
     },
@@ -613,6 +634,20 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/research/signals",
+      "name": "list_signals",
+      "module": "app.routes.research",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/signals/{acronym}",
+      "name": "get_signal",
+      "module": "app.routes.research",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/screener",
       "name": "screen",
       "module": "app.routes.screener",
@@ -651,6 +686,13 @@
       "path": "/api/v1/search",
       "name": "search_symbols",
       "module": "app.routes.discovery",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/short-positions/aggregated",
+      "name": "aggregated_short_positions",
+      "module": "app.routes.short_positions",
       "include_in_schema": true
     },
     {
@@ -986,6 +1028,13 @@
       "method": "GET",
       "path": "/api/v1/ticker/{symbol}/short-interest",
       "name": "get_short_interest",
+      "module": "app.routes.ticker",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ticker/{symbol}/short-volume",
+      "name": "get_short_volume",
       "module": "app.routes.ticker",
       "include_in_schema": true
     },

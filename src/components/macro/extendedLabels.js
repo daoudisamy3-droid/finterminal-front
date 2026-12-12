@@ -78,6 +78,9 @@ export const MACRO_SECTIONS = [
   // autre déclarant (les teneurs de marché du Trésor) et une autre unité
   // (millions de dollars, pas des contrats) — une section d'une requête.
   { id: 'primary-dealers', label: 'Primary dealers — positions nettes', short: 'Dealers', group: null },
+  // Les positions vendeuses déclarées en Europe (F112) : deux autorités
+  // nationales, un pourcentage du capital — une section d'une requête.
+  { id: 'vendeuses-europe', label: 'Positions vendeuses — Royaume-Uni et Danemark', short: 'Vendeuses', group: null },
 ];
 
 /**

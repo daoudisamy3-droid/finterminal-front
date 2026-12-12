@@ -143,7 +143,17 @@ describe('couverture des routes (F2-k)', () => {
     // en lit les 6-K (le texte des communiqués et le MD&A restent sans écran).
     // R40-2 (2026-12-03) : `/fails-to-deliver` quitte l'attente, Vente à
     // découvert la lit (jeu écrit en production le 02/12). Plus rien n'attend.
-    expect(Object.keys(PENDING_ROUTES)).toEqual([]);
+    // F112 (2026-12-12) : le gel est régénéré pour les positions vendeuses
+    // d'Europe (affichées) ; six routes entrées depuis le 03/12 attendent leur
+    // ligne F113 à F115.
+    expect(Object.keys(PENDING_ROUTES)).toEqual([
+      'GET /api/v1/macro/commodities/pink-sheet',
+      'GET /api/v1/macro/commodities/pink-sheet/definitions',
+      'GET /api/v1/macro/commodities/pink-sheet/series',
+      'GET /api/v1/research/signals',
+      'GET /api/v1/research/signals/{acronym}',
+      'GET /api/v1/ticker/{symbol}/short-volume',
+    ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
       // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
@@ -190,14 +200,16 @@ describe('couverture des routes (F2-k)', () => {
     // R40-2 (2026-12-03) : `/fails-to-deliver` affichée (138 → 139, 1 → 0).
     // F59 (2026-12-04) : `/macro/us/series/search` (back #845) entre au gel ET à
     // l'écran dans le même lot, Macro › Séries la lit (139 → 140).
-    expect(out).toContain('affichees : 140 / exclues : 9 / en attente : 0 / orphelines : 0');
+    // F112 (2026-12-12) : `/short-positions/aggregated` affichée (140 → 141),
+    // six routes en attente (F113 à F115).
+    expect(out).toContain('affichees : 141 / exclues : 9 / en attente : 6 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
 });
 
 describe('sections de la page Macro', () => {
-  // La page compte vingt-deux sections : chacune trouve UN sous-onglet.
+  // La page compte vingt-trois sections : chacune trouve UN sous-onglet.
   it('chaque id de MACRO_SECTIONS est placé exactement une fois', () => {
     const macro = NAV.find((t) => t.key === 'macro');
     const placed = macro.subs.flatMap((s) => s.sections);

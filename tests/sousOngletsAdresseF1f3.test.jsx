@@ -48,6 +48,7 @@ vi.mock('../src/components/macro/ChokepointsSection', () => pane('detroits'));
 vi.mock('../src/components/macro/RevisionsSection', () => pane('revisions'));
 vi.mock('../src/components/macro/PositioningSection', () => pane('positionnement'));
 vi.mock('../src/components/macro/PrimaryDealersSection', () => pane('primary-dealers'));
+vi.mock('../src/components/macro/ShortPositionsEuropeSection', () => pane('vendeuses-europe'));
 vi.mock('../src/components/macro/RegimeStressSection', () => pane('regime-stress'));
 vi.mock('../src/components/macro/RegimeInflationLiquiditySection', () => pane('regime-inflation'));
 vi.mock('../src/components/news/FomcSection', () => pane('fomc'));
@@ -95,7 +96,7 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
     'inflation-activite': ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
     'liquidite-stress': ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'],
     'energie-matieres': ['matieres', 'petrole', 'gaz', 'detroits'],
-    positionnement: ['positionnement', 'primary-dealers'],
+    positionnement: ['positionnement', 'primary-dealers', 'vendeuses-europe'],
     agenda: ['publications'],
   };
   // Les sous-onglets dont un bloc lit les deux tableaux de bord.

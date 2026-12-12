@@ -18,6 +18,7 @@ import ChokepointsSection from '../components/macro/ChokepointsSection';
 import RevisionsSection from '../components/macro/RevisionsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
+import ShortPositionsEuropeSection from '../components/macro/ShortPositionsEuropeSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
 import LazySection from '../components/macro/LazySection';
@@ -42,7 +43,7 @@ const PANELS = [
   { key: 'inflation-activite', sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'] },
   { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'] },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits'] },
-  { key: 'positionnement', sections: ['positionnement', 'primary-dealers'] },
+  { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
   { key: 'agenda', sections: ['publications'] },
   // F2-e : l'explorateur n'est pas une section de la page (aucune ancre, aucune
   // `LazySection`) mais tout le sous-onglet, une requête à l'affichage.
@@ -284,10 +285,22 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // Positions vendeuses européennes (F112) : deux autorités, une requête.
+  'vendeuses-europe': () => (
+    <LazySection id="vendeuses-europe">
+      {(visible) => (
+        <ShortPositionsEuropeSection
+          id="vendeuses-europe"
+          title="Positions vendeuses — Royaume-Uni et Danemark"
+          visible={visible}
+        />
+      )}
+    </LazySection>
+  ),
 };
 
 /**
- * Page Macro — VINGT-DEUX SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT-TROIS SECTIONS (dont les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :

@@ -1,0 +1,662 @@
+{
+  "_provenance": "route reelle du back (aggregated_short_positions, #1010) avec le vrai ShortPositionsIntlClient, reseau reel le 2026-12-12 ; variantes rejouees sur les deux registres lus ; voir gen_short_positions_europe_2026_12_12.py",
+  "top": {
+    "source": "Financial Conduct Authority, Finanstilsynet",
+    "data": {
+      "nature": "Position nette vendeuse AGRÉGÉE par émetteur, en pourcentage du capital, telle que l'autorité nationale la publie. Agrégée veut dire : tous les détenteurs confondus, sans nommer personne.",
+      "aggregate_is_not_a_sum": "Un agrégat n'est pas la somme des positions nominatives publiées : les positions sous le seuil de publication individuelle (0,5 %) y entrent sans être visibles une par une. Mesuré : Novo Nordisk est agrégé à 0,40 % sans aucune position nominative vivante.",
+      "current_is_not_recent": "« Courante » veut dire « non close », pas « du jour » : une position reste courante tant qu'elle n'a pas changé. Lire `position_date` ligne par ligne, et `rows_at_latest_position_date` pour savoir combien de lignes datent réellement du dernier jour du fichier.",
+      "not_a_volume": "Une position nette déclarée n'est pas un volume échangé : ne jamais comparer ces chiffres à ceux de FINRA Reg SHO (`ticker_short_volume`), ni les additionner.",
+      "individual_disclosure_threshold_pct": 0.5,
+      "registers": {
+        "uk": {
+          "register": "uk",
+          "country": "GB",
+          "authority": "Financial Conduct Authority",
+          "source_page": "https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions",
+          "file": "aggregated-current-net-short-positions.csv",
+          "aggregate_threshold_pct": null,
+          "timestamp_granularity": "date",
+          "covers": "Titres soumis à déclaration au Royaume-Uni.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": "Fri, 11 Dec 2026 13:36:35 GMT",
+          "bytes_read": 22039,
+          "summary": {
+            "issuers": 429,
+            "distinct_isins": 429,
+            "position_pct": {
+              "min": 0.2,
+              "median": 1.35,
+              "max": 21.62
+            },
+            "below_individual_threshold": 102,
+            "position_date": {
+              "min": "2021-04-26",
+              "max": "2026-12-10",
+              "distinct": 77
+            },
+            "rows_at_latest_position_date": 7
+          }
+        },
+        "dk": {
+          "register": "dk",
+          "country": "DK",
+          "authority": "Finanstilsynet",
+          "source_page": "https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/selskabsmeddelelser/aggregerede-korte-nettopositioner",
+          "file": "aggregerede-korte-nettopositioner (tableau HTML)",
+          "aggregate_threshold_pct": 0.1,
+          "timestamp_granularity": "second",
+          "covers": "Actions danoises.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": null,
+          "bytes_read": 93945,
+          "summary": {
+            "issuers": 50,
+            "distinct_isins": 50,
+            "position_pct": {
+              "min": 0.1,
+              "median": 1.13,
+              "max": 9.73
+            },
+            "below_individual_threshold": 17,
+            "position_date": {
+              "min": "2025-06-17",
+              "max": "2026-12-11",
+              "distinct": 19
+            },
+            "rows_at_latest_position_date": 21
+          }
+        }
+      },
+      "filtered": {
+        "positions": 479,
+        "offset": 0,
+        "limit": 15,
+        "served": 15,
+        "truncated": true
+      },
+      "positions": [
+        {
+          "isin": "GB00BG5KQW09",
+          "issuer": "CERES POWER HOLDINGS PLC",
+          "position_pct": 21.62,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB0001859296",
+          "issuer": "VISTRY GROUP PLC",
+          "position_pct": 16.33,
+          "position_date": "2026-12-10",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "JE00BF50RG45",
+          "issuer": "YELLOW CAKE PLC",
+          "position_pct": 15.23,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BYXJC278",
+          "issuer": "IBSTOCK PLC",
+          "position_pct": 15.14,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B8VZXT93",
+          "issuer": "CREST NICHOLSON HOLDINGS PLC",
+          "position_pct": 13.8,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B2PDGW16",
+          "issuer": "WH SMITH PLC",
+          "position_pct": 12.98,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BKRC5K31",
+          "issuer": "GENUIT GROUP PLC",
+          "position_pct": 12.54,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B3MBS747",
+          "issuer": "OCADO GROUP PLC",
+          "position_pct": 10.93,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BM8NFJ84",
+          "issuer": "BREEDON GROUP PLC",
+          "position_pct": 10.83,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BGDT3G23",
+          "issuer": "RIGHTMOVE PLC",
+          "position_pct": 10.82,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "US25520W1071",
+          "issuer": "DIVERSIFIED ENERGY COMPANY",
+          "position_pct": 10.7,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "JE00BN574F90",
+          "issuer": "WIZZ AIR HOLDINGS PLC",
+          "position_pct": 10.64,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB0033195214",
+          "issuer": "KINGFISHER PLC",
+          "position_pct": 10.42,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B45C9X44",
+          "issuer": "CHEMRING GROUP PLC",
+          "position_pct": 10.08,
+          "position_date": "2026-12-10",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB0000811801",
+          "issuer": "BARRATT REDROW PLC",
+          "position_pct": 9.9,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        }
+      ]
+    },
+    "family": "short_positions_intl"
+  },
+  "search_name": {
+    "source": "Financial Conduct Authority, Finanstilsynet",
+    "data": {
+      "nature": "Position nette vendeuse AGRÉGÉE par émetteur, en pourcentage du capital, telle que l'autorité nationale la publie. Agrégée veut dire : tous les détenteurs confondus, sans nommer personne.",
+      "aggregate_is_not_a_sum": "Un agrégat n'est pas la somme des positions nominatives publiées : les positions sous le seuil de publication individuelle (0,5 %) y entrent sans être visibles une par une. Mesuré : Novo Nordisk est agrégé à 0,40 % sans aucune position nominative vivante.",
+      "current_is_not_recent": "« Courante » veut dire « non close », pas « du jour » : une position reste courante tant qu'elle n'a pas changé. Lire `position_date` ligne par ligne, et `rows_at_latest_position_date` pour savoir combien de lignes datent réellement du dernier jour du fichier.",
+      "not_a_volume": "Une position nette déclarée n'est pas un volume échangé : ne jamais comparer ces chiffres à ceux de FINRA Reg SHO (`ticker_short_volume`), ni les additionner.",
+      "individual_disclosure_threshold_pct": 0.5,
+      "registers": {
+        "uk": {
+          "register": "uk",
+          "country": "GB",
+          "authority": "Financial Conduct Authority",
+          "source_page": "https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions",
+          "file": "aggregated-current-net-short-positions.csv",
+          "aggregate_threshold_pct": null,
+          "timestamp_granularity": "date",
+          "covers": "Titres soumis à déclaration au Royaume-Uni.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": "Fri, 11 Dec 2026 13:36:35 GMT",
+          "bytes_read": 22039,
+          "summary": {
+            "issuers": 429,
+            "distinct_isins": 429,
+            "position_pct": {
+              "min": 0.2,
+              "median": 1.35,
+              "max": 21.62
+            },
+            "below_individual_threshold": 102,
+            "position_date": {
+              "min": "2021-04-26",
+              "max": "2026-12-10",
+              "distinct": 77
+            },
+            "rows_at_latest_position_date": 7
+          }
+        },
+        "dk": {
+          "register": "dk",
+          "country": "DK",
+          "authority": "Finanstilsynet",
+          "source_page": "https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/selskabsmeddelelser/aggregerede-korte-nettopositioner",
+          "file": "aggregerede-korte-nettopositioner (tableau HTML)",
+          "aggregate_threshold_pct": 0.1,
+          "timestamp_granularity": "second",
+          "covers": "Actions danoises.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": null,
+          "bytes_read": 93945,
+          "summary": {
+            "issuers": 50,
+            "distinct_isins": 50,
+            "position_pct": {
+              "min": 0.1,
+              "median": 1.13,
+              "max": 9.73
+            },
+            "below_individual_threshold": 17,
+            "position_date": {
+              "min": "2025-06-17",
+              "max": "2026-12-11",
+              "distinct": 19
+            },
+            "rows_at_latest_position_date": 21
+          }
+        }
+      },
+      "filtered": {
+        "positions": 1,
+        "offset": 0,
+        "limit": 50,
+        "served": 1,
+        "truncated": false
+      },
+      "positions": [
+        {
+          "isin": "GB0007188757",
+          "issuer": "RIO TINTO PLC",
+          "position_pct": 0.4,
+          "position_date": "2026-12-03",
+          "reported_at": null,
+          "register": "uk"
+        }
+      ]
+    },
+    "family": "short_positions_intl"
+  },
+  "search_isin": {
+    "source": "Financial Conduct Authority, Finanstilsynet",
+    "data": {
+      "nature": "Position nette vendeuse AGRÉGÉE par émetteur, en pourcentage du capital, telle que l'autorité nationale la publie. Agrégée veut dire : tous les détenteurs confondus, sans nommer personne.",
+      "aggregate_is_not_a_sum": "Un agrégat n'est pas la somme des positions nominatives publiées : les positions sous le seuil de publication individuelle (0,5 %) y entrent sans être visibles une par une. Mesuré : Novo Nordisk est agrégé à 0,40 % sans aucune position nominative vivante.",
+      "current_is_not_recent": "« Courante » veut dire « non close », pas « du jour » : une position reste courante tant qu'elle n'a pas changé. Lire `position_date` ligne par ligne, et `rows_at_latest_position_date` pour savoir combien de lignes datent réellement du dernier jour du fichier.",
+      "not_a_volume": "Une position nette déclarée n'est pas un volume échangé : ne jamais comparer ces chiffres à ceux de FINRA Reg SHO (`ticker_short_volume`), ni les additionner.",
+      "individual_disclosure_threshold_pct": 0.5,
+      "registers": {
+        "uk": {
+          "register": "uk",
+          "country": "GB",
+          "authority": "Financial Conduct Authority",
+          "source_page": "https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions",
+          "file": "aggregated-current-net-short-positions.csv",
+          "aggregate_threshold_pct": null,
+          "timestamp_granularity": "date",
+          "covers": "Titres soumis à déclaration au Royaume-Uni.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": "Fri, 11 Dec 2026 13:36:35 GMT",
+          "bytes_read": 22039,
+          "summary": {
+            "issuers": 429,
+            "distinct_isins": 429,
+            "position_pct": {
+              "min": 0.2,
+              "median": 1.35,
+              "max": 21.62
+            },
+            "below_individual_threshold": 102,
+            "position_date": {
+              "min": "2021-04-26",
+              "max": "2026-12-10",
+              "distinct": 77
+            },
+            "rows_at_latest_position_date": 7
+          }
+        },
+        "dk": {
+          "register": "dk",
+          "country": "DK",
+          "authority": "Finanstilsynet",
+          "source_page": "https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/selskabsmeddelelser/aggregerede-korte-nettopositioner",
+          "file": "aggregerede-korte-nettopositioner (tableau HTML)",
+          "aggregate_threshold_pct": 0.1,
+          "timestamp_granularity": "second",
+          "covers": "Actions danoises.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": null,
+          "bytes_read": 93945,
+          "summary": {
+            "issuers": 50,
+            "distinct_isins": 50,
+            "position_pct": {
+              "min": 0.1,
+              "median": 1.13,
+              "max": 9.73
+            },
+            "below_individual_threshold": 17,
+            "position_date": {
+              "min": "2025-06-17",
+              "max": "2026-12-11",
+              "distinct": 19
+            },
+            "rows_at_latest_position_date": 21
+          }
+        }
+      },
+      "filtered": {
+        "positions": 1,
+        "offset": 0,
+        "limit": 50,
+        "served": 1,
+        "truncated": false
+      },
+      "positions": [
+        {
+          "isin": "DK0062498333",
+          "issuer": "NOVO NORDISK A/S",
+          "position_pct": 0.4,
+          "position_date": "2026-12-11",
+          "reported_at": "2026-12-11T09:16:26",
+          "register": "dk"
+        }
+      ]
+    },
+    "family": "short_positions_intl"
+  },
+  "search_none": {
+    "source": "Financial Conduct Authority, Finanstilsynet",
+    "data": {
+      "nature": "Position nette vendeuse AGRÉGÉE par émetteur, en pourcentage du capital, telle que l'autorité nationale la publie. Agrégée veut dire : tous les détenteurs confondus, sans nommer personne.",
+      "aggregate_is_not_a_sum": "Un agrégat n'est pas la somme des positions nominatives publiées : les positions sous le seuil de publication individuelle (0,5 %) y entrent sans être visibles une par une. Mesuré : Novo Nordisk est agrégé à 0,40 % sans aucune position nominative vivante.",
+      "current_is_not_recent": "« Courante » veut dire « non close », pas « du jour » : une position reste courante tant qu'elle n'a pas changé. Lire `position_date` ligne par ligne, et `rows_at_latest_position_date` pour savoir combien de lignes datent réellement du dernier jour du fichier.",
+      "not_a_volume": "Une position nette déclarée n'est pas un volume échangé : ne jamais comparer ces chiffres à ceux de FINRA Reg SHO (`ticker_short_volume`), ni les additionner.",
+      "individual_disclosure_threshold_pct": 0.5,
+      "registers": {
+        "uk": {
+          "register": "uk",
+          "country": "GB",
+          "authority": "Financial Conduct Authority",
+          "source_page": "https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions",
+          "file": "aggregated-current-net-short-positions.csv",
+          "aggregate_threshold_pct": null,
+          "timestamp_granularity": "date",
+          "covers": "Titres soumis à déclaration au Royaume-Uni.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": "Fri, 11 Dec 2026 13:36:35 GMT",
+          "bytes_read": 22039,
+          "summary": {
+            "issuers": 429,
+            "distinct_isins": 429,
+            "position_pct": {
+              "min": 0.2,
+              "median": 1.35,
+              "max": 21.62
+            },
+            "below_individual_threshold": 102,
+            "position_date": {
+              "min": "2021-04-26",
+              "max": "2026-12-10",
+              "distinct": 77
+            },
+            "rows_at_latest_position_date": 7
+          }
+        },
+        "dk": {
+          "register": "dk",
+          "country": "DK",
+          "authority": "Finanstilsynet",
+          "source_page": "https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/selskabsmeddelelser/aggregerede-korte-nettopositioner",
+          "file": "aggregerede-korte-nettopositioner (tableau HTML)",
+          "aggregate_threshold_pct": 0.1,
+          "timestamp_granularity": "second",
+          "covers": "Actions danoises.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": null,
+          "bytes_read": 93945,
+          "summary": {
+            "issuers": 50,
+            "distinct_isins": 50,
+            "position_pct": {
+              "min": 0.1,
+              "median": 1.13,
+              "max": 9.73
+            },
+            "below_individual_threshold": 17,
+            "position_date": {
+              "min": "2025-06-17",
+              "max": "2026-12-11",
+              "distinct": 19
+            },
+            "rows_at_latest_position_date": 21
+          }
+        }
+      },
+      "filtered": {
+        "positions": 0,
+        "offset": 0,
+        "limit": 50,
+        "served": 0,
+        "truncated": false
+      },
+      "positions": []
+    },
+    "family": "short_positions_intl"
+  },
+  "dk_down": {
+    "source": "Financial Conduct Authority",
+    "data": {
+      "nature": "Position nette vendeuse AGRÉGÉE par émetteur, en pourcentage du capital, telle que l'autorité nationale la publie. Agrégée veut dire : tous les détenteurs confondus, sans nommer personne.",
+      "aggregate_is_not_a_sum": "Un agrégat n'est pas la somme des positions nominatives publiées : les positions sous le seuil de publication individuelle (0,5 %) y entrent sans être visibles une par une. Mesuré : Novo Nordisk est agrégé à 0,40 % sans aucune position nominative vivante.",
+      "current_is_not_recent": "« Courante » veut dire « non close », pas « du jour » : une position reste courante tant qu'elle n'a pas changé. Lire `position_date` ligne par ligne, et `rows_at_latest_position_date` pour savoir combien de lignes datent réellement du dernier jour du fichier.",
+      "not_a_volume": "Une position nette déclarée n'est pas un volume échangé : ne jamais comparer ces chiffres à ceux de FINRA Reg SHO (`ticker_short_volume`), ni les additionner.",
+      "individual_disclosure_threshold_pct": 0.5,
+      "registers": {
+        "uk": {
+          "register": "uk",
+          "country": "GB",
+          "authority": "Financial Conduct Authority",
+          "source_page": "https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions",
+          "file": "aggregated-current-net-short-positions.csv",
+          "aggregate_threshold_pct": null,
+          "timestamp_granularity": "date",
+          "covers": "Titres soumis à déclaration au Royaume-Uni.",
+          "status": "ok",
+          "reason": null,
+          "source_last_modified": "Fri, 11 Dec 2026 13:36:35 GMT",
+          "bytes_read": 22039,
+          "summary": {
+            "issuers": 429,
+            "distinct_isins": 429,
+            "position_pct": {
+              "min": 0.2,
+              "median": 1.35,
+              "max": 21.62
+            },
+            "below_individual_threshold": 102,
+            "position_date": {
+              "min": "2021-04-26",
+              "max": "2026-12-10",
+              "distinct": 77
+            },
+            "rows_at_latest_position_date": 7
+          }
+        },
+        "dk": {
+          "register": "dk",
+          "country": "DK",
+          "authority": "Finanstilsynet",
+          "source_page": "https://www.finanstilsynet.dk/finansielle-temaer/kapitalmarked/selskabsmeddelelser/aggregerede-korte-nettopositioner",
+          "file": "aggregerede-korte-nettopositioner (tableau HTML)",
+          "aggregate_threshold_pct": 0.1,
+          "timestamp_granularity": "second",
+          "covers": "Actions danoises.",
+          "status": "unavailable",
+          "reason": "register_unreachable"
+        }
+      },
+      "filtered": {
+        "positions": 429,
+        "offset": 0,
+        "limit": 15,
+        "served": 15,
+        "truncated": true
+      },
+      "positions": [
+        {
+          "isin": "GB00BG5KQW09",
+          "issuer": "CERES POWER HOLDINGS PLC",
+          "position_pct": 21.62,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB0001859296",
+          "issuer": "VISTRY GROUP PLC",
+          "position_pct": 16.33,
+          "position_date": "2026-12-10",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "JE00BF50RG45",
+          "issuer": "YELLOW CAKE PLC",
+          "position_pct": 15.23,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BYXJC278",
+          "issuer": "IBSTOCK PLC",
+          "position_pct": 15.14,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B8VZXT93",
+          "issuer": "CREST NICHOLSON HOLDINGS PLC",
+          "position_pct": 13.8,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B2PDGW16",
+          "issuer": "WH SMITH PLC",
+          "position_pct": 12.98,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BKRC5K31",
+          "issuer": "GENUIT GROUP PLC",
+          "position_pct": 12.54,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B3MBS747",
+          "issuer": "OCADO GROUP PLC",
+          "position_pct": 10.93,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BM8NFJ84",
+          "issuer": "BREEDON GROUP PLC",
+          "position_pct": 10.83,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00BGDT3G23",
+          "issuer": "RIGHTMOVE PLC",
+          "position_pct": 10.82,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "US25520W1071",
+          "issuer": "DIVERSIFIED ENERGY COMPANY",
+          "position_pct": 10.7,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "JE00BN574F90",
+          "issuer": "WIZZ AIR HOLDINGS PLC",
+          "position_pct": 10.64,
+          "position_date": "2026-12-09",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB0033195214",
+          "issuer": "KINGFISHER PLC",
+          "position_pct": 10.42,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB00B45C9X44",
+          "issuer": "CHEMRING GROUP PLC",
+          "position_pct": 10.08,
+          "position_date": "2026-12-10",
+          "reported_at": null,
+          "register": "uk"
+        },
+        {
+          "isin": "GB0000811801",
+          "issuer": "BARRATT REDROW PLC",
+          "position_pct": 9.9,
+          "position_date": "2026-12-08",
+          "reported_at": null,
+          "register": "uk"
+        }
+      ]
+    },
+    "family": "short_positions_intl"
+  },
+  "all_down": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "registers_unreachable",
+    "family": "short_positions_intl"
+  },
+  "client_missing": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "registers_unreachable",
+    "family": "short_positions_intl"
+  }
+}
