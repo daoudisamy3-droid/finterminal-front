@@ -17,11 +17,19 @@ describe('DebtMaturitiesCard (F116)', () => {
     expect(text()).not.toContain('de retard');
   });
 
-  it('dit le retard de TTAN et garde « — » sur les tranches non publiées', () => {
-    render(<DebtMaturitiesCard block={block('TTAN')} debtByYear={debt('TTAN')} />);
+  it('dit le retard d’OXY et garde « — » sur les tranches non publiées', () => {
+    render(<DebtMaturitiesCard block={block('OXY')} debtByYear={debt('OXY')} />);
     expect(text()).toContain('1 exercice de retard');
-    expect(text()).toContain('clos le 31/01/2026, la dette à long terme publiée est de');
-    expect(screen.getByRole('row', { name: /4e année/ }).textContent).toContain('—');
+    expect(text()).toContain('clos le 31/12/2025, la dette à long terme publiée est de');
+    expect(screen.getByRole('row', { name: /^5e année/ }).textContent).toContain('—');
+  });
+
+  it('dit pourquoi l’échéancier éteint de TTAN n’est plus montré', () => {
+    render(<DebtMaturitiesCard block={block('TTAN')} debtByYear={debt('TTAN')} />);
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(text()).toContain('clos le 31/01/2025');
+    expect(text()).toContain('au bilan clos le 31/01/2026, la dette à long terme publiée est de 0');
+    expect(text()).not.toMatch(/pas de dette|aucune dette/);
   });
 
   it('sans échéancier, une phrase et aucun tableau', () => {
