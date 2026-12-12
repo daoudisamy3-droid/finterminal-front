@@ -2163,3 +2163,7 @@ Troisième bloc de `/actions/:s/detention/vente-a-decouvert`, sur `GET /ticker/{
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
+
+### Échéancier de la dette (Financiers › Historique long, F116)
+
+`DebtMaturitiesCard` reads `debt_maturities` of `/fundamentals/long` (back R65), no request of its own. Six tranches of ONE fiscal year, dated from `fiscal_period_end` and never from today; a `null` tranche is « — », never 0; no total. `lagYears` > 0 is said (TTAN, OXY: one year behind) together with `long_term_debt` of the latest balance sheet (TTAN: $0 at 2026-01-31 against $105M still scheduled a year before). Every refusal reason has its French sentence; « not filed » is never « no debt ». `npm run check:debt-maturities`, fixtures from the real route.

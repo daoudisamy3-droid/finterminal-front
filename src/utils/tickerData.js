@@ -1162,6 +1162,7 @@ export function extractFundamentalsLong(response) {
     entityName: d.entity_name ?? null,
     cik: d.cik ?? null,
     taxonomy: d.taxonomy ?? null,
+    debtMaturities: d.debt_maturities ?? null,
     // La devise est celle du PAYLOAD, pas celle déduite du profil. Les deux
     // concordent sur les cas mesurés (ASML.AS EUR, RIO.L USD, AAPL USD), et
     // c'est précisément pour cela qu'il faut lire la source qui la porte : une
