@@ -532,10 +532,12 @@ check('elles suivent les matières premières', MACRO_SECTIONS.findIndex((s) => 
 // routes par lesquelles l'énergie passe suivent ses stocks. Ce qui est gardé
 // ici reste vrai : les deux sections énergie sont contiguës et viennent avant
 // les publications, et seule la section des détroits s'intercale.
-check('et précèdent les détroits puis les publications', [
+// F119 : le risque géopolitique suit les détroits, avant les publications.
+check('et précèdent les détroits, le risque géopolitique puis les publications', [
   MACRO_SECTIONS.findIndex((s) => s.id === 'detroits') - MACRO_SECTIONS.findIndex((s) => s.id === 'gaz'),
+  MACRO_SECTIONS.findIndex((s) => s.id === 'geopolitique') - MACRO_SECTIONS.findIndex((s) => s.id === 'gaz'),
   MACRO_SECTIONS.findIndex((s) => s.id === 'publications') - MACRO_SECTIONS.findIndex((s) => s.id === 'gaz'),
-], [1, 2]);
+], [1, 2, 3]);
 
 /**
  * UNE SECTION, UNE REQUÊTE — vérifié sur le source, pas sur une intention.

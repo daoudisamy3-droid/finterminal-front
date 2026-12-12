@@ -781,9 +781,12 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // Puis 22 → 23 avec les positions vendeuses déclarées au Royaume-Uni et au
 // Danemark (F112) : une route `/short-positions/aggregated` (pas FRED), une
 // section d'une requête, aucun groupe étendu.
-check('vingt-trois sections', MACRO_SECTIONS.length, 23);
+// Puis 23 → 24 avec le risque géopolitique (F119) : une route
+// `/macro/geopolitical-risk` (fichiers des auteurs, pas FRED), une section d'une
+// requête, aucun groupe étendu. Logique vérifiée par `check:macro-geopolitical`.
+check('vingt-quatre sections', MACRO_SECTIONS.length, 24);
 check(
-  'seize sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'dix-sept sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -798,6 +801,7 @@ check(
     'petrole',
     'gaz',
     'detroits',
+    'geopolitique',
     'publications',
     'positionnement',
     'primary-dealers',

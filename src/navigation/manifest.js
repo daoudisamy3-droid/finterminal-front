@@ -519,13 +519,14 @@ export const NAV = [
       {
         key: 'energie-matieres',
         label: 'Énergie et matières',
-        sections: ['matieres', 'petrole', 'gaz', 'detroits'],
+        sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'],
         screens: [{ path: '/macro', panel: 'energie-matieres' }],
         backRoutes: [
           get(`${MA}/us/extended`),
           get(`${MA}/energy/petroleum`),
           get(`${MA}/energy/gas-storage`),
           get(`${MA}/portwatch/chokepoints`),
+          get(`${MA}/geopolitical-risk`),
         ],
       },
       {
