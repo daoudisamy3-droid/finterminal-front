@@ -662,6 +662,12 @@ export const NAV = [
         screens: [{ path: '/outils', panel: 'versements' }],
         backRoutes: [get(`${P}/dca/projection`)],
       },
+      {
+        key: 'signaux',
+        label: 'Signaux publiés',
+        screens: [{ path: '/outils', panel: 'signaux' }],
+        backRoutes: [get('/api/v1/research/signals'), get('/api/v1/research/signals/{acronym}')],
+      },
     ],
   },
 ];
@@ -725,8 +731,6 @@ export const EXCLUDED_ROUTES = {
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
 export const PENDING_ROUTES = {
-  [get('/api/v1/research/signals')]: 'F114 : catalogue des signaux de la littérature, écran à construire.',
-  [get('/api/v1/research/signals/{acronym}')]: 'F114 : fiche d’un signal du catalogue.',
   [get(`${T}/short-volume`)]: 'F115 : volume vendu à découvert en séance (FINRA), vue à construire sur la fiche.',
 };
 

@@ -1,8 +1,9 @@
 import DcaProjectionSection from '../components/tools/DcaProjectionSection';
 import GoalSimulatorSection from '../components/tools/GoalSimulatorSection';
+import ResearchSignalsSection from '../components/tools/ResearchSignalsSection';
 import { TOOLS_PAGE_TITLE } from '../components/tools/goalLabels';
 
-// Les deux outils, dans l'ordre du manifeste (9 OUTILS). Depuis F1-f-3 c'est
+// Les trois outils, dans l'ordre du manifeste (9 OUTILS). Depuis F1-f-3 c'est
 // l'ADRESSE qui choisit l'outil (`/outils/versements` → `panel: 'versements'`,
 // manifest.js) et la coquille porte la seule barre de sous-onglets ; avant, les
 // deux sous-onglets montaient la page entière, les deux blocs l'un sous l'autre.
@@ -10,6 +11,7 @@ import { TOOLS_PAGE_TITLE } from '../components/tools/goalLabels';
 const PANELS = [
   { key: 'objectif', Panel: GoalSimulatorSection },
   { key: 'versements', Panel: DcaProjectionSection },
+  { key: 'signaux', Panel: ResearchSignalsSection },
 ];
 
 /**

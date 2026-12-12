@@ -54,6 +54,7 @@ vi.mock('../src/components/macro/RegimeInflationLiquiditySection', () => pane('r
 vi.mock('../src/components/news/FomcSection', () => pane('fomc'));
 vi.mock('../src/components/tools/GoalSimulatorSection', () => pane('objectif'));
 vi.mock('../src/components/tools/DcaProjectionSection', () => pane('versements'));
+vi.mock('../src/components/tools/ResearchSignalsSection', () => pane('signaux'));
 
 vi.mock('../src/hooks/useMacroEu', () => ({ useMacroEu: dash('eu') }));
 vi.mock('../src/hooks/useMacroUs', () => ({ useMacroUs: dash('us') }));
@@ -195,7 +196,7 @@ describe('Fonds : trois sous-onglets, chacun ses routes', () => {
 describe('Outils : un outil par sous-onglet', () => {
   it('chaque sous-onglet du manifeste monte son outil, et lui seul', () => {
     const panels = subsOf('outils').map((s) => s.screens[0].panel);
-    expect(panels).toEqual(['objectif', 'versements']);
+    expect(panels).toEqual(['objectif', 'versements', 'signaux']);
     for (const panel of panels) {
       render(wrap(<ToolsPage panel={panel} />));
       expect(panes()).toEqual([panel]);

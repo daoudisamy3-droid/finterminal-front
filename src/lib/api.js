@@ -294,6 +294,24 @@ export async function fetchPinkSheetDefinitions() {
   return data;
 }
 
+// Catalogue des signaux de la littérature (back P18). Toujours 200 :
+// `source: "none"` porte la raison. La fiche d'un acronyme inconnu sort en 404,
+// une réponse, rendue en valeur.
+export async function fetchResearchSignals(params) {
+  const { data } = await apiClient.get('/api/v1/research/signals', { params });
+  return data;
+}
+
+export async function fetchResearchSignal(acronym) {
+  try {
+    const { data } = await apiClient.get(`/api/v1/research/signals/${encodeURIComponent(acronym)}`);
+    return data;
+  } catch (err) {
+    if (err?.response?.status === 404) return { notFound: true };
+    throw err;
+  }
+}
+
 // Calendrier des IPO, 30 jours glissants, Finnhub seul.
 //
 // Aucune interception : le back ne lève jamais sur ce chemin. Finnhub muet ou
