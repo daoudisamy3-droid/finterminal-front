@@ -10,12 +10,13 @@ const frDate = (iso) => (iso ? iso.split('-').reverse().join('/') : '—');
 const until = (end, years) => (years ? `${end.slice(5, 7)}/${Number(end.slice(0, 4)) + years}` : null);
 
 // `debtByYear` : la série `long_term_debt` du même corps, pour dire ce que le
-// dernier bilan porte quand l'échéancier est d'avant (TTAN : 0 $ au 31/01/2026,
-// 105 M$ « à rembourser » à l'échéancier du 31/01/2025).
+// dernier bilan porte quand l'échéancier est d'avant. À 0, le back ne le sert
+// plus du tout (D153, TTAN).
 export function debtMaturitiesView(block, debtByYear) {
   if (!block) return { state: 'absent', reason: L.ABSENT, rows: [] };
   if (block.reason) {
-    const reason = L.REASONS[block.reason]?.(frDate(block.last_schedule_end)) ?? L.ABSENT;
+    const reason =
+      L.REASONS[block.reason]?.(frDate(block.last_schedule_end), frDate(block.latest_fiscal_year_end)) ?? L.ABSENT;
     return { state: 'none', reason, rows: [] };
   }
   const end = block.fiscal_period_end;

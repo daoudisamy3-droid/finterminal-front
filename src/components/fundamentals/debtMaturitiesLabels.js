@@ -46,6 +46,9 @@ export const REASONS = {
     'La source des comptes de ce titre ne publie pas d’échéancier. Cela ne veut pas dire que la société n’a pas de dette.',
   schedule_elapsed: (last) =>
     `Le dernier échéancier publié date de l’exercice clos le ${last} : les années qu’il couvre sont trop anciennes pour être montrées.`,
+  long_term_debt_zero_at_latest_close: (last, latestEnd) =>
+    `Le dernier échéancier publié date de l’exercice clos le ${last}, et au bilan clos le ${latestEnd}, la dette à long terme publiée est de 0 : ` +
+    'il n’est donc pas montré. Ce zéro ne porte que sur la dette à long terme, pas sur les autres engagements de la société.',
   first_year_not_filed: (last) =>
     `L’échéancier de l’exercice clos le ${last} ne donne pas la première année : rien ne permet de vérifier que les montants sont rangés à la bonne année, il n’est donc pas montré.`,
 };

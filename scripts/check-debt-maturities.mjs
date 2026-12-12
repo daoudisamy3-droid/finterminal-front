@@ -37,10 +37,17 @@ check('JPM périodes glissantes', view('JPM').family, 'rolling');
 const oxy = view('OXY');
 check('OXY un exercice de retard', [oxy.end, oxy.latestEnd, oxy.lagYears], ['31/12/2024', '31/12/2025', 1]);
 check('OXY tranches absentes : tiret, jamais 0', amounts(oxy).slice(4), ['—', '—']);
-check('TTAN un exercice de retard', [view('TTAN').end, view('TTAN').lagYears], ['31/01/2025', 1]);
-
-check('TTAN dette du dernier bilan : zéro publié', flat(view('TTAN').latestDebt)?.includes('0'), true);
+check('OXY dette du dernier bilan rappelée', typeof oxy.latestDebt, 'string');
 check('à jour : pas de rappel du bilan', view('KEX').latestDebt, null);
+
+// TTAN (D153) : échéancier retiré, la phrase cite les deux clôtures et le zéro publié.
+const ttan = view('TTAN');
+check('TTAN sans échéancier', [ttan.state, ttan.rows], ['none', []]);
+check('TTAN raison servie', FX.TTAN.body.data.debt_maturities.reason, 'long_term_debt_zero_at_latest_close');
+check('TTAN dernier échéancier daté', ttan.reason.includes('31/01/2025'), true);
+check('TTAN bilan du zéro daté', ttan.reason.includes('31/01/2026'), true);
+check('TTAN pas « pas de dette »', /pas de dette|aucune dette/i.test(ttan.reason), false);
+check('TTAN pas la phrase par défaut', ttan.reason.includes('non servi'), false);
 
 for (const [symbol, reason] of [
   ['EOG', 'first_year_not_filed'],

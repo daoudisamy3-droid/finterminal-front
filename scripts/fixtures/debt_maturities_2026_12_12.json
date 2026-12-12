@@ -1240,23 +1240,23 @@
    "source": "edgar",
    "data": {
     "debt_maturities": {
-     "fiscal_period_end": "2025-01-31",
+     "fiscal_period_end": null,
      "latest_fiscal_year_end": "2026-01-31",
      "last_schedule_end": "2025-01-31",
-     "family": "fixed",
-     "taxonomy": "us-gaap",
-     "unit": "USD",
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
      "tranches": {
-      "next_12_months": 1073000,
-      "year_2": 1073000,
-      "year_3": 104886000,
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
       "year_4": null,
       "year_5": null,
       "after_year_5": null
      },
-     "form": "10-K",
-     "filed": "2025-04-02",
-     "reason": null
+     "form": null,
+     "filed": null,
+     "reason": "long_term_debt_zero_at_latest_close"
     },
     "concepts": {
      "long_term_debt": {
