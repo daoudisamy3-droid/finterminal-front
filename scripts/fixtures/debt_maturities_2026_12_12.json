@@ -1,0 +1,1370 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/fundamentals/long du back (apres #1020), application montee dans le processus, reseau reel, lu le 2026-12-12 ; seuls source et data.debt_maturities et data.concepts.long_term_debt gardes ; voir gen_debt_maturities_2026_12_12.py",
+ "KEX": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": "2025-12-31",
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": "2025-12-31",
+     "family": "fixed",
+     "taxonomy": "us-gaap",
+     "unit": "USD",
+     "tranches": {
+      "next_12_months": 7357000,
+      "year_2": 115000000,
+      "year_3": 500000000,
+      "year_4": 0,
+      "year_5": 0,
+      "after_year_5": 300000000
+     },
+     "form": "10-K",
+     "filed": "2026-02-17",
+     "reason": null
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 911924000.0,
+        "end": "2025-12-31",
+        "filed": "2026-02-17",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2024,
+        "value": 866722000.0,
+        "end": "2024-12-31",
+        "filed": "2026-02-17",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2023,
+        "value": 1008527000.0,
+        "end": "2023-12-31",
+        "filed": "2025-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2022,
+        "value": 1076326000.0,
+        "end": "2022-12-31",
+        "filed": "2024-02-20",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2021,
+        "value": 1161433000.0,
+        "end": "2021-12-31",
+        "filed": "2023-02-21",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2020,
+        "value": 1468546000.0,
+        "end": "2020-12-31",
+        "filed": "2022-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2019,
+        "value": 1369751000.0,
+        "end": "2019-12-31",
+        "filed": "2021-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2018,
+        "value": 1410169000.0,
+        "end": "2018-12-31",
+        "filed": "2020-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2017,
+        "value": 992403000.0,
+        "end": "2017-12-31",
+        "filed": "2019-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2016,
+        "value": 722802000.0,
+        "end": "2016-12-31",
+        "filed": "2018-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2015,
+        "value": 774849000.0,
+        "end": "2015-12-31",
+        "filed": "2017-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2014,
+        "value": 600000000.0,
+        "end": "2014-12-31",
+        "filed": "2016-02-22",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2013,
+        "value": 749150000.0,
+        "end": "2013-12-31",
+        "filed": "2015-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2012,
+        "value": 1070110000.0,
+        "end": "2012-12-31",
+        "filed": "2014-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2011,
+        "value": 763000000.0,
+        "end": "2011-12-31",
+        "filed": "2013-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2010,
+        "value": 200006000.0,
+        "end": "2010-12-31",
+        "filed": "2012-02-28",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2009,
+        "value": 200204000.0,
+        "end": "2009-12-31",
+        "filed": "2011-02-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "JPM": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": "2025-12-31",
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": "2025-12-31",
+     "family": "rolling",
+     "taxonomy": "us-gaap",
+     "unit": "USD",
+     "tranches": {
+      "next_12_months": 42589000000,
+      "year_2": 55800000000,
+      "year_3": 105400000000,
+      "year_4": 31400000000,
+      "year_5": 39800000000,
+      "after_year_5": 160299000000
+     },
+     "form": "10-K",
+     "filed": "2026-02-13",
+     "reason": null
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2013,
+        "value": 267889000000.0,
+        "end": "2013-12-31",
+        "filed": "2014-02-20",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2012,
+        "value": 249024000000.0,
+        "end": "2012-12-31",
+        "filed": "2014-02-20",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2011,
+        "value": 256775000000.0,
+        "end": "2011-12-31",
+        "filed": "2013-02-28",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2010,
+        "value": 270653000000.0,
+        "end": "2010-12-31",
+        "filed": "2012-02-29",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2009,
+        "value": 266318000000.0,
+        "end": "2009-12-31",
+        "filed": "2011-02-28",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2008,
+        "value": 270683000000.0,
+        "end": "2008-12-31",
+        "filed": "2010-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "OXY": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": "2024-12-31",
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": "2024-12-31",
+     "family": "fixed",
+     "taxonomy": "us-gaap",
+     "unit": "USD",
+     "tranches": {
+      "next_12_months": 1000000000,
+      "year_2": 4100000000,
+      "year_3": 1500000000,
+      "year_4": 900000000,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": "10-K",
+     "filed": "2025-02-18",
+     "reason": null
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 21397000000.0,
+        "end": "2025-12-31",
+        "filed": "2026-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2024,
+        "value": 25324000000.0,
+        "end": "2024-12-31",
+        "filed": "2026-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2023,
+        "value": 19001000000.0,
+        "end": "2023-12-31",
+        "filed": "2025-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2022,
+        "value": 19146000000.0,
+        "end": "2022-12-31",
+        "filed": "2024-02-14",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2021,
+        "value": 29028000000.0,
+        "end": "2021-12-31",
+        "filed": "2023-05-09",
+        "form": "10-K/A",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2020,
+        "value": 35745000000.0,
+        "end": "2020-12-31",
+        "filed": "2021-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2019,
+        "value": 38537000000.0,
+        "end": "2019-12-31",
+        "filed": "2021-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2018,
+        "value": 10201000000.0,
+        "end": "2018-12-31",
+        "filed": "2020-02-28",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2017,
+        "value": 9328000000.0,
+        "end": "2017-12-31",
+        "filed": "2019-02-21",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2016,
+        "value": 9819000000.0,
+        "end": "2016-12-31",
+        "filed": "2018-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2015,
+        "value": 6855000000.0,
+        "end": "2015-12-31",
+        "filed": "2017-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2014,
+        "value": 6838000000.0,
+        "end": "2014-12-31",
+        "filed": "2016-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2013,
+        "value": 6939000000.0,
+        "end": "2013-12-31",
+        "filed": "2015-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2012,
+        "value": 7023000000.0,
+        "end": "2012-12-31",
+        "filed": "2014-03-03",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2011,
+        "value": 5871000000.0,
+        "end": "2011-12-31",
+        "filed": "2013-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2010,
+        "value": 5111000000.0,
+        "end": "2010-12-31",
+        "filed": "2012-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2009,
+        "value": 2557000000.0,
+        "end": "2009-12-31",
+        "filed": "2011-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2008,
+        "value": 2049000000.0,
+        "end": "2008-12-31",
+        "filed": "2010-02-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "EOG": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": null,
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": "2025-12-31",
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
+     "tranches": {
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": null,
+     "filed": null,
+     "reason": "first_year_not_filed"
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 7909000000.0,
+        "end": "2025-12-31",
+        "filed": "2026-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2024,
+        "value": 4220000000.0,
+        "end": "2024-12-31",
+        "filed": "2026-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2023,
+        "value": 3765000000.0,
+        "end": "2023-12-31",
+        "filed": "2025-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2022,
+        "value": 3795000000.0,
+        "end": "2022-12-31",
+        "filed": "2024-02-22",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2021,
+        "value": 5072000000.0,
+        "end": "2021-12-31",
+        "filed": "2023-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2020,
+        "value": 5035000000.0,
+        "end": "2020-12-31",
+        "filed": "2022-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2019,
+        "value": 4160919000.0,
+        "end": "2019-12-31",
+        "filed": "2021-02-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2018,
+        "value": 5170169000.0,
+        "end": "2018-12-31",
+        "filed": "2020-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2017,
+        "value": 6030836000.0,
+        "end": "2017-12-31",
+        "filed": "2019-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2016,
+        "value": 6979779000.0,
+        "end": "2016-12-31",
+        "filed": "2018-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2015,
+        "value": 6648911000.0,
+        "end": "2015-12-31",
+        "filed": "2017-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2014,
+        "value": 5903354000.0,
+        "end": "2014-12-31",
+        "filed": "2016-02-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2013,
+        "value": 5906642000.0,
+        "end": "2013-12-31",
+        "filed": "2015-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2012,
+        "value": 5905602000.0,
+        "end": "2012-12-31",
+        "filed": "2014-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2011,
+        "value": 5009166000.0,
+        "end": "2011-12-31",
+        "filed": "2013-02-22",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2010,
+        "value": 5003341000.0,
+        "end": "2010-12-31",
+        "filed": "2012-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2009,
+        "value": 2760000000.0,
+        "end": "2009-12-31",
+        "filed": "2011-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2008,
+        "value": 1860000000.0,
+        "end": "2008-12-31",
+        "filed": "2010-02-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "XOM": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": null,
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": "2025-12-31",
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
+     "tranches": {
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": null,
+     "filed": null,
+     "reason": "first_year_not_filed"
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 34241000000.0,
+        "end": "2025-12-31",
+        "filed": "2026-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2024,
+        "value": 36755000000.0,
+        "end": "2024-12-31",
+        "filed": "2026-02-18",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2023,
+        "value": 37483000000.0,
+        "end": "2023-12-31",
+        "filed": "2025-02-19",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2022,
+        "value": 40559000000.0,
+        "end": "2022-12-31",
+        "filed": "2024-02-28",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2021,
+        "value": 43428000000.0,
+        "end": "2021-12-31",
+        "filed": "2023-02-22",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2020,
+        "value": 47182000000.0,
+        "end": "2020-12-31",
+        "filed": "2022-02-23",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2019,
+        "value": 26342000000.0,
+        "end": "2019-12-31",
+        "filed": "2021-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2018,
+        "value": 20538000000.0,
+        "end": "2018-12-31",
+        "filed": "2020-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2017,
+        "value": 23100000000.0,
+        "end": "2017-12-31",
+        "filed": "2019-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2016,
+        "value": 27700000000.0,
+        "end": "2016-12-31",
+        "filed": "2018-02-28",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2015,
+        "value": 18700000000.0,
+        "end": "2015-12-31",
+        "filed": "2017-02-22",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2014,
+        "value": 11300000000.0,
+        "end": "2014-12-31",
+        "filed": "2016-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2013,
+        "value": 6500000000.0,
+        "end": "2013-12-31",
+        "filed": "2015-02-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2012,
+        "value": 7500000000.0,
+        "end": "2012-12-31",
+        "filed": "2014-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2011,
+        "value": 9322000000.0,
+        "end": "2011-12-31",
+        "filed": "2013-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2010,
+        "value": 12227000000.0,
+        "end": "2010-12-31",
+        "filed": "2012-02-24",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2009,
+        "value": 7129000000.0,
+        "end": "2009-12-31",
+        "filed": "2011-02-28",
+        "form": "10-K/A",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2008,
+        "value": 7025000000.0,
+        "end": "2008-12-31",
+        "filed": "2010-02-26",
+        "form": "10-K",
+        "tag_used": "LongTermDebtAndCapitalLeaseObligations",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "RIO": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": null,
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": null,
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
+     "tranches": {
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": null,
+     "filed": null,
+     "reason": "ifrs_schedule_not_read"
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 21198000000.0,
+        "end": "2025-12-31",
+        "filed": "2026-02-19",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2024,
+        "value": 12262000000.0,
+        "end": "2024-12-31",
+        "filed": "2026-02-19",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2023,
+        "value": 12177000000.0,
+        "end": "2023-12-31",
+        "filed": "2025-02-20",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2022,
+        "value": 10148000000.0,
+        "end": "2022-12-31",
+        "filed": "2024-02-23",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2021,
+        "value": 12395000000.0,
+        "end": "2021-12-31",
+        "filed": "2023-03-30",
+        "form": "20-F/A",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2020,
+        "value": 13247000000.0,
+        "end": "2020-12-31",
+        "filed": "2023-03-30",
+        "form": "20-F/A",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2019,
+        "value": 13093000000.0,
+        "end": "2019-12-31",
+        "filed": "2021-03-02",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2018,
+        "value": 12440000000.0,
+        "end": "2018-12-31",
+        "filed": "2020-02-28",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2017,
+        "value": 14624000000.0,
+        "end": "2017-12-31",
+        "filed": "2019-03-04",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       },
+       {
+        "year": 2016,
+        "value": 16913000000.0,
+        "end": "2016-12-31",
+        "filed": "2018-03-29",
+        "form": "20-F/A",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "RGLD": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": null,
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": "2011-06-30",
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
+     "tranches": {
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": null,
+     "filed": null,
+     "reason": "schedule_elapsed"
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 895436000.0,
+        "end": "2025-12-31",
+        "filed": "2026-02-19",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2024,
+        "value": 0.0,
+        "end": "2024-12-31",
+        "filed": "2026-02-19",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2023,
+        "value": 245967000.0,
+        "end": "2023-12-31",
+        "filed": "2025-02-13",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2022,
+        "value": 571572000.0,
+        "end": "2022-12-31",
+        "filed": "2024-02-15",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2020,
+        "value": 300439000.0,
+        "end": "2020-06-30",
+        "filed": "2022-02-17",
+        "form": "10-KT",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2019,
+        "value": 214554000.0,
+        "end": "2019-06-30",
+        "filed": "2020-08-06",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2018,
+        "value": 351027000.0,
+        "end": "2018-06-30",
+        "filed": "2019-08-08",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2017,
+        "value": 586170000.0,
+        "end": "2017-06-30",
+        "filed": "2018-08-09",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2016,
+        "value": 600685000.0,
+        "end": "2016-06-30",
+        "filed": "2017-08-10",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2015,
+        "value": 313869000.0,
+        "end": "2015-06-30",
+        "filed": "2016-08-11",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2014,
+        "value": 311860000.0,
+        "end": "2014-06-30",
+        "filed": "2015-08-06",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2013,
+        "value": 302263000.0,
+        "end": "2013-06-30",
+        "filed": "2014-08-07",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2012,
+        "value": 293248000.0,
+        "end": "2012-06-30",
+        "filed": "2013-08-08",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2011,
+        "value": 210500000.0,
+        "end": "2011-06-30",
+        "filed": "2012-08-09",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "TMDX": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": null,
+     "latest_fiscal_year_end": "2025-12-31",
+     "last_schedule_end": null,
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
+     "tranches": {
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": null,
+     "filed": null,
+     "reason": "no_schedule_filed"
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2022,
+        "value": 58696000.0,
+        "end": "2022-12-31",
+        "filed": "2023-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2021,
+        "value": 35197000.0,
+        "end": "2021-12-31",
+        "filed": "2023-02-27",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2020,
+        "value": 34657000.0,
+        "end": "2020-12-31",
+        "filed": "2022-03-01",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2019,
+        "value": 34146000.0,
+        "end": "2019-12-28",
+        "filed": "2021-03-11",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2018,
+        "value": 33670000.0,
+        "end": "2018-12-29",
+        "filed": "2020-03-17",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "TTAN": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": "2025-01-31",
+     "latest_fiscal_year_end": "2026-01-31",
+     "last_schedule_end": "2025-01-31",
+     "family": "fixed",
+     "taxonomy": "us-gaap",
+     "unit": "USD",
+     "tranches": {
+      "next_12_months": 1073000,
+      "year_2": 1073000,
+      "year_3": 104886000,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": "10-K",
+     "filed": "2025-04-02",
+     "reason": null
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2026,
+        "value": 0.0,
+        "end": "2026-01-31",
+        "filed": "2026-03-25",
+        "form": "10-K",
+        "tag_used": "LongTermDebt",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2025,
+        "value": 104014000.0,
+        "end": "2025-01-31",
+        "filed": "2025-04-02",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       },
+       {
+        "year": 2024,
+        "value": 174578000.0,
+        "end": "2024-01-31",
+        "filed": "2025-04-02",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "AIXA.DE": {
+  "http_status": 200,
+  "body": {
+   "source": "yfinance",
+   "data": {
+    "debt_maturities": {
+     "fiscal_period_end": null,
+     "latest_fiscal_year_end": null,
+     "last_schedule_end": null,
+     "family": null,
+     "taxonomy": null,
+     "unit": null,
+     "tranches": {
+      "next_12_months": null,
+      "year_2": null,
+      "year_3": null,
+      "year_4": null,
+      "year_5": null,
+      "after_year_5": null
+     },
+     "form": null,
+     "filed": null,
+     "reason": "source_without_schedule"
+    },
+    "concepts": {
+     "long_term_debt": {
+      "unit": "EUR",
+      "period_type": "instant",
+      "series": [
+       {
+        "year": 2025,
+        "value": 2866000.0,
+        "end": "2025-12-31",
+        "filed": null,
+        "form": null,
+        "tag_used": "Long Term Debt And Capital Lease Obligation",
+        "taxonomy": "yfinance-normalised"
+       },
+       {
+        "year": 2024,
+        "value": 3103000.0,
+        "end": "2024-12-31",
+        "filed": null,
+        "form": null,
+        "tag_used": "Long Term Debt And Capital Lease Obligation",
+        "taxonomy": "yfinance-normalised"
+       },
+       {
+        "year": 2023,
+        "value": 3803000.0,
+        "end": "2023-12-31",
+        "filed": null,
+        "form": null,
+        "tag_used": "Long Term Debt And Capital Lease Obligation",
+        "taxonomy": "yfinance-normalised"
+       },
+       {
+        "year": 2022,
+        "value": 5874000.0,
+        "end": "2022-12-31",
+        "filed": null,
+        "form": null,
+        "tag_used": "Long Term Debt And Capital Lease Obligation",
+        "taxonomy": "yfinance-normalised"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

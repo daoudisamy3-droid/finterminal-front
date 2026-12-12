@@ -20,6 +20,7 @@ import DebtEquityChart from '../../components/fundamentals/DebtEquityChart';
 import CashFlowChart from '../../components/fundamentals/CashFlowChart';
 import LongHistoryChart from '../../components/fundamentals/LongHistoryChart';
 import LongHistoryTable from '../../components/fundamentals/LongHistoryTable';
+import DebtMaturitiesCard from '../../components/fundamentals/DebtMaturitiesCard';
 import ProvenanceBanner from '../../components/coverage/ProvenanceBanner';
 import CoverageRefusal from '../../components/coverage/CoverageRefusal';
 import TtmSection from '../../components/fundamentals/TtmSection';
@@ -200,6 +201,10 @@ function LongHistorySection({ result, currency }) {
         provenance={data.provenance}
         depth={data.depth}
         currencyBasis={data.currencyBasis}
+      />
+      <DebtMaturitiesCard
+        block={data.debtMaturities}
+        debtByYear={data.concepts.find((c) => c.key === 'long_term_debt')?.byYear}
       />
       <LongHistoryChart data={data} currency={amountCurrency} />
       <EurEquivalentNote view={data.eurEquivalent} />
