@@ -1086,6 +1086,9 @@ export const TICKER_FAMILIES = {
   // Back R40-1b. Défauts de livraison de la SEC, lus dans un jeu hebdomadaire
   // (watchlist et positions). Hors US : 404 `out_of_coverage`, intercepté.
   FAILS_TO_DELIVER: 'fails-to-deliver',
+  // Back P7. Volume vendu à découvert de chaque séance (FINRA Reg SHO), 30
+  // séances par défaut. Hors US : 404 `out_of_coverage`, intercepté.
+  SHORT_VOLUME: 'short-volume',
 };
 
 // `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne

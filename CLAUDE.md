@@ -2156,6 +2156,10 @@ Le jour d'une division, la source peut servir une série déjà divisée qui ne 
 
 Troisième sous-onglet de `/outils` (`/outils/signaux`), sur `GET /research/signals` et `/signals/{acronym}` (back P18, catalogue Open Source Asset Pricing, CC BY 4.0). Logique pure `utils/researchSignals.js`, libellés `components/tools/researchSignalsLabels.js`, rendu `ResearchSignalsSection.jsx`, hook `useResearchSignals.js`, `npm run check:research-signals` et `tests/researchSignals.test.jsx`, fixture des vraies routes (`gen_research_signals_2026_12_12.py`). Règles : la preuve est celle de l'article à sa date (sens servi traduit, attribution affichée) ; `replication_in_op` est la colonne « Predictability in OP », donc la preuve **dans l'article d'origine**, pas une reproduction (celle-ci est `replication_quality`) ; codes traduits mot pour mot, ordre servi, comptes et seuil servis, `null` = « non publié » ; fiche lue au clic, ouverte par `?signal=` ; textes et catégories en anglais, tels que publiés ; aucun mot de conseil, aucune teinte de gain.
 
+### Fiche › Vente à découvert — le volume de chaque séance (F115)
+
+Troisième bloc de `/actions/:s/detention/vente-a-decouvert`, sur `GET /ticker/{s}/short-volume` (back P7, FINRA Reg SHO), 30 séances. Logique pure `utils/shortVolume.js`, libellés `components/smart-money/shortVolumeLabels.js`, rendu `ShortVolumeCard.jsx`, hook `useTickerShortVolume.js`, `npm run check:short-volume`, fixture de la vraie route (`gen_short_volume_2026_12_12.py`). Règles : un volume de séance n'est **pas** la position courte au-dessus, et ne porte que sur les échanges hors bourse déclarés à FINRA, l'écran l'écrit ; la part est la `short_ratio` servie ; `no_rows` et `source: "none"` sont des états distincts, jamais un zéro ; jours sans publication listés, aucun verdict, aucune teinte.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

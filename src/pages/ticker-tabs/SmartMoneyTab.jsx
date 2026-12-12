@@ -16,6 +16,7 @@ import ShortInterestCard from '../../components/smart-money/ShortInterestCard';
 import ShortInterestChart from '../../components/smart-money/ShortInterestChart';
 import OffExchangeVolumeCard from '../../components/smart-money/OffExchangeVolumeCard';
 import FailsToDeliverCard from '../../components/smart-money/FailsToDeliverCard';
+import ShortVolumeCard from '../../components/smart-money/ShortVolumeCard';
 import LazySection from '../../components/macro/LazySection';
 import { useTickerOffExchange } from '../../hooks/useTickerOffExchange';
 import { formatNumber } from '../../utils/format';
@@ -165,6 +166,9 @@ function ShortInterestView({ symbol }) {
       <ShortInterestPane result={useTickerShortInterest(symbol)} />
       <LazySection id="smart-money-fails-to-deliver">
         {(visible) => (visible ? <FailsToDeliverCard symbol={symbol} /> : <LoadingSkeleton className="h-64" />)}
+      </LazySection>
+      <LazySection id="smart-money-short-volume">
+        {(visible) => (visible ? <ShortVolumeCard symbol={symbol} /> : <LoadingSkeleton className="h-64" />)}
       </LazySection>
     </>
   );

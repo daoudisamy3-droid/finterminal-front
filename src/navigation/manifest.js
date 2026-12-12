@@ -206,6 +206,7 @@ export const NAV = [
           get(`${T}/holders`),
           get(`${T}/short-interest`),
           get(`${T}/fails-to-deliver`),
+          get(`${T}/short-volume`),
           get(`${T}/off-exchange`),
           get(`${T}/ownership-filings`),
           get(`${T}/governance`),
@@ -730,9 +731,7 @@ export const EXCLUDED_ROUTES = {
 // refuse un motif sans ligne nommée et une route en attente déjà affichée (le
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
-export const PENDING_ROUTES = {
-  [get(`${T}/short-volume`)]: 'F115 : volume vendu à découvert en séance (FINRA), vue à construire sur la fiche.',
-};
+export const PENDING_ROUTES = {};
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
 

@@ -1,0 +1,1210 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/short-volume du back, application montee dans le processus, vrai FinraService (anonyme), reseau reel, lu le 2026-12-12 ; EOG_FINRA_MUET : service FINRA retire de l'application (SIMULE) ; voir gen_short_volume_2026_12_12.py",
+ "EOG": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "Volume short quotidien déclaré à FINRA (Reg SHO)",
+    "status": "ok",
+    "symbol": "EOG",
+    "finra_symbol": "EOG",
+    "latest": {
+     "date": "2026-12-11",
+     "short_volume": 791604.020974,
+     "short_exempt_volume": 337.0,
+     "total_volume": 1484434.902505,
+     "short_ratio": 0.53327,
+     "facilities": [
+      "NCTRF",
+      "NQTRF",
+      "NYTRF"
+     ],
+     "markets": [
+      "B",
+      "N",
+      "Q"
+     ]
+    },
+    "series": [
+     {
+      "date": "2026-10-30",
+      "short_volume": 454330.583976,
+      "short_exempt_volume": 1095.0,
+      "total_volume": 843700.404867,
+      "short_ratio": 0.538498,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-02",
+      "short_volume": 716932.781984,
+      "short_exempt_volume": 749.0,
+      "total_volume": 1159521.444772,
+      "short_ratio": 0.618301,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-03",
+      "short_volume": 550095.991471,
+      "short_exempt_volume": 142.0,
+      "total_volume": 1114637.879003,
+      "short_ratio": 0.49352,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-04",
+      "short_volume": 757707.890481,
+      "short_exempt_volume": 1489.0,
+      "total_volume": 1888703.587026,
+      "short_ratio": 0.401179,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-05",
+      "short_volume": 799673.219164,
+      "short_exempt_volume": 137.0,
+      "total_volume": 2158561.383472,
+      "short_ratio": 0.370466,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-06",
+      "short_volume": 815395.819229,
+      "short_exempt_volume": 630.0,
+      "total_volume": 1648901.218983,
+      "short_ratio": 0.494509,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-09",
+      "short_volume": 911182.675381,
+      "short_exempt_volume": 1966.0,
+      "total_volume": 1730397.030643,
+      "short_ratio": 0.526574,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-10",
+      "short_volume": 981523.680691,
+      "short_exempt_volume": 3.0,
+      "total_volume": 1431744.71976,
+      "short_ratio": 0.685544,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-11",
+      "short_volume": 482997.610633,
+      "short_exempt_volume": 543.0,
+      "total_volume": 936307.225845,
+      "short_ratio": 0.515854,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-12",
+      "short_volume": 464659.48035,
+      "short_exempt_volume": 84.0,
+      "total_volume": 896344.510435,
+      "short_ratio": 0.518394,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-13",
+      "short_volume": 634140.119414,
+      "short_exempt_volume": 421.0,
+      "total_volume": 1151416.144704,
+      "short_ratio": 0.550748,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-16",
+      "short_volume": 571124.260795,
+      "short_exempt_volume": 1044.0,
+      "total_volume": 1121290.028965,
+      "short_ratio": 0.509346,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-17",
+      "short_volume": 448831.100601,
+      "short_exempt_volume": 7590.0,
+      "total_volume": 981053.02822,
+      "short_ratio": 0.457499,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-18",
+      "short_volume": 580209.751502,
+      "short_exempt_volume": 20.0,
+      "total_volume": 1113946.967773,
+      "short_ratio": 0.520859,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-19",
+      "short_volume": 371834.213153,
+      "short_exempt_volume": 3220.0,
+      "total_volume": 884369.10077,
+      "short_ratio": 0.420451,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-20",
+      "short_volume": 659188.043549,
+      "short_exempt_volume": 219.0,
+      "total_volume": 1488542.408919,
+      "short_ratio": 0.442841,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-23",
+      "short_volume": 681093.217355,
+      "short_exempt_volume": 26.0,
+      "total_volume": 1701975.04463,
+      "short_ratio": 0.400178,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-24",
+      "short_volume": 357425.21722,
+      "short_exempt_volume": 168.0,
+      "total_volume": 2129786.780755,
+      "short_ratio": 0.167822,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-25",
+      "short_volume": 353243.915196,
+      "short_exempt_volume": 564.0,
+      "total_volume": 1807051.010823,
+      "short_ratio": 0.195481,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-27",
+      "short_volume": 203813.388276,
+      "short_exempt_volume": 37.0,
+      "total_volume": 840948.898539,
+      "short_ratio": 0.242361,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-30",
+      "short_volume": 423827.788461,
+      "short_exempt_volume": 56.0,
+      "total_volume": 1247417.771871,
+      "short_ratio": 0.339764,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-01",
+      "short_volume": 385568.577539,
+      "short_exempt_volume": 657.0,
+      "total_volume": 778731.983642,
+      "short_ratio": 0.495124,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-02",
+      "short_volume": 509961.166518,
+      "short_exempt_volume": 150.0,
+      "total_volume": 846699.487788,
+      "short_ratio": 0.602293,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-03",
+      "short_volume": 373920.251027,
+      "short_exempt_volume": 33.0,
+      "total_volume": 895250.077202,
+      "short_ratio": 0.417671,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-04",
+      "short_volume": 360229.060618,
+      "short_exempt_volume": 1695.0,
+      "total_volume": 807251.30113,
+      "short_ratio": 0.446242,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-07",
+      "short_volume": 431963.677957,
+      "short_exempt_volume": 0.0,
+      "total_volume": 1027099.111456,
+      "short_ratio": 0.420567,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-08",
+      "short_volume": 344300.548287,
+      "short_exempt_volume": 1851.0,
+      "total_volume": 747876.564009,
+      "short_ratio": 0.460371,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-09",
+      "short_volume": 739014.762153,
+      "short_exempt_volume": 1.0,
+      "total_volume": 1049560.392445,
+      "short_ratio": 0.704118,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-10",
+      "short_volume": 848328.489914,
+      "short_exempt_volume": 108.0,
+      "total_volume": 1287347.097471,
+      "short_ratio": 0.658974,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-11",
+      "short_volume": 791604.020974,
+      "short_exempt_volume": 337.0,
+      "total_volume": 1484434.902505,
+      "short_ratio": 0.53327,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     }
+    ],
+    "window": {
+     "sessions_requested": 30,
+     "start": "2026-10-23",
+     "end": "2026-12-13",
+     "sessions_served": 30
+    },
+    "coverage": {
+     "oldest_served": "2026-10-30",
+     "newest_served": "2026-12-11",
+     "data_age_days": 1,
+     "gaps": [
+      "2026-11-26"
+     ],
+     "api_window_days": 365,
+     "oldest_available": "2025-12-12",
+     "window_truncated": false,
+     "facilities_measured": [
+      "NCTRF",
+      "NQTRF",
+      "NYTRF"
+     ],
+     "archive_beyond_api": "Au-delà d'un an, FINRA ne publie plus par titre : seuls les fichiers quotidiens de son CDN remontent à août 2018, et ils n'ont aucun filtre par titre (545 Ko par séance, ~136 Mo par an). Chantier d'ingestion à part, non fait."
+    },
+    "notes": {
+     "fractional_volumes": "Les volumes sont servis tels que FINRA les publie, virgule comprise : 61,8 % des lignes du consolidé ne sont pas entières. La cause n'a pas été mesurée, donc rien n'arrondit.",
+     "no_verdict": "Un volume short déclaré n'est ni un pari baissier ni une vente : aucun verdict n'est servi, et le sens des échanges n'est pas publié par FINRA.",
+     "publication": "Publié le jour de la séance, mesuré à 22:18 UTC sur trois séances consécutives, soit environ 17 h 18 à New York."
+    }
+   },
+   "symbol": "EOG",
+   "family": "reg_sho_daily"
+  }
+ },
+ "RIO": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "Volume short quotidien déclaré à FINRA (Reg SHO)",
+    "status": "ok",
+    "symbol": "RIO",
+    "finra_symbol": "RIO",
+    "latest": {
+     "date": "2026-12-11",
+     "short_volume": 534356.558382,
+     "short_exempt_volume": 18106.0,
+     "total_volume": 1436792.733784,
+     "short_ratio": 0.371909,
+     "facilities": [
+      "NCTRF",
+      "NQTRF",
+      "NYTRF"
+     ],
+     "markets": [
+      "B",
+      "N",
+      "Q"
+     ]
+    },
+    "series": [
+     {
+      "date": "2026-10-30",
+      "short_volume": 677897.363963,
+      "short_exempt_volume": 1135.0,
+      "total_volume": 1265022.114813,
+      "short_ratio": 0.535878,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-02",
+      "short_volume": 292132.679702,
+      "short_exempt_volume": 1187.0,
+      "total_volume": 1132022.401395,
+      "short_ratio": 0.258063,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-03",
+      "short_volume": 224021.656169,
+      "short_exempt_volume": 777.0,
+      "total_volume": 724969.042704,
+      "short_ratio": 0.309009,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-04",
+      "short_volume": 304436.514979,
+      "short_exempt_volume": 1173.0,
+      "total_volume": 1058081.356044,
+      "short_ratio": 0.287725,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-05",
+      "short_volume": 441485.457252,
+      "short_exempt_volume": 853.0,
+      "total_volume": 2280698.238125,
+      "short_ratio": 0.193575,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-06",
+      "short_volume": 352112.799875,
+      "short_exempt_volume": 8600.0,
+      "total_volume": 867535.361855,
+      "short_ratio": 0.405877,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-09",
+      "short_volume": 319405.733533,
+      "short_exempt_volume": 172.0,
+      "total_volume": 866960.529199,
+      "short_ratio": 0.36842,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-10",
+      "short_volume": 195043.388327,
+      "short_exempt_volume": 4706.0,
+      "total_volume": 699497.368739,
+      "short_ratio": 0.278834,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-11",
+      "short_volume": 229686.070961,
+      "short_exempt_volume": 83.0,
+      "total_volume": 627153.216175,
+      "short_ratio": 0.366236,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-12",
+      "short_volume": 356260.43372,
+      "short_exempt_volume": 86.0,
+      "total_volume": 763403.890701,
+      "short_ratio": 0.466674,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-13",
+      "short_volume": 189252.636302,
+      "short_exempt_volume": 192.0,
+      "total_volume": 499959.170296,
+      "short_ratio": 0.378536,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-16",
+      "short_volume": 416260.18354,
+      "short_exempt_volume": 2416.0,
+      "total_volume": 1066640.086625,
+      "short_ratio": 0.390254,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-17",
+      "short_volume": 311562.868187,
+      "short_exempt_volume": 739.0,
+      "total_volume": 764950.156814,
+      "short_ratio": 0.407298,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-18",
+      "short_volume": 498039.051467,
+      "short_exempt_volume": 5363.0,
+      "total_volume": 1282097.814418,
+      "short_ratio": 0.388456,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-19",
+      "short_volume": 299606.168906,
+      "short_exempt_volume": 1293.0,
+      "total_volume": 1043727.392009,
+      "short_ratio": 0.287054,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-20",
+      "short_volume": 417964.491859,
+      "short_exempt_volume": 6071.0,
+      "total_volume": 1204266.589254,
+      "short_ratio": 0.34707,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-23",
+      "short_volume": 355851.172922,
+      "short_exempt_volume": 3029.0,
+      "total_volume": 1252695.217675,
+      "short_ratio": 0.284068,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-24",
+      "short_volume": 411461.7411,
+      "short_exempt_volume": 1092.0,
+      "total_volume": 1328817.994376,
+      "short_ratio": 0.309645,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-25",
+      "short_volume": 245569.547882,
+      "short_exempt_volume": 741.0,
+      "total_volume": 891882.051659,
+      "short_ratio": 0.275339,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-27",
+      "short_volume": 212575.308982,
+      "short_exempt_volume": 101.0,
+      "total_volume": 798238.461063,
+      "short_ratio": 0.266306,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-11-30",
+      "short_volume": 501057.698522,
+      "short_exempt_volume": 619.0,
+      "total_volume": 1126648.93986,
+      "short_ratio": 0.444733,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-01",
+      "short_volume": 306580.967086,
+      "short_exempt_volume": 2551.0,
+      "total_volume": 761332.78375,
+      "short_ratio": 0.40269,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-02",
+      "short_volume": 355157.75973,
+      "short_exempt_volume": 188.0,
+      "total_volume": 1282771.939914,
+      "short_ratio": 0.276867,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-03",
+      "short_volume": 315774.228305,
+      "short_exempt_volume": 53.0,
+      "total_volume": 855533.844576,
+      "short_ratio": 0.369096,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-04",
+      "short_volume": 205784.131602,
+      "short_exempt_volume": 2184.0,
+      "total_volume": 608749.548688,
+      "short_ratio": 0.338044,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-07",
+      "short_volume": 319991.250856,
+      "short_exempt_volume": 1319.0,
+      "total_volume": 830597.318966,
+      "short_ratio": 0.385254,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-08",
+      "short_volume": 277903.765235,
+      "short_exempt_volume": 448.0,
+      "total_volume": 802604.967393,
+      "short_ratio": 0.346252,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-09",
+      "short_volume": 330170.244053,
+      "short_exempt_volume": 415.0,
+      "total_volume": 744531.977504,
+      "short_ratio": 0.44346,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-10",
+      "short_volume": 395060.63411,
+      "short_exempt_volume": 3702.0,
+      "total_volume": 1139390.804818,
+      "short_ratio": 0.34673,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     },
+     {
+      "date": "2026-12-11",
+      "short_volume": 534356.558382,
+      "short_exempt_volume": 18106.0,
+      "total_volume": 1436792.733784,
+      "short_ratio": 0.371909,
+      "facilities": [
+       "NCTRF",
+       "NQTRF",
+       "NYTRF"
+      ],
+      "markets": [
+       "B",
+       "N",
+       "Q"
+      ]
+     }
+    ],
+    "window": {
+     "sessions_requested": 30,
+     "start": "2026-10-23",
+     "end": "2026-12-13",
+     "sessions_served": 30
+    },
+    "coverage": {
+     "oldest_served": "2026-10-30",
+     "newest_served": "2026-12-11",
+     "data_age_days": 1,
+     "gaps": [
+      "2026-11-26"
+     ],
+     "api_window_days": 365,
+     "oldest_available": "2025-12-12",
+     "window_truncated": false,
+     "facilities_measured": [
+      "NCTRF",
+      "NQTRF",
+      "NYTRF"
+     ],
+     "archive_beyond_api": "Au-delà d'un an, FINRA ne publie plus par titre : seuls les fichiers quotidiens de son CDN remontent à août 2018, et ils n'ont aucun filtre par titre (545 Ko par séance, ~136 Mo par an). Chantier d'ingestion à part, non fait."
+    },
+    "notes": {
+     "fractional_volumes": "Les volumes sont servis tels que FINRA les publie, virgule comprise : 61,8 % des lignes du consolidé ne sont pas entières. La cause n'a pas été mesurée, donc rien n'arrondit.",
+     "no_verdict": "Un volume short déclaré n'est ni un pari baissier ni une vente : aucun verdict n'est servi, et le sens des échanges n'est pas publié par FINRA.",
+     "publication": "Publié le jour de la séance, mesuré à 22:18 UTC sur trois séances consécutives, soit environ 17 h 18 à New York."
+    }
+   },
+   "symbol": "RIO",
+   "family": "reg_sho_daily"
+  }
+ },
+ "ZZQXW": {
+  "http_status": 200,
+  "body": {
+   "source": "finra",
+   "data": {
+    "label": "Volume short quotidien déclaré à FINRA (Reg SHO)",
+    "status": "no_rows",
+    "symbol": "ZZQXW",
+    "finra_symbol": "ZZQXW",
+    "latest": null,
+    "series": [],
+    "window": {
+     "sessions_requested": 30,
+     "start": "2026-10-23",
+     "end": "2026-12-13",
+     "sessions_served": 0
+    },
+    "coverage": {
+     "oldest_served": null,
+     "newest_served": null,
+     "data_age_days": null,
+     "gaps": [],
+     "api_window_days": 365,
+     "oldest_available": "2025-12-12",
+     "window_truncated": false,
+     "facilities_measured": [
+      "NCTRF",
+      "NQTRF",
+      "NYTRF"
+     ],
+     "archive_beyond_api": "Au-delà d'un an, FINRA ne publie plus par titre : seuls les fichiers quotidiens de son CDN remontent à août 2018, et ils n'ont aucun filtre par titre (545 Ko par séance, ~136 Mo par an). Chantier d'ingestion à part, non fait."
+    },
+    "notes": {
+     "fractional_volumes": "Les volumes sont servis tels que FINRA les publie, virgule comprise : 61,8 % des lignes du consolidé ne sont pas entières. La cause n'a pas été mesurée, donc rien n'arrondit.",
+     "no_verdict": "Un volume short déclaré n'est ni un pari baissier ni une vente : aucun verdict n'est servi, et le sens des échanges n'est pas publié par FINRA.",
+     "publication": "Publié le jour de la séance, mesuré à 22:18 UTC sur trois séances consécutives, soit environ 17 h 18 à New York."
+    }
+   },
+   "symbol": "ZZQXW",
+   "family": "reg_sho_daily"
+  }
+ },
+ "AIXA.DE": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Volume short quotidien FINRA — tickers US de 1 à 5 lettres sans séparateur uniquement. AIXA.DE ne prend pas cette forme : classe d'actions, suffixe de place ou longueur hors bornes, non résolu par cette version. À savoir même pour un ticker accepté : Berkshire classe B est absent de ce jeu sous ses quatre formes, alors que le short interest bimensuel le sert.",
+   "symbol": "AIXA.DE"
+  }
+ },
+ "EOG_FINRA_MUET": {
+  "http_status": 200,
+  "body": {
+   "source": "none",
+   "data": {
+    "label": "Volume short quotidien déclaré à FINRA (Reg SHO)",
+    "status": null,
+    "latest": null,
+    "series": [],
+    "coverage": null
+   },
+   "symbol": "EOG",
+   "family": "reg_sho_daily"
+  }
+ }
+}
