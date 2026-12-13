@@ -13,6 +13,7 @@ import SectorsPane from '../components/discovery/SectorsPane';
 import SectorPerformanceMap from '../components/markets/sectorPerformance/SectorPerformanceMap';
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
+import IndustryRecessions from '../components/markets/industryRecessions/IndustryRecessions';
 import { useMarketColors } from '../components/markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
@@ -30,6 +31,8 @@ function SectorsPanel() {
       <SectorPerformanceMap />
       <SectorsPane />
       <SectorFundamentalsPane />
+      {/* F130 : au défilement, la route télécharge deux archives à froid. */}
+      <LazySection id="secteurs-recessions">{(visible) => visible && <IndustryRecessions />}</LazySection>
     </div>
   );
 }
