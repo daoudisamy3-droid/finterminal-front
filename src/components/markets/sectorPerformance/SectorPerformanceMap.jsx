@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { LayoutGrid } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { EmptyState, ExpandableNote, LoadingSkeleton } from '../../ui';
 import { useMarketsSectorPerformance } from '../../../hooks/useMarketsSectorPerformance';
 import { sectorPerformanceView } from '../../../utils/marketsSectorPerformance';
 import { DIVERGING, divergingFill } from '../colors';
 import { HORIZON_LABELS, HORIZONS } from './sectorPerformanceLabels';
+import SectorDetail from './SectorDetail';
 
 function HorizonPicker({ value, onChange }) {
   return (
@@ -37,11 +39,14 @@ function tileTitle(t) {
   return parts.join(' · ');
 }
 
-function Tile({ t }) {
+function Tile({ t, open, onOpen }) {
   const bg = t.tone ? divergingFill(t.tone.side, t.tone.intensity) : 'transparent';
   return (
-    <div
-      className="rounded-card p-3 flex flex-col gap-1 border border-border min-w-0"
+    <button
+      type="button"
+      aria-pressed={open}
+      onClick={() => onOpen(t.symbol)}
+      className={`rounded-card p-3 flex flex-col gap-1 border min-w-0 text-left ${open ? 'border-text-primary' : 'border-border'}`}
       style={{ backgroundColor: bg }}
       title={tileTitle(t)}
     >
@@ -66,7 +71,7 @@ function Tile({ t }) {
           ? `poids Yahoo ${t.weightDisplay}`
           : 'poids non servi'}
       </span>
-    </div>
+    </button>
   );
 }
 
@@ -96,6 +101,8 @@ function Legend({ view }) {
  */
 export default function SectorPerformanceMap() {
   const [horizon, setHorizon] = useState('day');
+  // Le secteur ouvert vit dans l'adresse (`?secteur=XLK`) : un lien le rouvre.
+  const [params, setParams] = useSearchParams();
   const query = useMarketsSectorPerformance();
   const view = useMemo(
     () => sectorPerformanceView(query.data, { isLoading: query.isLoading, isError: query.isError }, horizon),
@@ -147,6 +154,15 @@ export default function SectorPerformanceMap() {
   }
 
   const weightsMissing = view.tiles.every((t) => t.weight == null);
+  // Seul un fonds de la carte s'ouvre : une adresse inventée ne part pas au back.
+  const asked = params.get('secteur');
+  const selected = view.tiles.some((t) => t.symbol === asked) ? asked : null;
+  const select = (symbol) => {
+    const next = new URLSearchParams(params);
+    if (symbol && symbol !== selected) next.set('secteur', symbol);
+    else next.delete('secteur');
+    setParams(next, { replace: true });
+  };
   return (
     <section className="space-y-3">
       {header}
@@ -172,10 +188,12 @@ export default function SectorPerformanceMap() {
       )}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
         {view.tiles.map((t) => (
-          <Tile key={t.symbol ?? t.gicsSector} t={t} />
+          <Tile key={t.symbol ?? t.gicsSector} t={t} open={selected != null && t.symbol === selected} onOpen={select} />
         ))}
       </div>
       <Legend view={view} />
+      <p className="text-xxs text-text-tertiary">Un clic sur une case ouvre le détail du secteur depuis la cotation de son fonds.</p>
+      {selected && <SectorDetail key={selected} symbol={selected} onClose={() => select(null)} />}
       <ExpandableNote
         label="Comment lire cette carte"
         items={[

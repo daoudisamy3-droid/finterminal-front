@@ -1,13 +1,13 @@
 {
   "_provenance": {
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
-    "back_commit": "dc65b99e268f259c57433dcc08698de3f9151420",
-    "back_commit_date": "2026-12-12T21:17:38+01:00",
+    "back_commit": "8823b61061873024649dda92b92427e1a40cc3f5",
+    "back_commit_date": "2026-12-13T18:47:19+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
   },
   "api_route_count": 159,
   "api_path_count": 154,
-  "mcp_tool_count": 138,
+  "mcp_tool_count": 139,
   "routes": [
     {
       "method": "GET",
@@ -349,6 +349,13 @@
       "method": "GET",
       "path": "/api/v1/markets/sector-performance",
       "name": "sector_performance_route",
+      "module": "app.routes.discovery",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/sector-performance/{symbol}",
+      "name": "sector_detail_route",
       "module": "app.routes.discovery",
       "include_in_schema": true
     },
@@ -714,13 +721,6 @@
       "path": "/api/v1/short-positions/aggregated",
       "name": "aggregated_short_positions",
       "module": "app.routes.short_positions",
-      "include_in_schema": true
-    },
-    {
-      "method": "GET",
-      "path": "/api/v1/ticker/{symbol}/all",
-      "name": "get_all",
-      "module": "app.routes.ticker",
       "include_in_schema": true
     },
     {

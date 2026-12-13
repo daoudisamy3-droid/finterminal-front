@@ -406,6 +406,7 @@ export const NAV = [
         screens: [{ path: '/markets', panel: 'sectors' }],
         backRoutes: [
           get(`${M}/sector-performance`),
+          get(`${M}/sector-performance/{symbol}`),
           get(`${M}/sectors`),
           get(`${M}/sectors/{key}`),
           get(`${M}/industries/{key}`),
@@ -736,7 +737,6 @@ export const EXCLUDED_ROUTES = {
   [get(`${P}/transactions/{tx_id}`)]:
     "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
   [`POST ${P}/transactions/bulk`]: "Restauration complète, qui peut écraser l'historique.",
-  [get(`${T}/all`)]: 'Agrégat redondant avec les routes unitaires.',
 };
 
 // Routes du back qui AURONT un écran, mais dont la ligne de file est bloquée
