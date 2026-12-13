@@ -13,7 +13,7 @@ import { RiskCard } from '../risk/RiskCard';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
 import { StatusNote } from './IntrinsicValueBlocks';
-import BandsCapitalisations from './BandsCapitalisations';
+import CapitalisationCheck from './CapitalisationCheck';
 import { useThemeColors } from '../../theme/useThemeColors';
 
 const SOURCE = 'SEC EDGAR (XBRL) et yfinance — calcul FinTerminal';
@@ -164,7 +164,7 @@ function BandStats({ band, priced }) {
  * années. `n` est donc servi sur chaque bande : un quartile de 14 points ne se
  * lit pas comme un quartile de 20.
  */
-export function ValuationBandsBlock({ view, symbol }) {
+export function ValuationBandsBlock({ view }) {
   return (
     <RiskCard
       title="Bandes historiques de multiples"
@@ -184,9 +184,6 @@ export function ValuationBandsBlock({ view, symbol }) {
             <p>Base d’actions de la capitalisation : {view.marketValueShareBasis}.</p>
           )}
           {view.marketValueShareBasisReason && <p>{view.marketValueShareBasisReason}</p>}
-          {view.marketValueShareBasisCode === 'shares_outstanding_diluted' && (
-            <BandsCapitalisations view={view} symbol={symbol} />
-          )}
         </>
       }
     >
@@ -212,6 +209,8 @@ export function ValuationBandsBlock({ view, symbol }) {
         {view.asOf ? ` · arrêté au ${formatDateShort(view.asOf)}` : ''} · montants en{' '}
         {view.currency ?? '—'}
       </div>
+
+      {view.marketCapCheck && <CapitalisationCheck view={view} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {view.bands.map((band) => (
@@ -436,6 +435,22 @@ export function PeersBlock({ view }) {
           </tbody>
         </table>
       </div>
+
+      {p.marketCapChecks && (
+        <div data-testid="ecart-capitalisation-pairs" className="mt-3 text-xxs text-text-tertiary">
+          <p>
+            Les multiples ci-dessus sont calculés sur la valeur en bourse retenue ici. La voici
+            divisée par celle de la cotation, au même cours :
+          </p>
+          <ul className="flex flex-wrap gap-x-4">
+            {p.marketCapChecks.map((c) => (
+              <li key={c.label}>
+                <span className="font-mono">{c.label}</span> : {c.ratioText ?? c.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </RiskCard>
   );
 }
