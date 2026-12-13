@@ -1,0 +1,248 @@
+{
+  "_provenance": "vraie route relative-valuation du back (main apres #1077), application montee dans le processus, vrais SEC et Yahoo ; poste sans base : secteurs des CSV FinanceDatabase NMS, NYQ, NGM et NCM, liste des pairs recopiee du MCP, selection null ; lu le 2026-12-13",
+  "ADBE": {
+    "source": "edgar",
+    "data": {
+      "entity_name": "ADOBE INC.",
+      "cik": "0000796343",
+      "cik_source": {
+        "cik": "0000796343",
+        "entity_name": "ADOBE INC.",
+        "origin": "company_tickers_json",
+        "substituted": false
+      },
+      "taxonomy": "us-gaap",
+      "currency": "USD",
+      "price_basis": {
+        "usable": true,
+        "reason": null,
+        "presentation_currency": "USD",
+        "quote_currency": "USD",
+        "annual_report_form": "10-K",
+        "price_source": "yfinance",
+        "price_series": "close_split_adjusted_only",
+        "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+        "price_cutoff": "2026-12-12"
+      },
+      "computed_at": "2026-12-13",
+      "peers": {
+        "status": "computed",
+        "peers_requested": [
+          "CDNS",
+          "SNPS",
+          "NOW",
+          "INTU",
+          "SNOW",
+          "CRM",
+          "ADSK",
+          "VEEV",
+          "CRWD",
+          "TWLO"
+        ],
+        "peers_comparable": [
+          "ADSK",
+          "CDNS",
+          "CRM",
+          "CRWD",
+          "INTU",
+          "NOW",
+          "SNOW",
+          "SNPS",
+          "TWLO",
+          "VEEV"
+        ],
+        "peers_not_comparable": {},
+        "market_cap_checks": {
+          "target": {
+            "status": "compared",
+            "reason": null,
+            "ratio": 1.0611510980223993,
+            "served_value": 85858569747.9248,
+            "quoted": {
+              "value": 80910786560,
+              "price": 207.89,
+              "currency": "USD",
+              "priced_at": "2026-12-11T21:00:01+00:00",
+              "source": "yfinance"
+            }
+          },
+          "peers": {
+            "CDNS": {
+              "ratio": 0.9905968697968958,
+              "reason": null
+            },
+            "SNPS": {
+              "ratio": 0.9762183571475045,
+              "reason": null
+            },
+            "NOW": {
+              "ratio": 1.0090189528004287,
+              "reason": null
+            },
+            "INTU": {
+              "ratio": 1.0186535890606656,
+              "reason": null
+            },
+            "SNOW": {
+              "ratio": 0.9474817524672257,
+              "reason": null
+            },
+            "CRM": {
+              "ratio": 1.1670853729611361,
+              "reason": null
+            },
+            "ADSK": {
+              "ratio": 1.0192307692307692,
+              "reason": null
+            },
+            "VEEV": {
+              "ratio": 1.01969848554576,
+              "reason": null
+            },
+            "CRWD": {
+              "ratio": 0.9725474451838892,
+              "reason": null
+            },
+            "TWLO": {
+              "ratio": 0.9849891092861042,
+              "reason": null
+            }
+          }
+        },
+        "selection": null,
+        "multiples": {
+          "pe": {
+            "definition": "capitalisation / résultat net (part du groupe)",
+            "target": 12.041875139961402,
+            "target_reason": null,
+            "peer_median": 46.94167327901304,
+            "peer_q1": 37.58131858257132,
+            "peer_q3": 63.949424419546624,
+            "peers_used": [
+              "ADSK",
+              "CDNS",
+              "CRM",
+              "INTU",
+              "NOW",
+              "SNPS",
+              "TWLO",
+              "VEEV"
+            ],
+            "premium_pct": -74.3,
+            "reason": null
+          },
+          "pfcf": {
+            "definition": "capitalisation / (flux d'exploitation − capex)",
+            "target": 8.714836555818595,
+            "target_reason": null,
+            "peer_median": 35.81192033044261,
+            "peer_q1": 15.621533155977666,
+            "peer_q3": 64.93445374804702,
+            "peers_used": [
+              "ADSK",
+              "CDNS",
+              "CRM",
+              "CRWD",
+              "INTU",
+              "NOW",
+              "SNOW",
+              "SNPS"
+            ],
+            "premium_pct": -75.7,
+            "reason": null
+          },
+          "pb": {
+            "definition": "capitalisation / fonds propres",
+            "target": 7.386954293033193,
+            "target_reason": null,
+            "peer_median": 6.1140891964552,
+            "peer_q1": 3.3988969636734496,
+            "peer_q3": 15.708041791216983,
+            "peers_used": [
+              "ADSK",
+              "CDNS",
+              "CRM",
+              "CRWD",
+              "INTU",
+              "NOW",
+              "SNOW",
+              "SNPS",
+              "TWLO",
+              "VEEV"
+            ],
+            "premium_pct": 20.8,
+            "reason": null
+          },
+          "ev_ebitda": {
+            "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+            "target": 9.096762888274338,
+            "target_reason": null,
+            "peer_median": 42.830275462870006,
+            "peer_q1": 24.878293076354247,
+            "peer_q3": 61.63331848036094,
+            "peers_used": [
+              "ADSK",
+              "CRM",
+              "SNPS",
+              "TWLO"
+            ],
+            "premium_pct": -78.8,
+            "reason": null
+          }
+        }
+      },
+      "sector": {
+        "status": "partial",
+        "sector": "Information Technology",
+        "reason": null,
+        "taxonomy": "us-gaap",
+        "year": 2025,
+        "period_end": "2025-11-28",
+        "metrics": {
+          "payout_ratio": {
+            "definition": "dividendes versés / résultat net",
+            "value": null,
+            "n": 105,
+            "q1": 0.19553072625698323,
+            "median": 0.3080817551096944,
+            "q3": 0.5387748707504308,
+            "percentile": null,
+            "reason": "missing_inputs"
+          },
+          "fcf_dividend_coverage": {
+            "definition": "(flux d'exploitation − capex) / dividendes versés",
+            "value": null,
+            "n": 110,
+            "q1": 2.1258721651648282,
+            "median": 3.8736809712619182,
+            "q3": 6.745375509227081,
+            "percentile": null,
+            "reason": "missing_inputs"
+          },
+          "shares_change_pct": {
+            "definition": "variation du nombre d'actions d'un exercice à l'autre, en %",
+            "value": -5.047809650878364,
+            "n": 456,
+            "q1": -1.7270391245354606,
+            "median": 0.9545691373226188,
+            "q3": 10.707621686427121,
+            "percentile": 9.2,
+            "reason": null
+          }
+        },
+        "period_annual": "CY2025",
+        "period_instant": "CY2025Q4I",
+        "frames_requested": 13,
+        "issuers_in_frames": 6656,
+        "issuers_with_sector": 10893
+      },
+      "definitions": {
+        "premium_pct": "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = prime, négatif = décote",
+        "percentile": "part des sociétés du secteur dont la métrique est inférieure ou égale à celle de l'émetteur, en pourcentage",
+        "source": "docs/relative-valuation.md"
+      }
+    },
+    "symbol": "ADBE",
+    "family": "relative_valuation"
+  }
+}

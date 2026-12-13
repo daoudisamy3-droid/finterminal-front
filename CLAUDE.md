@@ -2172,6 +2172,10 @@ Fifth sub-tab of ACTUALITÉS (`/actualites/note`), on `GET /api/v1/morning-note`
 
 Back D160 (`#1060`) retire le nombre d'actions quand le dépôt donne les actions ÉMISES. `share_count_filed_is_issued_shares` (Altman Z, critère d'émission) est dans `QUALITY_REASONS` ; `period_end_share_count_is_issued_shares` (`market_value_share_basis_reason` de `/valuation-bands` et `/shareholder-returns`) est dans `VALUATION_REASONS` et s'écrit en pied des deux blocs — cette raison n'était rendue nulle part avant. Les autres codes de repli de la base d'actions n'ont pas de phrase et ne s'écrivent pas. Fixture des vraies routes `actions_emises_2026_12_13.json` (BA, EOG témoin), `tests/actionsEmises.test.jsx`.
 
+### Valorisation — face au secteur, la cause d'une case vide (F127)
+
+`sector.metrics[].reason` porte aussi la cause de la société (back D167) : `sectorReasonLabel` lit `missing_inputs` (« Poste non publié ou non lu. », jamais « pas de dividende ») puis la table commune, qui ne prend pas cette clé. Fixture de la vraie route `relative_valuation_secteur_2026_12_13.json` (ADBE ; `gen_relative_valuation_secteur_2026_12_13.py`), `tests/secteurCauseSociete.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

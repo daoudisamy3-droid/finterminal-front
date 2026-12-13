@@ -82,6 +82,7 @@ import {
   taxonomyLabel,
   valuationReasonLabel,
   ownMultipleReasonLabel,
+  sectorReasonLabel,
 } from '../components/valuation/labels.js';
 
 export const isMissing = (value) =>
@@ -1253,7 +1254,7 @@ export function relativeValuationView(payload) {
       q3Text: formatValuation(m?.q3, unit),
       percentile: m?.percentile ?? null,
       percentileText: formatValuation(m?.percentile, 'percentile'),
-      reason: valuationReasonLabel(m?.reason),
+      reason: sectorReasonLabel(m?.reason),
       shown: !isMissing(m?.percentile),
     };
   }).filter((m) => s?.metrics && Object.keys(s.metrics).length > 0);
