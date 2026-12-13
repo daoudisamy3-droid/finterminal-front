@@ -105,6 +105,17 @@ export function valuationReasonLabel(reason) {
   return VALUATION_REASONS[reason] ?? null;
 }
 
+// Face au secteur (back D167), `reason` peut aussi être la cause de la SOCIÉTÉ.
+// `missing_inputs` reste hors de la table commune : ailleurs c'est un statut.
+// Sur ADBE le dividende versé n'est pas lu, donc jamais « pas de dividende ».
+const SECTOR_OWN_REASONS = {
+  missing_inputs: 'Poste non publié ou non lu.',
+};
+
+export function sectorReasonLabel(reason) {
+  return SECTOR_OWN_REASONS[reason] ?? valuationReasonLabel(reason);
+}
+
 // --- Pourquoi la case de l'émetteur est vide, face aux pairs ---------------
 //
 // `target_reason` (back #870). Table SÉPARÉE et courte : la phrase tient dans
