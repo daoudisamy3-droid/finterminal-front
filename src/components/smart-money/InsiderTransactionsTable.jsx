@@ -88,6 +88,11 @@ export default function InsiderTransactionsTable({ transactions, currency = null
                     <span className={`text-xs font-semibold ${typeInfo.color}`}>
                       {typeInfo.label}
                     </span>
+                    {t.besidePlan && (
+                      <span className="block text-xxs text-text-tertiary whitespace-nowrap">
+                        à côté d’un plan
+                      </span>
+                    )}
                   </td>
                   <td className="py-2 px-3 text-right font-mono text-[13px] text-text-primary font-tabular whitespace-nowrap">
                     {t.shares !== null && t.shares !== undefined

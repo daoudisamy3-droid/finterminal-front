@@ -627,12 +627,16 @@ export function extractInsiderTransactions(response, limit = 30) {
       price: item.price ?? null,
       value: item.value ?? null,
       security_title: item.security_title || '',
+      besidePlan: item.beside_plan_purchase === true,
     }))
     .filter((row) => row.date && row.insider)
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, limit);
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  return { source, transactions, signal };
+  // Compté AVANT la coupe à `limit` : c'est le dénominateur du compte servi
+  // `n_purchase_beside_plan`, qui porte sur tous les achats (F123).
+  const purchaseCount = transactions.filter((row) => row.type === 'BUY').length;
+
+  return { source, transactions: transactions.slice(0, limit), signal, purchaseCount };
 }
 
 export function computeInsiderStats(transactions, days = 180) {

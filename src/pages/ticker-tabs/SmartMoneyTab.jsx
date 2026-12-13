@@ -53,8 +53,23 @@ function InsidersPane({ result, currency }) {
       <ZeroShareNote count={signal.n_zero_share_excluded} />
       <DuplicateNote count={signal.n_duplicate_excluded} />
       <PlanPurchaseNote count={signal.n_plan_purchase_excluded} />
+      <BesidePlanNote count={signal.n_purchase_beside_plan} purchases={data.purchaseCount} />
     </>
   );
+}
+
+// F123 : un achat sans note, dans la même déclaration et le même jour qu'un achat
+// attribué à un plan, reste compté (la règle pour l'écarter n'est pas prouvée,
+// back D164) ; l'écran le dit. `null` : déclaration non relue, jamais « aucun ».
+function BesidePlanNote({ count, purchases }) {
+  let text = null;
+  if (count === null) {
+    text = 'Au moins un achat compté vient d’une déclaration qui n’a pas été relue : on ne sait pas s’il voisine un achat fait par un plan.';
+  } else if (count > 0) {
+    const plural = count > 1;
+    text = `${formatNumber(count, 0)} des ${formatNumber(purchases, 0)} achats comptés ${plural ? 'n’ont' : 'n’a'} aucune note, mais la même déclaration attribue un autre achat du même jour à un plan. Rien ne dit ${plural ? 's’ils ont été décidés' : 's’il a été décidé'}.`;
+  }
+  return text ? <p className="text-xs text-text-tertiary">{text}</p> : null;
 }
 
 // F92 : un achat fait par un plan (achat des salariés, dividendes réinvestis)

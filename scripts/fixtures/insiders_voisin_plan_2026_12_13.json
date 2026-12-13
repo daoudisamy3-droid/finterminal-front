@@ -1,0 +1,335 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/insiders du back (main apres #1067, cache v10), application montee dans le processus, vrai EDGARService (contact SEC du poste) ; corps entiers ; lu le 2026-12-13 ; voir gen_insiders_voisin_plan_2026_12_13.py",
+  "SPG": {
+    "source": "edgar",
+    "data": {
+      "transactions": [
+        {
+          "date": "2026-06-30",
+          "insider": "Stefan M Selig",
+          "type": "purchase",
+          "shares": 33,
+          "price": 224.01,
+          "value": 7392.33,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Peggy Roe",
+          "type": "purchase",
+          "shares": 6,
+          "price": 223.27,
+          "value": 1339.6200000000001,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Peggy Roe",
+          "type": "purchase",
+          "shares": 3,
+          "price": 223.31,
+          "value": 669.9300000000001,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Reuben S Leibowitz",
+          "type": "purchase",
+          "shares": 53,
+          "price": 225.03,
+          "value": 11926.59,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Reuben S Leibowitz",
+          "type": "purchase",
+          "shares": 25,
+          "price": 223.94,
+          "value": 5598.5,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Larry C Glasscock",
+          "type": "purchase",
+          "shares": 54,
+          "price": 224.92,
+          "value": 12145.679999999998,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Larry C Glasscock",
+          "type": "purchase",
+          "shares": 13,
+          "price": 223.1,
+          "value": 2900.2999999999997,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Martin J Cicco",
+          "type": "purchase",
+          "shares": 2,
+          "price": 223.37,
+          "value": 446.74,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Marta R Stewart",
+          "type": "purchase",
+          "shares": 1,
+          "price": 224.1,
+          "value": 224.1,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Marta R Stewart",
+          "type": "purchase",
+          "shares": 2,
+          "price": 224.07,
+          "value": 448.14,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Daniel C. Smith",
+          "type": "purchase",
+          "shares": 47,
+          "price": 224.41,
+          "value": 10547.27,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Daniel C. Smith",
+          "type": "purchase",
+          "shares": 11,
+          "price": 223.32,
+          "value": 2456.52,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Gary M Rodkin",
+          "type": "purchase",
+          "shares": 43,
+          "price": 224.31,
+          "value": 9645.33,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Gary M Rodkin",
+          "type": "purchase",
+          "shares": 4,
+          "price": 223.25,
+          "value": 893.0,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Randall J Lewis",
+          "type": "purchase",
+          "shares": 4,
+          "price": 223.51,
+          "value": 894.04,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Nina P Jones",
+          "type": "purchase",
+          "shares": 2,
+          "price": 223.49,
+          "value": 446.98,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        },
+        {
+          "date": "2026-06-30",
+          "insider": "Glyn Aeppel",
+          "type": "purchase",
+          "shares": 44,
+          "price": 224.33,
+          "value": 9870.52,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": true
+        }
+      ],
+      "signal": {
+        "verdict": "ACCUMULATION",
+        "verdict_reason": "material_buying",
+        "net_shares": 347,
+        "net_value": 77845.59,
+        "shares_acquired": 347,
+        "shares_disposed": 0,
+        "value_acquired": 77845.59,
+        "value_disposed": 0.0,
+        "n_buyers": 11,
+        "n_sellers": 0,
+        "distinct_insiders": 11,
+        "zero_sells_flag": true,
+        "n_zero_share_excluded": 0,
+        "n_duplicate_excluded": 0,
+        "n_plan_purchase_excluded": 22,
+        "n_purchase_beside_plan": 17,
+        "selling_intensity_bps": null,
+        "abnormal_selling_reasons": [],
+        "rule_10b5_1": {
+          "shares_disposed_planned": 0,
+          "shares_disposed_discretionary": 0,
+          "shares_disposed_plan_unknown": 0,
+          "value_disposed_planned": 0.0,
+          "value_disposed_discretionary": 0.0,
+          "value_disposed_plan_unknown": 0.0,
+          "n_disposals_planned": 0,
+          "n_disposals_discretionary": 0,
+          "n_disposals_plan_unknown": 0
+        },
+        "market_cap_usd": 86222512128.0,
+        "thresholds": {
+          "min_distinct_buyers": 2,
+          "abnormal_selling_bps": 10.0,
+          "abnormal_selling_min_sellers": 9
+        },
+        "window_start": "2026-06-30",
+        "window_end": "2026-06-30",
+        "window_truncated": false,
+        "window_days_requested": 180,
+        "window_days_effective": 180,
+        "filings_count": 28,
+        "filings_failed": 0,
+        "market_cap_source": "yfinance_info",
+        "market_cap_as_of": "2026-12-11T21:00:02+00:00",
+        "market_cap_as_of_unavailable_reason": null
+      }
+    },
+    "symbol": "SPG",
+    "family": "insiders"
+  },
+  "EOG": {
+    "source": "edgar",
+    "data": {
+      "transactions": [
+        {
+          "date": "2026-09-25",
+          "insider": "Jeffrey R. Leitzell",
+          "type": "sale",
+          "shares": 9039,
+          "price": 140.61,
+          "value": 1270973.79,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": true,
+          "beside_plan_purchase": false
+        },
+        {
+          "date": "2026-09-11",
+          "insider": "Michael P Donaldson",
+          "type": "sale",
+          "shares": 7336,
+          "price": 148.0,
+          "value": 1085728.0,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": false
+        },
+        {
+          "date": "2026-08-24",
+          "insider": "Ezra Y Yacob",
+          "type": "sale",
+          "shares": 35942,
+          "price": 152.097,
+          "value": 5466670.374000001,
+          "security_title": "Common Stock",
+          "filing_10b5_1_plan": false,
+          "beside_plan_purchase": false
+        }
+      ],
+      "signal": {
+        "verdict": "NEUTRE",
+        "verdict_reason": "routine_selling",
+        "net_shares": -52317,
+        "net_value": -7823372.164000001,
+        "shares_acquired": 0,
+        "shares_disposed": 52317,
+        "value_acquired": 0.0,
+        "value_disposed": 7823372.164000001,
+        "n_buyers": 0,
+        "n_sellers": 3,
+        "distinct_insiders": 3,
+        "zero_sells_flag": false,
+        "n_zero_share_excluded": 0,
+        "n_duplicate_excluded": 0,
+        "n_plan_purchase_excluded": 0,
+        "n_purchase_beside_plan": 0,
+        "selling_intensity_bps": 1.0777807601686271,
+        "abnormal_selling_reasons": [],
+        "rule_10b5_1": {
+          "shares_disposed_planned": 9039,
+          "shares_disposed_discretionary": 43278,
+          "shares_disposed_plan_unknown": 0,
+          "value_disposed_planned": 1270973.79,
+          "value_disposed_discretionary": 6552398.374000001,
+          "value_disposed_plan_unknown": 0.0,
+          "n_disposals_planned": 1,
+          "n_disposals_discretionary": 2,
+          "n_disposals_plan_unknown": 0
+        },
+        "market_cap_usd": 72587788288.0,
+        "thresholds": {
+          "min_distinct_buyers": 2,
+          "abnormal_selling_bps": 10.0,
+          "abnormal_selling_min_sellers": 9
+        },
+        "window_start": "2026-08-24",
+        "window_end": "2026-09-25",
+        "window_truncated": false,
+        "window_days_requested": 180,
+        "window_days_effective": 180,
+        "filings_count": 34,
+        "filings_failed": 0,
+        "market_cap_source": "yfinance_info",
+        "market_cap_as_of": "2026-12-11T21:00:03+00:00",
+        "market_cap_as_of_unavailable_reason": null
+      }
+    },
+    "symbol": "EOG",
+    "family": "insiders"
+  }
+}
