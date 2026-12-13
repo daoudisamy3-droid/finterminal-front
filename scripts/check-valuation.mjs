@@ -753,6 +753,27 @@ check('code inconnu : rien, jamais le code machine', labels.ownMultipleReasonLab
 const BLOCKS = readFileSync(join(HERE, '..', 'src', 'components', 'valuation', 'RelativeValuationBlocks.jsx'), 'utf-8');
 check('le tableau rend la raison sous la case de l’émetteur', BLOCKS.includes('{m.targetReason}'), true);
 
+// F124 — sans nombre d'actions de clôture, le multiple courant est refusé et le
+// dit (`BSX`). Le MÊME code est un simple repli de base chez `KO` : rien à dire.
+// Payloads de la vraie route, `gen_bands_sans_nombre_cloture_2026_12_13.py`.
+console.log('\n/valuation-bands — sans nombre d’actions de clôture (BSX, KO)');
+const SANS = JSON.parse(readFileSync(join(HERE, 'fixtures', 'bands_sans_nombre_cloture_2026_12_13.json'), 'utf-8'));
+const bsxBands = valuationBandsView(SANS.BSX);
+const koBands = valuationBandsView(SANS.KO);
+const SANS_NOMBRE =
+  'La société ne publie plus de nombre d’actions de fin d’exercice sous une forme lisible pour le bilan 2025 : ni capitalisation ni multiple.';
+check('BSX : la phrase, et le dernier exercice chiffré', bsxBands.currentReason, `${SANS_NOMBRE} Dernier exercice chiffré : 2019.`);
+check(
+  'BSX : sans exercice chiffré dans l’historique servi, aucune année n’est inventée',
+  valuationBandsView({ ...SANS.BSX, data: { ...SANS.BSX.data, history: SANS.BSX.data.history.slice(0, 3) } }).currentReason,
+  SANS_NOMBRE.replace('ne publie plus', 'ne publie pas'),
+);
+check('KO : le code n’y est qu’un repli de base', [SANS.KO.data.market_value_share_basis_reason, koBands.currentReason, koBands.marketValueShareBasisReason], [
+  'no_period_end_share_count',
+  null,
+  null,
+]);
+
 // =============================================================================
 // 9. /shareholder-returns
 // =============================================================================
