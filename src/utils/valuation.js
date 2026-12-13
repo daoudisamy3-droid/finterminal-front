@@ -50,7 +50,13 @@
  */
 
 import { formatLargeAmount } from './analysts.js';
-import { currencySymbol, formatCurrency, formatNumber, formatPercent } from './format.js';
+import {
+  MINOR_UNIT_CURRENCIES,
+  currencySymbol,
+  formatCurrency,
+  formatNumber,
+  formatPercent,
+} from './format.js';
 import { refusalView } from './nonUsCoverage.js';
 import { peersSelectionView } from './peersSelection.js';
 import {
@@ -1076,6 +1082,7 @@ export function valuationBandsView(payload) {
     },
     currentYear: d.current?.year ?? null,
     currentMarketValue: marketValueView(d.current?.market_value_of_equity, d.currency ?? null),
+    marketCapCheck: marketCapCheckView(d.current?.market_cap_check, d.currency ?? null),
     currentReason: valuationReasonLabel(d.current?.reason),
     bands,
     history,
@@ -1086,30 +1093,47 @@ export function valuationBandsView(payload) {
   };
 }
 
-/**
- * F72 — la capitalisation de la cotation (`/quote`), à côté de celle des
- * multiples. Mesuré le 2026-12-05 sur NAVN : 2,91 Md $ sur la moyenne diluée de
- * l'exercice de son introduction en bourse, 7,74 Md $ à la cotation. Les deux
- * sont montrées telles que servies ; aucune n'est jugée ni rapportée à l'autre
- * (la correction du calcul est bloquée au back, D32-0).
- *
- * `state` est l'état de la requête (`isLoading`, `isError`, `data` d'`extractQuote`).
- */
-export function quoteCapitalisationView(state, currency) {
-  const { data, isLoading, isError } = state ?? {};
-  const missing = (reason) => ({ text: '—', reason, source: null, at: null });
-  if (isLoading) return missing('lecture de la cotation en cours');
-  if (isError) return missing('cotation non lue (source ou serveur injoignable)');
-  if (!data) return missing('la source de la cotation n’a rien rendu');
-  if (data.marketCap === null || data.marketCap === undefined) {
-    return missing('capitalisation non servie par la cotation');
-  }
+const MARKET_CAP_REASONS = {
+  no_served_market_value: 'aucune valeur en bourse n’est calculée ici',
+  quote_unreadable: 'la cotation n’a pas été lue',
+  quote_without_market_cap: 'la cotation ne publie pas de capitalisation',
+  quote_currency_differs: 'la cotation est dans une autre devise que les comptes',
+};
+
+/** `{ratio, reason}` servi (D163) : un rapport, ou sa raison — jamais les deux vides. */
+function ratioView(check) {
+  const ratioText = isMissing(check.ratio) ? null : formatNumber(check.ratio, 2);
   return {
-    text: formatValuation(data.marketCap, 'amount', currency),
-    reason: null,
-    source: data.source ?? null,
-    at: data.pricedAt ?? null,
+    ratioText,
+    reason: ratioText ? null : MARKET_CAP_REASONS[check.reason] ?? 'raison non précisée',
   };
+}
+
+/**
+ * F122 — notre valeur en bourse et celle de la cotation. Le rapport est SERVI,
+ * au même cours : le front ne divise rien. Un agrégat coté en sous-unité (GBp)
+ * n'a pas d'unité connue. Champ absent (serveur d'avant D163) : `null`.
+ */
+function marketCapCheckView(check, currency) {
+  if (!check) return null;
+  const quoted = check.quoted ?? {};
+  const unit = MINOR_UNIT_CURRENCIES.has(quoted.currency) ? null : quoted.currency ?? null;
+  return {
+    servedText: formatValuation(check.served_value, 'amount', currency),
+    quotedText: formatValuation(quoted.value, 'amount', unit),
+    quotedSource: quoted.source ?? null,
+    quotedAt: quoted.priced_at ?? null,
+    ...ratioView(check),
+  };
+}
+
+/** L'émetteur puis chaque pair, dans l'ordre servi. */
+function peerCapChecksView(checks) {
+  if (!checks?.target) return null;
+  return [
+    { label: 'Émetteur', ...ratioView(checks.target) },
+    ...Object.entries(checks.peers ?? {}).map(([symbol, c]) => ({ label: symbol, ...ratioView(c) })),
+  ];
 }
 
 // =============================================================================
@@ -1230,6 +1254,7 @@ export function relativeValuationView(payload) {
       requested: p?.peers_requested ?? [],
       comparable: p?.peers_comparable ?? [],
       notComparable: peersNotComparable(p?.peers_not_comparable),
+      marketCapChecks: peerCapChecksView(p?.market_cap_checks),
       // Le MÊME bloc que celui de l'enveloppe de `/peers`, recopié par le back
       // et jamais recalculé — donc lu par le MÊME module ici
       // (`utils/peersSelection.js`). Deux lecteurs diraient deux choses d'une

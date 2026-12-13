@@ -468,7 +468,7 @@ function BandsSection({ symbol, years, visible }) {
     <Section query={query} title="Bandes historiques de multiples" skeletonClass="h-96">
       {(view) => (
         <div className={query.isPlaceholderData ? 'opacity-60' : ''}>
-          <ValuationBandsBlock view={view} symbol={symbol} />
+          <ValuationBandsBlock view={view} />
         </div>
       )}
     </Section>
