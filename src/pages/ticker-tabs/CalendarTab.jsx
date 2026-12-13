@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
 import LazySection from '../../components/macro/LazySection';
+import EventStudyCard from '../../components/calendar/EventStudyCard';
 import EarningsDocumentsCard from '../../components/calendar/EarningsDocumentsCard';
 import ForeignReportsCard from '../../components/calendar/ForeignReportsCard';
 import NextEarningsCard from '../../components/calendar/NextEarningsCard';
@@ -10,7 +11,27 @@ import EventsTimeline from '../../components/calendar/EventsTimeline';
 import DividendHistoryTable from '../../components/calendar/DividendHistoryTable';
 import SplitsHistoryTable from '../../components/calendar/SplitsHistoryTable';
 
-export default function CalendarTab() {
+/**
+ * Deux vues (F129) : `calendrier` (tout ce qui suit) et `reactions`, qui ne lit
+ * que l'étude d'événements. Une clé absente ou inconnue ouvre le calendrier.
+ */
+export default function CalendarTab({ view }) {
+  if (view === 'reactions') return <ReactionsView />;
+  return <CalendarView />;
+}
+
+function ReactionsView() {
+  const { symbol } = useParams();
+  const upperSymbol = (symbol || '').toUpperCase();
+  const { data: profile } = useTickerProfile(upperSymbol);
+  return (
+    <div className="p-4 sm:p-6">
+      <EventStudyCard key={upperSymbol} symbol={upperSymbol} currency={profile?.currency ?? null} />
+    </div>
+  );
+}
+
+function CalendarView() {
   const { symbol } = useParams();
   const upperSymbol = (symbol || '').toUpperCase();
   const { data: profile } = useTickerProfile(upperSymbol);

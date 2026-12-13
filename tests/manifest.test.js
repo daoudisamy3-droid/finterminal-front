@@ -211,7 +211,8 @@ describe('couverture des routes (F2-k)', () => {
     // F120 (2026-12-12) : l’agenda unifié (149 → 150).
     // F128 (2026-12-13) : le secteur en détail (150 → 151) ; `/ticker/{s}/all`,
     // retirée du back (R77), quitte les exclues (9 → 8).
-    expect(out).toContain('affichees : 151 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F129 (2026-12-13) : les réactions autour des événements (151 → 152).
+    expect(out).toContain('affichees : 152 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

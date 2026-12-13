@@ -1023,6 +1023,9 @@ export const TICKER_FAMILIES = {
   // `fetchTickerData`), 503 si la source de prix tombe, 200 avec la
   // régression suspendue si seul l'indice est muet.
   RISK_METRICS: 'risk-metrics',
+  // Back #1087 (R82-1). `type` obligatoire côté écran ; 404 `out_of_coverage`
+  // pour un marché sans indice ou des dépôts hors SEC.
+  EVENT_STUDY: 'event-study',
   // Back PR #103, adossée à EDGAR : 404 `out_of_coverage` hors US, avant tout
   // réseau. `years` (1-40) borne les exercices servis.
   QUALITY: 'quality',
