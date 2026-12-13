@@ -1,5 +1,6 @@
 import { formatNumber, formatPercent } from '../../utils/format';
 import { MetricRow } from '../ui';
+import { INSTITUTIONS_ABOVE_100_NOTE } from '../overview/tearSheetLabels.js';
 
 function signedCount(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
@@ -70,6 +71,11 @@ export default function HoldersAggregateStats({ aggregate }) {
           decimals: 2,
         })}
       />
+      {/* La part servie dépasse 100 % sur certains titres (PODD 111,138, TMDX
+          106,39) : même phrase que la fiche synthèse, aucune cause affirmée. */}
+      {institutionalOwnershipPct > 100 && (
+        <p className="text-xxs text-text-tertiary mt-1">{INSTITUTIONS_ABOVE_100_NOTE}</p>
+      )}
     </div>
   );
 }
