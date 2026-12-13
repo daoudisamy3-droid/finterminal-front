@@ -352,6 +352,13 @@ export async function fetchMarketsSectorPerformance() {
   return data;
 }
 
+// Un secteur depuis la cotation de son ETF (back #1082, F128). Toujours 200 pour
+// les onze fonds (`source: "none"` sans série) ; le front n'en demande pas d'autre.
+export async function fetchMarketsSectorDetail(symbol) {
+  const { data } = await apiClient.get(`/api/v1/markets/sector-performance/${symbol}`);
+  return data;
+}
+
 // Hausses, baisses, plus actifs, plus shortés (back #114, R56-2).
 //
 // Aucune interception : sur les quatre écrans acceptés, la route rend toujours

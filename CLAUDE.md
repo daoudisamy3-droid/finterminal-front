@@ -2176,6 +2176,11 @@ Back D160 (`#1060`) retire le nombre d'actions quand le dépôt donne les action
 
 `sector.metrics[].reason` porte aussi la cause de la société (back D167) : `sectorReasonLabel` lit `missing_inputs` (« Poste non publié ou non lu. », jamais « pas de dividende ») puis la table commune, qui ne prend pas cette clé. Fixture de la vraie route `relative_valuation_secteur_2026_12_13.json` (ADBE ; `gen_relative_valuation_secteur_2026_12_13.py`), `tests/secteurCauseSociete.test.jsx`.
 
+
+### Marchés › Secteurs — un secteur en détail (F128)
+
+Un clic sur une case de la carte des performances ouvre `SectorDetail` dessous, sur `GET /markets/sector-performance/{symbol}` (back `#1082`), une requête au clic ; le secteur ouvert vit dans l'adresse (`?secteur=XLK`), et seul un fonds de la carte part au back. `utils/sectorDetail.js` (pur), `sectorDetailLabels.js`, `tests/secteurDetail.test.jsx`, fixture de la vraie route (`gen_sector_detail_2026_12_13.py`). Règles : **unités en POUR CENT** ici (ratios dans la liste) ; rien n'est calculé ; chaque bloc écrit son début, sa source et sa fréquence ; la note de saisonnalité est servie et affichée telle quelle ; un horizon sans historique se dit (XLC à 10 ans) ; une seule teinte, aucun jugement.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
