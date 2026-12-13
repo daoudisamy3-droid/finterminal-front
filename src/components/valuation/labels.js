@@ -64,6 +64,8 @@ export const VALUATION_REASONS = {
     'Résultat avant impôt nul ou négatif : aucun taux d’impôt n’a de sens, et aucun taux légal n’est substitué.',
   period_end_share_count_is_issued_shares:
     'La société a déposé ses actions émises, rachetées comprises, à la place de ses actions en circulation : la capitalisation est comptée sur la moyenne pondérée diluée.',
+  period_end_share_count_stopped_and_diluted_count_confirmed:
+    'La société ne publie plus son nombre d’actions de fin d’exercice sous une forme lisible : la capitalisation est comptée sur la moyenne pondérée diluée, que la page de garde de son dernier rapport annuel et les exercices où les deux étaient publiés confirment à 10 % près.',
   non_positive_earnings: 'Résultat net nul ou négatif : le rapport n’est pas défini.',
   non_positive_net_income: 'Résultat net nul ou négatif : le rapport n’est pas défini.',
   non_positive_free_cash_flow:
