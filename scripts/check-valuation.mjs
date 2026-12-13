@@ -774,6 +774,27 @@ check('KO : le code n’y est qu’un repli de base', [SANS.KO.data.market_value
   null,
 ]);
 
+// F125 — depuis D166, `BSX` retrouve ses multiples sur la moyenne diluée : la
+// base qui change doit le dire. `GMED`, sans confirmation, garde la phrase de
+// F124. Payloads de la vraie route, `gen_bands_moyenne_diluee_2026_12_13.py`.
+console.log('\n/valuation-bands — moyenne diluée confirmée (BSX), toujours refusé (GMED)');
+const DILUE = JSON.parse(readFileSync(join(HERE, 'fixtures', 'bands_moyenne_diluee_2026_12_13.json'), 'utf-8'));
+const bsxDilue = valuationBandsView(DILUE.BSX);
+const gmedDilue = valuationBandsView(DILUE.GMED);
+check('BSX : la base est la moyenne diluée, et le courant est servi', [bsxDilue.marketValueShareBasis, bsxDilue.currentReason], [
+  'moyenne pondérée diluée',
+  null,
+]);
+check(
+  'BSX : la phrase dit pourquoi la base change',
+  bsxDilue.marketValueShareBasisReason,
+  'La société ne publie plus son nombre d’actions de fin d’exercice sous une forme lisible : la capitalisation est comptée sur la moyenne pondérée diluée, que la page de garde de son dernier rapport annuel et les exercices où les deux étaient publiés confirment à 10 % près.',
+);
+check('GMED : aucune phrase de base, et le refus de F124 reste', [gmedDilue.marketValueShareBasisReason, gmedDilue.currentReason?.startsWith('La société ne publie')], [
+  null,
+  true,
+]);
+
 // =============================================================================
 // 9. /shareholder-returns
 // =============================================================================
