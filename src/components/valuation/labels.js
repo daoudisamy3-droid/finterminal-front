@@ -62,6 +62,8 @@ export const VALUATION_REASONS = {
     'La croissance qui égaliserait le modèle au cours sort de l’intervalle de recherche [−50 % ; +100 %] : aucune borne n’est rendue à la place du résultat.',
   tax_rate_undefined_non_positive_pretax_income:
     'Résultat avant impôt nul ou négatif : aucun taux d’impôt n’a de sens, et aucun taux légal n’est substitué.',
+  period_end_share_count_is_issued_shares:
+    'La société a déposé ses actions émises, rachetées comprises, à la place de ses actions en circulation : la capitalisation est comptée sur la moyenne pondérée diluée.',
   non_positive_earnings: 'Résultat net nul ou négatif : le rapport n’est pas défini.',
   non_positive_net_income: 'Résultat net nul ou négatif : le rapport n’est pas défini.',
   non_positive_free_cash_flow:

@@ -44,6 +44,8 @@ export const QUALITY_REASONS = {
     'Aucune clôture boursière dans les 7 jours précédant la fin d’exercice.',
   market_data_not_loaded:
     'Cours de bourse non chargés pour cet émetteur (voir la provenance du prix).',
+  share_count_filed_is_issued_shares:
+    'La société a déposé ses actions émises, rachetées comprises, à la place de ses actions en circulation : ce nombre est faux, il est retiré et rien ne le remplace.',
   price_history_truncated: TRUNCATED_PRICES,
   split_not_yet_in_price_series: SPLIT_PENDING,
   price_source_unavailable: 'La source de cours n’a pas répondu.',
