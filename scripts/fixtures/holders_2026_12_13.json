@@ -1,0 +1,89 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/holders du back (main), application montee dans le processus, vrai YFinanceService ; poste sans base ; listes de detenteurs retirees ; lu le 2026-12-13",
+  "PODD": {
+    "http_status": 200,
+    "body": {
+      "source": "yfinance",
+      "symbol": "PODD",
+      "family": "holders",
+      "cached": false,
+      "data": {
+        "breadth_unavailable_reason": "no_breadth_row",
+        "as_of_quarter": null,
+        "as_of_source_dataset": null,
+        "snapshot_date": null,
+        "aggregate": {
+          "institutional_ownership_pct": 111.138,
+          "insiders_ownership_pct": 0.33500001,
+          "insiders_ownership_unavailable_reason": null,
+          "investors_holding": null,
+          "previous_investors_holding": null,
+          "investors_holding_change_qoq": null,
+          "sources": {
+            "institutional_ownership_pct": "yfinance",
+            "insiders_ownership_pct": "yfinance",
+            "investors_holding": null,
+            "previous_investors_holding": null,
+            "investors_holding_change_qoq": null
+          }
+        },
+        "signal": {
+          "verdict": null,
+          "basis": "breadth QoQ 13F indisponible pour ce titre",
+          "value": null,
+          "investors_holding": null,
+          "previous_investors_holding": null,
+          "quarter_median_pct_change": null,
+          "excess_vs_median": null,
+          "materiality_threshold": null,
+          "source": "yfinance"
+        },
+        "top_holders": [],
+        "top_mutual_funds": []
+      }
+    }
+  },
+  "EOG": {
+    "http_status": 200,
+    "body": {
+      "source": "yfinance",
+      "symbol": "EOG",
+      "family": "holders",
+      "cached": false,
+      "data": {
+        "breadth_unavailable_reason": "no_breadth_row",
+        "as_of_quarter": null,
+        "as_of_source_dataset": null,
+        "snapshot_date": null,
+        "aggregate": {
+          "institutional_ownership_pct": 97.353995,
+          "insiders_ownership_pct": 0.28500000000000003,
+          "insiders_ownership_unavailable_reason": null,
+          "investors_holding": null,
+          "previous_investors_holding": null,
+          "investors_holding_change_qoq": null,
+          "sources": {
+            "institutional_ownership_pct": "yfinance",
+            "insiders_ownership_pct": "yfinance",
+            "investors_holding": null,
+            "previous_investors_holding": null,
+            "investors_holding_change_qoq": null
+          }
+        },
+        "signal": {
+          "verdict": null,
+          "basis": "breadth QoQ 13F indisponible pour ce titre",
+          "value": null,
+          "investors_holding": null,
+          "previous_investors_holding": null,
+          "quarter_median_pct_change": null,
+          "excess_vs_median": null,
+          "materiality_threshold": null,
+          "source": "yfinance"
+        },
+        "top_holders": [],
+        "top_mutual_funds": []
+      }
+    }
+  }
+}
