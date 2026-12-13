@@ -1006,6 +1006,20 @@ function distributionView(dist) {
   };
 }
 
+/**
+ * Pourquoi le multiple courant manque. `no_period_end_share_count` est un refus
+ * ICI seulement (D165, `BSX`) : ailleurs le même code dit un simple repli de base
+ * (`KO`), donc la phrase reste hors de `VALUATION_REASONS`.
+ */
+function currentReasonText(d) {
+  const current = d.current;
+  if (current?.reason !== 'no_period_end_share_count') return valuationReasonLabel(current?.reason);
+  // L'historique est servi du plus récent au plus ancien.
+  const last = (d.history ?? []).find((h) => h.market_value_of_equity);
+  const phrase = `La société ne publie ${last ? 'plus' : 'pas'} de nombre d’actions de fin d’exercice sous une forme lisible pour le bilan ${current.year} : ni capitalisation ni multiple.`;
+  return last ? `${phrase} Dernier exercice chiffré : ${last.year}.` : phrase;
+}
+
 export function valuationBandsView(payload) {
   const unavailable = unavailableView(payload);
   if (unavailable) return unavailable;
@@ -1083,7 +1097,7 @@ export function valuationBandsView(payload) {
     currentYear: d.current?.year ?? null,
     currentMarketValue: marketValueView(d.current?.market_value_of_equity, d.currency ?? null),
     marketCapCheck: marketCapCheckView(d.current?.market_cap_check, d.currency ?? null),
-    currentReason: valuationReasonLabel(d.current?.reason),
+    currentReason: currentReasonText(d),
     bands,
     history,
     chart,
