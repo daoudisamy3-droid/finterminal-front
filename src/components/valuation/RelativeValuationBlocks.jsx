@@ -183,6 +183,7 @@ export function ValuationBandsBlock({ view, symbol }) {
           {view.marketValueShareBasis && (
             <p>Base d’actions de la capitalisation : {view.marketValueShareBasis}.</p>
           )}
+          {view.marketValueShareBasisReason && <p>{view.marketValueShareBasisReason}</p>}
           {view.marketValueShareBasisCode === 'shares_outstanding_diluted' && (
             <BandsCapitalisations view={view} symbol={symbol} />
           )}

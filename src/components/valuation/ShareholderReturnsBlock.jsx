@@ -68,9 +68,12 @@ export default function ShareholderReturnsBlock({ view }) {
           <p>
             Variation du nombre d’actions mesurée sur {view.sharesConcept ?? '—'} : c’est le
             dénominateur du bénéfice par action, donc la grandeur qui dilue l’actionnaire. La
-            capitalisation, elle, est calculée sur {view.marketValueShareBasis ?? '—'} — ce ne sont
-            pas le même nombre, et la base est nommée plutôt que substituée.
+            capitalisation, elle, est calculée sur {view.marketValueShareBasis ?? '—'}
+            {view.marketValueShareBasis === view.sharesConcept
+              ? '.'
+              : ' — ce ne sont pas le même nombre, et la base est nommée plutôt que substituée.'}
           </p>
+          {view.marketValueShareBasisReason && <p>{view.marketValueShareBasisReason}</p>}
         </>
       }
     >

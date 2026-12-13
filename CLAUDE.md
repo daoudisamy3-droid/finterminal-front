@@ -2164,6 +2164,10 @@ Troisième bloc de `/actions/:s/detention/vente-a-decouvert`, sur `GET /ticker/{
 
 Fifth sub-tab of ACTUALITÉS (`/actualites/note`), on `GET /api/v1/morning-note` (back R66, D154), one request with its own 60 s timeout (the route composes six panels, eleven sector reads in series) and no retry. Pure logic `utils/morningNote.js`, labels `components/news/morningNoteLabels.js`, rendering `MorningNote.jsx`, `npm run check:morning-note`, `tests/noteDuMatin.test.jsx`, fixture of the real route (`gen_morning_note_2026_12_12.py`; FRED calendar, muted forex and empty watchlist derived). Rules: **served order everywhere, no sort, no tint**; a mute block (`served: false`, its reason) and an empty one (`nothing_in_window`) never read the same; each block says its session and flags `aligned_on_anchor: false`; per-title broker notes keep a title with zero notes and name the skipped non-US listings; analyst price targets are served without currency, printed bare; the back `note`, `opinion_policy` and gap `detail` are written for the machine and not shown (F45).
 
+### Actions émises déposées à la place des actions en circulation (F121)
+
+Back D160 (`#1060`) retire le nombre d'actions quand le dépôt donne les actions ÉMISES. `share_count_filed_is_issued_shares` (Altman Z, critère d'émission) est dans `QUALITY_REASONS` ; `period_end_share_count_is_issued_shares` (`market_value_share_basis_reason` de `/valuation-bands` et `/shareholder-returns`) est dans `VALUATION_REASONS` et s'écrit en pied des deux blocs — cette raison n'était rendue nulle part avant. Les autres codes de repli de la base d'actions n'ont pas de phrase et ne s'écrivent pas. Fixture des vraies routes `actions_emises_2026_12_13.json` (BA, EOG témoin), `tests/actionsEmises.test.jsx`.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.
