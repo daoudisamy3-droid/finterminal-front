@@ -2181,6 +2181,10 @@ Back D160 (`#1060`) retire le nombre d'actions quand le dépôt donne les action
 
 Un clic sur une case de la carte des performances ouvre `SectorDetail` dessous, sur `GET /markets/sector-performance/{symbol}` (back `#1082`), une requête au clic ; le secteur ouvert vit dans l'adresse (`?secteur=XLK`), et seul un fonds de la carte part au back. `utils/sectorDetail.js` (pur), `sectorDetailLabels.js`, `tests/secteurDetail.test.jsx`, fixture de la vraie route (`gen_sector_detail_2026_12_13.py`). Règles : **unités en POUR CENT** ici (ratios dans la liste) ; rien n'est calculé ; chaque bloc écrit son début, sa source et sa fréquence ; la note de saisonnalité est servie et affichée telle quelle ; un horizon sans historique se dit (XLC à 10 ans) ; une seule teinte, aucun jugement.
 
+### Événements › Réactions (F129)
+
+Vue `reactions` de `CalendarTab` (`/actions/:s/evenements/reactions`), seule à lire `GET /ticker/{s}/event-study?type=` (back `#1087`), une requête par type choisi (résultats, détachements, Fed, dépôts SEC). `utils/eventStudy.js` (pur), `components/calendar/EventStudyCard.jsx` et `eventStudyLabels.js`, `tests/etudeEvenements.test.jsx`, fixture de la vraie route (`gen_event_study_2026_12_13.py`). Règles : rien n'est calculé ; la moyenne signée va toujours avec son erreur-type ET l'ampleur contre celle des jours ordinaires ; sans date de résultats, « près des résultats » est « — », jamais « non » ; la `note` servie nomme des champs de l'API, l'écran en écrit l'équivalent en français ; aucune teinte.
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

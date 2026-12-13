@@ -158,8 +158,11 @@ const BANNER_SOURCE = readFileSync(join(HERE, '..', 'src', 'components', 'overvi
 check('bandeau d’alertes en Vue d’ensemble', OVERVIEW_SOURCE.includes('<FilingAlertsBanner'), true);
 check('détail des alertes dans l’écran des actualités de la fiche', NEWS_SOURCE.includes('<FilingAlertsPane'), true);
 const EVENEMENTS = ACTIONS.tickerSubs.find((s) => s.key === 'evenements');
-check('quatre vues sous Événements (calendrier, puis les trois de l’écran)', EVENEMENTS.views.map((v) => v.key), [
+// F129 : « reactions » est une vue de l'écran Calendrier, rangée à côté de lui ;
+// l'écran des actualités garde ses trois vues, dans le même ordre.
+check('cinq vues sous Événements (calendrier et réactions, puis les trois de l’écran)', EVENEMENTS.views.map((v) => v.key), [
   'calendrier',
+  'reactions',
   'actualites',
   'alertes',
   'depots-sec',

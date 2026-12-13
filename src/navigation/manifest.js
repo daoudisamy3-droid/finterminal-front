@@ -217,6 +217,8 @@ export const NAV = [
         label: 'Événements',
         views: [
           { key: 'calendrier', label: 'Calendrier', screen: tick('calendar').path },
+          // F129 : ce que le titre a fait autour de ses événements.
+          { key: 'reactions', label: 'Réactions', screen: tick('calendar').path },
           { key: 'actualites', label: 'Actualités', screen: tick('news').path },
           { key: 'alertes', label: 'Alertes', screen: tick('news').path },
           { key: 'depots-sec', label: 'Dépôts SEC', screen: tick('news').path },
@@ -233,6 +235,7 @@ export const NAV = [
           get(`${T}/filings/search`),
           get(`${T}/tenk-sections`),
           get(`${T}/earnings-documents`),
+          get(`${T}/event-study`),
         ],
       },
     ],
