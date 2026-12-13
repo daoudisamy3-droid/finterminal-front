@@ -359,6 +359,13 @@ export async function fetchMarketsSectorDetail(symbol) {
   return data;
 }
 
+// Douze industries pendant les récessions (back #1089, F130). Toujours 200 :
+// source muette → `source: "none"` et `unavailable_reason`.
+export async function fetchMarketsIndustryRecessions() {
+  const { data } = await apiClient.get('/api/v1/markets/industry-recessions');
+  return data;
+}
+
 // Hausses, baisses, plus actifs, plus shortés (back #114, R56-2).
 //
 // Aucune interception : sur les quatre écrans acceptés, la route rend toujours

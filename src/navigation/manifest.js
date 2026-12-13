@@ -414,6 +414,7 @@ export const NAV = [
           get(`${M}/sectors/{key}`),
           get(`${M}/industries/{key}`),
           get(`${M}/sector-fundamentals`),
+          get(`${M}/industry-recessions`),
         ],
       },
       {
