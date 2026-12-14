@@ -44,6 +44,10 @@ export const QUALITY_REASONS = {
     'Aucune clôture boursière dans les 7 jours précédant la fin d’exercice.',
   market_data_not_loaded:
     'Cours de bourse non chargés pour cet émetteur (voir la provenance du prix).',
+  no_domestic_share_count:
+    'Déposant étranger (20-F / 40-F) : le cours est celui d’un ADR dont le ratio est inconnu, la capitalisation ne peut pas être calculée.',
+  no_period_end_share_count:
+    'Ce déposant américain (10-K) ne publie pas de total d’actions à la clôture de l’exercice : la capitalisation ne peut pas être calculée.',
   share_count_filed_is_issued_shares:
     'La société a déposé ses actions émises, rachetées comprises, à la place de ses actions en circulation : ce nombre est faux, il est retiré et rien ne le remplace.',
   price_history_truncated: TRUNCATED_PRICES,
@@ -138,7 +142,11 @@ export const MARKET_DATA_REASONS = {
   unclassified_balance_sheet:
     'non demandés : bilan non classé, aucun score calculable ne lit de cours',
   no_domestic_share_count:
-    'non demandés : l’émetteur ne publie pas de nombre d’actions domestique, le Z d’origine ne peut pas être calculé',
+    'non demandés : déposant étranger (20-F / 40-F), cours d’un ADR dont le ratio est inconnu, le Z d’origine ne peut pas être calculé',
+  no_period_end_share_count:
+    'non demandés : déposant américain (10-K) sans total d’actions publié à la clôture de l’exercice, le Z d’origine ne peut pas être calculé',
+  share_count_filed_is_issued_shares:
+    'non demandés : déposant américain (10-K) dont le nombre d’actions déposé est celui des actions émises, rachetées comprises ; il est retiré, le Z d’origine ne peut pas être calculé',
   price_source_not_configured: 'source de prix non configurée',
   price_source_unavailable:
     'source de prix indisponible : seuls le Z d’origine et le critère d’émission d’actions en dépendent',
