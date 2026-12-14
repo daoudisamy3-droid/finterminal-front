@@ -1296,6 +1296,7 @@ export function extractGovernance(response) {
           // pu recouper. `?? null` et surtout pas `Boolean(...)`.
           consistent: payRatio.consistent ?? null,
           degradedReason: payRatio.degraded_reason ?? null,
+          medianUnavailableReason: payRatio.median_unavailable_reason ?? null,
         }
       : null,
     payVsPerformance: pvp

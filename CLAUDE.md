@@ -398,6 +398,8 @@ First tab built entirely from scratch. Sits between Smart Money and Analystes �
 
 **Suspect figures arrive already suppressed by the back, with a reason.** `ceo_compensation: null` + `degraded_reason: "ceo_comp_mismatch"` means the filing gave two contradicting amounts for the same figure (NVDA lodges the employee median in the CEO field; CRWD is off by a factor of ten). The front renders `—` plus the French label from `governance/labels.js` — it never reconstructs the figure. `consistent` is a **tri-state**: `?? null`, never `Boolean(...)`, because `null` means the back could not cross-check, which is not an accusation.
 
+**Le salaire médian retiré dit pourquoi (F133, back `#1109`)** : `median_unavailable_reason` (`ratio_mismatch`, `ABBV` et `RS`) se rend sous le « — » par `MEDIAN_REASON_LABELS`, comme la paie du dirigeant ; raison absente ou inconnue : rien. Fixture de la vraie route `governance_mediane_2026_12_14.json` (`gen_governance_mediane_2026_12_14.py`), `tests/medianeRetiree.test.jsx`.
+
 **TODO back** — `name` and `title` are not always separated: JPM returns `"James DimonChairman and CEO"` with `title: null`. It is rendered as-is on purpose; splitting it client-side would invent a separation the parser failed to make. The fix belongs in the back's governance parse, not in a front heuristic.
 
 ### Risk tab, Quality tab, portfolio Performance card
