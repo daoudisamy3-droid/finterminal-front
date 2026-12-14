@@ -106,6 +106,7 @@
     "check:proxy-circular": "node scripts/check-proxy-circular.mjs",
     "check:meeting-votes": "node scripts/check-meeting-votes.mjs",
     "check:proxy-contests": "node scripts/check-proxy-contests.mjs",
+    "check:proxy-peos": "node scripts/check-proxy-peos.mjs",
     "check:filings-filtree": "node scripts/check-filings-filtree.mjs",
     "check:islamic-funds": "node scripts/check-islamic-funds.mjs",
     "check:halal-etf-costs": "node scripts/check-halal-etf-costs.mjs",

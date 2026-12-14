@@ -12,6 +12,8 @@ import {
 } from 'recharts';
 import { formatLargeNumber, formatNumber } from '../../utils/format';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
+import { peoYearsView } from '../../utils/proxyPeos';
+import PeoYearsBlock from './PeoYearsBlock';
 
 // Les libs de graphique veulent des couleurs résolues, pas des classes
 // Tailwind : elles sont lues dans le thème (F3-b).
@@ -166,6 +168,7 @@ export default function PayVsPerformanceChart({ payVsPerformance }) {
           </ComposedChart>
         </ResponsiveContainer>
       </div>
+      <PeoYearsBlock years={peoYearsView(payVsPerformance)} />
     </div>
   );
 }
