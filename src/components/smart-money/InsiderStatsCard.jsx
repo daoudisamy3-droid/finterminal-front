@@ -63,6 +63,16 @@ export default function InsiderStatsCard({ signal, currency = null }) {
   // La fenêtre demandée n'est pas toujours celle couverte : le cap de filings
   // la rebinde côté back. On annonce l'effective, jamais la demandée.
   const effectiveDays = signal.window_days_effective ?? null;
+  // `window_start` / `window_end` ne bornent PAS la période lue : ce sont les
+  // dates de la première et de la dernière transaction comptée (F131).
+  const { window_start: firstTrade, window_end: lastTrade } = signal;
+  let tradeDates = null;
+  if (firstTrade || lastTrade) {
+    tradeDates =
+      firstTrade === lastTrade
+        ? `le ${formatDateShort(firstTrade)}`
+        : `du ${formatDateShort(firstTrade)} au ${formatDateShort(lastTrade)}`;
+  }
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
@@ -190,22 +200,22 @@ export default function InsiderStatsCard({ signal, currency = null }) {
         </div>
       </div>
 
-      <div className="border-t border-border mt-3 pt-3 flex items-center justify-between text-xxs">
-        <span className="text-text-tertiary">
-          Fenêtre :{' '}
-          <span className="font-mono">
-            {signal.window_start ? formatDateShort(signal.window_start) : '—'}
-            {' → '}
-            {signal.window_end ? formatDateShort(signal.window_end) : '—'}
+      <div
+        className="border-t border-border mt-3 pt-3 space-y-1 text-xxs text-text-tertiary"
+        data-testid="insider-window"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <span>
+            Période lue :{' '}
+            {effectiveDays !== null
+              ? `les ${formatNumber(effectiveDays, 0)} derniers jours de déclarations`
+              : '—'}
           </span>
-        </span>
-        {signal.window_truncated && (
-          <span className="text-semantic-warning">
-            Tronquée · {effectiveDays !== null
-              ? `${formatNumber(effectiveDays, 0)} j couverts`
-              : 'dépôts très nombreux'}
-          </span>
-        )}
+          {signal.window_truncated && (
+            <span className="text-semantic-warning">Tronquée · dépôts très nombreux</span>
+          )}
+        </div>
+        {tradeDates && <div>Transactions comptées : {tradeDates}</div>}
       </div>
     </div>
   );
