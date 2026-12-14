@@ -1300,7 +1300,11 @@ export function extractGovernance(response) {
       : null,
     payVsPerformance: pvp
       ? {
-          peoName: pvp.peo_name ?? null,
+          // Un seul nom en titre serait faux dès qu'une année en déclare
+          // plusieurs (PODD : McEvoy en titre, Petrovic seule en 2021).
+          peoName: pvp.years?.some((y) => y.peo_unavailable_reason)
+            ? null
+            : pvp.peo_name ?? null,
           companySelectedMeasure: pvp.company_selected_measure ?? null,
           performanceMeasures: Array.isArray(pvp.performance_measures)
             ? pvp.performance_measures
@@ -1317,6 +1321,8 @@ export function extractGovernance(response) {
                 netIncome: y.net_income ?? null,
                 companySelectedMeasureValue:
                   y.company_selected_measure_value ?? null,
+                peoUnavailableReason: y.peo_unavailable_reason ?? null,
+                peos: y.peos ?? null,
               }))
             : [],
         }

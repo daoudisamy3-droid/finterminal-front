@@ -1,0 +1,961 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/governance du back (main apres #1106, cache v4), application montee dans le processus, vrai EDGARService ; corps entiers ; lu le 2026-12-14 ; voir gen_governance_dirigeants_2026_12_14.py",
+  "PODD": {
+    "source": "edgar",
+    "data": {
+      "symbol": "PODD",
+      "source": "sec_edgar_def14a",
+      "proxy": {
+        "form": "DEF 14A",
+        "filed_date": "2026-04-06",
+        "accession_number": "0001140361-26-013333",
+        "entity_name": "INSULET CORP",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1145197/0001140361-26-013333-index.html"
+      },
+      "pay_ratio": {
+        "ratio": 213,
+        "ceo_compensation": null,
+        "median_employee_compensation": null,
+        "consistent": null,
+        "degraded_reason": "ceo_comp_mismatch"
+      },
+      "pay_vs_performance": {
+        "peo_name": "Ashley McEvoy",
+        "company_selected_measure": "Adjusted revenue",
+        "performance_measures": [
+          "Adjusted Revenue",
+          "Adjusted EBIT",
+          "Relative TSR"
+        ],
+        "years": [
+          {
+            "fiscal_year_end": "2021-12-31",
+            "peo_actually_paid_comp": 9120882.0,
+            "neo_avg_actually_paid_comp": 2613046.0,
+            "total_shareholder_return": 104.08,
+            "peer_group_tsr": 96.45,
+            "net_income": 16800000.0,
+            "company_selected_measure_value": 1091900000.0,
+            "peo_total_comp": 9723273.0,
+            "neo_avg_total_comp": 2585706.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2022-12-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": 4244342.0,
+            "total_shareholder_return": 115.16,
+            "peer_group_tsr": 76.75,
+            "net_income": 4600000.0,
+            "company_selected_measure_value": 1331000000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": 3375872.0,
+            "peos": [
+              {
+                "executive_member": "podd:JamesHollingsheadMember",
+                "peo_total_comp": 10817028.0,
+                "peo_actually_paid_comp": 16062320.0
+              },
+              {
+                "executive_member": "podd:ShaceyPetrovicMember",
+                "peo_total_comp": 15711252.0,
+                "peo_actually_paid_comp": 13495700.0
+              }
+            ],
+            "peo_unavailable_reason": "several_peos"
+          },
+          {
+            "fiscal_year_end": "2023-12-31",
+            "peo_actually_paid_comp": 12803863.0,
+            "neo_avg_actually_paid_comp": 351212.0,
+            "total_shareholder_return": 84.88,
+            "peer_group_tsr": 81.77,
+            "net_income": 206300000.0,
+            "company_selected_measure_value": 1689300000.0,
+            "peo_total_comp": 12379765.0,
+            "neo_avg_total_comp": 2840156.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2024-12-31",
+            "peo_actually_paid_comp": 32707769.0,
+            "neo_avg_actually_paid_comp": 6553447.0,
+            "total_shareholder_return": 102.13,
+            "peer_group_tsr": 81.07,
+            "net_income": 418300000.0,
+            "company_selected_measure_value": 2074100000.0,
+            "peo_total_comp": 13302350.0,
+            "neo_avg_total_comp": 3341659.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2025-12-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": 3860314.0,
+            "total_shareholder_return": 111.19,
+            "peer_group_tsr": 99.39,
+            "net_income": 247100000.0,
+            "company_selected_measure_value": 2662900000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": 3811666.0,
+            "peos": [
+              {
+                "executive_member": "podd:AshleyMcEvoyMember",
+                "peo_total_comp": 18858968.0,
+                "peo_actually_paid_comp": 25206415.0
+              },
+              {
+                "executive_member": "podd:JamesHollingsheadMember",
+                "peo_total_comp": 13224270.0,
+                "peo_actually_paid_comp": -32119390.0
+              }
+            ],
+            "peo_unavailable_reason": "several_peos"
+          }
+        ]
+      },
+      "executive_compensation": {
+        "years": [
+          2025
+        ],
+        "rows": [
+          {
+            "name": "Ashley McEvoyPresident and",
+            "title": "CEO",
+            "year": 2025,
+            "salary": 729808.0,
+            "bonus": null,
+            "stock_awards": 12958850.0,
+            "option_awards": 2999913.0,
+            "non_equity_incentive": 2031562.0,
+            "pension_change": null,
+            "other_compensation": 138836.0,
+            "total": 18858968.0
+          },
+          {
+            "name": "Flavia PeaseExecutive Vice President",
+            "title": "CFO",
+            "year": 2025,
+            "salary": 148500.0,
+            "bonus": 650000.0,
+            "stock_awards": 3582414.0,
+            "option_awards": 194229.0,
+            "non_equity_incentive": 249693.0,
+            "pension_change": null,
+            "other_compensation": 335925.0,
+            "total": 5160761.0
+          },
+          {
+            "name": "Eric BenjaminExecutive Vice President",
+            "title": "COO",
+            "year": 2025,
+            "salary": 596346.0,
+            "bonus": null,
+            "stock_awards": 2229233.0,
+            "option_awards": 712482.0,
+            "non_equity_incentive": 893710.0,
+            "pension_change": null,
+            "other_compensation": 30900.0,
+            "total": 4462671.0
+          },
+          {
+            "name": "John Kapples Senior Vice President",
+            "title": "General Counsel",
+            "year": 2025,
+            "salary": 526558.0,
+            "bonus": null,
+            "stock_awards": 1486245.0,
+            "option_awards": 474918.0,
+            "non_equity_incentive": 636600.0,
+            "pension_change": null,
+            "other_compensation": 10500.0,
+            "total": 3134820.0
+          },
+          {
+            "name": "Prem SinghSenior Vice",
+            "title": "President, Global Operations",
+            "year": 2025,
+            "salary": 442731.0,
+            "bonus": null,
+            "stock_awards": 1173307.0,
+            "option_awards": 374941.0,
+            "non_equity_incentive": 539439.0,
+            "pension_change": null,
+            "other_compensation": 10500.0,
+            "total": 2540918.0
+          },
+          {
+            "name": "James Hollingshead Former President and",
+            "title": "CEO",
+            "year": 2025,
+            "salary": 357492.0,
+            "bonus": null,
+            "stock_awards": 8597218.0,
+            "option_awards": 2049900.0,
+            "non_equity_incentive": 781752.0,
+            "pension_change": null,
+            "other_compensation": 1437908.0,
+            "total": 13224270.0
+          },
+          {
+            "name": "Ana ChadwickFormer Executive Vice President",
+            "title": "CFO",
+            "year": 2025,
+            "salary": 653019.0,
+            "bonus": null,
+            "stock_awards": 2150790.0,
+            "option_awards": 687409.0,
+            "non_equity_incentive": 902540.0,
+            "pension_change": null,
+            "other_compensation": 10500.0,
+            "total": 4404259.0
+          },
+          {
+            "name": "Mark FieldFormer Senior Vice President",
+            "title": "CTO",
+            "year": 2025,
+            "salary": 118308.0,
+            "bonus": null,
+            "stock_awards": 1720739.0,
+            "option_awards": 549927.0,
+            "non_equity_incentive": 132674.0,
+            "pension_change": null,
+            "other_compensation": 644917.0,
+            "total": 3166565.0
+          }
+        ]
+      },
+      "director_compensation": {
+        "rows": [
+          {
+            "name": "Luciana Borio",
+            "fees_earned": 92500.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 342238.0
+          },
+          {
+            "name": "Wayne A. I. Frederick",
+            "fees_earned": 104457.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 354195.0
+          },
+          {
+            "name": "Jessica Hopfield",
+            "fees_earned": 80543.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 330281.0
+          },
+          {
+            "name": "Robert L. Huffines",
+            "fees_earned": 14443.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 149306.0
+          },
+          {
+            "name": "Michael R. Minogue",
+            "fees_earned": 82500.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 332238.0
+          },
+          {
+            "name": "Flavia H. Pease",
+            "fees_earned": 61162.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 310900.0
+          },
+          {
+            "name": "Timothy J. Scannell",
+            "fees_earned": 183254.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 432992.0
+          },
+          {
+            "name": "Timothy C. Stonesifer",
+            "fees_earned": 95000.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 344738.0
+          },
+          {
+            "name": "Elizabeth H. Weatherman",
+            "fees_earned": 95978.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 345716.0
+          }
+        ]
+      },
+      "voting_proposals": [
+        {
+          "number": "1",
+          "description": "Election of Directors",
+          "proposal_type": "director_election",
+          "board_recommendation": null
+        },
+        {
+          "number": "2",
+          "description": "Non-Binding Advisory Vote to Approve Executive Compensation",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": null
+        },
+        {
+          "number": "3",
+          "description": "Ratification Independent Registered Public Accounting Firm Appointment",
+          "proposal_type": "auditor_ratification",
+          "board_recommendation": null
+        }
+      ],
+      "insider_trading_policy": {
+        "adopted": true
+      },
+      "award_timing": {
+        "mnpi_considered": false,
+        "dates_predetermined": true,
+        "mnpi_disclosure_timed_for_comp_value": false,
+        "awards_close_to_mnpi_status": "none_declared",
+        "awards_close_to_mnpi_total": 0,
+        "awards_close_to_mnpi": []
+      },
+      "peer_group_composition": {
+        "text": "The following graph compares the compensation actually paid to our PEOs and the average of compensation actually paid to our Other NEOs with Insulet's cumulative total shareholder return (\"PODD TSR\") and the cumulative total shareholder return of the Nasdaq Healthcare Index (\"IXHC TSR\"). The PODD TSR and the IXHC TSR assume that $100 was invested beginning on December 31, 2020. The PODD TSR declined from December 31, 2022 to December 31, 2023, recovered from December 31, 2023 to December 31, 2024 and continued to increase from December 31, 2024 to December 31, 2025.",
+        "truncated": false,
+        "chars": 572
+      },
+      "coverage": {
+        "pay_ratio": true,
+        "pay_vs_performance_years": 5,
+        "executive_compensation_rows": 8,
+        "director_compensation_rows": 9,
+        "voting_proposals": 3,
+        "proposals_with_recommendation": 0,
+        "awards_close_to_mnpi_rows": 0
+      },
+      "counters": {
+        "parse_failed": 0,
+        "rows_without_amounts": 0,
+        "degraded_fields": [
+          "ceo_compensation"
+        ]
+      },
+      "unavailable_reason": null,
+      "disclaimer": "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, telles que publiées par l'émetteur. Le pay ratio et la rémunération portent sur un seul exercice — celui du proxy ; la série pay-vs-performance porte sur les exercices que ce même dépôt couvre. La politique de trading des initiés, le calendrier des attributions et la composition des pairs sont les valeurs balisées par l'émetteur ; non balisé = null, jamais « non ». Aucun retraitement, aucun classement, aucun avis.",
+      "cik_source": {
+        "cik": "0001145197",
+        "entity_name": "INSULET CORP",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      },
+      "meeting_votes": {
+        "form": "8-K",
+        "filing_date": "2026-05-21",
+        "accession_number": "0001145197-26-000121",
+        "items": [
+          "5.03",
+          "5.07",
+          "9.01"
+        ],
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1145197/0001145197-26-000121-index.html",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000121/podd-20260520.htm",
+        "tables_only": true,
+        "results_total": 5,
+        "results": [
+          {
+            "label": "Luciana Borio",
+            "label_source": "table",
+            "group": null,
+            "for": 54932478,
+            "against": null,
+            "withheld": 3839506,
+            "abstain": null,
+            "broker_non_votes": 3010989,
+            "pct_published": null
+          },
+          {
+            "label": "Michael R. Minogue",
+            "label_source": "table",
+            "group": null,
+            "for": 53556772,
+            "against": null,
+            "withheld": 5215212,
+            "abstain": null,
+            "broker_non_votes": 3010989,
+            "pct_published": null
+          },
+          {
+            "label": "Timothy C. Stonesifer",
+            "label_source": "table",
+            "group": null,
+            "for": 56089161,
+            "against": null,
+            "withheld": 2682823,
+            "abstain": null,
+            "broker_non_votes": 3010989,
+            "pct_published": null
+          },
+          {
+            "label": "Advisory Vote on Executive Compensation – Say on Pay",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 53440320,
+            "against": 4660842,
+            "withheld": null,
+            "abstain": 670822,
+            "broker_non_votes": 3010989,
+            "pct_published": null
+          },
+          {
+            "label": "Ratification of the appointment of PricewaterhouseCoopers LLP as the Company's independent registered public accounting firm for the fiscal year ending December",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 61725383,
+            "against": 30400,
+            "withheld": null,
+            "abstain": 27190,
+            "broker_non_votes": null,
+            "pct_published": null
+          }
+        ],
+        "frequency": [],
+        "rows_not_read": 0,
+        "note": "Résultats lus dans les tableaux du dernier 8-K (item 5.07), tels que publiés. Une résolution dont les voix sont écrites en phrases n'est pas servie. Aucune issue (adoptée, rejetée) n'est déduite ni recopiée ; un pourcentage n'est servi que s'il est publié."
+      },
+      "meeting_votes_unavailable_reason": null
+    },
+    "symbol": "PODD",
+    "family": "governance",
+    "proxy_contests": null,
+    "proxy_contests_unavailable_reason": "store_unreachable"
+  },
+  "TMDX": {
+    "source": "edgar",
+    "data": {
+      "symbol": "TMDX",
+      "source": "sec_edgar_def14a",
+      "proxy": {
+        "form": "DEF 14A",
+        "filed_date": "2026-04-10",
+        "accession_number": "0001193125-26-150357",
+        "entity_name": "TransMedics Group, Inc.",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1756262/0001193125-26-150357-index.html"
+      },
+      "pay_ratio": {
+        "ratio": 86,
+        "ceo_compensation": null,
+        "median_employee_compensation": null,
+        "consistent": null,
+        "degraded_reason": null
+      },
+      "pay_vs_performance": {
+        "peo_name": "Waleed H. Hassanein, M.D.",
+        "company_selected_measure": "Revenue",
+        "performance_measures": [
+          "Revenue target of $545M",
+          "Initiation of a US Lung clinical program and enrolling approximately 150 OCS cases by December 31, 2025",
+          "Initiation of a US Heart clinical program and enrolling approximately 150 heart cases by December 31, 2025",
+          "Initiation of OCS Liver NOP programs in six new US liver centers by December 31, 2025",
+          "Maintain positive EBITDA for all four quarters of 2025",
+          "Launch of NOP Connect to manage all NOP services by June 30, 2025",
+          "Establish OCS NOP program in two countries outside the United States by December 31, 2025",
+          "Complete MES and Workday headcount planning modules by September 30, 2025 and develop business digital transformation roadmap by December 31, 2025",
+          "Complete the architectural design of the fully-automated and remote-controlled OCS NextGen Tech platform and initiate key third-party developers by December 31, 2025",
+          "Complete the architectural design of OCS Kidney by December 31, 2025."
+        ],
+        "years": [
+          {
+            "fiscal_year_end": "2021-12-31",
+            "peo_actually_paid_comp": 5172951.0,
+            "neo_avg_actually_paid_comp": 1070396.0,
+            "total_shareholder_return": 96.28,
+            "peer_group_tsr": 96.45,
+            "net_income": -44200000.0,
+            "company_selected_measure_value": 30300000.0,
+            "peo_total_comp": 7370365.0,
+            "neo_avg_total_comp": 1441564.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2022-12-31",
+            "peo_actually_paid_comp": 25221304.0,
+            "neo_avg_actually_paid_comp": 4539307.0,
+            "total_shareholder_return": 310.15,
+            "peer_group_tsr": 76.75,
+            "net_income": -36200000.0,
+            "company_selected_measure_value": 93500000.0,
+            "peo_total_comp": 3287862.0,
+            "neo_avg_total_comp": 958883.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2023-12-31",
+            "peo_actually_paid_comp": 12840624.0,
+            "neo_avg_actually_paid_comp": 3227815.0,
+            "total_shareholder_return": 396.63,
+            "peer_group_tsr": 81.77,
+            "net_income": -25000000.0,
+            "company_selected_measure_value": 241600000.0,
+            "peo_total_comp": 6758070.0,
+            "neo_avg_total_comp": 2493824.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2024-12-31",
+            "peo_actually_paid_comp": 9626783.0,
+            "neo_avg_actually_paid_comp": 2398149.0,
+            "total_shareholder_return": 313.32,
+            "peer_group_tsr": 81.07,
+            "net_income": 35500000.0,
+            "company_selected_measure_value": 441500000.0,
+            "peo_total_comp": 8199136.0,
+            "neo_avg_total_comp": 2983724.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          },
+          {
+            "fiscal_year_end": "2025-12-31",
+            "peo_actually_paid_comp": 26167148.0,
+            "neo_avg_actually_paid_comp": 5117411.0,
+            "total_shareholder_return": 611.31,
+            "peer_group_tsr": 99.39,
+            "net_income": 190300000.0,
+            "company_selected_measure_value": 605500000.0,
+            "peo_total_comp": 10915533.0,
+            "neo_avg_total_comp": 2410842.0,
+            "peos": null,
+            "peo_unavailable_reason": null
+          }
+        ]
+      },
+      "executive_compensation": {
+        "years": [
+          2023,
+          2024
+        ],
+        "rows": [
+          {
+            "name": "Waleed H. Hassanein",
+            "title": "President & CEO",
+            "year": 2024,
+            "salary": 688462.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 1400000.0,
+            "pension_change": null,
+            "other_compensation": 14250.0,
+            "total": 8199136.0
+          },
+          {
+            "name": "Waleed H. Hassanein",
+            "title": "President & CEO",
+            "year": 2023,
+            "salary": 633846.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 1170000.0,
+            "pension_change": null,
+            "other_compensation": 13650.0,
+            "total": 6758070.0
+          },
+          {
+            "name": "Gerardo Hernandez",
+            "title": "CFO",
+            "year": 2024,
+            "salary": 17308.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 1757472.0
+          },
+          {
+            "name": "Tamer Khayal",
+            "title": "M.D. Former Chief Commercial Officer",
+            "year": 2024,
+            "salary": 474231.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 577800.0,
+            "pension_change": null,
+            "other_compensation": 14250.0,
+            "total": 3077769.0
+          },
+          {
+            "name": "Tamer Khayal",
+            "title": "M.D. Former Chief Commercial Officer",
+            "year": 2023,
+            "salary": 445962.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 450000.0,
+            "pension_change": null,
+            "other_compensation": 4146.0,
+            "total": 2630508.0
+          },
+          {
+            "name": "Nicholas Corcoran Senior Vice",
+            "title": "President of Supply Chain and Operations",
+            "year": 2024,
+            "salary": 421154.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 391500.0,
+            "pension_change": null,
+            "other_compensation": 14250.0,
+            "total": 2724567.0
+          },
+          {
+            "name": "Nicholas Corcoran Senior Vice",
+            "title": "President of Supply Chain and Operations",
+            "year": 2023,
+            "salary": 338942.0,
+            "bonus": 100000.0,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 300000.0,
+            "pension_change": null,
+            "other_compensation": 73129.0,
+            "total": 2517432.0
+          },
+          {
+            "name": "Anil Ranganath Former Senior Vice President",
+            "title": "General Counsel",
+            "year": 2024,
+            "salary": 400000.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 180000.0,
+            "pension_change": null,
+            "other_compensation": 14250.0,
+            "total": 594250.0
+          },
+          {
+            "name": "Anil Ranganath Former Senior Vice President",
+            "title": "General Counsel",
+            "year": 2023,
+            "salary": 215385.0,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": null,
+            "non_equity_incentive": 180000.0,
+            "pension_change": null,
+            "other_compensation": 5181.0,
+            "total": 2187342.0
+          }
+        ]
+      },
+      "director_compensation": {
+        "rows": []
+      },
+      "voting_proposals": [
+        {
+          "number": "1",
+          "description": "Election of Directors",
+          "proposal_type": "director_election",
+          "board_recommendation": null
+        },
+        {
+          "number": "2",
+          "description": "Advisory Vote on Executive Compensation",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": null
+        },
+        {
+          "number": "3",
+          "description": "Amendment to the TransMedics Group, Inc.",
+          "proposal_type": "company_proposal",
+          "board_recommendation": null
+        },
+        {
+          "number": "4",
+          "description": "Ratification of the Appointment of Independent Registered Public Accounting Firm",
+          "proposal_type": "auditor_ratification",
+          "board_recommendation": null
+        }
+      ],
+      "insider_trading_policy": {
+        "adopted": true
+      },
+      "award_timing": {
+        "mnpi_considered": null,
+        "dates_predetermined": null,
+        "mnpi_disclosure_timed_for_comp_value": false,
+        "awards_close_to_mnpi_status": "published",
+        "awards_close_to_mnpi_total": 5,
+        "awards_close_to_mnpi": [
+          {
+            "executive_member": "tmdx:AnilRanganathMember",
+            "award_type_member": null,
+            "published_text": "Anil Ranganath",
+            "fact_date": "2025-02-24",
+            "exercise_price": 77.12,
+            "grant_date_fair_value": 433823.0,
+            "underlying_securities": 8479.0,
+            "market_price_change_as_tagged": 3.47
+          },
+          {
+            "executive_member": "tmdx:GerardoHernandezMember",
+            "award_type_member": null,
+            "published_text": "Gerardo Hernandez",
+            "fact_date": "2025-02-24",
+            "exercise_price": 77.12,
+            "grant_date_fair_value": 271120.0,
+            "underlying_securities": 5299.0,
+            "market_price_change_as_tagged": 3.47
+          },
+          {
+            "executive_member": "tmdx:NicholasCorcoranMember",
+            "award_type_member": null,
+            "published_text": "Nicholas Corcoran",
+            "fact_date": "2025-02-24",
+            "exercise_price": 77.12,
+            "grant_date_fair_value": 976166.0,
+            "underlying_securities": 19079.0,
+            "market_price_change_as_tagged": null
+          },
+          {
+            "executive_member": "tmdx:TamerKhayalMdMember",
+            "award_type_member": null,
+            "published_text": "Tamer Khayal, M.D.",
+            "fact_date": "2025-02-24",
+            "exercise_price": 77.12,
+            "grant_date_fair_value": 1355805.0,
+            "underlying_securities": 26499.0,
+            "market_price_change_as_tagged": 3.47
+          },
+          {
+            "executive_member": "tmdx:WaleedHHassaneinMdMember",
+            "award_type_member": null,
+            "published_text": "Waleed H. Hassanein, M.D.",
+            "fact_date": "2025-02-25",
+            "exercise_price": 73.0,
+            "grant_date_fair_value": 4360147.0,
+            "underlying_securities": 90185.0,
+            "market_price_change_as_tagged": 3.47
+          }
+        ]
+      },
+      "peer_group_composition": {
+        "text": "The peer group total shareholder return set forth in this table utilizes the Nasdaq Healthcare Index (IXHC), which we also utilize in the stock performance graph required by Item 201(e) of Regulation S-K included in our Annual Report on Form 10-K for the year ended December 31, 2025. The return of this index is calculated assuming reinvestment of dividends during the period presented.",
+        "truncated": false,
+        "chars": 387
+      },
+      "coverage": {
+        "pay_ratio": true,
+        "pay_vs_performance_years": 5,
+        "executive_compensation_rows": 9,
+        "director_compensation_rows": 0,
+        "voting_proposals": 4,
+        "proposals_with_recommendation": 0,
+        "awards_close_to_mnpi_rows": 5
+      },
+      "counters": {
+        "parse_failed": 0,
+        "rows_without_amounts": 0,
+        "degraded_fields": []
+      },
+      "unavailable_reason": null,
+      "disclaimer": "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, telles que publiées par l'émetteur. Le pay ratio et la rémunération portent sur un seul exercice — celui du proxy ; la série pay-vs-performance porte sur les exercices que ce même dépôt couvre. La politique de trading des initiés, le calendrier des attributions et la composition des pairs sont les valeurs balisées par l'émetteur ; non balisé = null, jamais « non ». Aucun retraitement, aucun classement, aucun avis.",
+      "cik_source": {
+        "cik": "0001756262",
+        "entity_name": "TransMedics Group, Inc.",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      },
+      "meeting_votes": {
+        "form": "8-K",
+        "filing_date": "2026-05-21",
+        "accession_number": "0001193125-26-234440",
+        "items": [
+          "5.07",
+          "9.01"
+        ],
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1756262/0001193125-26-234440-index.html",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/1756262/000119312526234440/d79022d8k.htm",
+        "tables_only": true,
+        "results_total": 11,
+        "results": [
+          {
+            "label": "Waleed Hassanein, M.D",
+            "label_source": "table",
+            "group": null,
+            "for": 23925335,
+            "against": 122999,
+            "withheld": null,
+            "abstain": 15389,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "James R. Tobin",
+            "label_source": "table",
+            "group": null,
+            "for": 23594322,
+            "against": 453100,
+            "withheld": null,
+            "abstain": 16301,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "Edward M. Basile",
+            "label_source": "table",
+            "group": null,
+            "for": 22395787,
+            "against": 1651466,
+            "withheld": null,
+            "abstain": 16470,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "Thomas J. Gunderson",
+            "label_source": "table",
+            "group": null,
+            "for": 23667347,
+            "against": 380233,
+            "withheld": null,
+            "abstain": 16143,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "Edwin M. Kania, Jr.",
+            "label_source": "table",
+            "group": null,
+            "for": 23603708,
+            "against": 443438,
+            "withheld": null,
+            "abstain": 16577,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "Stephanie Lovell",
+            "label_source": "table",
+            "group": null,
+            "for": 23932921,
+            "against": 111757,
+            "withheld": null,
+            "abstain": 19045,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "Merilee Raines",
+            "label_source": "table",
+            "group": null,
+            "for": 23908647,
+            "against": 140715,
+            "withheld": null,
+            "abstain": 14361,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": "David Weill, M.D.",
+            "label_source": "table",
+            "group": null,
+            "for": 23842978,
+            "against": 204717,
+            "withheld": null,
+            "abstain": 16028,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": null,
+            "label_source": null,
+            "group": null,
+            "for": 22871647,
+            "against": 1161181,
+            "withheld": null,
+            "abstain": 30895,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": null,
+            "label_source": null,
+            "group": null,
+            "for": 17265369,
+            "against": 6758882,
+            "withheld": null,
+            "abstain": 39472,
+            "broker_non_votes": 4632985,
+            "pct_published": null
+          },
+          {
+            "label": null,
+            "label_source": null,
+            "group": null,
+            "for": 28030696,
+            "against": 648359,
+            "withheld": null,
+            "abstain": 17653,
+            "broker_non_votes": null,
+            "pct_published": null
+          }
+        ],
+        "frequency": [],
+        "rows_not_read": 0,
+        "note": "Résultats lus dans les tableaux du dernier 8-K (item 5.07), tels que publiés. Une résolution dont les voix sont écrites en phrases n'est pas servie. Aucune issue (adoptée, rejetée) n'est déduite ni recopiée ; un pourcentage n'est servi que s'il est publié."
+      },
+      "meeting_votes_unavailable_reason": null
+    },
+    "symbol": "TMDX",
+    "family": "governance",
+    "proxy_contests": null,
+    "proxy_contests_unavailable_reason": "store_unreachable"
+  }
+}
