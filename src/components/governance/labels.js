@@ -10,6 +10,13 @@ export const DEGRADED_REASON_LABELS = {
     'Le dépôt donne deux montants différents pour la rémunération du dirigeant — chiffre retiré',
 };
 
+// Même règle pour le salaire médian (`median_unavailable_reason`, back D173) :
+// `ABBV` lisait 100 $, `RS` la paie d'un autre.
+export const MEDIAN_REASON_LABELS = {
+  ratio_mismatch:
+    'Le montant lu dans le dépôt ne s’accorde ni avec le ratio publié ni avec la paie du dirigeant — chiffre retiré',
+};
+
 // Nature de la résolution soumise au vote.
 export const PROPOSAL_TYPE_LABELS = {
   director_election: 'Élection des administrateurs',

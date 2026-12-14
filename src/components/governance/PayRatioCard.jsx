@@ -1,6 +1,6 @@
 import { AlertTriangle } from 'lucide-react';
 import { formatLargeNumber, formatNumber } from '../../utils/format';
-import { DEGRADED_REASON_LABELS } from './labels';
+import { DEGRADED_REASON_LABELS, MEDIAN_REASON_LABELS } from './labels';
 
 // Montants toujours en dollars : la gate back est US-only et les proxies SEC
 // sont libellés en USD. Passer par `profile.currency` afficherait « € » sur
@@ -46,6 +46,9 @@ export default function PayRatioCard({ payRatio }) {
     ? DEGRADED_REASON_LABELS[degradedReason] ?? null
     : null;
 
+  const medianLabel =
+    MEDIAN_REASON_LABELS[payRatio?.medianUnavailableReason] ?? null;
+
   return (
     <div className="bg-bg-card border border-border rounded-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -82,7 +85,11 @@ export default function PayRatioCard({ payRatio }) {
           value={ceo}
           fallbackNote={ceo === null ? degradedLabel : null}
         />
-        <Amount label="Salaire médian employé" value={median} />
+        <Amount
+          label="Salaire médian employé"
+          value={median}
+          fallbackNote={median === null ? medianLabel : null}
+        />
       </div>
     </div>
   );
