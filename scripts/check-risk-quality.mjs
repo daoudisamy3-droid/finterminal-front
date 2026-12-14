@@ -451,7 +451,7 @@ check('JPM Beneish : aucune variable', j25.beneish.variables.every((v) => v.miss
 console.log('\n/quality — RIO (IFRS, 20-F)');
 const qr = qualityView(QUALITY.RIO);
 check('IFRS, USD', [qr.taxonomy, qr.currency], ['IFRS', 'USD']);
-check('cours non demandés : pas de nombre d’actions domestique', qr.marketData.reason.startsWith('non demandés : l’émetteur ne publie pas'), true);
+check('cours non demandés : déposant étranger', qr.marketData.reason.startsWith('non demandés : déposant étranger'), true);
 const r25 = yearDetail(qr, 2025);
 check('Piotroski partiel 4 / 7', [r25.piotroski.status, r25.piotroski.scoreLine, r25.piotroski.evaluatedLine], [
   'partial',
@@ -541,6 +541,20 @@ check(
   'Dénominateur nul ou négatif pour GMI, DEPI : le score n’est pas défini.'
 );
 check('raison inconnue : rien', qualityLabels.qualityReasonLabel('xyz'), null);
+// D169 : trois causes distinctes d'un cours non demandé faute de nombre d'actions,
+// servies dans `market_data.reason` et dans `altman.z.reason`.
+for (const [code, depositor] of [
+  ['no_domestic_share_count', 'déposant étranger (20-F / 40-F)'],
+  ['no_period_end_share_count', 'déposant américain (10-K)'],
+  ['share_count_filed_is_issued_shares', 'déposant américain (10-K)'],
+]) {
+  check(
+    `${code} : en-tête, non demandés et le déposant`,
+    qualityLabels.marketDataReasonLabel(code)?.startsWith(`non demandés : ${depositor}`),
+    true
+  );
+  check(`${code} : phrase sous le Z`, qualityLabels.qualityReasonLabel(code)?.endsWith('.'), true);
+}
 check('200 sans exercice : état vide', qualityView({ source: 'edgar', data: { ...QUALITY.AAPL.data, years: [] } }).state, 'empty');
 
 console.log('\nVocabulaire : aucun mot de verdict');
