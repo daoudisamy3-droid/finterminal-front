@@ -7,6 +7,9 @@ import {
   FUND_JOURNAL_EMPTY,
   FUND_NOT_A_PORTFOLIO,
   FUND_PAGE_TITLE,
+  FUND_REFUSALS_EMPTY,
+  FUND_REFUSALS_INTRO,
+  FUND_REFUSALS_TITLE,
   FUND_STATES,
 } from '../components/fund/fundLabels';
 import {
@@ -17,7 +20,7 @@ import {
   useFundProposals,
   useFundScorecard,
 } from '../hooks/useFundBook';
-import { proposalsView } from '../utils/fundProposals';
+import { proposalsView, refusalsView } from '../utils/fundProposals';
 import { committeeView, rankingView, scoresView } from '../utils/fundCommittee';
 import {
   FUND_EMPTY,
@@ -108,11 +111,75 @@ function BookPanel() {
 function ProposalsPanel() {
   const journal = useFundProposals();
   const journalV = proposalsView(journal.data, journal);
+  const refusalsV = refusalsView(journal.data, journal);
   return (
-    <section>
-      <h2 className="text-base font-semibold mb-3">Journal des propositions</h2>
-      <Journal view={journalV} />
+    <>
+      <section>
+        <h2 className="text-base font-semibold mb-3">Journal des propositions</h2>
+        <Journal view={journalV} />
+      </section>
+      {refusalsV && <Refusals view={refusalsV} />}
+    </>
+  );
+}
+
+/** Les achats refusés : une ligne par refus, sa preuve servie dessous. */
+function Refusals({ view }) {
+  return (
+    <section aria-labelledby="achats-refuses">
+      <h2 id="achats-refuses" className="text-base font-semibold">{FUND_REFUSALS_TITLE}</h2>
+      <p className="text-xs text-text-secondary mt-1 mb-3">{FUND_REFUSALS_INTRO}</p>
+      {view.state !== FUND_READY ? (
+        <NonContent view={view} emptyState={FUND_REFUSALS_EMPTY} />
+      ) : (
+        <div className="space-y-3">
+          <p className={`text-xs ${view.truncated ? 'text-text-primary' : 'text-text-secondary'}`}>
+            {view.window}
+          </p>
+          <div className="overflow-x-auto border border-border rounded-card">
+            <table className="w-full text-sm">
+              <thead className="bg-bg-card text-text-secondary text-xs">
+                <tr>
+                  {['Refusé le', 'Titre', 'Poste', 'Montant fictif', 'Motif'].map((h) => (
+                    <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {view.rows.map((row) => (
+                  <RefusalRow key={row.key} row={row} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </section>
+  );
+}
+
+function RefusalRow({ row }) {
+  return (
+    <>
+      <tr className="border-t border-border align-top">
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{row.stamp}</td>
+        <td className="px-3 py-2 font-mono">{row.symbol}</td>
+        <td className="px-3 py-2">{row.role}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{row.notional}</td>
+        <td className="px-3 py-2">
+          {row.motifs.map((m) => (
+            <span key={m} className="block">{m}</span>
+          ))}
+        </td>
+      </tr>
+      <tr>
+        <td colSpan={5} className="px-3 pb-2 text-xs text-text-secondary">
+          {row.details.map((d) => (
+            <span key={d} className="block break-words">{d}</span>
+          ))}
+        </td>
+      </tr>
+    </>
   );
 }
 

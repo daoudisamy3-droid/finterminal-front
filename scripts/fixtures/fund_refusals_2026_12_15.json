@@ -1,0 +1,184 @@
+{
+  "_provenance": "route reelle get_fund_proposals et porte reelle refusal_reasons du back sur base SQLite d'exemple (gen_fund_refusals_2026_12_15.py) ; prod_sans_bloc = reponse de production lue par le MCP le 2026-12-15, avant le deploiement de R90",
+  "refus": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [],
+      "window": {
+        "rows_available": 0,
+        "rows_served": 0,
+        "truncated": false,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      },
+      "refusals": {
+        "rows": [
+          {
+            "id": 4,
+            "refused_at": "2026-12-14T21:00:00",
+            "symbol": "EXC.T",
+            "role": "analyste-tech",
+            "notional_eur": 1000.0,
+            "motifs": [
+              "exclusion_non_verifiable",
+              "statut_illisible"
+            ],
+            "detail": "EXC.T absent de l'univers, jamais rapproché des listes | statut charia illisible (store_unreachable)"
+          },
+          {
+            "id": 3,
+            "refused_at": "2026-12-11T14:00:00",
+            "symbol": "EXD",
+            "role": "analyste-sante",
+            "notional_eur": 500.0,
+            "motifs": [
+              "statut_douteux",
+              "statut_perime"
+            ],
+            "detail": "statut saisi QUESTIONABLE, vérifié le 2026-08-01 | statut vérifié le 2026-08-01, périmé depuis 46 j"
+          },
+          {
+            "id": 2,
+            "refused_at": "2026-12-10T14:00:00",
+            "symbol": "EXB",
+            "role": "analyste-energie",
+            "notional_eur": 1000.0,
+            "motifs": [
+              "statut_absent"
+            ],
+            "detail": "aucun statut charia saisi pour EXB"
+          },
+          {
+            "id": 1,
+            "refused_at": "2026-12-09T14:00:00",
+            "symbol": "EXA",
+            "role": "analyste-tech",
+            "notional_eur": 1000.0,
+            "motifs": [
+              "exclu"
+            ],
+            "detail": "afsc : Exemple Armement SA (Exemple : motif publié par la liste, liste du 2025-07-31)"
+          }
+        ],
+        "rows_available": 4,
+        "rows_served": 4,
+        "truncated": false
+      }
+    },
+    "family": "fund"
+  },
+  "truncated": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [],
+      "window": {
+        "rows_available": 0,
+        "rows_served": 0,
+        "truncated": false,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      },
+      "refusals": {
+        "rows": [
+          {
+            "id": 4,
+            "refused_at": "2026-12-14T21:00:00",
+            "symbol": "EXC.T",
+            "role": "analyste-tech",
+            "notional_eur": 1000.0,
+            "motifs": [
+              "exclusion_non_verifiable",
+              "statut_illisible"
+            ],
+            "detail": "EXC.T absent de l'univers, jamais rapproché des listes | statut charia illisible (store_unreachable)"
+          },
+          {
+            "id": 3,
+            "refused_at": "2026-12-11T14:00:00",
+            "symbol": "EXD",
+            "role": "analyste-sante",
+            "notional_eur": 500.0,
+            "motifs": [
+              "statut_douteux",
+              "statut_perime"
+            ],
+            "detail": "statut saisi QUESTIONABLE, vérifié le 2026-08-01 | statut vérifié le 2026-08-01, périmé depuis 46 j"
+          }
+        ],
+        "rows_available": 4,
+        "rows_served": 2,
+        "truncated": true
+      }
+    },
+    "family": "fund"
+  },
+  "aucun": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [],
+      "window": {
+        "rows_available": 0,
+        "rows_served": 0,
+        "truncated": false,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      },
+      "refusals": {
+        "rows": [],
+        "rows_available": 0,
+        "rows_served": 0,
+        "truncated": false
+      }
+    },
+    "family": "fund"
+  },
+  "unreachable": {
+    "source": "none",
+    "data": {
+      "unavailable_reason": "store_unreachable"
+    },
+    "family": "fund"
+  },
+  "prod_sans_bloc": {
+    "source": "fund_journal",
+    "data": {
+      "proposals": [],
+      "window": {
+        "rows_available": 0,
+        "rows_served": 0,
+        "truncated": false,
+        "role": null,
+        "symbol": null
+      },
+      "write_path": {
+        "script": "python -m scripts.record_proposal",
+        "mcp_write_tool": null,
+        "http_write_route": null,
+        "timestamp_source": "database_server_clock",
+        "append_only": true
+      }
+    },
+    "family": "fund"
+  }
+}

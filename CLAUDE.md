@@ -2195,6 +2195,10 @@ Vue `reactions` de `CalendarTab` (`/actions/:s/evenements/reactions`), seule à 
 
 `signal.window_start` / `window_end` (back `edgar_smart_money.py`) sont les dates de la première et de la dernière transaction comptée, malgré leur nom ; la période lue est `window_days_effective`, comptée sur la date de dépôt. `InsiderStatsCard` écrit les deux à part (« Période lue » / « Transactions comptées »), une seule date quand elles sont égales, rien sans transaction, « — » sans durée servie. `tests/initiesPeriodeLue.test.jsx`, sur les fixtures de la vraie route de F92 et F123 (SPG : un seul jour ; TSM : tronquée).
 
+### Fonds › Propositions — les achats refusés (F134)
+
+Sous le journal, sur le bloc `refusals` du MÊME `/fund/proposals` (back R90) : aucune requête de plus. `refusalsView` (`utils/fundProposals.js`), table `FUND_REFUSAL_MOTIFS`, `tests/achatsRefuses.test.jsx`, fixture de la vraie route et de la vraie porte (`gen_fund_refusals_2026_12_15.py`). Règles : les motifs « pas pu vérifier » ne se lisent jamais « exclu » ; la preuve est la chaîne servie ; motif inconnu = son code ; clé absente (serveur d'avant R90) ou enveloppe illisible = rien, jamais « aucun achat refusé ».
+
 ## Git
 
 Work happens on `feat/<slug>` or `fix/<slug>` branches merged into `main` via PR. Commit subjects are lowercase conventional-commit style with a descriptive tail, e.g. `fix: smart money tab consumes edgar shape, renders signal block, 4 distinct states`.

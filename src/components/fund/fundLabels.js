@@ -48,6 +48,31 @@ export const FUND_JOURNAL_EMPTY = {
     'La base a répondu : le journal est vide. Une proposition s’inscrit par un script local, jamais depuis cette page.',
 };
 
+/** Les achats refusés par la porte de conformité (R90, F134). */
+export const FUND_REFUSALS_TITLE = 'Achats refusés';
+
+export const FUND_REFUSALS_INTRO =
+  'Avant chaque achat fictif, le titre est cherché sur les listes d’exclusion publiées et son statut charia saisi est lu. Un refus n’ouvre aucune ligne et n’entre dans aucune note.';
+
+/**
+ * Les motifs de `fund_compliance.MOTIFS`. Les deux « pas pu vérifier » ne
+ * disent jamais « exclu » : ne pas savoir n'est pas une accusation.
+ */
+export const FUND_REFUSAL_MOTIFS = {
+  exclu: 'Titre exclu',
+  exclusion_non_verifiable: 'Listes d’exclusion : pas pu vérifier',
+  statut_absent: 'Aucun statut charia saisi',
+  statut_non_conforme: 'Statut charia non conforme',
+  statut_perime: 'Statut charia périmé',
+  statut_douteux: 'Statut charia douteux',
+  statut_illisible: 'Statut charia : pas pu vérifier',
+};
+
+export const FUND_REFUSALS_EMPTY = {
+  title: 'Aucun achat refusé',
+  detail: 'La base a répondu : aucun refus n’est inscrit.',
+};
+
 /**
  * Le comité noté (`/fund/committee*`). Haussier et baissier sont les deux
  * côtés d'un débat tiré au sort, pas un avis sur le titre.
