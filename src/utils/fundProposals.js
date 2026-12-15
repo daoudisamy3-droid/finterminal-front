@@ -31,7 +31,7 @@ import {
   eur,
   readEnvelope,
 } from './fundBook.js';
-import { FUND_PROPOSAL_ACTIONS } from '../components/fund/fundLabels.js';
+import { FUND_PROPOSAL_ACTIONS, FUND_REFUSAL_MOTIFS } from '../components/fund/fundLabels.js';
 
 const isMissing = (v) => v === null || v === undefined || Number.isNaN(v);
 
@@ -101,6 +101,49 @@ export function writePathText(wp) {
     parts.push('Une ligne inscrite n’est jamais modifiée ni supprimée.');
   }
   return parts.length ? parts.join(' ') : null;
+}
+
+/** Un refus. Un motif inconnu garde son code ; la preuve est la chaîne servie. */
+export function refusalRowView(r) {
+  return {
+    key: r.id,
+    stamp: servedStamp(r.refused_at),
+    symbol: r.symbol ?? '—',
+    role: r.role ?? '—',
+    notional: eur(r.notional_eur),
+    motifs: (Array.isArray(r.motifs) ? r.motifs : []).map((m) => FUND_REFUSAL_MOTIFS[m] ?? m),
+    // Une preuve par motif, jointes par « | » à l'écriture.
+    details: typeof r.detail === 'string' ? r.detail.split(' | ') : [],
+  };
+}
+
+export function refusalsWindowText(block) {
+  const n = block.rows_served;
+  if (block.truncated === true) {
+    return `${formatNumber(n, 0)} refus affichés sur ${formatNumber(block.rows_available, 0)} : les plus anciens ne sont pas affichés.`;
+  }
+  return `${formatNumber(n, 0)} refus, du plus récent au plus ancien.`;
+}
+
+/**
+ * Les achats refusés, portés par le MÊME payload que le journal (`refusals`).
+ *
+ * `null` = rien à l'écran : l'enveloppe n'est pas lisible (le journal au-dessus
+ * le dit déjà) ou le serveur est d'avant R90 et ne sert pas le bloc, ce qui
+ * n'est pas « aucun refus ».
+ */
+export function refusalsView(payload, { isLoading = false, isError = false } = {}) {
+  if (readEnvelope(payload, 'fund_journal', { isLoading, isError })) return null;
+  const block = payload.data.refusals;
+  if (block === undefined) return null;
+  if (!Array.isArray(block?.rows)) return { state: FUND_MALFORMED };
+  if (block.rows.length === 0) return { state: FUND_EMPTY };
+  return {
+    state: FUND_READY,
+    rows: block.rows.map(refusalRowView),
+    window: refusalsWindowText(block),
+    truncated: block.truncated === true,
+  };
 }
 
 export function proposalsView(payload, { isLoading = false, isError = false } = {}) {
