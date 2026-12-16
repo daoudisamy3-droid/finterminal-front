@@ -11,10 +11,13 @@ export const DEGRADED_REASON_LABELS = {
 };
 
 // Même règle pour le salaire médian (`median_unavailable_reason`, back D173) :
-// `ABBV` lisait 100 $, `RS` la paie d'un autre.
+// `ABBV` lisait 100 $, `RS` la paie d'un autre. D213 : `WU` publie la sienne
+// sans que le back la lise, `TIPT` rendait la paie d'un dirigeant.
 export const MEDIAN_REASON_LABELS = {
   ratio_mismatch:
     'Le montant lu dans le dépôt ne s’accorde ni avec le ratio publié ni avec la paie du dirigeant — chiffre retiré',
+  not_read: 'La société le publie dans son dépôt, mais nous n’avons pas su le lire',
+  executive_total: 'Le montant lu dans le dépôt était la paie d’un dirigeant — chiffre retiré',
 };
 
 // Nature de la résolution soumise au vote.
