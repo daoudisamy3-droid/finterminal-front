@@ -32,12 +32,13 @@ export default function CompensationTable({ rows, columns, withIdentity }) {
                 </th>
               </>
             )}
-            {columns.map(({ key, label }) => (
+            {columns.map(({ key, label, sub }) => (
               <th
                 key={key}
                 className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3 whitespace-nowrap"
               >
                 {label}
+                {sub && <span className="block normal-case tracking-normal">{sub}</span>}
               </th>
             ))}
           </tr>

@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import CompensationTable from './CompensationTable';
-import { COMPENSATION_COLUMNS, DIRECTOR_COLUMNS } from './labels';
+import {
+  COMPENSATION_COLUMNS,
+  DIRECTOR_COLUMNS,
+  EQUITY_AWARDS_NOTE,
+  withEquityAwards,
+} from './labels';
 
 function Card({ title, count, children, note }) {
   return (
@@ -35,8 +40,15 @@ export default function CompensationSection({
   const execRows = executiveCompensation?.rows ?? [];
   const directorRows = directorCompensation?.rows ?? [];
 
+  const execColumns = withEquityAwards(
+    COMPENSATION_COLUMNS, execRows, executiveCompensation?.equityAwardsTitles
+  );
+  const directorColumns = withEquityAwards(
+    DIRECTOR_COLUMNS, directorRows, directorCompensation?.equityAwardsTitles
+  );
+
   const emptyExecRows = execRows.filter((row) =>
-    COMPENSATION_COLUMNS.every(
+    execColumns.every(
       ({ key }) => row[key] === null || row[key] === undefined
     )
   ).length;
@@ -58,9 +70,14 @@ export default function CompensationSection({
               : null
           }
         >
+          {execColumns !== COMPENSATION_COLUMNS && (
+            <p className="px-4 py-2 text-xxs text-text-tertiary border-b border-border leading-relaxed">
+              {EQUITY_AWARDS_NOTE}
+            </p>
+          )}
           <CompensationTable
             rows={execRows}
-            columns={COMPENSATION_COLUMNS}
+            columns={execColumns}
             withIdentity
           />
         </Card>
@@ -89,9 +106,14 @@ export default function CompensationSection({
           </button>
           {directorsOpen && (
             <div className="border-t border-border">
+              {directorColumns !== DIRECTOR_COLUMNS && (
+                <p className="px-4 py-2 text-xxs text-text-tertiary border-b border-border leading-relaxed">
+                  {EQUITY_AWARDS_NOTE}
+                </p>
+              )}
               <CompensationTable
                 rows={directorRows}
-                columns={DIRECTOR_COLUMNS}
+                columns={directorColumns}
                 withIdentity={false}
               />
             </div>

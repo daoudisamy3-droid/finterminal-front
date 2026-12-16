@@ -400,6 +400,8 @@ First tab built entirely from scratch. Sits between Smart Money and Analystes �
 
 **Le salaire médian retiré dit pourquoi (F133, back `#1109`)** : `median_unavailable_reason` (`ratio_mismatch`, `ABBV` et `RS`) se rend sous le « — » par `MEDIAN_REASON_LABELS`, comme la paie du dirigeant ; raison absente ou inconnue : rien. Fixture de la vraie route `governance_mediane_2026_12_14.json` (`gen_governance_mediane_2026_12_14.py`), `tests/medianeRetiree.test.jsx`.
 
+**Attributions non précisées (F136, back `#1175`)** : `equity_awards` par ligne et `equity_awards_titles` par tableau, quand l'émetteur écrit « Equity Awards » sans dire actions ou options (`ORI`, `BRKR`, administrateurs). Une colonne après les options, seulement quand le tableau en porte, avec l'intitulé publié et une note ; jamais ajoutées aux actions (`withEquityAwards`). Fixture de la vraie route `governance_attributions_2026_12_16.json`, `tests/attributionsNonPrecisees.test.jsx`.
+
 **TODO back** — `name` and `title` are not always separated: JPM returns `"James DimonChairman and CEO"` with `title: null`. It is rendered as-is on purpose; splitting it client-side would invent a separation the parser failed to make. The fix belongs in the back's governance parse, not in a front heuristic.
 
 ### Risk tab, Quality tab, portfolio Performance card
