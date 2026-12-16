@@ -40,6 +40,7 @@ for (const key of ['indices', 'forex', 'commodities']) {
 const PHRASES = {
   previous_close_unavailable: 'clôture précédente non servie par la source',
   official_quote_unavailable: 'cotation officielle non servie par la source',
+  previous_close_contradicted: 'clôture précédente contredite : les sources donnent trois valeurs différentes, aucune n’est retenue',
 };
 let withheld = 0;
 for (const key of ['indices', 'forex', 'commodities']) {
@@ -67,6 +68,7 @@ ok(macro.some((e) => changeReason(e) !== null), 'liens : une variation absente')
 ok(sessionLabel(undefined) === 'Séance non datée' && sessionDay(null) === 'non datée', 'date absente');
 ok(changeReason({ percent_change: null }) === 'aucun motif servi', 'raison absente');
 ok(changeReason({ percent_change: null, change_unavailable_reason: 'xyz' }) === 'xyz', 'code inconnu gardé');
+ok(changeReason({ percent_change: null, change_unavailable_reason: 'previous_close_contradicted' }) === PHRASES.previous_close_contradicted, 'F135 : clôtures contredites, raison en français');
 ok(changeReason({ percent_change: 0 }) === null, 'un zéro est une valeur');
 
 // --- le code : pas de flèche calculée sur une variation absente
