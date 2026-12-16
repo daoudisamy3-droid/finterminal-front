@@ -65,3 +65,20 @@ export const DIRECTOR_COLUMNS = [
   { key: 'otherCompensation', label: 'Autres' },
   { key: 'total', label: 'Total' },
 ];
+
+// D208-2 : « Equity Awards » chez `ORI` ou `BRKR`, sans dire actions ou options.
+export const EQUITY_AWARDS_NOTE =
+  'Attributions non précisées : l’émetteur ne dit pas s’il s’agit d’actions ou d’options. Elles sont comptées à part, jamais ajoutées aux actions.';
+
+// La colonne n'existe que si le tableau en porte, juste après les options, avec
+// l'intitulé publié sous le nom français.
+export function withEquityAwards(columns, rows, titles) {
+  if (!rows.some((row) => row.equityAwards != null)) return columns;
+  const at = columns.findIndex(({ key }) => key === 'optionAwards') + 1;
+  const column = {
+    key: 'equityAwards',
+    label: 'Attributions non précisées',
+    sub: titles?.length ? titles.map((t) => `« ${t} »`).join(', ') : null,
+  };
+  return [...columns.slice(0, at), column, ...columns.slice(at)];
+}

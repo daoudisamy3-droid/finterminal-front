@@ -1332,6 +1332,8 @@ export function extractGovernance(response) {
       years: Array.isArray(d.executive_compensation?.years)
         ? d.executive_compensation.years
         : [],
+      // D208-2 : l'intitulé publié quand l'émetteur ne dit pas actions ou options.
+      equityAwardsTitles: d.executive_compensation?.equity_awards_titles ?? [],
       rows: Array.isArray(d.executive_compensation?.rows)
         ? d.executive_compensation.rows.map((r) => ({
             name: r.name ?? null,
@@ -1341,6 +1343,7 @@ export function extractGovernance(response) {
             bonus: r.bonus ?? null,
             stockAwards: r.stock_awards ?? null,
             optionAwards: r.option_awards ?? null,
+            equityAwards: r.equity_awards ?? null,
             nonEquityIncentive: r.non_equity_incentive ?? null,
             pensionChange: r.pension_change ?? null,
             otherCompensation: r.other_compensation ?? null,
@@ -1349,12 +1352,14 @@ export function extractGovernance(response) {
         : [],
     },
     directorCompensation: {
-      rows: Array.isArray(d.director_compensation?.rows)
+      equityAwardsTitles: d.director_compensation?.equity_awards_titles ?? [],
+      rows:Array.isArray(d.director_compensation?.rows)
         ? d.director_compensation.rows.map((r) => ({
             name: r.name ?? null,
             feesEarned: r.fees_earned ?? null,
             stockAwards: r.stock_awards ?? null,
             optionAwards: r.option_awards ?? null,
+            equityAwards: r.equity_awards ?? null,
             nonEquityIncentive: r.non_equity_incentive ?? null,
             pensionChange: r.pension_change ?? null,
             otherCompensation: r.other_compensation ?? null,
