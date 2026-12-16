@@ -28,12 +28,16 @@ import {
   FREQUENCY_LABELS,
   REASON_TEXT,
   RESULTS_COUNT,
+  TABLES_NOT_READ,
+  VOTES_NOT_READ,
+  reasonSentence,
 } from '../src/components/governance/meetingVotesLabels.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const read = (rel) => readFileSync(join(HERE, '..', rel), 'utf-8');
 const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'governance_votes_2026_11_24.json'), 'utf-8'));
 const PROD = JSON.parse(readFileSync(join(HERE, 'fixtures', 'governance_votes_prod_2026_11_24.json'), 'utf-8'));
+const NL = JSON.parse(readFileSync(join(HERE, 'fixtures', 'governance_votes_non_lus_2026_12_16.json'), 'utf-8'));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const view = (body) => meetingVotesView(body.data);
 const US = ['EOG', 'TMDX', 'PSX', 'RS', 'ARDX', 'KEX', 'DIS'];
@@ -157,6 +161,27 @@ check('une voix en chaîne n’est pas un nombre : null', view(chaine).results[0
 const tablesChaine = clone(FX.EOG);
 tablesChaine.data.meeting_votes.tables_only = 'true';
 check('`tables_only` en chaîne : null, jamais vrai', view(tablesChaine).tablesOnly, null);
+
+// =============================================================================
+section('Tableaux vus mais non lus (F138, back #1182)');
+
+const nem = view(NL.NEM);
+const adpt = view(NL.ADPT);
+const cvx = view(NL.CVX);
+check('NEM : 12 résultats servis, 2 tableaux refusés', [nem.results.length, nem.tablesNotRead], [12, 2]);
+check('ADPT : aucun résultat, 4 tableaux refusés', [adpt.results.length, adpt.reason, adpt.tablesNotRead], [0, 'no_vote_table_in_document', 4]);
+check('CVX : tout lu, 17 résultats, 0 refusé', [cvx.results.length, cvx.tablesNotRead], [17, 0]);
+check('ADPT : ne pas dire « aucun tableau »', reasonSentence(adpt), VOTES_NOT_READ);
+check('lignes refusées, liste vide : même phrase',
+  reasonSentence({ reason: 'no_vote_table_in_document', rowsNotRead: 12, tablesNotRead: null }), VOTES_NOT_READ);
+check('rien de refusé : la raison du back reste (dérivé)', reasonSentence(st), REASON_TEXT.no_vote_table_in_document);
+check('autre raison : inchangée', reasonSentence(view(panne)), REASON_TEXT.source_unavailable);
+check('raison inconnue : pas de phrase', reasonSentence(view(inconnue)), undefined);
+check('corps d’avant #1182 : compte absent → null, jamais 0', view(FX.EOG).tablesNotRead, null);
+check('phrase du compte', TABLES_NOT_READ(2), '2 tableau(x) de votes vu(s) dans ce dépôt mais non lu(s) : leurs résultats n’apparaissent pas ici.');
+const bloc = read('src/components/governance/MeetingVotesBlock.jsx');
+check('le compte est rendu hors de la liste, donc aussi quand elle est vide',
+  [/\{hasContent && <VotesContent[\s\S]*TABLES_NOT_READ\(/.test(bloc) || /TABLES_NOT_READ\([\s\S]*\{hasContent && <VotesContent/.test(bloc), bloc.indexOf('TABLES_NOT_READ(votes') < bloc.indexOf('function VotesContent')], [true, true]);
 
 // =============================================================================
 section('Libellés');

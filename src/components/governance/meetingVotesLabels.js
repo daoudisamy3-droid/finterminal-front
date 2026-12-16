@@ -50,6 +50,13 @@ export const RESULTS_COUNT = (shown, total) =>
 export const ROWS_NOT_READ = (n) =>
   `${n} ligne(s) de tableau non reprise(s) : leurs nombres ne tombaient pas sous leurs en-têtes.`;
 
+export const TABLES_NOT_READ = (n) =>
+  `${n} tableau(x) de votes vu(s) dans ce dépôt mais non lu(s) : leurs résultats n’apparaissent pas ici.`;
+
+// Aucun résultat servi mais des tableaux ou des lignes refusés : « aucun tableau
+// de voix n'y a été trouvé » serait faux (ADPT, 4 tableaux refusés, D214).
+export const VOTES_NOT_READ = 'La société publie des votes dans ce dépôt, mais nous n’avons pas su les lire.';
+
 export const PCT_NOTE = 'Le pourcentage n’apparaît que si la société le publie ; sa base est celle de la société.';
 
 export const REASON_TEXT = {
@@ -65,6 +72,11 @@ export const REASON_TEXT = {
   document_unreadable: 'Le document du 8-K n’a pas pu être lu : aucun résultat n’est affiché.',
 };
 export const UNKNOWN_REASON = 'Raison non reconnue, servie telle quelle :';
+
+export const reasonSentence = ({ reason, rowsNotRead, tablesNotRead }) =>
+  reason === 'no_vote_table_in_document' && (rowsNotRead > 0 || tablesNotRead > 0)
+    ? VOTES_NOT_READ
+    : REASON_TEXT[reason];
 
 // Mots que le bloc ne doit jamais écrire : il recopie des voix, il ne dit ni
 // l'issue ni ce qu'il en pense. Lue par `check:meeting-votes`, nulle part
