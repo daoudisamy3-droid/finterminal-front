@@ -11,6 +11,11 @@ const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})/;
 const CHANGE_REASONS = {
   official_quote_unavailable: 'cotation officielle non servie par la source',
   previous_close_unavailable: 'clôture précédente non servie par la source',
+  // Back D145 : la veille de Yahoo, le pourcentage publié et la ligne
+  // quotidienne précédente donnent trois valeurs différentes ; aucune n'est
+  // choisie, la variation reste absente (`previous_close_contradicted`).
+  previous_close_contradicted:
+    'clôture précédente contredite : les sources donnent trois valeurs différentes, aucune n’est retenue',
   // Back D103 (samedi), D112 (dimanche avant 17 h à New York), D115 (vendredi
   // à partir de 17 h à New York) : le 06/12, 2 points du vendredi et 1 du
   // dimanche sur 8 écartés, que « datée d’un samedi » disait faux (F91).
