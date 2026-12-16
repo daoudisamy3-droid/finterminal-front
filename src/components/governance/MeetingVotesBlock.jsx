@@ -15,9 +15,10 @@ import {
   LINK_DOCUMENT,
   LINK_INDEX,
   PCT_NOTE,
-  REASON_TEXT,
+  reasonSentence,
   RESULTS_COUNT,
   ROWS_NOT_READ,
+  TABLES_NOT_READ,
   TABLES_ONLY,
   UNKNOWN_REASON,
   VOTES_INTRO,
@@ -52,7 +53,7 @@ export default function MeetingVotesBlock({ votes }) {
       {reason !== null && (
         <p className="text-sm text-text-secondary">
           {reasonKnown ? (
-            REASON_TEXT[reason]
+            reasonSentence(votes)
           ) : (
             <>
               {UNKNOWN_REASON} <span className="font-mono">{reason}</span>
@@ -62,6 +63,12 @@ export default function MeetingVotesBlock({ votes }) {
       )}
 
       {hasContent && <VotesContent votes={votes} />}
+
+      {/* Hors de la liste : ce qui a été refusé se dit aussi quand elle est vide. */}
+      {votes.tablesNotRead > 0 && (
+        <p className="text-xxs text-text-tertiary">{TABLES_NOT_READ(votes.tablesNotRead)}</p>
+      )}
+      {votes.rowsNotRead > 0 && <p className="text-xxs text-text-tertiary">{ROWS_NOT_READ(votes.rowsNotRead)}</p>}
     </div>
   );
 }
@@ -92,7 +99,7 @@ function cell(column, value) {
 }
 
 function VotesContent({ votes }) {
-  const { results, resultsTotal, frequency, columns, frequencyColumns, rowsNotRead, tablesOnly, note } = votes;
+  const { results, resultsTotal, frequency, columns, frequencyColumns, tablesOnly, note } = votes;
   const rows = withGroupHeaders(results);
 
   return (
@@ -183,9 +190,6 @@ function VotesContent({ votes }) {
         </section>
       )}
 
-      {rowsNotRead !== null && rowsNotRead > 0 && (
-        <p className="text-xxs text-text-tertiary">{ROWS_NOT_READ(rowsNotRead)}</p>
-      )}
       {note && <p className="text-xxs text-text-tertiary leading-relaxed">{note}</p>}
     </>
   );

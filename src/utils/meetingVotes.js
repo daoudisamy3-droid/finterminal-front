@@ -96,6 +96,8 @@ export function meetingVotesView(data) {
     results,
     frequency,
     rowsNotRead: block ? num(block.rows_not_read) : null,
+    // Tableaux entiers refusés (D214) : la liste servie est alors incomplète.
+    tablesNotRead: block ? num(block.tables_not_read) : null,
     note: block ? text(block.note) : null,
     // Colonnes montrées : celles qu'au moins une ligne publie. Une colonne
     // absente de tous les tableaux (« refus » chez EOG) n'est pas une colonne
