@@ -213,7 +213,8 @@ describe('couverture des routes (F2-k)', () => {
     // retirée du back (R77), quitte les exclues (9 → 8).
     // F129 (2026-12-13) : les réactions autour des événements (151 → 152).
     // F130 (2026-12-13) : douze industries pendant les récessions (152 → 153).
-    expect(out).toContain('affichees : 153 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F139 (2026-12-17) : les reperes du secteur et du pays (153 -> 154).
+    expect(out).toContain('affichees : 154 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

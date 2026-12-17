@@ -120,6 +120,7 @@
     "check:also-viewed": "node scripts/check-also-viewed.mjs",
     "check:equity-valuation": "node scripts/check-equity-valuation.mjs",
     "check:justified-multiples": "node scripts/check-justified-multiples.mjs",
+    "check:industry-reference": "node scripts/check-industry-reference.mjs",
     "check:off-exchange": "node scripts/check-off-exchange.mjs",
     "check:short-volume": "node scripts/check-short-volume.mjs",
     "check:morning-note": "node scripts/check-morning-note.mjs",

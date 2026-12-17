@@ -1,0 +1,592 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/industry-reference du back (main apres #1196), application montee dans le processus ; jeu fige du back, aucun appel reseau ; lu le 2026-12-17",
+  "EOG": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Oil/Gas (Production and Exploration)",
+        "region": "us",
+        "firms": 142,
+        "currency": "USD",
+        "cost_of_capital": 0.062476,
+        "cost_of_equity": 0.071675,
+        "margins": {
+          "gross": {
+            "value": 0.571937,
+            "reason": null
+          },
+          "operating": {
+            "value": 0.254158,
+            "reason": null
+          },
+          "net": {
+            "value": 0.146304,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "wacc.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/wacc.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "margin.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/margin.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "United States",
+        "total_equity_risk_premium": 0.0442,
+        "country_risk_premium": 0.002186353678194708,
+        "default_spread": 0.002186353678194708,
+        "moodys_rating": "Aa1",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "symbol",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "EOG",
+    "family": "industry_reference"
+  },
+  "NVO": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Drugs (Pharmaceutical)",
+        "region": "europe",
+        "firms": 115,
+        "currency": "USD",
+        "cost_of_capital": 0.093345,
+        "cost_of_equity": 0.101378,
+        "margins": {
+          "gross": {
+            "value": 0.71814,
+            "reason": null
+          },
+          "operating": {
+            "value": 0.262005,
+            "reason": null
+          },
+          "net": {
+            "value": 0.160902,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "waccEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/waccEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "marginEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/marginEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "Denmark",
+        "total_equity_risk_premium": 0.042,
+        "country_risk_premium": 0.0,
+        "default_spread": 0.0,
+        "moodys_rating": "Aaa",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "company_name",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "NVO",
+    "family": "industry_reference"
+  },
+  "RIO": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Metals & Mining",
+        "region": "europe",
+        "firms": 118,
+        "currency": "USD",
+        "cost_of_capital": 0.085352,
+        "cost_of_equity": 0.0984,
+        "margins": {
+          "gross": {
+            "value": 0.146593,
+            "reason": null
+          },
+          "operating": {
+            "value": 0.072247,
+            "reason": null
+          },
+          "net": {
+            "value": 0.020115,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "waccEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/waccEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "marginEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/marginEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "United Kingdom",
+        "total_equity_risk_premium": 0.04941867963798863,
+        "country_risk_premium": 0.007418679637988621,
+        "default_spread": 0.00477240333771977,
+        "moodys_rating": "Aa3",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "company_name",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "RIO",
+    "family": "industry_reference"
+  },
+  "JPM": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Bank (Money Center)",
+        "region": "us",
+        "firms": 15,
+        "currency": "USD",
+        "cost_of_capital": 0.049849,
+        "cost_of_equity": 0.073443,
+        "margins": {
+          "gross": {
+            "value": null,
+            "reason": "not_meaningful_for_this_industry"
+          },
+          "operating": {
+            "value": null,
+            "reason": "not_meaningful_for_this_industry"
+          },
+          "net": {
+            "value": 0.288885,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "wacc.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/wacc.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "margin.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/margin.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "United States",
+        "total_equity_risk_premium": 0.0442,
+        "country_risk_premium": 0.002186353678194708,
+        "default_spread": 0.002186353678194708,
+        "moodys_rating": "Aa1",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "symbol",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "JPM",
+    "family": "industry_reference"
+  },
+  "SCHW": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Brokerage & Investment Banking",
+        "region": "us",
+        "firms": 32,
+        "currency": "USD",
+        "cost_of_capital": 0.060818,
+        "cost_of_equity": 0.091747,
+        "margins": {
+          "gross": {
+            "value": 0.532709,
+            "reason": null
+          },
+          "operating": {
+            "value": null,
+            "reason": "not_meaningful_for_this_industry"
+          },
+          "net": {
+            "value": 0.144488,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "wacc.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/wacc.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "margin.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/margin.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "United States",
+        "total_equity_risk_premium": 0.0442,
+        "country_risk_premium": 0.002186353678194708,
+        "default_spread": 0.002186353678194708,
+        "moodys_rating": "Aa1",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "symbol",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "SCHW",
+    "family": "industry_reference"
+  },
+  "ASML": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Semiconductor Equip",
+        "region": "europe",
+        "firms": 21,
+        "currency": "USD",
+        "cost_of_capital": 0.12659,
+        "cost_of_equity": 0.127894,
+        "margins": {
+          "gross": {
+            "value": 0.503001,
+            "reason": null
+          },
+          "operating": {
+            "value": 0.316148,
+            "reason": null
+          },
+          "net": {
+            "value": 0.252202,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "waccEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/waccEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "marginEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/marginEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "Netherlands",
+        "total_equity_risk_premium": 0.042,
+        "country_risk_premium": 0.0,
+        "default_spread": 0.0,
+        "moodys_rating": "Aaa",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "company_name",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "ASML",
+    "family": "industry_reference"
+  },
+  "AIXA.DE": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": {
+        "name": "Semiconductor Equip",
+        "region": "europe",
+        "firms": 21,
+        "currency": "USD",
+        "cost_of_capital": 0.12659,
+        "cost_of_equity": 0.127894,
+        "margins": {
+          "gross": {
+            "value": 0.503001,
+            "reason": null
+          },
+          "operating": {
+            "value": 0.316148,
+            "reason": null
+          },
+          "net": {
+            "value": 0.252202,
+            "reason": null
+          }
+        },
+        "sources": [
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "waccEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/waccEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          },
+          {
+            "author": "Aswath Damodaran (NYU Stern)",
+            "as_of": "2026-01-05",
+            "age_days": 346,
+            "stale": false,
+            "file": "marginEurope.xls",
+            "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/marginEurope.xls",
+            "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+            "read_on": "2026-12-17"
+          }
+        ]
+      },
+      "country": {
+        "name": "Germany",
+        "total_equity_risk_premium": 0.042,
+        "country_risk_premium": 0.0,
+        "default_spread": 0.0,
+        "moodys_rating": "Aaa",
+        "mature_market_premium": 0.042,
+        "unavailable_reason": null,
+        "source": {
+          "author": "Aswath Damodaran (NYU Stern)",
+          "as_of": "2026-07-01",
+          "age_days": 169,
+          "stale": false,
+          "file": "ctrypremJuly26.xlsx",
+          "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+          "page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+          "read_on": "2026-12-17"
+        }
+      },
+      "matched_by": "symbol",
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": null
+    },
+    "symbol": "AIXA.DE",
+    "family": "industry_reference"
+  },
+  "SATS": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": null,
+      "country": null,
+      "matched_by": null,
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": "symbol_holder_changed_since_author_list"
+    },
+    "symbol": "SATS",
+    "family": "industry_reference"
+  },
+  "ZZZZ": {
+    "_http_status": 200,
+    "source": "damodaran",
+    "data": {
+      "personal_only": true,
+      "personal_only_enforced": false,
+      "personal_only_note": "Usage personnel de Daoudi (#1095). Ce marqueur n'est PAS un verrou : l'API n'a pas de comptes, et sa clé d'accès est lisible dans le site. À filtrer par compte le jour où un second compte existe.",
+      "meaning": "Moyennes de secteur publiées par l'auteur, en dollars américains : ni le coût du capital ni les marges de cette société. Le pays est celui que l'auteur donne à la société, pas ceux où elle fait ses ventes.",
+      "usage_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+      "industry": null,
+      "country": null,
+      "matched_by": null,
+      "classification_url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xlsx",
+      "unavailable_reason": "symbol_not_in_author_list"
+    },
+    "symbol": "ZZZZ",
+    "family": "industry_reference"
+  }
+}
