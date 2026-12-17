@@ -70,6 +70,11 @@ export const DIRECTOR_COLUMNS = [
 ];
 
 // D208-2 : « Equity Awards » chez `ORI` ou `BRKR`, sans dire actions ou options.
+// « de plus » n'a de sens qu'à côté de lignes servies (PHM : aucune).
+export const PAY_ROWS_NOT_READ = (n, served) =>
+  `La société publie ${n} ligne${n > 1 ? 's' : ''} de paie${served > 0 ? ' de plus' : ''} ` +
+  'que nous n’avons pas su lire.';
+
 export const EQUITY_AWARDS_NOTE =
   'Attributions non précisées : l’émetteur ne dit pas s’il s’agit d’actions ou d’options. Elles sont comptées à part, jamais ajoutées aux actions.';
 
