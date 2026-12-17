@@ -1127,6 +1127,9 @@ export const TICKER_FAMILIES = {
   // Back P7. Volume vendu à découvert de chaque séance (FINRA Reg SHO), 30
   // séances par défaut. Hors US : 404 `out_of_coverage`, intercepté.
   SHORT_VOLUME: 'short-volume',
+  // Back #1196 (R87). Moyennes de secteur et prime de pays (Damodaran), jeu
+  // figé. Toujours 200 ; titre hors liste → blocs `null` et leur raison.
+  INDUSTRY_REFERENCE: 'industry-reference',
 };
 
 // `/also-viewed` a son propre 404 : `data_unavailable` dit que YAHOO ne

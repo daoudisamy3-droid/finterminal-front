@@ -139,6 +139,8 @@ export const NAV = [
           // R36-2 : DDM et résultat résiduel, vue Intrinsèque, après le DCF.
           // R38-2 : la même route sert les multiples justifiés, vue Pairs.
           get(`${T}/equity-valuation`),
+          // F139 : repères Damodaran, vue Intrinsèque, en dernier.
+          get(`${T}/industry-reference`),
           get(`${T}/relative-valuation`),
           get(`${T}/valuation-bands`),
           get(`${T}/shareholder-returns`),

@@ -35,6 +35,9 @@ vi.mock('../src/components/valuation/EquityValuationBlock', () => pane('modeles-
 // R38-2 : la même route sert les multiples justifiés, dans la vue Pairs — une
 // requête de plus dans cette vue, décidée (même clé que la vue Intrinsèque).
 vi.mock('../src/components/valuation/JustifiedMultiplesBlock', () => pane('multiples-justifies'));
+// F139 : reperes Damodaran, en dernier dans la vue Intrinseque.
+vi.mock('../src/hooks/useTickerIndustryReference', () => hook('useTickerIndustryReference'));
+vi.mock('../src/components/valuation/IndustryReferenceBlock', () => pane('reperes-secteur'));
 // Risque
 vi.mock('../src/hooks/useTickerRiskMetrics', () => hook('useTickerRiskMetrics'));
 vi.mock('../src/components/prices/VolatilityCard', () => pane('garch'));
@@ -68,6 +71,7 @@ import { useTickerRelativeValuation } from '../src/hooks/useTickerRelativeValuat
 import { useTickerShareholderReturns } from '../src/hooks/useTickerShareholderReturns';
 import { useTickerAlsoViewed } from '../src/hooks/useTickerAlsoViewed';
 import { useTickerEquityValuation } from '../src/hooks/useTickerEquityValuation';
+import { useTickerIndustryReference } from '../src/hooks/useTickerIndustryReference';
 import { useTickerRiskMetrics } from '../src/hooks/useTickerRiskMetrics';
 import { useTickerAnalystEstimates } from '../src/hooks/useTickerAnalystEstimates';
 import { useTickerAnalystGrades } from '../src/hooks/useTickerAnalystGrades';
@@ -85,6 +89,7 @@ const VALORISATION = {
   useTickerShareholderReturns,
   useTickerAlsoViewed,
   useTickerEquityValuation,
+  useTickerIndustryReference,
 };
 const ANALYSTES = {
   useTickerAnalystEstimates,
@@ -111,7 +116,7 @@ beforeEach(() => {
 describe('Valorisation : cinq vues, chacune ses seules requêtes', () => {
   it.each([
     ['multiples', ['useTickerRatios', 'useTickerQuote', 'useTickerDividendStats', 'useTickerQuality'], ['montants', 'solidite']],
-    ['intrinseque', ['useTickerDcf', 'useTickerEquityValuation'], ['modeles-fonds-propres']],
+    ['intrinseque', ['useTickerDcf', 'useTickerEquityValuation', 'useTickerIndustryReference'], ['modeles-fonds-propres', 'reperes-secteur']],
     ['bandes', ['useTickerValuationBands'], []],
     ['pairs', ['useTickerRelativeValuation', 'useTickerAlsoViewed', 'useTickerEquityValuation'], ['consultes-aussi', 'multiples-justifies']],
     ['rendement-actionnaire', ['useTickerShareholderReturns'], []],

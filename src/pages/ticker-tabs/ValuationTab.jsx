@@ -17,6 +17,8 @@ import { useTickerAlsoViewed } from '../../hooks/useTickerAlsoViewed';
 import EquityValuationBlock from '../../components/valuation/EquityValuationBlock';
 import JustifiedMultiplesBlock from '../../components/valuation/JustifiedMultiplesBlock';
 import { useTickerEquityValuation } from '../../hooks/useTickerEquityValuation';
+import IndustryReferenceBlock from '../../components/valuation/IndustryReferenceBlock';
+import { useTickerIndustryReference } from '../../hooks/useTickerIndustryReference';
 import { SOLVENCY_YEARS } from '../../components/valuation/solvencyLabels';
 import { LoadingSkeleton, DataUnavailable } from '../../components/ui';
 import LazySection from '../../components/macro/LazySection';
@@ -359,8 +361,20 @@ function IntrinsicView({ symbol }) {
       <LazySection id="valuation-equity-models">
         {(visible) => <EquityModelsSection symbol={symbol} visible={visible} />}
       </LazySection>
+
+      {/* Repères Damodaran (F139), en dernier : des moyennes de secteur, qui ne
+          se mêlent pas au modèle du titre. */}
+      <LazySection id="valuation-industry-reference">
+        {(visible) => <IndustryReferenceSection symbol={symbol} visible={visible} />}
+      </LazySection>
     </div>
   );
+}
+
+function IndustryReferenceSection({ symbol, visible }) {
+  const query = useTickerIndustryReference(symbol, visible);
+  if (!visible) return <LoadingSkeleton className="h-72" />;
+  return <IndustryReferenceBlock query={query} />;
 }
 
 function EquityModelsSection({ symbol, visible }) {
