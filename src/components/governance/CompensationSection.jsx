@@ -5,6 +5,7 @@ import {
   COMPENSATION_COLUMNS,
   DIRECTOR_COLUMNS,
   EQUITY_AWARDS_NOTE,
+  PAY_ROWS_NOT_READ,
   withEquityAwards,
 } from './labels';
 
@@ -53,11 +54,15 @@ export default function CompensationSection({
     )
   ).length;
 
-  if (execRows.length === 0 && directorRows.length === 0) return null;
+  // Un tableau refusé en entier garde sa carte : sans elle, rien ne le dirait.
+  const notRead = executiveCompensation?.rowsNotRead ?? 0;
+  const hasExecCard = execRows.length > 0 || notRead > 0;
+
+  if (!hasExecCard && directorRows.length === 0) return null;
 
   return (
     <div className="space-y-4">
-      {execRows.length > 0 && (
+      {hasExecCard && (
         <Card
           title="Rémunération des dirigeants nommés"
           count={execRows.length}
@@ -75,11 +80,18 @@ export default function CompensationSection({
               {EQUITY_AWARDS_NOTE}
             </p>
           )}
-          <CompensationTable
-            rows={execRows}
-            columns={execColumns}
-            withIdentity
-          />
+          {execRows.length > 0 && (
+            <CompensationTable
+              rows={execRows}
+              columns={execColumns}
+              withIdentity
+            />
+          )}
+          {notRead > 0 && (
+            <p className="px-4 py-2 text-xxs text-text-tertiary border-t border-border leading-relaxed">
+              {PAY_ROWS_NOT_READ(notRead, execRows.length)}
+            </p>
+          )}
         </Card>
       )}
 

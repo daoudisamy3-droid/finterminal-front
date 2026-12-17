@@ -1334,6 +1334,8 @@ export function extractGovernance(response) {
         : [],
       // D208-2 : l'intitulé publié quand l'émetteur ne dit pas actions ou options.
       equityAwardsTitles: d.executive_compensation?.equity_awards_titles ?? [],
+      // D203-5 : lignes publiées mais refusées. null = back qui ne compte pas.
+      rowsNotRead: d.executive_compensation?.rows_not_read ?? null,
       rows: Array.isArray(d.executive_compensation?.rows)
         ? d.executive_compensation.rows.map((r) => ({
             name: r.name ?? null,
