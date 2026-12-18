@@ -40,6 +40,15 @@ export default function PeoYearsBlock({ years }) {
                     <td className="text-right font-mono">{formatLargeNumber(p.paid, CURRENCY)}</td>
                   </tr>
                 ))}
+                {y.combined && (
+                  <tr className="border-t border-border text-text-secondary">
+                    <td className="text-left">
+                      Les {y.people.length === 2 ? 'deux' : y.people.length} ensemble, montant publié
+                    </td>
+                    <td className="text-right font-mono">{formatLargeNumber(y.combined.granted, CURRENCY)}</td>
+                    <td className="text-right font-mono">{formatLargeNumber(y.combined.paid, CURRENCY)}</td>
+                  </tr>
+                )}
               </tbody>
             </table>
           )}

@@ -35,5 +35,13 @@ export function peoYearsView(payVsPerformance) {
         granted: p.peo_total_comp ?? null,
         paid: p.peo_actually_paid_comp ?? null,
       })),
+      // Le total que la société publie pour eux tous (F145), pas une personne :
+      // chez PHUN, le seul versé connu.
+      combined: y.peosCombined
+        ? {
+            granted: y.peosCombined.peo_total_comp ?? null,
+            paid: y.peosCombined.peo_actually_paid_comp ?? null,
+          }
+        : null,
     }));
 }

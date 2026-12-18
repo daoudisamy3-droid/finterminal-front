@@ -58,7 +58,7 @@ const ambigu = clone(FX.TMDX);
 Object.assign(ambigu.data.pay_vs_performance.years[0], {
   peo_total_comp: null, peo_actually_paid_comp: null, peo_unavailable_reason: 'ambiguous_peo', peos: null,
 });
-check('contradiction : l’année est listée, aucun dirigeant', view(ambigu), [{ year: '2021', reason: 'ambiguous_peo', people: [] }]);
+check('contradiction : l’année est listée, aucun dirigeant', view(ambigu), [{ year: '2021', reason: 'ambiguous_peo', people: [], combined: null }]);
 
 const sansMontant = clone(FX.PODD);
 sansMontant.data.pay_vs_performance.years[4].peos[0].peo_actually_paid_comp = null;
