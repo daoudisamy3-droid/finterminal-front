@@ -70,6 +70,8 @@ export const DIRECTOR_COLUMNS = [
 ];
 
 // D217 : l'erreur d'échelle est chez l'émetteur, rien n'est recalculé.
+// D218 : un rendement publié en pourcentage (WLDN, -15,59) n'est pas à la bonne
+// échelle mais dans la mauvaise unité ; une seule formule dit les deux cas.
 const WITHHELD_FIELDS = {
   peoTotalComp: 'rémunération attribuée',
   peoActuallyPaidComp: 'rémunération effectivement versée',
@@ -78,7 +80,7 @@ const WITHHELD_FIELDS = {
 const enumerate = (items) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0];
 export const SCALE_WITHHELD = (groups) =>
-  'Montants retirés, la société les a déclarés à une échelle fausse : ' +
+  'Montants retirés, la société les a déclarés à une échelle ou dans une unité fausse : ' +
   `${groups
     .map((g) => `${enumerate(g.fields.map((f) => WITHHELD_FIELDS[f]))} (${g.years})`)
     .join(' ; ')}.`;

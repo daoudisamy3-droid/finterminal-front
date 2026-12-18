@@ -4,6 +4,7 @@ import PayVsPerformanceChart from '../src/components/governance/PayVsPerformance
 import { extractGovernance } from '../src/utils/tickerData';
 import { withheldView, yearsText } from '../src/utils/scaleErrors';
 import fixture from '../scripts/fixtures/governance_echelle_2026_12_18.json';
+import unite from '../scripts/fixtures/governance_unite_2026_12_18.json';
 import ancienne from '../scripts/fixtures/governance_hors_total_2026_12_18.json';
 
 // recharts l'exige au montage, jsdom ne l'a pas.
@@ -19,7 +20,7 @@ const bloc = (reponse) => {
   );
 };
 
-const phrase = () => screen.queryByText(/à une échelle fausse/);
+const phrase = () => screen.queryByText(/à une échelle ou dans une unité fausse/);
 const renvoi = () => screen.queryByText(/tableau des dirigeants ci-dessous/);
 const trace = (vue) => vue.container.querySelector('.recharts-responsive-container');
 
@@ -60,6 +61,28 @@ describe('F142 : montants retirés pour échelle fausse', () => {
       expect(trace(vue)).toBeTruthy();
       vue.unmount();
     }
+  });
+
+  it('F143 WLDN : rendements publiés en pourcentage, la paie reste', () => {
+    const vue = bloc(unite.WLDN);
+    const texte = phrase().textContent;
+    expect(texte).toContain('TSR (');
+    expect(texte).not.toContain('rémunération');
+    // La paie attribuée est servie : pas de renvoi au tableau, le graphique reste.
+    expect(renvoi()).toBeNull();
+    expect(trace(vue)).toBeTruthy();
+  });
+
+  it('F143 SLQT : trois exercices sans rendement, la même phrase', () => {
+    const vue = bloc(unite.SLQT);
+    expect(phrase().textContent).toContain('TSR (2024 à 2026)');
+    expect(trace(vue)).toBeTruthy();
+  });
+
+  it('F143 EOG : un rendement de 268 reste servi, aucune phrase', () => {
+    const vue = bloc(unite.EOG);
+    expect(phrase()).toBeNull();
+    expect(trace(vue)).toBeTruthy();
   });
 
   it('un champ retiré que le graphique ne montre pas n’ajoute rien', () => {
