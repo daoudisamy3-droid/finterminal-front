@@ -75,6 +75,11 @@ export const PAY_ROWS_NOT_READ = (n, served) =>
   `La société publie ${n} ligne${n > 1 ? 's' : ''} de paie${served > 0 ? ' de plus' : ''} ` +
   'que nous n’avons pas su lire.';
 
+// D210-7 : le back compte les écarts sans dire qui se trompe ; l'écran non plus.
+export const PAY_ROWS_OFF_TOTAL = (n) =>
+  `Sur ${n} ligne${n > 1 ? 's' : ''}, les montants ne font pas le total publié : ` +
+  'l’émetteur additionne mal, ou une colonne n’a pas été lue.';
+
 export const EQUITY_AWARDS_NOTE =
   'Attributions non précisées : l’émetteur ne dit pas s’il s’agit d’actions ou d’options. Elles sont comptées à part, jamais ajoutées aux actions.';
 

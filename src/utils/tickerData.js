@@ -1336,6 +1336,8 @@ export function extractGovernance(response) {
       equityAwardsTitles: d.executive_compensation?.equity_awards_titles ?? [],
       // D203-5 : lignes publiées mais refusées. null = back qui ne compte pas.
       rowsNotRead: d.executive_compensation?.rows_not_read ?? null,
+      // D210-7 : lignes dont les montants ne font pas le total publié.
+      rowsOffTotal: d.executive_compensation?.rows_off_total ?? null,
       rows: Array.isArray(d.executive_compensation?.rows)
         ? d.executive_compensation.rows.map((r) => ({
             name: r.name ?? null,
@@ -1355,6 +1357,7 @@ export function extractGovernance(response) {
     },
     directorCompensation: {
       equityAwardsTitles: d.director_compensation?.equity_awards_titles ?? [],
+      rowsOffTotal: d.director_compensation?.rows_off_total ?? null,
       rows:Array.isArray(d.director_compensation?.rows)
         ? d.director_compensation.rows.map((r) => ({
             name: r.name ?? null,
