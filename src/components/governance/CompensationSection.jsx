@@ -6,6 +6,7 @@ import {
   DIRECTOR_COLUMNS,
   EQUITY_AWARDS_NOTE,
   PAY_ROWS_NOT_READ,
+  PAY_ROWS_OFF_TOTAL,
   withEquityAwards,
 } from './labels';
 
@@ -27,6 +28,16 @@ function Card({ title, count, children, note }) {
       )}
       {children}
     </div>
+  );
+}
+
+// Rien à 0, ni quand le back ne compte pas.
+function OffTotalNote({ rows }) {
+  if (!(rows > 0)) return null;
+  return (
+    <p className="px-4 py-2 text-xxs text-text-tertiary border-t border-border leading-relaxed">
+      {PAY_ROWS_OFF_TOTAL(rows)}
+    </p>
   );
 }
 
@@ -92,6 +103,7 @@ export default function CompensationSection({
               {PAY_ROWS_NOT_READ(notRead, execRows.length)}
             </p>
           )}
+          <OffTotalNote rows={executiveCompensation?.rowsOffTotal} />
         </Card>
       )}
 
@@ -128,6 +140,7 @@ export default function CompensationSection({
                 columns={directorColumns}
                 withIdentity={false}
               />
+              <OffTotalNote rows={directorCompensation.rowsOffTotal} />
             </div>
           )}
         </div>
