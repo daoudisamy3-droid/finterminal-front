@@ -1284,6 +1284,13 @@ export function extractGovernance(response) {
           accessionNumber: proxy.accession_number ?? null,
           entityName: proxy.entity_name ?? null,
           edgarUrl: proxy.edgar_url ?? null,
+          // D203-18 : convocation extraordinaire déposée après l'annuelle lue.
+          laterFiling: proxy.later_filing
+            ? {
+                filedDate: proxy.later_filing.filed_date ?? null,
+                edgarUrl: proxy.later_filing.edgar_url ?? null,
+              }
+            : null,
         }
       : null,
     payRatio: payRatio
