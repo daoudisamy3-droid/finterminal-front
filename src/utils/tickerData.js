@@ -1331,6 +1331,8 @@ export function extractGovernance(response) {
                   y.company_selected_measure_value ?? null,
                 peoUnavailableReason: y.peo_unavailable_reason ?? null,
                 peos: y.peos ?? null,
+                // D219-2 : total publié pour les dirigeants ensemble.
+                peosCombined: y.peos_combined ?? null,
                 // D217 : champs retirés, déclarés à une échelle fausse.
                 scaleErrors: y.scale_errors ?? [],
               }))
