@@ -1324,6 +1324,8 @@ export function extractGovernance(response) {
                   y.company_selected_measure_value ?? null,
                 peoUnavailableReason: y.peo_unavailable_reason ?? null,
                 peos: y.peos ?? null,
+                // D217 : champs retirés, déclarés à une échelle fausse.
+                scaleErrors: y.scale_errors ?? [],
               }))
             : [],
         }

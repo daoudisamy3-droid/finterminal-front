@@ -13,7 +13,9 @@ import {
 import { formatLargeNumber, formatNumber } from '../../utils/format';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 import { peoYearsView } from '../../utils/proxyPeos';
+import { withheldView } from '../../utils/scaleErrors';
 import PeoYearsBlock from './PeoYearsBlock';
+import { PAY_IN_TABLE, SCALE_WITHHELD } from './labels';
 
 // Les libs de graphique veulent des couleurs résolues, pas des classes
 // Tailwind : elles sont lues dans le thème (F3-b).
@@ -54,7 +56,7 @@ function tsrLabel(value) {
   return `${formatNumber(value, 0)} $`;
 }
 
-export default function PayVsPerformanceChart({ payVsPerformance }) {
+export default function PayVsPerformanceChart({ payVsPerformance, payTableServed = false }) {
   const COLORS = paletteOf(useThemeColors());
   const years = payVsPerformance?.years ?? [];
 
@@ -75,6 +77,7 @@ export default function PayVsPerformanceChart({ payVsPerformance }) {
   if (chartData.length === 0) return null;
 
   const peoName = payVsPerformance?.peoName ?? null;
+  const withheld = withheldView(payVsPerformance);
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
@@ -89,85 +92,96 @@ export default function PayVsPerformanceChart({ payVsPerformance }) {
           {chartData.length} exercice{chartData.length > 1 ? 's' : ''} publiés
         </span>
       </div>
-      <p className="text-xxs text-text-tertiary mb-3 leading-relaxed">
-        L'écart entre rémunération attribuée et effectivement versée reflète la
-        variation de valeur des actions non acquises. Le TSR est la valeur de
-        100 $ investis au début de la période — pas un pourcentage.
-      </p>
+      {/* Tout retiré (LMAT) : un cadre vide se lirait comme une panne. */}
+      {!withheld.nothingLeft && (
+        <>
+          <p className="text-xxs text-text-tertiary mb-3 leading-relaxed">
+            L'écart entre rémunération attribuée et effectivement versée reflète la
+            variation de valeur des actions non acquises. Le TSR est la valeur de
+            100 $ investis au début de la période — pas un pourcentage.
+          </p>
 
-      <div className="h-[300px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
-            data={chartData}
-            margin={{ top: 4, right: 8, left: 8, bottom: 0 }}
-          >
-            <CartesianGrid stroke={COLORS.grid} vertical={false} />
-            <XAxis
-              dataKey="year"
-              tick={{ fill: COLORS.axis, fontSize: 10 }}
-              axisLine={{ stroke: COLORS.grid }}
-              tickLine={false}
-            />
-            <YAxis
-              yAxisId="left"
-              tick={{ fill: COLORS.axis, fontSize: 10 }}
-              axisLine={false}
-              tickLine={false}
-              width={72}
-              tickFormatter={(v) => formatLargeNumber(v, CURRENCY)}
-            />
-            <YAxis
-              yAxisId="right"
-              orientation="right"
-              tick={{ fill: COLORS.axis, fontSize: 10 }}
-              axisLine={false}
-              tickLine={false}
-              width={56}
-              tickFormatter={(v) => formatNumber(v, 0)}
-            />
-            <Tooltip
-              cursor={{ fill: COLORS.grid, opacity: 0.4 }}
-              contentStyle={{
-                backgroundColor: COLORS.tooltipBg,
-                border: `1px solid ${COLORS.tooltipBorder}`,
-                borderRadius: 6,
-                fontSize: 12,
-              }}
-              labelStyle={{ color: COLORS.tooltipText }}
-              formatter={(value, name) => [
-                name === KEYS.tsr
-                  ? tsrLabel(value)
-                  : formatLargeNumber(value, CURRENCY),
-                name,
-              ]}
-            />
-            <Legend
-              wrapperStyle={{ fontSize: 11, color: COLORS.axis }}
-              iconType="square"
-            />
-            <Bar
-              yAxisId="left"
-              dataKey={KEYS.granted}
-              fill={COLORS.granted}
-              radius={[2, 2, 0, 0]}
-            />
-            <Bar
-              yAxisId="left"
-              dataKey={KEYS.paid}
-              fill={COLORS.paid}
-              radius={[2, 2, 0, 0]}
-            />
-            <Line
-              yAxisId="right"
-              type="monotone"
-              dataKey={KEYS.tsr}
-              stroke={COLORS.tsr}
-              strokeWidth={2}
-              dot={{ r: 3, fill: COLORS.tsr }}
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
-      </div>
+          <div className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart
+                data={chartData}
+                margin={{ top: 4, right: 8, left: 8, bottom: 0 }}
+              >
+                <CartesianGrid stroke={COLORS.grid} vertical={false} />
+                <XAxis
+                  dataKey="year"
+                  tick={{ fill: COLORS.axis, fontSize: 10 }}
+                  axisLine={{ stroke: COLORS.grid }}
+                  tickLine={false}
+                />
+                <YAxis
+                  yAxisId="left"
+                  tick={{ fill: COLORS.axis, fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={72}
+                  tickFormatter={(v) => formatLargeNumber(v, CURRENCY)}
+                />
+                <YAxis
+                  yAxisId="right"
+                  orientation="right"
+                  tick={{ fill: COLORS.axis, fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={56}
+                  tickFormatter={(v) => formatNumber(v, 0)}
+                />
+                <Tooltip
+                  cursor={{ fill: COLORS.grid, opacity: 0.4 }}
+                  contentStyle={{
+                    backgroundColor: COLORS.tooltipBg,
+                    border: `1px solid ${COLORS.tooltipBorder}`,
+                    borderRadius: 6,
+                    fontSize: 12,
+                  }}
+                  labelStyle={{ color: COLORS.tooltipText }}
+                  formatter={(value, name) => [
+                    name === KEYS.tsr
+                      ? tsrLabel(value)
+                      : formatLargeNumber(value, CURRENCY),
+                    name,
+                  ]}
+                />
+                <Legend
+                  wrapperStyle={{ fontSize: 11, color: COLORS.axis }}
+                  iconType="square"
+                />
+                <Bar
+                  yAxisId="left"
+                  dataKey={KEYS.granted}
+                  fill={COLORS.granted}
+                  radius={[2, 2, 0, 0]}
+                />
+                <Bar
+                  yAxisId="left"
+                  dataKey={KEYS.paid}
+                  fill={COLORS.paid}
+                  radius={[2, 2, 0, 0]}
+                />
+                <Line
+                  yAxisId="right"
+                  type="monotone"
+                  dataKey={KEYS.tsr}
+                  stroke={COLORS.tsr}
+                  strokeWidth={2}
+                  dot={{ r: 3, fill: COLORS.tsr }}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        </>
+      )}
+      {withheld.groups.length > 0 && (
+        <p className="mt-3 text-xxs text-text-secondary leading-relaxed">
+          {SCALE_WITHHELD(withheld.groups)}
+          {withheld.payWithheld && payTableServed && <span> {PAY_IN_TABLE}</span>}
+        </p>
+      )}
       <PeoYearsBlock years={peoYearsView(payVsPerformance)} />
     </div>
   );
