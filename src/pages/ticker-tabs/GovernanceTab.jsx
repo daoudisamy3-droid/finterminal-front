@@ -78,6 +78,7 @@ export default function GovernanceTab() {
       <VotingProposalsList
         proposals={data.votingProposals}
         withRecommendation={data.coverage.proposalsWithRecommendation}
+        laterFiling={data.proxy?.laterFiling}
       />
 
       {/* Les voix publiées après l'assemblée suivent les résolutions de la
