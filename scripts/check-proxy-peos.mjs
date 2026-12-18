@@ -54,6 +54,25 @@ check('nom : « Mc » reste collé', personName('x:AshleyMcEvoyMember'), 'Ashley
 check('nom non balisé : null', personName(null), null);
 check('nom : balise vide après nettoyage → la balise telle quelle', personName('x:Member'), 'x:Member');
 
+// F146 : GPOR balise le nom avec les mots de sa colonne. Corps de la vraie route
+// (`gen_governance_nom_patron_2026_12_18.py`, main du back après #1232).
+const NP = JSON.parse(readFileSync(join(HERE, 'fixtures', 'governance_nom_patron_2026_12_18.json'), 'utf-8'));
+check('la provenance du gel F146 nomme la vraie route et #1232',
+  ['vraie route', '#1232'].every((s) => NP._provenance.includes(s)), true);
+const gpor = view(NP.GPOR);
+check('GPOR : les deux années à deux patrons', gpor.map((y) => y.year), ['2021', '2023']);
+check('GPOR 2021 : « Cutt » et « Wood », sans les mots de la colonne', gpor[0].people.map((p) => p.name), ['Cutt', 'Wood']);
+check('GPOR 2023 : « Reinhart » sans le rôle PEO32', gpor[1].people.map((p) => p.name), ['Cutt', 'Reinhart']);
+check('GPOR : la balise servie reste la clé', gpor[1].people.map((p) => p.key),
+  ['gpor:SummaryCompensationTableTotalForPEO1CuttMember', 'gpor:SummaryCompensationTableTotalForPEO32ReinhartMember']);
+check('GPOR : aucun nom ne garde un mot de colonne ni un chiffre',
+  gpor.flatMap((y) => y.people).some((p) => /Summary|Compensation|Table|Total|PEO|\d/.test(p.name)), false);
+check('EOG 2021 : deux patrons, noms inchangés (civilité gardée)', view(NP.EOG)[0].people.map((p) => p.name), ['Mr.Thomas', 'Mr.Yacob']);
+check('civilité gardée', personName('eog:Mr.YacobMember'), 'Mr.Yacob');
+check('un membre qui n’est qu’un rôle garde son texte', personName('enov:Peo2Member'), 'Peo2');
+check('un membre dont tout part en mots de colonne garde sa balise', personName('x:PEO1Member'), 'PEO1');
+check('une initiale n’est pas mangée', personName('x:JohnDEvansMember'), 'John DEvans');
+
 const ambigu = clone(FX.TMDX);
 Object.assign(ambigu.data.pay_vs_performance.years[0], {
   peo_total_comp: null, peo_actually_paid_comp: null, peo_unavailable_reason: 'ambiguous_peo', peos: null,

@@ -5,14 +5,28 @@
  */
 
 /**
+ * Les mots de la colonne que certains émetteurs collent au nom (GPOR :
+ * `SummaryCompensationTableTotalForPEO1CuttMember`), et le rôle numéroté
+ * (`PEO1`, `PEO32` ; les chiffres ne partent qu'avec lui, sinon « Peo2 »
+ * deviendrait « Peo »). Même liste que `_COLUMN_WORDS` du back
+ * (`app/services/governance.py`), plus le rôle, sans sa dernière branche (une
+ * majuscule isolée) : le back l'emploie pour apparier deux moitiés, ici elle
+ * mangerait l'initiale d'un nom (« JohnDEvans »).
+ */
+const COLUMN_WORDS = /Summary|Compensation|Table|Total|Actually|Paid|[Ff]or(?=[A-Z])|[Tt]o(?=[A-Z])|PEO\d*/g;
+
+/**
  * « podd:JamesHollingsheadMember » → « James Hollingshead ». La circulaire ne
  * publie que cette balise par personne. « Mc » reste collé (McEvoy, PODD).
+ * Les mots de la colonne et le rôle sont retirés (« …ForPEO1CuttMember » →
+ * « Cutt », GPOR) ; un membre qui n'est QUE un rôle (« Peo2 », ENOV 2025) garde
+ * son texte : jamais un nom vide.
  */
 export function personName(member) {
   if (!member) return null;
-  const name = String(member)
-    .replace(/^[^:]*:/, '')
-    .replace(/Member$/, '')
+  const tag = String(member).replace(/^[^:]*:/, '').replace(/Member$/, '');
+  const bare = tag.replace(COLUMN_WORDS, '');
+  const name = (bare || tag)
     .replace(/(?<!Mc)(?<=[a-z])(?=[A-Z])/g, ' ')
     .trim();
   return name || String(member);
