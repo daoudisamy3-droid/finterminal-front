@@ -18,10 +18,14 @@ export function personName(member) {
   return name || String(member);
 }
 
-/** Les exercices que le graphique laisse sans barre pour une raison servie. */
+/**
+ * Les exercices que le graphique laisse sans barre pour une raison servie. Une
+ * année dont les montants sont à une échelle fausse (WOR 2025) n'a plus
+ * personne à montrer : `withheldView` (F142) la nomme.
+ */
 export function peoYearsView(payVsPerformance) {
   return (payVsPerformance?.years ?? [])
-    .filter((y) => y.peoUnavailableReason)
+    .filter((y) => y.peoUnavailableReason && !y.scaleErrors?.includes('peos'))
     .map((y) => ({
       year: y.fiscalYearEnd ? String(y.fiscalYearEnd).slice(0, 4) : '—',
       reason: y.peoUnavailableReason,

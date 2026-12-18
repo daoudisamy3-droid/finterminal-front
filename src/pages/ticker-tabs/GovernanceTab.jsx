@@ -61,7 +61,10 @@ export default function GovernanceTab() {
       <PayRatioCard payRatio={data.payRatio} />
 
       {hasPvp && (
-        <PayVsPerformanceChart payVsPerformance={data.payVsPerformance} />
+        <PayVsPerformanceChart
+          payVsPerformance={data.payVsPerformance}
+          payTableServed={data.executiveCompensation.rows.some((r) => r.total != null)}
+        />
       )}
 
       <CompensationSection

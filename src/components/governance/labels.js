@@ -69,6 +69,22 @@ export const DIRECTOR_COLUMNS = [
   { key: 'total', label: 'Total' },
 ];
 
+// D217 : l'erreur d'échelle est chez l'émetteur, rien n'est recalculé.
+const WITHHELD_FIELDS = {
+  peoTotalComp: 'rémunération attribuée',
+  peoActuallyPaidComp: 'rémunération effectivement versée',
+  totalShareholderReturn: 'TSR',
+};
+const enumerate = (items) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0];
+export const SCALE_WITHHELD = (groups) =>
+  'Montants retirés, la société les a déclarés à une échelle fausse : ' +
+  `${groups
+    .map((g) => `${enumerate(g.fields.map((f) => WITHHELD_FIELDS[f]))} (${g.years})`)
+    .join(' ; ')}.`;
+export const PAY_IN_TABLE =
+  'La paie attribuée se lit dans le tableau des dirigeants ci-dessous, pour les exercices qu’il couvre.';
+
 // D208-2 : « Equity Awards » chez `ORI` ou `BRKR`, sans dire actions ou options.
 // « de plus » n'a de sens qu'à côté de lignes servies (PHM : aucune).
 export const PAY_ROWS_NOT_READ = (n, served) =>
