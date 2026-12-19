@@ -84,6 +84,10 @@ export const SCALE_WITHHELD = (groups) =>
   `${groups
     .map((g) => `${enumerate(g.fields.map((f) => WITHHELD_FIELDS[f]))} (${g.years})`)
     .join(' ; ')}.`;
+// D220-2 : la société a balisé une date de fin d'exercice fausse, le back a lu la vraie.
+export const DATES_CORRECTED = (items) =>
+  'Dates d’exercice corrigées : la société a balisé une autre date que celle de son exercice. ' +
+  `${items.map((d) => `exercice clos le ${d.kept} (balisé : ${d.tagged})`).join(' ; ')}.`;
 export const PAY_IN_TABLE =
   'La paie attribuée se lit dans le tableau des dirigeants ci-dessous, pour les exercices qu’il couvre.';
 

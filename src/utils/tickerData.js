@@ -1320,6 +1320,9 @@ export function extractGovernance(response) {
           years: Array.isArray(pvp.years)
             ? pvp.years.map((y) => ({
                 fiscalYearEnd: y.fiscal_year_end ?? null,
+                // D220-2 : la date fausse que la société a balisée, quand le back
+                // l'a corrigée ; null partout ailleurs.
+                fiscalYearEndTagged: y.fiscal_year_end_tagged ?? null,
                 peoTotalComp: y.peo_total_comp ?? null,
                 peoActuallyPaidComp: y.peo_actually_paid_comp ?? null,
                 neoAvgTotalComp: y.neo_avg_total_comp ?? null,

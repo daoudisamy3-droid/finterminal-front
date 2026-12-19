@@ -14,8 +14,9 @@ import { formatLargeNumber, formatNumber } from '../../utils/format';
 import { useThemeColors, withAlpha } from '../../theme/useThemeColors';
 import { peoYearsView } from '../../utils/proxyPeos';
 import { withheldView } from '../../utils/scaleErrors';
+import { correctedDatesView } from '../../utils/correctedDates';
 import PeoYearsBlock from './PeoYearsBlock';
-import { PAY_IN_TABLE, SCALE_WITHHELD } from './labels';
+import { DATES_CORRECTED, PAY_IN_TABLE, SCALE_WITHHELD } from './labels';
 
 // Les libs de graphique veulent des couleurs résolues, pas des classes
 // Tailwind : elles sont lues dans le thème (F3-b).
@@ -78,6 +79,7 @@ export default function PayVsPerformanceChart({ payVsPerformance, payTableServed
 
   const peoName = payVsPerformance?.peoName ?? null;
   const withheld = withheldView(payVsPerformance);
+  const corrected = correctedDatesView(payVsPerformance);
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-4">
@@ -180,6 +182,11 @@ export default function PayVsPerformanceChart({ payVsPerformance, payTableServed
         <p className="mt-3 text-xxs text-text-secondary leading-relaxed">
           {SCALE_WITHHELD(withheld.groups)}
           {withheld.payWithheld && payTableServed && <span> {PAY_IN_TABLE}</span>}
+        </p>
+      )}
+      {corrected.items.length > 0 && (
+        <p className="mt-3 text-xxs text-text-secondary leading-relaxed">
+          {DATES_CORRECTED(corrected.items)}
         </p>
       )}
       <PeoYearsBlock years={peoYearsView(payVsPerformance)} />
