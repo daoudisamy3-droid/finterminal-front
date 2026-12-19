@@ -98,6 +98,10 @@ export const PAY_ROWS_OFF_TOTAL = (n) =>
   `Sur ${n} ligne${n > 1 ? 's' : ''}, les montants ne font pas le total publié : ` +
   'l’émetteur additionne mal, ou une colonne n’a pas été lue.';
 
+// D208-4 : PRK, « Annual Incentive Compensation », prime ou intéressement.
+export const UNCLASSIFIED_NOTE =
+  'Sous certaines lignes, des montants que la société publie sous un intitulé à elle : ils comptent dans le total, sans être rangés dans une colonne.';
+
 export const EQUITY_AWARDS_NOTE =
   'Attributions non précisées : l’émetteur ne dit pas s’il s’agit d’actions ou d’options. Elles sont comptées à part, jamais ajoutées aux actions.';
 
