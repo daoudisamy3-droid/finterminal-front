@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { formatLargeNumber } from '../../utils/format';
 
 const CURRENCY = '$';
@@ -49,9 +50,11 @@ export default function CompensationTable({ rows, columns, withIdentity }) {
               ({ key }) => row[key] === null || row[key] === undefined
             );
             return (
+              <Fragment key={`${row.name ?? 'row'}-${row.year ?? ''}-${index}`}>
               <tr
-                key={`${row.name ?? 'row'}-${row.year ?? ''}-${index}`}
-                className="border-b border-border last:border-b-0 hover:bg-bg-hover transition-colors"
+                className={`${
+                  row.unclassified ? '' : 'border-b border-border last:border-b-0 '
+                }hover:bg-bg-hover transition-colors`}
               >
                 <td
                   className={`py-2 px-3 text-sm max-w-[280px] truncate ${
@@ -90,6 +93,24 @@ export default function CompensationTable({ rows, columns, withIdentity }) {
                   );
                 })}
               </tr>
+              {row.unclassified && (
+                <tr className="border-b border-border last:border-b-0">
+                  <td
+                    colSpan={columns.length + (withIdentity ? 3 : 1)}
+                    className="pb-2 px-3 text-xs text-text-secondary"
+                  >
+                    {row.unclassified.map(({ title, amount }, i) => (
+                      <span key={i} className="block">
+                        {title} :{' '}
+                        <span className="font-mono font-tabular whitespace-nowrap">
+                          {formatLargeNumber(amount, CURRENCY)}
+                        </span>
+                      </span>
+                    ))}
+                  </td>
+                </tr>
+              )}
+              </Fragment>
             );
           })}
         </tbody>

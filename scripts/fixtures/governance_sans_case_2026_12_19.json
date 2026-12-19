@@ -1,0 +1,2458 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/governance du back (main apres #1242), application montee dans le processus, vrai EDGARService (contact SEC du poste) ; corps entiers ; lu le 2026-12-19 ; voir gen_governance_sans_case_2026_12_19.py",
+  "PRK": {
+    "source": "edgar",
+    "data": {
+      "symbol": "PRK",
+      "source": "sec_edgar_def14a",
+      "proxy": {
+        "form": "DEF 14A",
+        "filed_date": "2026-03-09",
+        "accession_number": "0000805676-26-000021",
+        "entity_name": "PARK NATIONAL CORP /OH/",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/805676/0000805676-26-000021-index.html",
+        "later_filing": null
+      },
+      "pay_ratio": {
+        "ratio": 38.98,
+        "ratio_unavailable_reason": null,
+        "ceo_compensation": null,
+        "median_employee_compensation": 76376.0,
+        "median_unavailable_reason": null,
+        "consistent": null,
+        "degraded_reason": null
+      },
+      "pay_vs_performance": {
+        "peo_name": "David L. Trautman",
+        "company_selected_measure": "Return on Average Assets (9)",
+        "performance_measures": [
+          "ROAA",
+          "Diluted EPS",
+          "PTPP ROATE",
+          "PTPP ROATA",
+          "Efficiency Ratio"
+        ],
+        "years": [
+          {
+            "fiscal_year_end": "2021-12-31",
+            "peo_actually_paid_comp": 2920912.0,
+            "neo_avg_actually_paid_comp": 1692738.0,
+            "total_shareholder_return": 135.56,
+            "peer_group_tsr": 132.7,
+            "net_income": 153945.0,
+            "company_selected_measure_value": 0.0156,
+            "peo_total_comp": 2325563.0,
+            "neo_avg_total_comp": 1194058.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2022-12-31",
+            "peo_actually_paid_comp": 2248196.0,
+            "neo_avg_actually_paid_comp": 1380278.0,
+            "total_shareholder_return": 144.11,
+            "peer_group_tsr": 130.92,
+            "net_income": 148351.0,
+            "company_selected_measure_value": 0.0148,
+            "peo_total_comp": 2181048.0,
+            "neo_avg_total_comp": 1234154.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2023-12-31",
+            "peo_actually_paid_comp": 1870320.0,
+            "neo_avg_actually_paid_comp": 1051023.0,
+            "total_shareholder_return": 139.96,
+            "peer_group_tsr": 129.77,
+            "net_income": 126734.0,
+            "company_selected_measure_value": 0.0127,
+            "peo_total_comp": 2192185.0,
+            "neo_avg_total_comp": 1160482.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2024-12-31",
+            "peo_actually_paid_comp": 3349574.0,
+            "neo_avg_actually_paid_comp": 1914548.0,
+            "total_shareholder_return": 186.08,
+            "peer_group_tsr": 154.47,
+            "net_income": 151420.0,
+            "company_selected_measure_value": 0.0153,
+            "peo_total_comp": 2661074.0,
+            "neo_avg_total_comp": 1407785.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2025-12-31",
+            "peo_actually_paid_comp": 2510444.0,
+            "neo_avg_actually_paid_comp": 1383079.0,
+            "total_shareholder_return": 170.89,
+            "peer_group_tsr": 156.02,
+            "net_income": 180073.0,
+            "company_selected_measure_value": 0.0178,
+            "peo_total_comp": 2977449.0,
+            "neo_avg_total_comp": 1543698.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          }
+        ]
+      },
+      "executive_compensation": {
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "rows": [
+          {
+            "name": "David L. Trautman",
+            "title": "Chairman of the Board and Chief Executive Officer of Park and Park National Bank",
+            "year": 2025,
+            "salary": 770833,
+            "bonus": null,
+            "stock_awards": 900036,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 447682,
+            "other_compensation": 100898,
+            "total": 2977449,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 758000
+              }
+            ]
+          },
+          {
+            "name": "David L. Trautman",
+            "title": "Chairman of the Board and Chief Executive Officer of Park and Park National Bank",
+            "year": 2024,
+            "salary": 750000,
+            "bonus": null,
+            "stock_awards": 766792,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 317166,
+            "other_compensation": 102111,
+            "total": 2661069,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 725000
+              }
+            ]
+          },
+          {
+            "name": "David L. Trautman",
+            "title": "Chairman of the Board and Chief Executive Officer of Park and Park National Bank",
+            "year": 2023,
+            "salary": 750000,
+            "bonus": null,
+            "stock_awards": 552751,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 422037,
+            "other_compensation": 103397,
+            "total": 2192185,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 364000
+              }
+            ]
+          },
+          {
+            "name": "Brady T. Burt",
+            "title": "Chief Financial Officer, Treasurer and Secretary of Park and Senior Vice President and Chief Financial Officer of Park National Bank",
+            "year": 2025,
+            "salary": 420833,
+            "bonus": null,
+            "stock_awards": 333473,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 121998,
+            "other_compensation": 62690,
+            "total": 1285994,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 347000
+              }
+            ]
+          },
+          {
+            "name": "Brady T. Burt",
+            "title": "Chief Financial Officer, Treasurer and Secretary of Park and Senior Vice President and Chief Financial Officer of Park National Bank",
+            "year": 2024,
+            "salary": 400000,
+            "bonus": null,
+            "stock_awards": 333502,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 65558,
+            "other_compensation": 62296,
+            "total": 1183356,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 322000
+              }
+            ]
+          },
+          {
+            "name": "Brady T. Burt",
+            "title": "Chief Financial Officer, Treasurer and Secretary of Park and Senior Vice President and Chief Financial Officer of Park National Bank",
+            "year": 2023,
+            "salary": 400000,
+            "bonus": null,
+            "stock_awards": 267944,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 120483,
+            "other_compensation": 62485,
+            "total": 1012912,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 162000
+              }
+            ]
+          },
+          {
+            "name": "Matthew R. Miller",
+            "title": "President of Park and Park National Bank",
+            "year": 2025,
+            "salary": 570833,
+            "bonus": null,
+            "stock_awards": 600024,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 94810,
+            "other_compensation": 66734,
+            "total": 1801401,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 469000
+              }
+            ]
+          },
+          {
+            "name": "Matthew R. Miller",
+            "title": "President of Park and Park National Bank",
+            "year": 2024,
+            "salary": 550000,
+            "bonus": null,
+            "stock_awards": 513471,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 57403,
+            "other_compensation": 67839,
+            "total": 1631713,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 443000
+              }
+            ]
+          },
+          {
+            "name": "Matthew R. Miller",
+            "title": "President of Park and Park National Bank",
+            "year": 2023,
+            "salary": 550000,
+            "bonus": null,
+            "stock_awards": 380368,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 97073,
+            "other_compensation": 57611,
+            "total": 1308052,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Annual Incentive Compensation",
+                "amount": 223000
+              }
+            ]
+          }
+        ],
+        "rows_not_read": 0,
+        "rows_off_total": 9,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "director_compensation": {
+        "rows": [
+          {
+            "name": "Donna M. Alvarado",
+            "fees_earned": 70000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 1494.0,
+            "total": 126536.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Frederic M. Bertley, Ph.D.",
+            "fees_earned": 50000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 0.0,
+            "total": 105042.0,
+            "equity_awards": null
+          },
+          {
+            "name": "C. Daniel DeLawder",
+            "fees_earned": 75000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 130042.0,
+            "equity_awards": null
+          },
+          {
+            "name": "F. William Englefield IV",
+            "fees_earned": 70000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 740.0,
+            "total": 125782.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Kelly K. Gratz",
+            "fees_earned": 52500.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 0.0,
+            "total": 107542.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Jason N. Judd",
+            "fees_earned": 65000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 0.0,
+            "total": 120042.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Timothy S. McLain",
+            "fees_earned": 52500.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 0.0,
+            "total": 107542.0,
+            "equity_awards": null
+          },
+          {
+            "name": "D. Byrd Miller III",
+            "fees_earned": 52500.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 0.0,
+            "total": 107542.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Karen Morrison",
+            "fees_earned": 45000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 0.0,
+            "total": 100042.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Robert E. O'Neill",
+            "fees_earned": 77500.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 380.0,
+            "total": 132922.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Leon Zazworsky",
+            "fees_earned": 95000.0,
+            "stock_awards": 55042.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": 0.0,
+            "other_compensation": 1350.0,
+            "total": 151392.0,
+            "equity_awards": null
+          }
+        ],
+        "rows_off_total": 0,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "voting_proposals": [
+        {
+          "number": "1",
+          "description": "ELECTION OF DIRECTORS",
+          "proposal_type": "director_election",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "2",
+          "description": "VOTE ON APPROVAL OF NON-BINDING ADVISORY RESOLUTION TO APPROVE THE COMPENSATION OF PARK'S NAMED EXECUTIVE OFFICERS",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "3",
+          "description": "RATIFICATION OF THE APPOINTMENT OF THE INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM",
+          "proposal_type": "auditor_ratification",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "4",
+          "description": "APPROVAL OF PARK NATIONAL CORPORATION 2026 LONG-TERM INCENTIVE PLAN FOR EMPLOYEES",
+          "proposal_type": "company_proposal",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "5",
+          "description": "APPROVAL OF PARK NATIONAL CORPORATION 2026 LONG-TERM INCENTIVE PLAN FOR NON-EMPLOYEE DIRECTORS",
+          "proposal_type": "company_proposal",
+          "board_recommendation": "FOR"
+        }
+      ],
+      "insider_trading_policy": {
+        "adopted": true
+      },
+      "award_timing": {
+        "mnpi_considered": null,
+        "dates_predetermined": null,
+        "mnpi_disclosure_timed_for_comp_value": null,
+        "awards_close_to_mnpi_status": "not_tagged",
+        "awards_close_to_mnpi_total": null,
+        "awards_close_to_mnpi": null
+      },
+      "peer_group_composition": {
+        "text": "For each of the five years presented in the \"Pay Versus Performance Table for 2025,\" Park's cumulative TSR exceeded that of the Regional Compensation Peer Group as defined in the section captioned \"EXECUTIVE COMPENSATION - Compensation Discussion and Analysis.\"",
+        "truncated": false,
+        "chars": 261
+      },
+      "coverage": {
+        "pay_ratio": true,
+        "pay_vs_performance_years": 5,
+        "executive_compensation_rows": 9,
+        "director_compensation_rows": 11,
+        "voting_proposals": 5,
+        "proposals_with_recommendation": 5,
+        "awards_close_to_mnpi_rows": null
+      },
+      "counters": {
+        "parse_failed": 0,
+        "rows_without_amounts": 0,
+        "degraded_fields": []
+      },
+      "unavailable_reason": null,
+      "disclaimer": "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, telles que publiées par l'émetteur. Le pay ratio et la rémunération portent sur un seul exercice — celui du proxy ; la série pay-vs-performance porte sur les exercices que ce même dépôt couvre. La politique de trading des initiés, le calendrier des attributions et la composition des pairs sont les valeurs balisées par l'émetteur ; non balisé = null, jamais « non ». Aucun retraitement, aucun classement, aucun avis.",
+      "cik_source": {
+        "cik": "0000805676",
+        "entity_name": "PARK NATIONAL CORP /OH/",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      },
+      "meeting_votes": {
+        "form": "8-K",
+        "filing_date": "2026-04-28",
+        "accession_number": "0000805676-26-000036",
+        "items": [
+          "5.02",
+          "5.07",
+          "9.01"
+        ],
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/805676/0000805676-26-000036-index.html",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/805676/000080567626000036/prk-20260427.htm",
+        "tables_only": true,
+        "results_total": 8,
+        "results": [
+          {
+            "label": "D. Byrd Miller, III",
+            "label_source": "table",
+            "group": null,
+            "for": 11796932,
+            "against": 119354,
+            "withheld": null,
+            "abstain": 63099,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          },
+          {
+            "label": "Matthew R. Miller",
+            "label_source": "table",
+            "group": null,
+            "for": 11817568,
+            "against": 92407,
+            "withheld": null,
+            "abstain": 69410,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          },
+          {
+            "label": "Karen A. Morrison",
+            "label_source": "table",
+            "group": null,
+            "for": 11810469,
+            "against": 109423,
+            "withheld": null,
+            "abstain": 59493,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          },
+          {
+            "label": "Robert E. O'Neill",
+            "label_source": "table",
+            "group": null,
+            "for": 11221407,
+            "against": 704348,
+            "withheld": null,
+            "abstain": 53630,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          },
+          {
+            "label": "(ii) With respect to the vote to approve the non-binding advisory resolution to approve the compensation of Park's named executive officers as disclosed in the ",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 11655272,
+            "against": 229989,
+            "withheld": null,
+            "abstain": 94124,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          },
+          {
+            "label": "(iii) With respect to the vote to ratify the appointment of Crowe LLP as Park's independent registered public accounting firm for the fiscal year ending Decembe",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 14408959,
+            "against": 100761,
+            "withheld": null,
+            "abstain": 46295,
+            "broker_non_votes": null,
+            "pct_published": null
+          },
+          {
+            "label": "(iv) With respect to the vote to approve the Park National Corporation 2026 Long-Term Incentive Plan for Employees",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 10051399,
+            "against": 1875565,
+            "withheld": null,
+            "abstain": 52421,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          },
+          {
+            "label": "(v) With respect to the vote to approve the Park National Corporation 2026 Long-Term Incentive Plan for Non-Employee Directors",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 11584603,
+            "against": 283992,
+            "withheld": null,
+            "abstain": 110790,
+            "broker_non_votes": 2576630,
+            "pct_published": null
+          }
+        ],
+        "frequency": [],
+        "rows_not_read": 0,
+        "tables_not_read": 0,
+        "note": "Résultats lus dans les tableaux du dernier 8-K (item 5.07), tels que publiés. Une résolution dont les voix sont écrites en phrases n'est pas servie. Aucune issue (adoptée, rejetée) n'est déduite ni recopiée ; un pourcentage n'est servi que s'il est publié."
+      },
+      "meeting_votes_unavailable_reason": null
+    },
+    "symbol": "PRK",
+    "family": "governance",
+    "proxy_contests": null,
+    "proxy_contests_unavailable_reason": "store_unreachable"
+  },
+  "WOR": {
+    "source": "edgar",
+    "data": {
+      "symbol": "WOR",
+      "source": "sec_edgar_def14a",
+      "proxy": {
+        "form": "DEF 14A",
+        "filed_date": "2026-08-13",
+        "accession_number": "0001193125-26-348765",
+        "entity_name": "WORTHINGTON ENTERPRISES, INC.",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/108516/0001193125-26-348765-index.html",
+        "later_filing": null
+      },
+      "pay_ratio": {
+        "ratio": 84,
+        "ratio_unavailable_reason": null,
+        "ceo_compensation": null,
+        "median_employee_compensation": 61675.0,
+        "median_unavailable_reason": null,
+        "consistent": null,
+        "degraded_reason": null
+      },
+      "pay_vs_performance": {
+        "peo_name": "Mr. Hayek",
+        "company_selected_measure": "Adjusted EBITDA.",
+        "performance_measures": [
+          "ROA",
+          "Adjusted EBITDA",
+          "Adjusted EPS"
+        ],
+        "years": [
+          {
+            "fiscal_year_end": "2022-05-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": null,
+            "total_shareholder_return": null,
+            "peer_group_tsr": null,
+            "net_income": null,
+            "company_selected_measure_value": 597000000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": null,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": [
+              "total_shareholder_return",
+              "peer_group_tsr",
+              "peo_total_comp",
+              "peo_actually_paid_comp",
+              "neo_avg_total_comp",
+              "neo_avg_actually_paid_comp"
+            ]
+          },
+          {
+            "fiscal_year_end": "2023-05-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": null,
+            "total_shareholder_return": null,
+            "peer_group_tsr": null,
+            "net_income": null,
+            "company_selected_measure_value": 517000000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": null,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": [
+              "total_shareholder_return",
+              "peer_group_tsr",
+              "peo_total_comp",
+              "peo_actually_paid_comp",
+              "neo_avg_total_comp",
+              "neo_avg_actually_paid_comp"
+            ]
+          },
+          {
+            "fiscal_year_end": "2024-05-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": null,
+            "total_shareholder_return": null,
+            "peer_group_tsr": null,
+            "net_income": null,
+            "company_selected_measure_value": 256000000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": null,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": [
+              "total_shareholder_return",
+              "peer_group_tsr",
+              "peo_total_comp",
+              "peo_actually_paid_comp",
+              "neo_avg_total_comp",
+              "neo_avg_actually_paid_comp"
+            ]
+          },
+          {
+            "fiscal_year_end": "2025-05-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": null,
+            "total_shareholder_return": null,
+            "peer_group_tsr": null,
+            "net_income": null,
+            "company_selected_measure_value": 267000000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": null,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": "several_peos",
+            "scale_errors": [
+              "total_shareholder_return",
+              "peer_group_tsr",
+              "neo_avg_total_comp",
+              "neo_avg_actually_paid_comp",
+              "peos"
+            ]
+          },
+          {
+            "fiscal_year_end": "2026-05-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": null,
+            "total_shareholder_return": null,
+            "peer_group_tsr": null,
+            "net_income": null,
+            "company_selected_measure_value": 288000000.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": null,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": [
+              "total_shareholder_return",
+              "peer_group_tsr",
+              "peo_total_comp",
+              "peo_actually_paid_comp",
+              "neo_avg_total_comp",
+              "neo_avg_actually_paid_comp"
+            ]
+          }
+        ]
+      },
+      "executive_compensation": {
+        "years": [
+          2024,
+          2025,
+          2026
+        ],
+        "rows": [
+          {
+            "name": "Joseph B. Hayek",
+            "title": "President & Chief Executive Officer",
+            "year": 2026,
+            "salary": 784135,
+            "bonus": null,
+            "stock_awards": 2482435,
+            "option_awards": 0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 146773,
+            "total": 5192043,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 1468800
+              },
+              {
+                "title": "Performance Award",
+                "amount": 309900
+              }
+            ]
+          },
+          {
+            "name": "Joseph B. Hayek",
+            "title": "President & Chief Executive Officer",
+            "year": 2025,
+            "salary": 660240,
+            "bonus": null,
+            "stock_awards": 1747344,
+            "option_awards": 158130,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 100852,
+            "total": 4338066,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 1111500
+              },
+              {
+                "title": "Performance Award",
+                "amount": 560000
+              }
+            ]
+          },
+          {
+            "name": "Joseph B. Hayek",
+            "title": "President & Chief Executive Officer",
+            "year": 2024,
+            "salary": 529471,
+            "bonus": null,
+            "stock_awards": 2708391,
+            "option_awards": 150510,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 90155,
+            "total": 5665727,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Discretionary Bonus",
+                "amount": 250000
+              },
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 937200
+              },
+              {
+                "title": "Performance Award",
+                "amount": 1000000
+              }
+            ]
+          },
+          {
+            "name": "Colin J. Souza",
+            "title": "Vice President & Chief Financial Officer",
+            "year": 2026,
+            "salary": 339423,
+            "bonus": null,
+            "stock_awards": 771773,
+            "option_awards": 0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 33264,
+            "total": 1652235,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 481950
+              },
+              {
+                "title": "Performance Award",
+                "amount": 25825
+              }
+            ]
+          },
+          {
+            "name": "Colin J. Souza",
+            "title": "Vice President & Chief Financial Officer",
+            "year": 2025,
+            "salary": 257308,
+            "bonus": null,
+            "stock_awards": 381152,
+            "option_awards": 17570,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 18414,
+            "total": 973610,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 265834
+              },
+              {
+                "title": "Performance Award",
+                "amount": 33333
+              }
+            ]
+          },
+          {
+            "name": "Patrick J. Kennedy",
+            "title": "Vice President, General Counsel & Secretary",
+            "year": 2026,
+            "salary": 506827,
+            "bonus": null,
+            "stock_awards": 839888,
+            "option_awards": 0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 57600,
+            "total": 2092840,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 585225
+              },
+              {
+                "title": "Performance Award",
+                "amount": 103300
+              }
+            ]
+          },
+          {
+            "name": "Patrick J. Kennedy",
+            "title": "Vice President, General Counsel & Secretary",
+            "year": 2025,
+            "salary": 481250,
+            "bonus": null,
+            "stock_awards": 422530,
+            "option_awards": 59738,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 52824,
+            "total": 1749867,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 550193
+              },
+              {
+                "title": "Performance Award",
+                "amount": 183333
+              }
+            ]
+          },
+          {
+            "name": "Patrick J. Kennedy",
+            "title": "Vice President, General Counsel & Secretary",
+            "year": 2024,
+            "salary": 420592,
+            "bonus": null,
+            "stock_awards": 1219820,
+            "option_awards": 51900,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 53368,
+            "total": 2733094,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Discretionary Bonus",
+                "amount": 250000
+              },
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 454080
+              },
+              {
+                "title": "Performance Award",
+                "amount": 283334
+              }
+            ]
+          },
+          {
+            "name": "Steven M. Caravati",
+            "title": "President, Consumer Products",
+            "year": 2026,
+            "salary": 389067,
+            "bonus": null,
+            "stock_awards": 781864,
+            "option_awards": 0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 71259,
+            "total": 1862690,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 568850
+              },
+              {
+                "title": "Performance Award",
+                "amount": 51650
+              }
+            ]
+          },
+          {
+            "name": "Steven M. Caravati",
+            "title": "President, Consumer Products",
+            "year": 2025,
+            "salary": 375769,
+            "bonus": null,
+            "stock_awards": 287170,
+            "option_awards": 50953,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 56822,
+            "total": 1458601,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 596220
+              },
+              {
+                "title": "Performance Award",
+                "amount": 91667
+              }
+            ]
+          },
+          {
+            "name": "Steven M. Caravati",
+            "title": "President, Consumer Products",
+            "year": 2024,
+            "salary": 358503,
+            "bonus": null,
+            "stock_awards": 929420,
+            "option_awards": 51900,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 48838,
+            "total": 1899381,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 360720
+              },
+              {
+                "title": "Performance Award",
+                "amount": 150000
+              }
+            ]
+          },
+          {
+            "name": "James R. Bowes",
+            "title": "President, Building Products",
+            "year": 2026,
+            "salary": 383654,
+            "bonus": null,
+            "stock_awards": 719425,
+            "option_awards": 0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 60479,
+            "total": 1788692,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 527280
+              },
+              {
+                "title": "Performance Award",
+                "amount": 97854
+              }
+            ]
+          },
+          {
+            "name": "James R. Bowes",
+            "title": "President, Building Products",
+            "year": 2025,
+            "salary": 355346,
+            "bonus": null,
+            "stock_awards": 269780,
+            "option_awards": 36897,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 33257,
+            "total": 1137359,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "Non-Equity Incentive Plan Compensation Annual Incentive Bonus",
+                "amount": 385812
+              },
+              {
+                "title": "Performance Award",
+                "amount": 56267
+              }
+            ]
+          }
+        ],
+        "rows_not_read": 0,
+        "rows_off_total": 13,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "director_compensation": {
+        "rows": [
+          {
+            "name": "Kerrii B. Anderson",
+            "fees_earned": 115000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 263604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "David P. Blom",
+            "fees_earned": 110000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 258604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "John B. Blystone",
+            "fees_earned": 145000.0,
+            "stock_awards": 213008.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 358008.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Charles M. Chiappone",
+            "fees_earned": 71250.0,
+            "stock_awards": 110881.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 182131.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Mark C. Davis",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Michael J. Endres",
+            "fees_earned": 140000.0,
+            "stock_awards": 213008.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 353008.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Paul G. Heller",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Ozey K. Horton, Jr.",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "John H. McConnell II",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Brantley J. Standridge",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Billy R. Vickers",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Virgil L. Winland",
+            "fees_earned": 95000.0,
+            "stock_awards": 148604.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 243604.0,
+            "equity_awards": null
+          }
+        ],
+        "rows_off_total": 0,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "voting_proposals": [
+        {
+          "number": "1",
+          "description": "Election of Directors",
+          "proposal_type": "director_election",
+          "board_recommendation": null
+        },
+        {
+          "number": "2",
+          "description": "Approve, on an advisory basis, a resolution to approve the compensation of the NEOs listed in the SCT included in this",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "3",
+          "description": "Ratification of the Selection of Independent Registered Public Accounting Firm",
+          "proposal_type": "auditor_ratification",
+          "board_recommendation": "FOR"
+        }
+      ],
+      "insider_trading_policy": {
+        "adopted": true
+      },
+      "award_timing": {
+        "mnpi_considered": false,
+        "dates_predetermined": null,
+        "mnpi_disclosure_timed_for_comp_value": false,
+        "awards_close_to_mnpi_status": "none_declared",
+        "awards_close_to_mnpi_total": 0,
+        "awards_close_to_mnpi": []
+      },
+      "peer_group_composition": {
+        "text": "Represents the weighted peer group TSR, weighted according to the respective companies' stock market capitalization at the beginning of each period for which a return is indicated. The peer group used for this purpose is the Industrials Index, which is the same published industry index used by us for purposes of compliance with Item 201(e)(1)(ii) of SEC Regulation S-K. In addition, peer group TSR is calculated using the same method we use for purposes of compliance with Item 201(e) of SEC Regulation S-K. Assumes an initial investment of $100 on May 29, 2021, the last trading day of fiscal 2021.",
+        "truncated": false,
+        "chars": 601
+      },
+      "coverage": {
+        "pay_ratio": true,
+        "pay_vs_performance_years": 5,
+        "executive_compensation_rows": 13,
+        "director_compensation_rows": 12,
+        "voting_proposals": 3,
+        "proposals_with_recommendation": 2,
+        "awards_close_to_mnpi_rows": 0
+      },
+      "counters": {
+        "parse_failed": 0,
+        "rows_without_amounts": 0,
+        "degraded_fields": []
+      },
+      "unavailable_reason": null,
+      "disclaimer": "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, telles que publiées par l'émetteur. Le pay ratio et la rémunération portent sur un seul exercice — celui du proxy ; la série pay-vs-performance porte sur les exercices que ce même dépôt couvre. La politique de trading des initiés, le calendrier des attributions et la composition des pairs sont les valeurs balisées par l'émetteur ; non balisé = null, jamais « non ». Aucun retraitement, aucun classement, aucun avis.",
+      "cik_source": {
+        "cik": "0000108516",
+        "entity_name": "WORTHINGTON ENTERPRISES, INC.",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      },
+      "meeting_votes": {
+        "form": "8-K",
+        "filing_date": "2026-09-25",
+        "accession_number": "0001193125-26-402803",
+        "items": [
+          "2.02",
+          "5.02",
+          "5.07",
+          "9.01"
+        ],
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/108516/0001193125-26-402803-index.html",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/108516/000119312526402803/wor-20260921.htm",
+        "tables_only": true,
+        "results_total": 5,
+        "results": [
+          {
+            "label": "Charles M. Chiappone",
+            "label_source": "table",
+            "group": null,
+            "for": 40579847,
+            "against": 443044,
+            "withheld": null,
+            "abstain": 60167,
+            "broker_non_votes": 3420015,
+            "pct_published": null
+          },
+          {
+            "label": "W. Bradley Southern",
+            "label_source": "table",
+            "group": null,
+            "for": 40946132,
+            "against": 74883,
+            "withheld": null,
+            "abstain": 62043,
+            "broker_non_votes": 3420015,
+            "pct_published": null
+          },
+          {
+            "label": "Brantley J. Standridge",
+            "label_source": "table",
+            "group": null,
+            "for": 38401755,
+            "against": 2627358,
+            "withheld": null,
+            "abstain": 53945,
+            "broker_non_votes": 3420015,
+            "pct_published": null
+          },
+          {
+            "label": "Proposal 2 — Advisory Vote to Approve the Compensation of the NEOs",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 39354242,
+            "against": 1594859,
+            "withheld": null,
+            "abstain": 133957,
+            "broker_non_votes": 3420015,
+            "pct_published": null
+          },
+          {
+            "label": "Proposal 3 — Ratification of the Selection of Independent Registered Public Accounting Firm",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 43895351,
+            "against": 569856,
+            "withheld": null,
+            "abstain": 37866,
+            "broker_non_votes": null,
+            "pct_published": null
+          }
+        ],
+        "frequency": [],
+        "rows_not_read": 0,
+        "tables_not_read": 0,
+        "note": "Résultats lus dans les tableaux du dernier 8-K (item 5.07), tels que publiés. Une résolution dont les voix sont écrites en phrases n'est pas servie. Aucune issue (adoptée, rejetée) n'est déduite ni recopiée ; un pourcentage n'est servi que s'il est publié."
+      },
+      "meeting_votes_unavailable_reason": null
+    },
+    "symbol": "WOR",
+    "family": "governance",
+    "proxy_contests": null,
+    "proxy_contests_unavailable_reason": "store_unreachable"
+  },
+  "ALLO": {
+    "source": "edgar",
+    "data": {
+      "symbol": "ALLO",
+      "source": "sec_edgar_def14a",
+      "proxy": {
+        "form": "DEF 14A",
+        "filed_date": "2026-04-30",
+        "accession_number": "0001628280-26-028948",
+        "entity_name": "Allogene Therapeutics, Inc.",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1737287/0001628280-26-028948-index.html",
+        "later_filing": null
+      },
+      "pay_ratio": {
+        "ratio": null,
+        "ratio_unavailable_reason": null,
+        "ceo_compensation": null,
+        "median_employee_compensation": null,
+        "median_unavailable_reason": null,
+        "consistent": null,
+        "degraded_reason": null
+      },
+      "pay_vs_performance": {
+        "peo_name": "Dr. Chang",
+        "company_selected_measure": null,
+        "performance_measures": [],
+        "years": [
+          {
+            "fiscal_year_end": "2023-12-31",
+            "peo_actually_paid_comp": 1291577.0,
+            "neo_avg_actually_paid_comp": 2718460.0,
+            "total_shareholder_return": 51.03,
+            "peer_group_tsr": null,
+            "net_income": -327265000.0,
+            "company_selected_measure_value": null,
+            "peo_total_comp": 14063848.0,
+            "neo_avg_total_comp": 6968886.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2024-12-31",
+            "peo_actually_paid_comp": 872365.0,
+            "neo_avg_actually_paid_comp": 633611.0,
+            "total_shareholder_return": 33.86,
+            "peer_group_tsr": null,
+            "net_income": -257590000.0,
+            "company_selected_measure_value": null,
+            "peo_total_comp": 4482208.0,
+            "neo_avg_total_comp": 1975139.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2025-12-31",
+            "peo_actually_paid_comp": 1930401.0,
+            "neo_avg_actually_paid_comp": 850624.0,
+            "total_shareholder_return": 21.78,
+            "peer_group_tsr": null,
+            "net_income": -190886000.0,
+            "company_selected_measure_value": null,
+            "peo_total_comp": 6136093.0,
+            "neo_avg_total_comp": 2303234.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          }
+        ]
+      },
+      "executive_compensation": {
+        "years": [
+          2024,
+          2025
+        ],
+        "rows": [
+          {
+            "name": "David Chang, M.D., Ph.D.",
+            "title": "President and Chief Executive Officer",
+            "year": 2025,
+            "salary": 724000,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": 2588329,
+            "non_equity_incentive": 400010,
+            "pension_change": null,
+            "other_compensation": 14217,
+            "total": 6136093,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "RSU awards",
+                "amount": 1071218
+              },
+              {
+                "title": "PSU awards",
+                "amount": 1338319
+              }
+            ]
+          },
+          {
+            "name": "David Chang, M.D., Ph.D.",
+            "title": "President and Chief Executive Officer",
+            "year": 2024,
+            "salary": 724000,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": 2401683,
+            "non_equity_incentive": 329420,
+            "pension_change": null,
+            "other_compensation": 10145,
+            "total": 3465248,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "Zachary J. Roberts, M.D., Ph.D.",
+            "title": "Chief Medical Officer and Executive Vice President of Research and Development",
+            "year": 2025,
+            "salary": 530207,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": 815222,
+            "non_equity_incentive": 202804,
+            "pension_change": null,
+            "other_compensation": 17750,
+            "total": 1987723,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "Zachary J. Roberts, M.D., Ph.D.",
+            "title": "Chief Medical Officer and Executive Vice President of Research and Development",
+            "year": 2024,
+            "salary": 530207,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": 1058010,
+            "non_equity_incentive": 167015,
+            "pension_change": null,
+            "other_compensation": 17525,
+            "total": 2220757,
+            "equity_awards": null,
+            "unclassified": [
+              {
+                "title": "RSU awards",
+                "amount": 448000
+              }
+            ]
+          },
+          {
+            "name": "Geoffrey Parker",
+            "title": "Executive Vice President and Chief Financial Officer",
+            "year": 2025,
+            "salary": 500000,
+            "bonus": null,
+            "stock_awards": null,
+            "option_awards": 815222,
+            "non_equity_incentive": 191250,
+            "pension_change": null,
+            "other_compensation": 15750,
+            "total": 1943962,
+            "equity_awards": null,
+            "unclassified": null
+          }
+        ],
+        "rows_not_read": 0,
+        "rows_off_total": 4,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "director_compensation": {
+        "rows": [
+          {
+            "name": "Elizabeth Barrett",
+            "fees_earned": 60000.0,
+            "stock_awards": 123066.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 183066.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Arie Belldegrun, M.D.",
+            "fees_earned": null,
+            "stock_awards": 1614614.0,
+            "option_awards": 1734180.0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 728726.0,
+            "total": 4077520.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Franz Humer, Ph.D.",
+            "fees_earned": 151813.0,
+            "stock_awards": 123066.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 274879.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Joshua Kazam",
+            "fees_earned": 47000.0,
+            "stock_awards": 123066.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 170066.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Stephen Mayo, Ph.D.",
+            "fees_earned": 58576.0,
+            "stock_awards": 123066.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 181642.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Deborah Messemer",
+            "fees_earned": 70000.0,
+            "stock_awards": 123066.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 193066.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Vicki Sato, Ph.D.",
+            "fees_earned": 57000.0,
+            "stock_awards": null,
+            "option_awards": 125224.0,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 182224.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Owen Witte, M.D.",
+            "fees_earned": 70000.0,
+            "stock_awards": 123066.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": null,
+            "total": 193066.0,
+            "equity_awards": null
+          }
+        ],
+        "rows_off_total": 0,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "voting_proposals": [
+        {
+          "number": "1",
+          "description": "Election of Directors",
+          "proposal_type": "director_election",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "2",
+          "description": "Advisory Vote on Executive Compensation",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "3",
+          "description": "Say-On-Pay Vote Frequency",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": null
+        },
+        {
+          "number": "4",
+          "description": "Amendment to Amended and Restated Certificate of Incorporation To Increase the Number of Authorized Shares",
+          "proposal_type": "company_proposal",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "5",
+          "description": "Ratification of Selection of Independent Registered Public Accounting Firm",
+          "proposal_type": "auditor_ratification",
+          "board_recommendation": "FOR"
+        }
+      ],
+      "insider_trading_policy": {
+        "adopted": true
+      },
+      "award_timing": {
+        "mnpi_considered": false,
+        "dates_predetermined": true,
+        "mnpi_disclosure_timed_for_comp_value": false,
+        "awards_close_to_mnpi_status": "published",
+        "awards_close_to_mnpi_total": 3,
+        "awards_close_to_mnpi": [
+          {
+            "executive_member": "allo:ChangMember",
+            "award_type_member": null,
+            "published_text": "David Chang, M.D., Ph.D.",
+            "fact_date": "2025-12-31",
+            "exercise_price": 1.94,
+            "grant_date_fair_value": 2588329.0,
+            "underlying_securities": 1952130.0,
+            "market_price_change_as_tagged": -0.0466
+          },
+          {
+            "executive_member": "allo:ParkerMember",
+            "award_type_member": null,
+            "published_text": "Geoffrey Parker",
+            "fact_date": "2025-12-31",
+            "exercise_price": 1.94,
+            "grant_date_fair_value": 815222.0,
+            "underlying_securities": 614844.0,
+            "market_price_change_as_tagged": -0.0466
+          },
+          {
+            "executive_member": "allo:RobertsMember",
+            "award_type_member": null,
+            "published_text": "Zachary Roberts, M.D., Ph.D.",
+            "fact_date": "2025-12-31",
+            "exercise_price": 1.94,
+            "grant_date_fair_value": 815222.0,
+            "underlying_securities": 614844.0,
+            "market_price_change_as_tagged": -0.0466
+          }
+        ]
+      },
+      "peer_group_composition": null,
+      "coverage": {
+        "pay_ratio": false,
+        "pay_vs_performance_years": 3,
+        "executive_compensation_rows": 5,
+        "director_compensation_rows": 8,
+        "voting_proposals": 5,
+        "proposals_with_recommendation": 4,
+        "awards_close_to_mnpi_rows": 3
+      },
+      "counters": {
+        "parse_failed": 0,
+        "rows_without_amounts": 0,
+        "degraded_fields": []
+      },
+      "unavailable_reason": null,
+      "disclaimer": "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, telles que publiées par l'émetteur. Le pay ratio et la rémunération portent sur un seul exercice — celui du proxy ; la série pay-vs-performance porte sur les exercices que ce même dépôt couvre. La politique de trading des initiés, le calendrier des attributions et la composition des pairs sont les valeurs balisées par l'émetteur ; non balisé = null, jamais « non ». Aucun retraitement, aucun classement, aucun avis.",
+      "cik_source": {
+        "cik": "0001737287",
+        "entity_name": "Allogene Therapeutics, Inc.",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      },
+      "meeting_votes": {
+        "form": "8-K",
+        "filing_date": "2026-06-22",
+        "accession_number": "0001628280-26-044618",
+        "items": [
+          "5.07",
+          "8.01"
+        ],
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/1737287/0001628280-26-044618-index.html",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/1737287/000162828026044618/allo-20260618.htm",
+        "tables_only": true,
+        "results_total": 6,
+        "results": [
+          {
+            "label": "Deborah Messemer",
+            "label_source": "table",
+            "group": null,
+            "for": 202325767,
+            "against": null,
+            "withheld": 26099641,
+            "abstain": null,
+            "broker_non_votes": 54299010,
+            "pct_published": null
+          },
+          {
+            "label": "Vicki Sato, Ph.D.",
+            "label_source": "table",
+            "group": null,
+            "for": 202326299,
+            "against": null,
+            "withheld": 26099109,
+            "abstain": null,
+            "broker_non_votes": 54299010,
+            "pct_published": null
+          },
+          {
+            "label": "Owen Witte, M.D.",
+            "label_source": "table",
+            "group": null,
+            "for": 189310484,
+            "against": null,
+            "withheld": 39114924,
+            "abstain": null,
+            "broker_non_votes": 54299010,
+            "pct_published": null
+          },
+          {
+            "label": "Proposal 2. Approval, on an Advisory Basis, of the Compensation of the Company's Named Executive Officers",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 213098167,
+            "against": 11951256,
+            "withheld": null,
+            "abstain": 3375985,
+            "broker_non_votes": 54299010,
+            "pct_published": null
+          },
+          {
+            "label": "Proposal 4. Amendment to Amended and Restated Certificate of Incorporation To Increase the Number of Authorized Shares",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 221767995,
+            "against": 6535254,
+            "withheld": null,
+            "abstain": 122159,
+            "broker_non_votes": 54299010,
+            "pct_published": null
+          },
+          {
+            "label": "Proposal 5. Ratification of the Selection of Independent Registered Public Accounting Firm",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 282022884,
+            "against": 503156,
+            "withheld": null,
+            "abstain": 198378,
+            "broker_non_votes": 0,
+            "pct_published": null
+          }
+        ],
+        "frequency": [
+          {
+            "label": "Proposal 3. Approval, on an Advisory Basis, Say-On-Pay Vote Frequency",
+            "one_year": 224054368,
+            "two_years": 228313,
+            "three_years": 757992,
+            "abstain": 3384735,
+            "broker_non_votes": 54299010
+          }
+        ],
+        "rows_not_read": 0,
+        "tables_not_read": 0,
+        "note": "Résultats lus dans les tableaux du dernier 8-K (item 5.07), tels que publiés. Une résolution dont les voix sont écrites en phrases n'est pas servie. Aucune issue (adoptée, rejetée) n'est déduite ni recopiée ; un pourcentage n'est servi que s'il est publié."
+      },
+      "meeting_votes_unavailable_reason": null
+    },
+    "symbol": "ALLO",
+    "family": "governance",
+    "proxy_contests": null,
+    "proxy_contests_unavailable_reason": "store_unreachable"
+  },
+  "EOG": {
+    "source": "edgar",
+    "data": {
+      "symbol": "EOG",
+      "source": "sec_edgar_def14a",
+      "proxy": {
+        "form": "DEF 14A",
+        "filed_date": "2026-03-27",
+        "accession_number": "0001104659-26-036125",
+        "entity_name": "EOG RESOURCES INC",
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/821189/0001104659-26-036125-index.html",
+        "later_filing": null
+      },
+      "pay_ratio": {
+        "ratio": 78,
+        "ratio_unavailable_reason": null,
+        "ceo_compensation": 17576636.0,
+        "median_employee_compensation": 225792.0,
+        "median_unavailable_reason": null,
+        "consistent": true,
+        "degraded_reason": null
+      },
+      "pay_vs_performance": {
+        "peo_name": "Mr. Yacob",
+        "company_selected_measure": "ROCE",
+        "performance_measures": [
+          "Absolute Total Stockholder Return",
+          "Relative Total Stockholder Return",
+          "Return on Capital Employed"
+        ],
+        "years": [
+          {
+            "fiscal_year_end": "2021-12-31",
+            "peo_actually_paid_comp": null,
+            "neo_avg_actually_paid_comp": 8701274.0,
+            "total_shareholder_return": 188.62,
+            "peer_group_tsr": 187.09,
+            "net_income": 4664000000.0,
+            "company_selected_measure_value": 23.0,
+            "peo_total_comp": null,
+            "neo_avg_total_comp": 4687403.0,
+            "peos": [
+              {
+                "executive_member": "eog:Mr.ThomasMember",
+                "peo_total_comp": 8602291.0,
+                "peo_actually_paid_comp": 23431751.0
+              },
+              {
+                "executive_member": "eog:Mr.YacobMember",
+                "peo_total_comp": 9752887.0,
+                "peo_actually_paid_comp": 13893824.0
+              }
+            ],
+            "peos_combined": null,
+            "peo_unavailable_reason": "several_peos",
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2022-12-31",
+            "peo_actually_paid_comp": 18973135.0,
+            "neo_avg_actually_paid_comp": 8514455.0,
+            "total_shareholder_return": 295.91,
+            "peer_group_tsr": 296.53,
+            "net_income": 7759000000.0,
+            "company_selected_measure_value": 35.8,
+            "peo_total_comp": 12641202.0,
+            "neo_avg_total_comp": 5102832.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2023-12-31",
+            "peo_actually_paid_comp": 11497316.0,
+            "neo_avg_actually_paid_comp": 3490889.0,
+            "total_shareholder_return": 289.92,
+            "peer_group_tsr": 296.63,
+            "net_income": 7594000000.0,
+            "company_selected_measure_value": 27.5,
+            "peo_total_comp": 14558772.0,
+            "neo_avg_total_comp": 5462270.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2024-12-31",
+            "peo_actually_paid_comp": 17100529.0,
+            "neo_avg_actually_paid_comp": 4925008.0,
+            "total_shareholder_return": 302.39,
+            "peer_group_tsr": 280.65,
+            "net_income": 6403000000.0,
+            "company_selected_measure_value": 25.1,
+            "peo_total_comp": 16214625.0,
+            "neo_avg_total_comp": 4544310.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          },
+          {
+            "fiscal_year_end": "2025-12-31",
+            "peo_actually_paid_comp": 10130594.0,
+            "neo_avg_actually_paid_comp": 3835048.0,
+            "total_shareholder_return": 268.0,
+            "peer_group_tsr": 282.89,
+            "net_income": 4980000000.0,
+            "company_selected_measure_value": 18.7,
+            "peo_total_comp": 17576636.0,
+            "neo_avg_total_comp": 6020190.0,
+            "peos": null,
+            "peos_combined": null,
+            "peo_unavailable_reason": null,
+            "scale_errors": []
+          }
+        ]
+      },
+      "executive_compensation": {
+        "years": [
+          2023,
+          2024,
+          2025
+        ],
+        "rows": [
+          {
+            "name": "EZRA Y. YACOB",
+            "title": "Chairman of the Board and Chief Executive Officer",
+            "year": 2025,
+            "salary": 1434615,
+            "bonus": null,
+            "stock_awards": 12729628,
+            "option_awards": null,
+            "non_equity_incentive": 2718800,
+            "pension_change": null,
+            "other_compensation": 693593,
+            "total": 17576636,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "EZRA Y. YACOB",
+            "title": "Chairman of the Board and Chief Executive Officer",
+            "year": 2024,
+            "salary": 1326923,
+            "bonus": null,
+            "stock_awards": 11439317,
+            "option_awards": null,
+            "non_equity_incentive": 2936250,
+            "pension_change": null,
+            "other_compensation": 512135,
+            "total": 16214625,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "EZRA Y. YACOB",
+            "title": "Chairman of the Board and Chief Executive Officer",
+            "year": 2023,
+            "salary": 1169231,
+            "bonus": null,
+            "stock_awards": 10496402,
+            "option_awards": null,
+            "non_equity_incentive": 2520000,
+            "pension_change": null,
+            "other_compensation": 373139,
+            "total": 14558772,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "ANN D. JANSSEN",
+            "title": "Executive Vice President and Chief Financial Officer",
+            "year": 2025,
+            "salary": 725385,
+            "bonus": null,
+            "stock_awards": 3415207,
+            "option_awards": null,
+            "non_equity_incentive": 925000,
+            "pension_change": null,
+            "other_compensation": 136969,
+            "total": 5202561,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "ANN D. JANSSEN",
+            "title": "Executive Vice President and Chief Financial Officer",
+            "year": 2024,
+            "salary": 638077,
+            "bonus": null,
+            "stock_awards": 4341547,
+            "option_awards": null,
+            "non_equity_incentive": 841725,
+            "pension_change": null,
+            "other_compensation": 104349,
+            "total": 5925698,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "JEFFREY R. LEITZELL",
+            "title": "Executive Vice President and Chief Operating Officer",
+            "year": 2025,
+            "salary": 771692,
+            "bonus": null,
+            "stock_awards": 4656969,
+            "option_awards": null,
+            "non_equity_incentive": 990000,
+            "pension_change": null,
+            "other_compensation": 200313,
+            "total": 6618974,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "JEFFREY R. LEITZELL",
+            "title": "Executive Vice President and Chief Operating Officer",
+            "year": 2024,
+            "salary": 653077,
+            "bonus": null,
+            "stock_awards": 4159706,
+            "option_awards": null,
+            "non_equity_incentive": 957000,
+            "pension_change": null,
+            "other_compensation": 163811,
+            "total": 5933594,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "JEFFREY R. LEITZELL",
+            "title": "Executive Vice President and Chief Operating Officer",
+            "year": 2023,
+            "salary": 524231,
+            "bonus": null,
+            "stock_awards": 2900940,
+            "option_awards": null,
+            "non_equity_incentive": 775000,
+            "pension_change": null,
+            "other_compensation": 142578,
+            "total": 4342749,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "MICHAEL P. DONALDSON",
+            "title": "Executive Vice President and Chief Legal Officer",
+            "year": 2025,
+            "salary": 784462,
+            "bonus": null,
+            "stock_awards": 4242968,
+            "option_awards": null,
+            "non_equity_incentive": 912600,
+            "pension_change": null,
+            "other_compensation": 299006,
+            "total": 6239036,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "MICHAEL P. DONALDSON",
+            "title": "Executive Vice President and Chief Legal Officer",
+            "year": 2024,
+            "salary": 760385,
+            "bonus": null,
+            "stock_awards": 3119782,
+            "option_awards": null,
+            "non_equity_incentive": 998325,
+            "pension_change": null,
+            "other_compensation": 287345,
+            "total": 5165837,
+            "equity_awards": null,
+            "unclassified": null
+          },
+          {
+            "name": "MICHAEL P. DONALDSON",
+            "title": "Executive Vice President and Chief Legal Officer",
+            "year": 2023,
+            "salary": 728846,
+            "bonus": null,
+            "stock_awards": 3148795,
+            "option_awards": null,
+            "non_equity_incentive": 926100,
+            "pension_change": null,
+            "other_compensation": 293771,
+            "total": 5097512,
+            "equity_awards": null,
+            "unclassified": null
+          }
+        ],
+        "rows_not_read": 0,
+        "rows_off_total": 0,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "director_compensation": {
+        "rows": [
+          {
+            "name": "John D. Chandler",
+            "fees_earned": 0.0,
+            "stock_awards": 87498.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 0.0,
+            "total": 87498.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Janet F. Clark",
+            "fees_earned": 115000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 100000.0,
+            "total": 424891.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Charles R. Crisp",
+            "fees_earned": 105000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 103160.0,
+            "total": 418051.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Robert P. Daniels",
+            "fees_earned": 125000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 103160.0,
+            "total": 438051.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Lynn A. Dugle",
+            "fees_earned": 115000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 100000.0,
+            "total": 424891.0,
+            "equity_awards": null
+          },
+          {
+            "name": "C. Christopher Gaut",
+            "fees_earned": 125000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 100360.0,
+            "total": 435251.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Michael T. Kerr",
+            "fees_earned": 115000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 100000.0,
+            "total": 424891.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Julie J. Robertson",
+            "fees_earned": 115000.0,
+            "stock_awards": 209891.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 19650.0,
+            "total": 344541.0,
+            "equity_awards": null
+          },
+          {
+            "name": "Donald F. Textor",
+            "fees_earned": 41667.0,
+            "stock_awards": 0.0,
+            "option_awards": null,
+            "non_equity_incentive": null,
+            "pension_change": null,
+            "other_compensation": 200000.0,
+            "total": 241667.0,
+            "equity_awards": null
+          }
+        ],
+        "rows_off_total": 0,
+        "published_in_thousands": false,
+        "equity_awards_titles": []
+      },
+      "voting_proposals": [
+        {
+          "number": "1",
+          "description": "ELECTION OF DIRECTORS",
+          "proposal_type": "director_election",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "2",
+          "description": "RATIFICATION OF APPOINTMENT OF AUDITORS",
+          "proposal_type": "auditor_ratification",
+          "board_recommendation": "FOR"
+        },
+        {
+          "number": "3",
+          "description": "NON-BINDING ADVISORY VOTE ON EXECUTIVE COMPENSATION",
+          "proposal_type": "say_on_pay",
+          "board_recommendation": "FOR"
+        }
+      ],
+      "insider_trading_policy": {
+        "adopted": true
+      },
+      "award_timing": {
+        "mnpi_considered": false,
+        "dates_predetermined": null,
+        "mnpi_disclosure_timed_for_comp_value": false,
+        "awards_close_to_mnpi_status": "none_declared",
+        "awards_close_to_mnpi_total": 0,
+        "awards_close_to_mnpi": []
+      },
+      "peer_group_composition": {
+        "text": "(g) Value represents the TSR of the Standard & Poor's 500 Oil & Gas Exploration & Production Index (\"S&P O&G E&P\") based on an initial $100 investment, measured on a cumulative basis from the market close on December 31, 2020, through and including December 31 of each respective year. TSR calculations reflect reinvestment of dividends. The S&P O&G E&P is the peer group used by EOG for purposes of Item 201(e) of Regulation S-K under the Exchange Act in EOG's Annual Report on Form 10-K for the year ended December 31, 2025.",
+        "truncated": false,
+        "chars": 526
+      },
+      "coverage": {
+        "pay_ratio": true,
+        "pay_vs_performance_years": 5,
+        "executive_compensation_rows": 11,
+        "director_compensation_rows": 9,
+        "voting_proposals": 3,
+        "proposals_with_recommendation": 3,
+        "awards_close_to_mnpi_rows": 0
+      },
+      "counters": {
+        "parse_failed": 0,
+        "rows_without_amounts": 0,
+        "degraded_fields": []
+      },
+      "unavailable_reason": null,
+      "disclaimer": "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, telles que publiées par l'émetteur. Le pay ratio et la rémunération portent sur un seul exercice — celui du proxy ; la série pay-vs-performance porte sur les exercices que ce même dépôt couvre. La politique de trading des initiés, le calendrier des attributions et la composition des pairs sont les valeurs balisées par l'émetteur ; non balisé = null, jamais « non ». Aucun retraitement, aucun classement, aucun avis.",
+      "cik_source": {
+        "cik": "0000821189",
+        "entity_name": "EOG RESOURCES INC",
+        "origin": "company_tickers_json",
+        "substituted": false,
+        "merged": false,
+        "decision_doc": "docs/cik-cinq-familles.md"
+      },
+      "meeting_votes": {
+        "form": "8-K",
+        "filing_date": "2026-05-21",
+        "accession_number": "0000821189-26-000107",
+        "items": [
+          "5.07",
+          "8.01"
+        ],
+        "edgar_url": "https://www.sec.gov/Archives/edgar/data/821189/0000821189-26-000107-index.html",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000107/eog-20260521.htm",
+        "tables_only": true,
+        "results_total": 11,
+        "results": [
+          {
+            "label": "John D. Chandler",
+            "label_source": "table",
+            "group": null,
+            "for": 463782715,
+            "against": 2696345,
+            "withheld": null,
+            "abstain": 202456,
+            "broker_non_votes": 23613040,
+            "pct_published": 99.42
+          },
+          {
+            "label": "Janet F. Clark",
+            "label_source": "table",
+            "group": null,
+            "for": 456655323,
+            "against": 9835512,
+            "withheld": null,
+            "abstain": 190681,
+            "broker_non_votes": 23613040,
+            "pct_published": 97.89
+          },
+          {
+            "label": "Charles R. Crisp",
+            "label_source": "table",
+            "group": null,
+            "for": 455613891,
+            "against": 10872161,
+            "withheld": null,
+            "abstain": 195464,
+            "broker_non_votes": 23613040,
+            "pct_published": 97.66
+          },
+          {
+            "label": "Robert P. Daniels",
+            "label_source": "table",
+            "group": null,
+            "for": 461668051,
+            "against": 4810337,
+            "withheld": null,
+            "abstain": 203128,
+            "broker_non_votes": 23613040,
+            "pct_published": 98.96
+          },
+          {
+            "label": "Lynn A. Dugle",
+            "label_source": "table",
+            "group": null,
+            "for": 449696709,
+            "against": 16798920,
+            "withheld": null,
+            "abstain": 185887,
+            "broker_non_votes": 23613040,
+            "pct_published": 96.39
+          },
+          {
+            "label": "C. Christopher Gaut",
+            "label_source": "table",
+            "group": null,
+            "for": 461477198,
+            "against": 5011792,
+            "withheld": null,
+            "abstain": 192526,
+            "broker_non_votes": 23613040,
+            "pct_published": 98.92
+          },
+          {
+            "label": "Michael T. Kerr",
+            "label_source": "table",
+            "group": null,
+            "for": 457518663,
+            "against": 8972299,
+            "withheld": null,
+            "abstain": 190554,
+            "broker_non_votes": 23613040,
+            "pct_published": 98.07
+          },
+          {
+            "label": "Julie J. Robertson",
+            "label_source": "table",
+            "group": null,
+            "for": 460296228,
+            "against": 5939821,
+            "withheld": null,
+            "abstain": 445467,
+            "broker_non_votes": 23613040,
+            "pct_published": 98.72
+          },
+          {
+            "label": "Ezra Y. Yacob",
+            "label_source": "table",
+            "group": null,
+            "for": 454254750,
+            "against": 12234001,
+            "withheld": null,
+            "abstain": 192765,
+            "broker_non_votes": 23613040,
+            "pct_published": 97.37
+          },
+          {
+            "label": "The appointment of Deloitte & Touche LLP, independent registered public accounting firm, as EOG's auditors for the year ending December 31, 2026",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 471937317,
+            "against": 18187649,
+            "withheld": null,
+            "abstain": 169590,
+            "broker_non_votes": null,
+            "pct_published": 96.28
+          },
+          {
+            "label": "With respect to the non-binding advisory vote on the compensation of EOG's named executive officers, as disclosed in EOG's definitive proxy statement for the 20",
+            "label_source": "text_before_table",
+            "group": null,
+            "for": 450409046,
+            "against": 15902955,
+            "withheld": null,
+            "abstain": 369515,
+            "broker_non_votes": 23613040,
+            "pct_published": 96.58
+          }
+        ],
+        "frequency": [],
+        "rows_not_read": 0,
+        "tables_not_read": 0,
+        "note": "Résultats lus dans les tableaux du dernier 8-K (item 5.07), tels que publiés. Une résolution dont les voix sont écrites en phrases n'est pas servie. Aucune issue (adoptée, rejetée) n'est déduite ni recopiée ; un pourcentage n'est servi que s'il est publié."
+      },
+      "meeting_votes_unavailable_reason": null
+    },
+    "symbol": "EOG",
+    "family": "governance",
+    "proxy_contests": null,
+    "proxy_contests_unavailable_reason": "store_unreachable"
+  }
+}

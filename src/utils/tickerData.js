@@ -1363,6 +1363,8 @@ export function extractGovernance(response) {
             pensionChange: r.pension_change ?? null,
             otherCompensation: r.other_compensation ?? null,
             total: r.total ?? null,
+            // D208-4 : `[{title, amount}]`, publiés sous un intitulé qu'on ne range pas.
+            unclassified: r.unclassified ?? null,
           }))
         : [],
     },
