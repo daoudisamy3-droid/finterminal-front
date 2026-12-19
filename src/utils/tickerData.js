@@ -1385,6 +1385,8 @@ export function extractGovernance(response) {
             pensionChange: r.pension_change ?? null,
             otherCompensation: r.other_compensation ?? null,
             total: r.total ?? null,
+            // D210-8 : comme chez les dirigeants, `[{title, amount}]` ou null.
+            unclassified: r.unclassified ?? null,
           }))
         : [],
     },

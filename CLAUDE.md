@@ -410,6 +410,8 @@ First tab built entirely from scratch. Sits between Smart Money and Analystes �
 
 **Montants publiés sous un intitulé propre à la société (F147, back `#1241` et `#1242`)** : `executive_compensation.rows[].unclassified` est une liste `{title, amount}` (`PRK`, « Annual Incentive Compensation »). `CompensationTable` met chaque montant sous la ligne du dirigeant, sous l'intitulé publié, jamais en bonus ni en actions. Le back ne les sert que sur une ligne hors total qu'ils complètent : `CompensationSection` retire donc ces lignes de `rowsOffTotal`, et l'avertissement ne compte plus que les autres (`ALLO` : 2 sur 4). `null` ou absent : rien. Fixture de la vraie route `governance_sans_case_2026_12_19.json`, `tests/montantsSansCase.test.jsx`.
 
+**Les mêmes montants chez les administrateurs (F149, back `#1253`, D210-8)** : `director_compensation.rows[].unclassified` porte la même liste `{title, amount}` (`FEMY`, « Awards » ; `NAII`, « Deferred Cash Awards »). `extractGovernance` la passe, `CompensationTable` la montre déjà sous la ligne, `CompensationSection` ajoute la même note et retire ces lignes de `rowsOffTotal` des administrateurs. `ARCT` : aucun montant à part, sa ligne hors total reste dite. `null` ou absent : rien. Fixture de la vraie route `governance_admin_sans_case_2026_12_19.json` (`gen_governance_admin_sans_case_2026_12_19.py`), `tests/montantsSansCaseAdministrateurs.test.jsx`.
+
 **TODO back** — `name` and `title` are not always separated: JPM returns `"James DimonChairman and CEO"` with `title: null`. It is rendered as-is on purpose; splitting it client-side would invent a separation the parser failed to make. The fix belongs in the back's governance parse, not in a front heuristic.
 
 ### Risk tab, Quality tab, portfolio Performance card
