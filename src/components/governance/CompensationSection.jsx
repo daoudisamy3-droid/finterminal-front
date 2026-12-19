@@ -69,6 +69,7 @@ export default function CompensationSection({
   // Le back ne sert ces montants que sur une ligne hors total qu'ils complètent :
   // chacune est donc dans `rowsOffTotal`, et l'écran vient de l'expliquer.
   const explained = execRows.filter((row) => row.unclassified).length;
+  const explainedDirectors = directorRows.filter((row) => row.unclassified).length;
 
   // Un tableau refusé en entier garde sa carte : sans elle, rien ne le dirait.
   const notRead = executiveCompensation?.rowsNotRead ?? 0;
@@ -145,12 +146,17 @@ export default function CompensationSection({
                   {EQUITY_AWARDS_NOTE}
                 </p>
               )}
+              {explainedDirectors > 0 && (
+                <p className="px-4 py-2 text-xxs text-text-tertiary border-b border-border leading-relaxed">
+                  {UNCLASSIFIED_NOTE}
+                </p>
+              )}
               <CompensationTable
                 rows={directorRows}
                 columns={directorColumns}
                 withIdentity={false}
               />
-              <OffTotalNote rows={directorCompensation.rowsOffTotal} />
+              <OffTotalNote rows={directorCompensation.rowsOffTotal - explainedDirectors} />
             </div>
           )}
         </div>
