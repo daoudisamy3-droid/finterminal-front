@@ -60,6 +60,12 @@ export default function FundamentalsTable({ title, rows, years, currency = null 
                 >
                   <td className="text-left text-sm text-text-secondary py-2 px-4">
                     {row.label}
+                    {/* F160 : ligne que le back nomme absente chez Yahoo. */}
+                    {row.absentNote && (
+                      <span className="block max-w-md text-xxs text-text-tertiary leading-relaxed mt-0.5">
+                        {row.absentNote}
+                      </span>
+                    )}
                   </td>
                   {years.map((year) => (
                     <td

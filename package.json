@@ -44,6 +44,7 @@
     "check:spread": "node scripts/check-roic-wacc-spread.mjs",
     "check:ttm": "node scripts/check-ttm.mjs",
     "check:quarters-10q": "node scripts/check-quarters-10q.mjs",
+    "check:lignes-absentes": "node scripts/check-lignes-absentes.mjs",
     "check:presented-statements": "node scripts/check-presented-statements.mjs",
     "check:revenue-segments": "node scripts/check-revenue-segments.mjs",
     "check:earnings-documents": "node scripts/check-earnings-documents.mjs",
