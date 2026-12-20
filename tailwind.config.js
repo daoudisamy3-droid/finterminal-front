@@ -22,9 +22,12 @@ export default {
           card: 'var(--ft-bg-card)',
           hover: 'var(--ft-bg-hover)',
         },
+        // 33 endroits de src/ écrivent border-border/50 ou divide-border/40 (F157) :
+        // avec un var() nu, Tailwind ne sait pas fabriquer la couleur et le trait
+        // prenait celle du navigateur. Le plein reste la même teinte (tokens.test.js).
         border: {
-          DEFAULT: 'var(--ft-border)',
-          hover: 'var(--ft-border-hover)',
+          DEFAULT: 'rgb(var(--ft-border-rgb) / <alpha-value>)',
+          hover: 'rgb(var(--ft-border-hover-rgb) / <alpha-value>)',
         },
         text: {
           primary: 'var(--ft-text-primary)',
