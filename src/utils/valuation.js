@@ -646,6 +646,9 @@ function costOfCapitalView(coc) {
         debtBasis: debtBasisLabel(eff.debt_basis),
         currentDebtBasis: currentDebtBasisLabel(eff.debt_end_detail?.current_debt_basis),
         formula: eff.formula ?? null,
+        // Servis seulement quand le quotient est refusé (back D224).
+        rejectedRateText: isMissing(eff.rejected_rate) ? null : formatValuation(eff.rejected_rate, 'rate'),
+        ceilingText: formatValuation(eff.ceiling, 'rate'),
         // L'ÂGE DU TAUX EST SERVI, jamais masqué : AAPL a cessé de taguer sa
         // charge d'intérêts après 2023 alors que sa dette dépasse 85 Md$.
         fiscalYearUsed: eff.fiscal_year_used ?? null,

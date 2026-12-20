@@ -48,6 +48,10 @@ export const VALUATION_REASONS = {
     'Aucun souverain 10 ans tabulé pour la devise des comptes : seuls le dollar (Trésor US) et l’euro (Bund allemand) le sont, et aucun repli d’une devise sur l’autre n’est fait.',
   interest_expense_not_reported_within_lookback:
     'Aucune charge d’intérêts taguée sur les trois derniers exercices : le taux effectif n’est pas mesurable, et un rendement d’indice ne le remplace pas.',
+  cost_of_debt_above_ceiling:
+    'Les charges d’intérêts font plus de la moitié de la dette lue : ce quotient n’est pas un taux d’emprunt. La dette a pu être remboursée ou convertie en cours de route, la charge porter sur autre chose, ou la dette n’être lue qu’en partie.',
+  no_interest_bearing_debt_reported:
+    'Dette publiée à zéro au bilan : il n’y a pas de taux d’emprunt à mesurer.',
   debt_not_reported:
     'Aucune dette publiée sous les concepts suivis : ne rien publier n’est pas publier zéro.',
   enterprise_value_inputs_missing:
