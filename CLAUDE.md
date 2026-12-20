@@ -2230,3 +2230,7 @@ Section après les détroits (Macro › Énergie et matières), sur `GET /macro/
 ### Postes manquants — une seule traduction (F152)
 
 `utils/missingInputs.js` (`missingInputsText`) est le seul endroit qui écrit `missing_inputs` / `inputs_missing` hors de `/dcf` (`dcfMissing`, F151) : Qualité, Solidité, bandes, rendement, synthèse. Les mots viennent de `CONCEPT_LABELS` (historique long), puis de `DCF_FILING_LABELS` et `DERIVED_INPUT_LABELS`. Code inconnu écrit tel quel. Qualité dit « Postes manquants », pas « absents du dépôt » : `current_debt` peut manquer alors que ses composantes sont publiées, et hors US la source n'est pas la SEC. `tests/postesManquants.test.jsx` lit aussi les infobulles ; fixture des vraies routes `gen_postes_manquants_2026_12_20.py`.
+
+### Valorisation › Bandes — l'exercice et les douze mois (F153)
+
+Back D228 (`#1281`) : `bands.*.ttm` et `distribution.ttm_percentile` à côté de `current` et `current_percentile`, sur le MÊME payload `/valuation-bands`. `trailingPointView` (`utils/valuation.js`), table `TTM_REASONS` (`valuation/labels.js`), `CurrentPoint`. Règles : **jamais un multiple sans le nom de ses comptes** (« Exercice 2025 », « Douze mois au 30/09/2026 », date SERVIE) ; un percentile de 0 s'écrit ; rien pour le P/B ni pour un serveur d'avant D228 ; sans capitalisation, pas de point douze mois (`ttm_reason` vaudrait `missing_inputs` et accuserait un poste comptable) ; raison inconnue = son code. Fixture de la vraie route `gen_multiple_douze_mois_2026_12_20.py`, `tests/multipleDouzeMois.test.jsx`.

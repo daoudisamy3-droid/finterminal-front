@@ -172,6 +172,34 @@ export function sectorReasonLabel(reason) {
   return SECTOR_OWN_REASONS[reason] ?? valuationReasonLabel(reason);
 }
 
+// --- Pourquoi le multiple sur douze mois manque (`ttm_reason`, back D228) ----
+//
+// Table SÉPARÉE : ces refus ne visent que la fenêtre de douze mois, le multiple
+// de l'exercice peut être servi juste à côté.
+export const TTM_NO_FLOW = 'balance_sheet_multiple_has_no_trailing_window';
+
+const TTM_REASONS = {
+  no_fiscal_year_value: 'Un poste du calcul manque déjà au dernier exercice.',
+  missing_inputs: 'Un poste du calcul n’est pas publié ou n’a pas été lu.',
+  not_us_gaap_usd: 'Calculé seulement sur des comptes en normes américaines et en dollars.',
+  latest_interim_not_published_under_same_tag:
+    'Le dernier rapport trimestriel ne publie pas ce poste sous la même ligne que le rapport annuel.',
+  prior_year_to_date_not_in_same_filing:
+    'Le dernier rapport trimestriel ne redonne pas la même période un an plus tôt.',
+  prior_year_to_date_restated:
+    'La société a corrigé ses chiffres de l’an passé : ils ne se raccordent plus au dernier exercice.',
+  year_to_date_at_a_thousand_scale:
+    'Les deux périodes comparées diffèrent d’un facteur mille dans le dépôt.',
+  trailing_window_not_available: 'Les rapports trimestriels n’ont pas été lus.',
+  trailing_window_too_old: 'Le dernier rapport déposé est trop ancien.',
+};
+
+/** Un code inconnu reste écrit : un tiret sans raison ne dit rien. */
+export function ttmReasonLabel(reason) {
+  if (!reason) return null;
+  return TTM_REASONS[reason] ?? valuationReasonLabel(reason) ?? `Raison servie : ${reason}`;
+}
+
 // --- Pourquoi la case de l'émetteur est vide, face aux pairs ---------------
 //
 // `target_reason` (back #870). Table SÉPARÉE et courte : la phrase tient dans

@@ -88,6 +88,8 @@ import {
   valuationReasonLabel,
   ownMultipleReasonLabel,
   sectorReasonLabel,
+  TTM_NO_FLOW,
+  ttmReasonLabel,
 } from '../components/valuation/labels.js';
 
 export const isMissing = (value) =>
@@ -1047,6 +1049,28 @@ function currentReasonText(d) {
   return last ? `${phrase} Dernier exercice chiffré : ${last.year}.` : phrase;
 }
 
+/**
+ * Le second point courant (D228) : mêmes cours et capitalisation, flux des douze
+ * derniers mois déposés. `null` pour le P/B, qui n'a pas de flux, et pour un
+ * serveur d'avant D228 : l'écran n'annonce pas une absence qui n'en est pas une.
+ * `null` aussi sans capitalisation : aucun multiple n'existe, le point de
+ * l'exercice en dit la cause, et `ttm_reason` accuserait alors un poste comptable.
+ */
+function trailingPointView(band, current, windowEnd) {
+  if (!band || band.ttm === undefined || band.ttm_reason === TTM_NO_FLOW) return null;
+  if (!current?.market_value_of_equity) return null;
+  const shown = !isMissing(band.ttm);
+  return {
+    windowEnd: windowEnd ?? null,
+    shown,
+    text: formatValuation(band.ttm, 'multiple'),
+    percentileText: isMissing(band.distribution?.ttm_percentile)
+      ? null
+      : formatValuation(band.distribution.ttm_percentile, 'percentile'),
+    reason: shown ? null : ttmReasonLabel(band.ttm_reason),
+  };
+}
+
 export function valuationBandsView(payload) {
   const unavailable = unavailableView(payload);
   if (unavailable) return unavailable;
@@ -1072,6 +1096,7 @@ export function valuationBandsView(payload) {
       reason: curView.reason,
       missing: curView.missing,
       shown: curView.shown,
+      ttm: trailingPointView(b, d.current, d.current_ttm?.window_end),
       distribution: distributionView(b?.distribution),
       // L'absence de capitalisation et la base négative sont DEUX refus
       // distincts, et le second ne doit jamais masquer le premier.

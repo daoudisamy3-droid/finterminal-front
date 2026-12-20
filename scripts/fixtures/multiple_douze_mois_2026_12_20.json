@@ -1,0 +1,2048 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/valuation-bands?years=2 du back (main apres #1281), application montee dans le processus ; lu le 2026-12-20 ; voir gen_multiple_douze_mois_2026_12_20.py",
+ "EOG": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "EOG RESOURCES, INC.",
+   "cik": "0000821189",
+   "cik_source": {
+    "cik": "0000821189",
+    "entity_name": "EOG RESOURCES, INC.",
+    "origin": "company_tickers_json",
+    "substituted": false
+   },
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-12-20",
+   "currency": "USD",
+   "market_value_share_basis": "shares_outstanding_diluted",
+   "market_value_share_basis_reason": "period_end_share_count_covers_fewer_than_half_the_years",
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+    "price_cutoff": "2026-12-19"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1989-10-04",
+    "history_end": "2026-12-18",
+    "split_check": {
+     "status": "consistent"
+    }
+   },
+   "status": "computed",
+   "as_of": "2026-12-18",
+   "bands": {
+    "pe": {
+     "definition": "capitalisation / résultat net (part du groupe)",
+     "current": 15.507277376105986,
+     "current_basis": "last_fiscal_year",
+     "ttm": 9.433941037504008,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 16,
+      "long_history": true,
+      "min": 6.845154401420853,
+      "q1": 11.065352630388169,
+      "median": 17.55795834464805,
+      "q3": 24.0746321398938,
+      "max": 144.80713789888105,
+      "current_percentile": 43.8,
+      "ttm_percentile": 12.5
+     }
+    },
+    "pfcf": {
+     "definition": "capitalisation / (flux d'exploitation − capex)",
+     "current": 19.655444472641335,
+     "current_basis": "last_fiscal_year",
+     "ttm": 9.760647286780562,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 11,
+      "long_history": true,
+      "min": 10.06728528417154,
+      "q1": 11.802527137505855,
+      "median": 16.368894207234284,
+      "q3": 35.475745855114255,
+      "max": 198.61065126435847,
+      "current_percentile": 54.5,
+      "ttm_percentile": 0.0
+     }
+    },
+    "pb": {
+     "definition": "capitalisation / fonds propres",
+     "current": 2.588618018067503,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "balance_sheet_multiple_has_no_trailing_window",
+     "distribution": {
+      "n": 19,
+      "long_history": true,
+      "min": 1.4222603379746468,
+      "q1": 2.261271232423727,
+      "median": 2.461868515533284,
+      "q3": 2.9788136175452267,
+      "max": 4.0014874967003395,
+      "current_percentile": 57.9,
+      "ttm_percentile": null
+     }
+    },
+    "ev_ebitda": {
+     "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current": 7.538838404297235,
+     "current_basis": "last_fiscal_year",
+     "ttm": 5.2330394453124995,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 17,
+      "long_history": true,
+      "min": 3.5819711229856153,
+      "q1": 5.562203324543572,
+      "median": 6.931429997583692,
+      "q3": 10.563197077767345,
+      "max": 26.344502449858183,
+      "current_percentile": 64.7,
+      "ttm_percentile": 5.9
+     }
+    }
+   },
+   "current": {
+    "year": 2025,
+    "market_value_of_equity": {
+     "value": 77226241333.00781,
+     "price": 141.44000244140625,
+     "price_close_split_adjusted": 141.44000244140625,
+     "price_date": "2026-12-18",
+     "split_factor_since_filing": 1.0,
+     "shares": 546000000.0,
+     "shares_basis": "shares_outstanding_diluted",
+     "shares_filed": "2026-02-24",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only"
+    },
+    "reason": null,
+    "multiples": {
+     "pe": {
+      "value": 15.507277376105986,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 19.655444472641335,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "pb": {
+      "value": 2.588618018067503,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / fonds propres"
+     },
+     "ev_ebitda": {
+      "value": 7.538838404297235,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+      "enterprise_value": 81766241333.00781,
+      "ebitda": 10846000000.0,
+      "current_debt": 27000000.0,
+      "current_debt_basis": "long_term_debt_current_only",
+      "current_debt_reason": null
+     }
+    },
+    "market_cap_check": {
+     "status": "compared",
+     "reason": null,
+     "ratio": 1.0530696705992904,
+     "served_value": 77226241333.00781,
+     "quoted": {
+      "value": 73334407168,
+      "price": 141.44,
+      "currency": "USD",
+      "priced_at": "2026-12-18T21:00:03+00:00",
+      "source": "yfinance"
+     }
+    }
+   },
+   "current_ttm": {
+    "window_end": "2026-09-30",
+    "reason": null,
+    "balance_sheet_year": 2025,
+    "inputs": {
+     "net_income": 8186000000.0,
+     "operating_cash_flow": 14060000000.0,
+     "capex": 6148000000.0,
+     "operating_income": 10655000000.0,
+     "depreciation_amortization": 4970000000.0
+    },
+    "multiples": {
+     "pe": {
+      "value": 9.433941037504008,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 9.760647286780562,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "ev_ebitda": {
+      "value": 5.2330394453124995,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+      "enterprise_value": 81766241333.00781,
+      "ebitda": 15625000000.0,
+      "current_debt": 27000000.0,
+      "current_debt_basis": "long_term_debt_current_only",
+      "current_debt_reason": null
+     }
+    }
+   },
+   "history": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "market_value_of_equity": {
+      "value": 57335461166.381836,
+      "price": 105.01000213623047,
+      "price_close_split_adjusted": 105.01000213623047,
+      "price_date": "2025-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 546000000.0,
+      "shares_basis": "shares_outstanding_diluted",
+      "shares_filed": "2026-02-24",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": 11.513144812526473,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 14.592889072634726,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 1.9218805070352238,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": 5.704910673647597,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+       "enterprise_value": 61875461166.381836,
+       "ebitda": 10846000000.0,
+       "current_debt": 27000000.0,
+       "current_debt_basis": "long_term_debt_current_only",
+       "current_debt_reason": null
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "market_value_of_equity": {
+      "value": 69748021041.87012,
+      "price": 122.58000183105469,
+      "price_close_split_adjusted": 122.58000183105469,
+      "price_date": "2024-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 569000000.0,
+      "shares_basis": "shares_outstanding_diluted",
+      "shares_filed": "2026-02-24",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": 10.893022183643623,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 10.272168047403552,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 2.376342238488301,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": 5.529780233131265,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+       "enterprise_value": 67408021041.87012,
+       "ebitda": 12190000000.0,
+       "current_debt": 532000000.0,
+       "current_debt_basis": "long_term_debt_current_only",
+       "current_debt_reason": null
+      }
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 2,
+    "years_min": 2006,
+    "years_max": 2025,
+    "inputs_used": [
+     "net_income",
+     "stockholders_equity",
+     "operating_cash_flow",
+     "capex",
+     "operating_income",
+     "depreciation_amortization",
+     "long_term_debt",
+     "debt_current",
+     "long_term_debt_current",
+     "short_term_borrowings",
+     "cash_and_equivalents",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": []
+   },
+   "definitions": {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+    "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage ; le multiple courant divise le dernier cours par les comptes du dernier exercice clos",
+    "ttm": "même formule, les flux étant ceux des douze derniers mois déposés (exercice + cumul de l'année en cours − même cumul un an plus tôt)",
+    "ttm_percentile": "même rang, pour le multiple sur douze mois",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "EOG",
+  "family": "valuation_bands"
+ },
+ "GOOGL": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "Alphabet Inc.",
+   "cik": "0001652044",
+   "cik_source": {
+    "cik": "0001652044",
+    "entity_name": "Alphabet Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false
+   },
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-12-20",
+   "currency": "USD",
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+    "price_cutoff": "2026-12-19"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "2004-08-19",
+    "history_end": "2026-12-18",
+    "split_check": {
+     "status": "consistent"
+    }
+   },
+   "status": "partial",
+   "as_of": "2026-12-18",
+   "bands": {
+    "pe": {
+     "definition": "capitalisation / résultat net (part du groupe)",
+     "current": 25.835961276788417,
+     "current_basis": "last_fiscal_year",
+     "ttm": 14.488018371079132,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 12,
+      "long_history": true,
+      "min": 18.90327674803641,
+      "q1": 23.632121133108626,
+      "median": 26.189360333174687,
+      "q3": 28.816732353371183,
+      "max": 57.801641664530614,
+      "current_percentile": 50.0,
+      "ttm_percentile": 0.0
+     }
+    },
+    "pfcf": {
+     "definition": "capitalisation / (flux d'exploitation − capex)",
+     "current": 46.60741683663807,
+     "current_basis": "last_fiscal_year",
+     "ttm": 172.92444431828253,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 12,
+      "long_history": true,
+      "min": 18.891306667776032,
+      "q1": 26.97808288126646,
+      "median": 29.91023619912786,
+      "q3": 31.784186211936778,
+      "max": 51.64119782709579,
+      "current_percentile": 91.7,
+      "ttm_percentile": 100.0
+     }
+    },
+    "pb": {
+     "definition": "capitalisation / fonds propres",
+     "current": 8.22303589744651,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "balance_sheet_multiple_has_no_trailing_window",
+     "distribution": {
+      "n": 12,
+      "long_history": true,
+      "min": 3.47525598295268,
+      "q1": 4.342387802348837,
+      "median": 4.687962758053978,
+      "q3": 6.384212529432731,
+      "max": 9.111155527193478,
+      "current_percentile": 91.7,
+      "ttm_percentile": null
+     }
+    },
+    "ev_ebitda": {
+     "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "no_fiscal_year_value",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    }
+   },
+   "current": {
+    "year": 2025,
+    "market_value_of_equity": {
+     "value": 3414739001953.125,
+     "price": 282.489990234375,
+     "price_close_split_adjusted": 282.489990234375,
+     "price_date": "2026-12-18",
+     "split_factor_since_filing": 1.0,
+     "shares": 12088000000.0,
+     "shares_basis": "shares_outstanding_end",
+     "shares_filed": "2026-02-05",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only"
+    },
+    "reason": null,
+    "multiples": {
+     "pe": {
+      "value": 25.835961276788417,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 46.60741683663807,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "pb": {
+      "value": 8.22303589744651,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / fonds propres"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "depreciation_amortization[2025]"
+      ],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    },
+    "market_cap_check": {
+     "status": "compared",
+     "reason": null,
+     "ratio": 0.9832438909277467,
+     "served_value": 3414739001953.125,
+     "quoted": {
+      "value": 3472931946496,
+      "price": 282.49,
+      "currency": "USD",
+      "priced_at": "2026-12-18T21:00:02+00:00",
+      "source": "yfinance"
+     }
+    }
+   },
+   "current_ttm": {
+    "window_end": "2026-09-30",
+    "reason": null,
+    "balance_sheet_year": 2025,
+    "inputs": {
+     "net_income": 235694000000.0,
+     "operating_cash_flow": 179551000000.0,
+     "capex": 159804000000.0,
+     "operating_income": 156976000000.0,
+     "depreciation_amortization": null
+    },
+    "multiples": {
+     "pe": {
+      "value": 14.488018371079132,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 172.92444431828253,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "no_fiscal_year_value",
+      "missing_inputs": [
+       "depreciation_amortization[2025]"
+      ],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    }
+   },
+   "history": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "market_value_of_equity": {
+      "value": 3783544000000.0,
+      "price": 313.0,
+      "price_close_split_adjusted": 313.0,
+      "price_date": "2025-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 12088000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-05",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": 28.626344858893848,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 51.64119782709579,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 9.111155527193478,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "depreciation_amortization[2025]"
+       ],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "market_value_of_equity": {
+      "value": 2311542337265.0146,
+      "price": 189.3000030517578,
+      "price_close_split_adjusted": 189.3000030517578,
+      "price_date": "2024-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 12211000000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-05",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": 23.088179321051307,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 31.767664466838198,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 7.110600144162785,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "depreciation_amortization[2024]"
+       ],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 2,
+    "years_min": 2012,
+    "years_max": 2025,
+    "inputs_used": [
+     "net_income",
+     "stockholders_equity",
+     "operating_cash_flow",
+     "capex",
+     "operating_income",
+     "depreciation_amortization",
+     "long_term_debt",
+     "debt_current",
+     "long_term_debt_current",
+     "short_term_borrowings",
+     "cash_and_equivalents",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": [
+     "depreciation_amortization"
+    ]
+   },
+   "definitions": {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+    "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage ; le multiple courant divise le dernier cours par les comptes du dernier exercice clos",
+    "ttm": "même formule, les flux étant ceux des douze derniers mois déposés (exercice + cumul de l'année en cours − même cumul un an plus tôt)",
+    "ttm_percentile": "même rang, pour le multiple sur douze mois",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "GOOGL",
+  "family": "valuation_bands"
+ },
+ "CRWD": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "CROWDSTRIKE HOLDINGS, INC.",
+   "cik": "0001535527",
+   "cik_source": {
+    "cik": "0001535527",
+    "entity_name": "CROWDSTRIKE HOLDINGS, INC.",
+    "origin": "company_tickers_json",
+    "substituted": false
+   },
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-12-20",
+   "currency": "USD",
+   "market_value_share_basis": "shares_outstanding_diluted",
+   "market_value_share_basis_reason": "period_end_share_count_covers_fewer_than_half_the_years",
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+    "price_cutoff": "2026-12-19"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "2019-06-12",
+    "history_end": "2026-12-18",
+    "split_check": {
+     "status": "consistent"
+    }
+   },
+   "status": "partial",
+   "as_of": "2026-12-18",
+   "bands": {
+    "pe": {
+     "definition": "capitalisation / résultat net (part du groupe)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "prior_year_to_date_restated",
+     "distribution": {
+      "n": 1,
+      "long_history": false,
+      "min": 987.2852620495698,
+      "q1": 987.2852620495698,
+      "median": 987.2852620495698,
+      "q3": 987.2852620495698,
+      "max": 987.2852620495698,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    },
+    "pfcf": {
+     "definition": "capitalisation / (flux d'exploitation − capex)",
+     "current": 195.17618663149923,
+     "current_basis": "last_fiscal_year",
+     "ttm": 142.30883718360582,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 7,
+      "long_history": false,
+      "min": 34.971444919378065,
+      "q1": 78.21131854323794,
+      "median": 86.45824451922577,
+      "q3": 121.69258243252554,
+      "max": 458.0961054744223,
+      "current_percentile": 85.7,
+      "ttm_percentile": 71.4
+     }
+    },
+    "pb": {
+     "definition": "capitalisation / fonds propres",
+     "current": 57.747362347996045,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "balance_sheet_multiple_has_no_trailing_window",
+     "distribution": {
+      "n": 7,
+      "long_history": false,
+      "min": 12.188414342665503,
+      "q1": 20.922476592213854,
+      "median": 29.708130062931215,
+      "q3": 35.465628641134316,
+      "max": 53.97788753688781,
+      "current_percentile": 100.0,
+      "ttm_percentile": null
+     }
+    },
+    "ev_ebitda": {
+     "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "prior_year_to_date_restated",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    }
+   },
+   "current": {
+    "year": 2026,
+    "market_value_of_equity": {
+     "value": 255727841948.2422,
+     "price": 1020.5599975585938,
+     "price_close_split_adjusted": 255.13999938964844,
+     "price_date": "2026-12-18",
+     "split_factor_since_filing": 4.0,
+     "shares": 250576000.0,
+     "shares_basis": "shares_outstanding_diluted",
+     "shares_filed": "2026-03-05",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only"
+    },
+    "reason": null,
+    "multiples": {
+     "pe": {
+      "value": null,
+      "status": "undefined",
+      "reason": "non_positive_earnings",
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 195.17618663149923,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "pb": {
+      "value": 57.747362347996045,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / fonds propres"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "depreciation_amortization[2026]"
+      ],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    },
+    "market_cap_check": {
+     "status": "compared",
+     "reason": null,
+     "ratio": 0.9725473949660336,
+     "served_value": 255727841948.2422,
+     "quoted": {
+      "value": 262946406400,
+      "price": 255.14,
+      "currency": "USD",
+      "priced_at": "2026-12-18T21:00:01+00:00",
+      "source": "yfinance"
+     }
+    }
+   },
+   "current_ttm": {
+    "window_end": "2026-10-31",
+    "reason": null,
+    "balance_sheet_year": 2026,
+    "inputs": {
+     "net_income": null,
+     "operating_cash_flow": 2284250000.0,
+     "capex": 487258000.0,
+     "operating_income": null,
+     "depreciation_amortization": null
+    },
+    "multiples": {
+     "pe": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "prior_year_to_date_restated",
+      "missing_inputs": [
+       "net_income[2026]"
+      ],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 142.30883718360582,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "prior_year_to_date_restated",
+      "missing_inputs": [
+       "operating_income[2026]",
+       "depreciation_amortization[2026]"
+      ],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    }
+   },
+   "history": [
+    {
+     "year": 2026,
+     "period_end": "2026-01-31",
+     "market_value_of_equity": {
+      "value": 110605498974.1211,
+      "price": 441.4049987792969,
+      "price_close_split_adjusted": 110.35124969482422,
+      "price_date": "2026-01-30",
+      "split_factor_since_filing": 4.0,
+      "shares": 250576000.0,
+      "shares_basis": "shares_outstanding_diluted",
+      "shares_filed": "2026-03-05",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "non_positive_earnings",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 84.41614861244695,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 24.976458481326418,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "depreciation_amortization[2026]"
+       ],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "period_end": "2025-01-31",
+     "market_value_of_equity": {
+      "value": 97427634292.60254,
+      "price": 398.07000732421875,
+      "price_close_split_adjusted": 99.51750183105469,
+      "price_date": "2025-01-31",
+      "split_factor_since_filing": 4.0,
+      "shares": 244750000.0,
+      "shares_basis": "shares_outstanding_diluted",
+      "shares_filed": "2026-03-05",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "non_positive_earnings",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 86.45824451922577,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 29.708130062931215,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "depreciation_amortization[2025]"
+       ],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 2,
+    "years_min": 2017,
+    "years_max": 2026,
+    "inputs_used": [
+     "net_income",
+     "stockholders_equity",
+     "operating_cash_flow",
+     "capex",
+     "operating_income",
+     "depreciation_amortization",
+     "long_term_debt",
+     "debt_current",
+     "long_term_debt_current",
+     "short_term_borrowings",
+     "cash_and_equivalents",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": [
+     "depreciation_amortization"
+    ]
+   },
+   "definitions": {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+    "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage ; le multiple courant divise le dernier cours par les comptes du dernier exercice clos",
+    "ttm": "même formule, les flux étant ceux des douze derniers mois déposés (exercice + cumul de l'année en cours − même cumul un an plus tôt)",
+    "ttm_percentile": "même rang, pour le multiple sur douze mois",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "CRWD",
+  "family": "valuation_bands"
+ },
+ "JPM": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "JPMORGAN CHASE & CO",
+   "cik": "0000019617",
+   "cik_source": {
+    "cik": "0000019617",
+    "entity_name": "JPMORGAN CHASE & CO",
+    "origin": "company_tickers_json",
+    "substituted": false
+   },
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-12-20",
+   "currency": "USD",
+   "market_value_share_basis": "shares_outstanding_end",
+   "market_value_share_basis_reason": null,
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+    "price_cutoff": "2026-12-19"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "1980-03-17",
+    "history_end": "2026-12-18",
+    "split_check": {
+     "status": "consistent"
+    }
+   },
+   "status": "partial",
+   "as_of": "2026-12-18",
+   "bands": {
+    "pe": {
+     "definition": "capitalisation / résultat net (part du groupe)",
+     "current": 14.378505041742704,
+     "current_basis": "last_fiscal_year",
+     "ttm": 12.432212607365038,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 18,
+      "long_history": true,
+      "min": 6.610575200252951,
+      "q1": 9.854197727775286,
+      "median": 11.079992511763093,
+      "q3": 13.082290467513216,
+      "max": 20.998249163802026,
+      "current_percentile": 83.3,
+      "ttm_percentile": 72.2
+     }
+    },
+    "pfcf": {
+     "definition": "capitalisation / (flux d'exploitation − capex)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "no_fiscal_year_value",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    },
+    "pb": {
+     "definition": "capitalisation / fonds propres",
+     "current": 2.2631869605872943,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "balance_sheet_multiple_has_no_trailing_window",
+     "distribution": {
+      "n": 18,
+      "long_history": true,
+      "min": 0.6833372827158678,
+      "q1": 0.9836208412929744,
+      "median": 1.2277845360511868,
+      "q3": 1.4774105520359562,
+      "max": 2.397015675208614,
+      "current_percentile": 94.4,
+      "ttm_percentile": null
+     }
+    },
+    "ev_ebitda": {
+     "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "no_fiscal_year_value",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    }
+   },
+   "current": {
+    "year": 2025,
+    "market_value_of_equity": {
+     "value": 820264955621.3378,
+     "price": 304.2300109863281,
+     "price_close_split_adjusted": 304.2300109863281,
+     "price_date": "2026-12-18",
+     "split_factor_since_filing": 1.0,
+     "shares": 2696200000.0,
+     "shares_basis": "shares_outstanding_end",
+     "shares_filed": "2026-02-13",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only"
+    },
+    "reason": null,
+    "multiples": {
+     "pe": {
+      "value": 14.378505041742704,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "capex[2025]"
+      ],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "pb": {
+      "value": 2.2631869605872943,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / fonds propres"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": null,
+      "missing_inputs": [
+       "operating_income[2025]",
+       "long_term_debt[2025]"
+      ],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    },
+    "market_cap_check": {
+     "status": "compared",
+     "reason": null,
+     "ratio": 1.0152847340918105,
+     "served_value": 820264955621.3378,
+     "quoted": {
+      "value": 807916142592,
+      "price": 304.23,
+      "currency": "USD",
+      "priced_at": "2026-12-18T21:00:03+00:00",
+      "source": "yfinance"
+     }
+    }
+   },
+   "current_ttm": {
+    "window_end": "2026-09-30",
+    "reason": null,
+    "balance_sheet_year": 2025,
+    "inputs": {
+     "net_income": 65979000000.0,
+     "operating_cash_flow": -84159000000.0,
+     "capex": null,
+     "operating_income": null,
+     "depreciation_amortization": 9896000000.0
+    },
+    "multiples": {
+     "pe": {
+      "value": 12.432212607365038,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "no_fiscal_year_value",
+      "missing_inputs": [
+       "capex[2025]"
+      ],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "no_fiscal_year_value",
+      "missing_inputs": [
+       "operating_income[2025]",
+       "long_term_debt[2025]"
+      ],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    }
+   },
+   "history": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "market_value_of_equity": {
+      "value": 868769567291.2596,
+      "price": 322.2200012207031,
+      "price_close_split_adjusted": 322.2200012207031,
+      "price_date": "2025-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 2696200000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-13",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": 15.228747147862494,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "capex[2025]"
+       ],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 2.397015675208614,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "operating_income[2025]",
+        "long_term_debt[2025]"
+       ],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "market_value_of_equity": {
+      "value": 670612714782.7148,
+      "price": 239.7100067138672,
+      "price_close_split_adjusted": 239.7100067138672,
+      "price_date": "2024-12-31",
+      "split_factor_since_filing": 1.0,
+      "shares": 2797600000.0,
+      "shares_basis": "shares_outstanding_end",
+      "shares_filed": "2026-02-13",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": 11.46915077188204,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "capex[2024]"
+       ],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 1.9451694080564188,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "missing_inputs",
+       "reason": null,
+       "missing_inputs": [
+        "operating_income[2024]",
+        "long_term_debt[2024]"
+       ],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 2,
+    "years_min": 2007,
+    "years_max": 2025,
+    "inputs_used": [
+     "net_income",
+     "stockholders_equity",
+     "operating_cash_flow",
+     "capex",
+     "operating_income",
+     "depreciation_amortization",
+     "long_term_debt",
+     "debt_current",
+     "long_term_debt_current",
+     "short_term_borrowings",
+     "cash_and_equivalents",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": [
+     "capex",
+     "operating_income"
+    ]
+   },
+   "definitions": {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+    "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage ; le multiple courant divise le dernier cours par les comptes du dernier exercice clos",
+    "ttm": "même formule, les flux étant ceux des douze derniers mois déposés (exercice + cumul de l'année en cours − même cumul un an plus tôt)",
+    "ttm_percentile": "même rang, pour le multiple sur douze mois",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "JPM",
+  "family": "valuation_bands"
+ },
+ "NAVN": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "NAVAN, INC.",
+   "cik": "0001639723",
+   "cik_source": {
+    "cik": "0001639723",
+    "entity_name": "NAVAN, INC.",
+    "origin": "company_tickers_json",
+    "substituted": false
+   },
+   "taxonomy": "us-gaap",
+   "computed_at": "2026-12-20",
+   "currency": "USD",
+   "market_value_share_basis": "shares_outstanding_diluted",
+   "market_value_share_basis_reason": "period_end_share_count_covers_fewer_than_half_the_years",
+   "price_basis": {
+    "usable": true,
+    "reason": null,
+    "presentation_currency": "USD",
+    "quote_currency": "USD",
+    "annual_report_form": "10-K",
+    "price_source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+    "price_cutoff": "2026-12-19"
+   },
+   "market_data": {
+    "status": "loaded",
+    "reason": null,
+    "source": "yfinance",
+    "price_series": "close_split_adjusted_only",
+    "quote_currency": "USD",
+    "history_start": "2025-10-30",
+    "history_end": "2026-12-18",
+    "split_check": {
+     "status": "consistent"
+    }
+   },
+   "status": "partial",
+   "as_of": "2026-12-18",
+   "bands": {
+    "pe": {
+     "definition": "capitalisation / résultat net (part du groupe)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "non_positive_earnings",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    },
+    "pfcf": {
+     "definition": "capitalisation / (flux d'exploitation − capex)",
+     "current": 101.63539780346339,
+     "current_basis": "last_fiscal_year",
+     "ttm": 58.85620515292587,
+     "ttm_reason": null,
+     "distribution": {
+      "n": 1,
+      "long_history": false,
+      "min": 34.276565478191365,
+      "q1": 34.276565478191365,
+      "median": 34.276565478191365,
+      "q3": 34.276565478191365,
+      "max": 34.276565478191365,
+      "current_percentile": 100.0,
+      "ttm_percentile": 100.0
+     }
+    },
+    "pb": {
+     "definition": "capitalisation / fonds propres",
+     "current": 2.7556272569469917,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "balance_sheet_multiple_has_no_trailing_window",
+     "distribution": {
+      "n": 1,
+      "long_history": false,
+      "min": 0.9293360398793439,
+      "q1": 0.9293360398793439,
+      "median": 0.9293360398793439,
+      "q3": 0.9293360398793439,
+      "max": 0.9293360398793439,
+      "current_percentile": 100.0,
+      "ttm_percentile": null
+     }
+    },
+    "ev_ebitda": {
+     "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "non_positive_ebitda",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    }
+   },
+   "current": {
+    "year": 2026,
+    "market_value_of_equity": {
+     "value": 3328965819.65464,
+     "price": 34.040000915527344,
+     "price_close_split_adjusted": 34.040000915527344,
+     "price_date": "2026-12-18",
+     "split_factor_since_filing": 1.0,
+     "shares": 97795703.0,
+     "shares_basis": "shares_outstanding_diluted",
+     "shares_filed": "2026-04-02",
+     "price_source": "yfinance",
+     "price_series": "close_split_adjusted_only"
+    },
+    "reason": null,
+    "multiples": {
+     "pe": {
+      "value": null,
+      "status": "undefined",
+      "reason": "non_positive_earnings",
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 101.63539780346339,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "pb": {
+      "value": 2.7556272569469917,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / fonds propres"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "undefined",
+      "reason": "non_positive_ebitda",
+      "missing_inputs": [],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    },
+    "market_cap_check": {
+     "status": "compared",
+     "reason": null,
+     "ratio": 0.37019523167673046,
+     "served_value": 3328965819.65464,
+     "quoted": {
+      "value": 8992459776,
+      "price": 34.04,
+      "currency": "USD",
+      "priced_at": "2026-12-18T21:00:01+00:00",
+      "source": "yfinance"
+     }
+    }
+   },
+   "current_ttm": {
+    "window_end": "2026-10-31",
+    "reason": null,
+    "balance_sheet_year": 2026,
+    "inputs": {
+     "net_income": -131878000.0,
+     "operating_cash_flow": 58354000.0,
+     "capex": 1793000.0,
+     "operating_income": -131203000.0,
+     "depreciation_amortization": 60747000.0
+    },
+    "multiples": {
+     "pe": {
+      "value": null,
+      "status": "undefined",
+      "reason": "non_positive_earnings",
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": 58.85620515292587,
+      "status": "computed",
+      "reason": null,
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "undefined",
+      "reason": "non_positive_ebitda",
+      "missing_inputs": [],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    }
+   },
+   "history": [
+    {
+     "year": 2026,
+     "period_end": "2026-01-31",
+     "market_value_of_equity": {
+      "value": 1122694625.67268,
+      "price": 11.479999542236328,
+      "price_close_split_adjusted": 11.479999542236328,
+      "price_date": "2026-01-30",
+      "split_factor_since_filing": 1.0,
+      "shares": 97795703.0,
+      "shares_basis": "shares_outstanding_diluted",
+      "shares_filed": "2026-04-02",
+      "price_source": "yfinance",
+      "price_series": "close_split_adjusted_only"
+     },
+     "market_value_reason": null,
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "non_positive_earnings",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": 34.276565478191365,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": 0.9293360398793439,
+       "status": "computed",
+       "reason": null,
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "non_positive_ebitda",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "period_end": "2025-01-31",
+     "market_value_of_equity": null,
+     "market_value_reason": "no_close_near_fiscal_year_end",
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "no_close_near_fiscal_year_end",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "undefined",
+       "reason": "no_close_near_fiscal_year_end",
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": null,
+       "status": "undefined",
+       "reason": "no_close_near_fiscal_year_end",
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "no_close_near_fiscal_year_end",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 2,
+    "years_min": 2023,
+    "years_max": 2026,
+    "inputs_used": [
+     "net_income",
+     "stockholders_equity",
+     "operating_cash_flow",
+     "capex",
+     "operating_income",
+     "depreciation_amortization",
+     "long_term_debt",
+     "debt_current",
+     "long_term_debt_current",
+     "short_term_borrowings",
+     "cash_and_equivalents",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": []
+   },
+   "definitions": {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+    "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage ; le multiple courant divise le dernier cours par les comptes du dernier exercice clos",
+    "ttm": "même formule, les flux étant ceux des douze derniers mois déposés (exercice + cumul de l'année en cours − même cumul un an plus tôt)",
+    "ttm_percentile": "même rang, pour le multiple sur douze mois",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "NAVN",
+  "family": "valuation_bands"
+ },
+ "RIO": {
+  "source": "edgar",
+  "data": {
+   "entity_name": "RIO TINTO PLC",
+   "cik": "0000863064",
+   "cik_source": {
+    "cik": "0000863064",
+    "entity_name": "RIO TINTO PLC",
+    "origin": "company_tickers_json",
+    "substituted": false
+   },
+   "taxonomy": "ifrs-full",
+   "computed_at": "2026-12-20",
+   "currency": "USD",
+   "market_value_share_basis": "shares_outstanding_diluted",
+   "market_value_share_basis_reason": "no_period_end_share_count",
+   "price_basis": {
+    "usable": false,
+    "reason": "foreign_private_issuer_adr_ratio_unknown",
+    "presentation_currency": "USD",
+    "quote_currency": null,
+    "annual_report_form": "20-F",
+    "price_source": "yfinance",
+    "price_series": null,
+    "session_boundary": "exclude_closes_dated_after_the_last_closed_new_york_session",
+    "price_cutoff": "2026-12-19"
+   },
+   "market_data": {
+    "status": "not_requested",
+    "reason": "foreign_private_issuer_adr_ratio_unknown",
+    "source": "yfinance"
+   },
+   "status": "undefined",
+   "as_of": null,
+   "bands": {
+    "pe": {
+     "definition": "capitalisation / résultat net (part du groupe)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "not_us_gaap_usd",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    },
+    "pfcf": {
+     "definition": "capitalisation / (flux d'exploitation − capex)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "not_us_gaap_usd",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    },
+    "pb": {
+     "definition": "capitalisation / fonds propres",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "balance_sheet_multiple_has_no_trailing_window",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    },
+    "ev_ebitda": {
+     "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+     "current": null,
+     "current_basis": "last_fiscal_year",
+     "ttm": null,
+     "ttm_reason": "not_us_gaap_usd",
+     "distribution": {
+      "n": 0,
+      "long_history": false,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "current_percentile": null,
+      "ttm_percentile": null
+     }
+    }
+   },
+   "current": {
+    "year": 2025,
+    "market_value_of_equity": null,
+    "reason": "foreign_private_issuer_adr_ratio_unknown",
+    "multiples": {
+     "pe": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "pb": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "capitalisation / fonds propres"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "undefined",
+      "reason": "foreign_private_issuer_adr_ratio_unknown",
+      "missing_inputs": [],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    },
+    "market_cap_check": {
+     "status": "unavailable",
+     "reason": "no_served_market_value",
+     "ratio": null,
+     "served_value": null,
+     "quoted": {
+      "value": null,
+      "price": null,
+      "currency": null,
+      "priced_at": null,
+      "source": "yfinance"
+     }
+    }
+   },
+   "current_ttm": {
+    "window_end": null,
+    "reason": "not_us_gaap_usd",
+    "balance_sheet_year": 2025,
+    "inputs": {},
+    "multiples": {
+     "pe": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "not_us_gaap_usd",
+      "missing_inputs": [],
+      "definition": "capitalisation / résultat net (part du groupe)"
+     },
+     "pfcf": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "not_us_gaap_usd",
+      "missing_inputs": [],
+      "definition": "capitalisation / (flux d'exploitation − capex)"
+     },
+     "ev_ebitda": {
+      "value": null,
+      "status": "missing_inputs",
+      "reason": "not_us_gaap_usd",
+      "missing_inputs": [],
+      "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+     }
+    }
+   },
+   "history": [
+    {
+     "year": 2025,
+     "period_end": "2025-12-31",
+     "market_value_of_equity": null,
+     "market_value_reason": "foreign_private_issuer_adr_ratio_unknown",
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "period_end": "2024-12-31",
+     "market_value_of_equity": null,
+     "market_value_reason": "foreign_private_issuer_adr_ratio_unknown",
+     "multiples": {
+      "pe": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "capitalisation / résultat net (part du groupe)"
+      },
+      "pfcf": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "capitalisation / (flux d'exploitation − capex)"
+      },
+      "pb": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "capitalisation / fonds propres"
+      },
+      "ev_ebitda": {
+       "value": null,
+       "status": "undefined",
+       "reason": "foreign_private_issuer_adr_ratio_unknown",
+       "missing_inputs": [],
+       "definition": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)"
+      }
+     }
+    }
+   ],
+   "coverage": {
+    "years_served": 2,
+    "years_min": 2014,
+    "years_max": 2025,
+    "inputs_used": [
+     "net_income",
+     "stockholders_equity",
+     "operating_cash_flow",
+     "capex",
+     "operating_income",
+     "depreciation_amortization",
+     "long_term_debt",
+     "debt_current",
+     "long_term_debt_current",
+     "short_term_borrowings",
+     "cash_and_equivalents",
+     "shares_outstanding_end"
+    ],
+    "inputs_missing": [
+     "shares_outstanding_end"
+    ]
+   },
+   "definitions": {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": "(capitalisation + dette financière − trésorerie) / (résultat opérationnel + dotations aux amortissements)",
+    "current_percentile": "part des clôtures d'exercice dont le multiple est inférieur ou égal au multiple courant, en pourcentage ; le multiple courant divise le dernier cours par les comptes du dernier exercice clos",
+    "ttm": "même formule, les flux étant ceux des douze derniers mois déposés (exercice + cumul de l'année en cours − même cumul un an plus tôt)",
+    "ttm_percentile": "même rang, pour le multiple sur douze mois",
+    "source": "docs/relative-valuation.md"
+   }
+  },
+  "symbol": "RIO",
+  "family": "valuation_bands"
+ }
+}
