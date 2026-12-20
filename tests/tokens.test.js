@@ -12,7 +12,7 @@ const VARS = [
   '--ft-accent', '--ft-accent-bg', '--ft-select', '--ft-select-bg',
 ];
 // Jetons qui reçoivent un modificateur d'opacité Tailwind (/40, /10…).
-const RGB = ['--ft-positive', '--ft-negative', '--ft-warning', '--ft-info', '--ft-premium'];
+const RGB = ['--ft-positive', '--ft-negative', '--ft-warning', '--ft-info', '--ft-premium', '--ft-border', '--ft-border-hover'];
 
 const css = readFileSync(resolve(root, 'src/theme/tokens.css'), 'utf8');
 const value = (name) => (css.match(new RegExp(`${name}\\s*:\\s*([^;]+);`)) || [])[1]?.trim();
@@ -75,6 +75,8 @@ describe('jetons de la palette', () => {
     expect(colors.bg.DEFAULT).toBe('var(--ft-bg)');
     expect(colors.text.primary).toBe('var(--ft-text-primary)');
     expect(colors.semantic.positive).toBe('rgb(var(--ft-positive-rgb) / <alpha-value>)');
+    expect(colors.border.DEFAULT).toBe('rgb(var(--ft-border-rgb) / <alpha-value>)');
+    expect(colors.border.hover).toBe('rgb(var(--ft-border-hover-rgb) / <alpha-value>)');
     expect(colors.accent.DEFAULT).toBe('var(--ft-accent)');
     expect(colors.select.DEFAULT).toBe('var(--ft-select)');
     expect(colors.overlay).toBe('var(--ft-overlay)');

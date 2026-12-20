@@ -47,6 +47,10 @@
   --ft-warning-rgb: 255 184 0;
   --ft-info-rgb: 77 163 255;
   --ft-premium-rgb: 147 103 247;
+  /* Les traits aussi (F157) : border-border/50 et divide-border/40 n'avaient
+     aucune couleur tant que --ft-border n'existait qu'en hex. */
+  --ft-border-rgb: 31 38 50;
+  --ft-border-hover-rgb: 43 52 67;
 }
 
 /* Thème clair (Radix Colors, maquettes v15 validées le 2026-11-01). */
@@ -87,4 +91,6 @@
   --ft-warning-rgb: 159 93 0;
   --ft-info-rgb: 12 110 195;
   --ft-premium-rgb: 101 80 185;
+  --ft-border-rgb: 217 217 224;
+  --ft-border-hover-rgb: 205 206 214;
 }
