@@ -308,6 +308,116 @@ export function ValuationBandsBlock({ view }) {
 }
 
 /**
+ * Le tableau d'une base de comptes : l'exercice clos de chacun, ou (F154) les
+ * douze derniers mois déposés. `leftOut` : les pairs de l'exercice absents de la
+ * médiane sur douze mois, nommés avec la raison, jamais remplacés par leur exercice.
+ */
+function PeerTable({ rows }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse min-w-[560px]">
+        <thead>
+          <tr className="border-b border-border">
+            <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pr-3">
+              Multiple
+            </th>
+            <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+              Émetteur
+            </th>
+            <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+              Q1 pairs
+            </th>
+            <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+              Médiane pairs
+            </th>
+            <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
+              Q3 pairs
+            </th>
+            <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pl-3">
+              Écart à la médiane
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((m) => (
+            <tr key={m.key} data-multiple={m.key} className="border-b border-border last:border-b-0 align-top">
+              <td className="py-2 pr-3">
+                <div className="text-xs text-text-primary">{m.label}</div>
+                <div className="text-xxs text-text-tertiary">
+                  {m.peersUsedCount > 0 ? (
+                    <>
+                      {m.peersUsedCount} pair(s) retenu(s) :{' '}
+                      <span className="font-mono">{m.peersUsed.join(', ')}</span>
+                    </>
+                  ) : (
+                    'aucun pair retenu'
+                  )}
+                </div>
+                {m.leftOut.length > 0 && (
+                  <ul data-left-out className="text-xxs text-text-tertiary leading-snug">
+                    {m.leftOut.map((peer) => (
+                      <li key={peer.symbol}>
+                        <span className="font-mono">{peer.symbol}</span> sorti de la médiane :{' '}
+                        {peer.reason}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </td>
+              <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
+                {m.targetText}
+                {m.targetReason && (
+                  <span className="block text-xxs text-text-tertiary font-sans leading-snug">
+                    {m.targetReason}
+                  </span>
+                )}
+              </td>
+              <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
+                {m.peerQ1Text}
+              </td>
+              <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
+                {m.peerMedianText}
+              </td>
+              <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
+                {m.peerQ3Text}
+              </td>
+              <td className="py-2 pl-3 text-right">
+                <span
+                  className={`text-xs font-mono font-tabular ${
+                    m.shown ? 'text-text-primary' : 'text-text-tertiary'
+                  }`}
+                >
+                  {m.premiumText}
+                </span>
+                {m.reason && (
+                  <span className="block text-xxs text-text-tertiary font-sans leading-snug">
+                    {m.reason}
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** « Comptes arrêtés au 30/09/2026 pour l’émetteur, entre … et … pour les pairs retenus. » */
+function trailingWindowText(ttm) {
+  const peers =
+    ttm.peersFirstEnd && ttm.peersFirstEnd === ttm.peersLastEnd
+      ? `au ${formatDateShort(ttm.peersFirstEnd)}`
+      : ttm.peersFirstEnd
+        ? `entre le ${formatDateShort(ttm.peersFirstEnd)} et le ${formatDateShort(ttm.peersLastEnd)}`
+        : null;
+  const target = ttm.targetWindowEnd
+    ? `Comptes de l’émetteur arrêtés au ${formatDateShort(ttm.targetWindowEnd)}`
+    : 'Douze mois de l’émetteur non calculés';
+  return `${target}${peers ? `, ceux des pairs retenus ${peers}` : ''}.`;
+}
+
+/**
  * Les pairs — et la RÈGLE de sélection, qui se lit AVANT tout le reste.
  *
  * TROIS niveaux, dans cet ordre à l'écran comme dans le payload :
@@ -410,82 +520,34 @@ export function PeersBlock({ view }) {
         )}
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse min-w-[560px]">
-          <thead>
-            <tr className="border-b border-border">
-              <th className="text-left text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pr-3">
-                Multiple
-              </th>
-              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                Émetteur
-              </th>
-              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                Q1 pairs
-              </th>
-              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                Médiane pairs
-              </th>
-              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                Q3 pairs
-              </th>
-              <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 pl-3">
-                Écart à la médiane
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {p.multiples.map((m) => (
-              <tr key={m.key} className="border-b border-border last:border-b-0 align-top">
-                <td className="py-2 pr-3">
-                  <div className="text-xs text-text-primary">{m.label}</div>
-                  <div className="text-xxs text-text-tertiary">
-                    {m.peersUsedCount > 0 ? (
-                      <>
-                        {m.peersUsedCount} pair(s) retenu(s) :{' '}
-                        <span className="font-mono">{m.peersUsed.join(', ')}</span>
-                      </>
-                    ) : (
-                      'aucun pair retenu'
-                    )}
-                  </div>
-                </td>
-                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
-                  {m.targetText}
-                  {m.targetReason && (
-                    <span className="block text-xxs text-text-tertiary font-sans leading-snug">
-                      {m.targetReason}
-                    </span>
-                  )}
-                </td>
-                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
-                  {m.peerQ1Text}
-                </td>
-                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-primary">
-                  {m.peerMedianText}
-                </td>
-                <td className="py-2 px-3 text-right text-xs font-mono font-tabular text-text-secondary">
-                  {m.peerQ3Text}
-                </td>
-                <td className="py-2 pl-3 text-right">
-                  <span
-                    className={`text-xs font-mono font-tabular ${
-                      m.shown ? 'text-text-primary' : 'text-text-tertiary'
-                    }`}
-                  >
-                    {m.premiumText}
-                  </span>
-                  {m.reason && (
-                    <span className="block text-xxs text-text-tertiary font-sans leading-snug">
-                      {m.reason}
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <section data-basis="exercice">
+        {p.ttm && (
+          <h4 className="text-xs font-semibold text-text-primary mb-1">
+            Dernier exercice clos de chacun
+          </h4>
+        )}
+        <PeerTable rows={p.multiples} />
+      </section>
+
+      {/* F154 : la même comparaison sur les douze derniers mois déposés, émetteur et
+          pairs sur la même base. Jamais mêlée à celle de l'exercice : les deux
+          médianes ne portent pas toujours sur la même liste de pairs. */}
+      {p.ttm && (
+        <section data-basis="douze-mois" className="mt-4">
+          <h4 className="text-xs font-semibold text-text-primary">Douze derniers mois déposés</h4>
+          <p className="text-xxs text-text-tertiary mb-1 leading-relaxed">
+            {trailingWindowText(p.ttm)} Le P/B n’a pas de version sur douze mois : il est dans le
+            tableau du dernier exercice.
+          </p>
+          <PeerTable rows={p.ttm.multiples} />
+          {p.ttm.anyLeftOut && (
+            <p className="text-xxs text-text-tertiary mt-1 leading-relaxed">
+              Un pair dont les douze mois ne sont pas prouvés sort de la médiane : il n’est jamais
+              remplacé par son exercice.
+            </p>
+          )}
+        </section>
+      )}
 
       {p.marketCapChecks && (
         <div data-testid="ecart-capitalisation-pairs" className="mt-3 text-xxs text-text-tertiary">
