@@ -26,6 +26,7 @@
 import { formatLargeAmount } from './analysts.js';
 import { formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
+import { missingInputsText } from './missingInputs.js';
 import {
   currencyBasisView,
   depthView,
@@ -116,12 +117,6 @@ export function formatQuality(value, unit = 'score') {
     default:
       return compactNumber(value, 2);
   }
-}
-
-/** « gross_profit[2024] » → « gross_profit (2024) », lisible, sans rien inventer. */
-export function missingInputsText(list) {
-  if (!Array.isArray(list) || list.length === 0) return null;
-  return list.map((s) => String(s).replace(/\[(.+)\]$/, ' ($1)')).join(', ');
 }
 
 // --- Un bloc de score ------------------------------------------------------------

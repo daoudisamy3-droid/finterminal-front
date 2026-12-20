@@ -649,7 +649,7 @@ check('JPM : P/E et P/B servis malgré le bilan non classé', [
 check('JPM : P/FCF manquant, et le poste est nommé', [
   jpmBands.bands.find((b) => b.key === 'pfcf').statusText,
   jpmBands.bands.find((b) => b.key === 'pfcf').missing,
-], ['poste manquant', 'capex (2025)']);
+], ['poste manquant', 'investissement (2025)']);
 check('JPM : P/E au 94,4ᵉ percentile de son propre historique', jpmBands.bands[0].distribution.currentPercentileText, '94,4 %');
 
 const aixaBands = valuationBandsView(asFetched(BANDS['AIXA.DE']));
@@ -852,7 +852,7 @@ check('rendement du dividende : non défini, raison ADR', [
 check('rendement actionnaire : poste manquant, et le poste est nommé', [
   r25.shareholderYield.statusText,
   r25.shareholderYield.missing,
-], ['poste manquant', 'cash_returned (2025)']);
+], ['poste manquant', 'total versé aux actionnaires (2025)']);
 check('MAIS le taux de distribution est servi', r25.payoutRatio.text, '64,32 %');
 check('MAIS la couverture par le flux libre est servie', r25.fcfCoverage.text, '0,70×');
 check('MAIS la dilution est servie', [r25.shares.changeText, r25.shares.directionText], ['+0,28 %', 'dilution']);
@@ -868,7 +868,7 @@ const qmcoRet = shareholderReturnsView(RETURNS.QMCO);
 check('QMCO : couverture non calculable, et les postes absents sont nommés', [
   qmcoRet.years[0].fcfCoverage.statusText,
   qmcoRet.years[0].fcfCoverage.missing,
-], ['poste manquant', 'dividends_paid (2026), share_repurchases (2026)']);
+], ['poste manquant', 'dividendes versés (2026), rachats d\'actions (2026)']);
 // MAIS l'émetteur tague un produit d'émission d'actions sans rachat en face :
 // le rachat net n'existe pas, et sa base non plus. Rien n'est inventé.
 check('QMCO : émission sans rachat — aucun net, aucune base', [
@@ -891,7 +891,7 @@ check('la ligne sépare l’affiché de l’historique complet', coverageLine({
   inputs_missing: [],
 }), '10 exercice(s) affiché(s) · historique complet 2008-2026 · 18 exercice(s) y portent un rendement actionnaire calculable.');
 check('un millésime n’est jamais groupé par milliers', coverageLine({ years_min: 2008, years_max: 2026 }).includes('2 008'), false);
-check('postes absents nommés quand il y en a', coverageLine({ years_served: 3, inputs_missing: ['capex'] }), '3 exercice(s) affiché(s) · postes absents du dépôt : capex.');
+check('postes absents nommés quand il y en a', coverageLine({ years_served: 3, inputs_missing: ['capex'] }), '3 exercice(s) affiché(s) · postes absents du dépôt : investissement.');
 check('aucune couverture : aucune ligne', coverageLine(null), null);
 check('la ligne est portée par la vue', aaplRet.coverageLine.startsWith('19 exercice(s) affiché(s)'), true);
 

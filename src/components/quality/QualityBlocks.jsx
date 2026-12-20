@@ -50,7 +50,7 @@ export function StatusNote({ score }) {
         </div>
       )}
       {score.reason && <div className="text-text-secondary">{score.reason}</div>}
-      {score.missing && <div>Postes absents du dépôt : {score.missing}</div>}
+      {score.missing && <div>Postes manquants : {score.missing}</div>}
     </div>
   );
 }
@@ -320,7 +320,7 @@ export function PiotroskiBlock({ detail, source = SEC_SOURCE_LINE }) {
         )}
       </div>
       {p.shown && p.missing && (
-        <p className="text-xxs text-text-tertiary mt-1">Postes absents du dépôt : {p.missing}</p>
+        <p className="text-xxs text-text-tertiary mt-1">Postes manquants : {p.missing}</p>
       )}
       <ul className="mt-3 divide-y divide-border">
         {p.criteria.map((c) => (
@@ -335,7 +335,7 @@ export function PiotroskiBlock({ detail, source = SEC_SOURCE_LINE }) {
                 <div className="text-xxs text-text-tertiary">
                   {c.statusText ?? ''}
                   {c.reason ? ` — ${c.reason}` : ''}
-                  {c.missing ? ` — absents : ${c.missing}` : ''}
+                  {c.missing ? ` — il manque : ${c.missing}` : ''}
                 </div>
               )}
             </div>
@@ -417,7 +417,7 @@ export function BeneishBlock({ detail, source = SEC_SOURCE_LINE }) {
     >
       <ScoreValue score={b} />
       {b.position && <p className="text-xs text-text-secondary mt-1">{b.position}</p>}
-      {b.shown && b.missing && <p className="text-xxs text-text-tertiary">Postes absents : {b.missing}</p>}
+      {b.shown && b.missing && <p className="text-xxs text-text-tertiary">Postes manquants : {b.missing}</p>}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
         {b.variables.map((v) => (
           <div key={v.key} className="border border-border rounded-card px-2 py-1">
@@ -521,7 +521,7 @@ export function HistoryBlock({ view, selectedYear, onSelectYear }) {
                     title={
                       cell.shown
                         ? cell.full ?? undefined
-                        : [cell.statusText, cell.reason, cell.missing && `absents : ${cell.missing}`]
+                        : [cell.statusText, cell.reason, cell.missing && `il manque : ${cell.missing}`]
                             .filter(Boolean)
                             .join(' — ') || undefined
                     }

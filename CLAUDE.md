@@ -2226,3 +2226,7 @@ Section après les détroits (Macro › Énergie et matières), sur `GET /macro/
 ### Actualités › Agenda (F120)
 
 `GET /api/v1/agenda` (back R71 `#1031`), une requête, délai de 60 s. `utils/agenda.js` (pur), `components/news/Agenda.jsx` et `agendaLabels.js`, `npm run check:agenda`, fixture de la vraie route (`gen_agenda_2026_12_12.py`). Règles : **ordre servi, jamais retrié** (le filtre par famille retire des lignes, il n’en déplace pas) ; aucune heure, aucune teinte, aucun tri par importance ; une famille muette compte « — », jamais 0 ; un résultat `estimated` montre ses deux dates ; sous la liste, par famille : source muette, `covered_until` plus court que la fenêtre, `last_date` (un silence après elle n’est pas « rien de prévu »), lectures partielles, titres muets, lignes hors portefeuille et liste suivie. Un symbole n’est un lien que s’il est détenu ou suivi.
+
+### Postes manquants — une seule traduction (F152)
+
+`utils/missingInputs.js` (`missingInputsText`) est le seul endroit qui écrit `missing_inputs` / `inputs_missing` hors de `/dcf` (`dcfMissing`, F151) : Qualité, Solidité, bandes, rendement, synthèse. Les mots viennent de `CONCEPT_LABELS` (historique long), puis de `DCF_FILING_LABELS` et `DERIVED_INPUT_LABELS`. Code inconnu écrit tel quel. Qualité dit « Postes manquants », pas « absents du dépôt » : `current_debt` peut manquer alors que ses composantes sont publiées, et hors US la source n'est pas la SEC. `tests/postesManquants.test.jsx` lit aussi les infobulles ; fixture des vraies routes `gen_postes_manquants_2026_12_20.py`.

@@ -129,7 +129,7 @@ section('Poste manquant — NEL.OL, dette LT non servie');
 const ne = view(FX['NEL.OL']);
 const nn = byKey(ne, 'net_debt_to_ebitda');
 check('`missing_inputs`, jamais zéro', [nn.status, nn.shown, nn.value], ['missing_inputs', false, null]);
-check('… le poste est nommé', nn.absenceText, 'Poste manquant : long_term_debt (2025).');
+check('… le poste est nommé', nn.absenceText, 'Poste manquant : dette long terme (2025).');
 check('dette brute absente : tiret, pas 0', ne.amounts[1].text, '—');
 check('la couverture reste calculée à côté', byKey(ne, 'interest_coverage').shown, true);
 

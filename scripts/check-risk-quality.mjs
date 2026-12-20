@@ -460,7 +460,7 @@ check('Piotroski partiel 4 / 7', [r25.piotroski.status, r25.piotroski.scoreLine,
 ]);
 const shares = r25.piotroski.criteria.find((c) => c.key === 'no_share_issuance');
 check('critère non évalué : passed null, pas « échoué »', [shares.passed, shares.statusText, shares.text], [null, 'poste manquant', '—']);
-check('critère non évalué : postes nommés', shares.missing, 'shares_outstanding_end (2025), shares_outstanding_end (2024)');
+check('critère non évalué : postes nommés', shares.missing, "actions en circulation (fin d'exercice, 2025), actions en circulation (fin d'exercice, 2024)");
 check('Altman Z hors population, renvoie au Z″', [r25.altman.z.status, r25.altman.z.reason.includes('Z″')], ['not_applicable', true]);
 check('Z″ servi', [r25.altman.z2.text, r25.altman.z2.position], ['3,38', 'au-dessus du seuil haut de référence']);
 check('Beneish manquant, variables partielles gardées', [
