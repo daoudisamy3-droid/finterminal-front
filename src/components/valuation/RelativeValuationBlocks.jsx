@@ -162,9 +162,10 @@ function BandStats({ band, priced }) {
  * Un multiple au dernier cours, sous le nom de ses comptes (F153) : l'exercice
  * clos ou les douze derniers mois. Ils se contredisent parfois (GOOGL : P/E au
  * percentile 50 sur l'exercice, 0 sur douze mois), donc jamais l'un sans son nom.
- * `children` dit pourquoi la valeur manque.
+ * `children` dit pourquoi la valeur manque ; `earnings` (F155, P/E seul), d'où
+ * vient le bénéfice divisé.
  */
-function CurrentPoint({ label, shown, text, percentileText, children }) {
+function CurrentPoint({ label, shown, text, percentileText, earnings, children }) {
   return (
     <div data-point className="min-w-0">
       <div className="text-xxs text-text-tertiary">{label}</div>
@@ -181,6 +182,11 @@ function CurrentPoint({ label, shown, text, percentileText, children }) {
         </div>
       ) : (
         children
+      )}
+      {earnings && (
+        <p data-earnings className="text-xxs text-text-secondary leading-relaxed mt-1">
+          {earnings}
+        </p>
       )}
     </div>
   );
@@ -273,6 +279,7 @@ export function ValuationBandsBlock({ view }) {
                     ? null
                     : band.distribution.currentPercentileText
                 }
+                earnings={band.earningsCheck}
               >
                 <StatusNote view={band} />
               </CurrentPoint>
@@ -286,6 +293,7 @@ export function ValuationBandsBlock({ view }) {
                   shown={band.ttm.shown}
                   text={band.ttm.text}
                   percentileText={band.ttm.percentileText}
+                  earnings={band.ttmEarningsCheck}
                 >
                   <p className="text-xxs text-text-secondary leading-relaxed">{band.ttm.reason}</p>
                 </CurrentPoint>
@@ -399,6 +407,35 @@ function PeerTable({ rows }) {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** D'où vient le bénéfice des P/E sur douze mois (F155) : un constat, rien n'est retiré. */
+function PeerEarnings({ earnings }) {
+  const { target, exceeding, unverified } = earnings;
+  return (
+    <div data-earnings className="mt-2 text-xxs text-text-secondary leading-relaxed">
+      {target && <p>P/E de l’émetteur : {target}</p>}
+      {exceeding.length > 0 && (
+        <p>
+          Bénéfice net supérieur au résultat d’exploitation chez{' '}
+          <span className="font-mono">{exceeding.join(', ')}</span> : une part vient d’ailleurs que
+          de l’exploitation. Leur P/E reste dans la médiane, sans correction.
+        </p>
+      )}
+      {unverified.length > 0 && (
+        <>
+          <p>Origine du bénéfice non vérifiée chez des pairs de la médiane du P/E :</p>
+          <ul>
+            {unverified.map((peer) => (
+              <li key={peer.symbol}>
+                <span className="font-mono">{peer.symbol}</span> : {peer.reason}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
@@ -546,6 +583,7 @@ export function PeersBlock({ view }) {
               remplacé par son exercice.
             </p>
           )}
+          {p.ttm.earnings && <PeerEarnings earnings={p.ttm.earnings} />}
         </section>
       )}
 
