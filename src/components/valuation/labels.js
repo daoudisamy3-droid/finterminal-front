@@ -210,6 +210,17 @@ export function ttmTargetReasonLabel(reason) {
   return ownMultipleReasonLabel(reason) ?? ttmReasonLabel(reason);
 }
 
+/**
+ * Pourquoi `earnings_check` ne tranche pas (F155). Ne se lit qu'à côté d'un P/E
+ * servi : le résultat net existe donc, et le poste absent est l'exploitation.
+ */
+export function earningsCheckReasonLabel(reason) {
+  if (reason === 'missing_inputs' || reason === 'no_fiscal_year_value') {
+    return 'Résultat d’exploitation non publié ou non lu.';
+  }
+  return ttmReasonLabel(reason) ?? 'Raison non précisée.';
+}
+
 // --- Pourquoi la case de l'émetteur est vide, face aux pairs ---------------
 //
 // `target_reason` (back #870). Table SÉPARÉE et courte : la phrase tient dans

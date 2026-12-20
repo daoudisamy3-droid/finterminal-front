@@ -89,6 +89,7 @@ import {
   ownMultipleReasonLabel,
   sectorReasonLabel,
   TTM_NO_FLOW,
+  earningsCheckReasonLabel,
   ttmReasonLabel,
   ttmTargetReasonLabel,
 } from '../components/valuation/labels.js';
@@ -1072,6 +1073,40 @@ function trailingPointView(band, current, windowEnd) {
   };
 }
 
+/**
+ * F155 (back D228-3) : le bénéfice que divise ce P/E dépasse-t-il le résultat
+ * d'exploitation ? `true` : les deux montants servis. `false` : rien. `null` n'est
+ * pas « rien à signaler » : la raison. Rien non plus sans P/E (une perte a déjà sa
+ * raison sur le multiple) ni pour un serveur d'avant D228-3.
+ */
+function earningsCheckText(check, peShown, currency) {
+  if (!check || !peShown || check.net_exceeds_operating === false) return null;
+  if (check.net_exceeds_operating !== true) {
+    return `Origine du bénéfice non vérifiée. ${earningsCheckReasonLabel(check.reason)}`;
+  }
+  const net = formatValuation(check.net_income, 'amount', currency);
+  const operating = formatValuation(check.operating_income, 'amount', currency);
+  return `Bénéfice net de ${net} pour un résultat d’exploitation de ${operating} : une part du bénéfice vient d’ailleurs que de l’exploitation. Le P/E n’en est pas corrigé.`;
+}
+
+/**
+ * Le même contrôle face aux pairs, sur douze mois : l'émetteur avec ses montants,
+ * puis les seuls pairs que la médiane du P/E a gardés. Un pair signalé y reste.
+ */
+function peerEarningsView(ttm, currency) {
+  const checks = ttm.earnings_checks;
+  const pe = ttm.multiples.pe;
+  if (!checks || !pe) return null;
+  const target = earningsCheckText(checks.target, !isMissing(pe.target), currency);
+  const used = (pe.peers_used ?? []).filter((symbol) => checks.peers?.[symbol]);
+  const exceeding = used.filter((s) => checks.peers[s].net_exceeds_operating === true);
+  const unverified = used
+    .filter((s) => isMissing(checks.peers[s].net_exceeds_operating))
+    .map((symbol) => ({ symbol, reason: earningsCheckReasonLabel(checks.peers[symbol].reason) }));
+  if (!target && exceeding.length === 0 && unverified.length === 0) return null;
+  return { target, exceeding, unverified };
+}
+
 export function valuationBandsView(payload) {
   const unavailable = unavailableView(payload);
   if (unavailable) return unavailable;
@@ -1098,6 +1133,12 @@ export function valuationBandsView(payload) {
       missing: curView.missing,
       shown: curView.shown,
       ttm: trailingPointView(b, d.current, d.current_ttm?.window_end),
+      earningsCheck:
+        key === 'pe' ? earningsCheckText(d.current?.earnings_check, curView.shown, d.currency) : null,
+      ttmEarningsCheck:
+        key === 'pe'
+          ? earningsCheckText(d.current_ttm?.earnings_check, !isMissing(b?.ttm), d.currency)
+          : null,
       distribution: distributionView(b?.distribution),
       // L'absence de capitalisation et la base négative sont DEUX refus
       // distincts, et le second ne doit jamais masquer le premier.
@@ -1240,7 +1281,7 @@ function peersNotComparable(served) {
  * Les comptes des pairs ne s'arrêtent pas à la même date (PEP mars, MMED juillet) :
  * l'étendue ne porte que les pairs que la médiane a gardés.
  */
-function trailingPeersView(ttm, peerRow) {
+function trailingPeersView(ttm, peerRow, currency) {
   if (!ttm?.multiples) return null;
   const rows = MULTIPLE_ORDER.filter((k) => ttm.multiples[k]).map((k) =>
     peerRow(k, ttm.multiples[k], true),
@@ -1258,6 +1299,7 @@ function trailingPeersView(ttm, peerRow) {
     multiples: rows,
     anyShown: rows.some((r) => r.shown),
     anyLeftOut: rows.some((r) => r.leftOut.length > 0),
+    earnings: peerEarningsView(ttm, currency),
   };
 }
 
@@ -1331,7 +1373,7 @@ export function relativeValuationView(payload) {
     };
   };
   const peerMultiples = MULTIPLE_ORDER.map((key) => peerRow(key, p?.multiples?.[key] ?? null));
-  const trailing = trailingPeersView(p?.ttm, peerRow);
+  const trailing = trailingPeersView(p?.ttm, peerRow, d.currency ?? null);
 
   const sectorMetrics = SECTOR_METRIC_ORDER.map((key) => {
     const m = s?.metrics?.[key] ?? null;
