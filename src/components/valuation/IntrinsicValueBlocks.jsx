@@ -363,6 +363,11 @@ export function WaccBlock({ view }) {
           {kd?.effective && (
             <>
               <Origin>{kd.effective.formula}</Origin>
+              {kd.effective.rejectedRateText && (
+                <Origin>
+                  {`Quotient écarté : ${kd.effective.rejectedRateText} (plafond ${kd.effective.ceilingText})`}
+                </Origin>
+              )}
               <Origin>
                 Charge d’intérêts {kd.effective.interestExpenseText} · dette moyenne{' '}
                 {kd.effective.averageDebtText}
