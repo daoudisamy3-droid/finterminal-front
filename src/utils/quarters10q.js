@@ -23,6 +23,11 @@ import {
   REASON_LABELS,
   UNAVAILABLE_REASONS,
 } from '../components/fundamentals/quarters10qLabels.js';
+import {
+  ABSENT_CELL_NOTE,
+  absentIncomeLines,
+  absentLineNote,
+} from '../components/fundamentals/absentLinesLabels.js';
 
 // Yahoo range un trimestre à une fin de mois, la société le clôt à une fin de
 // semaine : le 23 mai de Kroger est au 30 avril. Mesuré le 2026-12-20 sur 16
@@ -129,11 +134,16 @@ export function yahooQuarterIndex(response) {
   if (response.source !== 'yfinance' || !data || typeof data !== 'object' || Array.isArray(data)) {
     return { served: false, reason: 'other_source', source: response.source ?? null };
   }
+  // F160 : les lignes du compte de résultat que le back nomme absentes chez
+  // Yahoo (D236-3) ; `null` (back d'avant #1299) laisse les phrases d'avant.
+  const absent = absentIncomeLines(response);
   const byConcept = {};
   for (const c of QUARTER_CONCEPTS) {
     const statement = c.yahooStatement === 'cashflow' ? data.cashflow : data.income;
     const line = statement && typeof statement === 'object' ? statement[c.yahooLine] : null;
+    const named = c.yahooStatement === 'income' && Boolean(absent?.includes(c.yahooLine));
     byConcept[c.key] = {
+      absentNote: named ? absentLineNote(c.yahooLine) : null,
       lineServed: Boolean(line && typeof line === 'object'),
       // Toutes les dates du cadre, même celles dont la case est vide : une case
       // vide n'est pas une date hors fenêtre.
@@ -170,6 +180,7 @@ function nearestDate(dates, target) {
 function yahooCell(index, conceptKey, end, ends) {
   if (!index?.served) return { display: null, note: null, dateLabel: null };
   const c = index.byConcept[conceptKey];
+  if (c?.absentNote) return { display: null, note: ABSENT_CELL_NOTE, dateLabel: null };
   if (!c?.lineServed) return { display: null, note: `ligne non servie par Yahoo`, dateLabel: null };
   const column = nearestDate([...c.columns, ...c.points.map(([d]) => d)], end);
   if (column === null || nearestDate(ends, column) !== end) {

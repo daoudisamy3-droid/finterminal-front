@@ -36,7 +36,9 @@ export default function RevenueMarginsChart({ incomeRows, years, currency = null
     const opRow = incomeRows.find((r) => r.label === 'Résultat opérationnel');
     const netRow = incomeRows.find((r) => r.label === 'Résultat net');
 
-    if (!revenueRow) return [];
+    // F160 : la ligne peut rester affichée SANS valeur (Yahoo ne la sert plus) ;
+    // sans chiffre d'affaires, pas de graphique, et jamais une barre à zéro.
+    if (!revenueRow || Object.keys(revenueRow.values).length === 0) return [];
 
     const yearsAsc = [...years].reverse();
     return yearsAsc.map((year) => {
@@ -46,7 +48,7 @@ export default function RevenueMarginsChart({ incomeRows, years, currency = null
       const net = netRow?.values[year];
       return {
         year,
-        revenue: revenue || 0,
+        revenue: revenue ?? null,
         grossMargin: revenue && gross ? (gross / revenue) * 100 : null,
         opMargin: revenue && op ? (op / revenue) * 100 : null,
         netMargin: revenue && net ? (net / revenue) * 100 : null,

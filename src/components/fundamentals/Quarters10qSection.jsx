@@ -60,6 +60,7 @@ export default function Quarters10qSection({ result, yahooResult }) {
           depth={depthLine(data, concept.key)}
           merged={provenance.merged}
           yahooLoading={yahoo.loading}
+          absentNote={yahoo.index?.byConcept?.[concept.key]?.absentNote ?? null}
         />
       ))}
     </Shell>
@@ -104,11 +105,14 @@ function Shell({ children }) {
   );
 }
 
-function ConceptBlock({ concept, rows, depth, merged, yahooLoading }) {
+function ConceptBlock({ concept, rows, depth, merged, yahooLoading, absentNote }) {
   return (
     <div className="space-y-1.5">
       <h4 className="text-xs font-semibold text-text-primary">{concept.label}</h4>
       {depth && <p className="text-xxs text-text-tertiary">{depth}</p>}
+      {absentNote && (
+        <p className="text-xxs text-text-tertiary leading-relaxed">Colonne Yahoo : {absentNote}</p>
+      )}
       {concept.note && (
         <p className="text-xxs text-text-tertiary leading-relaxed pl-3 border-l border-border">
           {concept.note}

@@ -12,6 +12,7 @@ import { meetingVotesView } from './meetingVotes.js';
 import { proxyContestsView } from './proxyContests.js';
 import { sessionCloseLines } from './sessionClose.js';
 import { formatDateShort } from './date.js';
+import { absentIncomeLines, absentLineNote } from '../components/fundamentals/absentLinesLabels.js';
 
 export function unwrapTickerData(response) {
   if (!response || !response.data) return null;
@@ -363,7 +364,7 @@ export function normalizeFundamentals(response) {
 
   const isFMP = Array.isArray(d.income);
   if (isFMP) return normalizeFundamentalsFMP(d);
-  return normalizeFundamentalsYF(d);
+  return normalizeFundamentalsYF(d, absentIncomeLines(response));
 }
 
 function normalizeFundamentalsFMP(d) {
@@ -464,7 +465,11 @@ function filterCompleteYears(years, incomeRows, balanceRows, cashflowRows) {
   });
 }
 
-function normalizeFundamentalsYF(d) {
+// `absentLines` : `absent_lines.income` du back (D236-3), ou `null`. Une ligne
+// sans valeur disparaît du tableau, SAUF si le back la nomme : elle reste,
+// vide, avec sa phrase (F160) — sinon le chiffre d'affaires d'EOG s'effaçait
+// sans un mot depuis que Yahoo ne le sert plus.
+function normalizeFundamentalsYF(d, absentLines = null) {
   const income = d.income || {};
   const balance = d.balance_sheet || {};
   const cashflow = d.cashflow || {};
@@ -482,13 +487,17 @@ function normalizeFundamentalsYF(d) {
 
   const buildRow = (label, yfKey, source) => {
     const metric = source[yfKey];
-    if (!metric || typeof metric !== 'object') return { label, values: {} };
     const values = {};
-    sortedDates.forEach((date, i) => {
-      const year = years[i];
-      const val = metric[date];
-      if (val !== null && val !== undefined) values[year] = val;
-    });
+    if (metric && typeof metric === 'object') {
+      sortedDates.forEach((date, i) => {
+        const year = years[i];
+        const val = metric[date];
+        if (val !== null && val !== undefined) values[year] = val;
+      });
+    }
+    if (Object.keys(values).length === 0 && source === income && absentLines?.includes(yfKey)) {
+      return { label, values, absentNote: absentLineNote(yfKey) };
+    }
     return { label, values };
   };
 
@@ -528,7 +537,7 @@ function normalizeFundamentalsYF(d) {
     buildRow('Flux de financement', 'Financing Cash Flow', cashflow),
   ];
 
-  const incomeFiltered = incomeRows.filter((r) => Object.keys(r.values).length > 0);
+  const incomeFiltered = incomeRows.filter((r) => Object.keys(r.values).length > 0 || r.absentNote);
   const balanceFiltered = balanceRows.filter((r) => Object.keys(r.values).length > 0);
   const cashflowFiltered = cashflowRows.filter((r) => Object.keys(r.values).length > 0);
 
