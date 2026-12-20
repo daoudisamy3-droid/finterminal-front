@@ -31,6 +31,7 @@ import {
   conceptRows,
   depthLine,
   extractQuarters10q,
+  longQuarterLine,
   provenanceView,
   unavailableLine,
   yahooQuarterIndex,
@@ -146,6 +147,59 @@ check('BKTI : le recoupement dit les deux montants servis',
   scale[0].checkLine,
   'triplet à une échelle de mille au 30/09/2023 : neuf mois 57,79 M $, trois trimestres 39,08 M $');
 check('BKTI : 16 fins demandées et servies', rowsOf('BKTI', 'revenues').length, 16);
+
+// F159 : `quarters_semaines_2026_12_20.json`, vraies routes du back après
+// #1294 (`gen_quarters_semaines_2026_12_20.py`). Yahoo n'y sert plus « Total
+// Revenue » ce jour-là : les colonnes se lisent sur le résultat net.
+console.log('\n— F159 : trimestres de 16 semaines, et colonnes Yahoo datées d\'une fin de mois');
+const SEM = JSON.parse(read('scripts', 'fixtures', 'quarters_semaines_2026_12_20.json'));
+const W = {};
+const YW = {};
+for (const s of ['KR', 'PEP', 'AAPL', 'EOG']) {
+  W[s] = extractQuarters10q(asFetched(SEM[s].quarters));
+  YW[s] = yahooQuarterIndex(asFetched(SEM[s].yahoo));
+}
+const semRows = (s, c) => conceptRows(W[s], YW[s], c);
+const semAt = (s, c, end) => semRows(s, c).find((r) => r.end === end);
+const colonne = (r) => [r.tenqDisplay, r.yahooDisplay, r.yahooDateLabel];
+check('KR T1 : 46,12 Md $, dit « 16 semaines »',
+  [semAt('KR', 'revenues', '2026-05-23').tenqDisplay, semAt('KR', 'revenues', '2026-05-23').durationLabel],
+  ['46,12 Md $', '16 semaines']);
+check('KR : seuls les trimestres longs portent une durée',
+  semRows('KR', 'net_income').filter((r) => r.durationLabel).map((r) => r.end),
+  W.KR.concepts.net_income.quarters.filter((p) => p.long_quarter).map((p) => p.end));
+check('KR T1 : la colonne Yahoo du 30/04 est en face, sa date est dite',
+  colonne(semAt('KR', 'net_income', '2026-05-23')), ['903,00 M $', '903,00 M $', '30/04/2026']);
+check('KR T3 : pas encore chez Yahoo, jamais la colonne du trimestre précédent',
+  [semAt('KR', 'net_income', '2026-11-07').yahooDisplay, semAt('KR', 'net_income', '2026-11-07').yahooNote],
+  [null, 'hors des trimestres servis par Yahoo']);
+check('PEP : le 5 septembre est au 30 septembre chez Yahoo',
+  semAt('PEP', 'net_income', '2026-09-05').yahooDateLabel, '30/09/2026');
+check('PEP : mêmes montants des deux côtés',
+  semAt('PEP', 'net_income', '2026-09-05').yahooDisplay, semAt('PEP', 'net_income', '2026-09-05').tenqDisplay);
+check('AAPL : le 27 décembre est au 31 décembre, la colonne n\'est plus vide',
+  semAt('AAPL', 'net_income', '2025-12-27').yahooDateLabel, '31/12/2025');
+check('EOG : aucune date décalée, aucune durée',
+  QUARTER_CONCEPTS.flatMap((c) => semRows('EOG', c.key)).filter((r) => r.yahooDateLabel || r.durationLabel).length, 0);
+for (const s of ['KR', 'PEP', 'AAPL', 'EOG']) {
+  for (const c of QUARTER_CONCEPTS) {
+    const dates = semRows(s, c.key).filter((r) => r.yahooDisplay !== null).map((r) => r.yahooDateLabel ?? r.endLabel);
+    check(`${s} ${c.key} : jamais deux trimestres sur la même colonne Yahoo`, new Set(dates).size, dates.length);
+  }
+}
+check('KR : la phrase dit de ne pas comparer', longQuarterLine(W.KR),
+  'Les trimestres marqués « 16 semaines » durent plus longtemps que les autres trimestres de cette société : leurs montants ne se comparent pas à ceux d\'un trimestre de 12 semaines.');
+check('PEP, AAPL, EOG : pas de phrase', ['PEP', 'AAPL', 'EOG'].map((s) => longQuarterLine(W[s])), [null, null, null]);
+check('back d\'avant #1294 : ni durée, ni phrase',
+  [longQuarterLine(V.EOG), rowsOf('EOG', 'revenues').some((r) => r.durationLabel)], [null, false]);
+// Synthétique : deux fins à moins de 70 jours se disputent une colonne.
+const dispute = conceptRows(
+  { concepts: { net_income: { unit: 'USD', quarters: [{ end: '2026-05-20', value: 2 }, { end: '2026-04-28', value: 1 }] } } },
+  yahooQuarterIndex({ source: 'yfinance', data: { income: { 'Net Income': { '2026-04-30 00:00:00': 1 } } } }),
+  'net_income'
+);
+check('deux fins proches : la colonne va à la plus proche, l\'autre reste vide',
+  dispute.map((r) => r.yahooDisplay), [null, '1,00 $']);
 
 console.log('\n— RIO, RIO.L : les deux refus');
 check('RIO : servi, non lisible', [V.RIO.unavailable, V.RIO.available], [false, false]);

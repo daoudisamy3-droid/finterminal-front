@@ -16,6 +16,7 @@ import CoverageRefusal from '../coverage/CoverageRefusal';
 import {
   conceptRows,
   depthLine,
+  longQuarterLine,
   provenanceView,
   QUARTER_CONCEPTS,
   unavailableLine,
@@ -41,12 +42,14 @@ export default function Quarters10qSection({ result, yahooResult }) {
 
   const provenance = provenanceView(data);
   const yahoo = yahooView(yahooResult);
+  const longQuarter = longQuarterLine(data);
 
   return (
     <Shell>
       <div className="space-y-1 text-xxs text-text-secondary leading-relaxed">
         {provenance.entityLine && <p>{provenance.entityLine}</p>}
         {provenance.mergeLine && <p>{provenance.mergeLine}</p>}
+        {longQuarter && <p>{longQuarter}</p>}
         {yahoo.line && <p className="text-text-tertiary">{yahoo.line}</p>}
       </div>
       {QUARTER_CONCEPTS.map((concept) => (
@@ -129,6 +132,9 @@ function ConceptBlock({ concept, rows, depth, merged, yahooLoading }) {
                 <tr key={row.end} className="border-t border-border align-top">
                   <td className="py-2 pr-3 text-text-secondary font-mono font-tabular whitespace-nowrap">
                     {row.endLabel ?? row.end}
+                    {row.durationLabel && (
+                      <span className="block text-xxs text-text-tertiary font-sans">{row.durationLabel}</span>
+                    )}
                   </td>
                   <td className="py-2 px-3 text-right">
                     {row.tenqDisplay === null ? (
@@ -148,6 +154,11 @@ function ConceptBlock({ concept, rows, depth, merged, yahooLoading }) {
                     ) : (
                       <span className="text-xxs text-text-tertiary">
                         {yahooLoading ? 'chargement…' : (row.yahooNote ?? '—')}
+                      </span>
+                    )}
+                    {row.yahooDateLabel && (
+                      <span className="block text-xxs text-text-tertiary">
+                        daté du {row.yahooDateLabel} par Yahoo
                       </span>
                     )}
                   </td>

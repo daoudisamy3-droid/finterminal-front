@@ -36,6 +36,27 @@ describe('Trimestres 10-Q, rendus sur les vraies routes', () => {
     expect(document.body.textContent).not.toMatch(/\bCIK 0000821189\b(?!\))/);
   });
 
+  it('KR (F159) : « 16 semaines », la phrase, et la date de la colonne Yahoo', () => {
+    const sem = JSON.parse(
+      readFileSync(join(__dirname, '..', 'scripts', 'fixtures', 'quarters_semaines_2026_12_20.json'), 'utf8')
+    );
+    render(
+      <Quarters10qSection
+        result={ok(extractQuarters10q(sem.KR.quarters.body))}
+        yahooResult={ok(yahooQuarterIndex(sem.KR.yahoo.body))}
+      />
+    );
+    const table = screen.getByText('Résultat net').parentElement.querySelector('table');
+    const long = within(table).getByText('23/05/2026').closest('tr');
+    expect(long.textContent).toContain('16 semaines');
+    expect(long.textContent).toContain('daté du 30/04/2026 par Yahoo');
+    expect(within(table).getByText('15/08/2026').closest('tr').textContent).not.toContain('semaines');
+    expect(document.body.textContent).toContain('ne se comparent pas');
+    cleanup();
+    render(<Quarters10qSection result={witness('EOG')} yahooResult={yahoo('EOG')} />);
+    expect(document.body.textContent).not.toMatch(/16 semaines|daté du/);
+  });
+
   it('XOM : la fusion est dite et chaque ligne porte son CIK', () => {
     render(<Quarters10qSection result={witness('XOM')} yahooResult={yahoo('XOM')} />);
     expect(document.body.textContent).toContain('Deux entités SEC pour ce ticker, fusionnées');
