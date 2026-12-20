@@ -60,8 +60,12 @@ import {
 import { refusalView } from './nonUsCoverage.js';
 import { peersSelectionView } from './peersSelection.js';
 import {
+  betaReasonLabel,
   capexCoherenceLabel,
   currentDebtBasisLabel,
+  DCF_FILING_LABELS,
+  DCF_TERM_LABELS,
+  dcfTermQualifier,
   debtBasisLabel,
   debtPositionLabel,
   marketDataReasonLabel,
@@ -168,6 +172,25 @@ export function valueView(block, unit = 'number', currency = null) {
 export function missingInputsText(list) {
   if (!Array.isArray(list) || list.length === 0) return null;
   return list.map((s) => String(s).replace(/\[(.+)\]$/, ' ($1)')).join(', ');
+}
+
+/**
+ * Les `missing_inputs` de `/dcf`, en français et séparés : `missing` pour les
+ * lignes de comptes absentes du dépôt, `missingTerms` pour les termes que le
+ * modèle calcule, chacun avec ce que son propre bloc (`terms`) en dit. Un code
+ * sans libellé reste écrit tel quel : le taire cacherait un terme manquant.
+ */
+function dcfMissing(block, terms) {
+  const filing = [];
+  const computed = [];
+  for (const raw of block?.missing_inputs ?? []) {
+    const [, code, year] = String(raw).match(/^(.+?)(?:\[(.+)\])?$/);
+    const isFiling = code in DCF_FILING_LABELS;
+    const notes = [year, isFiling ? null : dcfTermQualifier(terms?.[code])].filter(Boolean);
+    const label = DCF_FILING_LABELS[code] ?? DCF_TERM_LABELS[code] ?? code;
+    (isFiling ? filing : computed).push(notes.length ? `${label} (${notes.join(', ')})` : label);
+  }
+  return { missing: filing.join(', ') || null, missingTerms: computed.join(', ') || null };
 }
 
 /**
@@ -598,6 +621,7 @@ function costOfCapitalView(coc) {
 
     beta: beta && {
       ...valueView(beta, 'ratio'),
+      reason: betaReasonLabel(beta.reason, beta.observations, beta.observations_required),
       raw: beta.raw ?? null,
       rawText: formatValuation(beta.raw, 'ratio'),
       blume: beta.blume ?? null,
@@ -629,6 +653,7 @@ function costOfCapitalView(coc) {
 
     costOfEquity: coc.cost_of_equity && {
       ...valueView(coc.cost_of_equity, 'rate'),
+      ...dcfMissing(coc.cost_of_equity, coc),
       formula: coc.cost_of_equity.formula ?? null,
     },
 
@@ -723,6 +748,7 @@ function costOfCapitalView(coc) {
 
     wacc: wacc && {
       ...valueView(wacc, 'rate'),
+      ...dcfMissing(wacc, coc),
       formula: wacc.formula ?? null,
       weightEquity: wacc.weight_equity ?? null,
       weightEquityText: formatValuation(wacc.weight_equity, 'rate'),
@@ -810,6 +836,7 @@ function scenarioView(block, key, label, currency) {
     key,
     label,
     ...view,
+    ...dcfMissing(block),
     valuePerShare: block?.value_per_share ?? null,
     enterpriseValue: block?.enterprise_value ?? null,
     enterpriseValueText: formatValuation(block?.enterprise_value, 'amount', currency),
@@ -919,6 +946,7 @@ export function dcfView(payload) {
 
     freeCashFlow: fcf && {
       ...valueView(fcf, 'amount', currency),
+      ...dcfMissing(fcf, d.cost_of_capital),
       formula: fcf.formula ?? null,
       fiscalYear: fcf.fiscal_year ?? null,
       note: fcf.note ?? null,

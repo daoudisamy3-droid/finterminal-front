@@ -109,6 +109,50 @@ export function valuationReasonLabel(reason) {
   return VALUATION_REASONS[reason] ?? null;
 }
 
+// --- Ce qui manque au modèle de `/dcf` (`missing_inputs`) --------------------
+//
+// Deux natures dans une seule liste servie. Les trois lignes de comptes sont
+// LUES dans le dépôt : leur absence en est une. Les autres termes sont CALCULÉS
+// ici, et peuvent manquer alors que tout est publié (RKLB : coût de la dette
+// calculé à 91,64 %, puis écarté).
+export const DCF_FILING_LABELS = {
+  operating_income: 'résultat opérationnel',
+  depreciation_amortization: 'dotation aux amortissements',
+  capex: 'investissement',
+};
+
+export const DCF_TERM_LABELS = {
+  risk_free_rate: 'taux sans risque',
+  beta: 'bêta',
+  equity_risk_premium: 'prime de risque',
+  cost_of_equity: 'coût des fonds propres',
+  cost_of_debt: 'coût de la dette',
+  tax_rate: 'taux d’impôt',
+  market_value_of_equity: 'capitalisation',
+  book_value_of_debt: 'dette comptable',
+  net_debt: 'dette nette',
+  wacc: 'coût moyen pondéré du capital',
+  base_revenue: 'chiffre d’affaires de départ',
+  revenue_growth: 'croissance du chiffre d’affaires',
+  margin_after_tax: 'marge opérationnelle après impôt',
+  da_pct_of_revenue: 'amortissements / chiffre d’affaires',
+  capex_pct_of_revenue: 'investissement / chiffre d’affaires',
+};
+
+// Précision accolée au terme : `null` quand sa propre ligne suffit à le dire.
+export function dcfTermQualifier(block) {
+  if (block?.reason === 'cost_of_debt_above_ceiling') return 'calculé puis écarté';
+  return block?.status === 'undefined' ? STATUS_LABELS.undefined : null;
+}
+
+// `insufficient_history` porte deux nombres servis, d'où une phrase à part.
+export function betaReasonLabel(reason, served, required) {
+  if (reason !== 'insufficient_history') return valuationReasonLabel(reason);
+  return served == null || required == null
+    ? 'Historique de cours trop court.'
+    : `Historique de cours trop court : ${served} séances pour ${required} demandées.`;
+}
+
 // Face au secteur (back D167), `reason` peut aussi être la cause de la SOCIÉTÉ.
 // `missing_inputs` reste hors de la table commune : ailleurs c'est un statut.
 // Sur ADBE le dividende versé n'est pas lu, donc jamais « pas de dividende ».
