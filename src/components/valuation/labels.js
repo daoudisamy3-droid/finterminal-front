@@ -200,6 +200,16 @@ export function ttmReasonLabel(reason) {
   return TTM_REASONS[reason] ?? valuationReasonLabel(reason) ?? `Raison servie : ${reason}`;
 }
 
+/**
+ * La case vide de l'émetteur dans la comparaison sur douze mois (F154) : les
+ * raisons de la fiche d'abord (ADR, résultat négatif…), puis celles de la
+ * fenêtre de douze mois. Un code inconnu reste écrit.
+ */
+export function ttmTargetReasonLabel(reason) {
+  if (!reason) return null;
+  return ownMultipleReasonLabel(reason) ?? ttmReasonLabel(reason);
+}
+
 // --- Pourquoi la case de l'émetteur est vide, face aux pairs ---------------
 //
 // `target_reason` (back #870). Table SÉPARÉE et courte : la phrase tient dans

@@ -90,6 +90,7 @@ import {
   sectorReasonLabel,
   TTM_NO_FLOW,
   ttmReasonLabel,
+  ttmTargetReasonLabel,
 } from '../components/valuation/labels.js';
 
 export const isMissing = (value) =>
@@ -1229,6 +1230,37 @@ function peersNotComparable(served) {
   });
 }
 
+/**
+ * La comparaison sur douze mois (`peers.ttm`, back D228-2) : la cible ET ses pairs
+ * sur leurs douze derniers mois déposés, jamais mélangés avec l'exercice. `null`
+ * pour un serveur d'avant D228-2 : l'écran n'annonce pas une absence qui n'en est
+ * pas une. Le P/B n'y est pas : il n'a pas de flux. Les lignes passent par
+ * `peerRow`, le même constructeur que celles de l'exercice.
+ *
+ * Les comptes des pairs ne s'arrêtent pas à la même date (PEP mars, MMED juillet) :
+ * l'étendue ne porte que les pairs que la médiane a gardés.
+ */
+function trailingPeersView(ttm, peerRow) {
+  if (!ttm?.multiples) return null;
+  const rows = MULTIPLE_ORDER.filter((k) => ttm.multiples[k]).map((k) =>
+    peerRow(k, ttm.multiples[k], true),
+  );
+  if (rows.length === 0) return null;
+  const used = new Set(rows.flatMap((r) => r.peersUsed));
+  const ends = Object.entries(ttm.window_ends?.peers ?? {})
+    .filter(([symbol, end]) => used.has(symbol) && end)
+    .map(([, end]) => end)
+    .sort();
+  return {
+    targetWindowEnd: ttm.window_ends?.target ?? null,
+    peersFirstEnd: ends[0] ?? null,
+    peersLastEnd: ends[ends.length - 1] ?? null,
+    multiples: rows,
+    anyShown: rows.some((r) => r.shown),
+    anyLeftOut: rows.some((r) => r.leftOut.length > 0),
+  };
+}
+
 export function relativeValuationView(payload) {
   const unavailable = unavailableView(payload);
   if (unavailable) return unavailable;
@@ -1238,8 +1270,10 @@ export function relativeValuationView(payload) {
   const p = d.peers ?? null;
   const s = d.sector ?? null;
 
-  const peerMultiples = MULTIPLE_ORDER.map((key) => {
-    const m = p?.multiples?.[key] ?? null;
+  // Une ligne du tableau des pairs. `ttm` (F154) : la même ligne sur douze mois,
+  // dont les raisons sont celles de cette fenêtre et dont les pairs sortis de la
+  // médiane sont nommés.
+  const peerRow = (key, m, ttm = false) => {
     return {
       key,
       label: MULTIPLE_LABELS[key],
@@ -1248,7 +1282,11 @@ export function relativeValuationView(payload) {
       targetText: formatValuation(m?.target, 'multiple'),
       // `reason` ci-dessous parle des PAIRS ; celle-ci de la seule case vide
       // de l'émetteur.
-      targetReason: isMissing(m?.target) ? ownMultipleReasonLabel(m?.target_reason) : null,
+      targetReason: isMissing(m?.target)
+        ? ttm
+          ? ttmTargetReasonLabel(m?.target_reason)
+          : ownMultipleReasonLabel(m?.target_reason)
+        : null,
       peerMedian:m?.peer_median ?? null,
       peerMedianText: formatValuation(m?.peer_median, 'multiple'),
       peerQ1: m?.peer_q1 ?? null,
@@ -1278,10 +1316,22 @@ export function relativeValuationView(payload) {
       premiumPct: m?.premium_pct ?? null,
       premiumText: formatValuation(m?.premium_pct, 'percent'),
       reasonCode: m?.reason ?? null,
-      reason: valuationReasonLabel(m?.reason),
+      reason: ttm
+        ? valuationReasonLabel(m?.reason) ?? (m?.reason ? `Raison servie : ${m.reason}` : null)
+        : valuationReasonLabel(m?.reason),
       shown: !isMissing(m?.premium_pct),
+      // Les pairs de la médiane de l'exercice absents de celle-ci : leur nom et
+      // pourquoi. Vide hors douze mois.
+      leftOut: ttm
+        ? Object.entries(m?.peers_left_out ?? {}).map(([symbol, code]) => ({
+            symbol,
+            reason: ttmReasonLabel(code) ?? 'raison non précisée',
+          }))
+        : [],
     };
-  });
+  };
+  const peerMultiples = MULTIPLE_ORDER.map((key) => peerRow(key, p?.multiples?.[key] ?? null));
+  const trailing = trailingPeersView(p?.ttm, peerRow);
 
   const sectorMetrics = SECTOR_METRIC_ORDER.map((key) => {
     const m = s?.metrics?.[key] ?? null;
@@ -1328,6 +1378,7 @@ export function relativeValuationView(payload) {
       selection: peersSelectionView(p?.selection),
       multiples: peerMultiples,
       anyShown: peerMultiples.some((m) => m.shown),
+      ttm: trailing,
     },
     sector: {
       status: s?.status ?? null,
