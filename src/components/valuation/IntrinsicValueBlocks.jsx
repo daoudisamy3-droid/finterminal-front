@@ -41,6 +41,7 @@ export function StatusNote({ view }) {
       {view.statusText && <div className="uppercase tracking-wider">{view.statusText}</div>}
       {view.reason && <div className="text-text-secondary">{view.reason}</div>}
       {view.missing && <div>Postes absents du dépôt : {view.missing}</div>}
+      {view.missingTerms && <div>Il manque au calcul : {view.missingTerms}</div>}
     </div>
   );
 }
