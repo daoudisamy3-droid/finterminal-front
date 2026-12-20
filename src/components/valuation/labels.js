@@ -121,6 +121,14 @@ export const DCF_FILING_LABELS = {
   capex: 'investissement',
 };
 
+// Termes que `/quality` et `/shareholder-returns` composent : ils manquent dans
+// leurs `missing_inputs` sans être une ligne de comptes.
+export const DERIVED_INPUT_LABELS = {
+  current_debt: 'dette courante',
+  cash_returned: 'total versé aux actionnaires',
+  net_buybacks: 'rachats d’actions nets',
+};
+
 export const DCF_TERM_LABELS = {
   risk_free_rate: 'taux sans risque',
   beta: 'bêta',

@@ -57,6 +57,7 @@ import {
   formatNumber,
   formatPercent,
 } from './format.js';
+import { missingInputsText } from './missingInputs.js';
 import { refusalView } from './nonUsCoverage.js';
 import { peersSelectionView } from './peersSelection.js';
 import {
@@ -166,12 +167,6 @@ export function valueView(block, unit = 'number', currency = null) {
     missing: missingInputsText(block.missing_inputs),
     isAssumption: status === 'assumption',
   };
-}
-
-/** « capex[2025] » → « capex (2025) » : lisible, sans rien inventer. */
-export function missingInputsText(list) {
-  if (!Array.isArray(list) || list.length === 0) return null;
-  return list.map((s) => String(s).replace(/\[(.+)\]$/, ' ($1)')).join(', ');
 }
 
 /**
@@ -1436,7 +1431,7 @@ export function coverageLine(coverage) {
   const min = coverage.years_min ?? null;
   const max = coverage.years_max ?? null;
   const withYield = coverage.years_with_shareholder_yield ?? null;
-  const missing = Array.isArray(coverage.inputs_missing) ? coverage.inputs_missing : [];
+  const missing = missingInputsText(coverage.inputs_missing);
   const parts = [];
   if (!isMissing(served)) parts.push(`${formatNumber(served, 0)} exercice(s) affiché(s)`);
   // Une ANNÉE n'est pas un nombre à grouper : `formatNumber(2008)` rend
@@ -1448,6 +1443,6 @@ export function coverageLine(coverage) {
       `${formatNumber(withYield, 0)} exercice(s) y portent un rendement actionnaire calculable`
     );
   }
-  if (missing.length > 0) parts.push(`postes absents du dépôt : ${missing.join(', ')}`);
+  if (missing) parts.push(`postes absents du dépôt : ${missing}`);
   return parts.length > 0 ? `${parts.join(' · ')}.` : null;
 }

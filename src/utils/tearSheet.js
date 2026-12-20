@@ -47,6 +47,7 @@ import {
 } from '../components/overview/tearSheetLabels.js';
 import { qualityReasonLabel, statusLabel } from '../components/quality/labels.js';
 import { marketStateText } from './marketState.js';
+import { missingInputsText } from './missingInputs.js';
 import { HISTORY_TRUNCATED } from './truncatedHistory.js';
 import { yearRangeNote } from './yearRange.js';
 
@@ -146,9 +147,8 @@ function notesFor(concept, e) {
   if (concept === 'institutions_pct' && e.unit === 'percent' && typeof e.value === 'number' && e.value > 100) {
     notes.push(INSTITUTIONS_ABOVE_100_NOTE);
   }
-  if (Array.isArray(e.missing_inputs) && e.missing_inputs.length > 0) {
-    notes.push(`${MISSING_INPUTS_PREFIX} ${e.missing_inputs.join(', ')}`);
-  }
+  const missing = missingInputsText(e.missing_inputs);
+  if (missing) notes.push(`${MISSING_INPUTS_PREFIX} ${missing}`);
   return notes;
 }
 

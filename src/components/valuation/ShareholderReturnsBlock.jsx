@@ -14,7 +14,7 @@ function Cell({ view }) {
       title={
         view.shown
           ? undefined
-          : [view.statusText, view.reason, view.missing && `absents : ${view.missing}`]
+          : [view.statusText, view.reason, view.missing && `il manque : ${view.missing}`]
               .filter(Boolean)
               .join(' — ') || undefined
       }

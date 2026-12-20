@@ -94,6 +94,7 @@ export const CONCEPT_REASONS = {
     degenerate_fit:
       'Le calcul n’a pas trouvé de réglage exploitable sur cet historique : la source a répondu et l’historique est assez long.',
   },
+  beta: { insufficient_history: 'Historique de cours trop court pour ce calcul.' },
   ev_ebitda: { non_positive_ebitda: 'Pas de multiple : EBITDA nul ou négatif.' },
   pe_trailing: { non_positive_earnings: 'Pas de multiple : résultat net nul ou négatif.' },
   // Les trois raisons de `/holders` (back #876).

@@ -73,7 +73,7 @@ check('rendement servi en pourcentage : 0,47 → « 0,47 % »', A.dividend_yield
 check('ROIC absent : raison servie, phrase de l’onglet Qualité',
   [A.roic.served, A.roic.reasonCode, A.roic.reasonText],
   [false, 'current_debt_not_reported', 'Aucune dette courante publiée — ne rien publier n’est pas publier zéro.']);
-check('ROIC absent : postes manquants nommés', A.roic.notes, ['postes manquants : current_debt[2025]']);
+check('ROIC absent : postes manquants nommés', A.roic.notes, ['postes manquants : dette courante (2025)']);
 check('Piotroski « 5 / 9 » : sur les critères ÉVALUÉS', A.piotroski.text, '5 / 9');
 check('9 évalués sur 9 : aucune note de critères', A.piotroski.notes, ['exercice 2025, comptes en EUR']);
 check('dette nette négative : mesure + phrase, pas de couleur',
@@ -122,7 +122,7 @@ check('objectif en pence', sp(R.target_mean.text), '7 692,49 GBp');
 check('qualité dans la devise des COMPTES (USD), pas celle de cotation', R.roic.notes[0], 'exercice 2025, comptes en USD');
 check('ROIC en FRACTION : 0,1407 → « 14,07 % »', R.roic.text, '14,07 %');
 check('Piotroski 3 / 7, et 7 critères évalués sur 9 dit', [R.piotroski.text, R.piotroski.notes.includes('7 critères évalués sur 9')], ['3 / 7', true]);
-check('Piotroski : poste manquant nommé', R.piotroski.notes.includes('postes manquants : operating_cash_flow[2025]'), true);
+check('Piotroski : poste manquant nommé', R.piotroski.notes.includes("postes manquants : flux de trésorerie d'exploitation (2025)"), true);
 check('bêta contre ^FTSE', R.beta.notes, ['contre ^FTSE, rendements quotidiens']);
 
 console.log('\nTTAN — deux outils muets, un zéro mesuré, plus de 100 %');
