@@ -71,7 +71,7 @@ const texts = (v) => v.rows.map((r) => r.text);
   check('NOVO-B.CO : bloc servi, comptes en DKK', [v.served, v.currency, v.reason], [true, 'DKK', null]);
   check('NOVO-B.CO : EV 1 315 882 270 720 DKK', row(v, 'enterpriseValue').text, '1,32 Bn DKK');
   check('NOVO-B.CO : EBITDA 181 555 003 392 DKK', row(v, 'ebitda').text, '181,56 Md DKK');
-  check('NOVO-B.CO : flux libre 32 748 875 776 DKK', row(v, 'freeCashflow').text, '32,75 Md DKK');
+  check('NOVO-B.CO, avant D229 : le flux 32 748 875 776 DKK est celui de Yahoo', [row(v, 'leveredFreeCashflow').text, row(v, 'freeCashflow')], ['32,75 Md DKK', undefined]);
   check('NOVO-B.CO : valeur exacte au survol', row(v, 'enterpriseValue').full.replace(/\s/g, ' '), '1 315 882 270 720 DKK');
   check('NOVO-B.CO : aucune ligne sans montant', v.rows.map((r) => r.absenceText), [null, null, null, null, null]);
   check('NOVO-B.CO : aucun bandeau de raison', v.reasonText, null);
@@ -155,8 +155,8 @@ check('corps sans bloc (voie FMP, back d’avant #274) : non servi, rien invent�
 }
 {
   const base = FIX['NOVO-B.CO'];
-  const z = { ...base, data: { ...base.data, amounts: { ...base.data.amounts, freeCashflow: 0 } } };
-  check('zéro servi : un zéro, jamais une absence', [row(view(z), 'freeCashflow').text.startsWith('0'), row(view(z), 'freeCashflow').absenceText], [true, null]);
+  const z = { ...base, data: { ...base.data, amounts: { ...base.data.amounts, totalCash: 0 } } };
+  check('zéro servi : un zéro, jamais une absence', [row(view(z), 'totalCash').text.startsWith('0'), row(view(z), 'totalCash').absenceText], [true, null]);
   const n = { ...base, data: { ...base.data, amounts: { ...base.data.amounts, totalDebt: null } } };
   check('null non retenu : « non servi par la source »', row(view(n), 'totalDebt').absenceText, NOT_SERVED_TEXT);
 }
@@ -172,12 +172,22 @@ check('corps sans bloc (voie FMP, back d’avant #274) : non servi, rien invent�
   check('rien à lire : ni valeur ni phrase', evEbitdaMultiple(null), { value: null, note: null });
 }
 
+// F156 (back D229) : deux flux libres, deux lignes.
+{
+  const F156 = load('flux_libre_2026_12_20.json');
+  const flux = (cle) => ['freeCashflow', 'leveredFreeCashflow'].map((k) => row(view(F156[cle]), k).text);
+  check('EOG : 7 912 000 000 déposés, 5 560 249 856 chez Yahoo', flux('EOG'), ['7,91 Md $', '5,56 Md $']);
+  check('KO : 14 282 000 000 déposés, 4 349 000 192 chez Yahoo', flux('KO'), ['14,28 Md $', '4,35 Md $']);
+  check('RIO : pas de flux déposé, celui de Yahoo reste', flux('RIO'), ['—', '3,60 Md $']);
+  check('RIO : la raison est dite, jamais « non servi par la source »', row(view(F156.RIO), 'freeCashflow').absenceText, 'Calculé seulement sur des comptes en normes américaines et en dollars.');
+}
+
 // 11. Le code servi.
 const UTIL = strip(read('src', 'utils', 'infoAmounts.js'));
 const BLOCK = strip(read('src', 'components', 'valuation', 'InfoAmountsBlock.jsx'));
 const TAB = strip(read('src', 'pages', 'ticker-tabs', 'ValuationTab.jsx'));
 const LABELS = strip(read('src', 'components', 'valuation', 'infoAmountsLabels.js'));
-check('le lecteur ne recompose pas l’EV (aucune somme ni différence des montants)', /(totalDebt|totalCash|ebitda|enterpriseValue)\s*[-+*/]/.test(UTIL), false);
+check('le lecteur ne recompose pas l’EV (aucune somme ni différence des montants)', /(totalDebt|totalCash|ebitda|enterpriseValue|[cC]ashflow)\s*[-+*/]/.test(UTIL), false);
 check('aucune part flottante calculée', /floatShares\s*\//.test(UTIL), false);
 check('aucune conversion de devise dans le lecteur', /rate|fx|eurEquivalent/i.test(UTIL), false);
 check('le bloc est monté dans l’onglet, sur la requête des ratios', TAB.includes('<InfoAmountsBlock query={ratiosQuery} />'), true);

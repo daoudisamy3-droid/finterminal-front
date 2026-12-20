@@ -13,7 +13,7 @@ import {
 } from './infoAmountsLabels';
 
 /**
- * Montants des comptes (R9-2) : valeur d'entreprise, EBITDA, flux libre,
+ * Montants des comptes (R9-2) : valeur d'entreprise, EBITDA, flux libres,
  * dette, trésorerie et flottant, lus dans le MÊME `/ratios` que les quatre
  * cartes du haut — aucune requête de plus. Quatre états, dans l'ordre du
  * dépôt : chargement, bloc non servi par la source (AVANT l'erreur : ce n'est
@@ -56,7 +56,15 @@ export default function InfoAmountsBlock({ query }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
         {view.rows.map((r) => (
-          <Amount key={r.key} label={r.label} text={r.text} full={r.full} absenceText={r.absenceText} />
+          <Amount
+            key={r.key}
+            id={r.key}
+            label={r.label}
+            text={r.text}
+            full={r.full}
+            absenceText={r.absenceText}
+            note={r.note}
+          />
         ))}
         <Amount
           label={FLOAT_LABEL}
@@ -90,9 +98,9 @@ function Frame({ subtitle, children }) {
   );
 }
 
-function Amount({ label, text, full, absenceText, note }) {
+function Amount({ id, label, text, full, absenceText, note }) {
   return (
-    <div className="py-2 border-b border-border/50 min-w-0">
+    <div data-amount={id} className="py-2 border-b border-border/50 min-w-0">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-xs text-text-secondary">{label}</span>
         <span className="font-mono font-tabular text-sm text-text-primary" title={full ?? undefined}>

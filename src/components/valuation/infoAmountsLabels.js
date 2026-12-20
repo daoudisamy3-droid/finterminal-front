@@ -4,16 +4,48 @@
  * rien : jamais un identifiant machine à l'écran.
  */
 
+import { ttmReasonLabel } from './labels.js';
+
 export const INFO_AMOUNTS_TITLE = 'Montants des comptes';
 
-/** Les cinq montants, dans l'ordre où ils se lisent : l'EV puis ses briques. */
+/**
+ * Les six montants, dans l'ordre où ils se lisent : l'EV puis ses briques. Les
+ * deux flux libres (F156, back D229) sont deux définitions : KO sert 14,3 Md $
+ * et 4,3 Md $ le même jour.
+ */
 export const INFO_AMOUNT_ROWS = [
   { key: 'enterpriseValue', label: "Valeur d'entreprise" },
   { key: 'ebitda', label: 'EBITDA' },
   { key: 'freeCashflow', label: 'Flux de trésorerie libre' },
+  {
+    key: 'leveredFreeCashflow',
+    label: 'Flux de trésorerie libre selon Yahoo',
+    note: 'après charges financières, selon la formule de Yahoo : une autre définition',
+  },
   { key: 'totalDebt', label: 'Dette totale' },
   { key: 'totalCash', label: 'Trésorerie' },
 ];
+
+const FREE_CASH_FLOW_BASES = {
+  sec_operating_cash_flow_minus_capex_ttm:
+    'flux d’exploitation moins investissements, comptes déposés à la SEC',
+};
+
+/** Ce que mesure le flux servi. Une base inconnue garde son code. */
+export function freeCashFlowBasisLabel(code) {
+  return FREE_CASH_FLOW_BASES[code] ?? `base de calcul servie : ${code}`;
+}
+
+const FREE_CASH_FLOW_REASONS = {
+  out_of_coverage: 'Pas de comptes déposés à la SEC pour ce titre.',
+  entity_without_xbrl_facts: 'La SEC ne publie pas les comptes de cette société en données lisibles.',
+  source_unavailable: 'La SEC n’a pas répondu à temps. À relire plus tard.',
+};
+
+/** Pourquoi le flux libre déposé manque (F156) ; un code inconnu reste écrit. */
+export function freeCashFlowReasonLabel(code) {
+  return FREE_CASH_FLOW_REASONS[code] ?? ttmReasonLabel(code) ?? 'Raison non précisée.';
+}
 
 /** Sous la carte Valorisation (F40) : le multiple servi est retenu. */
 export const EV_EBITDA_NEGATIVE_BASE_NOTE = 'pas de multiple : EBITDA négatif';
@@ -43,7 +75,7 @@ export const FLOAT_EXCEEDS_NOTE =
   "Le flottant servi dépasse le nombre d'actions en circulation : les deux chiffres ne portent pas sur le même périmètre (par exemple une seule des sociétés d'un groupe à deux cotations). Aucune part flottante n'est calculée.";
 
 export const INFO_AMOUNTS_BASIS_NOTE =
-  'Montants tels que la source les sert, dans la devise des comptes, sans conversion ni recalcul. Ce sont les montants dont dérivent les ratios EV/EBITDA et EV/Revenue de la carte Valorisation.';
+  'Montants tels que Yahoo Finance les sert, dans la devise des comptes, sans conversion ni recalcul, sauf le flux calculé sur les comptes déposés à la SEC. La valeur d’entreprise et l’EBITDA sont ceux dont dérivent les ratios EV/EBITDA et EV/Revenue de la carte Valorisation.';
 
 export const INFO_AMOUNTS_NOT_SERVED =
   'Cette source ne sert pas les montants des comptes : ils ne sont lus que sur la voie Yahoo Finance.';
