@@ -12,6 +12,7 @@ import {
 import { RiskCard } from '../risk/RiskCard';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
+import { isMissing } from '../../utils/valuation';
 import { StatusNote } from './IntrinsicValueBlocks';
 import CapitalisationCheck from './CapitalisationCheck';
 import { useThemeColors } from '../../theme/useThemeColors';
@@ -158,6 +159,34 @@ function BandStats({ band, priced }) {
 }
 
 /**
+ * Un multiple au dernier cours, sous le nom de ses comptes (F153) : l'exercice
+ * clos ou les douze derniers mois. Ils se contredisent parfois (GOOGL : P/E au
+ * percentile 50 sur l'exercice, 0 sur douze mois), donc jamais l'un sans son nom.
+ * `children` dit pourquoi la valeur manque.
+ */
+function CurrentPoint({ label, shown, text, percentileText, children }) {
+  return (
+    <div data-point className="min-w-0">
+      <div className="text-xxs text-text-tertiary">{label}</div>
+      <div
+        className={`font-mono font-tabular text-lg ${
+          shown ? 'text-text-primary' : 'text-text-tertiary'
+        }`}
+      >
+        {text}
+      </div>
+      {shown ? (
+        <div className="text-xxs text-text-tertiary">
+          {percentileText ? `${percentileText} de son propre historique` : 'percentile non défini'}
+        </div>
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
+
+/**
  * Les quatre bandes. La PROFONDEUR N'EST PAS LA MÊME d'un multiple à l'autre —
  * mesuré sur AAPL, P/E et P/B portent 18 points, EV/EBITDA seulement 14, faute
  * de résultat opérationnel ou d'amortissements tagués sur les premières
@@ -180,6 +209,14 @@ export function ValuationBandsBlock({ view }) {
             elle est faite de clôtures d’exercice. Le sélecteur d’exercices borne l’historique
             affiché et jamais la distribution.
           </p>
+          {view.bands.some((b) => b.ttm) && (
+            <p>
+              Douze mois : même cours et même capitalisation, mais résultats et flux des douze
+              derniers mois déposés ; la dette et la trésorerie restent celles du dernier exercice.
+              Un élément exceptionnel (plus-value, cession) compte dans les deux multiples. Le trait
+              plein du graphique est le multiple de l’exercice.
+            </p>
+          )}
           {view.marketValueShareBasis && (
             <p>Base d’actions de la capitalisation : {view.marketValueShareBasis}.</p>
           )}
@@ -214,32 +251,46 @@ export function ValuationBandsBlock({ view }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {view.bands.map((band) => (
-          <div key={band.key} className="border border-border rounded-card p-3 space-y-2 min-w-0">
-            <div className="flex items-baseline justify-between gap-3 flex-wrap">
-              <div className="min-w-0">
-                <span className="text-sm font-semibold text-text-primary">{band.label}</span>
-                {band.definition && (
-                  <span className="block text-xxs text-text-tertiary">{band.definition}</span>
-                )}
-              </div>
-              <div className="text-right">
-                <div
-                  className={`font-mono font-tabular text-lg ${
-                    band.shown ? 'text-text-primary' : 'text-text-tertiary'
-                  }`}
-                >
-                  {band.currentText}
-                </div>
-                <div className="text-xxs text-text-tertiary">
-                  {band.distribution?.currentPercentile !== null &&
-                  band.distribution?.currentPercentile !== undefined
-                    ? `${band.distribution.currentPercentileText} de son propre historique`
-                    : 'percentile non défini'}
-                </div>
-              </div>
+          <div
+            key={band.key}
+            data-band={band.key}
+            className="border border-border rounded-card p-3 space-y-2 min-w-0"
+          >
+            <div>
+              <span className="text-sm font-semibold text-text-primary">{band.label}</span>
+              {band.definition && (
+                <span className="block text-xxs text-text-tertiary">{band.definition}</span>
+              )}
             </div>
 
-            {!band.shown && <StatusNote view={band} />}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <CurrentPoint
+                label={view.currentYear ? `Exercice ${view.currentYear}` : 'Dernier exercice'}
+                shown={band.shown}
+                text={band.currentText}
+                percentileText={
+                  isMissing(band.distribution?.currentPercentile)
+                    ? null
+                    : band.distribution.currentPercentileText
+                }
+              >
+                <StatusNote view={band} />
+              </CurrentPoint>
+              {band.ttm && (
+                <CurrentPoint
+                  label={
+                    band.ttm.windowEnd
+                      ? `Douze mois au ${formatDateShort(band.ttm.windowEnd)}`
+                      : 'Douze derniers mois'
+                  }
+                  shown={band.ttm.shown}
+                  text={band.ttm.text}
+                  percentileText={band.ttm.percentileText}
+                >
+                  <p className="text-xxs text-text-secondary leading-relaxed">{band.ttm.reason}</p>
+                </CurrentPoint>
+              )}
+            </div>
 
             <BandStats band={band} priced={view.priceBasis?.usable} />
             <BandChart
