@@ -24,9 +24,12 @@ import {
   UNAVAILABLE_REASONS,
 } from '../components/fundamentals/quarters10qLabels.js';
 
-// Deux fins « du même jour » : 3 jours au plus, la tolérance du back
-// (`xbrl_quarters.SAME_DAY`, exercices de 52/53 semaines).
-const SAME_DAY_MS = 3 * 24 * 60 * 60 * 1000;
+// Yahoo range un trimestre à une fin de mois, la société le clôt à une fin de
+// semaine : le 23 mai de Kroger est au 30 avril. Mesuré le 2026-12-20 sur 16
+// titres : la bonne colonne est à 25 jours au plus, la voisine à 66 au moins,
+// et aucune valeur ne diffère sous 35 jours (F159 ; 3 jours avant, qui vidaient
+// aussi la colonne d'Apple).
+const SAME_QUARTER_MS = 35 * 24 * 60 * 60 * 1000;
 
 /** « 2026-09-30 » ou « 2026-09-30 00:00:00 » → « 30/09/2026 », sans fuseau. */
 export function isoDayLabel(iso) {
@@ -146,22 +149,52 @@ function firstLine(statement) {
   return {};
 }
 
-function yahooCell(index, conceptKey, end) {
-  if (!index?.served) return { display: null, note: null };
-  const c = index.byConcept[conceptKey];
-  if (!c?.lineServed) return { display: null, note: `ligne non servie par Yahoo` };
-  const t = dayMs(end);
-  const hit = c.points.find(([d]) => t !== null && dayMs(d) !== null && Math.abs(dayMs(d) - t) <= SAME_DAY_MS);
-  if (hit) {
-    const [, v] = hit;
-    if (typeof v === 'number' && !Number.isNaN(v)) return { display: v, note: null };
-    return { display: null, note: 'case vide chez Yahoo pour ce trimestre' };
+/** La date de `dates` la plus proche de `target`, `null` au-delà de la tolérance. */
+function nearestDate(dates, target) {
+  const t = dayMs(target);
+  if (t === null) return null;
+  let best = null;
+  let gap = SAME_QUARTER_MS;
+  for (const d of dates) {
+    const ms = dayMs(d);
+    if (ms !== null && Math.abs(ms - t) <= gap) {
+      best = d;
+      gap = Math.abs(ms - t);
+    }
   }
-  const inFrame = c.columns.some((d) => t !== null && Math.abs(dayMs(d) - t) <= SAME_DAY_MS);
-  return {
-    display: null,
-    note: inFrame ? 'case vide chez Yahoo pour ce trimestre' : 'hors des trimestres servis par Yahoo',
-  };
+  return best;
+}
+
+// `ends` : toutes les fins du poste. Une colonne ne sert que la fin dont elle
+// est la plus proche, donc jamais deux trimestres.
+function yahooCell(index, conceptKey, end, ends) {
+  if (!index?.served) return { display: null, note: null, dateLabel: null };
+  const c = index.byConcept[conceptKey];
+  if (!c?.lineServed) return { display: null, note: `ligne non servie par Yahoo`, dateLabel: null };
+  const column = nearestDate([...c.columns, ...c.points.map(([d]) => d)], end);
+  if (column === null || nearestDate(ends, column) !== end) {
+    return { display: null, note: 'hors des trimestres servis par Yahoo', dateLabel: null };
+  }
+  const dateLabel = dayMs(column) === dayMs(end) ? null : isoDayLabel(column);
+  const v = c.points.find(([d]) => dayMs(d) === dayMs(column))?.[1];
+  if (typeof v === 'number' && !Number.isNaN(v)) return { display: v, note: null, dateLabel };
+  return { display: null, note: 'case vide chez Yahoo pour ce trimestre', dateLabel };
+}
+
+/** « 16 semaines » pour un trimestre que le back dit long, `null` sinon. */
+function durationLabel(point) {
+  if (point.long_quarter !== true) return null;
+  if (typeof point.days !== 'number') return 'trimestre long';
+  return point.days % 7 === 0 ? `${point.days / 7} semaines` : `${point.days} jours`;
+}
+
+/** La phrase des trimestres longs, une fois pour tous les postes ; `null` sans eux. */
+export function longQuarterLine(view) {
+  const point = Object.values(view?.concepts ?? {})
+    .flatMap((block) => block?.quarters ?? [])
+    .find((p) => p.long_quarter === true);
+  if (!point) return null;
+  return `Les trimestres marqués « ${durationLabel(point)} » durent plus longtemps que les autres trimestres de cette société : leurs montants ne se comparent pas à ceux d'un trimestre de 12 semaines.`;
 }
 
 /** Phrase de recoupement d'un point déclaré. Les montants sont ceux SERVIS. */
@@ -181,17 +214,19 @@ export function conceptRows(view, yahooIndex, conceptKey) {
   const block = view?.concepts?.[conceptKey];
   const unit = block?.unit ?? view?.currency ?? null;
   const merged = view?.cikSource?.merged === true;
+  const ends = (block?.quarters ?? []).map((p) => p.end);
   return (block?.quarters ?? []).map((p) => {
     const reported = typeof p.value === 'number' && !Number.isNaN(p.value);
     const reason = reported ? null : (REASON_LABELS[p.reason] ?? (p.reason ? `Raison servie : ${p.reason}.` : 'Valeur non servie, sans raison.'));
     const filedLine = p.form || p.filed
       ? `${p.form ?? 'formulaire non servi'}${p.filed ? ` déposé le ${isoDayLabel(p.filed)}` : ''}`
       : null;
-    const yahoo = yahooCell(yahooIndex, conceptKey, p.end);
+    const yahoo = yahooCell(yahooIndex, conceptKey, p.end, ends);
     return {
       end: p.end,
       endLabel: isoDayLabel(p.end),
       startLabel: isoDayLabel(p.start),
+      durationLabel: durationLabel(p),
       tenqDisplay: reported ? amount(p.value, unit) : null,
       reasonLabel: reason,
       filedValueLine:
@@ -205,6 +240,7 @@ export function conceptRows(view, yahooIndex, conceptKey) {
       cik: merged ? (p.cik ?? null) : null,
       yahooDisplay: yahoo.display === null ? null : amount(yahoo.display, unit),
       yahooNote: yahoo.note,
+      yahooDateLabel: yahoo.dateLabel,
     };
   });
 }
