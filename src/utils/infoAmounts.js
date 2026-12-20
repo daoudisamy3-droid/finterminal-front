@@ -7,7 +7,7 @@
  *
  * `amounts.currency` est la devise de publication (`financialCurrency`) : NVO
  * cote en USD et publie en DKK, RIO.L cote en GBp et publie en USD. EBITDA,
- * flux libre, dette et trésorerie sont dans cette devise sur les deux
+ * flux libre de Yahoo, dette et trésorerie sont dans cette devise sur les deux
  * cotations d'une même société (écart 0 mesuré par le back). Le lecteur
  * n'additionne, ne soustrait ni ne convertit rien.
  *
@@ -18,6 +18,14 @@
  * back la sert `null` avec la raison et la clé dans `withheld`. Un `null` hors
  * de `withheld` est autre chose : la source ne l'a pas servi. Deux phrases,
  * jamais un tiret nu.
+ *
+ * ## Deux flux libres, jamais l'un pour l'autre (F156, back D229)
+ *
+ * `freeCashflow` : exploitation moins investissements, douze mois déposés à la
+ * SEC, avec son arrêté et sa propre raison d'absence, hors de `withheld`.
+ * `leveredFreeCashflow` : le chiffre de Yahoo. Avant D229 ce chiffre-là était
+ * servi sous `freeCashflow`, sans `freeCashflow_basis` : il est rendu sous le
+ * nom de Yahoo.
  *
  * ## Le flottant est un nombre d'actions brut
  *
@@ -34,6 +42,8 @@ import {
   EV_EBITDA_NEGATIVE_BASE_NOTE,
   INFO_AMOUNT_ROWS,
   NOT_SERVED_TEXT,
+  freeCashFlowBasisLabel,
+  freeCashFlowReasonLabel,
   infoAmountsReasonLabel,
   infoAmountsShortReasonLabel,
 } from '../components/valuation/infoAmountsLabels.js';
@@ -55,6 +65,16 @@ export function evEbitdaMultiple(ratios) {
   return { value: ratios?.evEbitda ?? null, note: null };
 }
 
+/** Le flux déposé porte sa définition et son arrêté, ou sa raison d'absence. */
+function depositedFlow(block, value) {
+  if (value === null) {
+    return { note: null, absenceText: freeCashFlowReasonLabel(block.freeCashflow_unavailable_reason) };
+  }
+  const end = block.freeCashflow_window_end;
+  const period = end ? `douze mois au ${formatDateShort(end)}` : 'arrêté non servi';
+  return { note: `${freeCashFlowBasisLabel(block.freeCashflow_basis)}, ${period}`, absenceText: null };
+}
+
 /**
  * Prend la sortie d'`extractRatios` et rend :
  * - `null` tant qu'il n'y a rien ;
@@ -64,16 +84,24 @@ export function evEbitdaMultiple(ratios) {
  */
 export function infoAmountsView(ratios) {
   if (!ratios) return null;
-  const block = ratios.amounts;
-  if (block === undefined || block === null || typeof block !== 'object') {
+  const served = ratios.amounts;
+  if (served === undefined || served === null || typeof served !== 'object') {
     return { served: false, source: ratios.source ?? null };
   }
+  const beforeD229 = !('freeCashflow_basis' in served);
+  const block = beforeD229
+    ? {
+        ...served,
+        leveredFreeCashflow: served.freeCashflow,
+        withheld: served.withheld?.map((k) => (k === 'freeCashflow' ? 'leveredFreeCashflow' : k)),
+      }
+    : served;
   const currency = block.currency ?? null;
   const withheld = Array.isArray(block.withheld) ? block.withheld : [];
   const reason = block.reason ?? null;
   const reasonText = infoAmountsReasonLabel(reason);
 
-  const rows = INFO_AMOUNT_ROWS.map((def) => {
+  const rows = INFO_AMOUNT_ROWS.filter((def) => !(beforeD229 && def.key === 'freeCashflow')).map((def) => {
     const value = isMissing(block[def.key]) ? null : block[def.key];
     const isWithheld = withheld.includes(def.key);
     return {
@@ -89,6 +117,8 @@ export function infoAmountsView(ratios) {
       // ne l'a pas servi.
       absenceText:
         value !== null ? null : isWithheld ? infoAmountsShortReasonLabel(reason) ?? reason : NOT_SERVED_TEXT,
+      note: value === null ? null : def.note ?? null,
+      ...(def.key === 'freeCashflow' ? depositedFlow(block, value) : null),
     };
   });
 
