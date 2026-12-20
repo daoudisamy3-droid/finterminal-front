@@ -36,6 +36,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const read = (rel) => readFileSync(join(HERE, '..', rel), 'utf-8');
 const FX = JSON.parse(readFileSync(join(HERE, 'fixtures', 'order_ticket_2026_11_16.json'), 'utf-8'));
 const PROD = JSON.parse(readFileSync(join(HERE, 'fixtures', 'order_ticket_prod_2026_11_16.json'), 'utf-8'));
+const P20 = JSON.parse(readFileSync(join(HERE, 'fixtures', 'order_ticket_prod_2026_12_20.json'), 'utf-8'));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 let failures = 0;
@@ -143,12 +144,38 @@ const outside = orderTicketView(FX.outside_calendar);
 check('hors calendrier : phrase nommée, jamais « fermé »', [outside.session.session, outside.session.reasonLabel], [
   null, SESSION_REASONS.outside_calendar_bounds,
 ]);
-check('SPY : estimation servie au-dessus du plancher (mesuré)', orderTicketView(FX.spread_spy).spread.reason, null);
+// Le 16/11, SPY était servi au-dessus du plancher ; en production le 20/12 il est
+// dessous (D232) : le contrôle qui exigeait un nombre pour SPY ne vaut que pour
+// SA fixture, et la production a la sienne plus bas.
+check('SPY, fixture du 16/11 : estimation servie au-dessus du plancher', orderTicketView(FX.spread_spy).spread.reason, null);
 check('série coupée : insufficient_sessions traduit', orderTicketView(FX.spread_insufficient).spread.reasonLabel, SPREAD_REASONS.insufficient_sessions);
 check('symbole inconnu : source_unavailable traduit', orderTicketView(FX.spread_unknown_symbol).spread.reasonLabel, SPREAD_REASONS.source_unavailable);
 check('sans service : même raison, même phrase', orderTicketView(FX.spread_no_service).spread.reasonLabel, SPREAD_REASONS.source_unavailable);
 const empty = orderTicketView(FX.empty_book);
 check('aucun ordre payé : état unavailable, pas une panne', [empty.state, empty.reasonLabel], ['unavailable', TICKET_UNAVAILABLE.no_paid_order]);
+
+// =============================================================================
+section('Écart absent sous le plancher : la phrase le dit (production du 20/12/2026, forme 5)');
+
+check('forme 5 sur les trois corps', [P20.eog, P20.koss, P20.spy].map((b) => b.shape_version), [5, 5, 5]);
+const eogSpread = orderTicketView(P20.eog).spread;
+check('EOG : aucun écart, raison below_measurement_floor', [eogSpread.estimate, eogSpread.reason], [null, 'below_measurement_floor']);
+check('EOG : la phrase nomme le plancher de CE titre, 0,70 %', plain(eogSpread.reasonLabel).includes('plancher propre à ce titre : 0,70 %'), true);
+check('EOG : la phrase dit que l’écart n’est pas nul', eogSpread.reasonLabel.includes('ne veut pas dire que l’écart est nul'), true);
+check('EOG : aucune ancienne formule « son biais »', eogSpread.reasonLabel.includes('biais'), false);
+const spySpread = orderTicketView(P20.spy).spread;
+check('SPY : lui aussi sous le plancher (0,50 %), nombre absent', [spySpread.estimate, plain(spySpread.reasonLabel).includes('0,50 %')], [null, true]);
+check('deux titres, deux planchers, deux phrases', eogSpread.reasonLabel !== spySpread.reasonLabel, true);
+const kossSpread = orderTicketView(P20.koss).spread;
+check('KOSS : écart servi, aucune phrase d’absence', [plain(kossSpread.estimateText), kossSpread.reasonLabel], ['1,91 %', null]);
+check('KOSS : la bande nomme la volatilité simulée, 2,00 % par jour', plain(kossSpread.band.volatilityText), '2,00 %');
+check('KOSS : … à côté de l’écart vrai simulé, 2,00 %', plain(kossSpread.band.trueText), '2,00 %');
+const noFloor = clone(P20.eog);
+noFloor.spread.measurement_floor = null;
+const nf = orderTicketView(noFloor).spread.reasonLabel;
+check('plancher non servi : phrase entière, rien d’inventé, aucune accolade', [nf.includes('{'), nf.includes('plancher propre'), nf.includes('n’est pas mesurable ici')], [false, false, true]);
+const sectionSrc = read('src/components/portfolio/OrderTicketSection.jsx');
+check('la carte écrit la volatilité de la bande', sectionSrc.includes('spread.band.volatilityText'), true);
 
 // =============================================================================
 section('Le refus de place (422) est une valeur');

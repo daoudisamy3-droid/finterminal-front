@@ -348,7 +348,8 @@ function SpreadCard({ spread }) {
           <div className="text-2xl font-mono font-tabular text-text-primary">{spread.estimateText}</div>
           {spread.band && (
             <p>
-              Précision de l’estimateur, mesurée par simulation pour un écart vrai de {spread.band.trueText} : entre{' '}
+              Précision de l’estimateur, mesurée par simulation pour une variation de {spread.band.volatilityText} par jour
+              et un écart vrai de {spread.band.trueText} : entre{' '}
               <Mono>{spread.band.p10Text}</Mono> et <Mono>{spread.band.p90Text}</Mono> huit fois sur dix.
             </p>
           )}

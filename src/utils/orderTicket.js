@@ -176,6 +176,17 @@ function sessionView(s) {
   };
 }
 
+/**
+ * La phrase d'une raison d'écart absent. Celle du plancher porte le plancher
+ * servi pour ce titre (jamais un seuil commun) ; sans lui, la phrase reste
+ * entière et ne chiffre rien.
+ */
+function spreadReasonLabel(reason, floor) {
+  const label = reason ? SPREAD_REASONS[reason] ?? null : null;
+  if (label === null) return null;
+  return label.replace('{plancher}', isNum(floor) ? ` (plancher propre à ce titre : ${pct(floor)})` : '');
+}
+
 function spreadView(s) {
   if (!s || typeof s !== 'object') return null;
   const reason = s.unavailable_reason ?? null;
@@ -186,7 +197,7 @@ function spreadView(s) {
     estimate: s.spread_estimate ?? null,
     estimateText: pct(s.spread_estimate),
     reason,
-    reasonLabel: reason ? SPREAD_REASONS[reason] ?? null : null,
+    reasonLabel: spreadReasonLabel(reason, s.measurement_floor),
     sessions: s.sessions ?? null,
     windowSessions: s.window_sessions ?? null,
     windowText: `${day(s.first_session)} → ${day(s.last_session)}`,
@@ -195,6 +206,9 @@ function spreadView(s) {
     floorText: pct(s.measurement_floor),
     band: band
       ? {
+          // La volatilité à laquelle la bande a été simulée : sans elle, la
+          // précision lue ne dit pas pour quel genre de titre elle vaut.
+          volatilityText: pct(band.daily_volatility),
           trueText: pct(band.true_spread),
           p10Text: pct(band.p10),
           p90Text: pct(band.p90),

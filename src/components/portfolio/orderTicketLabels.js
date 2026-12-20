@@ -74,7 +74,10 @@ export const SESSION_REASONS = {
 /** Écart acheteur-vendeur estimé. */
 export const SPREAD_REASONS = {
   insufficient_sessions: 'Moins de 63 séances dans la série : pas d’estimation.',
-  below_measurement_floor: 'Sous le plancher de mesure : l’estimation ne se distingue plus de son biais.',
+  // `{plancher}` est remplacé par le plancher servi pour CE titre (`orderTicket.js`) :
+  // il monte avec la volatilité, donc il n'est pas le même d'un titre à l'autre.
+  below_measurement_floor:
+    'Écart non affiché : sur les séances de ce titre, l’estimation ne se distingue pas du bruit de mesure{plancher}. Cela ne veut pas dire que l’écart est nul : il n’est pas mesurable ici.',
   estimator_undefined: 'L’estimateur n’est pas défini sur cette série.',
   source_unavailable: 'Série de cours indisponible pour ce symbole.',
 };
