@@ -1,0 +1,46 @@
+{
+  "_provenance": "route reelle du back sur base SQLite d'exemple, BCE sans taux (simulee), voir gen_fund_book_taux_2026_12_21.py",
+  "book": {
+    "source": "fund_book",
+    "data": {
+      "lines": [
+        {
+          "position_id": 1,
+          "proposal_id": 1,
+          "symbol": "EXA",
+          "quote_symbol": "EXA",
+          "currency": null,
+          "role": "analyste-tech",
+          "conviction": 4.0,
+          "horizon_days": 180,
+          "thesis": "Exemple : ligne en dollars, taux de change non lu.",
+          "proposed_at": "2026-11-09T14:00:00",
+          "status": "PENDING_ENTRY",
+          "pending_reason": "fx_rate_unavailable",
+          "entry_date": null,
+          "entry_price": null,
+          "quantity": null,
+          "exit_date": null,
+          "exit_price": null,
+          "last_session": null,
+          "value_eur": null,
+          "cost_eur": 1000.0,
+          "pnl_eur": null
+        }
+      ],
+      "totals": {
+        "lines": 1,
+        "open": 0,
+        "unpriced_lines": 0,
+        "value_eur": null,
+        "cost_eur": null,
+        "pnl_eur": null
+      },
+      "book_currencies": [
+        "EUR",
+        "USD"
+      ]
+    },
+    "family": "fund"
+  }
+}

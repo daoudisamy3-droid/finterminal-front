@@ -17,11 +17,14 @@ export const FUND_LINE_STATUS = {
   CLOSED: 'Soldée',
 };
 
-/** Les trois causes d'attente du back, qui ne disent pas la même chose. */
+/** Les quatre causes d'attente du back, qui ne disent pas la même chose. */
 export const FUND_PENDING_REASONS = {
   no_session_after_proposal:
     'attend la première clôture qui suit la proposition (attente normale)',
   price_unavailable: 'le cours de la première clôture n’a pas pu être lu',
+  // D240 : le back ne distingue pas BCE muette et jour sans taux, l'écran non plus.
+  fx_rate_unavailable:
+    'le taux de change de la première clôture n’a pas été lu : la ligne reste en attente',
   fx_unsupported_currency:
     'devise hors du livre (euro et dollar seulement) : la ligne reste en attente',
 };
