@@ -121,6 +121,16 @@ section('Livre d’exemple — les trois états de ligne');
   check('thèse servie telle quelle', v.lines[0].thesis, EX.book.data.lines[0].thesis);
 }
 
+section('Taux de change non lu (D240) — sortie de la vraie route, BCE muette');
+{
+  const FX = load('fund_book_taux_2026_12_21.json');
+  const line = bookView(FX.book).lines[0];
+  check('raison servie', line.pendingReasonRaw, 'fx_rate_unavailable');
+  check('motif dit à l’écran', line.pendingReason,
+    'le taux de change de la première clôture n’a pas été lu : la ligne reste en attente');
+  check('entrée tiret, jamais un montant inventé', [line.entry, line.value], ['—', '—']);
+}
+
 section('Livre — cas dérivés d’un payload réel');
 {
   // Une ligne ouverte sans valorisation : le back la sort du total et la compte.
