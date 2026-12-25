@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
+import { useAccountsCurrency } from '../../hooks/useAccountsCurrency';
 import { useTickerAnalystEstimates } from '../../hooks/useTickerAnalystEstimates';
 import { useTickerAnalystGrades } from '../../hooks/useTickerAnalystGrades';
 import { useTickerRecommendations } from '../../hooks/useTickerRecommendations';
@@ -39,7 +40,8 @@ export default function AnalystsTab({ view }) {
   // Le CHIFFRE D'AFFAIRES des surprises de résultats est un montant PUBLIÉ,
   // donc en devise de publication — pas en devise de cotation. Même règle que
   // `ForwardEstimatesTable`, qui lit déjà le `reportedCurrency` de sa ligne.
-  const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
+  // Jamais la cotation en repli (F163 : NVO, couronnes affichées en dollars).
+  const reportingCurrency = useAccountsCurrency(upperSymbol);
 
   switch (view) {
     case 'estimations':

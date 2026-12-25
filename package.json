@@ -143,6 +143,7 @@
     "check:route-calls": "node scripts/check-route-calls.mjs",
     "check:theme-colors": "node scripts/check-theme-colors.mjs",
     "check:opacite-jetons": "node scripts/check-opacite-jetons.mjs",
+    "check:devise-comptes": "node scripts/check-devise-comptes.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

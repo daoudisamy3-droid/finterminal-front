@@ -386,10 +386,10 @@ function ResidualIncome({ ri, currency }) {
         <Why term={ri} />
       )}
       <Row label={`Fonds propres par action B₀${ri.bookYear ? ` (exercice ${ri.bookYear}${ri.form ? `, ${ri.form}` : ''})` : ''}`}>
-        {formatCurrency(ri.bookValuePerShare, currency)}
+        {formatCurrency(ri.bookValuePerShare, ri.bookCurrency)}
       </Row>
       <Row label={`Bénéfice par action prévu${ri.epsPeriodEnd ? ` (exercice clos le ${formatDateShort(ri.epsPeriodEnd)})` : ''}`}>
-        {formatCurrency(ri.epsNext, currency)}
+        {formatCurrency(ri.epsNext, ri.epsCurrency)}
       </Row>
       <Row label="Rentabilité prévue des fonds propres − r">{pointsText(ri.roeMinusCostOfEquityPp, formatNumber) ?? '—'}</Row>
       <p className="text-xxs text-text-tertiary leading-relaxed">

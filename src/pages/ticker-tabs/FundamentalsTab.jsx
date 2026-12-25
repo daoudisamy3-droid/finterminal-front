@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useTickerProfile } from '../../hooks/useTickerProfile';
+import { useAccountsCurrency } from '../../hooks/useAccountsCurrency';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../../hooks/useTickerFundamentalsLong';
 import { useTickerFundamentalsTtm } from '../../hooks/useTickerFundamentalsTtm';
@@ -29,11 +29,10 @@ import EurEquivalentNote from '../../components/fundamentals/EurEquivalentNote';
 // DEVISE DE PUBLICATION, PAS DE COTATION. Cet onglet n'affiche que des
 // comptes publiés. Sur RIO.L, la devise de cotation est `GBp` et les
 // comptes sont en `USD` : étiqueter un chiffre publié en dollars avec la
-// devise de cotation serait faux d'une devise ET d'un facteur cent.
-function useAccountsCurrency(symbol) {
-  const { data: profile } = useTickerProfile(symbol);
-  return profile?.financialCurrency ?? profile?.currency ?? null;
-}
+// devise de cotation serait faux d'une devise ET d'un facteur cent. Et sur NVO
+// (profil FMP sans devise des comptes), le repli sur la cotation affichait des
+// couronnes en dollars : `useAccountsCurrency` ne retombe plus jamais sur elle
+// (F163).
 
 // F1-e (tâche 7 du labo) : deux vues de 1 ACTIONS › Financiers montent cet
 // écran, chacune sa part et ses seules requêtes. `etats` = l'agrégat glissant

@@ -1,0 +1,290 @@
+{
+  "_provenance": "corps de production lus au MCP FinTerminal le 2026-12-25 entre 14:54 et 15:05 UTC : ticker_profile (NVO, AAPL), ticker_ratios (NVO, AAPL), ticker_equity_valuation (NVO). Profils reduits aux cles FMP lues par extractProfile pour la devise et l'identite (description, adresse, sec_entity et listing retires, sans rapport) ; equity_valuation recopie en entier. Ratios recopies tels quels. Rien n'est ecrit a la main : chaque valeur est celle servie.",
+  "NVO": {
+    "profile": {
+      "source": "fmp",
+      "data": [
+        {
+          "symbol": "NVO",
+          "companyName": "Novo Nordisk A/S",
+          "currency": "USD",
+          "exchange": "NYSE",
+          "exchangeFullName": "New York Stock Exchange",
+          "country": "DK",
+          "industry": "Drug Manufacturers - General",
+          "sector": "Healthcare",
+          "isAdr": true
+        }
+      ],
+      "symbol": "NVO",
+      "family": "profile"
+    },
+    "ratios": {
+      "source": "yfinance",
+      "data": {
+        "trailingPE": null,
+        "forwardPE": null,
+        "priceToBook": null,
+        "priceToSalesTrailing12Months": null,
+        "pegRatio": 0.49,
+        "enterpriseToRevenue": null,
+        "enterpriseToEbitda": null,
+        "profitMargins": 0.33921,
+        "operatingMargins": 0.50778997,
+        "grossMargins": 0.83333,
+        "returnOnAssets": 0.19054002,
+        "returnOnEquity": 0.58384,
+        "debtToEquity": 61.744,
+        "currentRatio": 0.845,
+        "quickRatio": 0.629,
+        "dividendYield": null,
+        "payoutRatio": null,
+        "beta": 0.345,
+        "currency_check": {
+          "quote_currency": "USD",
+          "quote_unit": "USD",
+          "financial_currency": "DKK",
+          "withheld": ["trailingPE", "forwardPE", "priceToBook", "priceToSalesTrailing12Months", "enterpriseToRevenue", "enterpriseToEbitda", "dividendYield", "payoutRatio"],
+          "reason": "quote_and_financial_currency_differ",
+          "measured_in": "docs/phase0/ratios-devises.md"
+        },
+        "amounts": {
+          "currency": "DKK",
+          "enterpriseValue": null,
+          "ebitda": 181555003392,
+          "leveredFreeCashflow": 32748875776,
+          "totalDebt": 134480003072,
+          "totalCash": 46351998976,
+          "floatShares": 3153844852,
+          "float_exceeds_shares_outstanding": false,
+          "mostRecentQuarter": "2026-09-30",
+          "lastFiscalYearEnd": "2025-12-31",
+          "withheld": ["enterpriseValue"],
+          "reason": "quote_and_financial_currency_differ",
+          "basis": "as_served_by_yahoo",
+          "measured_in": "docs/phase0/info-normalisees.md",
+          "freeCashflow": null,
+          "freeCashflow_window_end": null,
+          "freeCashflow_basis": "sec_operating_cash_flow_minus_capex_ttm",
+          "freeCashflow_unavailable_reason": "not_us_gaap_usd"
+        }
+      },
+      "symbol": "NVO",
+      "family": "ratios"
+    },
+    "equity_valuation": {
+      "source": "edgar",
+      "data": {
+        "symbol": "NVO",
+        "entity_name": "NOVO NORDISK A/S",
+        "cik": "0000353278",
+        "currency": "DKK",
+        "quote_currency": "USD",
+        "price": 39.61,
+        "price_date": "2026-12-24",
+        "price_unavailable_reason": null,
+        "balance_sheet": "classified",
+        "shape_version": "v3",
+        "notice": "Modèles de fonds propres sous hypothèses SERVIES. Le Gordon inversé n'affirme aucune valeur : il dit quelle croissance perpétuelle du dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille (à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le panel de la Phase 0). Le residual income à croissance nulle suppose le résultat résiduel du prochain exercice constant. Les multiples justifiés se lisent après leur croissance implicite et toujours avec leur grille ; aucune croissance n'est posée par défaut. Aucune conclusion d'investissement n'en est tirée ici.",
+        "measurement_doc": "docs/phase0/ddm-residual-income.md",
+        "params": { "d0_basis": "ttm", "stage_one_growth": null, "stage_one_years": 5, "terminal_growth": null, "equity_risk_premium": null },
+        "cost_of_equity": {
+          "value": null,
+          "status": "missing_inputs",
+          "reason": null,
+          "missing_inputs": ["risk_free_rate"],
+          "formula": "capm: risk_free_rate + beta * equity_risk_premium",
+          "risk_free_rate": {
+            "value": null,
+            "status": "missing_inputs",
+            "reason": "risk_free_rate_unavailable_for_currency",
+            "currency": "DKK",
+            "series_id": null,
+            "rule": "souverain 10 ans de la devise de présentation des comptes ; USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans (la zone euro n'a pas d'émetteur unique)",
+            "supported_currencies": ["EUR", "USD"]
+          },
+          "equity_risk_premium": {
+            "value": 0.0379,
+            "status": "assumption",
+            "reason": null,
+            "source": "damodaran",
+            "overridden": false,
+            "as_of": "2026-11-01",
+            "author": "Aswath Damodaran (NYU Stern)",
+            "method": "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle des flux attendus (dividendes et rachats), moins le rendement du Trésor US à 10 ans. Publiée au premier de chaque mois.",
+            "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+            "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+            "measured_on": "2026-11-21",
+            "update_procedure": "python -m scripts.measure_equity_risk_premium",
+            "context": { "sp500_level": 7580, "us_treasury_10y": 0.0494 },
+            "age_days": 54,
+            "stale": true,
+            "stale_after_days": 45
+          },
+          "beta": {
+            "value": 0.7689408342385402,
+            "status": "computed",
+            "reason": null,
+            "observations": 1254,
+            "raw": 0.6551355734903586,
+            "blume": 0.7689408342385402,
+            "standard_error": 0.060484578844540615,
+            "r_squared": 0.08567774075182766,
+            "weekly": 0.7487557203483343,
+            "source": "finterminal:ticker/risk-metrics",
+            "method": "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux côtés (l'indice est un indice de prix), puis ajustement de Blume",
+            "retained": "blume",
+            "benchmark": { "symbol": "^GSPC", "name": "S&P 500", "selection": "market_rule", "rule_key": "us_market", "currency": "USD", "currency_mismatch": false, "close_time_mismatch": false, "unavailable_reason": null },
+            "observations_required": 378
+          },
+          "balance_sheet": "classified",
+          "balance_sheet_note": null
+        },
+        "dividends": {
+          "source": "yfinance",
+          "rows_served": 59,
+          "future_rows_excluded": 0,
+          "window_days": 365,
+          "status": "payer",
+          "d0_ttm": 1.854,
+          "n_ttm": 2,
+          "frequency": 2,
+          "last_amount": 0.579,
+          "last_ex_date": "2026-08-17",
+          "d0_regular": 1.158,
+          "d0_regular_rule": "dernier montant détaché × fréquence (versements sur 2 ans / 2)",
+          "ttm_over_regular_minus_1": 0.601036,
+          "dps_growth_5y": 0.20865,
+          "dps_growth_5y_years": [2020, 2025],
+          "dps_growth_5y_note": "sommes par année civile ; elles comprennent les dividendes extraordinaires que la source ne sépare pas (EOG : 22,8 % sur 2020-2025 avec ses versements exceptionnels de 2021-2022)",
+          "yield_check": {
+            "computed_regular": 0.029235,
+            "computed_ttm": 0.046806,
+            "served": 0.0454,
+            "served_field": "dividendYield (yfinance, dernier versement annualisé)",
+            "relative_gap": -0.3561,
+            "max_relative_gap": 0.2,
+            "check": "failed",
+            "rule": "le rendement servi par Yahoo est le dernier versement annualisé : il se compare à la base `regular`. Un écart au-delà du seuil nomme une devise ou une base en cause ; il n'est jamais corrigé"
+          },
+          "source_status": "loaded"
+        },
+        "ddm": { "status": "missing_inputs", "reason": null, "missing_inputs": ["cost_of_equity"], "d0_basis": "ttm", "d0": 1.854 },
+        "justified_multiples": {
+          "status": "missing_inputs",
+          "reason": null,
+          "growth_by_default": null,
+          "implied_growth": null,
+          "price_to_book": null,
+          "forward_pe": null,
+          "sustainable_growth": null,
+          "measurement_doc": "docs/phase0/multiples-justifies.md"
+        },
+        "limits": [
+          "La prime de risque est une hypothèse datée ; `cost_of_equity.equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque chiffre de cette réponse en hérite.",
+          "Le dividende de référence comprend les versements extraordinaires que la source ne sépare pas."
+        ],
+        "computed_at": "2026-12-25T14:54:31Z",
+        "as_of_session": "2026-12-24",
+        "residual_income": {
+          "value": null,
+          "status": "missing_inputs",
+          "reason": null,
+          "formula": "B0 + (EPS1 - r * B0) / r",
+          "growth_of_residual_income": 0,
+          "missing_inputs": ["cost_of_equity"],
+          "book_fiscal_year": 2025,
+          "stockholders_equity": 194047000000,
+          "equity_tag": "Equity",
+          "form": "20-F",
+          "shares": 4444000000,
+          "shares_basis": "shares_outstanding_end",
+          "split_factor_since_filing": 1,
+          "book_value_per_share": 43.6649,
+          "eps_next": 23.7593,
+          "eps_next_period_end": "2026-12-31",
+          "eps_source": "yfinance",
+          "eps_analysts": 10,
+          "currencies": { "accounts": "DKK", "estimate": "DKK", "quote": "USD" },
+          "currency_unverified": false,
+          "estimates_status": "loaded"
+        }
+      },
+      "symbol": "NVO",
+      "family": "equity_valuation"
+    }
+  },
+  "AAPL": {
+    "profile": {
+      "source": "fmp",
+      "data": [
+        {
+          "symbol": "AAPL",
+          "companyName": "Apple Inc.",
+          "currency": "USD",
+          "exchange": "NASDAQ",
+          "exchangeFullName": "NASDAQ Global Select",
+          "country": "US",
+          "industry": "Consumer Electronics",
+          "sector": "Technology",
+          "isAdr": false
+        }
+      ],
+      "symbol": "AAPL",
+      "family": "profile"
+    },
+    "ratios": {
+      "source": "yfinance",
+      "data": {
+        "trailingPE": 38.49332,
+        "forwardPE": 32.69384,
+        "priceToBook": 44.816547,
+        "priceToSalesTrailing12Months": 10.490775,
+        "pegRatio": 3.86,
+        "enterpriseToRevenue": 10.57,
+        "enterpriseToEbitda": 29.513,
+        "profitMargins": 0.27604,
+        "operatingMargins": 0.33009997,
+        "grossMargins": 0.48786,
+        "returnOnAssets": 0.25868,
+        "returnOnEquity": 1.42257,
+        "debtToEquity": 84.286,
+        "currentRatio": 1.023,
+        "quickRatio": 0.827,
+        "dividendYield": 0.31,
+        "payoutRatio": 0.118,
+        "beta": 1.071,
+        "currency_check": {
+          "quote_currency": "USD",
+          "quote_unit": "USD",
+          "financial_currency": "USD",
+          "withheld": [],
+          "reason": null,
+          "measured_in": "docs/phase0/ratios-devises.md"
+        },
+        "amounts": {
+          "currency": "USD",
+          "enterpriseValue": 5061096243200,
+          "ebitda": 171486003200,
+          "leveredFreeCashflow": 105658376192,
+          "totalDebt": 94478999552,
+          "totalCash": 56722001920,
+          "floatShares": 14507477291,
+          "float_exceeds_shares_outstanding": false,
+          "mostRecentQuarter": "2026-09-26",
+          "lastFiscalYearEnd": "2026-09-26",
+          "withheld": [],
+          "reason": null,
+          "basis": "as_served_by_yahoo",
+          "measured_in": "docs/phase0/info-normalisees.md",
+          "freeCashflow": 136056000000,
+          "freeCashflow_window_end": "2026-09-26",
+          "freeCashflow_basis": "sec_operating_cash_flow_minus_capex_ttm",
+          "freeCashflow_unavailable_reason": null
+        }
+      },
+      "symbol": "AAPL",
+      "family": "ratios"
+    }
+  }
+}

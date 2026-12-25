@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
+import { useAccountsCurrency } from '../../hooks/useAccountsCurrency';
 import LazySection from '../../components/macro/LazySection';
 import EventStudyCard from '../../components/calendar/EventStudyCard';
 import EarningsDocumentsCard from '../../components/calendar/EarningsDocumentsCard';
@@ -40,7 +41,8 @@ function CalendarView() {
   // attendu de la prochaine publication est en devise de PUBLICATION. Sur
   // RIO.L, `GBp` contre `USD`.
   const currency = profile?.currency ?? null;
-  const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
+  // Jamais la cotation en repli (F163 : NVO, couronnes affichées en dollars).
+  const reportingCurrency = useAccountsCurrency(upperSymbol);
 
   return (
     <div className="p-6 space-y-4">

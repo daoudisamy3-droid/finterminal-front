@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
+import { useAccountsCurrency } from '../../hooks/useAccountsCurrency';
 import Panel from '../../components/panel/Panel';
 import PriceChart from '../../components/overview/PriceChart';
 import BlockGroup from '../../components/panel/BlockGroup';
@@ -26,7 +27,8 @@ export default function OverviewTab() {
   // défaut — une devise absente rend un montant nu, pas un montant en $.
   const currency = profile?.currency ?? null;
   // Le CA attendu est en devise de PUBLICATION, pas de cotation (RIO.L : GBp / USD).
-  const reportingCurrency = profile?.financialCurrency ?? profile?.currency ?? null;
+  // Jamais la cotation en repli (F163 : NVO, couronnes affichées en dollars).
+  const reportingCurrency = useAccountsCurrency(upperSymbol);
 
   return (
     <div className="p-6 space-y-4">
