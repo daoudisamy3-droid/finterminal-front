@@ -59,10 +59,68 @@ devtools can read it. It moves the API from "open to whoever knows the URL" to
 "open to whoever looks" — it stops opportunistic scanning and indexing, and
 nothing more. Never call it authentication, and never put a value here whose
 leak would cost anything. Closing the portfolio for real needs auth on the
-front, which has not been done.
+front, and **that is what D244 step 2 does** — see below.
 
 The back measured the starting point on 2026-08-20: `curl` with no header
 served `/api/v1/portfolio/transactions`, the named personal portfolio.
+
+### Accès propriétaire — un jeton obtenu à l'exécution, jamais compilé (D244)
+
+Le back a ouvert la voie en trois temps, et l'ordre est une contrainte de
+sûreté que le dépôt back documente mot pour mot : **1.** il ACCEPTE
+l'identifiant sans l'exiger et journalise les routes personnelles servies sans
+lui ; **2.** le front l'ENVOIE ; **3.** le back l'EXIGE. Ce dépôt porte
+l'étape 2.
+
+`src/lib/ownerSession.js` garde le jeton, `src/lib/api.js` l'envoie et
+l'oublie, `src/utils/ownerAccess.js` lit l'état servi,
+`src/components/shell/OwnerAccessControl.jsx` est le voyant et le panneau de
+saisie de `StatusBar`, libellés dans `ownerAccessLabels.js`.
+`tests/accesProprietaire.test.jsx` (29 tests) épingle tout cela.
+
+- **Rien n'est compilé dans l'artefact.** Le mot de passe est saisi, envoyé
+  dans le CORPS de `POST /api/v1/auth/login`, et jamais gardé ; seul le jeton
+  signé que le back rend est conservé, en `sessionStorage` (un
+  rafraîchissement ne déconnecte pas, un onglet fermé si). Mesuré sur le
+  bundle construit : **1** occurrence de `X-FinTerminal-Owner`, **0** de
+  `FINTERMINAL_OWNER_PASSWORD`, `OWNER_KEY` et `SESSION_SECRET`.
+- **LE COOKIE DE SESSION NE PEUT PAS SERVIR EN PRODUCTION, et c'est mesuré,
+  pas supposé.** Le back pose bien `finterminal_session`, mais (1)
+  `up.railway.app` est sur la Public Suffix List — ligne **16045** du
+  `public_suffix_list.dat` officiel, 17 290 lignes, relevé le 2026-12-25 —
+  donc le front et le back sont deux **sites** distincts et aucun cookie
+  `SameSite=Strict`/`Lax` ne traverse ; (2) `app/main.py` pose
+  `allow_credentials=False` par décision écrite. D'où le jeton en **en-tête**.
+  Le cookie reste bon en local, où les deux tournent sur `localhost`.
+- **L'en-tête part sur CHAQUE appel, pas seulement sur les routes
+  personnelles.** C'est le back qui décide ce qui est personnel
+  (`app/owner_access.py` dérive ses motifs de ses propres routes, **43 sur
+  170** mesurées) ; une liste recopiée ici divergerait à la première route
+  ajoutée. Coût nul : l'appel est déjà préflighté par `X-FinTerminal-Key`.
+- **Seul un 401 efface le jeton.** Un 403 n'est pas un défaut d'identifiant,
+  un 429 est une limite de tentatives, un 503 est une panne — effacer sur l'un
+  d'eux déconnecterait l'écran pour une raison étrangère. Un test couvre les
+  quatre.
+- **Le voyant dit ce que le BACK pense, pas ce que le front espère.** Il lit
+  `access_control.owner_configured` et `owner_authenticated` sur la MÊME
+  requête `/api/v1/health` que `SVC` et `JEUX` — aucune requête de plus — et
+  les deux champs sont des **tri-états** : un corps sans eux est une version
+  de back antérieure (`ACCÈS ?`), jamais un « non ». Jeton détenu +
+  `owner_authenticated: false` = jeton **refusé**, et l'écran le dit.
+  `owner_configured: false` donne « ACCÈS OUVERT » : les routes personnelles
+  sont servies sans identifiant, et le taire serait le pire des silences.
+- **L'étape 3 ne se valide pas sur l'état du dépôt.** Le back ne doit devenir
+  strict qu'après que `grep -c "X-FinTerminal-Owner"` sur le bundle
+  **réellement servi** rende 1 — c'est exactement ce qui avait failli valider
+  à tort l'étape 2 de la clé partagée, où la variable était posée sur Railway
+  et la PR front non mergée.
+
+Le gel du back régénéré pour ce lot passe de 162 à 165 routes : les deux
+`/auth/*`, lues par la coquille dans le même lot, et `GET /fund/attribution`,
+servie par le back et lue par aucun écran — en attente de la ligne **F172**,
+pas exclue. Le fichier change de nom avec sa date
+(`scripts/fixtures/back_routes_2026_12_25.json`) : un gel daté du 21/11 qui
+porte les routes du 25/12 est exactement le genre de nom qui ment.
 
 Two consequences worth knowing before debugging something odd:
 
@@ -96,7 +154,7 @@ Keys are positional arrays: `['ticker', symbol, family]`, `['markets', 'forex']`
 
 **The addresses are DEDUCED from the navigation manifest (F1-c, 2026-11-21).** `src/main.jsx` holds the **screen registry** `SCREENS` — key = the screen's *old* address (`'/portfolio'`, `'/ticker/:symbol/valuation'`), value = a `lazy(() => import(...))` component (F16, 2026-11-20: the entry file went from 2 156,74 Ko in one piece to 204,47 Ko; 229,64 Ko / 74,47 Ko gzip after React Router 7) — and `useRoutes(buildRoutes(SCREENS))`. `src/navigation/routes.jsx` turns the manifest into routes: each address mounts the `screens` of its place (a view mounts its own `view.screen`; a sub-tab without views mounts all of its screens stacked — Synthèse = Vue d'ensemble then Halal; a page with sub-tabs gets `panel`, so `/marches/secteurs` opens Markets on Sectors). **Since F1-f-1 the place element is keyed by the list of mounted screens, not by the address**: going from `/screener/us` to `/screener/monde` keeps the SAME page instance, which reads `panel`/`view` on every render (no `useState(panel)` copy anywhere since F1-f-2), so typed filters survive; `tests/routes.test.jsx` pins it. A bare tab goes to its first sub-tab, a bare sub-tab to its first view, a bare ticker to its Synthèse; any other address goes through `legacyToNew` (query and hash kept: `/portfolio#nouvelle` still opens the form) or renders `NotFound` (« Page introuvable », lazy too). A screen named by the manifest and missing from the registry makes `buildRoutes` throw. `tests/routes.test.jsx` (with fake screens) pins every address of the manifest, every old address and the unknown ones. `Suspense` wraps the routes (`RouteFallback plein`) and, inside `TickerPage`, the `Outlet` alone; `RouteErrorBoundary` catches a chunk that no longer exists after a deploy (declarative mode on purpose: a data router would catch render errors in its own English error element before it). `npm run check:lazy-routes` refuses a static page import, a registry entry that is not lazy, and a manifest or old address missing from the smoke. `/actions/:symbol` is a layout route mounting `TickerPage` (`TickerHeader` and an `<Outlet/>` in its own `Suspense`). Since F1-d the ticker's sub-tabs and views are the SHELL's (`SubTabs`, `ViewTabs`, read from the manifest); **Since F1-e (2026-11-21, lab lot 1 task 7) a view mounts ONE pane**: `placeElement` passes the view key as a `view` prop, and the screen renders only that part with only its hooks — `SmartMoneyTab` (`inities` /insiders, `institutions` /holders, `vente-a-decouvert` /short-interest, `hors-bourse` /off-exchange, `blocs` /ownership-filings; it used to fire four routes on every opening), `NewsTab` (`actualites`, `alertes`, `depots-sec`; its local `useState` toggle is gone, the shell's `ViewTabs` chooses) and `FundamentalsTab` (`etats` = TTM + the three statements, `historique-long` = the long section alone). An absent or unknown key opens the first view. `tests/ficheVues.test.jsx` pins which hooks each view calls. **F2-a (2026-11-21, lab lot 2 task 1) splits the last three single-view tabs the same way**: `ValuationTab` — `multiples` (the four cards, `InfoAmountsBlock`, `SolvencyBlock`: `/ratios`, `/quote`, `/dividends-splits`, `/quality`), `intrinseque` (selectors + `/dcf`), `bandes` (its own `years` + `/valuation-bands`), `pairs` (`/relative-valuation` then the also-viewed block), `rendement-actionnaire` (its own `years` + `/shareholder-returns`; the two depth selectors no longer drive each other); `RiskTab` — `mesures` (`/risk-metrics` + the GARCH card) and `volatilite` (cone, hourly range, implied — no `/risk-metrics` read); `AnalystsTab` — `consensus` (price target, recommendations, trend), `estimations` (forward, growth, revisions), `historique` (analyst actions, earnings surprises), each waiting only for its own queries. The old `/ticker/:s/valuation|risk|analysts` addresses lead to the first view. Pinned by `tests/ficheVuesLot2.test.jsx`; the heavy blocks keep their `LazySection` and the literals the per-block checks grep. `TickerTabs` is deleted; the tab-order assertions of `check:valuation`, `check:risk-quality` and `check:off-exchange` read the manifest instead. Adding a ticker screen means: lazy + registry entry in `main.jsx`, its place (and view) in the manifest, file in `ticker-tabs/`. `/monde` (WorldMonitor) is gone: its address redirects to 1 ACTIONS.
 
-**The nine-tab navigation manifest (F1-b, 2026-11-21) drives the router since F1-c.** `src/navigation/manifest.js` describes the terminal's tree — 1 ACTIONS … 6 ACTUALITÉS from the lab, plus 7 FONDS, 8 EXCLUSIONS, 9 OUTILS (back arbitration `#442`) — and, for every sub-tab, which screens it mounts (`screens`: the registry key plus the local sub-tab id; for a view, `screen`) and which back routes that screen reads. `src/navigation/legacyRedirects.js` maps every old address to its new place. 1 ACTIONS › Recherche mounts today's home (`/`) as the lab did; its position cards move to 3 PORTEFEUILLE › Synthèse later. `npm run check:route-coverage` re-runs the F0 measurement (`measure-route-coverage.mjs`, which now reads `lazy(() => import(…))` pages — since F16 it saw none) against the back freeze `scripts/fixtures/back_routes_2026_11_21.json`, and fails on a declared route its screen does not reach, a page with no place, an address whose redirect does not land on its screen, or a bad exclusion; reached-but-undeclared routes are listed and only fail with `--strict`. **A lot that wires a new back route regenerates the freeze** (command at the top of the check) **and declares the route in the manifest.** Measured per page: two sub-tabs on the same page (Portfolio, Macro) are not told apart by the check.
+**The nine-tab navigation manifest (F1-b, 2026-11-21) drives the router since F1-c.** `src/navigation/manifest.js` describes the terminal's tree — 1 ACTIONS … 6 ACTUALITÉS from the lab, plus 7 FONDS, 8 EXCLUSIONS, 9 OUTILS (back arbitration `#442`) — and, for every sub-tab, which screens it mounts (`screens`: the registry key plus the local sub-tab id; for a view, `screen`) and which back routes that screen reads. `src/navigation/legacyRedirects.js` maps every old address to its new place. 1 ACTIONS › Recherche mounts today's home (`/`) as the lab did; its position cards move to 3 PORTEFEUILLE › Synthèse later. `npm run check:route-coverage` re-runs the F0 measurement (`measure-route-coverage.mjs`, which now reads `lazy(() => import(…))` pages — since F16 it saw none) against the back freeze `scripts/fixtures/back_routes_2026_12_25.json`, and fails on a declared route its screen does not reach, a page with no place, an address whose redirect does not land on its screen, or a bad exclusion; reached-but-undeclared routes are listed and only fail with `--strict`. **A lot that wires a new back route regenerates the freeze** (command at the top of the check) **and declares the route in the manifest.** Measured per page: two sub-tabs on the same page (Portfolio, Macro) are not told apart by the check.
 
 **The terminal shell (F1-d, 2026-11-21, ported from lab lot 1 task 6) wraps EVERY address**: `buildRoutes(SCREENS, AppShell)` makes `src/components/shell/AppShell.jsx` a pathless layout route around all routes, « Page introuvable » included. Top to bottom: `StatusBar` (brand, `SVC OK / — / …` light over `GET /api/v1/health` refetched every 60 s with `retry: 0`, the failure reason relayed in the tooltip without inventing a network cause; Paris clock), `CommandLine` (prompt mirroring the address; a typed manifest command such as « MACRO TAUX » navigates, otherwise the name search of the former top bar — `useNameSearch` over `/search`, grouped by company, ADR warning, never « the first listing found »), `MainTabs` (the nine tabs, the address's tab lit, ticker included), `SubTabs`, `ViewTabs`; then the `UniverseRail` (open positions and watchlist, same query keys as the Portfolio screens, NOT mounted under 900 px) beside `<main id="contenu">`, which scrolls and holds the screen in its own `Suspense`. Shortcuts (`shortcutFor`, pure): Alt+1…Alt+9 by physical key (`code`, AZERTY-safe, AltGr ignored), even from a field; « / » focuses the command line except inside a field; F1-F12 never taken. **Pages carry no chrome any more**: no `Sidebar`, no `TopBar` (both deleted, with `SymbolSearchBox`), their old `<main>` became a `<div>` keeping its padding. Entry file 229,64 → 370,14 Ko because axios/`api.js`, the `fr` locale and the old top bar, which every first screen already loaded as separate chunks, now sit in it; total JavaScript 2 220 → 2 218 Ko. `measure-route-coverage.mjs` adds the shell's import closure to every page (it reads the second argument of `buildRoutes`), so `SHELL.backRoutes` (search, health, summary, watchlist) must be reached everywhere. Tests: `tests/shell.test.jsx`. **F1-d2 (2026-11-21) adds the Ctrl+K palette and the adjustable rail.** `CommandPalette.jsx` (cmdk + `@radix-ui/react-dialog`, used directly — no shadcn wrapper, nothing under `src/components/ui/`) is `lazy` in `AppShell` and mounted on the FIRST Ctrl+K only: a 55,57 Ko chunk (19,11 Ko gzip) the entry file does not carry (entry 370,16 → 375,49 Ko after F1-e). It lists the manifest's commands filtered word by word by `matchEntries` (`navCommands.js`, the same derivation as the command line, ids unique) and the `/search` listings by `useNameSearch`; cmdk filters nothing (`shouldFilter={false}`, the server already ordered the listings) and Enter opens the HIGHLIGHTED row, never « the first listing found »; the ADR-first warning is shown there too. Shortcuts in `shortcutFor`: Ctrl+K / Cmd+K even from a field (not AltGr+K); « [ » folds/unfolds the rail outside a field, AltGr accepted for that key only (AZERTY « [ » is AltGr+5), and does nothing under 900 px. The rail (`ResizableRail.jsx`, rules in `railWidth.js`, pure) is in PIXELS so a chosen width does not move with the window: default = F1-d's 14 % between 150 and 260 px, range 150-360, keyboard on the `separator` (arrows ±16 px, Home/End, Enter folds), mouse drag, double-click = default; folded it keeps a 36 px column and `UniverseRail` is NOT mounted. Width and fold are stored in `localStorage` `ft.rail`; an absent, unreadable or refused storage gives the default, never an invented width. No resizable-panels library: one width did not justify it.
 

@@ -711,6 +711,11 @@ export const SHELL = {
     get('/api/v1/markets/indices'),
     get('/api/v1/markets/forex'),
     get('/api/v1/markets/commodities'),
+    // Accès propriétaire (D244, étape 2) : le voyant de `StatusBar` ouvre et
+    // ferme la session. Deux POST, dans la coquille parce que le panneau y
+    // vit et qu'il est monté sur CHAQUE adresse, « Page introuvable » comprise.
+    `POST /api/v1/auth/login`,
+    `POST /api/v1/auth/logout`,
   ],
 };
 
@@ -752,7 +757,15 @@ export const EXCLUDED_ROUTES = {
 // refuse un motif sans ligne nommée et une route en attente déjà affichée (le
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
-export const PENDING_ROUTES = {};
+export const PENDING_ROUTES = {
+  // D244 étape 2 (2026-12-25) : régénérer le gel pour les deux routes
+  // `/auth/*` a fait apparaître `/fund/attribution`, servie par le back et lue
+  // par aucun des trois sous-onglets de 7 FONDS. Elle attend sa ligne de file,
+  // elle n'est PAS exclue : la décision de l'afficher n'est pas prise contre,
+  // elle n'est pas prise du tout.
+  [get('/api/v1/fund/attribution')]:
+    "Attribution de performance du fonds fictif, servie par le back et lue par aucun des trois sous-onglets de 7 FONDS — F172.",
+};
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
 

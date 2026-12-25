@@ -1,4 +1,10 @@
 import axios from 'axios';
+import {
+  EN_TETE_PROPRIETAIRE,
+  effacerJeton,
+  lireJeton,
+  poserJeton,
+} from './ownerSession';
 
 const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
@@ -36,6 +42,93 @@ export const apiClient = axios.create({
   timeout: 20000,
   headers,
 });
+
+// --- Identifiant PROPRIÉTAIRE (D244, étape 2) -------------------------------
+//
+// La clé partagée ci-dessus n'est pas une authentification, et le dépôt le dit
+// partout. Les routes personnelles — portefeuille, watchlist, fonds, halal —
+// se ferment par un identifiant que Daoudi saisit à l'exécution, jamais par
+// une valeur compilée dans le bundle.
+//
+// Deux intercepteurs, et c'est tout ce que le front a à faire :
+//
+//   REQUÊTE — l'en-tête part sur CHAQUE appel dès qu'un jeton est détenu, pas
+//   seulement sur les routes personnelles. Le back décide ce qui est personnel
+//   (`app/owner_access.py` dérive les motifs depuis ses propres routes) ; une
+//   liste recopiée ici divergerait à la première route ajoutée, et c'est
+//   exactement le défaut que ce dépôt a déjà payé quatre fois avec les
+//   compteurs d'outils MCP. Le coût est nul : l'appel est déjà préflighté par
+//   `X-FinTerminal-Key`, et un en-tête de plus ne rajoute pas de préflight.
+//
+//   RÉPONSE — un 401 efface le jeton. C'est le SEUL statut qui l'efface : un
+//   403 n'est pas un défaut d'identifiant, un 503 est une panne, et effacer
+//   sur l'un ou l'autre déconnecterait l'écran pour une raison qui n'a rien à
+//   voir. L'erreur remonte telle quelle ensuite — l'intercepteur n'avale
+//   jamais rien.
+apiClient.interceptors.request.use((requete) => {
+  const jeton = lireJeton();
+  if (jeton) {
+    requete.headers = requete.headers ?? {};
+    requete.headers[EN_TETE_PROPRIETAIRE] = jeton;
+  }
+  return requete;
+});
+
+apiClient.interceptors.response.use(
+  (reponse) => reponse,
+  (error) => {
+    if (error.response?.status === 401) effacerJeton();
+    return Promise.reject(error);
+  }
+);
+
+/**
+ * Ouvre la session du propriétaire. Le mot de passe N'EST JAMAIS stocké :
+ * il part dans le corps, le back rend un jeton signé, et seul le jeton est
+ * gardé.
+ *
+ * Trois sorties, et un refus n'est pas une panne :
+ *   - `{ ok: true, expiresIn }` ;
+ *   - `{ ok: false, refus: 'mot_de_passe' }` sur 401 ;
+ *   - `{ ok: false, refus: 'trop_de_tentatives', detail }` sur 429 ;
+ *   - `{ ok: false, refus: 'non_configure', detail }` sur 503 — le back n'a
+ *     pas de mot de passe posé, ce qui est un état de configuration et pas
+ *     une faute de saisie.
+ * Tout autre statut remonte en exception.
+ */
+export async function connecterProprietaire(motDePasse) {
+  try {
+    const { data } = await apiClient.post('/api/v1/auth/login', {
+      password: motDePasse,
+    });
+    const pose = poserJeton(data?.token, data?.expires_in);
+    if (!pose) return { ok: false, refus: 'jeton_absent', detail: null };
+    return { ok: true, expiresIn: data?.expires_in ?? null };
+  } catch (error) {
+    const statut = error.response?.status;
+    const detail = error.response?.data?.detail ?? null;
+    if (statut === 401) return { ok: false, refus: 'mot_de_passe', detail };
+    if (statut === 429) return { ok: false, refus: 'trop_de_tentatives', detail };
+    if (statut === 503) return { ok: false, refus: 'non_configure', detail };
+    throw error;
+  }
+}
+
+/**
+ * Ferme la session. Le jeton local est effacé MÊME si l'appel échoue : le but
+ * est que ce navigateur n'en porte plus, et une panne réseau ne doit pas
+ * laisser l'écran connecté. Le `logout` du back ne sert qu'à retirer le
+ * cookie posé en local.
+ */
+export async function deconnecterProprietaire() {
+  try {
+    await apiClient.post('/api/v1/auth/logout');
+  } catch {
+    /* sans effet sur l'effacement local, qui suit */
+  } finally {
+    effacerJeton();
+  }
+}
 
 // Le 404 `out_of_coverage` est le contrat back UNIFIÉ des familles adossées à
 // EDGAR/13F (holders, insiders, filings, filings/search, fundamentals/long,

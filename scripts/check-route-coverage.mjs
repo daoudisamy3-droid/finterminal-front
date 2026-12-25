@@ -39,7 +39,7 @@
 //
 // Le gel du back se régénère dans finterminal-back (racine) :
 //   .venv/Scripts/python <front>/scripts/phase0/gen_routes_back_2026_11_20.py \
-//     <front>/scripts/fixtures/back_routes_2026_11_21.json
+//     <front>/scripts/fixtures/back_routes_2026_12_25.json
 
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -60,7 +60,7 @@ import { legacyToNew } from '../src/navigation/legacyRedirects.js';
 
 const strict = process.argv.includes('--strict');
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const FIXTURE = 'scripts/fixtures/back_routes_2026_11_21.json';
+const FIXTURE = 'scripts/fixtures/back_routes_2026_12_25.json';
 
 // Où vit la liste des panneaux d'une page d'aujourd'hui (F1-f : la barre
 // `SubTabNav` de Marchés est retirée, ses clés vivent dans `PANELS`).

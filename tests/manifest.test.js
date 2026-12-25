@@ -151,7 +151,10 @@ describe('couverture des routes (F2-k)', () => {
     // F114 (2026-12-12) : le catalogue des signaux et sa fiche quittent
     // l'attente, Outils › Signaux publiés les lit.
     // F115 (2026-12-12) : la dernière, le volume vendu à découvert en séance.
-    expect(Object.keys(PENDING_ROUTES)).toEqual([]);
+    // D244 étape 2 (2026-12-25) : régénérer le gel pour les deux routes
+    // `/auth/*` a fait apparaître `/fund/attribution`, servie par le back et
+    // lue par aucun écran. En attente de la ligne F172, pas exclue.
+    expect(Object.keys(PENDING_ROUTES)).toEqual(['GET /api/v1/fund/attribution']);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
       // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
@@ -214,7 +217,11 @@ describe('couverture des routes (F2-k)', () => {
     // F129 (2026-12-13) : les réactions autour des événements (151 → 152).
     // F130 (2026-12-13) : douze industries pendant les récessions (152 → 153).
     // F139 (2026-12-17) : les reperes du secteur et du pays (153 -> 154).
-    expect(out).toContain('affichees : 154 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // D244 étape 2 (2026-12-25) : gel régénéré au back 2c09252 — 162 → 165
+    // routes. `POST /auth/login` et `/auth/logout` sont lues par la coquille
+    // dans le même lot (154 → 156) et `/fund/attribution` passe en attente
+    // de F172 (0 → 1).
+    expect(out).toContain('affichees : 156 / exclues : 8 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
