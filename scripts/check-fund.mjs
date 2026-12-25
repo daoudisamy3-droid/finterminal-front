@@ -67,7 +67,9 @@ section('Production — livre vide');
   check('tableau de bord sans proposition → empty', s.state, FUND_EMPTY);
   check('aucun poste', s.roles.length, 0);
   check('taux de réussite : tiret + seuil compté en lignes soldées',
-    s.metrics[0], { key: 'hit_rate', label: 'Taux de réussite (lignes soldées)', unit: 'fraction', counted: 'lignes soldées', value: '—', note: 'disponible à partir de 25 lignes soldées — 0 aujourd’hui' });
+    s.metrics[0], { key: 'hit_rate', label: 'Taux de réussite (lignes soldées)', unit: 'fraction', counted: 'lignes soldées', value: '—', note: 'disponible à partir de 25 lignes soldées — 0 aujourd’hui', gross: null });
+  check('payload sans convention de frais → aucun « après frais » affirmé', s.metrics.map((m) => m.gross), [null, null, null, null]);
+  check('payload sans convention de frais → aucune phrase de frais', s.feesSentence, null);
   check('coefficient d’information : seuil compté en horizons',
     s.metrics[3].note, 'disponible à partir de 17 horizons écoulés — 0 aujourd’hui');
   check('alpha : seuil servi (756), compté en séances',
@@ -129,6 +131,56 @@ section('Taux de change non lu (D240) — sortie de la vraie route, BCE muette')
   check('motif dit à l’écran', line.pendingReason,
     'le taux de change de la première clôture n’a pas été lu : la ligne reste en attente');
   check('entrée tiret, jamais un montant inventé', [line.entry, line.value], ['—', '—']);
+}
+
+section('Taux de réussite avant frais à côté du net (F162, D241) — sortie de la vraie route, 26 lignes soldées');
+{
+  const BR = load('fund_scorecard_brut_2026_12_25.json');
+  const s = scorecardView(BR.scorecard);
+  const [hit, vsRef, mean, ic] = s.metrics;
+  check('état ready', s.state, FUND_READY);
+  check('26 lignes soldées', s.counts.closed, 26);
+  check('le net est dit « après frais » (le back le dit dans convention.fees)',
+    [hit.label, vsRef.label, mean.label],
+    ['Taux de réussite (lignes soldées), après frais', 'Réussite contre la référence, après frais', 'Rendement moyen réalisé, après frais']);
+  check('le coefficient d’information n’est ni net ni brut : libellé inchangé, aucun brut', [ic.label, ic.gross], ['Coefficient d’information (rangs)', null]);
+  check('taux de réussite : net puis brut', [hit.value, hit.gross.value], ['+65,38 %', '+80,77 %']);
+  check('réussite contre la référence : net puis brut', [vsRef.value, vsRef.gross.value], ['+57,69 %', '+73,08 %']);
+  check('rendement moyen : net puis brut', [mean.value, mean.gross.value], ['+2,19 %', '+4,25 %']);
+  check('le brut dit sur combien de lignes il porte', hit.gross.observations, '26 lignes soldées');
+  check('le brut est dit « avant frais »', hit.gross.label, 'avant frais');
+  check('le brut servi est plus haut que le net (4 lignes gagnent avant frais, perdent après)', hit.gross.value > hit.value, true);
+  check('phrase de convention, lue dans convention.fees',
+    s.feesSentence,
+    'Frais supposés : 1 % à l’achat et 1 % à la vente, sur le montant de chaque ordre. Le rendement du livre, séance par séance, reste avant frais.');
+  const role = s.roles[0];
+  check('un poste sous le seuil : net et brut tirets, une seule phrase de seuil',
+    [role.metrics[0].value, role.metrics[0].gross.value, role.metrics[0].note, role.metrics[0].gross.note],
+    ['—', '—', 'disponible à partir de 25 lignes soldées — 13 aujourd’hui', null]);
+
+  // Cas dérivés de ce payload réel, une modification nommée chacun.
+  const noGross = structuredClone(BR.scorecard);
+  delete noGross.data.overall.hit_rate_gross;
+  check('brut absent du payload → rien d’affiché à côté, le net reste',
+    [scorecardView(noGross).metrics[0].gross.value, scorecardView(noGross).metrics[0].gross.observations, scorecardView(noGross).metrics[0].value],
+    ['—', null, '+65,38 %']);
+  const notNet = structuredClone(BR.scorecard);
+  notNet.data.convention.fees.net_of_fees = [];
+  check('le back ne dit pas que la grandeur est nette → ni « après frais » ni brut',
+    [scorecardView(notNet).metrics[0].label, scorecardView(notNet).metrics[0].gross], ['Taux de réussite (lignes soldées)', null]);
+  const oddFees = structuredClone(BR.scorecard);
+  oddFees.data.convention.fees.charged_on = 'sell_only';
+  check('convention de frais inconnue → aucune phrase paraphrasée', scorecardView(oddFees).feesSentence, null);
+  const frac = structuredClone(BR.scorecard);
+  frac.data.convention.fees.assumed_fee_rate = 0.0025;
+  frac.data.convention.fees.book_returns = 'net';
+  check('taux fractionnaire écrit en français, livre net → pas de réserve',
+    scorecardView(frac).feesSentence,
+    'Frais supposés : 0,25 % à l’achat et 0,25 % à la vente, sur le montant de chaque ordre.');
+  check('chargement → pending', scorecardView(undefined, { isLoading: true }).state, FUND_PENDING);
+  check('erreur → failed', scorecardView(undefined, { isError: true }).state, FUND_FAILED);
+  const src = read('src/pages/FundPage.jsx');
+  check('l’écran affiche le brut et la phrase de frais', /m\.gross/.test(src) && /view\.feesSentence/.test(src), true);
 }
 
 section('Livre — cas dérivés d’un payload réel');

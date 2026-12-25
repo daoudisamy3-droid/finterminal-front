@@ -395,6 +395,13 @@ function MetricTable({ metrics }) {
           <dd className="font-mono font-tabular">
             {m.value}
             {m.note && <span className="block text-xxs text-text-tertiary font-sans">{m.note}</span>}
+            {m.gross && (
+              <span className="block text-xs text-text-secondary">
+                <span className="font-mono font-tabular">{m.gross.value}</span> {m.gross.label}
+                {m.gross.observations && <span className="text-text-tertiary"> · {m.gross.observations}</span>}
+                {m.gross.note && <span className="block text-xxs text-text-tertiary font-sans">{m.gross.note}</span>}
+              </span>
+            )}
           </dd>
         </div>
       ))}
@@ -624,6 +631,7 @@ function Scorecard({ view }) {
         <p className="text-xs text-text-tertiary">
           Quatre mesures qui ne répondent pas à la même question et ne se fusionnent pas en une note. Sous leur seuil, le serveur ne sert aucun chiffre : c’est la bonne réponse, pas un trou.
         </p>
+        {view.feesSentence && <p className="text-xs text-text-secondary">{view.feesSentence}</p>}
         <MetricTable metrics={view.metrics} />
         <BookBlock book={view.book} benchmark={view.benchmark} />
       </div>
