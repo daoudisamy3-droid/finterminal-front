@@ -208,6 +208,58 @@ export const SCORE_METRICS = [
   { key: 'information_coefficient', label: 'Coefficient d’information (rangs)', unit: 'number', counted: 'horizons écoulés' },
 ];
 
+/**
+ * Le back sert le NET sous la clé nue et le BRUT sous `<clé>_gross` (D241,
+ * `#1329`, demandé au ticket `#1317`). Le suffixe et la liste des grandeurs nettes
+ * sont LUS dans `convention.fees` : une grandeur n'est dite « après frais » que si
+ * le back le dit, jamais parce que l'écran le suppose.
+ */
+function feesOf(data) {
+  const fees = data.convention?.fees;
+  if (!fees || !Array.isArray(fees.net_of_fees) || typeof fees.gross_suffix !== 'string') return null;
+  return fees;
+}
+
+/** Une grandeur du tableau de bord, avec son brut à côté quand le back en sert un. */
+function scoreMetricView(block, m, fees) {
+  const net = metricView(block[m.key], m.unit, m.counted);
+  if (!fees || !fees.net_of_fees.includes(m.key)) return { ...m, ...net, gross: null };
+  const grossBlock = block[`${m.key}${fees.gross_suffix}`];
+  const gross = metricView(grossBlock, m.unit, m.counted);
+  const served = grossBlock && !isMissing(grossBlock.value);
+  return {
+    ...m,
+    label: `${m.label}, après frais`,
+    ...net,
+    gross: {
+      label: 'avant frais',
+      value: gross.value,
+      // Sous le seuil, la phrase du net dit déjà tout : la redire deux fois n'apprend rien.
+      note: gross.note && gross.note !== net.note ? gross.note : null,
+      observations: served && !isMissing(grossBlock.observations)
+        ? `${formatNumber(grossBlock.observations, 0)} ${m.counted}`
+        : null,
+    },
+  };
+}
+
+/**
+ * La convention de frais, en une phrase, ÉCRITE depuis ce que le back sert
+ * (`convention.fees`) : le taux, sur quels ordres, sur quel montant. Une
+ * combinaison que l'écran ne sait pas dire n'est pas paraphrasée : rien.
+ */
+export function feesSentence(data) {
+  const fees = data.convention?.fees;
+  if (!fees || isMissing(fees.assumed_fee_rate)) return null;
+  if (fees.charged_on !== 'buy_and_sell' || fees.fee_basis !== 'order_amount') return null;
+  const pct = fees.assumed_fee_rate * 100;
+  const rate = `${formatNumber(pct, Number.isInteger(pct) ? 0 : 2)} %`;
+  const book = typeof fees.book_returns === 'string' && fees.book_returns.startsWith('gross')
+    ? ' Le rendement du livre, séance par séance, reste avant frais.'
+    : '';
+  return `Frais supposés : ${rate} à l’achat et ${rate} à la vente, sur le montant de chaque ordre.${book}`;
+}
+
 export const BOOK_METRICS = [
   { key: 'beta', label: 'Bêta contre la référence', unit: 'number', counted: 'séances' },
   { key: 'alpha_annualized_pct', label: 'Alpha annualisé', unit: 'pct', counted: 'séances' },
@@ -247,10 +299,11 @@ export function scorecardView(payload, { isLoading = false, isError = false } = 
   if (refusal) return refusal;
   const data = payload.data;
   if (!data.overall || !Array.isArray(data.by_role)) return { state: FUND_MALFORMED };
-  const metrics = (block) =>
-    SCORE_METRICS.map((m) => ({ ...m, ...metricView(block[m.key], m.unit, m.counted) }));
+  const fees = feesOf(data);
+  const metrics = (block) => SCORE_METRICS.map((m) => scoreMetricView(block, m, fees));
   return {
     state: data.overall.proposals === 0 ? FUND_EMPTY : FUND_READY,
+    feesSentence: feesSentence(data),
     asOf: data.as_of ? formatDateShort(data.as_of) : null,
     benchmark: data.convention?.benchmark_symbol ?? null,
     benchmarkAvailable: data.benchmark_available ?? null,
