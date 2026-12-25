@@ -16,12 +16,12 @@ function rangeText(low, high) {
   return `${formatNumber(low, 2)} – ${formatNumber(high, 2)}`;
 }
 
-// `fallbackCurrency` ne sert qu'aux lignes dont la source ne donne pas de
-// devise (FMP). Une ligne yfinance porte `reportedCurrency`, la devise de
-// publication des comptes, qui peut différer de la devise de cotation du
-// profil : RIO.L cote en GBp et prévoit en USD.
-export default function ForwardEstimatesTable({ estimates, fallbackCurrency = null }) {
-  const view = forwardEstimatesView(estimates, { fallbackCurrency });
+// Aucune devise de repli (F163-2) : une ligne yfinance porte la devise de son
+// BPA et celle de son chiffre d'affaires (RIO.L cote en GBp et prévoit en USD,
+// VALE3.SA a des comptes en BRL et un consensus en USD) ; une ligne qui n'en
+// porte pas (FMP) s'affiche en montant nu, la note le dit.
+export default function ForwardEstimatesTable({ estimates }) {
+  const view = forwardEstimatesView(estimates);
   if (!view) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-4">
@@ -67,7 +67,7 @@ export default function ForwardEstimatesTable({ estimates, fallbackCurrency = nu
                   </span>
                 </td>
                 <td className={`${TD} text-right text-[13px] text-text-primary`}>
-                  {formatLargeAmount(row.revenueAvg, row.currency)}
+                  {formatLargeAmount(row.revenueAvg, row.revenueCurrency)}
                 </td>
                 {view.showEbitda && (
                   <td className={`${TD} text-right text-[13px] text-text-secondary`}>

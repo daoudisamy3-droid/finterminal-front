@@ -65,6 +65,10 @@ const REV_OTHERS = load('estimate_revisions_others');
 const ACTIONS_AAPL = load('analyst_actions_aapl_trimmed');
 const ACTIONS_NONE = load('analyst_actions_none');
 const GROWTH = load('growth_estimates');
+// Corps du 2026-12-25, avec `earningsCurrency` et `revenueCurrency` (F163-2).
+const DEVISES = JSON.parse(
+  readFileSync(join(HERE, 'fixtures', 'analyst_estimates_devises_2026_12_25.json'), 'utf-8')
+);
 const TARGETS = load('price_target');
 
 // Jour figé : celui des fixtures. Les vues qui lisent la date du jour
@@ -129,12 +133,14 @@ check('AAPL : pas de clé additive chez FMP', aapl.rows[0].reportedCurrency, nul
 console.log('\n/analyst-estimates — vue');
 
 // Le défaut corrigé : la devise du profil de RIO.L est GBp, les prévisions USD.
-const rioView = forwardEstimatesView(rio, { fallbackCurrency: 'GBp', today: TODAY });
-check('RIO.L : devise de la ligne = reportedCurrency, pas le profil', rioView.rows.map((r) => r.currency), [
+// F163-2 : la vue lit `earningsCurrency` / `revenueCurrency` (corps du
+// 2026-12-25) ; le gel du 17/09, d'avant ces deux clés, n'en porte pas.
+const rioView = forwardEstimatesView(extractAnalystEstimatesV2(DEVISES['RIO.L']), { today: TODAY });
+check('RIO.L : devise du CA = revenueCurrency, pas le profil', rioView.rows.map((r) => r.revenueCurrency), [
   'USD',
   'USD',
 ]);
-check('RIO.L : CA formaté en dollars', formatLargeAmount(rioView.rows[0].revenueAvg, 'USD'), '62,67 Md $');
+check('RIO.L : CA formaté en dollars', formatLargeAmount(rioView.rows[0].revenueAvg, rioView.rows[0].revenueCurrency), '62,20 Md $');
 check('RIO.L : colonne BPA N-1 affichée', rioView.showYearAgo, true);
 check('RIO.L : ni EBITDA ni résultat net', [rioView.showEbitda, rioView.showNetIncome], [false, false]);
 check('RIO.L : libellés de période', rioView.rows.map((r) => r.periodText), [
@@ -145,10 +151,10 @@ check('RIO.L : BPA N-1 de l’exercice suivant = consensus 0y', rioView.rows[1].
 check(
   'RIO.L : note de devise',
   estimatesCurrencyNote(rioView),
-  "BPA et chiffre d'affaires en USD, devise de publication des comptes."
+  "BPA et chiffre d'affaires en USD, devise servie avec le consensus."
 );
 
-const aaplView = forwardEstimatesView(aapl, { fallbackCurrency: 'USD', today: TODAY });
+const aaplView = forwardEstimatesView(aapl, { today: TODAY });
 check('AAPL : exercices clos écartés (2021-2025)', aaplView.rows.map((r) => r.year), [
   '2026',
   '2027',
@@ -156,18 +162,21 @@ check('AAPL : exercices clos écartés (2021-2025)', aaplView.rows.map((r) => r.
   '2029',
   '2030',
 ]);
-check('AAPL : devise supposée, et dite', aaplView.currencyAssumed, true);
+check('AAPL (FMP) : aucune devise servie, aucune supposée', [aaplView.epsCurrencies, aaplView.revenueCurrencies], [[], []]);
 check(
-  'AAPL : note de devise supposée',
+  'AAPL : note de devise absente',
   estimatesCurrencyNote(aaplView),
-  'Devise non servie par la source : montants affichés en USD, devise du profil du titre.'
+  'Devise non servie par la source : montants affichés sans symbole.'
 );
+check('AAPL : CA nu, sans « $ »', formatLargeAmount(aaplView.rows[0].revenueAvg, aaplView.rows[0].revenueCurrency).includes('$'), false);
 check('AAPL : EBITDA présent chez FMP', aaplView.showEbitda, true);
 check('AAPL : pas de BPA N-1 chez FMP', aaplView.showYearAgo, false);
 check('AAPL : libellé de source', aaplView.sourceLabel, 'FMP');
 
 const aixaDe = forwardEstimatesView(extractAnalystEstimatesV2(ESTIMATES['AIXA.DE']), { today: TODAY });
-check('AIXA.DE : devise EUR', aixaDe.currencies, ['EUR']);
+// Le gel du 17/09 n'a que `reportedCurrency` : sans les deux clés d'aujourd'hui,
+// la vue ne déduit RIEN de la devise de publication (« ne pas en supposer une »).
+check('AIXA.DE (gel du 17/09) : aucune devise déduite de reportedCurrency', [aixaDe.epsCurrencies, aixaDe.revenueCurrencies], [[], []]);
 check('AIXA.DE : CA en euros', formatLargeAmount(aixaDe.rows[0].revenueAvg, 'EUR'), '576,03 M €');
 
 // Une ligne yfinance reste affichée même si son année est passée (janvier).

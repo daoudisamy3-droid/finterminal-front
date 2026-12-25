@@ -785,6 +785,10 @@ export function extractAnalystEstimatesV2(response) {
         yearAgoEps: row.yearAgoEps ?? null,
         yearAgoRevenue: row.yearAgoRevenue ?? null,
         reportedCurrency: row.reportedCurrency ?? null,
+        // F163-2 : le back sert la devise du BPA et celle du chiffre d'affaires
+        // séparément (`null` = Yahoo ne la donne pas, « ne pas en supposer une »).
+        earningsCurrency: row.earningsCurrency ?? null,
+        revenueCurrency: row.revenueCurrency ?? null,
       }))
       .filter((r) => r.year)
       .sort((a, b) => a.year.localeCompare(b.year)),

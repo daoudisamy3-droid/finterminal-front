@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTickerProfile } from '../../hooks/useTickerProfile';
-import { useAccountsCurrency } from '../../hooks/useAccountsCurrency';
 import Panel from '../../components/panel/Panel';
 import PriceChart from '../../components/overview/PriceChart';
 import BlockGroup from '../../components/panel/BlockGroup';
@@ -26,9 +25,6 @@ export default function OverviewTab() {
   // Devise de COTATION : ces écrans portent des prix. Plus de dollar par
   // défaut — une devise absente rend un montant nu, pas un montant en $.
   const currency = profile?.currency ?? null;
-  // Le CA attendu est en devise de PUBLICATION, pas de cotation (RIO.L : GBp / USD).
-  // Jamais la cotation en repli (F163 : NVO, couronnes affichées en dollars).
-  const reportingCurrency = useAccountsCurrency(upperSymbol);
 
   return (
     <div className="p-6 space-y-4">
@@ -71,7 +67,7 @@ export default function OverviewTab() {
             // donc bloc distinct, sans fusion. Sa propre requête, sa panne isolée.
             render: () => (
               <Panel title="Dates clés" expandable={false}>
-                <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="compact" framed />
+                <KeyDatesCard symbol={upperSymbol} variant="compact" framed />
               </Panel>
             ),
           },
