@@ -13,6 +13,9 @@ const { hook } = vi.hoisted(() => {
 });
 
 vi.mock('../src/hooks/useTickerProfile', () => hook('useTickerProfile'));
+// F163 : la devise des comptes se lit aussi dans `/ratios`, déjà chargé par
+// l'en-tête de la fiche (même clé de requête : aucun appel de plus).
+vi.mock('../src/hooks/useTickerRatios', () => hook('useTickerRatios'));
 vi.mock('../src/hooks/useTickerInsiders', () => hook('useTickerInsiders'));
 vi.mock('../src/hooks/useTickerHolders', () => hook('useTickerHolders'));
 vi.mock('../src/hooks/useTickerOwnershipFilings', () => hook('useTickerOwnershipFilings'));
@@ -43,6 +46,7 @@ import { useTickerShortInterest } from '../src/hooks/useTickerShortInterest';
 import { useTickerOffExchange } from '../src/hooks/useTickerOffExchange';
 import { useTickerFailsToDeliver } from '../src/hooks/useTickerFailsToDeliver';
 import { useTickerShortVolume } from '../src/hooks/useTickerShortVolume';
+import { useTickerRatios } from '../src/hooks/useTickerRatios';
 import { useTickerFundamentals } from '../src/hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../src/hooks/useTickerFundamentalsLong';
 import { useTickerFundamentalsTtm } from '../src/hooks/useTickerFundamentalsTtm';
@@ -137,6 +141,13 @@ describe('Financiers : États et Historique long ne lisent pas les mêmes routes
   // R2-3 : Yahoo n'est LU que lorsque le témoin 10-Q a des trimestres à mettre
   // à côté ; tant qu'il charge (ou sur une cotation non US), la requête reste
   // éteinte.
+  // F163 : les deux vues de comptes lisent leur devise dans le profil ET dans
+  // `/ratios`, jamais dans la cotation seule (NVO : USD contre DKK).
+  it.each(['etats', 'historique-long'])('vue %s : la devise des comptes lit /ratios', (view) => {
+    mount(FundamentalsTab, view);
+    expect(useTickerRatios).toHaveBeenCalledWith('AIXA.DE');
+  });
+
   it('trimestres : la colonne Yahoo attend le témoin 10-Q', () => {
     mount(FundamentalsTab, 'trimestres');
     expect(useTickerFundamentalsQuarters).toHaveBeenCalledWith('AIXA.DE');

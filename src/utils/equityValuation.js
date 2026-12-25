@@ -226,6 +226,13 @@ function residualIncomeView(ri) {
     roeMinusCostOfEquityPp: num(r.roe_next_minus_cost_of_equity_pp),
     currencyUnverified: r.currency_unverified === true,
     currencies: { accounts: ccy.accounts ?? null, estimate: ccy.estimate ?? null, quote: ccy.quote ?? null },
+    // F163 : chaque grandeur porte SA devise. B₀ est dans celle des comptes, le
+    // BPA prévu dans celle de sa prévision (absente chez FMP : montant nu). Sur
+    // NVO (mesuré le 2026-12-25), 43,66 et 23,76 sont des couronnes, et l'écran
+    // les écrivait en dollars, devise du cours. La valeur, elle, n'est calculée
+    // que si les trois devises sont égales (garde du back) : celle du cours.
+    bookCurrency: ccy.accounts ?? null,
+    epsCurrency: ccy.estimate ?? null,
     formula: r.formula ?? null,
   };
 }

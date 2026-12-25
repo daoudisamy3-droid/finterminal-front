@@ -10,6 +10,7 @@ import {
 } from '../../utils/format';
 import { formatDateRelative } from '../../utils/date';
 import { previousCloseNotice } from '../../utils/tickerData';
+import { accountsCurrencyOf } from '../../utils/accountsCurrency';
 import { minorUnitName } from '../coverage/labels';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import YearRangeLine from '../prices/YearRangeLine';
@@ -120,9 +121,12 @@ export default function TickerHeader({ symbol }) {
   // `GBp`/`GBP` la rend pour la sous-unité, ASML.AS `EUR`/`EUR` et 7203.T
   // `JPY`/`JPY` ne la rendent pas — rien à lever —, et AAPL (`USD`, comptes non
   // servis) non plus, donc son en-tête est inchangé au pixel près.
-  const accountsDiffer = Boolean(
-    profile?.financialCurrency && profile.financialCurrency !== currency
-  );
+  //
+  // F163 : la devise des comptes se lit aussi dans `/ratios` (déjà chargé ici
+  // pour le P/E). Un profil FMP n'en sert aucune : sur NVO (cours USD, comptes
+  // DKK, mesuré le 2026-12-25) la pastille restait éteinte.
+  const accountsCurrency = accountsCurrencyOf(profile, ratios);
+  const accountsDiffer = Boolean(accountsCurrency && accountsCurrency !== currency);
   const showCurrencyChip = Boolean(currency) && (Boolean(unitName) || accountsDiffer);
   // La devise des COMPTES n'est pas celle du cours sur 25 des 46 cotations
   // mesurées par le back. L'infobulle la nomme sans encombrer la ligne — le
@@ -131,7 +135,7 @@ export default function TickerHeader({ symbol }) {
   const venueTitle = [
     profile?.exchange ? `Place de cotation : ${profile.exchange}` : null,
     currency ? `Cours en ${currency}${unitName ? ` (${unitName})` : ''}` : null,
-    profile?.financialCurrency ? `Comptes publiés en ${profile.financialCurrency}` : null,
+    accountsCurrency ? `Comptes publiés en ${accountsCurrency}` : null,
     'Un même émetteur porte souvent plusieurs lignes (RIO et RIO.L), qui ne servent pas les mêmes familles.',
   ]
     .filter(Boolean)
@@ -211,7 +215,7 @@ export default function TickerHeader({ symbol }) {
                     <>
                       {' '}
                       · comptes en{' '}
-                      <span className="font-mono">{profile.financialCurrency}</span>
+                      <span className="font-mono">{accountsCurrency}</span>
                     </>
                   )}
                 </span>
