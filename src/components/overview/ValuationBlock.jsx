@@ -3,6 +3,13 @@ import { useTickerQuote } from '../../hooks/useTickerQuote';
 import { useTickerRatios } from '../../hooks/useTickerRatios';
 import { DataUnavailable, LoadingSkeleton, MetricRow } from '../ui';
 import { formatLargeNumber, formatNumber, aggregateSymbol as symbolFor } from '../../utils/format';
+import { withheldRatioNote } from '../../utils/withheldRatios';
+
+// Un ratio retiré pour devises mêlées dit pourquoi, à côté de son « — » (F164).
+function withheldNote(ratios, field) {
+  const note = withheldRatioNote(ratios, field);
+  return note ? <span className="text-text-tertiary">{note}</span> : undefined;
+}
 
 /**
  * Bloc « Valorisation » de la Synthèse (F4-a, labo lot 3 vague 2 tâche 1) :
@@ -32,8 +39,16 @@ export default function ValuationBlock({ symbol, currency = null }) {
     body = (
       <div>
         <MetricRow label="Capitalisation" value={formatLargeNumber(quote?.marketCap ?? null, currencySymbol)} />
-        <MetricRow label="P/E TTM" value={formatNumber(ratios?.peTtm ?? null, 1)} />
-        <MetricRow label="P/B" value={formatNumber(ratios?.pb ?? null, 1)} />
+        <MetricRow
+          label="P/E TTM"
+          value={formatNumber(ratios?.peTtm ?? null, 1)}
+          comparison={withheldNote(ratios, 'peTtm')}
+        />
+        <MetricRow
+          label="P/B"
+          value={formatNumber(ratios?.pb ?? null, 1)}
+          comparison={withheldNote(ratios, 'pb')}
+        />
         {quoteQuery.isError && (
           <p className="text-xxs text-text-tertiary mt-2">Cours non chargé : la capitalisation reste « — ».</p>
         )}
