@@ -113,11 +113,14 @@ export function estimatesUnavailableReason(estimates) {
  * - Ligne FMP : gardée si son année d'exercice n'est pas passée — la règle
  *   d'avant, inchangée. FMP sert aussi des exercices clos (AAPL : 2021 → 2030).
  *
- * La devise de chaque ligne est `reportedCurrency` quand la source la sert ;
- * sinon (FMP, qui ne la sert pas) la devise de repli passée par l'appelant, et
- * `currencyAssumed` le dit.
+ * F163-2 : AUCUNE devise de repli. Le BPA prend `earningsCurrency` et le chiffre
+ * d'affaires `revenueCurrency`, chacune telle que le back la sert ; une ligne
+ * qui n'en porte pas (FMP, ou Yahoo qui ne la donne pas) s'affiche en montant
+ * nu. Le repli sur la cotation faisait lire NVO en dollars, celui sur la devise
+ * des comptes aurait supposé que le consensus la suit (VALE3.SA : comptes en
+ * BRL, consensus en USD — c'est la raison d'être de `revenueCurrency`).
  */
-export function forwardEstimatesView(estimates, { fallbackCurrency = null, today = new Date() } = {}) {
+export function forwardEstimatesView(estimates, { today = new Date() } = {}) {
   if (!estimates || estimates.type !== 'forward' || !Array.isArray(estimates.rows)) {
     return null;
   }
@@ -128,18 +131,22 @@ export function forwardEstimatesView(estimates, { fallbackCurrency = null, today
       ...r,
       key: `${r.date}|${r.periodLabel ?? ''}`,
       periodText: periodLabel(r.periodLabel),
-      currency: r.reportedCurrency ?? fallbackCurrency ?? null,
-      currencyAssumed: !r.reportedCurrency,
+      epsCurrency: r.earningsCurrency ?? null,
+      revenueCurrency: r.revenueCurrency ?? null,
+      // EBITDA et résultat net (FMP seul) ne portent aucune devise servie.
+      currency: null,
     }));
   if (rows.length === 0) return null;
 
-  const currencies = [...new Set(rows.map((r) => r.currency).filter(Boolean))];
+  const distinct = (key) => [...new Set(rows.map((r) => r[key]).filter(Boolean))];
   return {
     source: estimates.source ?? null,
     sourceLabel: analystSourceLabel(estimates.source),
     rows,
-    currencies,
-    currencyAssumed: rows.some((r) => r.currencyAssumed),
+    epsCurrencies: distinct('epsCurrency'),
+    revenueCurrencies: distinct('revenueCurrency'),
+    epsCurrencyPartial: rows.some((r) => !r.epsCurrency),
+    revenueCurrencyPartial: rows.some((r) => !r.revenueCurrency),
     // Colonnes qui n'existent QUE si une ligne les sert : yfinance n'a ni
     // EBITDA ni résultat net (absence de concept), FMP n'a pas de BPA N-1.
     showYearAgo: rows.some((r) => !isMissing(r.yearAgoEps)),
@@ -148,17 +155,27 @@ export function forwardEstimatesView(estimates, { fallbackCurrency = null, today
   };
 }
 
-/** « BPA et CA en USD (devise de publication) » — ou ce qu'on suppose, dit. */
+/**
+ * Ce que la source dit de la devise, jamais plus : « BPA et chiffre d'affaires
+ * en DKK » quand elle sert la même pour les deux, chacune sinon, et « non
+ * servie » pour ce qui manque (montant affiché sans symbole).
+ */
 export function estimatesCurrencyNote(view) {
   if (!view) return null;
-  if (view.currencies.length === 0) {
+  const { epsCurrencies: eps, revenueCurrencies: rev } = view;
+  if (eps.length === 0 && rev.length === 0) {
     return 'Devise non servie par la source : montants affichés sans symbole.';
   }
-  const list = view.currencies.join(', ');
-  if (view.currencyAssumed) {
-    return `Devise non servie par la source : montants affichés en ${list}, devise du profil du titre.`;
+  const partial = (flag) => (flag ? ' (non servie sur certaines lignes)' : '');
+  const same = eps.length === 1 && rev.length === 1 && eps[0] === rev[0];
+  if (same && !view.epsCurrencyPartial && !view.revenueCurrencyPartial) {
+    return `BPA et chiffre d'affaires en ${eps[0]}, devise servie avec le consensus.`;
   }
-  return `BPA et chiffre d'affaires en ${list}, devise de publication des comptes.`;
+  const part = (label, list, flag) =>
+    list.length === 0
+      ? `devise du ${label} non servie`
+      : `${label} en ${list.join(', ')}${partial(flag)}`;
+  return `${part('BPA', eps, view.epsCurrencyPartial)} ; ${part("chiffre d'affaires", rev, view.revenueCurrencyPartial)}.`;
 }
 
 // --- /analyst-actions ---------------------------------------------------------

@@ -20,8 +20,8 @@ import { estimatesUnavailableReason } from '../../utils/analysts';
 // de l'autre (RIO.L : cotation en GBp, comptes en USD) :
 // - la devise de COTATION du profil, pour les objectifs de cours ;
 // - la devise de PUBLICATION, que `/analyst-estimates` porte ligne à ligne
-//   (`reportedCurrency`, chemin yfinance). Le profil n'y sert que de repli
-//   quand la source ne la donne pas (FMP, plan US).
+//   (`earningsCurrency` et `revenueCurrency`, chemin yfinance). Le profil n'y
+//   sert plus de repli (F163-2) : sans devise servie, le montant est nu.
 //
 // Les trois blocs ajoutés (croissance, révisions, historique des notes) ont
 // chacun leurs propres états et ne bloquent pas le squelette de l'onglet.
@@ -45,7 +45,7 @@ export default function AnalystsTab({ view }) {
 
   switch (view) {
     case 'estimations':
-      return <EstimatesView symbol={upperSymbol} quoteCurrency={quoteCurrency} />;
+      return <EstimatesView symbol={upperSymbol} />;
     case 'historique':
       return (
         <HistoryView
@@ -91,7 +91,7 @@ function ConsensusView({ symbol, quoteCurrency }) {
   );
 }
 
-function EstimatesView({ symbol, quoteCurrency }) {
+function EstimatesView({ symbol }) {
   const { data: estimates, isLoading } = useTickerAnalystEstimates(symbol);
 
   if (isLoading) {
@@ -108,7 +108,7 @@ function EstimatesView({ symbol, quoteCurrency }) {
   return (
     <div className="p-4 sm:p-6 space-y-4">
       {hasForwardEstimates ? (
-        <ForwardEstimatesTable estimates={estimates} fallbackCurrency={quoteCurrency} />
+        <ForwardEstimatesTable estimates={estimates} />
       ) : (
         <div className="bg-bg-card border border-border rounded-card p-4">
           <DataUnavailable reason={estimatesUnavailableReason(estimates)} />

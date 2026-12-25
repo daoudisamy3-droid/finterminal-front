@@ -131,7 +131,8 @@ for (const file of files) {
   check(`Aucun repli sur la cotation : ${relative(ROOT, file)}`, !FALLBACK.test(text));
 }
 
-for (const tab of ['FundamentalsTab', 'AnalystsTab', 'CalendarTab', 'OverviewTab']) {
+// OverviewTab n'en fait plus usage depuis F163-2 : « CA attendu » n'a plus de devise.
+for (const tab of ['FundamentalsTab', 'AnalystsTab', 'CalendarTab']) {
   const text = readFileSync(join(SRC, 'pages', 'ticker-tabs', `${tab}.jsx`), 'utf8');
   check(`${tab} lit useAccountsCurrency`, text.includes('useAccountsCurrency('));
 }

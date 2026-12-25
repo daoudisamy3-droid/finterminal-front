@@ -57,7 +57,7 @@ function CalendarView() {
       </LazySection>
 
       {/* Dates clés (F2-d) : autre source que les deux cartes ci-dessus. */}
-      <KeyDatesCard symbol={upperSymbol} currency={reportingCurrency} variant="full" />
+      <KeyDatesCard symbol={upperSymbol} variant="full" />
 
       <EventsTimeline symbol={upperSymbol} currency={currency} />
 

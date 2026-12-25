@@ -1,0 +1,17 @@
+{
+  "_origine": "Corps rendus par le MCP FinTerminal (ticker_analyst_estimates) le 2026-12-25, sans retouche : NVO (en portefeuille, cotation USD, comptes et consensus en DKK) et RIO.L (cotation GBp, consensus USD). VALE3.SA et EOG relus le meme jour : memes trois cles, egales entre elles. Aucune divergence mesuree, donc Z1-3 reste latent.",
+  "NVO": {
+    "source": "yfinance",
+    "data": [
+      {"symbol":"NVO","date":"2027-12-31","revenueLow":293424000000,"revenueHigh":343331157890,"revenueAvg":316769839230,"ebitdaLow":null,"ebitdaHigh":null,"ebitdaAvg":null,"ebitLow":null,"ebitHigh":null,"ebitAvg":null,"netIncomeLow":null,"netIncomeHigh":null,"netIncomeAvg":null,"sgaExpenseLow":null,"sgaExpenseHigh":null,"sgaExpenseAvg":null,"epsAvg":23.209,"epsHigh":27.26,"epsLow":17.71,"numAnalystsRevenue":29,"numAnalystsEps":11,"periodLabel":"+1y","sourcePeriodEnd":"2027-12-31","yearAgoEps":23.7593,"yearAgoRevenue":311455960230,"reportedCurrency":"DKK","earningsCurrency":"DKK","revenueCurrency":"DKK"},
+      {"symbol":"NVO","date":"2026-12-31","revenueLow":280928000000,"revenueHigh":337661521440,"revenueAvg":311455960230,"ebitdaLow":null,"ebitdaHigh":null,"ebitdaAvg":null,"ebitLow":null,"ebitHigh":null,"ebitAvg":null,"netIncomeLow":null,"netIncomeHigh":null,"netIncomeAvg":null,"sgaExpenseLow":null,"sgaExpenseHigh":null,"sgaExpenseAvg":null,"epsAvg":23.7593,"epsHigh":24.83,"epsLow":21.77,"numAnalystsRevenue":29,"numAnalystsEps":10,"periodLabel":"0y","sourcePeriodEnd":"2026-12-31","yearAgoEps":23.03,"yearAgoRevenue":309064000000,"reportedCurrency":"DKK","earningsCurrency":"DKK","revenueCurrency":"DKK"}
+    ]
+  },
+  "RIO.L": {
+    "source": "yfinance",
+    "data": [
+      {"symbol":"RIO.L","date":"2027-12-31","revenueLow":58226102990,"revenueHigh":69659000000,"revenueAvg":61869469550,"ebitdaLow":null,"ebitdaHigh":null,"ebitdaAvg":null,"ebitLow":null,"ebitHigh":null,"ebitAvg":null,"netIncomeLow":null,"netIncomeHigh":null,"netIncomeAvg":null,"sgaExpenseLow":null,"sgaExpenseHigh":null,"sgaExpenseAvg":null,"epsAvg":7.4398,"epsHigh":8.66,"epsLow":5.69614,"numAnalystsRevenue":21,"numAnalystsEps":20,"periodLabel":"+1y","sourcePeriodEnd":"2027-12-31","yearAgoEps":8.06335,"yearAgoRevenue":62196488060,"reportedCurrency":"USD","earningsCurrency":"USD","revenueCurrency":"USD"},
+      {"symbol":"RIO.L","date":"2026-12-31","revenueLow":59028000000,"revenueHigh":68768000000,"revenueAvg":62196488060,"ebitdaLow":null,"ebitdaHigh":null,"ebitdaAvg":null,"ebitLow":null,"ebitHigh":null,"ebitAvg":null,"netIncomeLow":null,"netIncomeHigh":null,"netIncomeAvg":null,"sgaExpenseLow":null,"sgaExpenseHigh":null,"sgaExpenseAvg":null,"epsAvg":8.06335,"epsHigh":9.15,"epsLow":6.83316,"numAnalystsRevenue":21,"numAnalystsEps":20,"periodLabel":"0y","sourcePeriodEnd":"2026-12-31","yearAgoEps":6.692,"yearAgoRevenue":57638000000,"reportedCurrency":"USD","earningsCurrency":"USD","revenueCurrency":"USD"}
+    ]
+  }
+}
