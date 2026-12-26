@@ -145,6 +145,7 @@
     "check:opacite-jetons": "node scripts/check-opacite-jetons.mjs",
     "check:devise-comptes": "node scripts/check-devise-comptes.mjs",
     "check:devise-estimations": "node scripts/check-devise-estimations.mjs",
+    "check:ratios-retenus": "node scripts/check-ratios-retenus.mjs",
     "start": "vite preview --host 0.0.0.0 --port $PORT",
     "smoke": "node scripts/smoke-pages.mjs"
   },

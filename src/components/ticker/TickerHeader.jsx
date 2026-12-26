@@ -11,6 +11,7 @@ import {
 import { formatDateRelative } from '../../utils/date';
 import { previousCloseNotice } from '../../utils/tickerData';
 import { accountsCurrencyOf } from '../../utils/accountsCurrency';
+import { withheldRatioTitle } from '../../utils/withheldRatios';
 import { minorUnitName } from '../coverage/labels';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import YearRangeLine from '../prices/YearRangeLine';
@@ -302,9 +303,10 @@ export default function TickerHeader({ symbol }) {
                 title={
                   ratiosError
                     ? 'Ratios injoignables pour le moment'
-                    : ratios?.peTtm == null
+                    : withheldRatioTitle(ratios, 'peTtm', 'P/E') ??
+                      (ratios?.peTtm == null
                     ? 'P/E non servi par la source pour ce titre'
-                    : undefined
+                    : undefined)
                 }
               >
                 {ratiosError ? '—' : formatNumber(ratios?.peTtm ?? null, 1)}

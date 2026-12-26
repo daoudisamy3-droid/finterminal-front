@@ -46,6 +46,7 @@ import {
 } from '../../components/valuation/labels';
 import { formatNumber, formatPercent, formatCurrency } from '../../utils/format';
 import { evEbitdaMultiple } from '../../utils/infoAmounts';
+import { withheldRatioNote } from '../../utils/withheldRatios';
 import { signTone } from '../../utils/signTone';
 import { formatDateShort } from '../../utils/date';
 
@@ -173,16 +174,23 @@ function MultiplesView({ upperSymbol }) {
   }
 
   // CARTE 1 — Valorisation
+  // Un ratio retiré par le back pour devises mêlées dit pourquoi (F164) :
+  // NVO en retire huit, qui s'affichaient « — » sans un mot.
+  const withheld = (field, value) => withheldRatioNote(ratios, field, value);
   const evEbitda = evEbitdaMultiple(ratios);
   const valuationMetrics = ratios
     ? [
-        { label: 'P/E TTM', value: num(ratios.peTtm) },
-        { label: 'P/E Forward', value: num(ratios.peForward) },
-        { label: 'P/B', value: num(ratios.pb) },
-        { label: 'P/S', value: num(ratios.ps) },
+        { label: 'P/E TTM', value: num(ratios.peTtm), note: withheld('peTtm') },
+        { label: 'P/E Forward', value: num(ratios.peForward), note: withheld('peForward') },
+        { label: 'P/B', value: num(ratios.pb), note: withheld('pb') },
+        { label: 'P/S', value: num(ratios.ps), note: withheld('ps') },
         { label: 'PEG', value: num(ratios.peg, 2) },
-        { label: 'EV/EBITDA', value: num(evEbitda.value), note: evEbitda.note },
-        { label: 'EV/Revenue', value: num(ratios.evRevenue) },
+        {
+          label: 'EV/EBITDA',
+          value: num(evEbitda.value),
+          note: evEbitda.note ?? withheld('evEbitda', evEbitda.value),
+        },
+        { label: 'EV/Revenue', value: num(ratios.evRevenue), note: withheld('evRevenue') },
         { label: 'Beta (5A)', value: num(quote?.beta || ratios.beta, 2) },
       ]
     : [];
@@ -233,8 +241,9 @@ function MultiplesView({ upperSymbol }) {
                   decimals: 2,
                 })
               : '—',
+          note: withheld('dividendYield'),
         },
-        { label: 'Payout Ratio', value: pct(ratios.payoutRatio) },
+        { label: 'Payout Ratio', value: pct(ratios.payoutRatio), note: withheld('payoutRatio') },
         {
           label: 'Croissance 5A',
           value: growth
