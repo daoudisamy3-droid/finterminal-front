@@ -435,8 +435,15 @@ export function itemsView(payload) {
       peTrailing: numberCell(item, 'pe_trailing', 2),
       forwardPe: numberCell(item, 'forward_pe', 2),
       priceToBook: numberCell(item, 'price_to_book', 2),
-      epsTrailing12m: currencyCell(item, 'eps_trailing_12m', priceUnit),
-      bookValuePerShare: currencyCell(item, 'book_value_per_share', priceUnit),
+      // F164-2 : BPA et actif net par action sont dans l'unité MAJEURE de la
+      // cotation, jamais dans sa sous-unité. Mesuré sur les 14 lignes à
+      // sous-unité de la fixture (LSE, JNB) : cours / 100 ÷ BPA = le P/E servi
+      // et cours / 100 ÷ actif net = le P/B servi, à la 6e décimale (SHEL.L :
+      // 10,547 ; BHG.JO : 21,932). Écrire « GBp » à côté d'un BPA en livres le
+      // faussait d'un facteur 100. L'unité majeure est celle que la source sert
+      // pour la capitalisation ; si elle ne la sert pas, montant nu.
+      epsTrailing12m: currencyCell(item, 'eps_trailing_12m', perShareUnit(priceUnit, capUnit, capRule)),
+      bookValuePerShare: currencyCell(item, 'book_value_per_share', perShareUnit(priceUnit, capUnit, capRule)),
       dividendYieldPct: percentCell(item, 'dividend_yield_pct'),
       volume: numberCell(item, 'volume', 0),
       averageVolume3m: numberCell(item, 'average_volume_3m', 0),
@@ -472,6 +479,17 @@ function cell(item, field, display) {
 
 function numberCell(item, field, decimals) {
   return cell(item, field, (value) => formatNumber(value, decimals));
+}
+
+/**
+ * Unité d'un montant par action. Cotation en sous-unité (la règle servie
+ * `unite_majeure_mesuree` le dit) : l'unité majeure servie pour la
+ * capitalisation. Toute autre cotation : son propre code.
+ */
+export function perShareUnit(priceUnit, capUnit, capRule) {
+  // La règle SERVIE dit si la cotation est en sous-unité (aucune table ici).
+  if (capRule === 'unite_majeure_mesuree') return capUnit ?? null;
+  return priceUnit ?? null;
 }
 
 function currencyCell(item, field, unit) {
