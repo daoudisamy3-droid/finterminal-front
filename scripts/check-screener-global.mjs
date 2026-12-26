@@ -85,6 +85,7 @@ import {
   filterDisplay,
   filtersAppliedView,
   itemsView,
+  perShareUnit,
   optionsView,
   paginationView,
   reasonFor,
@@ -456,6 +457,56 @@ check(
   JNB.unmeasuredCapUnits,
   0
 );
+
+// F164-2 — BPA ET ACTIF NET PAR ACTION : l'unité MAJEURE, jamais la sous-unité.
+console.log('\nBPA et actif net par action d’une cotation en sous-unité (F164-2)');
+
+// La mesure, rejouée sur la fixture de la vraie route : cours/100 ÷ BPA = P/E
+// servi, cours/100 ÷ actif net = P/B servi, donc ces deux montants sont en
+// unité majeure. Quatorze lignes à sous-unité, aucune ne fait exception.
+const subUnitRaw = [...body('lse_minor_unit').items, ...body('jnb_minor_unit').items].filter(
+  (i) => ['GBp', 'ZAc'].includes(i.price_unit)
+);
+const near = (a, b) => Math.abs(a - b) <= 1e-4 * Math.abs(b);
+check(
+  'cours/100 ÷ BPA = P/E servi, sur chaque ligne à sous-unité qui porte les deux',
+  subUnitRaw
+    .filter((i) => i.eps_trailing_12m > 0 && i.pe_trailing)
+    .every((i) => near(i.price / 100 / i.eps_trailing_12m, i.pe_trailing)),
+  true
+);
+check(
+  'cours/100 ÷ actif net = P/B servi, idem',
+  subUnitRaw
+    .filter((i) => i.book_value_per_share > 0 && i.price_to_book)
+    .every((i) => near(i.price / 100 / i.book_value_per_share, i.price_to_book)),
+  true
+);
+check('plus de dix lignes à sous-unité rejouées', subUnitRaw.length >= 10, true);
+
+check('SHEL.L : le cours reste en GBp', plain(shel.priceDisplay).endsWith('GBp'), true);
+check('SHEL.L : le BPA est écrit en livres (£)', plain(shel.epsTrailing12m.display).startsWith('£'), true);
+check('SHEL.L : le BPA n’est PAS écrit en GBp', plain(shel.epsTrailing12m.display).includes('GBp'), false);
+check(
+  'SHEL.L : l’actif net par action est écrit en livres (£)',
+  plain(shel.bookValuePerShare.display).startsWith('£'),
+  true
+);
+check('BHG.JO : le BPA est écrit en ZAR, pas en ZAc', plain(JNB.rows[0].epsTrailing12m.display).endsWith('ZAR'), true);
+check('BHG.JO : l’actif net est écrit en ZAR', plain(JNB.rows[0].bookValuePerShare.display).endsWith('ZAR'), true);
+check(
+  'la fourchette sur 52 semaines garde l’unité du cours',
+  plain(shel.fiftyTwoWeekHigh.display).endsWith('GBp'),
+  true
+);
+check('une cotation hors sous-unité garde sa devise (TYT.L, yen)', plain(tytEps(LSE)).includes('¥'), true);
+check('règle « mesurée » mais capitalisation sans unité : montant nu, jamais la sous-unité', perShareUnit('ZAc', null, 'unite_majeure_mesuree'), null);
+check('unité majeure mesurée : reprise telle quelle', perShareUnit('ILA', 'ILS', 'unite_majeure_mesuree'), 'ILS');
+check('cotation ordinaire : son code', perShareUnit('EUR', 'EUR', 'devise_de_cotation'), 'EUR');
+check('cotation sans code : montant nu', perShareUnit(null, null, null), null);
+function tytEps(view) {
+  return view.rows.find((row) => row.symbol === 'TYT.L').epsTrailing12m.display;
+}
 
 // LA LIGNE QUI N'A PAS D'UNITÉ MESURÉE — et c'est le cas NORMAL, pas un
 // cas limite : toute cotation hors sous-unité est dans ce cas.
