@@ -315,6 +315,20 @@ export function industryView(payload) {
  * porte sur l'histoire COMPLÈTE, la courbe sur ce qui a été servi. Les
  * confondre ferait lire un percentile comme calculé sur la fenêtre affichée.
  */
+/**
+ * Une valeur de la valorisation du marché, avec l'unité SERVIE (F166, Z1-13 et
+ * Z6-7 de l'audit du 2026-12-25) : `percent` pour les deux rendements du
+ * S&P 500 (déjà en pour cent, 1,23 = 1,23 %), `ratio` pour le CAPE et le P/E.
+ * Avant, tout passait par un nombre nu : « 1,23 » à côté d'un CAPE « 39,85 ».
+ * Une unité inconnue reste un nombre nu, sans suffixe deviné.
+ */
+export function valuationValueText(value, unit) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  if (unit === 'percent') return `${formatNumber(value, 2)} %`;
+  if (unit === 'ratio') return `${formatNumber(value, 2)} ×`;
+  return formatNumber(value, 2);
+}
+
 export function valuationSeriesView(block) {
   if (!block) return null;
   const rows = Array.isArray(block.series) ? [...block.series] : [];

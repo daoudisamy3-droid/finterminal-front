@@ -1,5 +1,5 @@
 import { useMarketColors, pnlTextHex } from '../markets/colors';
-import { formatMacroValue, formatObservationDate } from './labels';
+import { formatMacroValue, formatObservationDate, gdpView } from './labels';
 import MomentumBlock from './MomentumBlock';
 import { momentumView } from '../../utils/macroMomentum';
 
@@ -61,24 +61,45 @@ function DualValue({ left, right }) {
   );
 }
 
+// Les deux PIB ne mesurent pas la même chose (glissement annuel contre
+// trimestre annualisé) : chaque valeur porte sa mesure, et le pied de carte dit
+// qu'ils ne se comparent pas. Le libellé servi complet reste en infobulle.
 export function GdpCard({ euEntry, usEntry }) {
+  const C = useMarketColors();
+  const sides = [
+    { label: 'Zone Euro', view: gdpView(euEntry) },
+    { label: 'États-Unis', view: gdpView(usEntry) },
+  ];
+  const differ = sides.every((s) => s.view.measure) && sides[0].view.measure !== sides[1].view.measure;
   return (
     <Card>
-      <Label>Croissance PIB</Label>
-      <DualValue
-        left={{
-          label: 'Zone Euro',
-          value: euEntry?.value,
-          date: euEntry?.date,
-          format: 'percent_signed',
-        }}
-        right={{
-          label: 'États-Unis',
-          value: usEntry?.value,
-          date: usEntry?.date,
-          format: 'percent_signed',
-        }}
-      />
+      <Label>Croissance du PIB réel</Label>
+      <div className="grid grid-cols-2 gap-2">
+        {sides.map(({ label, view }) => (
+          <div key={label} title={view.servedLabel ?? undefined}>
+            <div
+              className="text-[20px] font-semibold leading-tight"
+              style={{ color: C.textPrimary, letterSpacing: '-0.02em' }}
+            >
+              {formatMacroValue(view.value, 'percent_signed')}
+            </div>
+            <div className="text-[11px]" style={{ color: C.textTertiary }}>
+              {label}
+              {view.measure ? ` · ${view.measure}` : ''}
+            </div>
+            {view.dateText && (
+              <div className="text-[10px]" style={{ color: C.textTertiary }}>
+                {view.dateText}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      {differ && (
+        <div className="text-[10px]" style={{ color: C.textTertiary }}>
+          Deux mesures différentes : elles ne se comparent pas directement.
+        </div>
+      )}
     </Card>
   );
 }

@@ -67,6 +67,48 @@ const MONTHS_FR = [
   'Déc',
 ];
 
+/**
+ * Ce que mesure chaque PIB servi, lu sur son `series_id` (F166, constats Z1-4 et
+ * Z4-3 de l'audit du 2026-12-25). Les deux tableaux de bord ne mesurent pas la
+ * même chose, et leur `label` servi le dit (relu au MCP le 2026-12-27) :
+ * zone euro « glissement annuel » (1,29 au T3 2026), États-Unis « taux
+ * trimestriel annualisé » (4,30 au même trimestre). Sous un titre unique, le
+ * lecteur comparait un rythme d'un trimestre multiplié par quatre à une
+ * croissance sur un an. Les deux séries sont TRIMESTRIELLES, datées au premier
+ * jour du trimestre (`2026-07-01`), qui s'écrivait « Juil 2026 ».
+ *
+ * La série BCE se reconnaît à sa FORME, pas à son identifiant exact : le gel du
+ * 2026-09-17 sert `…I9…` (zone à 20), la production du 2026-12-27 `…I10…`
+ * (zone à 21). `MNA.Q` = comptes nationaux trimestriels, `.GY` = croissance
+ * sur un an, dans la nomenclature de la BCE.
+ */
+export const GDP_MEASURES = [
+  { test: (id) => /^MNA\.Q\..*\.GY$/.test(id), measure: 'sur un an', frequency: 'quarterly' },
+  { test: (id) => id === 'A191RL1Q225SBEA', measure: 'trimestre annualisé', frequency: 'quarterly' },
+];
+
+/**
+ * Vue d'un PIB servi. Un `series_id` inconnu ne reçoit pas de mesure devinée :
+ * on affiche le `label` servi tel quel, et la date reste au mois.
+ */
+export function gdpView(entry) {
+  if (!entry) return { value: null, measure: null, dateText: null, servedLabel: null };
+  const id = typeof entry.series_id === 'string' ? entry.series_id : '';
+  const known = GDP_MEASURES.find((g) => g.test(id)) ?? null;
+  const servedLabel = typeof entry.label === 'string' && entry.label.trim() ? entry.label.trim() : null;
+  let dateText = entry.date ? formatObservationDate(entry.date) : null;
+  const m = /^(\d{4})-(\d{2})/.exec(entry.date ?? '');
+  if (known?.frequency === 'quarterly' && m) {
+    dateText = `T${Math.floor((Number(m[2]) - 1) / 3) + 1} ${m[1]}`;
+  }
+  return {
+    value: entry.value ?? null,
+    measure: known ? known.measure : servedLabel,
+    dateText,
+    servedLabel,
+  };
+}
+
 export function formatObservationDate(dateStr) {
   if (!dateStr) return '—';
   // Quarterly: "2026-Q1"

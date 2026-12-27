@@ -33,7 +33,9 @@ function spreadSign(value) {
 export function situationCards(euData, usData) {
   return [
     card('ecb', 'Taux directeur BCE', euData?.ecb_main_rate, percent, (e) => [day(e.date), overYear(e)]),
-    card('fed', 'Taux des Fed Funds', usData?.fed_funds_rate, percent, (e) => [monthText(e.date), overYear(e)]),
+    // FEDFUNDS est une MOYENNE MENSUELLE (label servi « … (moyenne mensuelle) ») :
+    // à côté du taux BCE du jour, le titre doit le dire (Z4-10, audit 2026-12-25).
+    card('fed', 'Fed Funds, moyenne du mois', usData?.fed_funds_rate, percent, (e) => [monthText(e.date), overYear(e)]),
     card('hicp', 'Inflation zone euro', euData?.hicp, percent, (e) => [
       monthText(e.date),
       `${points(e.value - ECB_TARGET_PCT)} par rapport à la cible BCE de ${percent(ECB_TARGET_PCT)}`,

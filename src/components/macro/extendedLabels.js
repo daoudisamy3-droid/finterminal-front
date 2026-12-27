@@ -228,6 +228,38 @@ export const UNIT_SUFFIXES = {
   usd_per_metric_ton: '$/t',
 };
 
+/**
+ * Séries qui sont une DIFFÉRENCE de deux taux : elles se lisent en points, pas
+ * en pourcentage (F166, constat Z4-1 de l'audit du 2026-12-25).
+ *
+ * Le back les sert encore sous `unit: "percent"` (`macro_extended.py`,
+ * `SPREAD_10Y_3M`, `SPREAD_10Y_2Y`, les six OAS ICE BofA, `BAA10Y`, `AAA10Y` ;
+ * D268 a corrigé les courbes, pas ces dix-là). Mesuré au MCP le 2026-12-27 :
+ * T10Y2Y servi 0,19 le 24/12, différence du 10 ans et du 2 ans — la tuile
+ * écrivait « 0,19 % » sous un « +0,05 pt » de variation. Seule une unité
+ * `percent` est requalifiée : toute autre unité servie, `percentage_points`
+ * comprise, passe telle quelle, et cette table ne sert plus à rien le jour où
+ * le back sert la bonne.
+ */
+export const DIFFERENCE_SERIES = new Set([
+  'spread_10y_2y',
+  'spread_10y_3m',
+  'ig_oas',
+  'bbb_oas',
+  'high_yield_spread',
+  'ccc_oas',
+  'em_corp_oas',
+  'euro_hy_oas',
+  'aaa_spread_10y',
+  'baa_spread_10y',
+]);
+
+/** L'unité à afficher : celle servie, sauf un « percent » sur une différence. */
+export function displayUnit(key, servedUnit) {
+  if (servedUnit === 'percent' && DIFFERENCE_SERIES.has(key)) return 'percentage_points';
+  return servedUnit ?? null;
+}
+
 /** Horizons de comparaison servis par le back, dans l'ordre d'affichage. */
 export const CHANGE_HORIZONS = [
   { key: '3mo', label: '3 mois' },

@@ -15,7 +15,8 @@ describe('bandeau Situation macro (F81)', () => {
   it('quatre mesures datées, aucun qualificatif', () => {
     const { container } = render(<MacroSituationBanner euData={FX.eu.data} usData={FX.us.data} />);
     expect(text('ecb')).toBe('Taux directeur BCE2,50 %Au 17/09/2026+0,50 pts sur un an');
-    expect(text('fed')).toBe('Taux des Fed Funds3,63 %août 2026-0,70 pts sur un an');
+    // F166 (Z4-10) : FEDFUNDS est une moyenne mensuelle, le titre le dit désormais.
+    expect(text('fed')).toBe('Fed Funds, moyenne du mois3,63 %août 2026-0,70 pts sur un an');
     expect(text('hicp')).toContain('+1,20 pts par rapport à la cible BCE de 2,00 %');
     expect(text('spread')).toBe('Taux US 10 ans − 2 ans+0,27 ptsAu 16/09/2026Écart positif');
     expect(container.textContent).not.toMatch(JUGEMENTS);
