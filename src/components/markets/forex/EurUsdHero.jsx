@@ -23,6 +23,11 @@ export default function EurUsdHero({ data }) {
     }
   }
 
+  const served = pair?.position_in_52w_pct;
+  const position = typeof served === 'number' && Number.isFinite(served)
+    ? Math.max(0, Math.min(100, served))
+    : null;
+
   if (!pair) {
     return (
       <div
@@ -132,20 +137,24 @@ export default function EurUsdHero({ data }) {
             className="relative h-1.5 rounded-full overflow-hidden"
             style={{ backgroundColor: veil(6), width: '100%', maxWidth: '260px' }}
           >
-            <div
-              className="absolute inset-y-0 left-0"
-              style={{
-                width: `${Math.max(0, Math.min(100, pair.position_in_52w_pct ?? 0))}%`,
-                backgroundColor: C.amber,
-              }}
-            />
-            <div
-              className="absolute top-1/2 -translate-y-1/2 w-0.5 h-2.5"
-              style={{
-                backgroundColor: C.textPrimary,
-                left: `calc(${Math.max(0, Math.min(100, pair.position_in_52w_pct ?? 0))}% - 1px)`,
-              }}
-            />
+            {/* F167 : position non servie = barre absente, jamais tracée au plus bas */}
+            {position !== null && (
+              <>
+                <div
+                  data-testid="plage-remplissage"
+                  className="absolute inset-y-0 left-0"
+                  style={{ width: `${position}%`, backgroundColor: C.amber }}
+                />
+                <div
+                  data-testid="plage-repere"
+                  className="absolute top-1/2 -translate-y-1/2 w-0.5 h-2.5"
+                  style={{
+                    backgroundColor: C.textPrimary,
+                    left: `calc(${position}% - 1px)`,
+                  }}
+                />
+              </>
+            )}
           </div>
           <div
             className="mt-2 flex justify-between text-[10px] font-mono"
@@ -174,8 +183,10 @@ export default function EurUsdHero({ data }) {
             className="text-[14px] font-medium"
             style={{ color: C.textPrimary }}
           >
-            {pair.position_in_52w_pct !== null && pair.position_in_52w_pct !== undefined
-              ? `${formatNumber(pair.position_in_52w_pct, 0)} % du haut`
+            {/* Le back sert la position depuis le PLUS BAS (0 = plus bas, 100 = plus haut) :
+                EUR/USD à 1,0830 pour 1,0821-1,2044 = 0,7, près du bas, pas « du haut ». */}
+            {position !== null
+              ? `${formatNumber(position, 0)} % de la plage, depuis le plus bas`
               : '—'}
           </div>
         </div>
