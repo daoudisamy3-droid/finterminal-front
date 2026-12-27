@@ -4,16 +4,36 @@ import { useTickerDividendsList } from '../../hooks/useTickerDividendsList';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import { formatCurrency } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
+import {
+  daysFrom,
+  dividendFrequencyLabel,
+  inDaysText,
+  lastExDividend,
+  nextExDividend,
+  paymentStatus,
+  todayOf,
+} from '../../utils/dividendCalendar';
+
+// F165 : le plus proche à venir (jour même compris), sinon le dernier détaché ;
+// « versé » seulement quand la date de versement servie est passée.
+function statusText(div, isFuture, today) {
+  if (isFuture) return `Détachement ${inDaysText(daysFrom(today, div.date.slice(0, 10)))}`;
+  const pay = paymentStatus(div, today);
+  if (pay.status === 'paid') return `Versé le ${formatDateShort(pay.date)}`;
+  if (pay.status === 'pending') return `Détaché, versement le ${formatDateShort(pay.date)}`;
+  return 'Détaché ; date de versement non servie par la source';
+}
 
 export default function NextDividendCard({ symbol, currency = null }) {
   const { data: dividends, isLoading } = useTickerDividendsList(symbol);
+  const today = todayOf();
 
-  const nextDiv = useMemo(() => {
-    if (!dividends || dividends.length === 0) return null;
-    const now = new Date();
-    const future = dividends.find((d) => new Date(d.date) >= now);
-    return future || dividends[0];
-  }, [dividends]);
+  const view = useMemo(() => {
+    const next = nextExDividend(dividends, today);
+    if (next) return { div: next, isFuture: true };
+    const last = lastExDividend(dividends, today);
+    return last ? { div: last, isFuture: false } : null;
+  }, [dividends, today]);
 
   if (isLoading) {
     return (
@@ -23,7 +43,7 @@ export default function NextDividendCard({ symbol, currency = null }) {
     );
   }
 
-  if (!nextDiv) {
+  if (!view) {
     return (
       <div className="bg-bg-card border border-border rounded-card p-5">
         <div className="flex items-center gap-2 mb-3">
@@ -39,17 +59,15 @@ export default function NextDividendCard({ symbol, currency = null }) {
     );
   }
 
-  const isFuture = new Date(nextDiv.date) >= new Date();
-  const daysUntil = Math.ceil(
-    (new Date(nextDiv.date) - new Date()) / (1000 * 60 * 60 * 24)
-  );
+  const { div: nextDiv, isFuture } = view;
+  const frequency = dividendFrequencyLabel(nextDiv.frequency);
 
   return (
     <div className="bg-bg-card border border-border rounded-card p-5">
       <div className="flex items-center gap-2 mb-3">
         <Coins size={16} strokeWidth={1.5} className="text-text-secondary" />
         <h3 className="text-xxs uppercase tracking-wider text-text-tertiary">
-          {isFuture ? 'Prochain dividende' : 'Dernier dividende versé'}
+          {isFuture ? 'Prochain dividende' : 'Dernier dividende détaché'}
         </h3>
       </div>
       <div className="mb-4">
@@ -57,10 +75,8 @@ export default function NextDividendCard({ symbol, currency = null }) {
           {formatCurrency(nextDiv.amount, currency)}
         </div>
         <div className="text-sm text-text-secondary font-mono">
-          {nextDiv.frequency ? `${nextDiv.frequency} • ` : ''}
-          {isFuture
-            ? `Ex-div dans ${daysUntil} jour${daysUntil > 1 ? 's' : ''}`
-            : 'Versé'}
+          {frequency ? `Versement ${frequency} • ` : ''}
+          {statusText(nextDiv, isFuture, today)}
         </div>
       </div>
       <div className="border-t border-border pt-3 space-y-1.5 text-sm">

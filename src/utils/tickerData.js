@@ -9,6 +9,7 @@ import { eurEquivalentView } from './eurEquivalent.js';
 import { extractBlockChanges } from './blockChanges.js';
 import { circularView } from './proxyCircular.js';
 import { meetingVotesView } from './meetingVotes.js';
+import { dayOf, nextExDividend, todayOf } from './dividendCalendar.js';
 import { proxyContestsView } from './proxyContests.js';
 import { sessionCloseLines } from './sessionClose.js';
 import { formatDateShort } from './date.js';
@@ -285,27 +286,20 @@ export function extractNextEarnings(response) {
   };
 }
 
-export function extractNextDividend(response) {
+export function extractNextDividend(response, now = new Date()) {
   if (!response || !response.data) return null;
   const d = response.data;
 
   const dividends = d.dividends || (Array.isArray(d) ? d : []);
   if (!Array.isArray(dividends) || dividends.length === 0) return null;
 
-  const now = new Date();
-  const futureDivs = dividends
-    .filter((div) => {
-      const exDate = new Date(div.date || div.exDividendDate || div.recordDate);
-      return exDate >= now;
-    })
-    .sort(
-      (a, b) =>
-        new Date(a.date || a.exDividendDate) -
-        new Date(b.date || b.exDividendDate)
-    );
-
-  if (futureDivs.length === 0) return null;
-  const next = futureDivs[0];
+  // Le plus proche à venir, comparé au JOUR : un détachement du jour en fait
+  // partie (F165, Z6-5).
+  const next = nextExDividend(
+    dividends.map((div) => ({ ...div, date: div.date || div.exDividendDate })),
+    todayOf(now)
+  );
+  if (!next) return null;
   return {
     exDate: pick(next, 'date', 'exDividendDate'),
     paymentDate: pick(next, 'paymentDate'),
@@ -560,7 +554,10 @@ function normalizeFundamentalsYF(d, absentLines = null) {
 // `extractDividendsList` : Yahoo sert un dictionnaire date → montant, que la
 // lecture par liste seule laissait de côté (carte vide sur EOG).
 export function computeDividendStats(dividendsResponse, now = new Date()) {
-  const list = extractDividendsList(dividendsResponse); // du plus récent au plus ancien
+  // Du plus récent au plus ancien, détachés seulement : un dividende annoncé
+  // par FMP (date future) n'est ni « le dernier » ni un versement compté (F165).
+  const today = todayOf(now);
+  const list = extractDividendsList(dividendsResponse)?.filter((d) => dayOf(d.date) <= today);
   if (!list || list.length === 0) return null;
 
   const byYear = {};
@@ -929,9 +926,12 @@ export function extractDividendsList(response) {
   let raw = null;
 
   if (d.dividends && Array.isArray(d.dividends)) {
+    // L'ajusté des divisions d'abord (F165, Z2-1) : le brut d'avant une
+    // division fausserait la comparaison à un an et la croissance. Yahoo sert
+    // déjà des montants ajustés.
     raw = d.dividends.map((div) => ({
       date: div.date,
-      amount: parseFloat(div.dividend || div.adjDividend || 0),
+      amount: parseFloat(div.adjDividend ?? div.dividend ?? 0),
       paymentDate: div.paymentDate || null,
       recordDate: div.recordDate || null,
       declarationDate: div.declarationDate || null,
@@ -1028,17 +1028,6 @@ export function extractNextEarningsFromSurprises(response) {
     date: String(next.date).slice(0, 10),
     sourceNote: `Date lue dans l’historique des résultats (${source}) : une seule source, non confirmée`,
   };
-}
-
-export function computeDividendGrowth(dividends, index) {
-  if (!dividends || dividends.length === 0 || index < 0 || index >= dividends.length) return null;
-  const current = dividends[index];
-  const stepBack = current.frequency === 'Quarterly' ? 4 : 1;
-  const previousIdx = index + stepBack;
-  if (previousIdx >= dividends.length) return null;
-  const previous = dividends[previousIdx];
-  if (!previous.amount || previous.amount === 0) return null;
-  return (current.amount - previous.amount) / previous.amount;
 }
 
 export function extractAnalystGrades(response) {

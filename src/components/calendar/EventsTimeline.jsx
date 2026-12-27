@@ -4,6 +4,13 @@ import { useTickerNextEarnings } from '../../hooks/useTickerNextEarnings';
 import { useTickerDividendsList } from '../../hooks/useTickerDividendsList';
 import { formatDateShort } from '../../utils/date';
 import { formatCurrency } from '../../utils/format';
+import {
+  dayOf,
+  daysFrom,
+  dividendTimelineEvents,
+  inDaysText,
+  todayOf,
+} from '../../utils/dividendCalendar';
 
 const HORIZON_DAYS = 90;
 
@@ -32,14 +39,12 @@ export default function EventsTimeline({ symbol, currency = null }) {
   const { data: nextEarnings } = useTickerNextEarnings(symbol);
   const { data: dividends } = useTickerDividendsList(symbol);
 
+  const today = todayOf();
   const events = useMemo(() => {
-    const now = new Date();
-    const horizon = new Date();
-    horizon.setDate(horizon.getDate() + HORIZON_DAYS);
-
     const list = [];
 
-    if (nextEarnings && new Date(nextEarnings.date) <= horizon) {
+    const earningsDay = dayOf(nextEarnings?.date);
+    if (earningsDay && daysFrom(today, earningsDay) <= HORIZON_DAYS) {
       list.push({
         type: 'earnings',
         date: nextEarnings.date,
@@ -55,34 +60,28 @@ export default function EventsTimeline({ symbol, currency = null }) {
       });
     }
 
-    if (dividends && dividends.length > 0) {
-      const futureDivs = dividends.filter(
-        (d) => new Date(d.date) >= now && new Date(d.date) <= horizon
+    // F165 : comparés au jour ; un versement dont le détachement est passé et
+    // un détachement du jour restent dans la frise.
+    dividendTimelineEvents(dividends, today, HORIZON_DAYS).forEach((e) => {
+      list.push(
+        e.type === 'dividend'
+          ? {
+              type: 'dividend',
+              date: e.date,
+              label: 'Date ex-dividende',
+              sublabel: `Montant : ${formatCurrency(e.amount, currency)}`,
+            }
+          : {
+              type: 'payment',
+              date: e.date,
+              label: 'Versement dividende',
+              sublabel: formatCurrency(e.amount, currency),
+            }
       );
-      futureDivs.forEach((d) => {
-        list.push({
-          type: 'dividend',
-          date: d.date,
-          label: 'Date ex-dividende',
-          sublabel: `Montant : ${formatCurrency(d.amount, currency)}`,
-        });
-        if (
-          d.paymentDate &&
-          new Date(d.paymentDate) >= now &&
-          new Date(d.paymentDate) <= horizon
-        ) {
-          list.push({
-            type: 'payment',
-            date: d.paymentDate,
-            label: 'Versement dividende',
-            sublabel: formatCurrency(d.amount, currency),
-          });
-        }
-      });
-    }
+    });
 
-    return list.sort((a, b) => new Date(a.date) - new Date(b.date));
-  }, [nextEarnings, dividends, currency]);
+    return list.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  }, [nextEarnings, dividends, currency, today]);
 
   if (events.length === 0) {
     return (
@@ -108,9 +107,7 @@ export default function EventsTimeline({ symbol, currency = null }) {
         {events.map((event, idx) => {
           const config = EVENT_TYPES[event.type];
           const Icon = config.icon;
-          const daysUntil = Math.ceil(
-            (new Date(event.date) - new Date()) / (1000 * 60 * 60 * 24)
-          );
+          const daysUntil = daysFrom(today, String(event.date).slice(0, 10));
 
           return (
             <div
@@ -137,7 +134,7 @@ export default function EventsTimeline({ symbol, currency = null }) {
                     {formatDateShort(event.date)}
                   </span>
                   <span className="text-text-tertiary text-xs">
-                    (dans {daysUntil} jour{daysUntil > 1 ? 's' : ''})
+                    ({inDaysText(daysUntil)})
                   </span>
                 </div>
                 <div className="text-sm text-text-primary">{event.label}</div>
