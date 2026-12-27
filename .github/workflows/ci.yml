@@ -1,4 +1,4 @@
-# Contrôle automatique de chaque PR du front (et de main).
+# Contrôle automatique de chaque PR du front.
 # Trois signaux, tous lus par leur CODE DE SORTIE (voir CLAUDE.md) :
 #   1. npm run build        — la syntaxe et l'assemblage, que les check:* ne voient pas ;
 #   2. tous les check:*     — énumérés depuis package.json, la seule liste qui fait foi ;
@@ -6,8 +6,21 @@
 name: CI
 on:
   pull_request:
-  push:
-    branches: [main]
+  # `push: [main]` a été RETIRÉ le 27/12/2026, et c'est la moitié de la facture.
+  #
+  # Mesuré sur les runs du mois : **50 sur 100 étaient des `push` sur `main`**,
+  # déclenchés juste après la fusion, sur l'arbre que le passage de la PR venait
+  # de valider. Les fusions sont des squash immédiats et l'historique est
+  # linéaire : le second passage ne protégeait d'aucun cas réel et coûtait
+  # exactement autant.
+  #
+  # Ce qui a rendu la mesure urgente : du 01 au 27/12/2026, les deux dépôts ont
+  # consommé ~8 800 minutes pour une enveloppe gratuite de 2 000 par mois (dépôts
+  # PRIVÉS, donc facturés), dont ~2 800 pour ce seul dépôt sur 260 passages.
+  # GitHub a fini par refuser de DÉMARRER les jobs — un échec en 3 secondes, sans
+  # runner et sans aucune étape, lisible seulement dans les annotations du
+  # check-run. Le back avait retiré ce même déclencheur le 03/12 pour la même
+  # raison, et son commentaire porte la mesure d'alors.
 jobs:
   verifier:
     runs-on: ubuntu-latest
