@@ -61,7 +61,7 @@ export default function PetroleumSection({ id, title, visible }) {
       skeletonHeight={460}
       emptyReason="Aucun tableau servi par le rapport pétrolier de l’EIA."
     >
-      {view && (
+      {view?.state === 'ok' && (
         <div className="space-y-2.5">
           {view.blocks.map((block) => (
             <div key={block.id}>

@@ -57,7 +57,7 @@ export default function GasStorageSection({ id, title, visible }) {
       skeletonHeight={520}
       emptyReason="Aucune région servie par le rapport gazier de l’EIA."
     >
-      {view && (
+      {view?.state === 'ok' && (
         <div className="space-y-2.5">
           <NoSumNote>{GAS_NO_SUM_NOTE}</NoSumNote>
 
