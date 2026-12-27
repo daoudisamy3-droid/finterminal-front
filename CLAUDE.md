@@ -2167,6 +2167,18 @@ Les cartes des multiples n'ont plus de teinte sur un NIVEAU (PEG, ROE, marge net
 
 `computeDividendStats` passe par `extractDividendsList`, qui lit les deux formes (liste FMP, dictionnaire Yahoo). La croissance sur 5 ans compare les totaux versés de deux années civiles TERMINÉES, écrits sous la case (EOG : 1,41 $ en 2020, 3,95 $ en 2025, +22,8 %/an ; avec l'année en cours en arrivée, -14,2 %) ; année de départ égale à la première de l'historique, ou une des deux sans versement : « — » et sa raison. L'année en cours sans versement n'interrompt pas la série ; zéro année se dit « 0 an ». `check:dividendes-valorisation`, `tests/dividendesValorisation.test.jsx`, fixture des vraies routes `dividendes_valorisation_2026_12_06.json`.
 
+### Fiche — les dividendes comparés au jour, et à un an (F165)
+
+Audit d'affichage du 25/12 (Z2-2, Z6-1, Z6-3, Z6-4, Z6-5, Z2-1, Z5-6). `utils/dividendCalendar.js` (pur) porte toutes les règles ; `DividendHistoryTable`, `NextDividendCard`, `EventsTimeline`, `extractNextDividend` (Synthèse) et `computeDividendStats` (Valorisation) le lisent. Règles :
+- **Tout se compare au JOUR** (`todayOf`, `dayOf`, `daysFrom`), jamais à l'instant : `new Date('2026-12-01')` est minuit UTC, donc « passé » dès 01 h à Paris, et un détachement du jour sortait de la carte et de la frise. Le jour même compte comme à venir (« aujourd’hui »).
+- **« Δ sur un an » compare au versement détaché un an plus tôt, à 45 jours près** (`yearAgoComparison`), jamais au versement précédent : RIO comparait son solde d'août 2026 (2,11 $) à son acompte de mars (−16,9 %) au lieu du solde d'août 2025 (1,48 $, +42,6 %). Sans pendant dans la fenêtre (exceptionnel, historique trop court), « — ». La date et le montant comparés sont au survol.
+- **« Versé » seulement après la date de versement servie** (`paymentStatus`) ; entre les deux, « Détaché, versement le … » ; Yahoo ne sert aucune date de versement : « date de versement non servie par la source ». Le titre dit « Dernier dividende détaché ».
+- **Le prochain est le PLUS PROCHE à venir** (`nextExDividend`), jamais le premier d'une liste du plus récent au plus ancien ; un dividende annoncé (date future, FMP) n'est jamais « le dernier » de la carte Dividendes de Valorisation (`computeDividendStats` ne garde que les détachés).
+- **La frise place chaque détachement ET chaque versement sur sa propre date** (`dividendTimelineEvents`) : un versement dont le détachement est passé y reste.
+- **`adjDividend` avant `dividend`** dans `extractDividendsList` : le brut d'avant une division fausserait la comparaison et la croissance ; Yahoo sert déjà des montants ajustés, la note sous l'historique le dit.
+- Fréquence FMP traduite (`DIVIDEND_FREQUENCIES`), code inconnu tu.
+`check:dividendes-fiche`, `tests/dividendesFiche.test.jsx` ; fixture de la vraie route (RIO, EOG, O) et du MCP de production (KO, seule forme FMP), une division DÉRIVÉE : `gen_dividendes_fiche_2026_12_27.py`.
+
 ### Positions courtes — la variation sans teinte (F85)
 
 La variation des ventes à découvert (carte et graphique de Détention › Vente à découvert) garde la couleur du texte : une hausse sortait en rouge et une baisse en vert, un jugement sans source. Le sens est porté par la flèche et le signe. La rupture de série est un avertissement (ambre, trait de repère neutre), pas une perte. `check:couleurs-sans-source`, `tests/ventesADecouvertSansTeinte.test.jsx`, fixture de la vraie route `short_interest_teintes_2026_12_06.json` (`gen_short_interest_teintes_2026_12_06.py` : TMDX, EOG, GORO).

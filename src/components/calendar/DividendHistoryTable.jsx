@@ -1,6 +1,6 @@
 import { useTickerDividendsList } from '../../hooks/useTickerDividendsList';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
-import { computeDividendGrowth } from '../../utils/tickerData';
+import { yearAgoComparison } from '../../utils/dividendCalendar';
 import { formatCurrency, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 
@@ -51,14 +51,14 @@ export default function DividendHistoryTable({ symbol, currency = null }) {
                 Montant
               </th>
               <th className="text-right text-xxs uppercase tracking-wider text-text-tertiary font-medium py-2 px-3">
-                Δ vs N-1
+                Δ sur un an
               </th>
             </tr>
           </thead>
           <tbody>
             {recent.map((div, idx) => {
-              const realIndex = dividends.indexOf(div);
-              const growth = computeDividendGrowth(dividends, realIndex);
+              const comparison = yearAgoComparison(dividends, idx);
+              const growth = comparison?.rate ?? null;
               const growthColor =
                 growth === null
                   ? 'text-text-tertiary'
@@ -85,6 +85,11 @@ export default function DividendHistoryTable({ symbol, currency = null }) {
                   </td>
                   <td
                     className={`py-2 px-3 text-right font-mono text-[13px] font-tabular ${growthColor}`}
+                    title={
+                      comparison
+                        ? `Comparé au ${formatDateShort(comparison.previousDate)} : ${formatCurrency(comparison.previousAmount, currency)}`
+                        : 'Aucun versement détaché un an plus tôt, à 45 jours près'
+                    }
                   >
                     {growth !== null
                       ? formatPercent(growth, {
@@ -100,6 +105,11 @@ export default function DividendHistoryTable({ symbol, currency = null }) {
           </tbody>
         </table>
       </div>
+      <p className="px-4 py-2 border-t border-border text-xxs text-text-tertiary">
+        Montants ajustés des divisions d’actions. « Δ sur un an » compare au
+        versement détaché un an plus tôt, à 45 jours près (un solde à un solde,
+        un acompte à un acompte) ; sans pendant, « — ».
+      </p>
     </div>
   );
 }

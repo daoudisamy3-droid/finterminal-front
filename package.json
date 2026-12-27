@@ -61,6 +61,7 @@
     "check:dette-fonds-propres": "node scripts/check-dette-fonds-propres.mjs",
     "check:couleurs-sans-source": "node scripts/check-couleurs-sans-source.mjs",
     "check:dividendes-valorisation": "node scripts/check-dividendes-valorisation.mjs",
+    "check:dividendes-fiche": "node scripts/check-dividendes-fiche.mjs",
     "check:exclusions": "node scripts/check-exclusions.mjs",
     "check:macro-regime": "node scripts/check-macro-regime.mjs",
     "check:macro-eu-curve": "node scripts/check-macro-eu-curve.mjs",
