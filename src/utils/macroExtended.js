@@ -31,9 +31,10 @@
 
 import { formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
-import { momentumView } from './macroMomentum.js';
+import { momentumView, monthText } from './macroMomentum.js';
 import {
   CHANGE_HORIZONS,
+  displayUnit,
   cotCategoryLabel,
   cotReasonLabel,
   cotReportLabel,
@@ -129,6 +130,11 @@ export function isRateLike(entry) {
   return CHANGE_HORIZONS.every((h) => entry[`change_${h.key}_pct`] === null || entry[`change_${h.key}_pct`] === undefined);
 }
 
+// Une variation absolue ne se lit en points que sur une grandeur en pourcent.
+// Les unités absentes restent en « pt » : c'est le cas des taux des tableaux de
+// bord, qui ne servent pas d'`unit`.
+const POINT_UNITS = new Set(['percent', 'percentage_points', null, undefined]);
+
 export function changeView(entry, horizonKey) {
   if (!entry) return null;
   const abs = entry[`change_${horizonKey}_abs`];
@@ -143,10 +149,17 @@ export function changeView(entry, horizonKey) {
   const raw = usePct ? pct : abs;
   const sign = raw > 0 ? 1 : raw < 0 ? -1 : 0;
   const prefix = raw > 0 ? '+' : '';
-  const text = usePct
-    ? `${prefix}${formatNumber(pct, 2)} %`
-    : `${prefix}${formatNumber(abs, 2)} pt`;
-  return { key: horizonKey, label: horizon.label, text, sign, previous: previous ?? null, isPoints: !usePct };
+  // Z1-14 (audit du 2026-12-25) : le back laisse `change_*_pct` à `null` quand
+  // la référence vaut 0, sur une série qui n'est pas un taux (`rrp_on` à 0 il y
+  // a trois mois). L'écart absolu est alors dans l'unité de la série — des
+  // milliards de dollars, pas des points.
+  const inPoints = !usePct && POINT_UNITS.has(entry.unit);
+  let text;
+  if (usePct) text = `${prefix}${formatNumber(pct, 2)} %`;
+  else if (inPoints) text = `${prefix}${formatNumber(abs, 2)} pt`;
+  // `binary` (USREC) n'a pas de variation lisible en « Oui / Non » : nombre nu.
+  else text = `${prefix}${entry.unit === 'binary' ? formatNumber(abs, 2) : formatUnitValue(abs, entry.unit)}`;
+  return { key: horizonKey, label: horizon.label, text, sign, previous: previous ?? null, isPoints: inPoints };
 }
 
 export function changeViews(entry) {
@@ -184,6 +197,24 @@ export function historySamplingText(entry) {
   return null;
 }
 
+/**
+ * La date d'une observation, à la précision de sa période (Z4-4, audit du
+ * 2026-12-25). FRED date une série mensuelle ou trimestrielle au PREMIER jour
+ * de la période : SLOOS du quatrième trimestre servi `2026-10-01`, écrit
+ * « 01/10/2026 », se lisait comme une observation du 1er octobre. Le mois et le
+ * trimestre sont tranchés dans la chaîne ISO, sans conversion de fuseau. Une
+ * fréquence absente ou inconnue garde le jour : on ne devine pas la période.
+ */
+export function observationDateText(iso, frequency) {
+  if (!iso) return DASH;
+  const match = /^(\d{4})-(\d{2})/.exec(iso);
+  if (frequency === 'monthly' && match) return monthText(iso);
+  if (frequency === 'quarterly' && match) {
+    return `T${Math.floor((Number(match[2]) - 1) / 3) + 1} ${match[1]}`;
+  }
+  return formatDateShort(iso);
+}
+
 /** Fréquence de PUBLICATION de la série, distincte de l'échantillonnage. */
 export function frequencyText(frequency) {
   switch (frequency) {
@@ -216,15 +247,16 @@ export function indicatorView(entry, key) {
   const label = short ?? served;
   if (!label) return null;
   const history = Array.isArray(entry.history_12mo) ? entry.history_12mo.filter((p) => !isMissing(p?.value)) : [];
+  const unit = displayUnit(key, entry.unit);
   return {
     key,
     label,
     fullLabel: served,
     value: isMissing(entry.value) ? null : entry.value,
-    valueText: formatUnitValue(entry.value, entry.unit),
-    unit: entry.unit ?? null,
+    valueText: formatUnitValue(entry.value, unit),
+    unit,
     date: entry.date ?? null,
-    dateText: entry.date ? formatDateShort(entry.date) : DASH,
+    dateText: observationDateText(entry.date, entry.frequency),
     seriesId: entry.series_id ?? null,
     frequency: entry.frequency ?? null,
     frequencyText: frequencyText(entry.frequency),

@@ -14,6 +14,7 @@ import { formatNumber } from '../../utils/format';
 import {
   percentileLabel,
   valuationHistoryView,
+  valuationValueText,
 } from '../../utils/marketDiscovery';
 import { useMarketValuationHistory } from '../../hooks/useDiscovery';
 import SourceBanner from './SourceBanner';
@@ -49,7 +50,7 @@ const WINDOWS = [
   { label: 'Depuis 1871', value: null },
 ];
 
-function SeriesTooltip({ active, payload, label }) {
+function SeriesTooltip({ active, payload, label, unit }) {
   if (!active || !payload || payload.length === 0) return null;
   const row = payload[0]?.payload;
   if (!row) return null;
@@ -58,7 +59,7 @@ function SeriesTooltip({ active, payload, label }) {
     <div className="bg-bg-card border border-border rounded-btn px-2.5 py-1.5 text-xxs">
       <div className="text-text-tertiary">{label}</div>
       <div className="font-mono font-tabular text-text-primary">
-        {formatNumber(value, 2)}
+        {valuationValueText(value, unit)}
       </div>
       {row.isEstimate && (
         <div className="text-semantic-warning">valeur provisoire (estimation)</div>
@@ -91,7 +92,7 @@ function SeriesCard({ block }) {
           <h3 className="text-sm font-semibold text-text-primary">{block.label}</h3>
           <div className="text-right">
             <span className="font-mono font-tabular text-sm text-text-primary">
-              {formatNumber(current?.value, 2)}
+              {valuationValueText(current?.value, block.unit)}
             </span>
             {current?.date && (
               <span className="text-xxs text-text-tertiary ml-2">au {current.date}</span>
@@ -118,23 +119,23 @@ function SeriesCard({ block }) {
                 `check:discovery` le vérifie. */}
             {percentile} — médiane{' '}
             <span className="font-mono font-tabular">
-              {formatNumber(block.position?.median, 2)}
+              {valuationValueText(block.position?.median, block.unit)}
             </span>
             , quartiles{' '}
             <span className="font-mono font-tabular">
-              {formatNumber(block.position?.quartiles?.q1, 2)}
+              {valuationValueText(block.position?.quartiles?.q1, block.unit)}
             </span>{' '}
             /{' '}
             <span className="font-mono font-tabular">
-              {formatNumber(block.position?.quartiles?.q3, 2)}
+              {valuationValueText(block.position?.quartiles?.q3, block.unit)}
             </span>
             , bornes{' '}
             <span className="font-mono font-tabular">
-              {formatNumber(block.position?.min, 2)}
+              {valuationValueText(block.position?.min, block.unit)}
             </span>{' '}
             à{' '}
             <span className="font-mono font-tabular">
-              {formatNumber(block.position?.max, 2)}
+              {valuationValueText(block.position?.max, block.unit)}
             </span>{' '}
             sur {formatNumber(block.position?.n, 0)} points — calculés sur
             l’histoire complète, pas sur la fenêtre affichée.
@@ -167,7 +168,7 @@ function SeriesCard({ block }) {
                 strokeDasharray="3 3"
               />
             )}
-            <Tooltip content={<SeriesTooltip />} />
+            <Tooltip content={<SeriesTooltip unit={block.unit} />} />
             {/* Deux séries, et c'est la seule façon de DISTINGUER une
                 estimation. Noyée dans la même courbe, elle serait
                 indiscernable d'une valeur définitive. `connectNulls` est

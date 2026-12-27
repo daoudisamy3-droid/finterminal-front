@@ -25,8 +25,10 @@ const byKey = (cards) => Object.fromEntries(cards.map((c) => [c.key, c]));
 
 const cards = byKey(situationCards(eu, us));
 check('quatre cartes, dans l’ordre', situationCards(eu, us).map((c) => c.label), [
-  'Taux directeur BCE', 'Taux des Fed Funds', 'Inflation zone euro', 'Taux US 10 ans − 2 ans',
+  'Taux directeur BCE', 'Fed Funds, moyenne du mois', 'Inflation zone euro', 'Taux US 10 ans − 2 ans',
 ]);
+// Z4-10 (F166) : FEDFUNDS est une moyenne mensuelle, le label servi le dit.
+check('Fed : le label servi dit « moyenne mensuelle »', /moyenne mensuelle/.test(us.fed_funds_rate.label ?? ''), true);
 check('BCE : taux', cards.ecb.value, '2,50 %');
 check('BCE : date et écart sur un an', cards.ecb.lines, ['Au 17/09/2026', '+0,50 pts sur un an']);
 check('Fed : taux', cards.fed.value, '3,63 %');
