@@ -1,0 +1,2597 @@
+{
+ "_provenance": {
+  "generator": "scripts/fixtures/gen_world_bank_2026_12_28.py",
+  "back_pr": 1451,
+  "back_commit": "46c803e",
+  "read_from": "routes reelles sur SQLite en memoire, fixtures reelles tests/fixtures/worldbank_wdi (2015-2025, neuf entites)"
+ },
+ "country_fra": {
+  "source": "world_bank_wdi",
+  "data": {
+   "entity": {
+    "code": "FRA",
+    "name": "France",
+    "kind": "country"
+   },
+   "series": [
+    {
+     "indicator": "NY.GDP.MKTP.KD.ZG",
+     "key": "gdp_growth",
+     "label": "Croissance du PIB en volume (variation annuelle)",
+     "entity_code": "FRA",
+     "entity_name": "France",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 0.804517938987416,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 1.06675474783462,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 0.860031075424033,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 2.08361485997399,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1.64590872395887,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 2.02744646419237,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": -7.44064589948231,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 6.88233783360239,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 2.71676264185913,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 1.6329878323215,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1.50444596263419,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 0.804517938987416,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "FRA",
+     "entity_name": "France",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 0.943824761520197,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.0403331518341644,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 0.184449775233288,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 1.02920611286052,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1.85222067317272,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.1067657411029,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 0.477700847097022,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 1.64090620368408,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 5.22294079215231,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 4.88000215969119,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1.99742599742599,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 0.943824761520197,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "SP.POP.TOTL",
+     "key": "population",
+     "label": "Population totale",
+     "entity_code": "FRA",
+     "entity_name": "France",
+     "entity_kind": "country",
+     "unit": "persons",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 68997455.0,
+      "unit": "persons",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 66548272.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 66724104.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 66918020.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 67158348.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 67382061.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 67601110.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 67910136.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 68263853.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 68552653.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 68775952.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 68997455.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "missing_indicators": {},
+   "attribution": {
+    "citation": "Source : Banque mondiale, World Development Indicators (WDI), CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "original_producers": {
+     "NY.GDP.MKTP.KD.ZG": "Statistiques nationales officielles, comptes nationaux de l'OCDE, estimations de la Banque mondiale",
+     "FP.CPI.TOTL.ZG": "FMI, International Financial Statistics",
+     "SP.POP.TOTL": "Nations unies, World Population Prospects"
+    }
+   },
+   "excluded_indicators": {
+    "GC.DOD.TOTL.GD.ZS": "dette de l'administration centrale : 109 pays sur 217, 13 seulement pour 2025, ni FRA ni JPN ni SAU ; relève du FMI WEO (lot P25)"
+   }
+  }
+ },
+ "country_usa": {
+  "source": "world_bank_wdi",
+  "data": {
+   "entity": {
+    "code": "USA",
+    "name": "United States",
+    "kind": "country"
+   },
+   "series": [
+    {
+     "indicator": "NY.GDP.MKTP.KD.ZG",
+     "key": "gdp_growth",
+     "label": "Croissance du PIB en volume (variation annuelle)",
+     "entity_code": "USA",
+     "entity_name": "United States",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 2.16138195623856,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 2.94555045227337,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 1.81945147909089,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 2.45762230126449,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 2.96650506701943,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 2.58382533052225,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": -2.081375977796,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 6.15202247867526,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 2.52421385073222,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 2.93436322440155,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.79318715363841,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 2.16138195623856,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "USA",
+     "entity_name": "United States",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 10,
+     "latest": {
+      "period": "2024",
+      "date": "2024-12-31",
+      "value": 2.94952520485207,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.11862713555245,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 1.26158320570535,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 2.13011000365961,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 2.44258329692816,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.8122100752602,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 1.23358439630629,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 4.69785886363742,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 8.00279982052121,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 4.11633838374487,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.94952520485207,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": null,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28",
+       "unavailable_reason": "null_in_source"
+      }
+     ]
+    },
+    {
+     "indicator": "SP.POP.TOTL",
+     "key": "population",
+     "label": "Population totale",
+     "entity_code": "USA",
+     "entity_name": "United States",
+     "entity_kind": "country",
+     "unit": "persons",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 341784857.0,
+      "unit": "persons",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 321815121.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 324353340.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 326608609.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 328529577.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 330226227.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 331578104.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 332100166.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 333996304.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 336755052.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 340003797.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 341784857.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "missing_indicators": {},
+   "attribution": {
+    "citation": "Source : Banque mondiale, World Development Indicators (WDI), CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "original_producers": {
+     "NY.GDP.MKTP.KD.ZG": "Statistiques nationales officielles, comptes nationaux de l'OCDE, estimations de la Banque mondiale",
+     "FP.CPI.TOTL.ZG": "FMI, International Financial Statistics",
+     "SP.POP.TOTL": "Nations unies, World Population Prospects"
+    }
+   },
+   "excluded_indicators": {
+    "GC.DOD.TOTL.GD.ZS": "dette de l'administration centrale : 109 pays sur 217, 13 seulement pour 2025, ni FRA ni JPN ni SAU ; relève du FMI WEO (lot P25)"
+   }
+  }
+ },
+ "country_hic": {
+  "source": "world_bank_wdi",
+  "data": {
+   "entity": {
+    "code": "HIC",
+    "name": "High income",
+    "kind": "aggregate"
+   },
+   "series": [
+    {
+     "indicator": "NY.GDP.MKTP.KD.ZG",
+     "key": "gdp_growth",
+     "label": "Croissance du PIB en volume (variation annuelle)",
+     "entity_code": "HIC",
+     "entity_name": "High income",
+     "entity_kind": "aggregate",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 1.91757907777028,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 2.38048130928897,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 1.85236379078437,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 2.50071679862,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 2.4185660560843,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.91079939561394,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": -3.85226423104534,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 5.98634254968459,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 3.12648821346583,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 1.78996309322461,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.0814122170766,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 1.91757907777028,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "HIC",
+     "entity_name": "High income",
+     "entity_kind": "aggregate",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 2.33601620316701,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.330027165141065,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 0.388577067784991,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 1.58909413567798,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1.88181035067925,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.61520141548373,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 0.598986330824643,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 2.51837109614213,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 7.53107834634288,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 4.73151302622882,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.38158383281173,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 2.33601620316701,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "SP.POP.TOTL",
+     "key": "population",
+     "label": "Population totale",
+     "entity_code": "HIC",
+     "entity_name": "High income",
+     "entity_kind": "aggregate",
+     "unit": "persons",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 1424542687.0,
+      "unit": "persons",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 1366085941.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 1374402131.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 1380469254.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1384978483.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1389898346.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 1393470582.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 1392104973.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 1398750706.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 1409199778.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1419035984.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 1424542687.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "missing_indicators": {},
+   "attribution": {
+    "citation": "Source : Banque mondiale, World Development Indicators (WDI), CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "original_producers": {
+     "NY.GDP.MKTP.KD.ZG": "Statistiques nationales officielles, comptes nationaux de l'OCDE, estimations de la Banque mondiale",
+     "FP.CPI.TOTL.ZG": "FMI, International Financial Statistics",
+     "SP.POP.TOTL": "Nations unies, World Population Prospects"
+    }
+   },
+   "excluded_indicators": {
+    "GC.DOD.TOTL.GD.ZS": "dette de l'administration centrale : 109 pays sur 217, 13 seulement pour 2025, ni FRA ni JPN ni SAU ; relève du FMI WEO (lot P25)"
+   }
+  }
+ },
+ "country_unknown": {
+  "source": "none",
+  "data": null,
+  "unavailable_reason": "unknown_entity"
+ },
+ "country_empty": {
+  "source": "none",
+  "data": null,
+  "unavailable_reason": "no_rows"
+ },
+ "country_unreachable": {
+  "source": "none",
+  "data": null,
+  "unavailable_reason": "store_unreachable"
+ },
+ "compare_inflation": {
+  "source": "world_bank_wdi",
+  "data": {
+   "indicator": "FP.CPI.TOTL.ZG",
+   "key": "inflation",
+   "label": "Inflation, prix à la consommation (variation annuelle)",
+   "unit": "percent",
+   "frequency": "annual",
+   "series": [
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "FRA",
+     "entity_name": "France",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 0.943824761520197,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.0403331518341644,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 0.184449775233288,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 1.02920611286052,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1.85222067317272,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.1067657411029,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 0.477700847097022,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 1.64090620368408,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 5.22294079215231,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 4.88000215969119,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1.99742599742599,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 0.943824761520197,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "USA",
+     "entity_name": "United States",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 10,
+     "latest": {
+      "period": "2024",
+      "date": "2024-12-31",
+      "value": 2.94952520485207,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.11862713555245,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 1.26158320570535,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 2.13011000365961,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 2.44258329692816,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.8122100752602,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 1.23358439630629,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 4.69785886363742,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 8.00279982052121,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 4.11633838374487,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.94952520485207,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": null,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28",
+       "unavailable_reason": "null_in_source"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "DEU",
+     "entity_name": "Germany",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 2.17178770949721,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.514426137125456,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 0.491747008445174,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 1.50949485109628,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1.73216879766941,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1.44565976888253,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 0.144877925813981,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 3.06666666666673,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 6.87257438551096,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 5.94643667725823,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.2564981433876,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 2.17178770949721,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "JPN",
+     "entity_name": "Japan",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 3.17253034260247,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 0.795279630579839,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": -0.127258844489753,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 0.484199796126385,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 0.989094598021848,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 0.468776159383949,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": -0.024995834027731,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": -0.233352779398263,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 2.49770278172254,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 3.26813365933163,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 2.7385368163524,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 3.17253034260247,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "SAU",
+     "entity_name": "Saudi Arabia",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 2.03559944812264,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 1.18395043440954,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 2.91657616797142,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": -0.859586773607416,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 2.4733093049351,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": -2.03668661515358,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 3.18677098411784,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 3.12995508227416,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 2.5441644569453,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 2.47391224946225,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1.50098521057891,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 2.03559944812264,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "FP.CPI.TOTL.ZG",
+     "key": "inflation",
+     "label": "Inflation, prix à la consommation (variation annuelle)",
+     "entity_code": "MYS",
+     "entity_name": "Malaysia",
+     "entity_kind": "country",
+     "unit": "percent",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 1.38060872293691,
+      "unit": "percent",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 2.10438980238358,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 2.09056659525742,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 3.87120115774237,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 0.884709160571235,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 0.662891865764326,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": -1.13870215393049,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 2.47710241465446,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 3.37869862549928,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 2.48886560125753,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1.834100204499,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 1.38060872293691,
+       "unit": "percent",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "unknown_entities": [
+    "XXX"
+   ],
+   "attribution": {
+    "citation": "Source : Banque mondiale, World Development Indicators (WDI), CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "original_producer": "FMI, International Financial Statistics",
+    "transformation": "aucune : valeurs servies telles que publiées"
+   }
+  }
+ },
+ "compare_population": {
+  "source": "world_bank_wdi",
+  "data": {
+   "indicator": "SP.POP.TOTL",
+   "key": "population",
+   "label": "Population totale",
+   "unit": "persons",
+   "frequency": "annual",
+   "series": [
+    {
+     "indicator": "SP.POP.TOTL",
+     "key": "population",
+     "label": "Population totale",
+     "entity_code": "FRA",
+     "entity_name": "France",
+     "entity_kind": "country",
+     "unit": "persons",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 68997455.0,
+      "unit": "persons",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 66548272.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 66724104.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 66918020.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 67158348.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 67382061.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 67601110.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 67910136.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 68263853.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 68552653.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 68775952.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 68997455.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "SP.POP.TOTL",
+     "key": "population",
+     "label": "Population totale",
+     "entity_code": "WLD",
+     "entity_name": "World",
+     "entity_kind": "aggregate",
+     "unit": "persons",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 8216360214.0,
+      "unit": "persons",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 7441161250.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 7528354948.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 7613964658.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 7696341789.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 7777340579.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 7853924528.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 7919937187.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 7989371865.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 8064119179.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 8142081411.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 8216360214.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "indicator": "SP.POP.TOTL",
+     "key": "population",
+     "label": "Population totale",
+     "entity_code": "HIC",
+     "entity_name": "High income",
+     "entity_kind": "aggregate",
+     "unit": "persons",
+     "frequency": "annual",
+     "observations": 11,
+     "observations_with_value": 11,
+     "latest": {
+      "period": "2025",
+      "date": "2025-12-31",
+      "value": 1424542687.0,
+      "unit": "persons",
+      "frequency": "annual",
+      "source": "world_bank_wdi",
+      "published_on": "2026-12-16",
+      "captured_on": "2026-12-28"
+     },
+     "latest_unavailable_reason": null,
+     "points": [
+      {
+       "period": "2015",
+       "date": "2015-12-31",
+       "value": 1366085941.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2016",
+       "date": "2016-12-31",
+       "value": 1374402131.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2017",
+       "date": "2017-12-31",
+       "value": 1380469254.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2018",
+       "date": "2018-12-31",
+       "value": 1384978483.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2019",
+       "date": "2019-12-31",
+       "value": 1389898346.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2020",
+       "date": "2020-12-31",
+       "value": 1393470582.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2021",
+       "date": "2021-12-31",
+       "value": 1392104973.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2022",
+       "date": "2022-12-31",
+       "value": 1398750706.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2023",
+       "date": "2023-12-31",
+       "value": 1409199778.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2024",
+       "date": "2024-12-31",
+       "value": 1419035984.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      },
+      {
+       "period": "2025",
+       "date": "2025-12-31",
+       "value": 1424542687.0,
+       "unit": "persons",
+       "frequency": "annual",
+       "source": "world_bank_wdi",
+       "published_on": "2026-12-16",
+       "captured_on": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "unknown_entities": [],
+   "attribution": {
+    "citation": "Source : Banque mondiale, World Development Indicators (WDI), CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "original_producer": "Nations unies, World Population Prospects",
+    "transformation": "aucune : valeurs servies telles que publiées"
+   }
+  }
+ },
+ "compare_unknown": {
+  "source": "none",
+  "data": {
+   "indicator": "NY.GDP.MKTP.KD.ZG",
+   "key": "gdp_growth",
+   "label": "Croissance du PIB en volume (variation annuelle)",
+   "unit": "percent",
+   "frequency": "annual",
+   "series": [],
+   "unknown_entities": [
+    "XXX"
+   ],
+   "attribution": {
+    "citation": "Source : Banque mondiale, World Development Indicators (WDI), CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "original_producer": "Statistiques nationales officielles, comptes nationaux de l'OCDE, estimations de la Banque mondiale",
+    "transformation": "aucune : valeurs servies telles que publiées"
+   }
+  },
+  "unavailable_reason": "unknown_entities"
+ }
+}

@@ -647,6 +647,23 @@ export async function fetchMacroGeopolitical(frequency, points) {
   return data;
 }
 
+// Banque mondiale, WDI (back #1451, R131 / P24) : croissance du PIB, inflation,
+// population, 1960 →. Les deux routes LISENT une table écrite par un job ;
+// toujours 200 (`source: none` et `unavailable_reason` quand rien n'est lu) —
+// rien à intercepter ici. Un 422 (indicateur hors périmètre, plus de 10
+// entités) n'est pas exprimable depuis l'écran, qui borne ses choix.
+export async function fetchWorldBankCountry(code) {
+  const { data } = await apiClient.get(`/api/v1/macro/world-bank/country/${encodeURIComponent(code)}`);
+  return data;
+}
+
+export async function fetchWorldBankCompare(indicator, countries) {
+  const { data } = await apiClient.get('/api/v1/macro/world-bank/compare', {
+    params: { indicator, countries: countries.join(',') },
+  });
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.

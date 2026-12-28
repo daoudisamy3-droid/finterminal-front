@@ -563,6 +563,17 @@ export const NAV = [
         screens: [{ path: '/macro', panel: 'series' }],
         backRoutes: [get(`${MA}/us/series/{series_key}`), get(`${MA}/eu/series/{series_key}`), get(`${MA}/us/series/search`)],
       },
+      {
+        // R131 / P24 (back #1451) : premier pas de l'onglet Pays, sous Macro et
+        // non en page de premier niveau — trois indicateurs annuels de la
+        // Banque mondiale ne font pas encore un onglet. La fiche d'une entité
+        // et le comparateur, choisis dans l'adresse (`?pays=FRA`).
+        key: 'pays',
+        label: 'Pays',
+        sections: [],
+        screens: [{ path: '/macro', panel: 'pays' }],
+        backRoutes: [get(`${MA}/world-bank/country/{code}`), get(`${MA}/world-bank/compare`)],
+      },
     ],
   },
   {

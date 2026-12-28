@@ -86,15 +86,18 @@ export default function IndicatorTile({ indicator, dense = false }) {
             >
               {change.text ?? '—'}
             </span>
+            {!change.text && change.reason && <span style={{ color: C.textMuted }}> ({change.reason})</span>}
           </span>
         ))}
       </div>
 
       <MomentumBlock momentum={indicator.momentum} />
 
-      {(seriesId || note) && (
+      {(seriesId || note || indicator.sourceText) && (
         <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
           {seriesId && <span className="font-mono">FRED {seriesId}</span>}
+          {/* Une source autre que FRED (Banque mondiale) se nomme elle-même. */}
+          {indicator.sourceText && <span>Source : {indicator.sourceText}</span>}
           {note && <span title={note}> · historique limité</span>}
         </div>
       )}

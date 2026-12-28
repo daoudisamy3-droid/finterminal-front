@@ -221,7 +221,9 @@ describe('couverture des routes (F2-k)', () => {
     // routes. `POST /auth/login` et `/auth/logout` sont lues par la coquille
     // dans le même lot (154 → 156) et `/fund/attribution` passe en attente
     // de F172 (0 → 1).
-    expect(out).toContain('affichees : 156 / exclues : 8 / en attente : 1 / orphelines : 0');
+    // R131 (2026-12-28) : les deux routes de la Banque mondiale (back #1451)
+    // entrent au gel ET à l'écran dans le même lot, Macro › Pays (156 → 158).
+    expect(out).toContain('affichees : 158 / exclues : 8 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
