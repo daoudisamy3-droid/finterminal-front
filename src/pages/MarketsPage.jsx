@@ -15,7 +15,9 @@ import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPa
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
 import IndustryRecessions from '../components/markets/industryRecessions/IndustryRecessions';
 import EtfSectorMap from '../components/markets/sectorPerformance/EtfSectorMap';
+import CountrySectorMap from '../components/markets/sectorPerformance/CountrySectorMap';
 import {
+  COUNTRY_US_ONLY_SENTENCE,
   SECTOR_MARKETS,
   US_ONLY_SENTENCE,
   sectorMarketFromAddress,
@@ -66,6 +68,12 @@ export function SectorsPanel() {
       <SectorMarketPicker value={market.address} onChange={choose} />
       {market.address === 'us' ? (
         <UsSectorsPanel />
+      ) : market.kind === 'calcul' ? (
+        // P30 étape 2 : un pays, sans ETF, calculé sur ses sociétés cotées.
+        <>
+          <CountrySectorMap key={market.api} market={market.api} marketLabel={market.label} />
+          <p className="text-xs text-text-secondary">{COUNTRY_US_ONLY_SENTENCE}</p>
+        </>
       ) : (
         <>
           <EtfSectorMap key={market.api} market={market.api} marketLabel={market.label} />
