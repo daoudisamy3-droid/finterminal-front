@@ -36,6 +36,11 @@ export const MACRO_SECTIONS = [
   { id: 'taux-reels', label: 'Taux réels et points morts', short: 'Taux réels', group: 'real_rates' },
   { id: 'inflation', label: 'Inflation', short: 'Inflation', group: null },
   { id: 'credit', label: 'Crédit', short: 'Crédit', group: 'credit' },
+  // La BRI (back #1450) suit le crédit américain : deux routes de NOTRE base
+  // (`/macro/bis/policy-rates`, `/macro/bis/credit`), relue chaque jour depuis
+  // les fichiers BRI — deux sections d'une requête, sans groupe étendu.
+  { id: 'taux-directeurs', label: 'Taux directeurs (BRI)', short: 'Directeurs', group: null },
+  { id: 'credit-pib', label: 'Crédit privé et écart crédit/PIB (BRI)', short: 'Crédit/PIB', group: null },
   { id: 'liquidite', label: 'Liquidité Fed', short: 'Liquidité', group: 'liquidity' },
   // Les titres de la Fed (R59-2) suivent la liquidité : une autre route (NY Fed,
   // `/macro/soma/holdings`), le STOCK de titres derrière le bilan dont la
@@ -46,6 +51,9 @@ export const MACRO_SECTIONS = [
   // charge d'intérêts — DEUX requêtes (une par jeu), aucun groupe étendu.
   { id: 'tresor-us', label: 'Dette et intérêts (Trésor américain)', short: 'Trésor', group: null },
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
+  // Eurostat par pays (back #1448) suit l'activité : une autre route, les
+  // dernières valeurs de chaque zone européenne, une section sans groupe étendu.
+  { id: 'eurostat-pays', label: 'Europe par pays (Eurostat)', short: 'Europe', group: null },
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
   // GDPNow (R24-2) suit le cycle : une autre route (`/macro/us/gdpnow`), une
   // ESTIMATION DE MODÈLE et non une série du registre — d'où une section d'une

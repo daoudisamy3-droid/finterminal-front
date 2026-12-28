@@ -22,8 +22,11 @@ import RevisionsSection from '../components/macro/RevisionsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import ShortPositionsEuropeSection from '../components/macro/ShortPositionsEuropeSection';
+import BisPolicyRatesSection from '../components/macro/BisPolicyRatesSection';
+import BisCreditSection from '../components/macro/BisCreditSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
+import EurostatSection from '../components/macro/EurostatSection';
 import LazySection from '../components/macro/LazySection';
 import SeriesExplorer from '../components/macro/series/SeriesExplorer';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
@@ -42,8 +45,8 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 // `check:route-coverage` lit les clés ci-dessous.
 const PANELS = [
   { key: 'situation', banner: true, sections: ['politique'] },
-  { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'] },
-  { key: 'inflation-activite', sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'] },
+  { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'] },
+  { key: 'inflation-activite', sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'] },
   { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'] },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
@@ -128,6 +131,22 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // BRI (back #1450) : taux directeurs de toutes les zones servies, puis crédit
+  // privé et écart crédit/PIB — une route chacune, émise à l'affichage.
+  'taux-directeurs': () => (
+    <LazySection id="taux-directeurs">
+      {(visible) => (
+        <BisPolicyRatesSection id="taux-directeurs" title="Taux directeurs (BRI)" visible={visible} />
+      )}
+    </LazySection>
+  ),
+  'credit-pib': () => (
+    <LazySection id="credit-pib">
+      {(visible) => (
+        <BisCreditSection id="credit-pib" title="Crédit privé et écart crédit/PIB (BRI)" visible={visible} />
+      )}
+    </LazySection>
+  ),
   liquidite: () => (
     <LazySection id="liquidite">
       {(visible) => <LiquiditySection id="liquidite" title="Liquidité Fed" visible={visible} />}
@@ -155,6 +174,15 @@ const SECTIONS = {
     <div id="activite" style={{ scrollMarginTop: '84px' }}>
       <Dashboards>{(euData, usData) => <ActivitySection euData={euData} usData={usData} />}</Dashboards>
     </div>
+  ),
+  // Eurostat par pays (back #1448) : une autre route, une requête par
+  // indicateur à l'affichage, comparateur des zones européennes.
+  'eurostat-pays': () => (
+    <LazySection id="eurostat-pays">
+      {(visible) => (
+        <EurostatSection id="eurostat-pays" title="Europe par pays (Eurostat)" visible={visible} />
+      )}
+    </LazySection>
   ),
   cycle: () => (
     <LazySection id="cycle">
@@ -380,7 +408,7 @@ export default function MacroPage({ panel = 'situation' }) {
             Macro Économique
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed, Trésor, OFR), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
+            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed, Trésor, OFR), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
           </p>
         </header>
 

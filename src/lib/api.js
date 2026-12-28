@@ -626,6 +626,20 @@ export async function fetchMacroRevisions(seriesKey) {
   return data;
 }
 
+// Eurostat par pays (back #1448) : inflation, chômage, PIB ou production
+// industrielle, lus dans la base du back (jamais Eurostat à la requête). Sans
+// `geo`, la dernière valeur de chaque zone ; avec `geo` (10 codes au plus) et
+// `start` (AAAA-MM ou AAAA-Qn), l'historique de ces zones en plus. 200 avec
+// `source: "none"` et `unavailable_reason` (`no_rows`, `store_unreachable`)
+// quand rien n'est lisible ; un indicateur inconnu est un 400, jamais envoyé.
+export async function fetchMacroEurostat(indicator, { geo = null, start = null } = {}) {
+  const params = {};
+  if (geo) params.geo = geo;
+  if (start) params.start = start;
+  const { data } = await apiClient.get(`/api/v1/macro/eurostat/${encodeURIComponent(indicator)}`, { params });
+  return data;
+}
+
 // Une série FRED (`/macro/us/series/{clé}`) ou BCE (`/macro/eu/series/{clé}`),
 // explorateur de Macro › Séries (F2-e). 200 avec `source: "none"` quand rien
 // n'a répondu ; une clé inconnue est un 400, un paramètre refusé un 422 : les
@@ -663,6 +677,22 @@ export async function fetchMacroChokepoints() {
 // (`source: none` et sa raison quand le site des auteurs ne répond pas).
 export async function fetchMacroGeopolitical(frequency, points) {
   const { data } = await apiClient.get('/api/v1/macro/geopolitical-risk', { params: { frequency, points } });
+  return data;
+}
+
+// BRI (back #1450) : taux directeurs et crédit privé / écart crédit-PIB, lus
+// dans notre base (job quotidien), jamais à la BRI. Toujours 200 : `source:
+// none` et `unavailable_reason` (`no_rows`, `store_unreachable`,
+// `area_not_in_dataset`) quand rien n'est servi. Sans `area`, la dernière
+// valeur de chaque zone ; avec, tout l'historique (≤ 70 Ko mesurés) — la
+// période se choisit à l'écran, donc `since` n'est pas envoyé.
+export async function fetchMacroBisPolicyRates(area) {
+  const { data } = await apiClient.get('/api/v1/macro/bis/policy-rates', area ? { params: { area } } : undefined);
+  return data;
+}
+
+export async function fetchMacroBisCredit(area) {
+  const { data } = await apiClient.get('/api/v1/macro/bis/credit', area ? { params: { area } } : undefined);
   return data;
 }
 

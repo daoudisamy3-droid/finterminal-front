@@ -2341,6 +2341,14 @@ Audit d'affichage du 2026-12-25, constats Z4-1, Z4-3, Z1-4, Z4-4, Z4-10, Z1-13, 
 - **Les deux PIB portent leur mesure** (`gdpView`, `labels.js`) : zone euro « sur un an », États-Unis « trimestre annualisé », lues sur le `series_id` (la série BCE par sa FORME `MNA.Q….GY`, l'identifiant est passé de `I9` à `I10` entre septembre et décembre) ; une série inconnue montre son `label` servi. La carte dit qu'ils ne se comparent pas directement ; le libellé servi reste en infobulle.
 - Bandeau Situation : « Fed Funds, moyenne du mois » (`FEDFUNDS`, moyenne mensuelle). Valorisation du marché : `valuationValueText` affiche l'unité servie, « % » pour les rendements, « × » pour CAPE et P/E, nombre nu pour une unité inconnue.
 
+### Macro › Inflation et activité — Europe par pays (Eurostat, back #1448)
+
+Section `eurostat-pays`, juste après « Activité économique », sur `GET /macro/eurostat/{inflation|unemployment|gdp|industrial_production}` (lue en base par le back, jamais Eurostat à la requête). Logique pure dans `utils/macroEurostat.js`, rendu dans `EurostatSection.jsx`, hook `useMacroEurostat.js`, `tests/eurostatPays.test.jsx` (13 tests). Fixture : `macro_eurostat_2026_12_28.json`, sortie de la **vraie route** de la PR back sur une base remplie par le vrai job à partir des réponses RÉELLES d'Eurostat du 28/12 (`gen_macro_eurostat_2026_12_28.py`). Le gel `back_routes_2026_12_25.json` reçoit cette seule route (motif dans `_provenance`). Règles :
+- **Quatre tuiles, une requête chacune** (`geo=EA21&start=` 36 mois) : la même réponse sert la tuile (zone euro `EA21`, seul code présent dans les quatre jeux) et le tableau de toutes les zones. Le clic sur une zone ouvre son historique (1 an, 3 ans, 10 ans, tout ; une requête de plus) avec ses statistiques.
+- **Chaque zone garde SA période** : colonne à part, « antérieure » quand elle est derrière la plus récente du jeu. **`EA20` et `EA21` sont deux zones**, code et libellé servis côte à côte, jamais fusionnés.
+- **Un taux varie en points, l'indice de production en %**, seulement entre deux périodes CONSÉCUTIVES ; sinon la période manquante est nommée. Aucune couleur de sens.
+- **Absences en clair** : `no_rows` (« le premier chargement Eurostat n'a pas tourné »), `store_unreachable`, `unknown_geos` nommées, `stale` / `period_stale` annoncés ; jamais un zéro.
+
 ### Petits libellés de l'audit, lot 1 (F171-1)
 
 Audit d'affichage du 2026-12-25, constats Z1-7 à Z1-11 (F171 se livre par lots de cinq). `tests/affichageF171Lot1.test.jsx` (12 tests, 10 rouges avant), corps de production lus au MCP le 28/12 (`affichage_f171_1_2026_12_28.json`, extraits dits dans `_provenance`). Règles :
@@ -2349,3 +2357,12 @@ Audit d'affichage du 2026-12-25, constats Z1-7 à Z1-11 (F171 se livre par lots 
 - **Volatilité implicite** : le back choisit les jambes call et put à la monnaie séparément ; EOG sert deux strikes différents sur ses quinze échéances (17/12/2027 : call 150, put 135). `strikeCellText` écrit « call 150,00 · put 135,00 » quand ils diffèrent, un seul nombre sinon.
 - **Exclusions** : « sur N liste(s) » compte `sources_hit` (dédoublonné par le back), jamais les entrées `memberships` ; le nombre d'entrées est dit à part s'il est plus grand. Aucun doublon réel trouvé sur vingt symboles : le cas est construit sur la ligne BA servie.
 - **Fonds islamiques** : `netAssetsShareText` garde le premier chiffre significatif sous 0,01 % (« 0,004 % », jamais « 0,00 % » sur une ligne détenue) ; au-dessus, deux décimales (EOG : « 0,20 % »).
+
+### Macro › Taux — taux directeurs et crédit de la BRI (back #1450)
+
+Deux sections après « Crédit », une route chacune, émise à l'affichage : `taux-directeurs` (`BisPolicyRatesSection.jsx`, `/macro/bis/policy-rates`) et `credit-pib` (`BisCreditSection.jsx`, `/macro/bis/credit`). Logique pure dans `utils/macroBis.js`, pièces communes dans `BisParts.jsx`, hooks `useMacroBis.js` (6 h : le back relit le fichier BRI une fois par jour). Fixture `macro_bis_2026_12_28.json` : sortie de la VRAIE route de la PR back sur les extraits réels des fichiers BRI de ses tests (`gen_macro_bis_2026_12_28.py`) — la route n'était pas en production. `tests/tauxBri.test.jsx`. Règles :
+- **Un taux directeur est une suite de CHANGEMENTS** : la valeur vaut jusqu'au suivant, et jusqu'au dernier point du fichier (`last_value_date`), pas au-delà. Une période garde le taux en vigueur à son début ; elle se compte depuis le dernier point servi, jamais depuis l'horloge du poste. L'historique entier est lu une fois par zone (≤ 70 Ko mesurés au back), `since` n'est pas envoyé.
+- **États-Unis et zone euro : `reference_elsewhere` est rendu tel quel**, sous la ligne et dans le détail : FRED et la BCE restent la référence (le fichier BRI du 22/12 n'avait pas la hausse BCE du 23/12).
+- **Écarts en points** (« +0,25 pt »), décimales lues dans la valeur (4,125 %) ; un seul taux servi = « — », pas d'écart. Une mesure de crédit non publiée pour une zone est nommée (`missing_measures`), jamais 0 ; les agrégats sont marqués.
+- `no_rows`, `store_unreachable`, `area_not_in_dataset` ont chacun leur phrase ; `stale: true` est dit en tête du pied. Aucune teinte, aucun seuil.
+- Le gel `back_routes_2026_12_25.json` reçoit À LA MAIN les deux routes (`_provenance.added_by_hand`) : régénéré depuis la branche back, il apportait sept autres routes non branchées.

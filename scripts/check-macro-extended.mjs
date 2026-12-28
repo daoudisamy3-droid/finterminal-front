@@ -619,7 +619,7 @@ check(
 );
 
 console.log('\n  Âge de la donnée — mardi arrêté, vendredi publié');
-check('ES : phrase d’âge complète', es.ageText, 'arrêté le 08/09/2026 (mardi) · publié le 11/09/2026 (vendredi) · 9 jours');
+check('ES : phrase d’âge complète', es.ageText, 'arrêté le 08/09/2026 (mardi) · publication habituelle le 11/09/2026 · 9 jours');
 check('ES : âge servi par le back, pas recalculé', es.dataAgeDays, COT.all.data.contracts[0].data_age_days);
 check(
   'les neuf contrats portent le même âge et la même date de rapport',
@@ -784,20 +784,25 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // Puis 23 → 24 avec le risque géopolitique (F119) : une route
 // `/macro/geopolitical-risk` (fichiers des auteurs, pas FRED), une section d'une
 // requête, aucun groupe étendu. Logique vérifiée par `check:macro-geopolitical`.
-// Puis 24 → 26 avec le Trésor américain (P25/R127, Fiscal Data) et l'OFR
-// (R128) : deux routes hors FRED, aucun groupe étendu. Vérifiés par
+// Puis 25 → 27 avec la BRI (back #1450) : `/macro/bis/policy-rates` et
+// `/macro/bis/credit` (notre base, pas FRED), deux sections d'une requête,
+// aucun groupe étendu. Puis 27 → 29 avec le Trésor américain (P25/R127) et
+// l'OFR (R128) : deux routes hors FRED, aucun groupe étendu, vérifiés par
 // `tests/liquiditeTresorOfr.test.jsx`.
-check('vingt-six sections', MACRO_SECTIONS.length, 26);
+check('vingt-neuf sections', MACRO_SECTIONS.length, 29);
 check(
-  'dix-neuf sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'vingt-deux sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
     'courbe-euro',
     'inflation',
+    'taux-directeurs',
+    'credit-pib',
     'titres-fed',
     'tresor-us',
     'activite',
+    'eurostat-pays',
     'pib-temps-reel',
     'revisions',
     'regime-stress',

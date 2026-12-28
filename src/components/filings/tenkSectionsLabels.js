@@ -15,6 +15,11 @@ export const CHARS = (text) => `${text} caractères`;
 export const GAINED = (pct) => `La section a gagné ${pct} en volume`;
 export const LOST = (pct) => `La section a perdu ${pct} en volume`;
 export const SAME = 'Volume identique';
+// `chars` null : le back n'a pas servi l'écart en caractères, on ne l'invente pas.
+export const ALMOST_SAME = (chars, gained) =>
+  chars === null
+    ? 'Écart inférieur à 0,05 % du volume (écart en caractères non servi)'
+    : `Section modifiée : ${gained ? '+' : '−'}${chars} caractères, moins de 0,05 % du volume`;
 
 export const PERIOD = (date) => `Exercice clos le ${date}`;
 export const FILED = (date) => `déposé le ${date}`;

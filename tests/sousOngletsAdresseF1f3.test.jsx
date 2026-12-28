@@ -38,6 +38,7 @@ vi.mock('../src/components/macro/ActivitySection', () => pane('activite'));
 vi.mock('../src/components/macro/CurveSection', () => pane('courbe'));
 vi.mock('../src/components/macro/EuCurveSection', () => pane('courbe-euro'));
 vi.mock('../src/components/macro/GdpnowSection', () => pane('pib-temps-reel'));
+vi.mock('../src/components/macro/EurostatSection', () => pane('eurostat-pays'));
 vi.mock('../src/components/macro/ExtendedGroupSection', () => pane('groupe'));
 vi.mock('../src/components/macro/LiquiditySection', () => pane('liquidite'));
 vi.mock('../src/components/macro/FedHoldingsSection', () => pane('titres-fed'));
@@ -52,6 +53,8 @@ vi.mock('../src/components/macro/RevisionsSection', () => pane('revisions'));
 vi.mock('../src/components/macro/PositioningSection', () => pane('positionnement'));
 vi.mock('../src/components/macro/PrimaryDealersSection', () => pane('primary-dealers'));
 vi.mock('../src/components/macro/ShortPositionsEuropeSection', () => pane('vendeuses-europe'));
+vi.mock('../src/components/macro/BisPolicyRatesSection', () => pane('taux-directeurs'));
+vi.mock('../src/components/macro/BisCreditSection', () => pane('credit-pib'));
 vi.mock('../src/components/macro/RegimeStressSection', () => pane('regime-stress'));
 vi.mock('../src/components/macro/RegimeInflationLiquiditySection', () => pane('regime-inflation'));
 vi.mock('../src/components/news/FomcSection', () => pane('fomc'));
@@ -96,8 +99,8 @@ beforeEach(() => {
 describe('Macro : sept sous-onglets, chacun ses sections', () => {
   const expected = {
     situation: ['bandeau', 'politique'],
-    taux: ['courbe', 'courbe-euro', 'taux-reels', 'credit'],
-    'inflation-activite': ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
+    taux: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'],
+    'inflation-activite': ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'],
     'liquidite-stress': ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'],
     'energie-matieres': ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'],
     positionnement: ['positionnement', 'primary-dealers', 'vendeuses-europe'],
@@ -126,7 +129,7 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
     render(wrap(<MacroPage panel="taux" />));
     const nav = screen.getByRole('navigation', { name: 'Sections de la page macro' });
     expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(
-      ['#courbe', '#courbe-euro', '#taux-reels', '#credit']
+      ['#courbe', '#courbe-euro', '#taux-reels', '#credit', '#taux-directeurs', '#credit-pib']
     );
   });
 
@@ -138,7 +141,7 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
   it('une panne des tableaux de bord ne retire que les blocs qui en dépendent', () => {
     dashboards.failed = true;
     render(wrap(<MacroPage panel="inflation-activite" />));
-    expect(panes()).toEqual(['cycle', 'pib-temps-reel', 'revisions']);
+    expect(panes()).toEqual(['eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions']);
     expect(screen.getAllByText('Impossible de charger les indicateurs macro')).toHaveLength(2);
   });
 
