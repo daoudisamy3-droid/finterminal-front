@@ -47,6 +47,9 @@ export const MACRO_SECTIONS = [
   // liquidité nette est tirée — une section d'une requête, sans groupe étendu.
   { id: 'titres-fed', label: 'Titres détenus par la Fed (SOMA)', short: 'Titres Fed', group: null },
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
+  // Eurostat par pays (back #1448) suit l'activité : une autre route, les
+  // dernières valeurs de chaque zone européenne, une section sans groupe étendu.
+  { id: 'eurostat-pays', label: 'Europe par pays (Eurostat)', short: 'Europe', group: null },
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
   // GDPNow (R24-2) suit le cycle : une autre route (`/macro/us/gdpnow`), une
   // ESTIMATION DE MODÈLE et non une série du registre — d'où une section d'une

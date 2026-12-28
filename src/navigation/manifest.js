@@ -506,7 +506,7 @@ export const NAV = [
       {
         key: 'inflation-activite',
         label: 'Inflation et activité',
-        sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
+        sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'],
         screens: [{ path: '/macro', panel: 'inflation-activite' }],
         backRoutes: [
           get(`${MA}/us/dashboard`),
@@ -514,6 +514,7 @@ export const NAV = [
           get(`${MA}/us/extended`),
           get(`${MA}/us/gdpnow`),
           get(`${MA}/us/revisions/{series_key}`),
+          get(`${MA}/eurostat/{indicator}`),
         ],
       },
       {

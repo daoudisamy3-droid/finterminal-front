@@ -607,6 +607,20 @@ export async function fetchMacroRevisions(seriesKey) {
   return data;
 }
 
+// Eurostat par pays (back #1448) : inflation, chômage, PIB ou production
+// industrielle, lus dans la base du back (jamais Eurostat à la requête). Sans
+// `geo`, la dernière valeur de chaque zone ; avec `geo` (10 codes au plus) et
+// `start` (AAAA-MM ou AAAA-Qn), l'historique de ces zones en plus. 200 avec
+// `source: "none"` et `unavailable_reason` (`no_rows`, `store_unreachable`)
+// quand rien n'est lisible ; un indicateur inconnu est un 400, jamais envoyé.
+export async function fetchMacroEurostat(indicator, { geo = null, start = null } = {}) {
+  const params = {};
+  if (geo) params.geo = geo;
+  if (start) params.start = start;
+  const { data } = await apiClient.get(`/api/v1/macro/eurostat/${encodeURIComponent(indicator)}`, { params });
+  return data;
+}
+
 // Une série FRED (`/macro/us/series/{clé}`) ou BCE (`/macro/eu/series/{clé}`),
 // explorateur de Macro › Séries (F2-e). 200 avec `source: "none"` quand rien
 // n'a répondu ; une clé inconnue est un 400, un paramètre refusé un 422 : les
