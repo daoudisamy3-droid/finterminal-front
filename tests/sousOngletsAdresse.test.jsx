@@ -235,7 +235,8 @@ describe('Portefeuille : neuf sous-onglets dans l’adresse, un panneau chacun',
 
   it('DCA : les dividendes perçus, au total et par ligne qui en a perçu', () => {
     render(wrap(<PortfolioPage panel="dca" />));
-    expect(screen.getByText('Dividendes perçus')).toBeTruthy();
+    // F168-2 : le libellé dit son périmètre (les lignes vendues n'y sont pas).
+    expect(screen.getByText('Dividendes perçus (lignes détenues)')).toBeTruthy();
     expect(screen.getByText('EXA')).toBeTruthy();
     // EXB n'a rien perçu : même règle que la colonne Dividendes, pas de ligne à 0.
     expect(screen.queryByText('EXB')).toBeNull();

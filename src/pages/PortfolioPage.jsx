@@ -42,6 +42,7 @@ import { allLinesView } from '../utils/allLines';
 import { openLineRealizedText, realizedView } from '../utils/realizedPnl';
 import { missingValueNote, soldLineNote, unvaluedLine, unvaluedNotes } from '../utils/unvaluedLine';
 import { dividendCell, totalPnlMissingReason } from '../utils/dividendStatus';
+import { RECEIVED_DIVIDENDS_LABEL, soldDividendsSentence } from '../utils/soldDividends';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -515,9 +516,12 @@ function SyntheseContent({ data }) {
             }
           />
           <MetricRow
-            label="Dividendes perçus"
+            label={RECEIVED_DIVIDENDS_LABEL}
             value={formatCurrency(totals?.dividends_eur, 'EUR')}
           />
+          {/* F168-2 : le total ne compte que les lignes détenues ; celles
+              vendues qui ont perçu sont nommées, en devise. */}
+          <SoldDividendsNote closed={data.closed_positions} />
           {/* F51 : le total au-dessus ne compte que ce qui est saisi. */}
           <UnrecordedDividends />
           <MetricRow
@@ -694,6 +698,17 @@ function TransactionsPanel() {
   );
 }
 
+/** F168-2 : les dividendes des lignes vendues, hors du total « perçus ». */
+function SoldDividendsNote({ closed }) {
+  const sentence = soldDividendsSentence(closed);
+  if (!sentence) return null;
+  return (
+    <p data-testid="dividendes-lignes-vendues" className="text-xxs text-text-tertiary leading-relaxed mb-1">
+      {sentence}
+    </p>
+  );
+}
+
 function ClosedPositions({ positions }) {
   if (!positions || positions.length === 0) return null;
   return (
@@ -770,9 +785,10 @@ function ReceivedDividends() {
               Dividendes
             </div>
             <MetricRow
-              label="Dividendes perçus"
+              label={RECEIVED_DIVIDENDS_LABEL}
               value={formatCurrency(data.totals?.dividends_eur, 'EUR')}
             />
+            <SoldDividendsNote closed={data.closed_positions} />
             {lines.map((row) => (
               <MetricRow
                 key={row.ticker}

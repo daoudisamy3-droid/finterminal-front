@@ -9,7 +9,7 @@ import {
 import { DataUnavailable, LoadingSkeleton } from '../ui';
 import { usePortfolioHistory } from '../../hooks/usePortfolioHistory';
 import { usePortfolioBenchmark } from '../../hooks/usePortfolioBenchmark';
-import { mergeValueSeries } from '../../utils/portfolioSeries';
+import { mergeValueSeries, partialValueSentence } from '../../utils/portfolioSeries';
 import { carriedBenchmarkSentence } from '../../utils/benchmarkPriceDate';
 import { formatCurrency, formatNumber } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
@@ -35,6 +35,10 @@ const paletteOf = (c) => ({
   // Le report est un défaut de la donnée, pas une valeur : la teinte
   // d'avertissement du dépôt, la même sur les deux courbes.
   carried: c.warning,
+  // Une valeur PARTIELLE (des lignes détenues sans cours) est plus grave
+  // qu'un report : le point est faux par défaut, pas seulement daté de la
+  // veille. La teinte négative, comme le « non valorisée » de l'infobulle.
+  partial: c.negative,
   axis: c.textTertiary,
   grid: c.border,
 });
@@ -56,15 +60,19 @@ const isMissing = (value) =>
  * mêmes dates, et c'est l'intérêt — le 01/05 est férié pour une place du
  * portefeuille et pas pour Londres, le 04/05 l'inverse.
  */
-function CarriedDot({ cx, cy, payload, flag }) {
+function CarriedDot({ cx, cy, payload, flag, partialFlag }) {
   const COLORS = usePalette();
-  if (!payload?.[flag] || cx === undefined || cy === undefined) return null;
+  if (cx === undefined || cy === undefined) return null;
+  // F168-2 : la valeur partielle passe devant le report — une séance peut
+  // porter les deux, et c'est la plus grave qui doit se voir.
+  const partial = partialFlag && payload?.[partialFlag];
+  if (!partial && !payload?.[flag]) return null;
   return (
     <circle
       cx={cx}
       cy={cy}
-      r={2.5}
-      fill={COLORS.carried}
+      r={partial ? 3 : 2.5}
+      fill={partial ? COLORS.partial : COLORS.carried}
       stroke={COLORS.grid}
       strokeWidth={0.5}
     />
@@ -109,6 +117,11 @@ function ValueTooltip({ active, payload }) {
           <div className="text-xxs text-semantic-negative">
             non valorisée{row.portfolioUnpricedLines.length > 1 ? 's' : ''} ·{' '}
             {row.portfolioUnpricedLines.join(', ')}
+          </div>
+        )}
+        {row.portfolioPartial && (
+          <div className="text-xxs text-semantic-negative">
+            valeur partielle : ces lignes n’y sont pas comptées
           </div>
         )}
       </div>
@@ -230,6 +243,8 @@ export default function PortfolioValueChart() {
 
   const carriedPortfolio = hist.carriedForwardPoints ?? 0;
   const carriedBenchmark = bench?.carriedForwardPoints ?? null;
+  const partialSentence = partialValueSentence(hist);
+  const anyPartial = axis.some((row) => row.portfolioPartial);
 
   const provenance = [
     calendarRuleLabel(hist.calendarRule),
@@ -291,6 +306,15 @@ export default function PortfolioValueChart() {
             clôture reportée
           </span>
         )}
+        {anyPartial && (
+          <span className="inline-flex items-center gap-1.5 text-text-tertiary">
+            <span
+              className="inline-block w-1.5 h-1.5 rounded-full"
+              style={{ backgroundColor: COLORS.partial }}
+            />
+            valeur partielle
+          </span>
+        )}
       </div>
 
       <div className="h-[300px]">
@@ -331,7 +355,7 @@ export default function PortfolioValueChart() {
               name="Portefeuille"
               stroke={COLORS.portfolio}
               strokeWidth={1.6}
-              dot={<CarriedDot flag="portfolioStale" />}
+              dot={<CarriedDot flag="portfolioStale" partialFlag="portfolioPartial" />}
               activeDot={{ r: 3, fill: COLORS.portfolio }}
               isAnimationActive={false}
             />
@@ -366,6 +390,10 @@ export default function PortfolioValueChart() {
           </p>
         )}
         {carriedBenchmarkSentence(bench) && <p>{carriedBenchmarkSentence(bench)}</p>}
+
+        {/* F168-2 (Z2-4) : `complete_points` était servi et lu nulle part ;
+            une séance amputée d'une ligne plongeait sans aucune marque. */}
+        {partialSentence && <p className="text-semantic-negative">{partialSentence}</p>}
 
         {/* La phrase du back, VERBATIM. Elle dit pourquoi cette courbe n'est pas
             une performance, ce qu'une pente laisse spontanément croire. */}

@@ -188,6 +188,7 @@ export function mergeValueSeries(history, benchmark) {
         portfolioLinesHeld: null,
         portfolioLinesPriced: null,
         portfolioUnpricedLines: [],
+        portfolioPartial: false,
         benchmarkStale: false,
         benchmarkUnits: null,
       });
@@ -205,6 +206,11 @@ export function mergeValueSeries(history, benchmark) {
     row.portfolioLinesHeld = point.linesHeld;
     row.portfolioLinesPriced = point.linesPriced;
     row.portfolioUnpricedLines = point.unpricedLines ?? [];
+    // F168-2 : `complete: false` AVEC une valeur = la somme des seules lignes
+    // cotées. Le point existe, mais il est bas sans que rien n'ait été vendu
+    // (gel du 28/12 : 14 séances sur 149). Le drapeau est SERVI, jamais
+    // déduit d'une baisse ; sans valeur, la courbe se brise déjà seule.
+    row.portfolioPartial = point.complete === false && !isMissing(point.valueEur);
   }
 
   for (const point of benchmark?.points ?? []) {
@@ -217,6 +223,24 @@ export function mergeValueSeries(history, benchmark) {
   }
 
   return [...rows.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+/**
+ * F168-2 (constat Z2-4) — la phrase sous la courbe quand des séances ne
+ * valorisent pas toutes les lignes détenues. Elle cite les DEUX comptes servis
+ * (`complete_points` sur `sessions`) sans les soustraire. Rien quand tout est
+ * complet, ni quand un compte manque (back antérieur) : on ne dit pas ce qu'on
+ * ne sait pas.
+ */
+export function partialValueSentence(history) {
+  const complete = history?.completePoints;
+  const sessions = history?.sessions;
+  if (isMissing(complete) || isMissing(sessions) || complete >= sessions) return null;
+  return (
+    `${complete} séance${complete > 1 ? 's' : ''} sur ${sessions} valorise${complete > 1 ? 'nt' : ''} ` +
+    'toutes les lignes détenues. Sur les autres, la valeur ne compte que les lignes cotées ce ' +
+    'jour-là : la courbe y baisse sans que rien n’ait été vendu. Ces séances sont marquées d’un point rouge.'
+  );
 }
 
 export { isMissing };
