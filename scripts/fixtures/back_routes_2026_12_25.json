@@ -3,11 +3,15 @@
     "generator": "scripts/phase0/gen_routes_back_2026_11_20.py",
     "back_commit": "2c09252d65d1f2b7e606ef48ab653eaeebc44613",
     "back_commit_date": "2026-12-25T12:29:55+01:00",
-    "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement"
+    "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement",
+    "added_by_hand": [
+      "GET /api/v1/macro/ofr/series (PR back #1452, R128, non fusionnée au 28/12/2026)",
+      "GET /api/v1/macro/us/treasury/{dataset} (PR back #1449, P25/R127, non fusionnée au 28/12/2026)"
+    ]
   },
-  "api_route_count": 165,
-  "api_path_count": 160,
-  "mcp_tool_count": 142,
+  "api_route_count": 167,
+  "api_path_count": 162,
+  "mcp_tool_count": 144,
   "routes": [
     {
       "method": "GET",
@@ -207,6 +211,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/macro/ofr/series",
+      "name": "macro_ofr_series",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/macro/portwatch/chokepoints",
       "name": "portwatch_chokepoints",
       "module": "app.routes.macro",
@@ -308,6 +319,13 @@
       "path": "/api/v1/macro/us/series/{series_key}",
       "name": "macro_series",
       "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/treasury/{dataset}",
+      "name": "treasury_fiscal",
+      "module": "app.routes.treasury",
       "include_in_schema": true
     },
     {

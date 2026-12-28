@@ -559,6 +559,25 @@ export async function fetchMacroFedHoldings() {
   return data;
 }
 
+// Trésor américain, Fiscal Data (back #1449, P25/R127) : `dataset` vaut `debt`
+// (dette quotidienne) ou `interest` (charge d'intérêts mensuelle). Toujours 200
+// (`source: none` et sa raison quand la table est vide ou la base injoignable).
+// `start` ISO ou absent (défaut du back : 365 j pour la dette, 731 pour les intérêts).
+export async function fetchMacroTreasury(dataset, start) {
+  const params = start ? { start } : undefined;
+  const { data } = await apiClient.get(`/api/v1/macro/us/treasury/${dataset}`, { params });
+  return data;
+}
+
+// Noyau OFR (back #1452, R128) : FSI, repo par segment, fonds monétaires, levier
+// des hedge funds. `series` absent = les 18 séries ; `points` par série.
+export async function fetchMacroOfr(series, points) {
+  const params = { points };
+  if (series) params.series = series;
+  const { data } = await apiClient.get('/api/v1/macro/ofr/series', { params });
+  return data;
+}
+
 // Note du matin (back R66). Elle compose six panneaux, dont onze lectures de
 // secteurs en série : les 20 s des autres appels ne suffisent pas à froid.
 export async function fetchMorningNote() {

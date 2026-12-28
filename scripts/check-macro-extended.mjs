@@ -784,20 +784,25 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // Puis 23 → 24 avec le risque géopolitique (F119) : une route
 // `/macro/geopolitical-risk` (fichiers des auteurs, pas FRED), une section d'une
 // requête, aucun groupe étendu. Logique vérifiée par `check:macro-geopolitical`.
-check('vingt-quatre sections', MACRO_SECTIONS.length, 24);
+// Puis 24 → 26 avec le Trésor américain (P25/R127, Fiscal Data) et l'OFR
+// (R128) : deux routes hors FRED, aucun groupe étendu. Vérifiés par
+// `tests/liquiditeTresorOfr.test.jsx`.
+check('vingt-six sections', MACRO_SECTIONS.length, 26);
 check(
-  'dix-sept sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'dix-neuf sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
     'courbe-euro',
     'inflation',
     'titres-fed',
+    'tresor-us',
     'activite',
     'pib-temps-reel',
     'revisions',
     'regime-stress',
     'regime-inflation',
+    'ofr',
     'petrole',
     'gaz',
     'detroits',
