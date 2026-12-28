@@ -13,6 +13,7 @@
  */
 
 import {
+  RATIO_UNIT_UNMEASURED,
   ratioWithheldShort,
   ratioWithheldSentence,
 } from '../components/valuation/withheldRatiosLabels.js';
@@ -50,6 +51,9 @@ export function withheldRatio(ratios, field, value = ratios?.[field]) {
 
 /** La phrase courte, à côté du « — » d'une carte ; `null` si rien n'est retiré. */
 export function withheldRatioNote(ratios, field, value) {
+  if (isMissing(value ?? ratios?.[field]) && ratios?.unmeasuredUnits?.includes(field)) {
+    return RATIO_UNIT_UNMEASURED;
+  }
   const w = withheldRatio(ratios, field, value);
   return w ? ratioWithheldShort(w) : null;
 }

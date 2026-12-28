@@ -59,7 +59,8 @@ check('le jour même', macro.days[0].when, 'aujourd’hui');
 
 const full = agendaView(FX.complete.body);
 const ipo = events(full).find((e) => e.family === 'introductions');
-check('introduction : place et prix servis', [ipo.detail.includes('NASDAQ Global'), ipo.detail.includes('14.00-16.00')], [true, true]);
+check('introduction : place et prix servis', [ipo.detail.includes('NASDAQ Global'), ipo.detail.includes('14,00 – 16,00')], [true, true]);
+check('introduction : devise dite non servie, point anglais écarté', [ipo.detail.includes('devise non servie'), ipo.detail.includes('14.00')], [true, false]);
 check('introduction non suivie : pas de lien', ipo.link, null);
 check('titre suivi muet nommé', said(fam(full, 'resultats'), 'MPRC.CA'), true);
 check('demain', full.days[0].when, 'demain');
