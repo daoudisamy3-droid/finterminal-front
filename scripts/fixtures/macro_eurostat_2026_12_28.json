@@ -1,0 +1,1330 @@
+{
+ "empty": {
+  "source": "none",
+  "data": null,
+  "attribution": "Source : Eurostat",
+  "unavailable_reason": "no_rows"
+ },
+ "latest": {
+  "inflation": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "inflation",
+    "label": "Inflation IPCH, glissement annuel (%)",
+    "dataset": "prc_hicp_minr",
+    "unit": "RCH_A",
+    "unit_label": "Annual rate of change",
+    "frequency": "monthly",
+    "dataset_updated": "2026-12-17T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-11",
+    "last_period_age_days": 28,
+    "period_stale": false,
+    "max_period_age_days": 80,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "DE",
+      "geo_label": "Germany",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 2.7,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA20",
+      "geo_label": "Euro area – 20 countries (2023-2025)",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.6,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.7,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.1,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "IT",
+      "geo_label": "Italy",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 5.6,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     }
+    ]
+   }
+  },
+  "unemployment": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "unemployment",
+    "label": "Taux de chômage, CVS (% de la population active)",
+    "dataset": "une_rt_m",
+    "unit": "PC_ACT",
+    "unit_label": "Percentage of population in the labour force",
+    "frequency": "monthly",
+    "dataset_updated": "2026-12-22T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-10",
+    "last_period_age_days": 58,
+    "period_stale": false,
+    "max_period_age_days": 110,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "DE",
+      "geo_label": "Germany",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 4.1,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 6.6,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "ES",
+      "geo_label": "Spain",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 10.3,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 8.3,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "IT",
+      "geo_label": "Italy",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 6.5,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     }
+    ]
+   }
+  },
+  "gdp": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "gdp",
+    "label": "PIB en volume, variation sur un an (%), CVS-CJO",
+    "dataset": "namq_10_gdp",
+    "unit": "CLV_PCH_SM",
+    "unit_label": "Chain linked volumes, percentage change compared to same period in previous year",
+    "frequency": "quarterly",
+    "dataset_updated": "2026-12-23T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-Q3",
+    "last_period_age_days": 89,
+    "period_stale": false,
+    "max_period_age_days": 200,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "EA20",
+      "geo_label": "Euro area – 20 countries (2023-2025)",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": 1.3,
+      "status": null,
+      "status_label": null,
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": 1.3,
+      "status": null,
+      "status_label": null,
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "ES",
+      "geo_label": "Spain",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": 2.7,
+      "status": "p",
+      "status_label": "provisional",
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": -0.2,
+      "status": null,
+      "status_label": null,
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     }
+    ]
+   }
+  },
+  "industrial_production": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "industrial_production",
+    "label": "Production industrielle hors construction (B-D), indice 2021=100, CVS-CJO",
+    "dataset": "sts_inpr_m",
+    "unit": "I21",
+    "unit_label": "Index, 2021=100",
+    "frequency": "monthly",
+    "dataset_updated": "2026-12-17T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-10",
+    "last_period_age_days": 58,
+    "period_stale": false,
+    "max_period_age_days": 110,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "DE",
+      "geo_label": "Germany",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 89.4,
+      "status": null,
+      "status_label": null,
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA20",
+      "geo_label": "Euro area – 20 countries (2023-2025)",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 98.0,
+      "status": "i",
+      "status_label": "value imputed by Eurostat or other receiving agencies",
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 97.9,
+      "status": "i",
+      "status_label": "value imputed by Eurostat or other receiving agencies",
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 103.6,
+      "status": null,
+      "status_label": null,
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "IT",
+      "geo_label": "Italy",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 94.4,
+      "status": null,
+      "status_label": null,
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     }
+    ]
+   }
+  }
+ },
+ "euro": {
+  "inflation": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "inflation",
+    "label": "Inflation IPCH, glissement annuel (%)",
+    "dataset": "prc_hicp_minr",
+    "unit": "RCH_A",
+    "unit_label": "Annual rate of change",
+    "frequency": "monthly",
+    "dataset_updated": "2026-12-17T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-11",
+    "last_period_age_days": 28,
+    "period_stale": false,
+    "max_period_age_days": 80,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "DE",
+      "geo_label": "Germany",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 2.7,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA20",
+      "geo_label": "Euro area – 20 countries (2023-2025)",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.6,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.7,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.1,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "IT",
+      "geo_label": "Italy",
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 5.6,
+      "status": null,
+      "status_label": null,
+      "unit": "RCH_A",
+      "frequency": "monthly",
+      "source": "eurostat"
+     }
+    ],
+    "history": {
+     "EA21": [
+      {
+       "period": "2025-09",
+       "period_end": "2025-09-30",
+       "value": 2.2,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-10",
+       "period_end": "2025-10-31",
+       "value": 2.1,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-11",
+       "period_end": "2025-11-30",
+       "value": 2.1,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-12",
+       "period_end": "2025-12-31",
+       "value": 2.0,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-01",
+       "period_end": "2026-01-31",
+       "value": 1.7,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-02",
+       "period_end": "2026-02-28",
+       "value": 1.9,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-03",
+       "period_end": "2026-03-31",
+       "value": 2.6,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-04",
+       "period_end": "2026-04-30",
+       "value": 3.0,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-05",
+       "period_end": "2026-05-31",
+       "value": 3.2,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-06",
+       "period_end": "2026-06-30",
+       "value": 2.8,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-07",
+       "period_end": "2026-07-31",
+       "value": 3.0,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-08",
+       "period_end": "2026-08-31",
+       "value": 3.2,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-09",
+       "period_end": "2026-09-30",
+       "value": 3.8,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-10",
+       "period_end": "2026-10-31",
+       "value": 4.0,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-11",
+       "period_end": "2026-11-30",
+       "value": 3.7,
+       "status": null,
+       "status_label": null
+      }
+     ]
+    },
+    "history_start": "2023-12",
+    "unknown_geos": []
+   }
+  },
+  "unemployment": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "unemployment",
+    "label": "Taux de chômage, CVS (% de la population active)",
+    "dataset": "une_rt_m",
+    "unit": "PC_ACT",
+    "unit_label": "Percentage of population in the labour force",
+    "frequency": "monthly",
+    "dataset_updated": "2026-12-22T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-10",
+    "last_period_age_days": 58,
+    "period_stale": false,
+    "max_period_age_days": 110,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "DE",
+      "geo_label": "Germany",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 4.1,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 6.6,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "ES",
+      "geo_label": "Spain",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 10.3,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 8.3,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "IT",
+      "geo_label": "Italy",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 6.5,
+      "status": null,
+      "status_label": null,
+      "unit": "PC_ACT",
+      "frequency": "monthly",
+      "source": "eurostat"
+     }
+    ],
+    "history": {
+     "EA21": [
+      {
+       "period": "2025-09",
+       "period_end": "2025-09-30",
+       "value": 6.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-10",
+       "period_end": "2025-10-31",
+       "value": 6.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-11",
+       "period_end": "2025-11-30",
+       "value": 6.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-12",
+       "period_end": "2025-12-31",
+       "value": 6.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-01",
+       "period_end": "2026-01-31",
+       "value": 6.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-02",
+       "period_end": "2026-02-28",
+       "value": 6.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-03",
+       "period_end": "2026-03-31",
+       "value": 6.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-04",
+       "period_end": "2026-04-30",
+       "value": 6.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-05",
+       "period_end": "2026-05-31",
+       "value": 6.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-06",
+       "period_end": "2026-06-30",
+       "value": 6.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-07",
+       "period_end": "2026-07-31",
+       "value": 6.5,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-08",
+       "period_end": "2026-08-31",
+       "value": 6.5,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-09",
+       "period_end": "2026-09-30",
+       "value": 6.5,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-10",
+       "period_end": "2026-10-31",
+       "value": 6.6,
+       "status": null,
+       "status_label": null
+      }
+     ]
+    },
+    "history_start": "2023-12",
+    "unknown_geos": []
+   }
+  },
+  "gdp": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "gdp",
+    "label": "PIB en volume, variation sur un an (%), CVS-CJO",
+    "dataset": "namq_10_gdp",
+    "unit": "CLV_PCH_SM",
+    "unit_label": "Chain linked volumes, percentage change compared to same period in previous year",
+    "frequency": "quarterly",
+    "dataset_updated": "2026-12-23T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-Q3",
+    "last_period_age_days": 89,
+    "period_stale": false,
+    "max_period_age_days": 200,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "EA20",
+      "geo_label": "Euro area – 20 countries (2023-2025)",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": 1.3,
+      "status": null,
+      "status_label": null,
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": 1.3,
+      "status": null,
+      "status_label": null,
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "ES",
+      "geo_label": "Spain",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": 2.7,
+      "status": "p",
+      "status_label": "provisional",
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-Q3",
+      "period_end": "2026-09-30",
+      "value": -0.2,
+      "status": null,
+      "status_label": null,
+      "unit": "CLV_PCH_SM",
+      "frequency": "quarterly",
+      "source": "eurostat"
+     }
+    ],
+    "history": {
+     "EA21": [
+      {
+       "period": "2025-Q1",
+       "period_end": "2025-03-31",
+       "value": 1.6,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-Q2",
+       "period_end": "2025-06-30",
+       "value": 1.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-Q3",
+       "period_end": "2025-09-30",
+       "value": 1.1,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-Q4",
+       "period_end": "2025-12-31",
+       "value": 1.1,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-Q1",
+       "period_end": "2026-03-31",
+       "value": 0.6,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-Q2",
+       "period_end": "2026-06-30",
+       "value": 1.2,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-Q3",
+       "period_end": "2026-09-30",
+       "value": 1.3,
+       "status": null,
+       "status_label": null
+      }
+     ]
+    },
+    "history_start": "2023-12",
+    "unknown_geos": []
+   }
+  },
+  "industrial_production": {
+   "source": "eurostat",
+   "attribution": "Source : Eurostat",
+   "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+   "data": {
+    "indicator": "industrial_production",
+    "label": "Production industrielle hors construction (B-D), indice 2021=100, CVS-CJO",
+    "dataset": "sts_inpr_m",
+    "unit": "I21",
+    "unit_label": "Index, 2021=100",
+    "frequency": "monthly",
+    "dataset_updated": "2026-12-17T11:00:00",
+    "captured_on": "2026-12-28",
+    "captured_age_days": 0,
+    "stale": false,
+    "last_period": "2026-10",
+    "last_period_age_days": 58,
+    "period_stale": false,
+    "max_period_age_days": 110,
+    "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+    "zones": [
+     {
+      "geo": "DE",
+      "geo_label": "Germany",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 89.4,
+      "status": null,
+      "status_label": null,
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA20",
+      "geo_label": "Euro area – 20 countries (2023-2025)",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 98.0,
+      "status": "i",
+      "status_label": "value imputed by Eurostat or other receiving agencies",
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "EA21",
+      "geo_label": "Euro area – 21 countries (from 2026)",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 97.9,
+      "status": "i",
+      "status_label": "value imputed by Eurostat or other receiving agencies",
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "FR",
+      "geo_label": "France",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 103.6,
+      "status": null,
+      "status_label": null,
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     },
+     {
+      "geo": "IT",
+      "geo_label": "Italy",
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 94.4,
+      "status": null,
+      "status_label": null,
+      "unit": "I21",
+      "frequency": "monthly",
+      "source": "eurostat"
+     }
+    ],
+    "history": {
+     "EA21": [
+      {
+       "period": "2025-09",
+       "period_end": "2025-09-30",
+       "value": 98.6,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-10",
+       "period_end": "2025-10-31",
+       "value": 98.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-11",
+       "period_end": "2025-11-30",
+       "value": 98.7,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2025-12",
+       "period_end": "2025-12-31",
+       "value": 98.5,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-01",
+       "period_end": "2026-01-31",
+       "value": 97.2,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-02",
+       "period_end": "2026-02-28",
+       "value": 97.6,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-03",
+       "period_end": "2026-03-31",
+       "value": 98.0,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-04",
+       "period_end": "2026-04-30",
+       "value": 98.1,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-05",
+       "period_end": "2026-05-31",
+       "value": 98.3,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-06",
+       "period_end": "2026-06-30",
+       "value": 98.2,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-07",
+       "period_end": "2026-07-31",
+       "value": 97.9,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-08",
+       "period_end": "2026-08-31",
+       "value": 97.4,
+       "status": null,
+       "status_label": null
+      },
+      {
+       "period": "2026-09",
+       "period_end": "2026-09-30",
+       "value": 97.7,
+       "status": "i",
+       "status_label": "value imputed by Eurostat or other receiving agencies"
+      },
+      {
+       "period": "2026-10",
+       "period_end": "2026-10-31",
+       "value": 97.9,
+       "status": "i",
+       "status_label": "value imputed by Eurostat or other receiving agencies"
+      }
+     ]
+    },
+    "history_start": "2023-12",
+    "unknown_geos": []
+   }
+  }
+ },
+ "detail_fr_inflation": {
+  "source": "eurostat",
+  "attribution": "Source : Eurostat",
+  "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+  "data": {
+   "indicator": "inflation",
+   "label": "Inflation IPCH, glissement annuel (%)",
+   "dataset": "prc_hicp_minr",
+   "unit": "RCH_A",
+   "unit_label": "Annual rate of change",
+   "frequency": "monthly",
+   "dataset_updated": "2026-12-17T11:00:00",
+   "captured_on": "2026-12-28",
+   "captured_age_days": 0,
+   "stale": false,
+   "last_period": "2026-11",
+   "last_period_age_days": 28,
+   "period_stale": false,
+   "max_period_age_days": 80,
+   "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+   "zones": [
+    {
+     "geo": "DE",
+     "geo_label": "Germany",
+     "period": "2026-11",
+     "period_end": "2026-11-30",
+     "value": 2.7,
+     "status": null,
+     "status_label": null,
+     "unit": "RCH_A",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "EA20",
+     "geo_label": "Euro area – 20 countries (2023-2025)",
+     "period": "2026-11",
+     "period_end": "2026-11-30",
+     "value": 3.6,
+     "status": null,
+     "status_label": null,
+     "unit": "RCH_A",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "EA21",
+     "geo_label": "Euro area – 21 countries (from 2026)",
+     "period": "2026-11",
+     "period_end": "2026-11-30",
+     "value": 3.7,
+     "status": null,
+     "status_label": null,
+     "unit": "RCH_A",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "FR",
+     "geo_label": "France",
+     "period": "2026-11",
+     "period_end": "2026-11-30",
+     "value": 3.1,
+     "status": null,
+     "status_label": null,
+     "unit": "RCH_A",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "IT",
+     "geo_label": "Italy",
+     "period": "2026-11",
+     "period_end": "2026-11-30",
+     "value": 5.6,
+     "status": null,
+     "status_label": null,
+     "unit": "RCH_A",
+     "frequency": "monthly",
+     "source": "eurostat"
+    }
+   ],
+   "history": {
+    "FR": [
+     {
+      "period": "2025-09",
+      "period_end": "2025-09-30",
+      "value": 1.1,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2025-10",
+      "period_end": "2025-10-31",
+      "value": 0.8,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2025-11",
+      "period_end": "2025-11-30",
+      "value": 0.8,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2025-12",
+      "period_end": "2025-12-31",
+      "value": 0.7,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-01",
+      "period_end": "2026-01-31",
+      "value": 0.4,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-02",
+      "period_end": "2026-02-28",
+      "value": 1.1,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-03",
+      "period_end": "2026-03-31",
+      "value": 2.0,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-04",
+      "period_end": "2026-04-30",
+      "value": 2.5,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-05",
+      "period_end": "2026-05-31",
+      "value": 2.8,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-06",
+      "period_end": "2026-06-30",
+      "value": 2.0,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-07",
+      "period_end": "2026-07-31",
+      "value": 2.4,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-08",
+      "period_end": "2026-08-31",
+      "value": 2.6,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-09",
+      "period_end": "2026-09-30",
+      "value": 3.4,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-10",
+      "period_end": "2026-10-31",
+      "value": 3.7,
+      "status": null,
+      "status_label": null
+     },
+     {
+      "period": "2026-11",
+      "period_end": "2026-11-30",
+      "value": 3.1,
+      "status": null,
+      "status_label": null
+     }
+    ]
+   },
+   "history_start": null,
+   "unknown_geos": []
+  }
+ },
+ "unknown_zone": {
+  "source": "eurostat",
+  "attribution": "Source : Eurostat",
+  "licence_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+  "data": {
+   "indicator": "unemployment",
+   "label": "Taux de chômage, CVS (% de la population active)",
+   "dataset": "une_rt_m",
+   "unit": "PC_ACT",
+   "unit_label": "Percentage of population in the labour force",
+   "frequency": "monthly",
+   "dataset_updated": "2026-12-22T11:00:00",
+   "captured_on": "2026-12-28",
+   "captured_age_days": 0,
+   "stale": false,
+   "last_period": "2026-10",
+   "last_period_age_days": 58,
+   "period_stale": false,
+   "max_period_age_days": 110,
+   "zone_note": "Codes de zone d'origine, propres à chaque jeu : EA20 et EA21 sont deux zones distinctes, jamais fusionnées. La zone euro agrégée du tableau de bord reste servie par la BCE (/api/v1/macro/eu/dashboard).",
+   "zones": [
+    {
+     "geo": "DE",
+     "geo_label": "Germany",
+     "period": "2026-10",
+     "period_end": "2026-10-31",
+     "value": 4.1,
+     "status": null,
+     "status_label": null,
+     "unit": "PC_ACT",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "EA21",
+     "geo_label": "Euro area – 21 countries (from 2026)",
+     "period": "2026-10",
+     "period_end": "2026-10-31",
+     "value": 6.6,
+     "status": null,
+     "status_label": null,
+     "unit": "PC_ACT",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "ES",
+     "geo_label": "Spain",
+     "period": "2026-10",
+     "period_end": "2026-10-31",
+     "value": 10.3,
+     "status": null,
+     "status_label": null,
+     "unit": "PC_ACT",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "FR",
+     "geo_label": "France",
+     "period": "2026-10",
+     "period_end": "2026-10-31",
+     "value": 8.3,
+     "status": null,
+     "status_label": null,
+     "unit": "PC_ACT",
+     "frequency": "monthly",
+     "source": "eurostat"
+    },
+    {
+     "geo": "IT",
+     "geo_label": "Italy",
+     "period": "2026-10",
+     "period_end": "2026-10-31",
+     "value": 6.5,
+     "status": null,
+     "status_label": null,
+     "unit": "PC_ACT",
+     "frequency": "monthly",
+     "source": "eurostat"
+    }
+   ],
+   "history": {},
+   "history_start": null,
+   "unknown_geos": [
+    "EA20"
+   ]
+  }
+ },
+ "unreachable": {
+  "source": "none",
+  "data": null,
+  "attribution": "Source : Eurostat",
+  "unavailable_reason": "store_unreachable"
+ },
+ "_provenance": {
+  "back_pr": 1448,
+  "back_commit": "1456bfa",
+  "today": "2026-12-28",
+  "eurostat_fixtures": "tests/fixtures/eurostat/ (réponses réelles du 2026-12-28)"
+ }
+}

@@ -22,6 +22,7 @@ import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import ShortPositionsEuropeSection from '../components/macro/ShortPositionsEuropeSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
+import EurostatSection from '../components/macro/EurostatSection';
 import LazySection from '../components/macro/LazySection';
 import SeriesExplorer from '../components/macro/series/SeriesExplorer';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
@@ -41,7 +42,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 const PANELS = [
   { key: 'situation', banner: true, sections: ['politique'] },
   { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'] },
-  { key: 'inflation-activite', sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'] },
+  { key: 'inflation-activite', sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'] },
   { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'] },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
@@ -144,6 +145,15 @@ const SECTIONS = {
     <div id="activite" style={{ scrollMarginTop: '84px' }}>
       <Dashboards>{(euData, usData) => <ActivitySection euData={euData} usData={usData} />}</Dashboards>
     </div>
+  ),
+  // Eurostat par pays (back #1448) : une autre route, une requête par
+  // indicateur à l'affichage, comparateur des zones européennes.
+  'eurostat-pays': () => (
+    <LazySection id="eurostat-pays">
+      {(visible) => (
+        <EurostatSection id="eurostat-pays" title="Europe par pays (Eurostat)" visible={visible} />
+      )}
+    </LazySection>
   ),
   cycle: () => (
     <LazySection id="cycle">

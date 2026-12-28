@@ -2341,6 +2341,14 @@ Audit d'affichage du 2026-12-25, constats Z4-1, Z4-3, Z1-4, Z4-4, Z4-10, Z1-13, 
 - **Les deux PIB portent leur mesure** (`gdpView`, `labels.js`) : zone euro « sur un an », États-Unis « trimestre annualisé », lues sur le `series_id` (la série BCE par sa FORME `MNA.Q….GY`, l'identifiant est passé de `I9` à `I10` entre septembre et décembre) ; une série inconnue montre son `label` servi. La carte dit qu'ils ne se comparent pas directement ; le libellé servi reste en infobulle.
 - Bandeau Situation : « Fed Funds, moyenne du mois » (`FEDFUNDS`, moyenne mensuelle). Valorisation du marché : `valuationValueText` affiche l'unité servie, « % » pour les rendements, « × » pour CAPE et P/E, nombre nu pour une unité inconnue.
 
+### Macro › Inflation et activité — Europe par pays (Eurostat, back #1448)
+
+Section `eurostat-pays`, juste après « Activité économique », sur `GET /macro/eurostat/{inflation|unemployment|gdp|industrial_production}` (lue en base par le back, jamais Eurostat à la requête). Logique pure dans `utils/macroEurostat.js`, rendu dans `EurostatSection.jsx`, hook `useMacroEurostat.js`, `tests/eurostatPays.test.jsx` (13 tests). Fixture : `macro_eurostat_2026_12_28.json`, sortie de la **vraie route** de la PR back sur une base remplie par le vrai job à partir des réponses RÉELLES d'Eurostat du 28/12 (`gen_macro_eurostat_2026_12_28.py`). Le gel `back_routes_2026_12_25.json` reçoit cette seule route (motif dans `_provenance`). Règles :
+- **Quatre tuiles, une requête chacune** (`geo=EA21&start=` 36 mois) : la même réponse sert la tuile (zone euro `EA21`, seul code présent dans les quatre jeux) et le tableau de toutes les zones. Le clic sur une zone ouvre son historique (1 an, 3 ans, 10 ans, tout ; une requête de plus) avec ses statistiques.
+- **Chaque zone garde SA période** : colonne à part, « antérieure » quand elle est derrière la plus récente du jeu. **`EA20` et `EA21` sont deux zones**, code et libellé servis côte à côte, jamais fusionnés.
+- **Un taux varie en points, l'indice de production en %**, seulement entre deux périodes CONSÉCUTIVES ; sinon la période manquante est nommée. Aucune couleur de sens.
+- **Absences en clair** : `no_rows` (« le premier chargement Eurostat n'a pas tourné »), `store_unreachable`, `unknown_geos` nommées, `stale` / `period_stale` annoncés ; jamais un zéro.
+
 ### Petits libellés de l'audit, lot 1 (F171-1)
 
 Audit d'affichage du 2026-12-25, constats Z1-7 à Z1-11 (F171 se livre par lots de cinq). `tests/affichageF171Lot1.test.jsx` (12 tests, 10 rouges avant), corps de production lus au MCP le 28/12 (`affichage_f171_1_2026_12_28.json`, extraits dits dans `_provenance`). Règles :
