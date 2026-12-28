@@ -12,6 +12,7 @@ import {
 import { EmptyState, ExpandableNote, LoadingSkeleton } from '../../ui';
 import { useMarketsVolatility } from '../../../hooks/useMarketsVolatility';
 import { formatNumber, formatPercent } from '../../../utils/format';
+import { dayDisplay } from '../../../utils/marketsSectorPerformance';
 import { signedNumber, volatilityView } from '../../../utils/marketsVolatility';
 import { useThemeColors } from '../../../theme/useThemeColors';
 
@@ -232,7 +233,7 @@ function SkewTooltip({ active, payload }) {
   if (!row) return null;
   return (
     <div className="bg-bg-card border border-border rounded-btn px-2.5 py-1.5 text-xxs">
-      <div className="text-text-tertiary">{row.date}</div>
+      <div className="text-text-tertiary">{dayDisplay(row.date)}</div>
       <div className="font-mono font-tabular text-text-primary">{formatNumber(row.value, 2)}</div>
     </div>
   );
@@ -261,7 +262,12 @@ function SkewBlock({ skew, curveDay }) {
       <ResponsiveContainer width="100%" height={200}>
         <LineChart data={skew.points} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid stroke={COLORS.grid} vertical={false} />
-          <XAxis dataKey="date" tick={{ fontSize: 10, fill: COLORS.axis }} minTickGap={48} />
+          <XAxis
+            dataKey="date"
+            tick={{ fontSize: 10, fill: COLORS.axis }}
+            minTickGap={48}
+            tickFormatter={dayDisplay}
+          />
           {/* Une ligne code la valeur par sa position, pas par une aire : le
               domaine n'est pas épinglé à zéro. */}
           <YAxis
