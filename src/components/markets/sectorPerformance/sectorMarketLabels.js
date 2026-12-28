@@ -1,8 +1,8 @@
 /**
  * Marchés › Secteurs — le marché lu (P30 étape 1), libellés.
  *
- * L'adresse porte le mot français (`?marche=us|monde|europe`), la route le mot
- * du back (`?market=us|world|europe`). États-Unis est le défaut : il n'écrit
+ * L'adresse porte le mot français (`?marche=us|monde|europe|france`), la route le mot
+ * du back (`?market=us|world|europe|fr`). États-Unis est le défaut : il n'écrit
  * rien dans l'adresse et n'envoie aucun paramètre, la vue US reste celle d'avant.
  */
 
@@ -10,6 +10,8 @@ export const SECTOR_MARKETS = [
   { address: 'us', api: 'us', label: 'États-Unis' },
   { address: 'monde', api: 'world', label: 'Monde' },
   { address: 'europe', api: 'europe', label: 'Europe' },
+  // P30 étape 2 : un pays, sans ETF : un calcul sur les sociétés cotées à Paris.
+  { address: 'france', api: 'fr', label: 'France', kind: 'calcul' },
 ];
 
 export const DEFAULT_SECTOR_MARKET = SECTOR_MARKETS[0];
@@ -41,3 +43,45 @@ export const US_ONLY_SENTENCE =
   'Hors États-Unis, cet onglet montre la carte des secteurs lue sur un fonds indiciel par secteur. ' +
   'La liste des sociétés de chaque secteur, leurs fondamentaux déposés à la SEC et les industries pendant les récessions ' +
   'ne portent que sur les États-Unis et ne sont pas montrés ici. La liste des sociétés par pays arrive à l’étape 2.';
+
+// --- P30 étape 2 : un pays, calcul sur les sociétés cotées (France d'abord) ---
+
+// La méthode d'une case calculée, dite telle que le contrat la nomme.
+export const COUNTRY_METHOD_LABEL = 'calcul (pondéré par la capitalisation de début de période)';
+
+// Toute la réponse sans chiffre (`source: "none"`) d'un pays.
+export const COUNTRY_RESPONSE_REASON_LABELS = {
+  no_capture_yet: 'Aucune capture des sociétés de ce marché n’a encore été prise : la première tourne après la clôture d’une séance.',
+  store_unreachable: 'La base qui garde les captures est injoignable : aucun chiffre n’a été lu.',
+};
+
+// Un horizon sans valeur, sur un calcul.
+export const COUNTRY_HORIZON_REASON_LABELS = {
+  sample_too_small: 'échantillon trop petit',
+};
+
+// Une société écartée d'un calcul, par motif servi (`horizons.*.excluded`).
+export const COUNTRY_EXCLUDED_LABELS = {
+  absent_at_end: 'absente à la dernière capture',
+  no_start_market_cap: 'sans capitalisation au début de la période',
+  no_price: 'sans cours',
+  price_unit_changed: 'unité de cours changée',
+  currency_not_eur: 'cotée dans une autre devise que l’euro',
+  split_in_window: 'division d’actions dans la période',
+};
+
+// Une ligne de la cote écartée du pays, par motif servi (`attachment.excluded`).
+export const ATTACHMENT_EXCLUDED_LABELS = {
+  foreign_domicile: 'émetteurs domiciliés hors du pays (cotations étrangères)',
+  domicile_missing: 'domicile inconnu de la base',
+  unknown_in_universe: 'lignes absentes de la base des sociétés',
+  duplicate_isin: 'doublons d’ISIN (une seule ligne gardée par société)',
+};
+
+export const INDUSTRY_REASON_LABELS = {
+  industry_missing_in_universe: 'industrie non renseignée dans la base des sociétés',
+};
+
+// Hors États-Unis, sur un pays : la liste des sociétés est là, les blocs SEC non.
+export const COUNTRY_US_ONLY_SENTENCE =
+  'Les fondamentaux déposés à la SEC et les industries pendant les récessions ne portent que sur les États-Unis et ne sont pas montrés ici.';
