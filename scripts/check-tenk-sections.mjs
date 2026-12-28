@@ -80,7 +80,23 @@ const SRC = [
 for (const re of [/nouveaux? risques?/i, /nouvelles?\b/i, /alerte/i, /inquiét/i, /semantic-/, /TrendingUp|TrendingDown/, /#[0-9a-f]{6}/i]) {
   check(`absent : ${re}`, re.test(SRC), false);
 }
-check('aucun écart recalculé', /change_chars|latest_chars\s*-/.test(SRC), false);
+// Z2-9 : la vue LIT `change_chars` (servi) pour ne pas dire « identique » sur un
+// écart arrondi à 0,0 ; elle ne le recalcule pas. Le motif d'origine refusait
+// jusqu'à sa lecture — réécrit pour ne refuser que l'arithmétique sur les longueurs.
+check('aucun écart recalculé', /latest_chars\s*-|previous_chars\s*-|change_chars\s*[-+*/=]/.test(SRC), false);
+
+// Z2-9 : le back arrondit `change_pct` à 0,1 : 0.0 avec des caractères d'écart n'est pas « identique ».
+const withZero = (chars) => {
+  const body = JSON.parse(JSON.stringify(FX.EOG));
+  const s = body.data.sections.find((x) => x.item === '7');
+  s.change_pct = 0;
+  s.change_chars = chars;
+  return by(tenkSectionsView(body), '7').change;
+};
+check('écart nul : identique', withZero(0).value, 'Volume identique');
+check('0,0 % avec 12 caractères d’écart : pas identique', flat(withZero(12).value), 'Section modifiée : +12 caractères, moins de 0,05 % du volume');
+check('0,0 % avec une baisse', flat(withZero(-7).value), 'Section modifiée : −7 caractères, moins de 0,05 % du volume');
+check('écart en caractères non servi : jamais « identique »', flat(withZero(null).value), 'Écart inférieur à 0,05 % du volume (écart en caractères non servi)');
 
 console.log(failed ? `${failed}/${total} vérifications en échec` : `OK — ${total}/${total} vérifications passent`);
 process.exit(failed ? 1 : 0);

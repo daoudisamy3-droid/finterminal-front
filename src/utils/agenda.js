@@ -7,6 +7,7 @@
  * Une famille muette a `count: null`, jamais zéro.
  */
 import * as L from '../components/news/agendaLabels.js';
+import { parseIpoPrice, priceLabel } from './ipoCalendar.js';
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -25,6 +26,16 @@ const weekday = (iso) => {
 const when = (n) => (n === null ? null : n === 0 ? L.TODAY : n === 1 ? L.TOMORROW : L.IN_DAYS(n));
 const join = (parts) => parts.filter(Boolean).join(' · ') || null;
 
+// Z1-17 : « 14.00-16.00 » posé tel que Finnhub l'écrit — point anglais, aucune
+// devise. L'onglet Introductions lit la même fourchette par `parseIpoPrice` ;
+// l'agenda fait de même, et dit comme lui que la devise n'est pas servie. Une
+// fourchette illisible garde son texte brut plutôt que de s'effacer.
+const ipoPrice = (price) => {
+  if (!price) return null;
+  const range = parseIpoPrice(price);
+  return L.IPO_PRICE(range ? priceLabel(range) : String(price));
+};
+
 const DETAILS = {
   earnings: (e) =>
     e.status === 'estimated'
@@ -35,7 +46,7 @@ const DETAILS = {
   ipo: (e) =>
     join([
       e.details?.exchange,
-      e.details?.price && L.IPO_PRICE(e.details.price),
+      ipoPrice(e.details?.price),
       L.IPO_STATUS[e.details?.status] ?? e.details?.status,
     ]),
   split: (e) => {

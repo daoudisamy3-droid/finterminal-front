@@ -19,6 +19,7 @@ import {
   GAINED,
   LOST,
   SAME,
+  ALMOST_SAME,
   UNKNOWN_CODE,
   UNREADABLE,
 } from '../components/filings/tenkSectionsLabels.js';
@@ -40,7 +41,17 @@ function changeCell(s) {
   if (pct === null) {
     return { value: null, reason: known(CHANGE_REASONS, s.change_reason) };
   }
-  if (pct === 0) return { value: SAME, reason: null };
+  // Z2-9 : le back arrondit `change_pct` à 0,1 (`round(…, 1)`), donc un écart
+  // sous 0,05 % sort `0.0` alors que `change_chars` n'est pas nul. « Identique »
+  // ne se dit que sur zéro caractère d'écart ; sinon on nomme l'écart servi.
+  if (pct === 0) {
+    const chars = num(s.change_chars);
+    if (chars === 0) return { value: SAME, reason: null };
+    return {
+      value: ALMOST_SAME(chars === null ? null : formatNumber(Math.abs(chars), 0), chars > 0),
+      reason: null,
+    };
+  }
   const shown = formatPercent(Math.abs(pct), { alreadyPercent: true, decimals: 1, withSign: false });
   return { value: pct > 0 ? GAINED(shown) : LOST(shown), reason: null };
 }

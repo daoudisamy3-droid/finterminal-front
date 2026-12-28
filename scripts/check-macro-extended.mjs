@@ -619,7 +619,7 @@ check(
 );
 
 console.log('\n  Âge de la donnée — mardi arrêté, vendredi publié');
-check('ES : phrase d’âge complète', es.ageText, 'arrêté le 08/09/2026 (mardi) · publié le 11/09/2026 (vendredi) · 9 jours');
+check('ES : phrase d’âge complète', es.ageText, 'arrêté le 08/09/2026 (mardi) · publication habituelle le 11/09/2026 · 9 jours');
 check('ES : âge servi par le back, pas recalculé', es.dataAgeDays, COT.all.data.contracts[0].data_age_days);
 check(
   'les neuf contrats portent le même âge et la même date de rapport',

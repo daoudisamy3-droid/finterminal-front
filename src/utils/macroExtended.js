@@ -711,7 +711,11 @@ export function dataAgeText(entry) {
   const age = entry.data_age_days;
   if (!reportDate) return null;
   const parts = [`arrêté le ${formatDateShort(reportDate)} (mardi)`];
-  if (release) parts.push(`publié le ${formatDateShort(release)} (vendredi)`);
+  // Z1-12 : le back ne sert que `typical_release_date`, la date de parution
+  // HABITUELLE calculée depuis l'arrêté (le vendredi suivant), pas la date de
+  // publication constatée : une semaine fériée la décale. On ne l'affirme donc
+  // pas (« publié le … (vendredi) »), on la dit habituelle.
+  if (release) parts.push(`publication habituelle le ${formatDateShort(release)}`);
   if (!isMissing(age)) parts.push(age === 1 ? '1 jour' : `${formatNumber(age, 0)} jours`);
   return parts.join(' · ');
 }
