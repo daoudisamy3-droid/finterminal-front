@@ -1,10 +1,13 @@
 /**
- * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne).
+ * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne, Royaume-Uni).
  *
- * Lit `GET /api/v1/markets/sector-performance?market=fr|de` et son détail
- * `…/sector-performance/{clé GICS}?market=fr|de` (back #1465, #1466). Pas d'ETF : le
+ * Lit `GET /api/v1/markets/sector-performance?market=fr|de|uk` et son détail
+ * `…/sector-performance/{clé GICS}?market=fr|de|uk` (back #1465, #1466, #1469). Pas d'ETF : le
  * serveur CALCULE la performance de chaque secteur sur ses captures des
- * sociétés cotées sur la place du pays (Paris, Xetra), pondérée par la capitalisation de début de période.
+ * sociétés cotées sur la place du pays (Paris, Xetra, Londres), pondérée par la capitalisation de début de période.
+ * Hors zone euro (Londres), la réponse sert `fx_convention` : chaque horizon
+ * porte alors la valeur en devise locale (`value`) ET en euros (`value_eur`),
+ * avec les deux fixings BCE (`fx`) ou la raison de leur absence.
  *
  * Rien n'est recalculé ici : valeurs, dates, comptes, poids et drapeaux sont
  * SERVIS. Le seul calcul est l'intensité de la teinte d'une case (la même règle
@@ -17,7 +20,11 @@ import { formatLargeNumber, formatNumber, formatPercent, currencySymbol, formatC
 import { dayDisplay, tileTone } from './marketsSectorPerformance.js';
 import { HORIZON_LABELS } from '../components/markets/sectorPerformance/sectorPerformanceLabels.js';
 import {
+  ATTACHMENT_ATTACHED_LABELS,
   ATTACHMENT_EXCLUDED_LABELS,
+  CROWN_DEPENDENCIES,
+  EUR_VALUE_REASON_LABELS,
+  FX_SOURCE_LABELS,
   COUNTRY_EXCLUDED_LABELS,
   COUNTRY_HORIZON_REASON_LABELS,
   COUNTRY_RESPONSE_REASON_LABELS,
@@ -49,8 +56,47 @@ export function excludedList(excluded) {
     .map(([code, n]) => ({ code, count: n, label: COUNTRY_EXCLUDED_LABELS[code] ?? code }));
 }
 
+/** Les deux fixings servis d'un horizon (`fx`), en mots ; `null` si absents. */
+export function fxView(fx) {
+  if (!fx || typeof fx !== 'object') return null;
+  const rate = (r) => (isNum(r) ? formatNumber(r, 4) : '—');
+  return {
+    source: FX_SOURCE_LABELS[fx.source] ?? str(fx.source) ?? 'source non servie',
+    unit: str(fx.unit),
+    startDate: dayDisplay(fx.start_date ?? null),
+    startRate: rate(fx.start_rate),
+    endDate: dayDisplay(fx.end_date ?? null),
+    endRate: rate(fx.end_rate),
+  };
+}
+
+/** La phrase des deux taux d'un horizon converti. */
+export function fxSentence(fx) {
+  if (!fx) return null;
+  const unit = fx.unit ? ` ${fx.unit}` : '';
+  return `${fx.source} : ${fx.startRate}${unit} le ${fx.startDate ?? '—'}, ${fx.endRate}${unit} le ${fx.endDate ?? '—'}`;
+}
+
+/**
+ * La valeur en euros d'un horizon, seulement sur un marché qui la sert à part
+ * (`dual`, racine `fx_convention`). Sans valeur locale, rien à convertir : `null`.
+ * Une valeur en euros absente garde sa raison, jamais la valeur locale recopiée.
+ */
+function eurView(h, value, dual) {
+  if (!dual || value == null) return null;
+  const eur = isNum(h?.value_eur) ? h.value_eur : null;
+  const reason = str(h?.value_eur_unavailable_reason);
+  return {
+    value: eur,
+    display: formatPercent(eur),
+    fx: eur == null ? null : fxView(h?.fx),
+    reasonLabel:
+      eur == null ? (reason ? (EUR_VALUE_REASON_LABELS[reason] ?? reason) : 'valeur en euros non servie') : null,
+  };
+}
+
 /** Une ligne servie (secteur ou industrie), pour un horizon. */
-export function groupView(row, horizon, { captureStartedOn = null, maxAbs = null } = {}) {
+export function groupView(row, horizon, { captureStartedOn = null, maxAbs = null, dual = false } = {}) {
   const h = row?.horizons?.[horizon] ?? null;
   const tooSmall = row?.sample_too_small === true;
   // Moins de cinq sociétés : jamais de performance, quel que soit le chiffre servi.
@@ -77,6 +123,7 @@ export function groupView(row, horizon, { captureStartedOn = null, maxAbs = null
     marketCapDisplay: formatLargeNumber(row?.market_cap_total, currencySymbol(row?.market_cap_unit) ?? ''),
     value,
     valueDisplay: formatPercent(value),
+    eur: eurView(h, value, dual),
     refDate: dayDisplay(h?.ref_date ?? null),
     companiesUsed: isNum(h?.companies_used) ? h.companies_used : null,
     excluded: excludedList(h?.excluded),
@@ -113,6 +160,19 @@ export function attachmentView(a) {
       count: isNum(n) ? n : null,
       label: ATTACHMENT_EXCLUDED_LABELS[code] ?? code,
     })),
+    // Les sociétés étrangères comptées pour le pays, par motif servi (Allemagne).
+    attached:
+      a.attached && typeof a.attached === 'object'
+        ? Object.entries(a.attached).map(([code, n]) => ({
+            code,
+            count: isNum(n) ? n : null,
+            label: ATTACHMENT_ATTACHED_LABELS[code] ?? code,
+          }))
+        : [],
+    // Les émetteurs que la règle aurait pu compter et qui restent étrangers, avec la raison servie.
+    refusals: Array.isArray(a.primary_listing_refusals)
+      ? a.primary_listing_refusals.map((e) => ({ isin: str(e?.isin), reason: str(e?.reason) }))
+      : [],
     withoutPrice: isNum(a.retained_without_price) ? a.retained_without_price : null,
     withoutMarketCap: isNum(a.retained_without_market_cap) ? a.retained_without_market_cap : null,
   };
@@ -140,6 +200,16 @@ function rootView(body) {
     dDefinition: str(data.d_definition),
     currency: str(data.currency),
     currencyNote: str(data.currency_note),
+    priceUnitNote: str(data.price_unit_note),
+    // Servie hors zone euro seulement : la performance est alors dite en deux devises.
+    fxConvention: data.fx_convention && typeof data.fx_convention === 'object'
+      ? {
+          currency: str(data.fx_convention.currency),
+          source: FX_SOURCE_LABELS[data.fx_convention.source] ?? str(data.fx_convention.source),
+          series: str(data.fx_convention.series),
+          convention: str(data.fx_convention.convention),
+        }
+      : null,
     minCompanies: isNum(data.min_companies) ? data.min_companies : null,
     source: str(data.source),
     sourceNote: str(data.source_note),
@@ -185,7 +255,7 @@ export function countrySectorView(body, state = {}, horizon = 'day') {
       sectorKey: str(r?.sector_key),
       label: str(r?.sector_label) ?? str(r?.gics_sector) ?? str(r?.sector_key) ?? '—',
       method: str(r?.method),
-      ...groupView(r, horizon, { captureStartedOn: root.captureStartedOn, maxAbs }),
+      ...groupView(r, horizon, { captureStartedOn: root.captureStartedOn, maxAbs, dual: root.fxConvention != null }),
     })),
     absent: Array.isArray(body.absent)
       ? body.absent.map((a) => ({
@@ -197,10 +267,37 @@ export function countrySectorView(body, state = {}, horizon = 'day') {
   };
 }
 
+/**
+ * Comment une société compte pour le pays hors de la règle du domicile, si la
+ * réponse sert ce motif avec au moins une société (`attachment.attached`) :
+ * son ISIN dans les exceptions nommées ; sans domicile, l'ISIN de la Couronne ou
+ * celui du pays (`attached_by_isin`) ; un domicile de la Couronne (`crown_dependency`) ; un
+ * autre domicile étranger, la cotation d'origine (`attached_primary_listing`).
+ * Un motif non servi ou à zéro ne marque rien.
+ */
+function attachedBy(c, attachment, homeDomicile) {
+  const served = new Set((attachment?.attached ?? []).filter((x) => x.count > 0).map((x) => x.code));
+  if (served.size === 0) return null;
+  const isin = str(c?.isin);
+  if (served.has('named_exception') && isin && attachment.exceptions.some((e) => e.isin === isin)) {
+    return 'named_exception';
+  }
+  const domicile = str(c?.domicile);
+  if (domicile == null) {
+    // Sans domicile, le back compte la Couronne sur l'ISIN JE/GG/IM, le pays sur le sien.
+    if (served.has('crown_dependency') && /^(JE|GG|IM)/.test(isin ?? '')) return 'crown_dependency';
+    return served.has('attached_by_isin') ? 'attached_by_isin' : null;
+  }
+  if (!homeDomicile || domicile === homeDomicile) return null;
+  if (CROWN_DEPENDENCIES.includes(domicile)) return served.has('crown_dependency') ? 'crown_dependency' : null;
+  return served.has('attached_primary_listing') ? 'attached_primary_listing' : null;
+}
+
 /** Une société du détail : une ligne, telle que servie. */
-export function companyView(c) {
+export function companyView(c, { attachment = null, homeDomicile = null } = {}) {
   const weight = isNum(c?.weight) ? c.weight : null;
   return {
+    attachedBy: attachedBy(c, attachment, homeDomicile),
     symbol: str(c?.symbol),
     name: str(c?.name) ?? str(c?.symbol) ?? '—',
     isin: str(c?.isin),
@@ -217,10 +314,11 @@ export function companyView(c) {
 }
 
 /** Le détail d'un secteur : sa ligne, ses industries, puis ses sociétés. */
-export function countrySectorDetailView(body, state = {}, horizon = 'day') {
+export function countrySectorDetailView(body, state = {}, horizon = 'day', { homeDomicile = null } = {}) {
   const off = unavailable(body, state);
   if (off) return off;
   const root = rootView(body);
+  const dual = root.fxConvention != null;
   const data = body.data;
   const sector = data.sector ?? null;
   const industries = Array.isArray(data.industries) ? data.industries : [];
@@ -231,7 +329,7 @@ export function countrySectorDetailView(body, state = {}, horizon = 'day') {
     horizonLabel: HORIZON_LABELS[horizon] ?? horizon,
     sectorKey: str(body.sector_key) ?? str(sector?.sector_key),
     sectorLabel: str(sector?.sector_label) ?? str(body.sector_key),
-    sector: sector ? groupView(sector, horizon, { captureStartedOn: root.captureStartedOn }) : null,
+    sector: sector ? groupView(sector, horizon, { captureStartedOn: root.captureStartedOn, dual }) : null,
     industrySource: str(data.industry_source),
     industries: industries.map((r, i) => ({
       // Une industrie non renseignée garde sa place, nommée par sa raison servie.
@@ -243,8 +341,10 @@ export function countrySectorDetailView(body, state = {}, horizon = 'day') {
         ?? str(r?.industry_unavailable_reason)
         ?? '—',
       missing: str(r?.industry) == null,
-      ...groupView(r, horizon, { captureStartedOn: root.captureStartedOn }),
+      ...groupView(r, horizon, { captureStartedOn: root.captureStartedOn, dual }),
     })),
-    companies: Array.isArray(data.companies) ? data.companies.map(companyView) : [],
+    companies: Array.isArray(data.companies)
+      ? data.companies.map((c) => companyView(c, { attachment: root.attachment, homeDomicile }))
+      : [],
   };
 }

@@ -151,12 +151,16 @@ describe('P30 France — la carte, sur la réponse de la vraie route', () => {
     const text = document.body.textContent;
     expect(text).toContain(LIST.attachment.rule);
     expect(text).toContain('Exception nommée (ISIN NL0000226223) : STMicroelectronics N.V.');
-    expect(text).toContain('602 lignes cotées lues, 537 sociétés retenues');
+    expect(text).toContain('602 lignes cotées lues, 547 sociétés retenues');
     expect(text).toContain('émetteurs domiciliés hors du pays (cotations étrangères) : 39');
-    expect(text).toContain('domicile inconnu de la base : 20');
+    expect(text).toContain('domicile inconnu de la base : 8');
+    // Back #1471 : domicile absent mais ISIN FR → comptée (`attached_by_isin`).
+    expect(text).toContain('hors de la règle du domicile — domicile non renseigné, ISIN du pays : 12');
+    expect(text).toContain('hors de la règle du domicile — rattachées par une exception nommée : 1');
+    expect(text).not.toContain('attached_by_isin :');
     expect(text).toContain('lignes absentes de la base des sociétés : 6');
     expect(text).toContain('doublons d’ISIN (une seule ligne gardée par société) : 0');
-    expect(text).toContain('Retenues sans capitalisation : 2');
+    expect(text).toContain('Retenues sans capitalisation : 4');
   });
 
   it('rendement de cours hors dividendes, division écartée : l’écran le dit', async () => {
@@ -194,6 +198,15 @@ describe('P30 France — secteur, industries, sociétés', () => {
     expect(within(table).getAllByRole('row').slice(1)).toHaveLength(oil.companies_count);
     fireEvent.click(within(section).getByRole('button', { name: 'Toutes les industries' }));
     expect(within(table).getAllByRole('row').slice(1)).toHaveLength(body.companies.length);
+  });
+
+  it('Technologies de l’information : STMicroelectronics marquée exception nommée, seule marquée', async () => {
+    open('/marches/secteurs?marche=france&secteur=information-technology');
+    const section = await screen.findByRole('region', { name: "Détail du secteur Technologies de l'information" });
+    const table = await within(section).findByRole('table', { name: 'Sociétés du secteur' });
+    const marked = within(table).getAllByRole('row').slice(1).filter((r) => r.textContent.includes('rattachée'));
+    expect(marked).toHaveLength(1);
+    expect(marked[0].textContent).toContain('STMicroelectronics N.V.rattachée par une exception nommée, domicile Netherlands');
   });
 
   it('Finance : une industrie non renseignée garde sa place, nommée par sa raison', async () => {

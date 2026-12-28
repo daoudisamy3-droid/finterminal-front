@@ -3,15 +3,30 @@ import { LayoutGrid } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { EmptyState, ExpandableNote, LoadingSkeleton } from '../../ui';
 import { useMarketsSectorPerformance } from '../../../hooks/useMarketsSectorPerformance';
-import { countrySectorView, topOverHalfSentence } from '../../../utils/countrySectors';
+import { countrySectorView, fxSentence, topOverHalfSentence } from '../../../utils/countrySectors';
 import { formatNumber } from '../../../utils/format';
 import { divergingFill } from '../colors';
 import { HorizonPicker, Legend } from './SectorPerformanceMap';
 import { COUNTRY_METHOD_LABEL } from './sectorMarketLabels';
 import CountrySectorDetail from './CountrySectorDetail';
 
+// Hors zone euro : la valeur en euros sous la valeur locale, avec ses deux taux, ou sa raison.
+function EurLine({ eur }) {
+  if (!eur) return null;
+  return eur.value != null ? (
+    <span className="text-xxs text-text-primary opacity-80">
+      en euros : <span className="font-mono font-tabular">{eur.display}</span>
+      {eur.fx && <> ({fxSentence(eur.fx)})</>}
+    </span>
+  ) : (
+    <span className="text-xxs text-text-primary opacity-80">
+      en euros : <span className="font-mono">—</span> {eur.reasonLabel}
+    </span>
+  );
+}
+
 // Une case : performance, période, séance, sociétés, première société, méthode, classification, devise.
-function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpen }) {
+function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpen, dual }) {
   const bg = t.tone ? divergingFill(t.tone.side, t.tone.intensity) : 'transparent';
   return (
     <button
@@ -25,7 +40,11 @@ function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpe
       <span className="text-xs font-medium text-text-primary truncate">{t.label}</span>
       {t.value != null ? (
         <>
-          <span className="font-mono font-tabular text-base font-semibold text-text-primary">{t.valueDisplay}</span>
+          <span className="font-mono font-tabular text-base font-semibold text-text-primary">
+            {t.valueDisplay}
+            {dual && t.currency && <span className="text-xxs font-normal font-sans"> en {t.currency}</span>}
+          </span>
+          <EurLine eur={t.eur} />
           <span className="text-xxs text-text-primary opacity-80">{horizonLabel}, depuis le {t.refDate ?? '—'}</span>
         </>
       ) : (
@@ -42,6 +61,7 @@ function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpe
       </span>
       <span className="text-xxs text-text-primary opacity-80">
         {COUNTRY_METHOD_LABEL} · {classification ?? 'classification non servie'} · {t.currency ?? 'devise non servie'}
+        {dual && ' et EUR'}
       </span>
     </button>
   );
@@ -147,6 +167,14 @@ export default function CountrySectorMap({ market, marketLabel }) {
         {view.classificationNote && <> : {view.classificationNote}</>}
         {view.currencyNote && <> · {view.currencyNote}</>}
       </p>
+      {view.fxConvention && (
+        <p className="text-xxs text-text-secondary">
+          Performance servie en {view.fxConvention.currency ?? 'devise locale'} et en euros, convertie par le{' '}
+          {view.fxConvention.source ?? 'taux servi'}
+          {view.fxConvention.series && <> (série <span className="font-mono">{view.fxConvention.series}</span>)</>} :
+          chaque case dit ses deux taux et leur date.
+        </p>
+      )}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
         {view.tiles.map((t) => (
           <CountryTile
@@ -157,6 +185,7 @@ export default function CountrySectorMap({ market, marketLabel }) {
             sessionDate={view.asOf}
             open={selected != null && t.sectorKey === selected}
             onOpen={select}
+            dual={view.fxConvention != null}
           />
         ))}
       </div>
@@ -199,7 +228,12 @@ export default function CountrySectorMap({ market, marketLabel }) {
           label="Quelles sociétés comptent pour ce pays"
           intro={a.rule ? `Règle servie : ${a.rule}.` : 'Règle de rattachement non servie.'}
           items={[
+            ...a.attached.map((x) => `Comptées pour le pays hors de la règle du domicile — ${x.label} : ${x.count != null ? formatNumber(x.count, 0) : '—'}.`),
+            a.attached.some((x) => x.count > 0)
+              ? 'La liste des sociétés de chaque secteur marque ces sociétés rattachées, avec leur domicile servi.'
+              : null,
             ...a.exceptions.map((e) => `Exception nommée (ISIN ${e.isin ?? '—'}) : ${e.reason ?? 'raison non servie'}.`),
+            ...a.refusals.map((e) => `Non rattachée (ISIN ${e.isin ?? '—'}) : ${e.reason ?? 'raison non servie'}.`),
             `Séance du ${a.asOf ?? '—'} : ${a.listed != null ? formatNumber(a.listed, 0) : '—'} lignes cotées lues, ${a.retained != null ? formatNumber(a.retained, 0) : '—'} sociétés retenues.`,
             ...a.excluded.map((x) => `Exclues et comptées — ${x.label} : ${x.count != null ? formatNumber(x.count, 0) : '—'}.`),
             a.withoutPrice != null ? `Retenues sans cours : ${formatNumber(a.withoutPrice, 0)}.` : null,
@@ -222,6 +256,8 @@ export default function CountrySectorMap({ market, marketLabel }) {
             : null,
           'Quand la première société pèse plus de la moitié du secteur, la carte le dit : la performance du secteur est alors surtout la sienne.',
           view.dDefinition ? `Dernière séance : ${view.dDefinition}.` : null,
+          view.fxConvention?.convention ? `En euros : ${view.fxConvention.convention}.` : null,
+          view.priceUnitNote ? `Unités : ${view.priceUnitNote}.` : null,
           'Aucun historique n’est reconstruit avant la première capture : une performance n’existe qu’entre deux captures réelles.',
           view.sourceNote ? `Source : ${view.sourceNote}.` : null,
           'Les cases suivent l’ordre servi, jamais un classement.',
