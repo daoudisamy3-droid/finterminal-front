@@ -9,6 +9,10 @@ import { isoDay } from './portfolioDca.js';
 
 export const HISTORY_SIZE = 8;
 
+/** Même phrase que le calendrier des dividendes du portefeuille (`DividendsCalendarCard`). */
+export const PAIR_INVERTED_SENTENCE =
+  'paiement servi avant le détachement : les deux dates ne décrivent pas le même versement';
+
 export const REASON_LABELS = {
   not_served_by_source: 'non servi par la source',
   source_unavailable: 'source indisponible',
@@ -84,6 +88,10 @@ export function readCalendarDates(envelope) {
     revenueEstimates: triple(d.revenue_estimates),
     exDividend: readDay(d.ex_dividend),
     payment: readDay(d.dividend_payment),
+    // F171 (Z1-7) : `false` seulement quand les deux dates existent et que le
+    // paiement précède le détachement (NESN.SW au MCP le 28/12 : payé le
+    // 24/04/2025, détaché le 20/04/2026). `null` n'affirme rien.
+    pairInverted: d.pair_consistent === false,
     earningsHistory: readHistory(d.earnings_dates),
     reasonLabel: reasonLabel(d.unavailable_reason ?? d.dividend_payment?.unavailable_reason ?? null),
     earningsReasonLabel: reasonLabel(d.unavailable_reason ?? null),

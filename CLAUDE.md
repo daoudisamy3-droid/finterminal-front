@@ -2340,3 +2340,12 @@ Audit d'affichage du 2026-12-25, constats Z4-1, Z4-3, Z1-4, Z4-4, Z4-10, Z1-13, 
 - **La date suit la fréquence servie** (`observationDateText`) : mois pour `monthly` (« août 2026 »), trimestre pour `quarterly` (« T3 2026 »), jour sinon ; une fréquence absente garde le jour.
 - **Les deux PIB portent leur mesure** (`gdpView`, `labels.js`) : zone euro « sur un an », États-Unis « trimestre annualisé », lues sur le `series_id` (la série BCE par sa FORME `MNA.Q….GY`, l'identifiant est passé de `I9` à `I10` entre septembre et décembre) ; une série inconnue montre son `label` servi. La carte dit qu'ils ne se comparent pas directement ; le libellé servi reste en infobulle.
 - Bandeau Situation : « Fed Funds, moyenne du mois » (`FEDFUNDS`, moyenne mensuelle). Valorisation du marché : `valuationValueText` affiche l'unité servie, « % » pour les rendements, « × » pour CAPE et P/E, nombre nu pour une unité inconnue.
+
+### Petits libellés de l'audit, lot 1 (F171-1)
+
+Audit d'affichage du 2026-12-25, constats Z1-7 à Z1-11 (F171 se livre par lots de cinq). `tests/affichageF171Lot1.test.jsx` (12 tests, 10 rouges avant), corps de production lus au MCP le 28/12 (`affichage_f171_1_2026_12_28.json`, extraits dits dans `_provenance`). Règles :
+- **Dates clés** : `pair_consistent === false` (NESN.SW : payé le 24/04/2025, détaché le 20/04/2026) met sous le paiement la phrase du calendrier du portefeuille (`PAIR_INVERTED_SENTENCE`) ; `true` ou `null` n'en met aucune.
+- **Alertes de dépôt** : le refus `out_of_coverage` passe par `refusalView` et `CoverageRefusal`. Le back refuse sur la FORME du symbole, pas sur l'absence de dépôts (NOVO-B.CO dépose des 20-F) : « il ne dépose pas auprès d'elle » n'est plus écrit.
+- **Volatilité implicite** : le back choisit les jambes call et put à la monnaie séparément ; EOG sert deux strikes différents sur ses quinze échéances (17/12/2027 : call 150, put 135). `strikeCellText` écrit « call 150,00 · put 135,00 » quand ils diffèrent, un seul nombre sinon.
+- **Exclusions** : « sur N liste(s) » compte `sources_hit` (dédoublonné par le back), jamais les entrées `memberships` ; le nombre d'entrées est dit à part s'il est plus grand. Aucun doublon réel trouvé sur vingt symboles : le cas est construit sur la ligne BA servie.
+- **Fonds islamiques** : `netAssetsShareText` garde le premier chiffre significatif sous 0,01 % (« 0,004 % », jamais « 0,00 % » sur une ligne détenue) ; au-dessus, deux décimales (EOG : « 0,20 % »).

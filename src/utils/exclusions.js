@@ -129,6 +129,22 @@ function notReverifiedLines(coverage) {
   });
 }
 
+/**
+ * Combien de LISTES, pas combien d'entrées (F171, Z1-10). Le back sert une
+ * entrée `memberships` par couple (source, nom rapproché) : deux entités d'un
+ * même émetteur sur la liste GPFG font deux entrées pour une seule liste. Le
+ * nombre de listes est `sources_hit`, servi à côté et dédoublonné par le back ;
+ * sans lui (forme illisible), les sources distinctes des entrées. Le nombre
+ * d'entrées n'est dit que s'il diffère.
+ */
+function listsHitText(symbolRow, entries) {
+  const lists = Array.isArray(symbolRow.sources_hit)
+    ? symbolRow.sources_hit.length
+    : new Set((symbolRow.memberships ?? []).map((m) => m?.source)).size;
+  const base = `sur ${int(lists)} liste(s) publiée(s)`;
+  return entries > lists ? `${base} — ${int(entries)} entrées` : base;
+}
+
 /** `/exclusions/check` : une réponse par titre, et ce que vaut chaque « non ». */
 export function checkView(payload, query = {}) {
   if (query.idle) return { state: EXCL_IDLE };
@@ -149,7 +165,7 @@ export function checkView(payload, query = {}) {
   const rows = d.symbols.map((s) => {
     const memberships = Array.isArray(s.memberships) ? s.memberships.map(membershipView) : [];
     let status;
-    if (s.excluded === true) status = `sur ${int(memberships.length)} liste(s) publiée(s)`;
+    if (s.excluded === true) status = listsHitText(s, memberships.length);
     // Aucune liste lue : ce n'est pas un « non », rien n'a été regardé.
     else if (s.excluded === false && checked === 0) status = 'aucune liste lue : rien n’a été vérifié';
     else if (s.excluded === false)

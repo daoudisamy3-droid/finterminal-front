@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { RiskCard } from '../risk/RiskCard';
+import CoverageRefusal from '../coverage/CoverageRefusal';
 import { DataUnavailable, LoadingSkeleton } from '../ui';
 import { formatDateShort } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
@@ -96,17 +97,7 @@ export default function FilingAlertsPane({ symbol, months = 24, limit = 200 }) {
 
   if (isLoading) return <LoadingSkeleton className="h-72" />;
 
-  if (view?.state === 'unavailable') {
-    return (
-      <div className="bg-bg-card border border-border rounded-card p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-text-primary">Alertes de dépôt</h3>
-        <DataUnavailable reason={view.reason} />
-        {view.detail && (
-          <p className="text-xxs text-text-tertiary">Réponse du serveur : « {view.detail} »</p>
-        )}
-      </div>
-    );
-  }
+  if (view?.state === 'unavailable') return <CoverageRefusal view={view} title="Alertes de dépôt" />;
 
   if (isError || !view || view.state === 'error') {
     return (
