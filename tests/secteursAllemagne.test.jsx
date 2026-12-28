@@ -2,9 +2,9 @@
  * P30 étape 2 — Marchés › Secteurs › Allemagne (même calcul que la France).
  *
  * Fixture : `scripts/fixtures/markets_sector_performance_allemagne_2026_12_28.json`,
- * réduite depuis la sortie de la VRAIE route du lot serveur (back #1466,
- * `p30/fixture-allemagne.json`) : la liste entière et le détail de trois
- * secteurs, copiés sans modification.
+ * réduite depuis la sortie de la VRAIE route du lot serveur (back #1471 pour la
+ * liste et deux détails, #1469 pour le détail Santé ; règle de la cotation
+ * d'origine Xetra, exception Qiagen), copiés sans modification (`_provenance`).
  */
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -148,7 +148,7 @@ describe('P30 Allemagne — la carte, sur la réponse de la vraie route', () => 
     const items = within(list).getAllByRole('listitem').map((li) => li.textContent);
     expect(items).toHaveLength(3);
     expect(items.join('\n')).toContain('SAP SE pèse à elle seule 67,36 % de la capitalisation du secteur');
-    expect(items.join('\n')).toContain('Deutsche Telekom AG pèse à elle seule 79,83 %');
+    expect(items.join('\n')).toContain('Deutsche Telekom AG pèse à elle seule 79,74 %');
     expect(items.join('\n')).toContain('Henkel AG & Co. KGaA pèse à elle seule 64,88 %');
     expect(list.textContent).not.toContain('Deutsche Rohstoff');
     expect(list.innerHTML).not.toMatch(/semantic-|#[0-9a-f]{3,6}/i);
@@ -160,10 +160,29 @@ describe('P30 Allemagne — la carte, sur la réponse de la vraie route', () => 
     fireEvent.click(screen.getByRole('button', { name: /Quelles sociétés comptent pour ce pays/ }));
     const text = document.body.textContent;
     expect(text).toContain(LIST.attachment.rule);
-    expect(text).toMatch(/1\s341 lignes cotées lues, 341 sociétés retenues/);
+    expect(text).toMatch(/1\s341 lignes cotées lues, 360 sociétés retenues/);
     expect(text).toContain('autre catégorie d’actions du même émetteur : 8');
     expect(text).not.toContain('share_class_duplicate');
-    expect(text).not.toContain('Exception nommée');
+  });
+
+  it('la note dit les rattachées par la règle, l’exception Qiagen et les deux refus servis', async () => {
+    open();
+    await tiles();
+    fireEvent.click(screen.getByRole('button', { name: /Quelles sociétés comptent pour ce pays/ }));
+    const text = document.body.textContent;
+    const a = LIST.attachment;
+    expect(a.attached).toEqual({ attached_by_isin: 0, named_exception: 1, attached_primary_listing: 18 });
+    expect(text).toContain('domicile non renseigné, ISIN du pays : 0');
+    expect(text).toContain('rattachées par la règle de la cotation d’origine (aucune cotation dans leur pays de domicile ni dans un pays tiers) : 18');
+    expect(text).toContain('rattachées par une exception nommée : 1');
+    expect(text).toContain(`Exception nommée (ISIN NL0015002SN0) : ${a.exceptions[0].reason}`);
+    expect(a.exceptions[0].reason).toMatch(/^Qiagen N\.V\./);
+    expect(a.primary_listing_refusals).toHaveLength(2);
+    for (const r of a.primary_listing_refusals) expect(text).toContain(`Non rattachée (ISIN ${r.isin}) : ${r.reason}`);
+    expect(text).toContain('Steyr Motors AG');
+    expect(text).toContain('Shelly Group SE');
+    expect(text).not.toContain('attached_primary_listing :');
+    expect(text).not.toContain('named_exception');
   });
 
   it('la vue pure : aucune valeur inventée', () => {
@@ -190,6 +209,20 @@ describe('P30 Allemagne — secteur, industries, sociétés', () => {
     fireEvent.click(within(section).getByRole('button', { name: 'Software' }));
     const software = body.industries.find((i) => i.industry === 'Software');
     expect(within(table).getAllByRole('row').slice(1)).toHaveLength(software.companies_count);
+  });
+
+  it('Santé : Qiagen marquée exception nommée, Redcare rattachée par la cotation d’origine, les autres non marquées', async () => {
+    open('/marches/secteurs?marche=allemagne&secteur=health-care');
+    const section = await screen.findByRole('region', { name: 'Détail du secteur Santé' });
+    const table = await within(section).findByRole('table', { name: 'Sociétés du secteur' });
+    const rows = within(table).getAllByRole('row').slice(1);
+    const row = (sym) => rows.find((r) => r.textContent.startsWith(sym));
+    expect(row('QIA.DE').textContent).toContain('rattachée par une exception nommée, domicile Netherlands');
+    expect(row('RDC.DE').textContent).toContain('rattachée par la cotation d’origine, domicile Netherlands');
+    const marked = rows.filter((r) => r.textContent.includes('rattachée par'));
+    const foreign = FX.detail['health-care'].data.companies.filter((c) => c.domicile !== 'Germany');
+    expect(marked).toHaveLength(foreign.length);
+    expect(row('MRK.DE').textContent).not.toContain('rattachée');
   });
 
   it('Énergie : trois sociétés, l’échantillon trop petit dit, pas de phrase de domination', async () => {

@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { LoadingSkeleton } from '../../ui';
 import { useMarketsSectorDetail } from '../../../hooks/useMarketsSectorDetail';
-import { countrySectorDetailView, topOverHalfSentence } from '../../../utils/countrySectors';
+import { countrySectorDetailView, fxSentence, topOverHalfSentence } from '../../../utils/countrySectors';
 import { formatNumber } from '../../../utils/format';
+import { ATTACHED_BY_LABELS, SECTOR_MARKETS } from './sectorMarketLabels';
 import SymbolLink from '../movers/SymbolLink';
 
 function Perf({ g, horizonLabel }) {
@@ -10,7 +11,23 @@ function Perf({ g, horizonLabel }) {
     return (
       <>
         <span className="font-mono font-tabular text-text-primary">{g.valueDisplay}</span>
+        {g.eur && g.currency && <span className="text-text-tertiary"> en {g.currency}</span>}
         <span className="text-text-tertiary"> {horizonLabel.toLowerCase()}, depuis le {g.refDate ?? '—'}</span>
+        {g.eur && (
+          <span className="text-text-tertiary">
+            {' · en euros : '}
+            {g.eur.value != null ? (
+              <>
+                <span className="font-mono font-tabular text-text-primary">{g.eur.display}</span>
+                {g.eur.fx && <> ({fxSentence(g.eur.fx)})</>}
+              </>
+            ) : (
+              <>
+                <span className="font-mono">—</span> {g.eur.reasonLabel}
+              </>
+            )}
+          </span>
+        )}
       </>
     );
   }
@@ -28,9 +45,13 @@ function Perf({ g, horizonLabel }) {
  */
 export default function CountrySectorDetail({ sectorKey, market, horizon, onClose }) {
   const query = useMarketsSectorDetail(sectorKey, market);
+  const homeDomicile = SECTOR_MARKETS.find((m) => m.api === market)?.domicile ?? null;
   const view = useMemo(
-    () => countrySectorDetailView(query.data, { isLoading: query.isLoading, isError: query.isError }, horizon),
-    [query.data, query.isLoading, query.isError, horizon]
+    () =>
+      countrySectorDetailView(query.data, { isLoading: query.isLoading, isError: query.isError }, horizon, {
+        homeDomicile,
+      }),
+    [query.data, query.isLoading, query.isError, horizon, homeDomicile]
   );
   const [industry, setIndustry] = useState(null);
 
@@ -141,7 +162,15 @@ export default function CountrySectorDetail({ sectorKey, market, horizon, onClos
                       <td className="py-1 pr-3">
                         {c.opensTicker ? <SymbolLink symbol={c.symbol} /> : <span className="font-mono">{c.symbol ?? '—'}</span>}
                       </td>
-                      <td className="py-1 pr-3 text-text-primary">{c.name}</td>
+                      <td className="py-1 pr-3 text-text-primary">
+                        {c.name}
+                        {c.attachedBy && (
+                          <span className="block text-xxs text-text-secondary">
+                            {ATTACHED_BY_LABELS[c.attachedBy]}
+                            {c.domicile && <>, domicile {c.domicile}</>}
+                          </span>
+                        )}
+                      </td>
                       <td className="py-1 pr-3 text-text-secondary">{c.industry ?? 'non renseignée'}</td>
                       <td className="py-1 pr-3 text-right font-mono font-tabular text-text-primary">
                         {c.hasMarketCap ? c.marketCapDisplay : <span title="capitalisation non servie">—</span>}
