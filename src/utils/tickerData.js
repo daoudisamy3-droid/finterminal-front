@@ -276,13 +276,26 @@ function nextEarningsRow(rows) {
     .sort((a, b) => day(a).localeCompare(day(b)))[0] ?? null;
 }
 
+// F170 : `/earnings-calendar` sert l'estimation du BPA sous `estimatedEarning` et
+// celle du chiffre d'affaires sous `revenueEstimate` (relevé au MCP le 2026-12-28
+// sur EOG) ; les cartes lisaient `epsEstimated` / `revenueEstimated`, noms de la
+// route des surprises, donc « — » sur tous les titres US. Les anciens noms restent
+// lus : `/earnings-surprises` (FMP) les sert encore. `??` : un zéro est une mesure.
+function earningsEstimates(row) {
+  return {
+    eps: row.estimatedEarning ?? row.epsEstimated ?? null,
+    revenue: row.revenueEstimate ?? row.revenueEstimated ?? null,
+  };
+}
+
 export function extractNextEarnings(response) {
   const next = nextEarningsRow(response?.data);
   if (!next) return null;
+  const { eps, revenue } = earningsEstimates(next);
   return {
     date: pick(next, 'date', 'Earnings Date'),
-    eps: pick(next, 'epsEstimated'),
-    revenue: pick(next, 'revenueEstimated'),
+    eps,
+    revenue,
   };
 }
 
@@ -996,7 +1009,11 @@ export function extractNextEarningsV2(response) {
           epsEstimated: row['EPS Estimate'],
           revenueEstimated: null,
         }
-      : row;
+      : {
+          date: row.date,
+          epsEstimated: earningsEstimates(row).eps,
+          revenueEstimated: earningsEstimates(row).revenue,
+        };
 
   const [year, month, dayOfMonth] = String(next.date).slice(0, 10).split('-').map(Number);
   const now = new Date();
