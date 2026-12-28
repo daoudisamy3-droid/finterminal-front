@@ -36,6 +36,11 @@ export const MACRO_SECTIONS = [
   { id: 'taux-reels', label: 'Taux réels et points morts', short: 'Taux réels', group: 'real_rates' },
   { id: 'inflation', label: 'Inflation', short: 'Inflation', group: null },
   { id: 'credit', label: 'Crédit', short: 'Crédit', group: 'credit' },
+  // La BRI (back #1450) suit le crédit américain : deux routes de NOTRE base
+  // (`/macro/bis/policy-rates`, `/macro/bis/credit`), relue chaque jour depuis
+  // les fichiers BRI — deux sections d'une requête, sans groupe étendu.
+  { id: 'taux-directeurs', label: 'Taux directeurs (BRI)', short: 'Directeurs', group: null },
+  { id: 'credit-pib', label: 'Crédit privé et écart crédit/PIB (BRI)', short: 'Crédit/PIB', group: null },
   { id: 'liquidite', label: 'Liquidité Fed', short: 'Liquidité', group: 'liquidity' },
   // Les titres de la Fed (R59-2) suivent la liquidité : une autre route (NY Fed,
   // `/macro/soma/holdings`), le STOCK de titres derrière le bilan dont la

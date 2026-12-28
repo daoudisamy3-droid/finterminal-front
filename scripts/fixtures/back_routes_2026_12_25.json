@@ -4,10 +4,11 @@
     "back_commit": "2c09252d65d1f2b7e606ef48ab653eaeebc44613",
     "back_commit_date": "2026-12-25T12:29:55+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement",
+    "added_by_hand": "2026-12-28 : les deux routes /macro/bis/* de la PR back #1450 (commit 4940c01), seules ajoutées — régénérer le gel depuis cette branche apporterait sept autres routes non branchées (esef, french-industries, indices/{symbol}, close-check, shariah-ratios), hors de ce lot.",
     "ajout_2026_12_28": "GET /api/v1/macro/eurostat/{indicator} ajoutée seule, lue sur la branche de la PR back #1448 (1456bfa) par le même générateur ; le reste du gel est celui du 25/12 (régénérer en entier ferait entrer sept routes du back servies depuis et lues par aucun écran)."
   },
-  "api_route_count": 166,
-  "api_path_count": 161,
+  "api_route_count": 168,
+  "api_path_count": 163,
   "mcp_tool_count": 142,
   "routes": [
     {
@@ -120,6 +121,20 @@
       "path": "/api/v1/health",
       "name": "health",
       "module": "app.routes.health",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/bis/credit",
+      "name": "bis_credit",
+      "module": "app.routes.macro_bis",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/bis/policy-rates",
+      "name": "bis_policy_rates",
+      "module": "app.routes.macro_bis",
       "include_in_schema": true
     },
     {

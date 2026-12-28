@@ -493,9 +493,15 @@ export const NAV = [
       {
         key: 'taux',
         label: 'Taux',
-        sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'],
+        sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'],
         screens: [{ path: '/macro', panel: 'taux' }],
-        backRoutes: [get(`${MA}/us/curve`), get(`${MA}/us/extended`), get(`${MA}/eu/curve`)],
+        backRoutes: [
+          get(`${MA}/us/curve`),
+          get(`${MA}/us/extended`),
+          get(`${MA}/eu/curve`),
+          get(`${MA}/bis/policy-rates`),
+          get(`${MA}/bis/credit`),
+        ],
       },
       {
         key: 'inflation-activite',

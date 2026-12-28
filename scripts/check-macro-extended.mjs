@@ -784,14 +784,19 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // Puis 23 → 24 avec le risque géopolitique (F119) : une route
 // `/macro/geopolitical-risk` (fichiers des auteurs, pas FRED), une section d'une
 // requête, aucun groupe étendu. Logique vérifiée par `check:macro-geopolitical`.
-check('vingt-cinq sections', MACRO_SECTIONS.length, 25);
+// Puis 25 → 27 avec la BRI (back #1450) : `/macro/bis/policy-rates` et
+// `/macro/bis/credit` (notre base, pas FRED), deux sections d'une requête,
+// aucun groupe étendu.
+check('vingt-sept sections', MACRO_SECTIONS.length, 27);
 check(
-  'dix-huit sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'vingt sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
     'courbe-euro',
     'inflation',
+    'taux-directeurs',
+    'credit-pib',
     'titres-fed',
     'activite',
     'eurostat-pays',
