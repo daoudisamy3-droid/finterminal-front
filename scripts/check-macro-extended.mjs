@@ -784,9 +784,9 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // Puis 23 → 24 avec le risque géopolitique (F119) : une route
 // `/macro/geopolitical-risk` (fichiers des auteurs, pas FRED), une section d'une
 // requête, aucun groupe étendu. Logique vérifiée par `check:macro-geopolitical`.
-check('vingt-quatre sections', MACRO_SECTIONS.length, 24);
+check('vingt-cinq sections', MACRO_SECTIONS.length, 25);
 check(
-  'dix-sept sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'dix-huit sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -794,6 +794,7 @@ check(
     'inflation',
     'titres-fed',
     'activite',
+    'eurostat-pays',
     'pib-temps-reel',
     'revisions',
     'regime-stress',
