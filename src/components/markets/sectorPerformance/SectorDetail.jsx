@@ -20,7 +20,9 @@ function Block({ title, line, children }) {
   );
 }
 
-function Curve({ data, xKey, label, formatX, formatY }) {
+// `formatLabel` : l'axe abrège la date en mois, l'infobulle la dit en entier
+// (F171-3, Z4-12) ; sans lui, la courbe mensuelle garde le libellé de l'axe.
+function Curve({ data, xKey, label, formatX, formatLabel = formatX, formatY }) {
   const C = useMarketColors();
   const tick = { fill: C.textTertiary, fontSize: 10 };
   return (
@@ -32,7 +34,7 @@ function Curve({ data, xKey, label, formatX, formatY }) {
           <YAxis domain={['auto', 'auto']} tick={tick} tickLine={false} axisLine={false} width={56} tickFormatter={formatY} />
           <Tooltip
             formatter={(v) => [formatY(v), label]}
-            labelFormatter={formatX}
+            labelFormatter={formatLabel}
             contentStyle={{ backgroundColor: C.cardBg, border: `0.5px solid ${C.cardBorder}`, fontSize: 11 }}
           />
           <Line dataKey="value" stroke={C.textSecondary} strokeWidth={1.5} dot={false} isAnimationActive={false} />
@@ -56,6 +58,7 @@ function Level({ view }) {
         xKey="date"
         label="Niveau"
         formatX={(d) => dayDisplay(d)?.slice(3) ?? ''}
+        formatLabel={(d) => dayDisplay(d) ?? ''}
         formatY={(v) => formatNumber(v, 0)}
       />
     </Block>
@@ -79,6 +82,7 @@ function Drawdown({ d }) {
         xKey="date"
         label="Écart au plus haut"
         formatX={(x) => dayDisplay(x)?.slice(3) ?? ''}
+        formatLabel={(x) => dayDisplay(x) ?? ''}
         formatY={(v) => pct(v, { decimals: 0 })}
       />
     </Block>

@@ -219,7 +219,9 @@ function Content({ visible }) {
                     {typeof row.median === 'number' && maxMedian > 0 && (
                       <div className="h-1 bg-bg rounded-full overflow-hidden min-w-[60px]">
                         <div
-                          className="h-full bg-semantic-info"
+                          className={`h-full ${
+                            row.median < 0 ? 'bg-semantic-negative' : 'bg-semantic-info'
+                          }`}
                           style={{
                             width: `${Math.max(1, (Math.abs(row.median) / maxMedian) * 100)}%`,
                           }}

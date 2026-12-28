@@ -351,7 +351,7 @@ function IndustryDetail({ industryKey, onBack }) {
             )}
           </h2>
           <p className="text-xs text-text-secondary font-mono font-tabular">
-            {formatWeight(view.overview?.market_weight)} de son secteur ·{' '}
+            {formatWeight(view.overview?.market_weight)} du marché ·{' '}
             {formatSectorCap(view.overview?.market_cap_usd)} ·{' '}
             {formatNumber(view.overview?.companies_count, 0)} sociétés
           </p>
