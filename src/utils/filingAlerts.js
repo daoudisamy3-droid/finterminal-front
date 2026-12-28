@@ -40,6 +40,7 @@
 import { alertShortLabel, indexSourceLabel } from '../components/filings/alertLabels.js';
 import { formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
+import { refusalView } from './nonUsCoverage.js';
 
 export const isMissing = (value) =>
   value === null || value === undefined || (typeof value === 'number' && Number.isNaN(value));
@@ -130,15 +131,11 @@ export function bannerRows(view, size) {
  * pas une donnée manquante.
  */
 export function filingAlertsView(payload) {
-  if (payload?.unavailable) {
-    return {
-      state: 'unavailable',
-      reason:
-        'Cet émetteur est hors de la couverture SEC : il ne dépose pas auprès d’elle, et l’index n’existe donc pas. Ce n’est pas une panne.',
-      detail: payload.detail ?? null,
-      symbol: payload.symbol ?? null,
-    };
-  }
+  // F171 (Z1-8) : le back refuse sur la FORME du symbole (suffixe), pas sur
+  // l'absence de dépôts. NOVO-B.CO est refusé alors que Novo Nordisk dépose
+  // des 20-F et des 6-K : « il ne dépose pas auprès d'elle » était faux. Le
+  // refus passe par `refusalView`, qui ne nomme aucune cause et rend le `detail`.
+  if (payload?.unavailable) return refusalView(payload);
   const d = payload?.data;
   if (!d) return { state: 'error' };
 

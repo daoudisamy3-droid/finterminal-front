@@ -1035,10 +1035,13 @@ check('MO : rapport annuel modifié, ordre de lecture respecté', moAlerts.prese
   ['officer_or_director_change', 7],
 ]);
 const aixaAlerts = filingAlertsView(asFetched(ALERTS['AIXA.DE']));
-check('AIXA.DE : hors couverture, pas une panne', [
+check('AIXA.DE : hors couverture, pas un incident, la raison est le detail servi', [
   aixaAlerts.state,
-  aixaAlerts.reason.includes('Ce n’est pas une panne'),
-], ['unavailable', true]);
+  aixaAlerts.frame.includes('Ce n’est pas un incident'),
+  aixaAlerts.reason === ALERTS['AIXA.DE'].body.detail,
+], ['unavailable', true, true]);
+// F171 (Z1-8) : NOVO-B.CO dépose des 20-F ; aucune cause maison n'est affirmée.
+check('refus des alertes : aucune phrase « il ne dépose pas »', /ne dépose pas/.test(JSON.stringify(aixaAlerts)), false);
 
 console.log('\n/filing-alerts — fonctions nues');
 check('aucune couverture : pas de ligne de profondeur', depthLine(null, null), null);

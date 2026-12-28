@@ -240,6 +240,26 @@ export function sentinelText(coverage) {
   );
 }
 
+/**
+ * Strike d'une ligne de la structure par terme (F171, Z1-9).
+ *
+ * Le back choisit la jambe call et la jambe put À LA MONNAIE SÉPARÉMENT, après
+ * retrait des sentinelles qui ne frappent qu'une jambe. Mesuré au MCP le
+ * 28/12/2026 sur EOG : les QUINZE échéances servent deux strikes différents
+ * (31/12 : call 148, put 147 ; 17/12/2027 : call 150, put 135). Un seul
+ * strike en colonne faisait lire l'IV du put à 135 comme celle du strike 150.
+ * Deux strikes égaux (ou une seule jambe) : un nombre ; deux strikes
+ * différents : les deux, chacun nommé par sa jambe.
+ */
+export function strikeCellText(point) {
+  const call = point?.call?.strike ?? null;
+  const put = point?.put?.strike ?? null;
+  if (call != null && put != null && call !== put) {
+    return `call ${formatNumber(call, 2)} · put ${formatNumber(put, 2)}`;
+  }
+  return formatNumber(call ?? put, 2);
+}
+
 // --- Lecture du payload -----------------------------------------------------
 
 /** Un contrat servi — même forme pour une jambe à la monnaie et un point de skew. */

@@ -12,6 +12,7 @@ import {
   pointIvText,
   sentinelText,
   staleThresholdText,
+  strikeCellText,
   termFreshness,
   unavailableReasonLabel,
 } from '../../utils/impliedVolatility';
@@ -269,8 +270,8 @@ export default function ImpliedVolatilityCard({ symbol }) {
                       <td className={`${TD} text-text-secondary`}>
                         {formatNumber(p.daysToExpiry, 0)}
                       </td>
-                      <td className={`${TD} text-text-secondary`}>
-                        {formatNumber(p.call?.strike ?? p.put?.strike, 2)}
+                      <td className={`${TD} text-text-secondary whitespace-nowrap`}>
+                        {strikeCellText(p)}
                       </td>
                       <td className={`${TD} text-text-primary`} title={ivTitle(p.call)}>
                         {pointIvText(p.call)}

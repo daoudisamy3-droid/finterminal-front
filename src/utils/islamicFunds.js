@@ -26,8 +26,25 @@ import {
   UNITS,
 } from '../components/halal/islamicFundsLabels.js';
 
+import { formatPercent } from './format.js';
+
 const text = (v) => (typeof v === 'string' && v.trim() !== '' ? v : null);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+/**
+ * Part de l'actif net d'une ligne DÉTENUE (F171, Z1-11). Deux décimales
+ * écrivaient 0,004 « 0,00 % » sur une ligne marquée détenue : un zéro affiché
+ * à côté d'une présence. Sous 0,01 %, la part garde son premier chiffre
+ * significatif (« 0,004 % ») ; au-delà, deux décimales comme avant
+ * (EOG chez SPUS : 0,1994 → « 0,20 % »). Déjà en pour cent : rien n'est multiplié.
+ */
+export function netAssetsShareText(pct) {
+  const opts = { alreadyPercent: true, withSign: false };
+  if (pct === null || pct === undefined || !Number.isFinite(pct) || pct === 0 || Math.abs(pct) >= 0.01) {
+    return formatPercent(pct, opts);
+  }
+  return formatPercent(pct, { ...opts, decimals: -Math.floor(Math.log10(Math.abs(pct))) });
+}
 
 function fundRow(f, i) {
   const held = f?.held === true ? true : f?.held === false ? false : null;

@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 import { Landmark } from 'lucide-react';
 import { DataUnavailable, LoadingSkeleton } from '../ui';
 import { useTickerIslamicFunds } from '../../hooks/useTickerIslamicFunds';
-import { islamicFundsView } from '../../utils/islamicFunds';
+import { islamicFundsView, netAssetsShareText } from '../../utils/islamicFunds';
 import { formatDateShort } from '../../utils/date';
-import { formatCurrency, formatLargeNumber, formatNumber, formatPercent } from '../../utils/format';
+import { formatCurrency, formatLargeNumber, formatNumber } from '../../utils/format';
 import {
   CERTIFIER_NOTE,
   FAILED_REASON,
@@ -124,7 +124,7 @@ function FundRow({ fund: f }) {
       </div>
       {f.held === true && (
         <p className="text-xs text-text-secondary font-mono font-tabular">
-          {formatPercent(f.percentOfNetAssets, { alreadyPercent: true, withSign: false })} de l’actif net
+          {netAssetsShareText(f.percentOfNetAssets)} de l’actif net
           {' · '}
           {formatCurrency(f.valueUsd, 'USD', 0)}
           {f.balance !== null && (

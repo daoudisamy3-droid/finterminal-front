@@ -1,7 +1,7 @@
 import { Calendar } from 'lucide-react';
 import { useTickerCalendarDates } from '../../hooks/useTickerCalendarDates';
 import { LoadingSkeleton, DataUnavailable } from '../ui';
-import { dayStatusLabel, daysPhrase, missingDayLabel } from '../../utils/calendarDates';
+import { dayStatusLabel, daysPhrase, missingDayLabel, PAIR_INVERTED_SENTENCE } from '../../utils/calendarDates';
 import { isoDay } from '../../utils/portfolioDca';
 import { formatLargeNumber, formatNumber } from '../../utils/format';
 
@@ -101,6 +101,11 @@ export default function KeyDatesCard({ symbol, variant = 'compact', framed = fal
         <Row label="Paiement du dividende">
           {data.payment ? dayLabel(data.payment) : missingDayLabel(data.paymentReasonLabel ?? data.reasonLabel)}
         </Row>
+        {data.pairInverted && (
+          <p className="text-xxs text-text-tertiary" data-testid="key-dates-pair-inverted">
+            {PAIR_INVERTED_SENTENCE}
+          </p>
+        )}
       </div>
 
       {full && (
