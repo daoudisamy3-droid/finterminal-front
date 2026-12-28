@@ -84,7 +84,7 @@ function tileOf(series, spec) {
     changes: [{ key: 'yoy', label: 'Sur un an', text: yoy.text, reason: yoy.reason }],
     history,
     historyLegend: `${history.length} dernières années servies, une valeur par an${empty ? ` · ${empty} case${empty > 1 ? 's' : ''} vide${empty > 1 ? 's' : ''} sur l’historique` : ''}`,
-    sourceText: WB_SOURCE_TEXT,
+    sourceText: `Source : ${WB_SOURCE_TEXT}`,
     momentum: null,
     observations: series.observations ?? points.length,
     observationsWithValue: series.observations_with_value ?? points.length - empty,

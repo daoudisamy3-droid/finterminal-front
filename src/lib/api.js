@@ -559,6 +559,25 @@ export async function fetchMacroFedHoldings() {
   return data;
 }
 
+// Trésor américain, Fiscal Data (back #1449, P25/R127) : `dataset` vaut `debt`
+// (dette quotidienne) ou `interest` (charge d'intérêts mensuelle). Toujours 200
+// (`source: none` et sa raison quand la table est vide ou la base injoignable).
+// `start` ISO ou absent (défaut du back : 365 j pour la dette, 731 pour les intérêts).
+export async function fetchMacroTreasury(dataset, start) {
+  const params = start ? { start } : undefined;
+  const { data } = await apiClient.get(`/api/v1/macro/us/treasury/${dataset}`, { params });
+  return data;
+}
+
+// Noyau OFR (back #1452, R128) : FSI, repo par segment, fonds monétaires, levier
+// des hedge funds. `series` absent = les 18 séries ; `points` par série.
+export async function fetchMacroOfr(series, points) {
+  const params = { points };
+  if (series) params.series = series;
+  const { data } = await apiClient.get('/api/v1/macro/ofr/series', { params });
+  return data;
+}
+
 // Note du matin (back R66). Elle compose six panneaux, dont onze lectures de
 // secteurs en série : les 20 s des autres appels ne suffisent pas à froid.
 export async function fetchMorningNote() {
@@ -604,6 +623,20 @@ export async function fetchFomcDocuments(meetingDate) {
 // par la section — rien à intercepter ici.
 export async function fetchMacroRevisions(seriesKey) {
   const { data } = await apiClient.get(`/api/v1/macro/us/revisions/${encodeURIComponent(seriesKey)}`);
+  return data;
+}
+
+// Eurostat par pays (back #1448) : inflation, chômage, PIB ou production
+// industrielle, lus dans la base du back (jamais Eurostat à la requête). Sans
+// `geo`, la dernière valeur de chaque zone ; avec `geo` (10 codes au plus) et
+// `start` (AAAA-MM ou AAAA-Qn), l'historique de ces zones en plus. 200 avec
+// `source: "none"` et `unavailable_reason` (`no_rows`, `store_unreachable`)
+// quand rien n'est lisible ; un indicateur inconnu est un 400, jamais envoyé.
+export async function fetchMacroEurostat(indicator, { geo = null, start = null } = {}) {
+  const params = {};
+  if (geo) params.geo = geo;
+  if (start) params.start = start;
+  const { data } = await apiClient.get(`/api/v1/macro/eurostat/${encodeURIComponent(indicator)}`, { params });
   return data;
 }
 
@@ -661,6 +694,22 @@ export async function fetchWorldBankCompare(indicator, countries) {
   const { data } = await apiClient.get('/api/v1/macro/world-bank/compare', {
     params: { indicator, countries: countries.join(',') },
   });
+  return data;
+}
+
+// BRI (back #1450) : taux directeurs et crédit privé / écart crédit-PIB, lus
+// dans notre base (job quotidien), jamais à la BRI. Toujours 200 : `source:
+// none` et `unavailable_reason` (`no_rows`, `store_unreachable`,
+// `area_not_in_dataset`) quand rien n'est servi. Sans `area`, la dernière
+// valeur de chaque zone ; avec, tout l'historique (≤ 70 Ko mesurés) — la
+// période se choisit à l'écran, donc `since` n'est pas envoyé.
+export async function fetchMacroBisPolicyRates(area) {
+  const { data } = await apiClient.get('/api/v1/macro/bis/policy-rates', area ? { params: { area } } : undefined);
+  return data;
+}
+
+export async function fetchMacroBisCredit(area) {
+  const { data } = await apiClient.get('/api/v1/macro/bis/credit', area ? { params: { area } } : undefined);
   return data;
 }
 

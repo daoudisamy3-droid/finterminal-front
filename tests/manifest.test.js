@@ -220,10 +220,8 @@ describe('couverture des routes (F2-k)', () => {
     // D244 étape 2 (2026-12-25) : gel régénéré au back 2c09252 — 162 → 165
     // routes. `POST /auth/login` et `/auth/logout` sont lues par la coquille
     // dans le même lot (154 → 156) et `/fund/attribution` passe en attente
-    // de F172 (0 → 1).
-    // R131 (2026-12-28) : les deux routes de la Banque mondiale (back #1451)
-    // entrent au gel ET à l'écran dans le même lot, Macro › Pays (156 → 158).
-    expect(out).toContain('affichees : 158 / exclues : 8 / en attente : 1 / orphelines : 0');
+    // de F172 (0 → 1). Eurostat par pays (back #1448) : 156 → 157. BRI (back #1450) : les deux routes `/macro/bis/*`, lues sous Macro › Taux : 157 → 159. Trésor américain (#1449) et OFR (#1452) : 159 → 161. Banque mondiale (#1451), Macro › Pays : 161 → 163.
+    expect(out).toContain('affichees : 163 / exclues : 8 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

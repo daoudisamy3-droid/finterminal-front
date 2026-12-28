@@ -93,11 +93,16 @@ export default function IndicatorTile({ indicator, dense = false }) {
 
       <MomentumBlock momentum={indicator.momentum} />
 
-      {(seriesId || note || indicator.sourceText) && (
+      {/* Source nommée par la tuile quand ce n'est pas FRED (Trésor, OFR, Banque mondiale). */}
+      {indicator.sourceText && (
+        <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
+          {indicator.sourceText}
+        </div>
+      )}
+
+      {(seriesId || note) && (
         <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
           {seriesId && <span className="font-mono">FRED {seriesId}</span>}
-          {/* Une source autre que FRED (Banque mondiale) se nomme elle-même. */}
-          {indicator.sourceText && <span>Source : {indicator.sourceText}</span>}
           {note && <span title={note}> · historique limité</span>}
         </div>
       )}

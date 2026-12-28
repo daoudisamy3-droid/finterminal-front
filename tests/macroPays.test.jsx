@@ -69,7 +69,8 @@ describe('Macro › Pays : place et requêtes', () => {
       'GET /api/v1/macro/world-bank/compare',
     ]);
     expect(NAV.some((t) => t.key === 'pays')).toBe(false);
-    expect(MACRO_PANELS.at(-1)).toEqual({ key: 'pays', sections: [], countries: true });
+    expect(MACRO_PANELS.at(-2)).toEqual({ key: 'pays', sections: [], countries: true });
+    expect(MACRO_PANELS.at(-1).key).toBe('series'); // Séries reste le dernier (check:macro-series)
   });
 
   it('ouvre la France et six entités par défaut, sans lire les tableaux de bord', () => {

@@ -36,12 +36,24 @@ export const MACRO_SECTIONS = [
   { id: 'taux-reels', label: 'Taux réels et points morts', short: 'Taux réels', group: 'real_rates' },
   { id: 'inflation', label: 'Inflation', short: 'Inflation', group: null },
   { id: 'credit', label: 'Crédit', short: 'Crédit', group: 'credit' },
+  // La BRI (back #1450) suit le crédit américain : deux routes de NOTRE base
+  // (`/macro/bis/policy-rates`, `/macro/bis/credit`), relue chaque jour depuis
+  // les fichiers BRI — deux sections d'une requête, sans groupe étendu.
+  { id: 'taux-directeurs', label: 'Taux directeurs (BRI)', short: 'Directeurs', group: null },
+  { id: 'credit-pib', label: 'Crédit privé et écart crédit/PIB (BRI)', short: 'Crédit/PIB', group: null },
   { id: 'liquidite', label: 'Liquidité Fed', short: 'Liquidité', group: 'liquidity' },
   // Les titres de la Fed (R59-2) suivent la liquidité : une autre route (NY Fed,
   // `/macro/soma/holdings`), le STOCK de titres derrière le bilan dont la
   // liquidité nette est tirée — une section d'une requête, sans groupe étendu.
   { id: 'titres-fed', label: 'Titres détenus par la Fed (SOMA)', short: 'Titres Fed', group: null },
+  // Le Trésor américain (P25/R127) suit les titres de la Fed : une autre route
+  // (Fiscal Data, `/macro/us/treasury/{dataset}`), la dette fédérale et sa
+  // charge d'intérêts — DEUX requêtes (une par jeu), aucun groupe étendu.
+  { id: 'tresor-us', label: 'Dette et intérêts (Trésor américain)', short: 'Trésor', group: null },
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
+  // Eurostat par pays (back #1448) suit l'activité : une autre route, les
+  // dernières valeurs de chaque zone européenne, une section sans groupe étendu.
+  { id: 'eurostat-pays', label: 'Europe par pays (Eurostat)', short: 'Europe', group: null },
   { id: 'cycle', label: 'Cycle et récession', short: 'Cycle', group: 'cycle' },
   // GDPNow (R24-2) suit le cycle : une autre route (`/macro/us/gdpnow`), une
   // ESTIMATION DE MODÈLE et non une série du registre — d'où une section d'une
@@ -57,6 +69,10 @@ export const MACRO_SECTIONS = [
   // requête chacune, aucune ne demande de groupe étendu.
   { id: 'regime-stress', label: 'Régime de stress (NFCI)', short: 'Régime', group: null },
   { id: 'regime-inflation', label: 'Inflation et liquidité — positions', short: 'Positions infl.', group: null },
+  // L'OFR (R128) ferme le sous-onglet : une autre route (`/macro/ofr/series`),
+  // son propre indice de stress, le repo par segment, les fonds monétaires et
+  // le levier des hedge funds — une section d'une requête, sans groupe étendu.
+  { id: 'ofr', label: 'Stress et financement court terme (OFR)', short: 'OFR', group: null },
   { id: 'matieres', label: 'Matières premières', short: 'Matières', group: 'commodities' },
   // L'énergie EIA suit les matières premières : le groupe `commodities` sert
   // les PRIX spot (WTI, Brent, Henry Hub), ces deux sections servent la donnée

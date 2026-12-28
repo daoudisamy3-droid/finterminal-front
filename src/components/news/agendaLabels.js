@@ -34,7 +34,7 @@ export const EARNINGS_STATUS = {
 export const LINES = (lines) => `Lignes concernées : ${lines.join(', ')}.`;
 export const PROJECTIONS = 'avec les prévisions des membres';
 export const MEETING = (days) => `Réunion des ${days}`;
-export const IPO_PRICE = (price) => `prix indicatif ${price}`;
+export const IPO_PRICE = (price) => `prix indicatif ${price} (devise non servie)`;
 export const IPO_STATUS = { expected: 'attendue', filed: 'déposée', priced: 'prix fixé', withdrawn: 'retirée' };
 export const SHARES = (before, after) => `${before} action(s) deviennent ${after}`;
 export const RATIO_UNREADABLE = 'rapport non lisible';

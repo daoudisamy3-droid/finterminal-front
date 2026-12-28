@@ -4,6 +4,10 @@
  * code, comme `infoAmountsShortReasonLabel` — jamais une cause inventée.
  */
 
+/** Voie de secours FMP : l'unité de ce ratio n'a jamais été mesurée (Z2-6, Z5-5). */
+export const RATIO_UNIT_UNMEASURED =
+  'non affiché : la source de secours (FMP) ne dit pas l’unité de ce ratio, qui n’a jamais été mesurée';
+
 const both = (quote, financial) => quote !== null && financial !== null;
 
 /** Sous le « — » d'une carte : court, la devise de chaque côté quand elle est servie. */

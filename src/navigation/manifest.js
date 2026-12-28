@@ -493,14 +493,20 @@ export const NAV = [
       {
         key: 'taux',
         label: 'Taux',
-        sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'],
+        sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'],
         screens: [{ path: '/macro', panel: 'taux' }],
-        backRoutes: [get(`${MA}/us/curve`), get(`${MA}/us/extended`), get(`${MA}/eu/curve`)],
+        backRoutes: [
+          get(`${MA}/us/curve`),
+          get(`${MA}/us/extended`),
+          get(`${MA}/eu/curve`),
+          get(`${MA}/bis/policy-rates`),
+          get(`${MA}/bis/credit`),
+        ],
       },
       {
         key: 'inflation-activite',
         label: 'Inflation et activité',
-        sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'],
+        sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'],
         screens: [{ path: '/macro', panel: 'inflation-activite' }],
         backRoutes: [
           get(`${MA}/us/dashboard`),
@@ -508,19 +514,22 @@ export const NAV = [
           get(`${MA}/us/extended`),
           get(`${MA}/us/gdpnow`),
           get(`${MA}/us/revisions/{series_key}`),
+          get(`${MA}/eurostat/{indicator}`),
         ],
       },
       {
         key: 'liquidite-stress',
         label: 'Liquidité et stress',
-        sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'],
+        sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'],
         screens: [{ path: '/macro', panel: 'liquidite-stress' }],
         backRoutes: [
           get(`${MA}/us/net-liquidity`),
           get(`${MA}/us/extended`),
           get(`${MA}/soma/holdings`),
+          get(`${MA}/us/treasury/{dataset}`),
           get(`${MA}/us/regime/stress`),
           get(`${MA}/us/regime/inflation-liquidity`),
+          get(`${MA}/ofr/series`),
         ],
       },
       {

@@ -11,6 +11,8 @@ import GdpnowSection from '../components/macro/GdpnowSection';
 import ExtendedGroupSection from '../components/macro/ExtendedGroupSection';
 import LiquiditySection from '../components/macro/LiquiditySection';
 import FedHoldingsSection from '../components/macro/FedHoldingsSection';
+import TreasurySection from '../components/macro/TreasurySection';
+import OfrSection from '../components/macro/OfrSection';
 import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
@@ -20,8 +22,11 @@ import RevisionsSection from '../components/macro/RevisionsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import ShortPositionsEuropeSection from '../components/macro/ShortPositionsEuropeSection';
+import BisPolicyRatesSection from '../components/macro/BisPolicyRatesSection';
+import BisCreditSection from '../components/macro/BisCreditSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
+import EurostatSection from '../components/macro/EurostatSection';
 import LazySection from '../components/macro/LazySection';
 import SeriesExplorer from '../components/macro/series/SeriesExplorer';
 import CountrySection from '../components/macro/CountrySection';
@@ -42,19 +47,19 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 // `check:route-coverage` lit les clés ci-dessous.
 const PANELS = [
   { key: 'situation', banner: true, sections: ['politique'] },
-  { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'] },
-  { key: 'inflation-activite', sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'] },
-  { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'] },
+  { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'] },
+  { key: 'inflation-activite', sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'] },
+  { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'] },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
   { key: 'agenda', sections: ['publications'] },
   // F2-e : l'explorateur n'est pas une section de la page (aucune ancre, aucune
   // `LazySection`) mais tout le sous-onglet, une requête à l'affichage.
-  { key: 'series', sections: [], explorer: true },
   // Pays (Banque mondiale, WDI, back #1451) : la fiche d'une entité puis le
   // comparateur, deux routes, une requête chacune à l'affichage du sous-onglet.
   // Comme Séries, pas une section de la page (ni ancre ni `LazySection`).
   { key: 'pays', sections: [], countries: true },
+  { key: 'series', sections: [], explorer: true },
 ];
 
 export const MACRO_PANELS = PANELS;
@@ -132,6 +137,22 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // BRI (back #1450) : taux directeurs de toutes les zones servies, puis crédit
+  // privé et écart crédit/PIB — une route chacune, émise à l'affichage.
+  'taux-directeurs': () => (
+    <LazySection id="taux-directeurs">
+      {(visible) => (
+        <BisPolicyRatesSection id="taux-directeurs" title="Taux directeurs (BRI)" visible={visible} />
+      )}
+    </LazySection>
+  ),
+  'credit-pib': () => (
+    <LazySection id="credit-pib">
+      {(visible) => (
+        <BisCreditSection id="credit-pib" title="Crédit privé et écart crédit/PIB (BRI)" visible={visible} />
+      )}
+    </LazySection>
+  ),
   liquidite: () => (
     <LazySection id="liquidite">
       {(visible) => <LiquiditySection id="liquidite" title="Liquidité Fed" visible={visible} />}
@@ -146,10 +167,28 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // Trésor américain (P25/R127, back #1449) : dette quotidienne et charge
+  // d'intérêts mensuelle, deux jeux d'une même route — section à part.
+  'tresor-us': () => (
+    <LazySection id="tresor-us">
+      {(visible) => (
+        <TreasurySection id="tresor-us" title="Dette fédérale et charge d’intérêts (Trésor américain)" visible={visible} />
+      )}
+    </LazySection>
+  ),
   activite: () => (
     <div id="activite" style={{ scrollMarginTop: '84px' }}>
       <Dashboards>{(euData, usData) => <ActivitySection euData={euData} usData={usData} />}</Dashboards>
     </div>
+  ),
+  // Eurostat par pays (back #1448) : une autre route, une requête par
+  // indicateur à l'affichage, comparateur des zones européennes.
+  'eurostat-pays': () => (
+    <LazySection id="eurostat-pays">
+      {(visible) => (
+        <EurostatSection id="eurostat-pays" title="Europe par pays (Eurostat)" visible={visible} />
+      )}
+    </LazySection>
   ),
   cycle: () => (
     <LazySection id="cycle">
@@ -219,6 +258,15 @@ const SECTIONS = {
           title="Inflation et liquidité — positions historiques"
           visible={visible}
         />
+      )}
+    </LazySection>
+  ),
+  // OFR (R128, back #1452) : son indice de stress (FSI), le repo par segment,
+  // les fonds monétaires et le levier des hedge funds — une route, une section.
+  ofr: () => (
+    <LazySection id="ofr">
+      {(visible) => (
+        <OfrSection id="ofr" title="Stress financier et financement de court terme (OFR)" visible={visible} />
       )}
     </LazySection>
   ),
@@ -314,7 +362,7 @@ const SECTIONS = {
 };
 
 /**
- * Page Macro — VINGT-QUATRE SECTIONS (dont le risque géopolitique, F119, les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT-SIX SECTIONS (dont le Trésor américain, P25, l'OFR, R128, le risque géopolitique, F119, les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -366,7 +414,7 @@ export default function MacroPage({ panel = 'situation' }) {
             Macro Économique
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), trafic maritime (FMI PortWatch), pays (Banque mondiale) · chaque section charge sa propre requête à l’affichage
+            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed, Trésor, OFR), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch), pays (Banque mondiale) · chaque section charge sa propre requête à l’affichage
           </p>
         </header>
 

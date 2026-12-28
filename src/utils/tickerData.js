@@ -168,17 +168,30 @@ function debtEquityRatio(d) {
   return percent === null ? null : percent / 100;
 }
 
+// Z2-6 / Z5-5 : sur la voie de secours FMP, le rendement du dividende et les
+// deux multiples de valeur d'entreprise ne se lisent pas. Le back écrit lui-même
+// que les unités de FMP « n'ont jamais été mesurées » (`ratio_units.py` : `/ratios`
+// y sort 0 fois sur 7 depuis le 2026-09-14) ; le front les lisait pourtant comme
+// ceux de Yahoo — un rendement en pourcentage alors que FMP sert des fractions
+// (100 fois trop petit), et `enterpriseValueMultiple`, le multiple d'EBITDA de FMP,
+// sous « EV/Revenue ». Rien n'est converti : ces trois champs restent absents,
+// nommés dans `unmeasuredUnits`, et l'écran le dit.
+const FMP_UNMEASURED = ['dividendYield', 'evEbitda', 'evRevenue'];
+
 export function extractRatios(response) {
   const d = unwrapTickerData(response);
   if (!d) return null;
+  const unmeasured = response?.source === 'fmp';
+  const read = (field, value) => (unmeasured && FMP_UNMEASURED.includes(field) ? null : value);
   return {
+    unmeasuredUnits: unmeasured ? FMP_UNMEASURED : [],
     peTtm: pick(d, 'priceEarningsRatio', 'peRatio', 'trailingPE', 'pe'),
     peForward: pick(d, 'forwardPE'),
     pb: pick(d, 'priceToBookRatio', 'priceToBook', 'pb'),
     ps: pick(d, 'priceToSalesRatio', 'priceToSalesTrailing12Months', 'ps'),
     peg: pick(d, 'priceEarningsToGrowthRatio', 'pegRatio'),
-    evEbitda: pick(d, 'enterpriseValueOverEBITDA', 'enterpriseToEbitda'),
-    evRevenue: pick(d, 'enterpriseValueMultiple', 'enterpriseToRevenue'),
+    evEbitda: read('evEbitda', pick(d, 'enterpriseValueOverEBITDA', 'enterpriseToEbitda')),
+    evRevenue: read('evRevenue', pick(d, 'enterpriseValueMultiple', 'enterpriseToRevenue')),
 
     roe: pick(d, 'returnOnEquity', 'roe'),
     roa: pick(d, 'returnOnAssets', 'roa'),
@@ -193,7 +206,7 @@ export function extractRatios(response) {
     debtEbitda: pick(d, 'netDebtToEBITDA'),
     interestCoverage: pick(d, 'interestCoverage'),
 
-    dividendYield: pick(d, 'dividendYield'),
+    dividendYield: read('dividendYield', pick(d, 'dividendYield')),
     payoutRatio: pick(d, 'payoutRatio'),
     dividendPerShare: pick(d, 'dividendPerShareTTM', 'lastDividend'),
 
