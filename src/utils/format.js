@@ -154,9 +154,16 @@ export function formatLargeNumber(value, currency = '') {
   return suffixed(formatNumber(value, 2), '');
 }
 
+/**
+ * Un pourcentage. Le signe suit la valeur ARRONDIE, comme `formatSignedCurrency` :
+ * une révision de 8,82861 à 8,82902 (+0,0046 %) s'écrivait « +0,00 % », un
+ * signe posé sur un zéro affiché (Z1-15, audit du 25/12). Un infini n'est pas
+ * un pourcentage : « — », plus « +∞ % ».
+ */
 export function formatPercent(value, { alreadyPercent = false, decimals = 2, withSign = true } = {}) {
-  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
   const v = alreadyPercent ? value : value * 100;
+  if (Math.round(Math.abs(v) * 10 ** decimals) === 0) return `${formatNumber(0, decimals)} %`;
   const sign = withSign && v > 0 ? '+' : '';
   return `${sign}${formatNumber(v, decimals)} %`;
 }

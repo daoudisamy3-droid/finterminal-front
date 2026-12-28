@@ -374,10 +374,13 @@ check('AAPL : libellé de courbe', chartAapl.lines.map((l) => l.label), ['FMP ·
 check('AAPL : 11 captures, points visibles', [chartAapl.rows.length, chartAapl.showAllDots], [11, true]);
 check('AAPL : libellé d’un exercice clos', revAapl.periods[0].label, 'Exercice 2021 · clos le 25/09/2021');
 check('AAPL : libellé de l’exercice courant', revAapl.periods[5].label, 'Exercice 2026 · clôture le 27/09/2026');
+// F168-3 (Z1-15) : +0,0046 % s'arrondit à zéro, et un zéro affiché ne porte
+// plus de signe (même règle que `formatSignedCurrency`). Le sens de la révision
+// reste lisible dans les deux montants à quatre décimales juste avant.
 check(
-  'AAPL : variation +0,00 % (8,82861 → 8,82902)',
+  'AAPL : variation 0,00 % (8,82861 → 8,82902), sans signe sur un zéro arrondi',
   changeText(chartAapl.lines[0].change, 'per_share'),
-  '8,8286 → 8,8290 (06/09/2026 → 16/09/2026) · +0,00 %'
+  '8,8286 → 8,8290 (06/09/2026 → 16/09/2026) · 0,00 %'
 );
 
 const revRio = revisionsView(REV_OTHERS['RIO.L'], { today: TODAY });

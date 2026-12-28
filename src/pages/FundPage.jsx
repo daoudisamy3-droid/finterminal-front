@@ -300,7 +300,12 @@ function LineRow({ line }) {
             <span className="block text-xxs text-text-tertiary">au {line.lastSession}</span>
           )}
         </td>
-        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{line.cost}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">
+          {line.cost}
+          {line.proposedAmount && (
+            <span className="block text-xxs text-text-tertiary">{line.proposedAmount}</span>
+          )}
+        </td>
         <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{line.pnl}</td>
       </tr>
       {line.thesis && (
