@@ -4,6 +4,7 @@ import { useTickerRatios } from '../../hooks/useTickerRatios';
 import {
   aggregateSymbol,
   formatCurrency,
+  formatSignedCurrency,
   formatPercent,
   formatLargeNumber,
   formatNumber,
@@ -77,6 +78,13 @@ export default function TickerHeader({ symbol }) {
     ? 'text-semantic-positive'
     : 'text-semantic-negative';
   const changeNotice = previousCloseNotice(quote?.previousCloseCheck);
+  const pricedAtRaw = quote?.timestamp
+    ? new Date(quote.timestamp * 1000)
+    : quote?.pricedAt
+      ? new Date(quote.pricedAt)
+      : null;
+  // Une date illisible ne se lit pas « il y a … » : `formatDistanceToNow` lèverait.
+  const pricedAt = pricedAtRaw && Number.isFinite(pricedAtRaw.getTime()) ? pricedAtRaw : null;
   /**
    * LA DEVISE SERVIE, TELLE QUELLE — PAS DE DOLLAR PAR DÉFAUT.
    *
@@ -238,14 +246,16 @@ export default function TickerHeader({ symbol }) {
             <div className="text-xs text-text-secondary mt-1">{changeNotice}</div>
           ) : (
             <div className={`font-mono text-sm lg:text-base font-medium font-tabular mt-1 break-words ${changeColor}`}>
-              {isPositive ? '+' : ''}
-              {formatCurrency(quote?.change, currency, 2)}{' '}
+              {/* Signe avant le symbole, hausse comme baisse (« -$ 2,18 », plus « $ -2,18 »). */}
+              {formatSignedCurrency(quote?.change, currency, 2)}{' '}
               ({formatPercent(quote?.changePercentage, { alreadyPercent: true })})
             </div>
           )}
-          {quote?.timestamp && (
+          {/* La voie yfinance date le cours par `priced_at` (ISO) et ne sert pas
+              `timestamp` : la mention disparaissait sur EOG, RIO, NVO… */}
+          {pricedAt && (
             <div className="text-[10px] text-text-tertiary mt-0.5">
-              Mis à jour {formatDateRelative(new Date(quote.timestamp * 1000))}
+              Mis à jour {formatDateRelative(pricedAt)}
             </div>
           )}
         </div>

@@ -2,10 +2,17 @@ import { useTickerOHLCV, useTickerOHLCVEnvelope } from '../../hooks/useTickerOHL
 import { LoadingSkeleton, DataUnavailable } from '../ui';
 import DataTable from '../table/DataTable';
 import FxClosesNote from './FxClosesNote';
-import { calculatePeriodPerformance, closedRows } from '../../utils/technicalIndicators';
+import {
+  calculatePeriodPerformance,
+  closedRows,
+  historyCoversWindow,
+} from '../../utils/technicalIndicators';
 import { formatCurrency, formatSignedCurrency, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { truncatedDetail } from '../../utils/truncatedHistory';
+
+// Les deux règles du back qui corrigent la clôture des dividendes (`1day`).
+const ADJUSTED_RULES = new Set(['source_adj_close', 'rebuilt_from_close_and_dividends']);
 
 const PERIODS = [
   { label: '1 jour', days: 1 },
@@ -54,18 +61,34 @@ export default function PerformanceTable({ symbol, currency = null }) {
       ? ' (séance en cours)'
       : '');
 
+  // Une fenêtre plus longue que l'historique servi n'a pas de performance : elle
+  // partait de la première séance (l'introduction en bourse) sous le nom « 3 ans ».
+  const firstClosed = closedRows(ohlcv)[0];
   const rows = PERIODS.map((period) => {
     const perf = calculatePeriodPerformance(ohlcv, period.days);
+    const shortHistory =
+      period.days !== 1 && firstClosed && !historyCoversWindow(ohlcv, period.days);
     return {
       id: period.label,
       period: period.label,
-      dates: period.days === 1 && perf ? oneDayDates(perf) : null,
+      dates:
+        period.days === 1 && perf
+          ? oneDayDates(perf)
+          : shortHistory
+            ? `historique servi depuis le ${day(firstClosed)}`
+            : null,
       priceStart: perf?.priceStart,
       priceEnd: perf?.priceEnd,
       change: perf?.change,
       changePercent: perf?.changePercent,
     };
   });
+
+  // Les clôtures quotidiennes servies sont CORRIGÉES des dividendes et des
+  // divisions (`adjustment_rule`, back) : le début d'une fenêtre n'est pas le
+  // cours coté ce jour-là, et la variation compte les dividendes versés depuis
+  // (RIO : 2,54 $ et 2,11 $ en 2026). Une règle absente ou inconnue n'affirme rien.
+  const adjusted = ADJUSTED_RULES.has(envelope?.adjustment_rule?.default);
 
   const columns = [
     {
@@ -81,13 +104,13 @@ export default function PerformanceTable({ symbol, currency = null }) {
     },
     {
       key: 'priceStart',
-      label: 'Prix début',
+      label: adjusted ? 'Cours corrigé début' : 'Prix début',
       align: 'right',
       render: (row) => formatCurrency(row.priceStart, currency),
     },
     {
       key: 'priceEnd',
-      label: 'Prix fin',
+      label: adjusted ? 'Cours corrigé fin' : 'Prix fin',
       align: 'right',
       render: (row) => formatCurrency(row.priceEnd, currency),
     },
@@ -132,6 +155,12 @@ export default function PerformanceTable({ symbol, currency = null }) {
       <div className="text-xxs uppercase tracking-wider text-text-tertiary mb-3">
         Performance par période
       </div>
+      {adjusted && (
+        <p className="text-xs text-text-secondary mb-2">
+          Cours corrigés des dividendes et des divisions, tels que la source les sert : le cours de
+          début n’est pas celui coté ce jour-là, et la variation compte les dividendes versés depuis.
+        </p>
+      )}
       {lastClosed && lastClosed !== lastServed && (
         <p className="text-xs text-text-secondary mb-2">
           {`Dernière clôture servie : ${day(lastClosed)}. La ligne du ${day(lastServed)} n’a pas de cours.`}

@@ -1,4 +1,5 @@
 import { formatPercent } from '../../utils/format';
+import { formatPoints } from '../../utils/macroGdpnow';
 import { MetricRow } from '../ui';
 import { BREADTH_VERDICT_MAP, formatQuarterLabel } from './labels';
 
@@ -62,19 +63,19 @@ export default function HoldersBreadthCard({ signal, asOfQuarter, sourceDataset 
           withSign: true,
         })}
       />
+      {/* L'excès est la DIFFÉRENCE de deux variations en % : un écart en
+          points (TMDX : -3,26 % − 3,37 % = -6,63 pt), comparé à un seuil en
+          points lui aussi. */}
       <MetricRow
         label="Excès vs médiane"
-        value={formatPercent(signal.excess_vs_median, {
-          ...PCT,
-          withSign: true,
-        })}
+        value={formatPoints(signal.excess_vs_median)}
       />
       <MetricRow
         label="Seuil de matérialité"
         value={
           threshold === null || threshold === undefined
             ? '—'
-            : `± ${formatPercent(threshold, { ...PCT, withSign: false })}`
+            : `± ${formatPoints(threshold, { signed: false })}`
         }
       />
 
