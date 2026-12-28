@@ -1,0 +1,2876 @@
+{
+  "_provenance": "route reelle GET /portfolio/history du back (main apres #1432) et relative_block de portfolio_performance, le 2026-12-28 ; base SQLite en memoire, operations d'exemple, cours et change reels ; voir gen_portefeuille_lectures_f168_2_2026_12_28.py",
+  "history": {
+    "complete": {
+      "_http_status": 200,
+      "body": {
+        "base_currency": "EUR",
+        "shape_version": "v1",
+        "calendar_rule": "union",
+        "stale_price_policy": "carry_forward",
+        "max_carry_forward_days": 10,
+        "price_series": "close_split_adjusted_only",
+        "fx_source": "yfinance",
+        "fx_rule": "backward_lookup",
+        "fx_max_staleness_days": 0,
+        "note": "Courbe de VALEUR, pas de performance : elle monte quand on verse et descend quand on retire. Le rendement se lit dans `totals.xirr` de /portfolio/summary. Les clôtures sont ajustées des SPLITS et pas des DIVIDENDES — la série ajustée des dividendes passe sous les prix réellement payés (mesuré : RIO à 88,88 contre 93,37 le 2026-03-05). Calendrier UNION avec report de la dernière clôture connue : /portfolio/risk intersecte au contraire, parce qu'un rendement n'existe pas sans ses deux bornes.",
+        "points": [
+          {
+            "date": "2026-06-01",
+            "value_eur": 1520.3086278295063,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-02",
+            "value_eur": 1537.8495890079644,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-03",
+            "value_eur": 1528.1067096285137,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-04",
+            "value_eur": 1515.3313729927454,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-05",
+            "value_eur": 1436.2263961317362,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-08",
+            "value_eur": 1469.5342623485076,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-09",
+            "value_eur": 1453.3995363172983,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-10",
+            "value_eur": 1407.1200516339957,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-11",
+            "value_eur": 1435.2794090265024,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-12",
+            "value_eur": 1453.9483354583936,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-15",
+            "value_eur": 1504.8969189224401,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-16",
+            "value_eur": 1455.4940967896841,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-17",
+            "value_eur": 1488.8972876009927,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-18",
+            "value_eur": 1519.924413245717,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-19",
+            "value_eur": 1517.345548284688,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-22",
+            "value_eur": 1517.304538106121,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-23",
+            "value_eur": 1433.165741323648,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-24",
+            "value_eur": 1409.7860674465742,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-25",
+            "value_eur": 1390.4364990546346,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-26",
+            "value_eur": 1366.7821365503446,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-29",
+            "value_eur": 1373.1150928348723,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-30",
+            "value_eur": 1402.8242706831898,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-01",
+            "value_eur": 1384.2652700801098,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-02",
+            "value_eur": 1317.741725702207,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-03",
+            "value_eur": 1344.6357367463854,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-06",
+            "value_eur": 1354.7046099331199,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-07",
+            "value_eur": 1303.1561680566888,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-08",
+            "value_eur": 1321.0454833512779,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-09",
+            "value_eur": 1339.4569573158549,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-10",
+            "value_eur": 1361.2647220018275,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-13",
+            "value_eur": 1319.7546490495233,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-14",
+            "value_eur": 1365.879258308214,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-15",
+            "value_eur": 1348.6749981409719,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-16",
+            "value_eur": 1306.4231961216897,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-17",
+            "value_eur": 1282.0052296068257,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-20",
+            "value_eur": 1282.2257074041179,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-21",
+            "value_eur": 1333.4288026261474,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-22",
+            "value_eur": 1345.4560679131168,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-23",
+            "value_eur": 1320.9315020097924,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-24",
+            "value_eur": 1309.6656599372413,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-27",
+            "value_eur": 1247.3706368788085,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-28",
+            "value_eur": 1209.9073466605719,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-29",
+            "value_eur": 1161.8435175307204,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-30",
+            "value_eur": 1190.5835489351475,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-31",
+            "value_eur": 1232.49958653991,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-03",
+            "value_eur": 1272.5991526185098,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-04",
+            "value_eur": 1303.3082216390399,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-05",
+            "value_eur": 1330.9320098890319,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-06",
+            "value_eur": 1341.5085793008811,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-07",
+            "value_eur": 1370.1412904802123,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-10",
+            "value_eur": 1346.7459204741226,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-11",
+            "value_eur": 1362.7903349007652,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-12",
+            "value_eur": 1402.3670452328884,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-13",
+            "value_eur": 1395.2641888469534,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-14",
+            "value_eur": 1385.267412311693,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-17",
+            "value_eur": 1392.9431611078876,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-18",
+            "value_eur": 1333.8460380209676,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-19",
+            "value_eur": 1304.7006699755402,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-20",
+            "value_eur": 1300.7952379022036,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-21",
+            "value_eur": 1295.6868624215658,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-24",
+            "value_eur": 1260.8472520965495,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-25",
+            "value_eur": 1284.7399108232478,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-26",
+            "value_eur": 1267.1204825078332,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-27",
+            "value_eur": 1349.0709901081245,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-28",
+            "value_eur": 1304.5324721169027,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-31",
+            "value_eur": 1308.1261163954932,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-01",
+            "value_eur": 1288.125306139024,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-02",
+            "value_eur": 1325.5423430620303,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-03",
+            "value_eur": 1336.577926388073,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-04",
+            "value_eur": 1353.2689804818956,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-07",
+            "value_eur": 1380.3364567954857,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-08",
+            "value_eur": 1354.0486544989776,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-09",
+            "value_eur": 1339.8099077022603,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-10",
+            "value_eur": 1308.7581288973638,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-11",
+            "value_eur": 1316.742825269297,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-14",
+            "value_eur": 1246.5830244013341,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-15",
+            "value_eur": 1252.2235126782593,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-16",
+            "value_eur": 1273.9825723586011,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-17",
+            "value_eur": 1297.3411170953618,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-18",
+            "value_eur": 1316.4303410424734,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-21",
+            "value_eur": 1357.6837243244859,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-22",
+            "value_eur": 1363.5812623576994,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-23",
+            "value_eur": 1350.4639158462867,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-24",
+            "value_eur": 1338.0874286553408,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-25",
+            "value_eur": 1337.036424383337,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-28",
+            "value_eur": 1355.6547077371006,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-29",
+            "value_eur": 1366.368866045753,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-30",
+            "value_eur": 1387.3378157387515,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-01",
+            "value_eur": 1394.7495997383378,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-02",
+            "value_eur": 1436.0579138398323,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-05",
+            "value_eur": 1457.9609149577955,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-06",
+            "value_eur": 1457.0510224525458,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-07",
+            "value_eur": 1440.5067694572415,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-08",
+            "value_eur": 1392.7217852384254,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-09",
+            "value_eur": 1387.2276558483386,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-12",
+            "value_eur": 1369.4701287679768,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-13",
+            "value_eur": 1365.18472007708,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-14",
+            "value_eur": 1343.170435062208,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-15",
+            "value_eur": 1278.5262916923155,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-16",
+            "value_eur": 1282.3566597071424,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-19",
+            "value_eur": 1295.617462037448,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-20",
+            "value_eur": 1278.3573436274673,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-21",
+            "value_eur": 1308.577444360317,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-22",
+            "value_eur": 1234.8441002881812,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-23",
+            "value_eur": 1224.7592543809465,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-26",
+            "value_eur": 1260.816405869371,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-27",
+            "value_eur": 1283.4865149347916,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-28",
+            "value_eur": 1280.173175010459,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-29",
+            "value_eur": 1296.5670366128847,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-30",
+            "value_eur": 1240.4736863639785,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-02",
+            "value_eur": 1238.5020225850753,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-03",
+            "value_eur": 1264.3784799551177,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-04",
+            "value_eur": 1211.2785128378143,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-05",
+            "value_eur": 1098.0283951457977,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-06",
+            "value_eur": 1141.1617229695985,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-09",
+            "value_eur": 1113.4373901967383,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-10",
+            "value_eur": 1073.6036840703068,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-11",
+            "value_eur": 1125.7273308956837,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-12",
+            "value_eur": 1089.1346686313354,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-13",
+            "value_eur": 1059.8678342684675,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-16",
+            "value_eur": 1022.1124046905016,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-17",
+            "value_eur": 1020.4031365325883,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-18",
+            "value_eur": 1006.7397961837534,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-19",
+            "value_eur": 990.44029662323,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-20",
+            "value_eur": 866.1962314243837,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-23",
+            "value_eur": 1076.8901617886904,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-24",
+            "value_eur": 976.6017815932489,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-25",
+            "value_eur": 935.5646105761678,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-26",
+            "value_eur": 940.7168938959022,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-27",
+            "value_eur": 957.1735722513993,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-30",
+            "value_eur": 977.9842208713839,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-01",
+            "value_eur": 1007.6575088498862,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-02",
+            "value_eur": 986.4492415909245,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-03",
+            "value_eur": 991.3508101247442,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-04",
+            "value_eur": 928.2201867927005,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-07",
+            "value_eur": 881.2122378033511,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-08",
+            "value_eur": 878.4962194613254,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-09",
+            "value_eur": 897.3098819442415,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-10",
+            "value_eur": 867.6094047826607,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-11",
+            "value_eur": 883.0844252924967,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-14",
+            "value_eur": 864.9645839974978,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-15",
+            "value_eur": 840.1212885807876,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-16",
+            "value_eur": 864.0791299893908,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-17",
+            "value_eur": 946.7015269078286,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-18",
+            "value_eur": 980.5414793698711,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-21",
+            "value_eur": 975.9087277935304,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-22",
+            "value_eur": 931.7254638109856,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-23",
+            "value_eur": 960.8244289731989,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-24",
+            "value_eur": 964.1843454945301,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "AIXA.DE"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          }
+        ],
+        "unavailable_reason": null,
+        "from": "2026-06-01",
+        "to": "2026-12-24",
+        "sessions": 149,
+        "complete_points": 149,
+        "carried_forward_points": 5,
+        "tickers": [
+          "AIXA.DE",
+          "NVDA"
+        ],
+        "tickers_priced": [
+          "AIXA.DE",
+          "NVDA"
+        ],
+        "silent_sources": [],
+        "period_requested": "1y"
+      }
+    },
+    "gap": {
+      "_http_status": 200,
+      "body": {
+        "base_currency": "EUR",
+        "shape_version": "v1",
+        "calendar_rule": "union",
+        "stale_price_policy": "carry_forward",
+        "max_carry_forward_days": 10,
+        "price_series": "close_split_adjusted_only",
+        "fx_source": "yfinance",
+        "fx_rule": "backward_lookup",
+        "fx_max_staleness_days": 0,
+        "note": "Courbe de VALEUR, pas de performance : elle monte quand on verse et descend quand on retire. Le rendement se lit dans `totals.xirr` de /portfolio/summary. Les clôtures sont ajustées des SPLITS et pas des DIVIDENDES — la série ajustée des dividendes passe sous les prix réellement payés (mesuré : RIO à 88,88 contre 93,37 le 2026-03-05). Calendrier UNION avec report de la dernière clôture connue : /portfolio/risk intersecte au contraire, parce qu'un rendement n'existe pas sans ses deux bornes.",
+        "points": [
+          {
+            "date": "2026-06-01",
+            "value_eur": 1520.3086278295063,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-02",
+            "value_eur": 1537.8495890079644,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-03",
+            "value_eur": 1528.1067096285137,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-04",
+            "value_eur": 1515.3313729927454,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-05",
+            "value_eur": 1436.2263961317362,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-08",
+            "value_eur": 1469.5342623485076,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-09",
+            "value_eur": 1453.3995363172983,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-10",
+            "value_eur": 1407.1200516339957,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-11",
+            "value_eur": 1435.2794090265024,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-12",
+            "value_eur": 1453.9483354583936,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-15",
+            "value_eur": 1504.8969189224401,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-16",
+            "value_eur": 1455.4940967896841,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-17",
+            "value_eur": 1488.8972876009927,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-18",
+            "value_eur": 1519.924413245717,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-19",
+            "value_eur": 1517.345548284688,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-22",
+            "value_eur": 1517.304538106121,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-23",
+            "value_eur": 1433.165741323648,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-24",
+            "value_eur": 1409.7860674465742,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-25",
+            "value_eur": 1390.4364990546346,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-26",
+            "value_eur": 1366.7821365503446,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-29",
+            "value_eur": 1373.1150928348723,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-06-30",
+            "value_eur": 1402.8242706831898,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-01",
+            "value_eur": 1384.2652700801098,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-02",
+            "value_eur": 1317.741725702207,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-03",
+            "value_eur": 1344.6357367463854,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-06",
+            "value_eur": 1354.7046099331199,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-07",
+            "value_eur": 1303.1561680566888,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-08",
+            "value_eur": 1321.0454833512779,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-09",
+            "value_eur": 1339.4569573158549,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-10",
+            "value_eur": 1361.2647220018275,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-13",
+            "value_eur": 1319.7546490495233,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-14",
+            "value_eur": 1365.879258308214,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-15",
+            "value_eur": 1348.6749981409719,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-16",
+            "value_eur": 1306.4231961216897,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-17",
+            "value_eur": 1282.0052296068257,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-20",
+            "value_eur": 1282.2257074041179,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-21",
+            "value_eur": 1333.4288026261474,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-22",
+            "value_eur": 1345.4560679131168,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-23",
+            "value_eur": 1320.9315020097924,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-24",
+            "value_eur": 1309.6656599372413,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-27",
+            "value_eur": 1247.3706368788085,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-28",
+            "value_eur": 1209.9073466605719,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-29",
+            "value_eur": 1161.8435175307204,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-30",
+            "value_eur": 1190.5835489351475,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-07-31",
+            "value_eur": 1232.49958653991,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-03",
+            "value_eur": 1272.5991526185098,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-04",
+            "value_eur": 1303.3082216390399,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-05",
+            "value_eur": 1330.9320098890319,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-06",
+            "value_eur": 1341.5085793008811,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-07",
+            "value_eur": 1370.1412904802123,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-10",
+            "value_eur": 1346.7459204741226,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-11",
+            "value_eur": 1362.7903349007652,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-12",
+            "value_eur": 1402.3670452328884,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-13",
+            "value_eur": 1395.2641888469534,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-14",
+            "value_eur": 1385.267412311693,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-17",
+            "value_eur": 1392.9431611078876,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-18",
+            "value_eur": 1333.8460380209676,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-19",
+            "value_eur": 1304.7006699755402,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-20",
+            "value_eur": 1300.7952379022036,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-21",
+            "value_eur": 1295.6868624215658,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-24",
+            "value_eur": 1260.8472520965495,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-25",
+            "value_eur": 1284.7399108232478,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-26",
+            "value_eur": 1267.1204825078332,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-27",
+            "value_eur": 1349.0709901081245,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-28",
+            "value_eur": 1304.5324721169027,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-08-31",
+            "value_eur": 1308.1261163954932,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-01",
+            "value_eur": 1302.533883715535,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-02",
+            "value_eur": 1309.8754238095144,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-03",
+            "value_eur": 1303.598850117427,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-04",
+            "value_eur": 1312.0241963281937,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-07",
+            "value_eur": 1339.1429288889985,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-08",
+            "value_eur": 1332.7656480560934,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-09",
+            "value_eur": 1327.3915811486243,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-10",
+            "value_eur": 1319.1786408081243,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-09-11",
+            "value_eur": 375.40000915527344,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-14",
+            "value_eur": 333.1999969482422,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-15",
+            "value_eur": 332.7000045776367,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-16",
+            "value_eur": 341.3999938964844,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-17",
+            "value_eur": 341.5999984741211,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-18",
+            "value_eur": 348.3000183105469,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-21",
+            "value_eur": 365.99998474121094,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-22",
+            "value_eur": 363.8999938964844,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-23",
+            "value_eur": 359.90001678466797,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-24",
+            "value_eur": 350.8000183105469,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-25",
+            "value_eur": 347.99999237060547,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-28",
+            "value_eur": 349.3000030517578,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-29",
+            "value_eur": 364.59999084472656,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-09-30",
+            "value_eur": 379.1999816894531,
+            "lines_held": 2,
+            "lines_priced": 1,
+            "stale_lines": [],
+            "unpriced_lines": [
+              "NVDA"
+            ],
+            "complete": false
+          },
+          {
+            "date": "2026-10-01",
+            "value_eur": 1394.7495997383378,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-02",
+            "value_eur": 1436.0579138398323,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-05",
+            "value_eur": 1457.9609149577955,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-06",
+            "value_eur": 1457.0510224525458,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-07",
+            "value_eur": 1440.5067694572415,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-08",
+            "value_eur": 1392.7217852384254,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-09",
+            "value_eur": 1387.2276558483386,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-12",
+            "value_eur": 1369.4701287679768,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-13",
+            "value_eur": 1365.18472007708,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-14",
+            "value_eur": 1343.170435062208,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-15",
+            "value_eur": 1278.5262916923155,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-16",
+            "value_eur": 1282.3566597071424,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-19",
+            "value_eur": 1295.617462037448,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-20",
+            "value_eur": 1278.3573436274673,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-21",
+            "value_eur": 1308.577444360317,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-22",
+            "value_eur": 1234.8441002881812,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-23",
+            "value_eur": 1224.7592543809465,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-26",
+            "value_eur": 1260.816405869371,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-27",
+            "value_eur": 1283.4865149347916,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-28",
+            "value_eur": 1280.173175010459,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-29",
+            "value_eur": 1296.5670366128847,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-10-30",
+            "value_eur": 1240.4736863639785,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-02",
+            "value_eur": 1238.5020225850753,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-03",
+            "value_eur": 1264.3784799551177,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-04",
+            "value_eur": 1211.2785128378143,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-05",
+            "value_eur": 1098.0283951457977,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-06",
+            "value_eur": 1141.1617229695985,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-09",
+            "value_eur": 1113.4373901967383,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-10",
+            "value_eur": 1073.6036840703068,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-11",
+            "value_eur": 1125.7273308956837,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-12",
+            "value_eur": 1089.1346686313354,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-13",
+            "value_eur": 1059.8678342684675,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-16",
+            "value_eur": 1022.1124046905016,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-17",
+            "value_eur": 1020.4031365325883,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-18",
+            "value_eur": 1006.7397961837534,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-19",
+            "value_eur": 990.44029662323,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-20",
+            "value_eur": 866.1962314243837,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-23",
+            "value_eur": 1076.8901617886904,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-24",
+            "value_eur": 976.6017815932489,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-25",
+            "value_eur": 935.5646105761678,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-26",
+            "value_eur": 940.7168938959022,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "NVDA"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-27",
+            "value_eur": 957.1735722513993,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-11-30",
+            "value_eur": 977.9842208713839,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-01",
+            "value_eur": 1007.6575088498862,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-02",
+            "value_eur": 986.4492415909245,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-03",
+            "value_eur": 991.3508101247442,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-04",
+            "value_eur": 928.2201867927005,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-07",
+            "value_eur": 881.2122378033511,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-08",
+            "value_eur": 878.4962194613254,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-09",
+            "value_eur": 897.3098819442415,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-10",
+            "value_eur": 867.6094047826607,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-11",
+            "value_eur": 883.0844252924967,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-14",
+            "value_eur": 864.9645839974978,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-15",
+            "value_eur": 840.1212885807876,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-16",
+            "value_eur": 864.0791299893908,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-17",
+            "value_eur": 946.7015269078286,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-18",
+            "value_eur": 980.5414793698711,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-21",
+            "value_eur": 975.9087277935304,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-22",
+            "value_eur": 931.7254638109856,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-23",
+            "value_eur": 960.8244289731989,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [],
+            "unpriced_lines": [],
+            "complete": true
+          },
+          {
+            "date": "2026-12-24",
+            "value_eur": 964.1843454945301,
+            "lines_held": 2,
+            "lines_priced": 2,
+            "stale_lines": [
+              "AIXA.DE"
+            ],
+            "unpriced_lines": [],
+            "complete": true
+          }
+        ],
+        "unavailable_reason": null,
+        "from": "2026-06-01",
+        "to": "2026-12-24",
+        "sessions": 149,
+        "complete_points": 135,
+        "carried_forward_points": 12,
+        "tickers": [
+          "AIXA.DE",
+          "NVDA"
+        ],
+        "tickers_priced": [
+          "AIXA.DE",
+          "NVDA"
+        ],
+        "silent_sources": [],
+        "period_requested": "1y"
+      }
+    }
+  },
+  "treynor": {
+    "inputs": {
+      "portfolio": "AAPL",
+      "benchmark": "SPY",
+      "risk_free": "0 chaque jour",
+      "first": "2023-10-18",
+      "last": "2026-12-24",
+      "sessions": 800
+    },
+    "relative": {
+      "observations": 800,
+      "beta": {
+        "value": 0.9751321551627314,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 378
+      },
+      "beta_standard_error": {
+        "value": 0.04768949732024717,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 378
+      },
+      "correlation": {
+        "value": 0.5863485634913957,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 378
+      },
+      "r_squared": {
+        "value": 0.34380463790842336,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 378
+      },
+      "tracking_error_pct": {
+        "value": 21.56536763234872,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 189
+      },
+      "information_ratio": {
+        "value": 0.3075408324213677,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 756
+      },
+      "jensen_alpha_pct": {
+        "value": 7.078631767789292,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 756
+      },
+      "treynor": {
+        "value": 0.25210069662332574,
+        "unavailable_reason": null,
+        "observations": 800,
+        "observations_required": 756
+      }
+    }
+  }
+}

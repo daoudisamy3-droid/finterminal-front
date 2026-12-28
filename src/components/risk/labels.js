@@ -205,7 +205,14 @@ export const PORTFOLIO_RELATIVE_METRICS = [
   { key: 'tracking_error_pct', label: 'Tracking error', kind: 'pct_unsigned' },
   { key: 'information_ratio', label: 'Ratio d’information', kind: 'ratio' },
   { key: 'jensen_alpha_pct', label: 'Alpha de Jensen', kind: 'pct' },
-  { key: 'treynor', label: 'Treynor', kind: 'ratio' },
+  // F168-2 : le back sert le Treynor en FRACTION annuelle (moyenne(r_p − rf)
+  // × 252 / β, sans × 100, là où `jensen_alpha_pct` l'est). Lu en « ratio »,
+  // 0,2521 s'affichait « 0,252 » comme un Sharpe ; c'est 25,21 % par an.
+  {
+    key: 'treynor',
+    label: 'Treynor (rendement annuel par unité de bêta)',
+    kind: 'fraction',
+  },
 ];
 
 export const TRAILING_HORIZONS = [
