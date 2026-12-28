@@ -1,10 +1,10 @@
 /**
- * Marchés › Secteurs d'un pays (P30 étape 2, France d'abord).
+ * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne).
  *
- * Lit `GET /api/v1/markets/sector-performance?market=fr` et son détail
- * `…/sector-performance/{clé GICS}?market=fr` (back #1465). Pas d'ETF : le
+ * Lit `GET /api/v1/markets/sector-performance?market=fr|de` et son détail
+ * `…/sector-performance/{clé GICS}?market=fr|de` (back #1465, #1466). Pas d'ETF : le
  * serveur CALCULE la performance de chaque secteur sur ses captures des
- * sociétés cotées à Paris, pondérée par la capitalisation de début de période.
+ * sociétés cotées sur la place du pays (Paris, Xetra), pondérée par la capitalisation de début de période.
  *
  * Rien n'est recalculé ici : valeurs, dates, comptes, poids et drapeaux sont
  * SERVIS. Le seul calcul est l'intensité de la teinte d'une case (la même règle
@@ -69,8 +69,9 @@ export function groupView(row, horizon, { captureStartedOn = null, maxAbs = null
           weightDisplay: formatPercent(topWeight, { withSign: false }),
         }
       : null,
-    // Tri-état servi : seul `true` est signalé.
-    topOverHalf: row?.top_over_half === true,
+    // Tri-état servi : seul `true` est signalé ; sur un échantillon trop petit
+    // aucune performance n'est montrée, la phrase « suit d'abord la sienne » non plus.
+    topOverHalf: !tooSmall && row?.top_over_half === true,
     currency: str(row?.currency),
     marketCapTotal: isNum(row?.market_cap_total) ? row.market_cap_total : null,
     marketCapDisplay: formatLargeNumber(row?.market_cap_total, currencySymbol(row?.market_cap_unit) ?? ''),

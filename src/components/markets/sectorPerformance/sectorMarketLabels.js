@@ -1,8 +1,8 @@
 /**
  * Marchés › Secteurs — le marché lu (P30 étape 1), libellés.
  *
- * L'adresse porte le mot français (`?marche=us|monde|europe|france`), la route le mot
- * du back (`?market=us|world|europe|fr`). États-Unis est le défaut : il n'écrit
+ * L'adresse porte le mot français (`?marche=us|monde|europe|france|allemagne`), la route le mot
+ * du back (`?market=us|world|europe|fr|de`). États-Unis est le défaut : il n'écrit
  * rien dans l'adresse et n'envoie aucun paramètre, la vue US reste celle d'avant.
  */
 
@@ -12,6 +12,8 @@ export const SECTOR_MARKETS = [
   { address: 'europe', api: 'europe', label: 'Europe' },
   // P30 étape 2 : un pays, sans ETF : un calcul sur les sociétés cotées à Paris.
   { address: 'france', api: 'fr', label: 'France', kind: 'calcul' },
+  // Même calcul, sociétés cotées à Xetra (calendrier XETR).
+  { address: 'allemagne', api: 'de', label: 'Allemagne', kind: 'calcul' },
 ];
 
 export const DEFAULT_SECTOR_MARKET = SECTOR_MARKETS[0];
@@ -76,6 +78,7 @@ export const ATTACHMENT_EXCLUDED_LABELS = {
   domicile_missing: 'domicile inconnu de la base',
   unknown_in_universe: 'lignes absentes de la base des sociétés',
   duplicate_isin: 'doublons d’ISIN (une seule ligne gardée par société)',
+  share_class_duplicate: 'autre catégorie d’actions du même émetteur',
 };
 
 export const INDUSTRY_REASON_LABELS = {
