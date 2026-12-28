@@ -398,7 +398,15 @@ export default function PerformanceCard() {
             value={mw?.text ?? '—'}
             muted={mw?.horizonWarning}
           >
-            {mw && (
+            {/* F168-1 (Z3-3) : un XIRR refusé porte SA raison, traduite par
+                l'adaptateur, au lieu de « valorisé au … · — jours ». Même
+                règle que le MIRR plus haut. */}
+            {mw?.unavailable && (
+              <span className="text-xxs text-text-secondary leading-relaxed">
+                {mw.unavailableLabel ?? <span className="font-mono">{mw.unavailable}</span>}
+              </span>
+            )}
+            {mw && !mw.unavailable && (
               <span className="text-xxs text-text-tertiary">
                 valorisé au {formatDateShort(mw.valuationDate)} · {formatNumber(mw.windowDays, 0)} jours
               </span>
