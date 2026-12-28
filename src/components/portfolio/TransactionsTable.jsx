@@ -9,8 +9,7 @@ import {
   FEE_UNKNOWN,
   feeCase,
   feeRatioOfOrder,
-  grossBuysEur,
-  totalFeesEur,
+  feesFooter,
 } from '../../utils/fees';
 import { formatCurrency, formatNumber, formatPercent } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
@@ -108,8 +107,9 @@ export default function TransactionsTable() {
   // donc c'est une dette et non un défaut, et lire `totals` coupleraient cette
   // table au résumé — une panne de `/summary` emporterait alors le pied de
   // page d'une table qui, elle, a bien répondu.
-  const total = totalFeesEur(rows);
-  const gross = grossBuysEur(rows);
+  // F168-3 : une opération sans frais, sans montant ou sans taux est écartée
+  // et comptée, jamais prise pour zéro ni ses dollars pour des euros.
+  const { total, gross, incompleteSentence } = feesFooter(rows);
 
   const columns = [
     {
@@ -311,6 +311,7 @@ export default function TransactionsTable() {
           {formatCurrency(gross, 'EUR')} d’achats bruts, soit{' '}
           <strong>{formatPercent(total / gross, { withSign: false })}</strong>. Ils
           sont inclus dans le prix de revient de chaque ligne.
+          {incompleteSentence && ` ${incompleteSentence}`}
         </p>
       )}
     </div>

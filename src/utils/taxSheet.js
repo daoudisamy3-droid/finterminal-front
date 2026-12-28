@@ -81,12 +81,24 @@ function proof(r) {
   return JUDGED_REASONS[r.reason] ?? GENERIC_REASON;
 }
 
-function judged(r, index) {
+/**
+ * Le rapport s'écrit au dixième comme le seuil, sauf quand il s'arrondirait au
+ * même texte sans lui être égal (Z3-8) : 0,8143 et 0,8137 sortaient tous deux
+ * « 81,4 % », comme le seuil de 0,814, avec deux verdicts opposés. Le back sert
+ * le rapport à quatre décimales, donc deux décimales de pourcentage suffisent.
+ */
+function ratioText(ratio, threshold) {
+  const text = rate(ratio);
+  if (typeof ratio !== 'number' || typeof threshold !== 'number' || ratio === threshold) return text;
+  return text === rate(threshold) ? formatPercent(ratio, { decimals: 2, withSign: false }) : text;
+}
+
+function judged(r, index, threshold) {
   return {
     id: `${r.ticker}-${r.paid_on}-${index}`,
     ticker: r.ticker ?? '—',
     paidOn: day(r.paid_on),
-    ratio: rate(r.received_over_gross),
+    ratio: ratioText(r.received_over_gross, threshold),
     proof: proof(r),
   };
 }
@@ -119,7 +131,7 @@ export function taxSheetView(data, { isLoading = false, isError = false } = {}) 
     state: 'ready',
     established: rules.filter((r) => !r.toVerify),
     toVerify: rules.filter((r) => r.toVerify),
-    judged: levy.judged.map(judged),
+    judged: levy.judged.map((r, i) => judged(r, i, levy.threshold)),
     // Les deux comptes viennent du serveur ou de la liste servie, aucun calcul.
     proving: levy.proving ?? null,
     judgedCount: levy.judged.length,

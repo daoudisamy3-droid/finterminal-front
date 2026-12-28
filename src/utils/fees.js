@@ -63,46 +63,53 @@ export function feeCase(fees) {
  * d'aujourd'hui — c'est ce qu'il faut : on cumule ce qui a réellement été
  * décaissé, pas ce qu'il vaudrait au change actuel.
  *
- * ⚠️ PIÈGE DORMANT, VOLONTAIREMENT NON CORRIGÉ — `fx_rate_to_eur ?? 1`.
+ * UN TAUX ABSENT EST UN REFUS, PLUS UN 1 (F168-3, constat Z3-6 de l'audit du
+ * 25/12). L'ancien `fx_rate_to_eur ?? 1` comptait des DOLLARS pour des euros
+ * (1,16 $ entrait pour 1,16 € au lieu de 1,00 €), et `value ?? 0` un frais
+ * inconnu pour un zéro. Il était laissé en piège dormant faute de ligne réelle
+ * pour l'exercer (zéro sur 26 le 2026-09-07, toujours zéro le 2026-12-28) ;
+ * l'audit l'a classé « latent » et la file l'a pris. Le refus ne change aucun
+ * total réel : les 26 lignes portent toutes leurs frais et leur taux.
  *
- * Un taux absent fait compter un montant en DOLLARS comme s'il était en euros.
- * Ce n'est pas une valeur manquante traitée en zéro, c'est une valeur FAUSSE
- * fabriquée : à un change autour de 0,86, une ligne de 1,16 $ entrerait pour
- * 1,16 € au lieu de 1,00 €, soit +16 % sur cette ligne — et le résultat
- * sortirait sous un signe € qu'il ne mérite pas, exactement le défaut que la
- * conversion ci-dessus existe pour empêcher.
- *
- * Pourquoi il n'est PAS corrigé ici : mesuré le 2026-09-07, **zéro ligne sur
- * les 26** porte un `fx_rate_to_eur` nul. Une correction ne serait donc
- * vérifiable sur aucune donnée réelle, et le dépôt s'interdit de livrer un
- * correctif que seule une fixture inventée pourrait exercer.
- *
- * À QUELLE CONDITION IL SE RÉVEILLE — trois, et il suffit d'une :
- *
- * 1. une transaction est enregistrée avec `fx_rate_to_eur` nul. Le back lève
- *    aujourd'hui un 503 plutôt que de la persister, donc cela suppose que
- *    cette garde saute ou soit contournée ;
- * 2. une restauration en masse réinjecte des lignes antérieures à cette garde,
- *    dont certaines pourraient porter le champ à nul ;
- * 3. une devise est ajoutée à `CURRENCIES` côté back sans que son taux soit
- *    câblé — le cas que le back nomme déjà comme la raison de n'en accepter
- *    que deux.
- *
- * Le jour où l'un des trois survient, ce `?? 1` doit devenir un refus explicite
- * (ligne exclue du total ET total marqué comme amputé), jamais un 1 silencieux.
+ * Rend `null` quand le montant ou le taux manque. Une ligne en EUR sans taux
+ * vaut son montant : un euro vaut un euro, ce n'est pas une valeur fabriquée.
  */
 export function toEur(value, tx) {
-  return (value ?? 0) * (tx.fx_rate_to_eur ?? 1);
+  if (value === null || value === undefined) return null;
+  const amount = Number(value);
+  if (Number.isNaN(amount)) return null;
+  const rate = tx.fx_rate_to_eur ?? (tx.currency === 'EUR' ? 1 : null);
+  if (rate === null || Number.isNaN(Number(rate))) return null;
+  return amount * Number(rate);
 }
 
+// Somme des montants convertibles, et le compte de ceux qui ne le sont pas.
+function sumEur(rows, amountOf) {
+  return rows.reduce(
+    (acc, tx) => {
+      const v = toEur(amountOf(tx), tx);
+      return v === null ? { ...acc, excluded: acc.excluded + 1 } : { ...acc, total: acc.total + v };
+    },
+    { total: 0, excluded: 0 }
+  );
+}
+
+const feesOf = (tx) => tx.fees;
+const buys = (rows) => rows.filter((tx) => tx.transaction_type === 'BUY');
+const grossOf = (tx) =>
+  tx.quantity === null || tx.quantity === undefined || tx.unit_price === null || tx.unit_price === undefined
+    ? null
+    : tx.quantity * tx.unit_price;
+
 /**
- * Frais cumulés en euros, sur TOUTES les lignes — ventes et dividendes compris.
+ * Frais cumulés en euros, sur les lignes CONVERTIBLES — ventes et dividendes
+ * compris. `feesFooter` dit combien en sont écartées.
  *
  * Doublon exact de `totals.fees_eur`, servi par `/portfolio/summary`. Mesuré
  * sur les 26 lignes réelles : 11,989266922825076 € des deux côtés.
  */
 export function totalFeesEur(rows) {
-  return rows.reduce((sum, tx) => sum + toEur(tx.fees, tx), 0);
+  return sumEur(rows, feesOf).total;
 }
 
 /**
@@ -116,12 +123,33 @@ export function totalFeesEur(rows) {
  * que les achats.
  */
 export function grossBuysEur(rows) {
-  return rows
-    .filter((tx) => tx.transaction_type === 'BUY')
-    .reduce(
-      (sum, tx) => sum + toEur((tx.quantity ?? 0) * (tx.unit_price ?? 0), tx),
-      0
-    );
+  return sumEur(buys(rows), grossOf).total;
+}
+
+/**
+ * Le pied de page du registre : les deux sommes, et le nombre d'opérations
+ * écartées parce qu'un frais, un brut ou un taux manque. Un total amputé le
+ * dit ; il ne se fait jamais passer pour complet.
+ */
+export function feesFooter(rows) {
+  const fees = sumEur(rows, feesOf);
+  const gross = sumEur(buys(rows), grossOf);
+  // Compté par opération : un achat écarté des deux sommes ne compte qu'une fois.
+  const excluded = rows.filter(
+    (tx) =>
+      toEur(tx.fees, tx) === null ||
+      (tx.transaction_type === 'BUY' && toEur(grossOf(tx), tx) === null)
+  ).length;
+  const s = excluded > 1 ? 's' : '';
+  return {
+    total: fees.total,
+    gross: gross.total,
+    excluded,
+    incompleteSentence:
+      excluded === 0
+        ? null
+        : `${excluded} opération${s} écartée${s} de ce total : un frais, un montant ou un taux de change y manque.`,
+  };
 }
 
 /** Brut d'un ordre en devise native : quantité × prix, hors frais. */

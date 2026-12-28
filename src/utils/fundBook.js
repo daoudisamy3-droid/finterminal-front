@@ -111,7 +111,13 @@ export function lineView(line) {
       : null,
     lastSession: line.last_session ? formatDateShort(line.last_session) : null,
     value: eur(line.value_eur),
-    cost: eur(line.cost_eur),
+    // Une ligne en attente n'a rien acheté : le back y sert le montant PROPOSÉ
+    // (`notional_eur`) sous `cost_eur` (Z3-5). Il se nomme, hors de la colonne.
+    cost: line.status === 'PENDING_ENTRY' ? '—' : eur(line.cost_eur),
+    proposedAmount:
+      line.status === 'PENDING_ENTRY' && !isMissing(line.cost_eur)
+        ? `montant proposé : ${eur(line.cost_eur)}`
+        : null,
     pnl: isMissing(line.pnl_eur) ? '—' : signedEur(line.pnl_eur),
   };
 }
