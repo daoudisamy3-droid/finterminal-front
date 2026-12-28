@@ -11,6 +11,8 @@ import GdpnowSection from '../components/macro/GdpnowSection';
 import ExtendedGroupSection from '../components/macro/ExtendedGroupSection';
 import LiquiditySection from '../components/macro/LiquiditySection';
 import FedHoldingsSection from '../components/macro/FedHoldingsSection';
+import TreasurySection from '../components/macro/TreasurySection';
+import OfrSection from '../components/macro/OfrSection';
 import CalendarSection from '../components/macro/CalendarSection';
 import PetroleumSection from '../components/macro/PetroleumSection';
 import GasStorageSection from '../components/macro/GasStorageSection';
@@ -45,7 +47,7 @@ const PANELS = [
   { key: 'situation', banner: true, sections: ['politique'] },
   { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'] },
   { key: 'inflation-activite', sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'] },
-  { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'] },
+  { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'] },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
   { key: 'agenda', sections: ['publications'] },
@@ -159,6 +161,15 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // Trésor américain (P25/R127, back #1449) : dette quotidienne et charge
+  // d'intérêts mensuelle, deux jeux d'une même route — section à part.
+  'tresor-us': () => (
+    <LazySection id="tresor-us">
+      {(visible) => (
+        <TreasurySection id="tresor-us" title="Dette fédérale et charge d’intérêts (Trésor américain)" visible={visible} />
+      )}
+    </LazySection>
+  ),
   activite: () => (
     <div id="activite" style={{ scrollMarginTop: '84px' }}>
       <Dashboards>{(euData, usData) => <ActivitySection euData={euData} usData={usData} />}</Dashboards>
@@ -241,6 +252,15 @@ const SECTIONS = {
           title="Inflation et liquidité — positions historiques"
           visible={visible}
         />
+      )}
+    </LazySection>
+  ),
+  // OFR (R128, back #1452) : son indice de stress (FSI), le repo par segment,
+  // les fonds monétaires et le levier des hedge funds — une route, une section.
+  ofr: () => (
+    <LazySection id="ofr">
+      {(visible) => (
+        <OfrSection id="ofr" title="Stress financier et financement de court terme (OFR)" visible={visible} />
       )}
     </LazySection>
   ),
@@ -336,7 +356,7 @@ const SECTIONS = {
 };
 
 /**
- * Page Macro — VINGT-QUATRE SECTIONS (dont le risque géopolitique, F119, les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
+ * Page Macro — VINGT-SIX SECTIONS (dont le Trésor américain, P25, l'OFR, R128, le risque géopolitique, F119, les deux axes du régime, F8, la courbe zone euro, F10, GDPNow, R24-2, les révisions, R61-2, les primary dealers, R55-2, les détroits, R60-2, et les titres de la Fed, R59-2), ET LE RÉSEAU EST CE QUI A DESSINÉ LA MISE
  * EN PAGE.
  *
  * Le back a mesuré le coût des sept groupes de `/macro/us/extended` à froid :
@@ -388,7 +408,7 @@ export default function MacroPage({ panel = 'situation' }) {
             Macro Économique
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
+            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed, Trésor, OFR), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
           </p>
         </header>
 

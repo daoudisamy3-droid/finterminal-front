@@ -5,11 +5,15 @@
     "back_commit_date": "2026-12-25T12:29:55+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement",
     "added_by_hand": "2026-12-28 : les deux routes /macro/bis/* de la PR back #1450 (commit 4940c01), seules ajoutées — régénérer le gel depuis cette branche apporterait sept autres routes non branchées (esef, french-industries, indices/{symbol}, close-check, shariah-ratios), hors de ce lot.",
-    "ajout_2026_12_28": "GET /api/v1/macro/eurostat/{indicator} ajoutée seule, lue sur la branche de la PR back #1448 (1456bfa) par le même générateur ; le reste du gel est celui du 25/12 (régénérer en entier ferait entrer sept routes du back servies depuis et lues par aucun écran)."
+    "ajout_2026_12_28": "GET /api/v1/macro/eurostat/{indicator} ajoutée seule, lue sur la branche de la PR back #1448 (1456bfa) par le même générateur ; le reste du gel est celui du 25/12 (régénérer en entier ferait entrer sept routes du back servies depuis et lues par aucun écran).",
+    "ajout_2026_12_28_tresor_ofr": [
+      "GET /api/v1/macro/ofr/series (PR back #1452, R128, non fusionnée au 28/12/2026)",
+      "GET /api/v1/macro/us/treasury/{dataset} (PR back #1449, P25/R127, non fusionnée au 28/12/2026)"
+    ]
   },
-  "api_route_count": 168,
-  "api_path_count": 163,
-  "mcp_tool_count": 142,
+  "api_route_count": 170,
+  "api_path_count": 165,
+  "mcp_tool_count": 144,
   "routes": [
     {
       "method": "GET",
@@ -230,6 +234,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/macro/ofr/series",
+      "name": "macro_ofr_series",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/macro/portwatch/chokepoints",
       "name": "portwatch_chokepoints",
       "module": "app.routes.macro",
@@ -331,6 +342,13 @@
       "path": "/api/v1/macro/us/series/{series_key}",
       "name": "macro_series",
       "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/us/treasury/{dataset}",
+      "name": "treasury_fiscal",
+      "module": "app.routes.treasury",
       "include_in_schema": true
     },
     {

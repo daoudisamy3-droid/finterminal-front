@@ -92,6 +92,13 @@ export default function IndicatorTile({ indicator, dense = false }) {
 
       <MomentumBlock momentum={indicator.momentum} />
 
+      {/* Source nommée par la tuile quand ce n'est pas FRED (Trésor, OFR). */}
+      {indicator.sourceText && (
+        <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
+          {indicator.sourceText}
+        </div>
+      )}
+
       {(seriesId || note) && (
         <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
           {seriesId && <span className="font-mono">FRED {seriesId}</span>}

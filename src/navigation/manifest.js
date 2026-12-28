@@ -520,14 +520,16 @@ export const NAV = [
       {
         key: 'liquidite-stress',
         label: 'Liquidité et stress',
-        sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'],
+        sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'],
         screens: [{ path: '/macro', panel: 'liquidite-stress' }],
         backRoutes: [
           get(`${MA}/us/net-liquidity`),
           get(`${MA}/us/extended`),
           get(`${MA}/soma/holdings`),
+          get(`${MA}/us/treasury/{dataset}`),
           get(`${MA}/us/regime/stress`),
           get(`${MA}/us/regime/inflation-liquidity`),
+          get(`${MA}/ofr/series`),
         ],
       },
       {

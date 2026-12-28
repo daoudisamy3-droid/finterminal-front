@@ -786,10 +786,12 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // requête, aucun groupe étendu. Logique vérifiée par `check:macro-geopolitical`.
 // Puis 25 → 27 avec la BRI (back #1450) : `/macro/bis/policy-rates` et
 // `/macro/bis/credit` (notre base, pas FRED), deux sections d'une requête,
-// aucun groupe étendu.
-check('vingt-sept sections', MACRO_SECTIONS.length, 27);
+// aucun groupe étendu. Puis 27 → 29 avec le Trésor américain (P25/R127) et
+// l'OFR (R128) : deux routes hors FRED, aucun groupe étendu, vérifiés par
+// `tests/liquiditeTresorOfr.test.jsx`.
+check('vingt-neuf sections', MACRO_SECTIONS.length, 29);
 check(
-  'vingt sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
+  'vingt-deux sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
   [
     'politique',
@@ -798,12 +800,14 @@ check(
     'taux-directeurs',
     'credit-pib',
     'titres-fed',
+    'tresor-us',
     'activite',
     'eurostat-pays',
     'pib-temps-reel',
     'revisions',
     'regime-stress',
     'regime-inflation',
+    'ofr',
     'petrole',
     'gaz',
     'detroits',

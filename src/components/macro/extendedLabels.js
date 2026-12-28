@@ -46,6 +46,10 @@ export const MACRO_SECTIONS = [
   // `/macro/soma/holdings`), le STOCK de titres derrière le bilan dont la
   // liquidité nette est tirée — une section d'une requête, sans groupe étendu.
   { id: 'titres-fed', label: 'Titres détenus par la Fed (SOMA)', short: 'Titres Fed', group: null },
+  // Le Trésor américain (P25/R127) suit les titres de la Fed : une autre route
+  // (Fiscal Data, `/macro/us/treasury/{dataset}`), la dette fédérale et sa
+  // charge d'intérêts — DEUX requêtes (une par jeu), aucun groupe étendu.
+  { id: 'tresor-us', label: 'Dette et intérêts (Trésor américain)', short: 'Trésor', group: null },
   { id: 'activite', label: 'Activité économique', short: 'Activité', group: null },
   // Eurostat par pays (back #1448) suit l'activité : une autre route, les
   // dernières valeurs de chaque zone européenne, une section sans groupe étendu.
@@ -65,6 +69,10 @@ export const MACRO_SECTIONS = [
   // requête chacune, aucune ne demande de groupe étendu.
   { id: 'regime-stress', label: 'Régime de stress (NFCI)', short: 'Régime', group: null },
   { id: 'regime-inflation', label: 'Inflation et liquidité — positions', short: 'Positions infl.', group: null },
+  // L'OFR (R128) ferme le sous-onglet : une autre route (`/macro/ofr/series`),
+  // son propre indice de stress, le repo par segment, les fonds monétaires et
+  // le levier des hedge funds — une section d'une requête, sans groupe étendu.
+  { id: 'ofr', label: 'Stress et financement court terme (OFR)', short: 'OFR', group: null },
   { id: 'matieres', label: 'Matières premières', short: 'Matières', group: 'commodities' },
   // L'énergie EIA suit les matières premières : le groupe `commodities` sert
   // les PRIX spot (WTI, Brent, Henry Hub), ces deux sections servent la donnée
