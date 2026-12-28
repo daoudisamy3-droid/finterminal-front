@@ -118,9 +118,27 @@ export function closedRows(data) {
   return (data ?? []).filter((row) => Number.isFinite(row.close));
 }
 
+// Écart toléré entre le début d'une fenêtre et la première séance servie : un
+// week-end prolongé d'un férié. Au-delà, l'historique ne couvre pas la fenêtre.
+const WINDOW_START_TOLERANCE_DAYS = 7;
+
+/**
+ * La fenêtre de `days` jours est-elle couverte par l'historique servi ? Sinon
+ * « 3 ans » partait de la première séance — l'introduction en bourse (CRWV,
+ * servi depuis le 28/03/2025, F169).
+ */
+export function historyCoversWindow(data, days) {
+  const first = closedRows(data)[0];
+  if (!first) return false;
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - days + WINDOW_START_TOLERANCE_DAYS);
+  return new Date(first.date) <= cutoff;
+}
+
 export function calculatePeriodPerformance(data, days) {
   const rows = closedRows(data);
   if (rows.length < 2) return null;
+  if (days !== 1 && !historyCoversWindow(rows, days)) return null;
   const last = rows[rows.length - 1];
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - days);

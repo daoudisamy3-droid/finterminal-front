@@ -27,6 +27,12 @@ export default function ProfitabilityBlock({ symbol }) {
     return (recent - previous) / previous;
   }, [fundamentals]);
 
+  // Le back nomme la ligne absente chez Yahoo (`absent_lines`, F160) : la
+  // croissance reste « — », et l'écran dit pourquoi (EOG, AIXA.DE, mesuré le 20/12).
+  const revenueAbsent = Boolean(
+    fundamentals?.income?.find((r) => r.label === "Chiffre d'affaires")?.absentNote
+  );
+
   // Vert et rouge réservés aux variations : la croissance en est une.
   const growthClass =
     revenueGrowth !== null && revenueGrowth < 0
@@ -56,6 +62,11 @@ export default function ProfitabilityBlock({ symbol }) {
         />
         {ratiosQuery.isError && (
           <p className="text-xxs text-text-tertiary mt-2">Ratios non chargés : ROE et marge nette restent « — ».</p>
+        )}
+        {revenueAbsent && revenueGrowth === null && (
+          <p className="text-xxs text-text-tertiary mt-2">
+            Yahoo ne sert plus le chiffre d’affaires de ce titre : la croissance du CA ne se calcule pas.
+          </p>
         )}
         {fundQuery.isError && (
           <p className="text-xxs text-text-tertiary mt-2">Comptes non chargés : la croissance du CA reste « — ».</p>
