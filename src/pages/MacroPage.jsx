@@ -29,6 +29,8 @@ import RegimeInflationLiquiditySection from '../components/macro/RegimeInflation
 import EurostatSection from '../components/macro/EurostatSection';
 import LazySection from '../components/macro/LazySection';
 import SeriesExplorer from '../components/macro/series/SeriesExplorer';
+import CountrySection from '../components/macro/CountrySection';
+import CountryCompareSection from '../components/macro/CountryCompareSection';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
 import { useMacroEu } from '../hooks/useMacroEu';
 import { useMacroUs } from '../hooks/useMacroUs';
@@ -37,7 +39,7 @@ import { MACRO_SECTIONS } from '../components/macro/extendedLabels';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-// Les huit sous-onglets (Séries depuis F2-e), dans l'ordre du manifeste (5 MACRO), et les sections
+// Les neuf sous-onglets (Séries depuis F2-e, Pays depuis R131), dans l'ordre du manifeste (5 MACRO), et les sections
 // que chacun monte — les mêmes que `sections` au manifeste, ce que
 // `tests/sousOngletsAdresse.test.jsx` épingle. Depuis F1-f-3 c'est l'ADRESSE qui
 // choisit le sous-onglet (`/macro/taux` → `panel: 'taux'`) ; avant, chacun
@@ -53,6 +55,10 @@ const PANELS = [
   { key: 'agenda', sections: ['publications'] },
   // F2-e : l'explorateur n'est pas une section de la page (aucune ancre, aucune
   // `LazySection`) mais tout le sous-onglet, une requête à l'affichage.
+  // Pays (Banque mondiale, WDI, back #1451) : la fiche d'une entité puis le
+  // comparateur, deux routes, une requête chacune à l'affichage du sous-onglet.
+  // Comme Séries, pas une section de la page (ni ancre ni `LazySection`).
+  { key: 'pays', sections: [], countries: true },
   { key: 'series', sections: [], explorer: true },
 ];
 
@@ -408,7 +414,7 @@ export default function MacroPage({ panel = 'situation' }) {
             Macro Économique
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed, Trésor, OFR), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
+            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed, Trésor, OFR), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch), pays (Banque mondiale) · chaque section charge sa propre requête à l’affichage
           </p>
         </header>
 
@@ -429,6 +435,13 @@ export default function MacroPage({ panel = 'situation' }) {
           ))}
 
           {current.explorer && <SeriesExplorer />}
+
+          {current.countries && (
+            <>
+              <CountrySection />
+              <CountryCompareSection />
+            </>
+          )}
         </div>
       </div>
     </div>

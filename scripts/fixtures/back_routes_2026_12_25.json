@@ -9,11 +9,12 @@
     "ajout_2026_12_28_tresor_ofr": [
       "GET /api/v1/macro/ofr/series (PR back #1452, R128, non fusionnée au 28/12/2026)",
       "GET /api/v1/macro/us/treasury/{dataset} (PR back #1449, P25/R127, non fusionnée au 28/12/2026)"
-    ]
+    ],
+    "ajout_manuel_banque_mondiale": "R131 front (2026-12-28) : les deux routes GET /api/v1/macro/world-bank/* lues sur l'application de la PR back #1451 (commit 46c803e, meme generateur), ajoutees seules. Le reste du gel est celui de 2c09252 : le back du 28/12 porte sept autres routes neuves, laissees aux lots qui les brancheront."
   },
-  "api_route_count": 170,
-  "api_path_count": 165,
-  "mcp_tool_count": 144,
+  "api_route_count": 172,
+  "api_path_count": 167,
+  "mcp_tool_count": 146,
   "routes": [
     {
       "method": "GET",
@@ -349,6 +350,20 @@
       "path": "/api/v1/macro/us/treasury/{dataset}",
       "name": "treasury_fiscal",
       "module": "app.routes.treasury",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/world-bank/compare",
+      "name": "world_bank_compare",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/world-bank/country/{code}",
+      "name": "world_bank_country",
+      "module": "app.routes.macro",
       "include_in_schema": true
     },
     {

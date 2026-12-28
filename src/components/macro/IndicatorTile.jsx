@@ -86,13 +86,14 @@ export default function IndicatorTile({ indicator, dense = false }) {
             >
               {change.text ?? '—'}
             </span>
+            {!change.text && change.reason && <span style={{ color: C.textMuted }}> ({change.reason})</span>}
           </span>
         ))}
       </div>
 
       <MomentumBlock momentum={indicator.momentum} />
 
-      {/* Source nommée par la tuile quand ce n'est pas FRED (Trésor, OFR). */}
+      {/* Source nommée par la tuile quand ce n'est pas FRED (Trésor, OFR, Banque mondiale). */}
       {indicator.sourceText && (
         <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
           {indicator.sourceText}
