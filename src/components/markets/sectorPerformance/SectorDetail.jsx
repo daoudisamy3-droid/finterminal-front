@@ -224,9 +224,13 @@ function Distribution({ d, line }) {
   );
 }
 
-/** Détail d'un secteur sous la carte (F128) : une requête, au clic seulement. */
-export default function SectorDetail({ symbol, onClose }) {
-  const query = useMarketsSectorDetail(symbol);
+/**
+ * Détail d'un secteur sous la carte (F128) : une requête, au clic seulement.
+ * Hors États-Unis (P30 étape 1), `market` part avec le symbole, et le fonds lu
+ * (`etf`, servi par la carte) est écrit sous le titre avec sa classification.
+ */
+export default function SectorDetail({ symbol, onClose, market = 'us', etf = null, classification = null, sectorLabel = null }) {
+  const query = useMarketsSectorDetail(symbol, market);
   const view = useMemo(
     () => sectorDetailView(query.data, { isLoading: query.isLoading, isError: query.isError }),
     [query.data, query.isLoading, query.isError]
@@ -236,13 +240,24 @@ export default function SectorDetail({ symbol, onClose }) {
     <section className="space-y-3" aria-label={`Détail du secteur ${symbol}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-sm font-semibold text-text-primary">
-          {view.state === 'ready' && view.gicsSector ? `${view.gicsSector} · ` : ''}
+          {view.state === 'ready' && (view.gicsSector ?? sectorLabel) ? `${view.gicsSector ?? sectorLabel} · ` : ''}
           <span className="font-mono">{symbol}</span> en détail
         </h3>
         <button type="button" onClick={onClose} className="px-2 py-0.5 text-xs rounded-card border border-border text-text-secondary">
           Fermer
         </button>
       </div>
+      {etf && (
+        <p className="text-xxs text-text-tertiary">
+          ETF <span className="font-mono">{etf.symbol ?? symbol}</span>
+          {etf.name && <> · {etf.name}</>}
+          {etf.indexTracked && <> · suit {etf.indexTracked}</>}
+          {' · '}{classification ?? 'classification non servie'}
+          {' · '}{etf.currency ?? 'devise non servie'}
+          {etf.distributionLabel && <> · {etf.distributionLabel}</>}
+          {etf.venueMic && <> · coté sur {etf.venueMic}</>}
+        </p>
+      )}
       {view.state === 'pending' && <LoadingSkeleton className="h-48" />}
       {view.state === 'failed' && (
         <p className="text-xs text-text-secondary">Le détail de ce secteur n’a pas pu être chargé. La carte ci-dessus n’est pas concernée.</p>

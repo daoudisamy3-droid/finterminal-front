@@ -6,6 +6,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 
 const { pane } = vi.hoisted(() => ({
   pane: (name) => ({ default: () => <p data-testid="panneau">{name}</p> }),
@@ -81,9 +82,10 @@ import PortfolioPage from '../src/pages/PortfolioPage';
 import { NAV } from '../src/navigation/manifest.js';
 import { fetchScreener, fetchScreenerOptions } from '../src/lib/api';
 
+// P30 : le panneau Secteurs lit son marché dans l'adresse (`?marche=`), d'où le routeur.
 const wrap = (ui) => (
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-    {ui}
+    <MemoryRouter>{ui}</MemoryRouter>
   </QueryClientProvider>
 );
 const panes = () => screen.queryAllByTestId('panneau').map((e) => e.textContent);

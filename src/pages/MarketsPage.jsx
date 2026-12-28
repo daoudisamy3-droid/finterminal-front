@@ -14,11 +14,69 @@ import SectorPerformanceMap from '../components/markets/sectorPerformance/Sector
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
 import MarketValuationPane from '../components/discovery/MarketValuationPane';
 import IndustryRecessions from '../components/markets/industryRecessions/IndustryRecessions';
+import EtfSectorMap from '../components/markets/sectorPerformance/EtfSectorMap';
+import {
+  SECTOR_MARKETS,
+  US_ONLY_SENTENCE,
+  sectorMarketFromAddress,
+} from '../components/markets/sectorPerformance/sectorMarketLabels';
+import { useSearchParams } from 'react-router-dom';
 import { useMarketColors } from '../components/markets/colors';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-function SectorsPanel() {
+// P30 étape 1 : le marché lu vit dans l'adresse (`?marche=monde`), défaut
+// États-Unis (rien dans l'adresse). Changer de marché ferme le secteur ouvert :
+// son fonds appartient à l'autre panneau.
+function SectorMarketPicker({ value, onChange }) {
+  return (
+    <div className="flex flex-wrap gap-1" role="group" aria-label="Marché">
+      {SECTOR_MARKETS.map((m) => (
+        <button
+          key={m.address}
+          type="button"
+          aria-pressed={value === m.address}
+          onClick={() => onChange(m.address)}
+          className={`shrink-0 px-3 py-1 text-xs rounded-card border ${
+            value === m.address
+              ? 'border-text-secondary text-text-primary bg-bg-card'
+              : 'border-border text-text-secondary'
+          }`}
+        >
+          {m.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function SectorsPanel() {
+  const [params, setParams] = useSearchParams();
+  const market = sectorMarketFromAddress(params.get('marche'));
+  const choose = (address) => {
+    if (address === market.address) return;
+    const next = new URLSearchParams(params);
+    if (address === 'us') next.delete('marche');
+    else next.set('marche', address);
+    next.delete('secteur');
+    setParams(next, { replace: true });
+  };
+  return (
+    <div className="space-y-6">
+      <SectorMarketPicker value={market.address} onChange={choose} />
+      {market.address === 'us' ? (
+        <UsSectorsPanel />
+      ) : (
+        <>
+          <EtfSectorMap key={market.api} market={market.api} marketLabel={market.label} />
+          <p className="text-xs text-text-secondary">{US_ONLY_SENTENCE}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function UsSectorsPanel() {
   // Le panneau sectoriel et les distributions de cadres SEC partagent un
   // sous-onglet, et les DEUX requêtes ne partent pas ensemble : la seconde est
   // derrière un `LazySection`, parce qu'elle peut coûter douze cadres SEC à

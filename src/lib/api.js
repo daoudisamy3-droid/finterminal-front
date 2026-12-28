@@ -440,15 +440,23 @@ export async function fetchMarketsSessions() {
 // Aucune interception : la route rend toujours 200. Service de cours absent ou
 // aucune série lue → `source: "none"` et `unavailable_reason` ; un fonds muet
 // reste une ligne `served: false` avec sa raison.
-export async function fetchMarketsSectorPerformance() {
-  const { data } = await apiClient.get('/api/v1/markets/sector-performance');
+//
+// P30 étape 1 : `market` (`world`, `europe`) lit les secteurs d'un autre marché
+// sur la même route. États-Unis (absent ou `us`) n'envoie AUCUN paramètre : la
+// requête US reste celle d'avant, octet pour octet.
+const sectorMarketParams = (market) =>
+  typeof market === 'string' && market !== 'us' ? { params: { market } } : undefined;
+
+export async function fetchMarketsSectorPerformance(market) {
+  const { data } = await apiClient.get('/api/v1/markets/sector-performance', sectorMarketParams(market));
   return data;
 }
 
 // Un secteur depuis la cotation de son ETF (back #1082, F128). Toujours 200 pour
 // les onze fonds (`source: "none"` sans série) ; le front n'en demande pas d'autre.
-export async function fetchMarketsSectorDetail(symbol) {
-  const { data } = await apiClient.get(`/api/v1/markets/sector-performance/${symbol}`);
+// Hors États-Unis, `market` dit au back dans quel panneau chercher le fonds.
+export async function fetchMarketsSectorDetail(symbol, market) {
+  const { data } = await apiClient.get(`/api/v1/markets/sector-performance/${symbol}`, sectorMarketParams(market));
   return data;
 }
 

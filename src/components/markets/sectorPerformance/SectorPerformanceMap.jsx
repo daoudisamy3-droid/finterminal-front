@@ -8,7 +8,7 @@ import { DIVERGING, divergingFill } from '../colors';
 import { HORIZON_LABELS, HORIZONS } from './sectorPerformanceLabels';
 import SectorDetail from './SectorDetail';
 
-function HorizonPicker({ value, onChange }) {
+export function HorizonPicker({ value, onChange }) {
   return (
     <div className="flex flex-wrap gap-1" role="group" aria-label="Période">
       {HORIZONS.map((h) => (
@@ -75,7 +75,7 @@ function Tile({ t, open, onOpen }) {
   );
 }
 
-function Legend({ view }) {
+export function Legend({ view }) {
   if (view.scaleDisplay == null) return null;
   const gradient = `linear-gradient(to right, ${DIVERGING.below}, ${DIVERGING.neutral}, ${DIVERGING.above})`;
   return (
