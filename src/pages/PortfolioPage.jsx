@@ -41,6 +41,7 @@ import { Plus } from 'lucide-react';
 import { allLinesView } from '../utils/allLines';
 import { openLineRealizedText, realizedView } from '../utils/realizedPnl';
 import { missingValueNote, soldLineNote, unvaluedLine, unvaluedNotes } from '../utils/unvaluedLine';
+import { dividendCell, totalPnlMissingReason } from '../utils/dividendStatus';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format';
 import { formatRelativeTime } from '../utils/date';
 import {
@@ -330,21 +331,20 @@ function SyntheseContent({ data }) {
       label: 'Dividendes',
       align: 'right',
       sortable: false,
-      // Le montant ET son rendement sur prix de revient, servi par l'API et
-      // jamais lu. Les deux suivent la MÊME règle d'affichage, à dessein :
-      // aujourd'hui le back ne distingue pas « aucun dividende perçu » de
-      // « zéro », donc afficher « 0,00 % » sous un « — » mettrait deux
-      // cellules voisines en contradiction. L'ambiguïté reste à UN endroit et
-      // se lèvera d'un coup quand le back servira `null` (item 2).
+      // F168-1 (Z3-2) : lu avec `dividends_status`, servi depuis la v7. Un
+      // zéro MESURÉ (`none_detached`) s'écrit à zéro avec sa raison ; un
+      // dividende non saisi ou un calendrier non lu reste « — », avec la
+      // sienne. Le montant perçu garde son rendement sur prix de revient.
       render: (row) => {
-        const perçu = row.dividends_native > 0;
-        if (!perçu) return <span className="text-text-tertiary">—</span>;
+        const cell = dividendCell(row);
+        if (!cell.sub) {
+          return <span className={cell.text === '—' ? 'text-text-tertiary' : undefined}>{cell.text}</span>;
+        }
         return (
           <div className="flex flex-col items-end">
-            <span>{formatCurrency(row.dividends_native, row.currency)}</span>
+            <span className={cell.text === '—' ? 'text-text-tertiary' : undefined}>{cell.text}</span>
             <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
-              {formatPercent(row.dividend_yield_on_cost_pct, { withSign: false })} du
-              prix de revient
+              {cell.sub}
             </span>
           </div>
         );
@@ -378,10 +378,17 @@ function SyntheseContent({ data }) {
           </span>
         );
         if (row.total_pnl_eur === null || row.total_pnl_eur === undefined) {
-          if (!soldLine) return <span className="text-text-tertiary">—</span>;
+          // F168-1 : la raison du « — » quand c'est le dividende qui manque.
+          const missing = totalPnlMissingReason(row);
+          if (!soldLine && !missing) return <span className="text-text-tertiary">—</span>;
           return (
             <div className="flex flex-col items-end">
               <span className="text-text-tertiary">—</span>
+              {missing && (
+                <span className="text-xxs text-text-tertiary font-sans normal-case whitespace-normal">
+                  {missing}
+                </span>
+              )}
               {soldLine}
             </div>
           );
@@ -746,9 +753,10 @@ function DcaPanel() {
  * Les dividendes perçus, lus dans /summary — le total, puis les lignes
  * ouvertes qui en ont perçu.
  *
- * Même règle que la colonne Dividendes de la Synthèse : le back ne distingue
- * pas encore « aucun dividende perçu » de « zéro », donc une ligne à 0 n'est
- * pas listée plutôt que montrée à « 0,00 % du prix de revient ».
+ * Seules les lignes qui ont PERÇU quelque chose sont listées : une ligne à
+ * zéro mesuré, ou dont le dividende n'est pas saisi, se lit avec sa raison
+ * dans la colonne Dividendes de la Synthèse (F168-1), et les détachements non
+ * saisis juste en dessous.
  */
 function ReceivedDividends() {
   return (
