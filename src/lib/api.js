@@ -647,6 +647,22 @@ export async function fetchMacroGeopolitical(frequency, points) {
   return data;
 }
 
+// BRI (back #1450) : taux directeurs et crédit privé / écart crédit-PIB, lus
+// dans notre base (job quotidien), jamais à la BRI. Toujours 200 : `source:
+// none` et `unavailable_reason` (`no_rows`, `store_unreachable`,
+// `area_not_in_dataset`) quand rien n'est servi. Sans `area`, la dernière
+// valeur de chaque zone ; avec, tout l'historique (≤ 70 Ko mesurés) — la
+// période se choisit à l'écran, donc `since` n'est pas envoyé.
+export async function fetchMacroBisPolicyRates(area) {
+  const { data } = await apiClient.get('/api/v1/macro/bis/policy-rates', area ? { params: { area } } : undefined);
+  return data;
+}
+
+export async function fetchMacroBisCredit(area) {
+  const { data } = await apiClient.get('/api/v1/macro/bis/credit', area ? { params: { area } } : undefined);
+  return data;
+}
+
 // Série longue de la liquidité nette. Bornée au 2014-01-01 côté back (422
 // avant) : sans la facilité ON RRP permanente, `RRPONTSYD` est vide les jours
 // sans opération et `null ≠ 0` interdit d'y lire zéro. Défaut : deux ans.

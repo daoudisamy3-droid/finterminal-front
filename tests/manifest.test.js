@@ -221,7 +221,9 @@ describe('couverture des routes (F2-k)', () => {
     // routes. `POST /auth/login` et `/auth/logout` sont lues par la coquille
     // dans le même lot (154 → 156) et `/fund/attribution` passe en attente
     // de F172 (0 → 1).
-    expect(out).toContain('affichees : 156 / exclues : 8 / en attente : 1 / orphelines : 0');
+    // BRI (2026-12-28, back #1450) : les deux routes `/macro/bis/*` ajoutées
+    // au gel et lues sous Macro › Taux (156 → 158).
+    expect(out).toContain('affichees : 158 / exclues : 8 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

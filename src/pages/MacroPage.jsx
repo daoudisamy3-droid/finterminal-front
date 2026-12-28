@@ -20,6 +20,8 @@ import RevisionsSection from '../components/macro/RevisionsSection';
 import PositioningSection from '../components/macro/PositioningSection';
 import PrimaryDealersSection from '../components/macro/PrimaryDealersSection';
 import ShortPositionsEuropeSection from '../components/macro/ShortPositionsEuropeSection';
+import BisPolicyRatesSection from '../components/macro/BisPolicyRatesSection';
+import BisCreditSection from '../components/macro/BisCreditSection';
 import RegimeStressSection from '../components/macro/RegimeStressSection';
 import RegimeInflationLiquiditySection from '../components/macro/RegimeInflationLiquiditySection';
 import LazySection from '../components/macro/LazySection';
@@ -40,7 +42,7 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 // `check:route-coverage` lit les clés ci-dessous.
 const PANELS = [
   { key: 'situation', banner: true, sections: ['politique'] },
-  { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit'] },
+  { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'] },
   { key: 'inflation-activite', sections: ['inflation', 'activite', 'cycle', 'pib-temps-reel', 'revisions'] },
   { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'stress', 'regime-stress', 'regime-inflation'] },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
@@ -123,6 +125,22 @@ const SECTIONS = {
           visible={visible}
           columns={4}
         />
+      )}
+    </LazySection>
+  ),
+  // BRI (back #1450) : taux directeurs de toutes les zones servies, puis crédit
+  // privé et écart crédit/PIB — une route chacune, émise à l'affichage.
+  'taux-directeurs': () => (
+    <LazySection id="taux-directeurs">
+      {(visible) => (
+        <BisPolicyRatesSection id="taux-directeurs" title="Taux directeurs (BRI)" visible={visible} />
+      )}
+    </LazySection>
+  ),
+  'credit-pib': () => (
+    <LazySection id="credit-pib">
+      {(visible) => (
+        <BisCreditSection id="credit-pib" title="Crédit privé et écart crédit/PIB (BRI)" visible={visible} />
       )}
     </LazySection>
   ),
@@ -360,7 +378,7 @@ export default function MacroPage({ panel = 'situation' }) {
             Macro Économique
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
+            Zone euro (BCE) et États-Unis (FRED, CFTC, EIA, NY Fed), taux directeurs et crédit (BRI), trafic maritime (FMI PortWatch) · chaque section charge sa propre requête à l’affichage
           </p>
         </header>
 
