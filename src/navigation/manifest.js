@@ -555,15 +555,6 @@ export const NAV = [
         backRoutes: [get(`${MA}/us/calendar`)],
       },
       {
-        // F2-e (lot 2 du labo, tâche 6) : l'explorateur, une série à la fois,
-        // choisie dans l'adresse (`?serie=us:CPI`). Pas une section de la page.
-        key: 'series',
-        label: 'Séries',
-        sections: [],
-        screens: [{ path: '/macro', panel: 'series' }],
-        backRoutes: [get(`${MA}/us/series/{series_key}`), get(`${MA}/eu/series/{series_key}`), get(`${MA}/us/series/search`)],
-      },
-      {
         // R131 / P24 (back #1451) : premier pas de l'onglet Pays, sous Macro et
         // non en page de premier niveau — trois indicateurs annuels de la
         // Banque mondiale ne font pas encore un onglet. La fiche d'une entité
@@ -573,6 +564,15 @@ export const NAV = [
         sections: [],
         screens: [{ path: '/macro', panel: 'pays' }],
         backRoutes: [get(`${MA}/world-bank/country/{code}`), get(`${MA}/world-bank/compare`)],
+      },
+      {
+        // F2-e (lot 2 du labo, tâche 6) : l'explorateur, une série à la fois,
+        // choisie dans l'adresse (`?serie=us:CPI`). Pas une section de la page.
+        key: 'series',
+        label: 'Séries',
+        sections: [],
+        screens: [{ path: '/macro', panel: 'series' }],
+        backRoutes: [get(`${MA}/us/series/{series_key}`), get(`${MA}/eu/series/{series_key}`), get(`${MA}/us/series/search`)],
       },
     ],
   },
