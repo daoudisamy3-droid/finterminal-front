@@ -2,7 +2,7 @@ import { formatPercent, formatNumber } from '../../../utils/format';
 import { INDEX_LABELS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { dayCounts, dayCountsFooter, dayCountsValue } from '../../../utils/dayCounts';
-import { changeReason, sessionLabel } from '../../../utils/marketSession';
+import { changeReason, sessionDays, sessionLabel, sessionsSentence } from '../../../utils/marketSession';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -62,6 +62,10 @@ export default function IndicesKpiBanner({ data }) {
   );
 
   const bestColor = pnlTextHex(C, bestEntry?.[1].percent_change);
+  // Z4-7 : chaque indice porte la dernière séance de SA place ; le soir du
+  // 28/12, 10 au 28/12, le FTSE 100 et l'ASX 200 au 24/12. La moyenne le dit
+  // au lieu de se dire « du jour ».
+  const sessions = sessionsSentence(sessionDays(entries.map(([, v]) => v)));
 
   const vix = data?.VIX;
 
@@ -88,13 +92,22 @@ export default function IndicesKpiBanner({ data }) {
         borderColor={C.amber}
       />
       <KpiCard
-        label="Perf moyenne jour"
+        label="Perf moyenne, dernière séance"
         value={<span style={{ color: avgColor }}>{pctText(avgPerf)}</span>}
-        footer={`Moyenne de ${total} indices, hors VIX`}
+        footer={
+          <>
+            <span>{`Moyenne de ${total} indices, hors VIX`}</span>
+            {sessions && (
+              <span className="block" data-testid="average-sessions">
+                {sessions}
+              </span>
+            )}
+          </>
+        }
         borderColor={avgColor}
       />
       <KpiCard
-        label="Meilleur du jour"
+        label="Plus forte variation"
         value={
           bestEntry ? (
             <span>{INDEX_LABELS[bestEntry[0]] || bestEntry[0]}</span>
@@ -104,9 +117,12 @@ export default function IndicesKpiBanner({ data }) {
         }
         footer={
           bestEntry ? (
-            <span data-testid="best-change" style={{ color: bestColor }}>
-              {pctText(bestEntry[1].percent_change)}
-            </span>
+            <>
+              <span data-testid="best-change" style={{ color: bestColor }}>
+                {pctText(bestEntry[1].percent_change)}
+              </span>
+              <span data-testid="best-session"> · {sessionLabel(bestEntry[1].price_date)}</span>
+            </>
           ) : null
         }
         borderColor={bestColor}

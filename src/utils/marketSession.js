@@ -184,6 +184,62 @@ export function discardedQuotes(items) {
 }
 
 /**
+ * Pourquoi « 5 j » et « 1 m » manquent (`performance_unavailable_reason`,
+ * back D209) : à l'ouverture d'une place d'Asie-Pacifique, la ligne de la
+ * veille manque pendant des heures, et faute de pouvoir la remettre le back
+ * ne sert pas ces deux performances.
+ */
+const PERFORMANCE_REASONS = {
+  previous_session_missing:
+    'une séance récente manque à l’historique de la source et la clôture officielle ne permet pas de la remettre',
+};
+
+/**
+ * Les lignes d'un bloc dont le back retire les performances 5 j et 1 m, par
+ * raison : `[{ reason, labels }]`. Sans raison servie : rien (une
+ * performance absente faute d'historique n'a pas de phrase ici) ; code
+ * inconnu : écrit tel quel.
+ */
+export function missingPerformances(items) {
+  const byReason = new Map();
+  for (const { label, entry } of items ?? []) {
+    const code = entry?.performance_unavailable_reason;
+    if (!code) continue;
+    const reason = PERFORMANCE_REASONS[code] ?? code;
+    if (!byReason.has(reason)) byReason.set(reason, []);
+    if (!byReason.get(reason).includes(label)) byReason.get(reason).push(label);
+  }
+  return [...byReason].map(([reason, labels]) => ({ reason, labels }));
+}
+
+/**
+ * Les séances distinctes des lignes dont la variation est servie, dans
+ * l'ordre du calendrier : un bandeau qui moyenne ou classe ces variations
+ * doit dire qu'elles ne sont pas du même jour (le soir du 28/12, 10 indices
+ * au 28/12, le FTSE 100 et l'ASX 200 au 24/12). Une date illisible donne
+ * « non datée ».
+ */
+export function sessionDays(entries) {
+  const days = new Map();
+  for (const entry of entries ?? []) {
+    if (!entry || !isNumber(entry.percent_change)) continue;
+    const m = typeof entry.price_date === 'string' ? ISO_DAY.exec(entry.price_date) : null;
+    const key = m ? m[0] : '~';
+    if (!days.has(key)) days.set(key, sessionDay(entry.price_date));
+  }
+  return [...days].sort(([a], [b]) => a.localeCompare(b)).map(([, day]) => day);
+}
+
+/** « Séance du 28/12 » ou « Séances du 24/12 et du 28/12 : la dernière de chaque place ». */
+export function sessionsSentence(days) {
+  if (!days?.length) return null;
+  if (days.length === 1) return days[0] === 'non datée' ? 'Séance non datée' : `Séance du ${days[0]}`;
+  const named = days.map((d) => (d === 'non datée' ? 'séance non datée' : `du ${d}`));
+  const list = `${named.slice(0, -1).join(', ')} et ${named.at(-1)}`;
+  return `Séances ${list} : la dernière de chaque place, pas un même jour`;
+}
+
+/**
  * Les variations absentes d'un bloc, regroupées par raison.
  * `items` : `[{ label, entry }]` ; une entrée sans cours n'est pas comptée.
  */

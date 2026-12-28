@@ -1,26 +1,17 @@
 import { formatNumber, formatPercent } from '../../../utils/format';
 import Sparkline from '../shared/Sparkline';
-import { COMMODITY_LABELS, USX_KEYS } from '../labels';
+import { COMMODITY_LABELS } from '../labels';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { changeReason, futuresContractLine, sessionLabel } from '../../../utils/marketSession';
+import { commodityQuote } from '../../../utils/commodityUnits';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-function normalize(key, item) {
-  const isUsx = USX_KEYS.has(key) || item?.currency === 'USX';
-  if (!isUsx) return { ...item, displaySuffix: null, displayCurrency: item?.currency };
-  return {
-    ...item,
-    price: item?.price !== null && item?.price !== undefined ? item.price / 100 : null,
-    change: item?.change !== null && item?.change !== undefined ? item.change / 100 : null,
-    displaySuffix: '$/bu',
-    displayCurrency: null,
-  };
-}
-
 export default function CommodityCard({ commodityKey, item }) {
   const C = useMarketColors();
-  const display = normalize(commodityKey, item || {});
+  // Z4-8 / Z4-9 : unité mesurée par symbole servi, division par 100 sur la
+  // seule devise USX (jamais sur le nom de la matière).
+  const display = commodityQuote(item || {});
   const label = COMMODITY_LABELS[commodityKey] || commodityKey;
   const hasPrice = display.price !== null && display.price !== undefined && !Number.isNaN(display.price);
   const changeColor = pnlTextHex(C, display.change);
@@ -64,12 +55,22 @@ export default function CommodityCard({ commodityKey, item }) {
           )}
         </div>
         <span
-          className="text-[10px] font-medium uppercase tracking-[0.06em]"
+          data-testid="commodity-unit"
+          className="text-[10px] font-medium tracking-[0.02em] text-right"
           style={{ color: C.textTertiary }}
         >
-          {display.displaySuffix || display.displayCurrency || '—'}
+          {display.unitText || '—'}
         </span>
       </div>
+      {display.centsNote && (
+        <div
+          data-testid="commodity-cents"
+          className="text-[10px] -mt-1.5"
+          style={{ color: C.textTertiary }}
+        >
+          {display.centsNote}
+        </div>
+      )}
 
       <div
         className="font-semibold leading-none"
