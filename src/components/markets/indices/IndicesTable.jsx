@@ -5,6 +5,7 @@ import { INDEX_LABELS } from '../labels';
 import Sparkline from '../shared/Sparkline';
 import PositionBar from '../shared/PositionBar';
 import MissingChangeNote from '../shared/MissingChangeNote';
+import MissingPerformanceNote from '../shared/MissingPerformanceNote';
 import ChangeBasisNote from '../shared/ChangeBasisNote';
 import YearRangeNote from '../shared/YearRangeNote';
 import { changeReason, sessionDay } from '../../../utils/marketSession';
@@ -163,6 +164,7 @@ export default function IndicesTable({ data }) {
       <div className="px-3 pb-2">
         <YearRangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
         <MissingChangeNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
+        <MissingPerformanceNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
         <ChangeBasisNote items={sorted.map((row) => ({ label: row.name, entry: row }))} />
       </div>
     </div>

@@ -53,5 +53,3 @@ export const TICKER_INDUSTRY_LABELS = {
   NVDA: 'Tech',
   'SAP.DE': 'Software',
 };
-
-export const USX_KEYS = new Set(['WHEAT', 'CORN']);

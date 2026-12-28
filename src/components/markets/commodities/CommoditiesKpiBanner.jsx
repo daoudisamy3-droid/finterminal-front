@@ -2,6 +2,7 @@ import { formatNumber } from '../../../utils/format';
 import { useMarketColors, pnlTextHex } from '../colors';
 import { dayCounts, dayCountsFooter, dayCountsValue } from '../../../utils/dayCounts';
 import { changeReason, sessionLabel } from '../../../utils/marketSession';
+import { commodityQuote } from '../../../utils/commodityUnits';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -70,27 +71,24 @@ export default function CommoditiesKpiBanner({ data }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-      <KpiCard
-        label="Or"
-        price={gold?.price !== undefined ? formatNumber(gold.price, 2) : '—'}
-        currency="USD"
-        entry={gold}
-        borderColor={pnlTextHex(C, gold?.percent_change)}
-      />
-      <KpiCard
-        label="Pétrole WTI"
-        price={wti?.price !== undefined ? formatNumber(wti.price, 2) : '—'}
-        currency="USD"
-        entry={wti}
-        borderColor={pnlTextHex(C, wti?.percent_change)}
-      />
-      <KpiCard
-        label="Cuivre"
-        price={copper?.price !== undefined ? formatNumber(copper.price, 2) : '—'}
-        currency="USD"
-        entry={copper}
-        borderColor={pnlTextHex(C, copper?.percent_change)}
-      />
+      {[
+        ['Or', gold],
+        ['Pétrole WTI', wti],
+        ['Cuivre', copper],
+      ].map(([label, entry]) => {
+        // Z4-8 : devise et unité servies, plus de « USD » écrit en dur.
+        const quote = commodityQuote(entry || {});
+        return (
+          <KpiCard
+            key={label}
+            label={label}
+            price={quote.price !== null ? formatNumber(quote.price, 2) : '—'}
+            currency={entry ? quote.unitText : null}
+            entry={entry}
+            borderColor={pnlTextHex(C, entry?.percent_change)}
+          />
+        );
+      })}
       <div
         className="rounded-card p-3.5 px-4 flex flex-col gap-1"
         style={{
