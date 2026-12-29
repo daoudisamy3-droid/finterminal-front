@@ -605,12 +605,13 @@ check(
       .filter((r) => r.equalsLastAnnual === true)
       .map((r) => r.annualLine)
   )],
-  ['Identique au dernier exercice clos (2026-02-28) : le TTM n’apporte rien de plus']
+  // F171-5 (Z2-7) : la date s'écrit en français, plus en ISO brut.
+  ['Identique au dernier exercice clos (28 février 2026) : le TTM n’apporte rien de plus']
 );
 check(
   'une cellule qui DIFFÈRE de l’annuel le dit autrement, avec l’arrêté annuel',
   conceptRows(T['AAPL']).find((r) => r.key === 'revenues').annualLine,
-  'Dernier exercice clos : 2025-09-30'
+  'Dernier exercice clos : 30 septembre 2025'
 );
 check(
   '`equals_last_annual: null` ne rend aucune phrase — rien n’est supposé',

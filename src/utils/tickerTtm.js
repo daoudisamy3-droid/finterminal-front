@@ -248,11 +248,16 @@ export function conceptRows(payload) {
     // `equals_last_annual: true` DOIT se voir. Sinon le lecteur croit tenir une
     // donnée plus fraîche que celle que l'historique annuel du même onglet lui
     // montre déjà quelques lignes plus haut.
+    // La date servie est ISO (F171-5, Z2-7) : écrite en français, une chaîne
+    // illisible reste telle quelle, une date absente n'est pas écrite.
+    const annualEnd = frenchDate(lastAnnualEnd) ?? lastAnnualEnd;
     let annualLine = null;
     if (equalsLastAnnual === true) {
-      annualLine = `Identique au dernier exercice clos (${lastAnnualEnd}) : le TTM n’apporte rien de plus`;
+      annualLine = annualEnd
+        ? `Identique au dernier exercice clos (${annualEnd}) : le TTM n’apporte rien de plus`
+        : 'Identique au dernier exercice clos : le TTM n’apporte rien de plus';
     } else if (equalsLastAnnual === false) {
-      annualLine = `Dernier exercice clos : ${lastAnnualEnd}`;
+      annualLine = annualEnd ? `Dernier exercice clos : ${annualEnd}` : null;
     }
 
     return {

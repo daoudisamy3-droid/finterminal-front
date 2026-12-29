@@ -1,0 +1,117 @@
+{
+  "_provenance": "NOMINAL : route reelle GET /portfolio/watchlist/metrics du back (main 661d4439), sources reelles, le 2026-12-29, base SQLite d'EXEMPLE (NVO, EOG). GARCH : lignes du vrai build_row, bloc GARCH du vrai fit_garch sur des rendements CONSTRUITS (constants ; un infini). Voir gen_watchlist_metrics_raisons_2026_12_29.py",
+  "NOMINAL": {
+    "shape_version": "v4",
+    "max_symbols": 100,
+    "count": 2,
+    "total": 2,
+    "items": [
+      {
+        "symbol": "EOG",
+        "currency": "USD",
+        "currency_check": {
+          "quote_currency": "USD",
+          "quote_unit": "USD",
+          "financial_currency": "USD",
+          "withheld": [],
+          "reason": null,
+          "measured_in": "docs/phase0/ratios-devises.md"
+        },
+        "pe_ratio": 9.579729,
+        "pe_ratio_unavailable_reason": null,
+        "dividend_yield_pct": 2.98,
+        "dividend_yield_unavailable_reason": null,
+        "quote_source": "yfinance",
+        "market_state": "POST",
+        "market_state_unavailable_reason": null,
+        "market_state_at": "2026-12-28T21:00:02+00:00",
+        "market_state_at_unavailable_reason": null,
+        "volatility_annualized_pct": 29.93460187731906,
+        "volatility_daily_pct": 1.8857026705503204,
+        "volatility_as_of": "2026-12-28",
+        "volatility_sessions_used": 1253,
+        "volatility_unavailable_reason": null,
+        "volatility_source": "yfinance"
+      },
+      {
+        "symbol": "NVO",
+        "currency": "USD",
+        "currency_check": {
+          "quote_currency": "USD",
+          "quote_unit": "USD",
+          "financial_currency": "DKK",
+          "withheld": [
+            "trailingPE",
+            "forwardPE",
+            "priceToBook",
+            "priceToSalesTrailing12Months",
+            "enterpriseToRevenue",
+            "enterpriseToEbitda",
+            "dividendYield",
+            "payoutRatio"
+          ],
+          "reason": "quote_and_financial_currency_differ",
+          "measured_in": "docs/phase0/ratios-devises.md"
+        },
+        "pe_ratio": null,
+        "pe_ratio_unavailable_reason": "quote_and_financial_currency_differ",
+        "dividend_yield_pct": null,
+        "dividend_yield_unavailable_reason": "quote_and_financial_currency_differ",
+        "quote_source": "yfinance",
+        "market_state": "POST",
+        "market_state_unavailable_reason": null,
+        "market_state_at": "2026-12-28T21:00:02+00:00",
+        "market_state_at_unavailable_reason": null,
+        "volatility_annualized_pct": 36.14996760245589,
+        "volatility_daily_pct": 2.2772339090271463,
+        "volatility_as_of": "2026-12-28",
+        "volatility_sessions_used": 1253,
+        "volatility_unavailable_reason": null,
+        "volatility_source": "yfinance"
+      }
+    ],
+    "note": "Colonnes servies SÉPARÉMENT des six colonnes de `/portfolio/watchlist`, qui n'attendent jamais celles-ci. PER et rendement sortent d'un même relevé de cotation, caché 60 s ; la volatilité est un GARCH(1,1) sur 5 ans, caché par séance close. `market_state` est la valeur BRUTE de `marketState` (`POST`, `POSTPOST`, `PREPRE`...) lue dans ce même relevé, et `market_state_at` l'instant UTC de la dernière cotation : aucune traduction en ouvert ou fermé. `dividend_yield_pct` est DÉJÀ en pourcentage. Une colonne à `null` porte sa raison : `non_positive_earnings` pour un PER sans bénéfice (BPA servi nul ou négatif), `not_published` pour un champ que la source ne publie pas, `insufficient_history` pour un historique trop court, `source_unavailable` pour une source muette, et `quote_and_financial_currency_differ` quand le chiffre de la source mêle la devise de COTATION et celle des COMPTES (D264 : la même garde que `/ticker/{symbole}/ratios`, mesurée à −26 % sur SONY et −6,5 % sur NVO ; aucune conversion, et le retrait n'a lieu que si les DEUX devises sont servies et diffèrent — une devise inconnue garde sa valeur). `currency_check` nomme les deux devises et les clés retirées. `null` n'est jamais 0."
+  },
+  "GARCH": [
+    {
+      "symbol": "CONSTANTE",
+      "currency": "USD",
+      "currency_check": null,
+      "pe_ratio": null,
+      "pe_ratio_unavailable_reason": "source_unavailable",
+      "dividend_yield_pct": null,
+      "dividend_yield_unavailable_reason": "source_unavailable",
+      "quote_source": "none",
+      "market_state": null,
+      "market_state_unavailable_reason": "source_unavailable",
+      "market_state_at": null,
+      "market_state_at_unavailable_reason": "source_unavailable",
+      "volatility_annualized_pct": null,
+      "volatility_daily_pct": null,
+      "volatility_as_of": "2026-12-28",
+      "volatility_sessions_used": 1200,
+      "volatility_unavailable_reason": "fit_not_converged",
+      "volatility_source": "yfinance"
+    },
+    {
+      "symbol": "INFINIE",
+      "currency": "USD",
+      "currency_check": null,
+      "pe_ratio": null,
+      "pe_ratio_unavailable_reason": "source_unavailable",
+      "dividend_yield_pct": null,
+      "dividend_yield_unavailable_reason": "source_unavailable",
+      "quote_source": "none",
+      "market_state": null,
+      "market_state_unavailable_reason": "source_unavailable",
+      "market_state_at": null,
+      "market_state_at_unavailable_reason": "source_unavailable",
+      "volatility_annualized_pct": null,
+      "volatility_daily_pct": null,
+      "volatility_as_of": "2026-12-28",
+      "volatility_sessions_used": 1200,
+      "volatility_unavailable_reason": "degenerate_fit",
+      "volatility_source": "yfinance"
+    }
+  ]
+}

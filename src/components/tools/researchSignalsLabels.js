@@ -49,6 +49,8 @@ export const RS_UNAVAILABLE = {
 
 export const RS_NOT_PUBLISHED = 'non publié';
 export const RS_NO_MATCH = 'Aucun signal ne correspond à ces filtres.';
+/** Le choix grisé des signaux sans valeur pour ce champ (F171-5, Z2-12). */
+export const rsUnfilledOption = (n) => `Non renseigné : ${n} ${n > 1 ? 'signaux' : 'signal'} (non filtrable)`;
 export const RS_NO_SHEET = 'Ce signal n’est pas dans le catalogue.';
 export const RS_FAILED = 'La requête n’a pas abouti. Réessayez dans un instant.';
 export const RS_MALFORMED = 'Réponse illisible : la forme servie n’est pas celle attendue.';

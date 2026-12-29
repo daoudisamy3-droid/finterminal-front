@@ -3,6 +3,7 @@ import { usePortfolioSummary } from '../../hooks/usePortfolioSummary';
 import { useWatchlist } from '../../hooks/useWatchlist';
 import { useUiStore } from '../../stores/uiStore';
 import { formatCurrency, formatPercent } from '../../utils/format';
+import { railPositionTitle } from '../../utils/unvaluedLine';
 import { tickerPath, useShellLocation } from './useShellLocation';
 
 // Couleur du signe d'une variation : un nul, une absence ou un zéro restent neutres.
@@ -70,9 +71,7 @@ function Positions({ symbol }) {
           selected={p.ticker === symbol}
           value={formatPercent(p.capital_pnl_pct)}
           valueClass={tone(p.capital_pnl_pct)}
-          title={[p.company, `cours ${formatCurrency(p.current_price_native, p.currency ?? null)}`, 'plus-value latente sur le prix de revient']
-            .filter(Boolean)
-            .join(' · ')}
+          title={railPositionTitle(p, formatCurrency(p.current_price_native, p.currency ?? null))}
         />
       ))}
     </ul>
