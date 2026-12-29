@@ -1,0 +1,232 @@
+{
+  "_provenance": "routes reelles POST, PUT et GET /transactions du back (main au 2026-12-29, apres #1445, lot 22-3b), le 2026-12-29 ; base SQLite d'exemple en memoire, montants d'EXEMPLE ; vrais services (reseau reel) ; voir gen_dividende_brut_retenue_2026_12_29.py",
+  "created": {
+    "id": 1,
+    "date": "2026-08-03",
+    "transaction_type": "DIVIDEND",
+    "ticker": "EOG",
+    "company": "EOG Resources, Inc.",
+    "isin": "US26875P1012",
+    "quantity": null,
+    "unit_price": null,
+    "currency": "USD",
+    "fees": 0.0,
+    "net_cash_flow": 0.32,
+    "fx_rate_to_eur": 0.8669267446900737,
+    "fx_rate_source": "auto_bce",
+    "dividend_amount": 0.32,
+    "dividend_gross_amount": 0.38,
+    "dividend_withholding_tax": 0.06,
+    "notes": null,
+    "created_at": "2026-12-29T13:06:24.295480"
+  },
+  "edited": {
+    "id": 1,
+    "date": "2026-08-03",
+    "transaction_type": "DIVIDEND",
+    "ticker": "EOG",
+    "company": "EOG Resources, Inc.",
+    "isin": "US26875P1012",
+    "quantity": null,
+    "unit_price": null,
+    "currency": "USD",
+    "fees": 0.0,
+    "net_cash_flow": 0.32,
+    "fx_rate_to_eur": 0.8669267446900737,
+    "fx_rate_source": "auto_bce",
+    "dividend_amount": 0.32,
+    "dividend_gross_amount": 0.38,
+    "dividend_withholding_tax": 0.05,
+    "notes": "relevé de septembre",
+    "created_at": "2026-12-29T13:06:24.295480"
+  },
+  "kept_when_absent": {
+    "id": 1,
+    "date": "2026-08-03",
+    "transaction_type": "DIVIDEND",
+    "ticker": "EOG",
+    "company": "EOG Resources, Inc.",
+    "isin": "US26875P1012",
+    "quantity": null,
+    "unit_price": null,
+    "currency": "USD",
+    "fees": 0.0,
+    "net_cash_flow": 0.32,
+    "fx_rate_to_eur": 0.8669267446900737,
+    "fx_rate_source": "auto_bce",
+    "dividend_amount": 0.32,
+    "dividend_gross_amount": 0.38,
+    "dividend_withholding_tax": 0.05,
+    "notes": "sans les deux champs",
+    "created_at": "2026-12-29T13:06:24.295480"
+  },
+  "cleared": {
+    "id": 1,
+    "date": "2026-08-03",
+    "transaction_type": "DIVIDEND",
+    "ticker": "EOG",
+    "company": "EOG Resources, Inc.",
+    "isin": "US26875P1012",
+    "quantity": null,
+    "unit_price": null,
+    "currency": "USD",
+    "fees": 0.0,
+    "net_cash_flow": 0.32,
+    "fx_rate_to_eur": 0.8669267446900737,
+    "fx_rate_source": "auto_bce",
+    "dividend_amount": 0.32,
+    "dividend_gross_amount": null,
+    "dividend_withholding_tax": null,
+    "notes": null,
+    "created_at": "2026-12-29T13:06:24.295480"
+  },
+  "without_fields": {
+    "id": 2,
+    "date": "2026-08-03",
+    "transaction_type": "DIVIDEND",
+    "ticker": "EOG",
+    "company": "EOG Resources, Inc.",
+    "isin": "US26875P1012",
+    "quantity": null,
+    "unit_price": null,
+    "currency": "USD",
+    "fees": 0.0,
+    "net_cash_flow": 0.66,
+    "fx_rate_to_eur": 0.8669267446900737,
+    "fx_rate_source": "auto_bce",
+    "dividend_amount": 0.66,
+    "dividend_gross_amount": null,
+    "dividend_withholding_tax": null,
+    "notes": null,
+    "created_at": "2026-12-29T13:06:24.497958"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "date": "2026-08-03",
+      "transaction_type": "DIVIDEND",
+      "ticker": "EOG",
+      "company": "EOG Resources, Inc.",
+      "isin": "US26875P1012",
+      "quantity": null,
+      "unit_price": null,
+      "currency": "USD",
+      "fees": 0.0,
+      "net_cash_flow": 0.32,
+      "fx_rate_to_eur": 0.8669267446900737,
+      "fx_rate_source": "auto_bce",
+      "dividend_amount": 0.32,
+      "dividend_gross_amount": null,
+      "dividend_withholding_tax": null,
+      "notes": null,
+      "created_at": "2026-12-29T13:06:24.295480"
+    },
+    {
+      "id": 2,
+      "date": "2026-08-03",
+      "transaction_type": "DIVIDEND",
+      "ticker": "EOG",
+      "company": "EOG Resources, Inc.",
+      "isin": "US26875P1012",
+      "quantity": null,
+      "unit_price": null,
+      "currency": "USD",
+      "fees": 0.0,
+      "net_cash_flow": 0.66,
+      "fx_rate_to_eur": 0.8669267446900737,
+      "fx_rate_source": "auto_bce",
+      "dividend_amount": 0.66,
+      "dividend_gross_amount": null,
+      "dividend_withholding_tax": null,
+      "notes": null,
+      "created_at": "2026-12-29T13:06:24.497958"
+    }
+  ],
+  "refusals": {
+    "gross_only": {
+      "sent": {
+        "date": "2026-08-03",
+        "transaction_type": "DIVIDEND",
+        "ticker": "EOG",
+        "company": "EOG Resources, Inc.",
+        "isin": "US26875P1012",
+        "currency": "USD",
+        "net_cash_flow": 0.32,
+        "notes": null,
+        "dividend_gross_amount": 0.38,
+        "dividend_withholding_tax": null
+      },
+      "status": 422,
+      "body": {
+        "detail": "Refusée par la base : règle ck_transactions_brut_et_retenue_ensemble. Rien n'a été écrit."
+      }
+    },
+    "tax_above_gross": {
+      "sent": {
+        "date": "2026-08-03",
+        "transaction_type": "DIVIDEND",
+        "ticker": "EOG",
+        "company": "EOG Resources, Inc.",
+        "isin": "US26875P1012",
+        "currency": "USD",
+        "net_cash_flow": 0.32,
+        "notes": null,
+        "dividend_gross_amount": 0.38,
+        "dividend_withholding_tax": 0.4
+      },
+      "status": 422,
+      "body": {
+        "detail": "Refusée par la base : règle ck_transactions_retenue_sous_brut. Rien n'a été écrit."
+      }
+    },
+    "net_above_gross": {
+      "sent": {
+        "date": "2026-08-03",
+        "transaction_type": "DIVIDEND",
+        "ticker": "EOG",
+        "company": "EOG Resources, Inc.",
+        "isin": "US26875P1012",
+        "currency": "USD",
+        "net_cash_flow": 0.5,
+        "notes": null,
+        "dividend_gross_amount": 0.38,
+        "dividend_withholding_tax": 0.06
+      },
+      "status": 422,
+      "body": {
+        "detail": "Refusée par la base : règle ck_transactions_net_sous_brut. Rien n'a été écrit."
+      }
+    },
+    "negative_gross": {
+      "sent": {
+        "date": "2026-08-03",
+        "transaction_type": "DIVIDEND",
+        "ticker": "EOG",
+        "company": "EOG Resources, Inc.",
+        "isin": "US26875P1012",
+        "currency": "USD",
+        "net_cash_flow": 0.32,
+        "notes": null,
+        "dividend_gross_amount": -0.38,
+        "dividend_withholding_tax": 0.06
+      },
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "dividend_gross_amount"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": -0.38,
+            "ctx": {
+              "ge": 0.0
+            }
+          }
+        ]
+      }
+    }
+  }
+}

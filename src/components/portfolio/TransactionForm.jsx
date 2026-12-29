@@ -40,6 +40,8 @@ const EMPTY = {
   currency: 'EUR',
   fees: '',
   net_cash_flow: '',
+  dividend_gross_amount: '',
+  dividend_withholding_tax: '',
   notes: '',
 };
 
@@ -115,6 +117,7 @@ export default function TransactionForm({ initial, onDone }) {
   const isCash = isCashMovement(form.transaction_type);
   const movement = CASH_MOVEMENTS[form.transaction_type] ?? null;
   const isTrade = form.transaction_type === 'BUY' || form.transaction_type === 'SELL';
+  const isDividend = form.transaction_type === 'DIVIDEND';
 
   // Les refus que le front prononce lui-même. Deux régimes d'affichage, et la
   // distinction est délibérée :
@@ -365,6 +368,47 @@ export default function TransactionForm({ initial, onDone }) {
           <input className={INPUT_CLASS} value={form.notes} onChange={set('notes')} />
         </Field>
       </div>
+
+      {/* Brut et retenue (F177, back 22-3b) : lus sur le relevé, en devise
+          native, facultatifs mais ensemble. Une case vide part en `null`, jamais
+          en 0 : une retenue de 0 est une mesure (RIO, ADR britannique), une case
+          vide dit seulement « pas encore saisi ». Aucun calcul entre eux et le
+          reçu : la base ne l'impose pas (EOG tronque le centime, RIO paie des
+          frais de dépositaire), l'écran ne le fait pas non plus. */}
+      {isDividend && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <Field
+            label={`Dividende brut (${form.currency})`}
+            hint={errors.dividend_gross_amount ?? 'Facultatif, lu sur le relevé'}
+          >
+            <input
+              type="number"
+              step="any"
+              min="0"
+              inputMode="decimal"
+              placeholder="—"
+              className={INPUT_CLASS}
+              value={form.dividend_gross_amount}
+              onChange={set('dividend_gross_amount')}
+            />
+          </Field>
+          <Field
+            label={`Retenue à la source (${form.currency})`}
+            hint={errors.dividend_withholding_tax ?? 'À saisir avec le brut, 0 si aucune'}
+          >
+            <input
+              type="number"
+              step="any"
+              min="0"
+              inputMode="decimal"
+              placeholder="—"
+              className={INPUT_CLASS}
+              value={form.dividend_withholding_tax}
+              onChange={set('dividend_withholding_tax')}
+            />
+          </Field>
+        </div>
+      )}
 
       {isinCode && (
         <div aria-live="polite">

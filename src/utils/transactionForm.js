@@ -104,7 +104,7 @@ export function transactionPayload(form) {
     notes: str(form.notes),
   };
   if (isCashMovement(form.transaction_type)) return base;
-  return {
+  const order = {
     ...base,
     ticker: form.ticker,
     company: str(form.company),
@@ -113,6 +113,43 @@ export function transactionPayload(form) {
     unit_price: num(form.unit_price),
     fees: num(form.fees) ?? 0,
   };
+  if (form.transaction_type !== 'DIVIDEND') return order;
+  // Brut et retenue (F177, back 22-3b) partent TOUJOURS sur un dividende, vides
+  // compris : le `PUT` du back CONSERVE les deux valeurs quand la clé manque au
+  // corps, et ne les vide que sur un `null` envoyé. Ne pas les envoyer rendrait
+  // une case vidée à l'écran sans effet en base. Aucun autre type ne les porte
+  // (la base les y refuse).
+  return {
+    ...order,
+    dividend_gross_amount: num(form.dividend_gross_amount),
+    dividend_withholding_tax: num(form.dividend_withholding_tax),
+  };
+}
+
+/**
+ * Les règles de la base sur le brut et la retenue (back 22-3a), dites en
+ * français. Le back les nomme par leur contrainte (« Refusée par la base :
+ * règle ck_transactions_retenue_sous_brut. Rien n'a été écrit. ») : un nom de
+ * contrainte n'est pas une phrase. Une règle absente de cette table garde le
+ * message servi tel quel — il reste lisible, et ne disparaît jamais.
+ */
+export const BASE_RULES = {
+  ck_transactions_brut_positif: 'le dividende brut ne peut pas être négatif',
+  ck_transactions_retenue_positive: 'la retenue à la source ne peut pas être négative',
+  ck_transactions_brut_et_retenue_ensemble:
+    'le brut et la retenue à la source se saisissent ensemble (les deux, ou aucun)',
+  ck_transactions_brut_reserve_au_dividende:
+    'le brut et la retenue à la source ne se saisissent que sur un dividende',
+  ck_transactions_retenue_sous_brut: 'la retenue à la source ne peut pas dépasser le brut',
+  ck_transactions_net_sous_brut: 'le montant reçu ne peut pas dépasser le brut',
+};
+
+/** Le refus de la base traduit, ou `null` si ce n'en est pas un connu. */
+export function baseRuleRefusal(detail) {
+  if (typeof detail !== 'string') return null;
+  const name = detail.match(/\bck_transactions_[a-z_]+\b/)?.[0];
+  const sentence = name ? BASE_RULES[name] : undefined;
+  return sentence ? `Refusée par la base : ${sentence}. Rien n’a été écrit.` : null;
 }
 
 /**
@@ -163,6 +200,8 @@ export function clientErrors(form) {
 // rattacher à sa case un refus que pydantic situe sur le CORPS ENTIER.
 export const BODY_FIELDS = [
   'net_cash_flow',
+  'dividend_gross_amount',
+  'dividend_withholding_tax',
   'dividend_amount',
   'unit_price',
   'transaction_type',
@@ -232,7 +271,7 @@ export function globalError(error) {
   const detail = error.response?.data?.detail;
   // 503 du change indisponible : le back nomme l'échappatoire dans son message,
   // on la relaie telle quelle plutôt que d'en inventer une autre.
-  if (typeof detail === 'string') return detail;
+  if (typeof detail === 'string') return baseRuleRefusal(detail) ?? detail;
   if (Array.isArray(detail)) {
     const orphans = detail
       .filter((item) => {

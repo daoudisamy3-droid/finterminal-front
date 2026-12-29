@@ -449,6 +449,48 @@ check(
   ['net_cash_flow']
 );
 
+// --- F177 : brut et retenue d'un dividende (back 22-3b) ----------------------
+//
+// Vraie route sur une base d'exemple (`gen_dividende_brut_retenue_2026_12_29.py`).
+// Le `PUT` du back CONSERVE les deux valeurs quand la clé manque : le corps d'un
+// dividende doit donc toujours les porter, `null` pour vider.
+console.log('\nDividende — brut et retenue à la source');
+const brut = JSON.parse(
+  readFileSync(new URL('./fixtures/dividende_brut_retenue_2026_12_29.json', import.meta.url), 'utf8')
+);
+const relu = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, v ?? '']));
+const corpsDividende = transactionPayload(relu(brut.edited));
+check('un dividende relu renvoie le brut servi', corpsDividende.dividend_gross_amount, 0.38);
+check('et la retenue servie', corpsDividende.dividend_withholding_tax, 0.05);
+check(
+  'un dividende sans brut envoie deux null, jamais 0',
+  [transactionPayload(relu(brut.without_fields)).dividend_gross_amount,
+    transactionPayload(relu(brut.without_fields)).dividend_withholding_tax],
+  [null, null]
+);
+check(
+  'un achat ne les porte pas',
+  'dividend_gross_amount' in transactionPayload({ ...relu(brut.edited), transaction_type: 'BUY' }),
+  false
+);
+check('la route garde les deux sans la clé', brut.kept_when_absent.dividend_withholding_tax, 0.05);
+check('et les vide sur null', brut.cleared.dividend_gross_amount, null);
+for (const [key, phrase] of [
+  ['gross_only', 'se saisissent ensemble'],
+  ['tax_above_gross', 'ne peut pas dépasser le brut'],
+  ['net_above_gross', 'le montant reçu ne peut pas dépasser le brut'],
+]) {
+  const texte = globalError({ response: { data: brut.refusals[key].body } });
+  check(`refus ${key} : 422 servi`, brut.refusals[key].status, 422);
+  check(`refus ${key} : dit en français, sans nom de contrainte`,
+    texte.includes(phrase) && !texte.includes('ck_transactions'), true);
+}
+check(
+  'un brut négatif est rattaché à sa case',
+  Object.keys(fieldErrors({ response: { data: brut.refusals.negative_gross.body } })),
+  ['dividend_gross_amount']
+);
+
 console.log(
   `\n${failures === 0 ? 'OK' : 'ÉCHEC'} — ${checks - failures}/${checks} vérifications passent\n`
 );
