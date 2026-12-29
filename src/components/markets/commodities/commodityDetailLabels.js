@@ -4,8 +4,9 @@
  * Une clé inconnue n'a pas de libellé : le code servi reste affiché tel quel.
  */
 
-// La vue quotidienne absente (`detail_unavailable_reason`, back R89-3b), hors
-// des cinq refus, qui portent leur propre phrase datée (`refusal.detail`).
+// La vue quotidienne absente (`detail_unavailable_reason`, back R89-3b). Les
+// cinq refus de R89-3b (`refused_by_measure`) sont tombés avec R89-3d (`#1504`) :
+// le back ne les sert plus, et un code resté servi s'afficherait tel quel.
 export const COMMODITY_DAILY_REASON_LABELS = {
   yfinance_not_configured: 'Le service de cours n’est pas configuré côté serveur : aucune séance n’a été lue.',
   yfinance_unreachable: 'La source de cours est injoignable à la lecture. À relire plus tard.',
@@ -19,4 +20,9 @@ export const COMMODITY_DAILY_REASON_LABELS = {
 export const COMMODITY_REFERENCE_REASON_LABELS = {
   series_missing: 'Le classeur de la Banque mondiale ne contient pas cette série.',
   world_bank_unreachable: 'La Banque mondiale n’a pas répondu.',
+};
+
+// Les séances sans échange (or, argent, platine, back R89-3d) non comptées.
+export const NO_TRADE_REASON_LABELS = {
+  ohlc_missing: 'La source n’a pas servi l’ouverture, le plus haut et le plus bas : la part n’est pas comptée.',
 };

@@ -66,11 +66,110 @@ function Reference({ r }) {
 }
 
 /**
- * Détail d'une matière première sous les cartes (F180) : une requête, au clic
- * seulement (back R89-3b). Quatre contrats ont la vue quotidienne, sur le même
- * moteur que le détail d'un secteur (F128) ; les cinq autres affichent le refus
- * servi, daté, et jamais une courbe vide. Les neuf ont la référence mensuelle de
- * la Banque mondiale, en niveau seul, à part. Aucun verdict, aucune teinte.
+ * Les séances que la série porte et que la mesure a nommées (back R89-3d, F181) :
+ * servies telles quelles sous la courbe, rien n'est coupé ni recalculé. Aucun
+ * mot de jugement : une date, deux variations, une règle citée.
+ */
+function NamedSessions({ view }) {
+  const { roundTrips, nonPositive, noTrade } = view;
+  if (!roundTrips && !nonPositive && !noTrade) return null;
+  return (
+    <Block title="Séances nommées par la mesure">
+      {roundTrips && (
+        <div className="space-y-1">
+          <h5 className="text-xs text-text-primary" title={roundTrips.definition ?? undefined}>
+            Allers-retours au-delà de {roundTrips.threshold ?? '—'} %
+          </h5>
+          {roundTrips.events.length === 0 ? (
+            <p className="text-xs text-text-secondary">Aucun sur la série servie.</p>
+          ) : (
+            <ul className="space-y-1">
+              {roundTrips.events.map((e) => (
+                <li key={e.date} className="text-xs text-text-secondary">
+                  <span className="font-mono font-tabular text-text-primary">{e.date}</span> :{' '}
+                  <span className="font-mono font-tabular">{e.move}</span>, puis{' '}
+                  <span className="font-mono font-tabular">{e.next}</span> la séance suivante
+                  {e.expiry ? (
+                    <>
+                      {' '}— <span className="text-text-primary">{e.expiry.qualification ?? 'qualification non servie'}</span>
+                      {e.expiry.rule && <> ({e.expiry.rule})</>}
+                      {e.expiry.assumption && <span className="text-text-tertiary"> ; hypothèse : {e.expiry.assumption}</span>}
+                    </>
+                  ) : (
+                    e.note && <> — {e.note}</>
+                  )}
+                  .
+                </li>
+              ))}
+            </ul>
+          )}
+          {roundTrips.definition && <p className="text-xxs text-text-tertiary">Règle : {roundTrips.definition}.</p>}
+        </div>
+      )}
+      {nonPositive && (
+        <div className="space-y-1">
+          <h5 className="text-xs text-text-primary">Clôtures nulles ou négatives</h5>
+          <ul className="space-y-1">
+            {nonPositive.sessions.map((s) => (
+              <li key={s.date} className="text-xs text-text-secondary">
+                <span className="font-mono font-tabular text-text-primary">{s.date}</span> : clôture à{' '}
+                <span className="font-mono font-tabular">{s.close}</span>
+              </li>
+            ))}
+          </ul>
+          {nonPositive.rule && <p className="text-xxs text-text-tertiary">Règle : {nonPositive.rule}.</p>}
+        </div>
+      )}
+      {noTrade && (
+        <div className="space-y-1">
+          <h5
+            className="text-xs text-text-primary"
+            title={[noTrade.definition, noTrade.measured].filter(Boolean).join('\n') || undefined}
+          >
+            Séances sans échange, par année
+          </h5>
+          <p className="text-xs text-text-secondary">
+            Une information, pas un refus : chaque séance reste dans les calculs ci-dessus.
+          </p>
+          {noTrade.reason ? (
+            <p className="text-xs text-text-secondary">
+              {noTrade.reasonLabel ?? <span className="font-mono">{noTrade.reason}</span>}
+            </p>
+          ) : (
+            <table className="text-xs text-text-secondary">
+              <thead>
+                <tr className="text-text-tertiary">
+                  <th className="pr-4 text-left font-normal">Année</th>
+                  <th className="pr-4 text-right font-normal">Sans échange</th>
+                  <th className="pr-4 text-right font-normal">Séances</th>
+                  <th className="text-right font-normal">Part</th>
+                </tr>
+              </thead>
+              <tbody className="font-mono font-tabular">
+                {noTrade.years.map((y) => (
+                  <tr key={y.year}>
+                    <td className="pr-4">{y.year}</td>
+                    <td className="pr-4 text-right">{y.flat}</td>
+                    <td className="pr-4 text-right">{y.sessions}</td>
+                    <td className="text-right">{y.share}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+    </Block>
+  );
+}
+
+/**
+ * Détail d'une matière première sous les cartes (F180, F181) : une requête, au
+ * clic seulement (back R89-3b, R89-3d). Les neuf contrats ont la vue
+ * quotidienne, sur le même moteur que le détail d'un secteur (F128), et les
+ * séances que la mesure a nommées s'écrivent sous la courbe. Les neuf ont la
+ * référence mensuelle de la Banque mondiale, en niveau seul, à part. Aucun
+ * verdict, aucune teinte.
  */
 export default function CommodityDetail({ code, label, onClose }) {
   const query = useMarketsCommodityDetail(code);
@@ -111,18 +210,6 @@ export default function CommodityDetail({ code, label, onClose }) {
           )}
         </p>
       )}
-      {view.state === 'refused' && (
-        <>
-          <div className="rounded-card border border-border bg-bg-card p-3 space-y-1">
-            <h4 className="text-xs font-semibold text-text-primary">Pas de vue quotidienne pour ce contrat</h4>
-            <p className="text-xs text-text-secondary">
-              La série quotidienne de la source a été mesurée, puis écartée. Ce que la mesure a relevé :
-            </p>
-            <p className="text-xs text-text-secondary">{view.refusal ?? 'Raison non servie.'}</p>
-          </div>
-          <Reference r={view.reference} />
-        </>
-      )}
       {view.state === 'reference' && (
         <>
           <p className="text-xs text-text-secondary">
@@ -155,6 +242,7 @@ export default function CommodityDetail({ code, label, onClose }) {
             <Level view={view} />
             <Drawdown d={view.drawdown} />
           </div>
+          <NamedSessions view={view} />
           <Rolling
             rows={view.rolling}
             note={

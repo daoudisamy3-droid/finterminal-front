@@ -7,10 +7,14 @@
  * Rien n'est calculé ici, chaque chiffre est SERVI.
  *
  * Ce qui diffère, et chaque point vient de la Phase 0 du back
- * (`docs/phase0/detail-matiere.md`) :
- *   - quatre contrats sur neuf ont une vue quotidienne (Brent, cuivre, blé,
- *     maïs) ; les cinq autres sont REFUSÉS par la mesure et la réponse dit
- *     pourquoi, avec des dates (`refusal.detail`) : jamais une courbe vide ;
+ * (`docs/phase0/detail-matiere.md`, puis `echeances-seances-sans-echange.md`) :
+ *   - les neuf contrats ont une vue quotidienne depuis R89-3d (`#1504`, F181) :
+ *     les cinq refus de R89-3b sont tombés, et ce qui les fondait est SERVI
+ *     NOMMÉ sous la courbe, jamais coupé — allers-retours au-delà de 15 %
+ *     (`round_trips`, « fin d'échéance » seulement quand un règlement publié la
+ *     place), clôture négative du WTI (`non_positive_closes`), séances sans
+ *     échange des trois métaux (`no_trade_sessions`, une information, pas un
+ *     refus) ;
  *   - la base nomme le prix : contrat le plus proche, changements d'échéance
  *     sans raccord (« Chicago » pour le blé et le maïs) ;
  *   - la moyenne mensuelle de la Banque mondiale est un NIVEAU seul, dans son
@@ -35,6 +39,7 @@ import { COMMODITY_LABELS } from '../components/markets/labels.js';
 import {
   COMMODITY_DAILY_REASON_LABELS,
   COMMODITY_REFERENCE_REASON_LABELS,
+  NO_TRADE_REASON_LABELS,
 } from '../components/markets/commodities/commodityDetailLabels.js';
 import { psReason } from '../components/markets/commodities/pinkSheetLabels.js';
 
@@ -86,9 +91,72 @@ export function referenceView(block) {
 }
 
 /**
- * États : `pending`, `failed`, `none` (réponse sans chiffre), `refused` (refus
- * mesuré, référence seule), `reference` (vue quotidienne muette, référence
- * seule), `ready`.
+ * Les allers-retours au-delà du seuil servi. « Fin d'échéance » et sa règle
+ * seulement quand `expiry` est servi ; sinon la `note` servie telle quelle (le
+ * back y dit « non qualifié » et ce qui a été mesuré). Liste servie vide = une
+ * mesure (« aucun »), bloc absent = rien.
+ */
+export function roundTripsView(block) {
+  if (!block || typeof block !== 'object' || !Array.isArray(block.events)) return null;
+  return {
+    threshold: isNum(block.threshold_pct) ? formatNumber(block.threshold_pct, 0) : null,
+    definition: block.definition ?? null,
+    events: block.events.map((e) => ({
+      date: dayDisplay(e?.date) ?? '—',
+      move: pct(e?.move_pct),
+      next: pct(e?.next_move_pct),
+      expiry: e?.expiry
+        ? {
+            qualification: e.expiry.qualification ?? null,
+            rule: e.expiry.rule ?? null,
+            assumption: e.expiry.assumption ?? null,
+          }
+        : null,
+      note: e?.expiry ? null : (e?.note ?? null),
+    })),
+  };
+}
+
+/** Les clôtures nulles ou négatives, nommées ; rien quand la liste est vide. */
+export function nonPositiveView(block) {
+  if (!block || !Array.isArray(block.sessions) || block.sessions.length === 0) return null;
+  return {
+    rule: block.rule ?? null,
+    sessions: block.sessions.map((s) => ({
+      date: dayDisplay(s?.date) ?? '—',
+      close: isNum(s?.close) ? formatNumber(s.close, 2) : '—',
+    })),
+  };
+}
+
+/**
+ * La part de séances sans échange par année (or, argent, platine) : une
+ * information, pas un refus. `null` servi (les six autres) = rien.
+ */
+export function noTradeView(block) {
+  if (!block || typeof block !== 'object') return null;
+  const reason = block.unavailable_reason ?? null;
+  return {
+    definition: block.definition ?? null,
+    measured: block.measured ?? null,
+    reason,
+    reasonLabel: reason ? (NO_TRADE_REASON_LABELS[reason] ?? null) : null,
+    years: reason || !Array.isArray(block.by_year)
+      ? []
+      : block.by_year.map((y) => ({
+          year: y?.year ?? '—',
+          flat: isNum(y?.flat) ? y.flat.toLocaleString('fr-FR') : '—',
+          sessions: isNum(y?.sessions) ? y.sessions.toLocaleString('fr-FR') : '—',
+          share: pct(y?.share_pct, { withSign: false }),
+        })),
+  };
+}
+
+/**
+ * États : `pending`, `failed`, `none` (réponse sans chiffre), `reference` (vue
+ * quotidienne muette, référence seule), `ready`. L'état `refused` de F180 est
+ * retiré avec F181 : un `refused_by_measure` encore servi tomberait dans
+ * `reference`, son code affiché tel quel.
  */
 export function commodityDetailView(body, { isLoading = false, isError = false } = {}) {
   if (isLoading) return { state: 'pending' };
@@ -113,9 +181,6 @@ export function commodityDetailView(body, { isLoading = false, isError = false }
     reference: referenceView(data.reference_monthly_level),
   };
   const dailyReason = data.detail_unavailable_reason ?? null;
-  if (dailyReason === 'refused_by_measure') {
-    return { state: 'refused', ...head, refusal: data.refusal?.detail ?? null };
-  }
   if (dailyReason) {
     return { state: 'reference', ...head, reason: dailyReason, reasonLabel: COMMODITY_DAILY_REASON_LABELS[dailyReason] ?? null };
   }
@@ -131,6 +196,9 @@ export function commodityDetailView(body, { isLoading = false, isError = false }
     excludedPartial: dayDisplay(data.excluded_partial),
     droppedRows: isNum(data.dropped_rows) ? data.dropped_rows : null,
     basis: data.basis ?? null,
+    roundTrips: roundTripsView(data.round_trips),
+    nonPositive: nonPositiveView(data.non_positive_closes),
+    noTrade: noTradeView(data.no_trade_sessions),
     monthDefinition: data.month_definition ?? null,
     level: {
       line: seriesLine(level),
