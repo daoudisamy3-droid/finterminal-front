@@ -27,6 +27,7 @@ import { formatLargeAmount } from './analysts.js';
 import { formatNumber } from './format.js';
 import { formatDateShort } from './date.js';
 import { missingInputsText } from './missingInputs.js';
+import { reconstructedNote, reconstructionRuleText } from './reconstructedInputs.js';
 import {
   currencyBasisView,
   depthView,
@@ -269,7 +270,7 @@ function thresholdsText(def) {
   return t.map((v) => formatNumber(v, 2)).join(' / ');
 }
 
-export function altmanView(year, definitions, currency = null) {
+export function altmanView(year, definitions, currency = null, reconstruction = null) {
   const z = year?.altman?.z ?? null;
   const z2 = year?.altman?.z_double_prime ?? null;
   const mv = z?.market_value_of_equity ?? null;
@@ -277,9 +278,16 @@ export function altmanView(year, definitions, currency = null) {
     keys.map((k) => ({ key: k, label: k.toUpperCase(), ...formatQuality(b?.[k] ?? null, 'index') }));
   const zView = scoreView(z, 'score');
   const z2View = scoreView(z2, 'score');
+  // F178 : dit seulement sous un score AFFICHÉ — un « — » ne lit aucun total.
+  const zRebuilt = zView.shown ? reconstructedNote(z.reconstructed_inputs) : null;
+  const z2Rebuilt = z2View.shown ? reconstructedNote(z2.reconstructed_inputs) : null;
   return {
+    // La règle est servie pour tout le corps (AAPL compris) : elle ne s'écrit
+    // que lorsqu'un score de l'exercice lit vraiment un total reconstruit.
+    reconstructionRule: zRebuilt || z2Rebuilt ? reconstructionRuleText(reconstruction) : null,
     z: {
       ...zView,
+      reconstructed: zRebuilt,
       position: zView.shown ? positionLabel(z.position) : null,
       thresholds: thresholdsText(definitions?.altman_z),
       population: definitions?.altman_z?.calibration_population ?? null,
@@ -305,6 +313,7 @@ export function altmanView(year, definitions, currency = null) {
     },
     z2: {
       ...z2View,
+      reconstructed: z2Rebuilt,
       position: z2View.shown ? positionLabel(z2.position) : null,
       thresholds: thresholdsText(definitions?.altman_z2),
       population: definitions?.altman_z2?.calibration_population ?? null,
@@ -500,6 +509,7 @@ export function qualityView(response) {
       computed: d.coverage?.scores_computed ?? {},
     },
     definitions: d.definitions ?? {},
+    liabilitiesReconstruction: d.liabilities_reconstruction ?? null,
   };
   if (years.length === 0) {
     return { ...base, state: 'empty', years: [] };
@@ -517,7 +527,7 @@ export function yearDetail(view, fiscalYear) {
     dupont: dupontView(year),
     roic: roicView(year, view.currency),
     piotroski: piotroskiView(year, view.marketData.reasonCode),
-    altman: altmanView(year, view.definitions, view.currency),
+    altman: altmanView(year, view.definitions, view.currency, view.liabilitiesReconstruction),
     beneish: beneishView(year, view.definitions),
     sloan: sloanView(year),
   };
