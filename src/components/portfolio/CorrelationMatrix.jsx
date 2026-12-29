@@ -4,6 +4,7 @@ import { DataUnavailable, LoadingSkeleton } from '../ui';
 import ChartErrorBoundary from '../charts/ChartErrorBoundary';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { formatNumber } from '../../utils/format';
+import { isModuleLoadFailure } from '../../utils/moduleLoadFailure';
 
 // Porté du labo (lot 3, vague 2, tâche 5 ; commits 65c5861, 25eccf3, df9d467).
 // ECharts n'est chargé qu'à l'affichage de la matrice : son module vit dans un
@@ -231,17 +232,9 @@ export function buildOption(portfolio, colors) {
   };
 }
 
-const MODULE_LOAD_FAILURE = /dynamically imported module|ChunkLoadError|Failed to fetch/;
-
 /** Message de repli : échec de chargement du module, ou erreur de rendu du graphique. */
 export function chartFailureReason(error) {
-  // On lit aussi la chaîne des `cause` : un chargeur qui ré-emballe l'échec
-  // (Vitest le fait sur un mock en échec) garde le message d'origine en cause.
-  const parts = [];
-  for (let e = error, depth = 0; e && depth < 5; e = e.cause, depth += 1) {
-    parts.push(e.name ?? '', e.message ?? '');
-  }
-  return MODULE_LOAD_FAILURE.test(parts.join(' '))
+  return isModuleLoadFailure(error)
     ? 'Graphique indisponible (chargement du module échoué)'
     : "Graphique indisponible : il n'a pas pu être affiché. Les valeurs restent lisibles ci-dessous.";
 }
