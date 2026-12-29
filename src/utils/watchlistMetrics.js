@@ -19,7 +19,9 @@
  * le piège a déjà été attrapé côté back, et le nom du champ porte `_pct` pour
  * cette raison. D'où `alreadyPercent: true` partout ici.
  *
- * **2. Quatre raisons de `null`, et elles ne disent pas la même chose.**
+ * **2. Plusieurs raisons de `null`, et elles ne disent pas la même chose.**
+ * (Les quatre premières ci-dessous ; F171-5 a ajouté les devises mêlées et les
+ * trois échecs du GARCH.)
  * `non_positive_earnings` : PER d'une société en perte. `not_published` : la
  * source a répondu sans le champ. `insufficient_history` : le GARCH n'a pas ses
  * 1 000 séances. `source_unavailable` : la source est muette. Seule cette
@@ -49,6 +51,12 @@ export const REASON_INSUFFICIENT_HISTORY = 'insufficient_history';
 export const REASON_SOURCE_UNAVAILABLE = 'source_unavailable';
 /** PER seul (back `#874`) : le BPA servi est nul ou négatif. */
 export const REASON_NON_POSITIVE_EARNINGS = 'non_positive_earnings';
+/** PER et rendement (back D264) : devise du cours ≠ devise des comptes. */
+export const REASON_MIXED_CURRENCY = 'quote_and_financial_currency_differ';
+/** Volatilité : les trois échecs de l'ajustement GARCH. */
+export const REASON_FIT_NOT_CONVERGED = 'fit_not_converged';
+export const REASON_DEGENERATE_FIT = 'degenerate_fit';
+export const REASON_FIT_FAILED = 'fit_failed';
 
 /**
  * Quatre raisons, quatre phrases. Elles doivent RESTER distinctes.
@@ -64,11 +72,32 @@ export const METRIC_UNAVAILABLE_REASONS = {
   [REASON_SOURCE_UNAVAILABLE]: 'la source n’a pas répondu',
   [REASON_NON_POSITIVE_EARNINGS]:
     'société sans bénéfice (bénéfice par action nul ou négatif)',
+  // F171-5 (Z2-11). PER et rendement retirés par le back (D264) : la source
+  // mêle la devise du cours et celle des comptes. Mesuré le 2026-12-29 sur la
+  // vraie route : le PER de NVO (cours USD, comptes DKK) sort ainsi.
+  [REASON_MIXED_CURRENCY]:
+    'non calculé : le cours et les comptes sont dans deux devises différentes',
+  // Volatilité : le `degraded_reason` de `fit_garch` (`app/services/risk.py`),
+  // relayé tel quel par le back.
+  [REASON_FIT_NOT_CONVERGED]: 'le modèle GARCH n’a pas convergé',
+  [REASON_DEGENERATE_FIT]:
+    'ajustement GARCH dégénéré (paramètres hors des bornes admissibles)',
+  [REASON_FIT_FAILED]: 'l’ajustement GARCH n’a pas abouti',
 };
 
 export function metricReasonLabel(reason) {
   if (!reason) return null;
   return METRIC_UNAVAILABLE_REASONS[reason] ?? null;
+}
+
+/**
+ * La raison d'une case vide, pour l'infobulle. Un code servi mais absent de la
+ * table n'est PAS une raison non servie (F171-5, Z2-11) : il est dit servi, sans
+ * que l'identifiant machine atteigne l'écran.
+ */
+export function metricWhy(reason) {
+  if (!reason) return 'raison non servie';
+  return metricReasonLabel(reason) ?? 'raison servie, non traduite ici';
 }
 
 /** Ce qu'on écrit dans une cellule dont la colonne payante charge encore. */
@@ -92,7 +121,7 @@ function cell(value, display, reason) {
     reason: available ? null : (reason ?? null),
     why: available
       ? null
-      : `${INDISPONIBLE_LABEL} : ${metricReasonLabel(reason) ?? 'raison non servie'}`,
+      : `${INDISPONIBLE_LABEL} : ${metricWhy(reason)}`,
   };
 }
 
@@ -131,10 +160,9 @@ function sessionCell(item) {
       why:
         atDisplay !== null
           ? null
-          : `Heure ${INDISPONIBLE_LABEL.toLowerCase()} : ${
-              metricReasonLabel(item.market_state_at_unavailable_reason) ??
-              'raison non servie'
-            }`,
+          : `Heure ${INDISPONIBLE_LABEL.toLowerCase()} : ${metricWhy(
+              item.market_state_at_unavailable_reason
+            )}`,
     },
   };
 }

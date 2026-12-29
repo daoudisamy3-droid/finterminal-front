@@ -3,8 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 
 import { DataUnavailable, LoadingSkeleton } from '../ui';
 import { useResearchSignal, useResearchSignals } from '../../hooks/useResearchSignals';
-import { EMPTY_RS_FILTERS, listParams, listView, sheetView } from '../../utils/researchSignals';
+import { EMPTY_RS_FILTERS, listParams, listView, RS_UNFILLED, sheetView } from '../../utils/researchSignals';
 import {
+  rsUnfilledOption,
   RS_COLUMNS_HELP,
   RS_EVIDENCE,
   RS_FAILED,
@@ -83,10 +84,10 @@ export default function ResearchSignalsSection() {
             </div>
             {shortQuery && <p className="text-xs text-text-primary">{RS_SHORT_QUERY}</p>}
             <div className="flex flex-wrap items-center gap-2">
-              <Choice label="Type" value={filters.kind} onChange={(kind) => apply({ kind })} all="Tous les types" options={view.options.kinds} table={RS_KINDS} />
-              <Choice label="Preuve dans l’article" value={filters.evidence} onChange={(evidence) => apply({ evidence })} all="Toute preuve" options={view.options.evidence} table={RS_EVIDENCE} />
-              <Choice label="Catégorie économique" value={filters.category} onChange={(category) => apply({ category })} all="Toutes les catégories" options={view.options.categories} />
-              <Choice label="Données utilisées" value={filters.data} onChange={(data) => apply({ data })} all="Toutes les données" options={view.options.data} />
+              <Choice label="Type" value={filters.kind} onChange={(kind) => apply({ kind })} all="Tous les types" options={view.options.kinds} table={RS_KINDS} unfilled={view.unfilled.kinds} />
+              <Choice label="Preuve dans l’article" value={filters.evidence} onChange={(evidence) => apply({ evidence })} all="Toute preuve" options={view.options.evidence} table={RS_EVIDENCE} unfilled={view.unfilled.evidence} />
+              <Choice label="Catégorie économique" value={filters.category} onChange={(category) => apply({ category })} all="Toutes les catégories" options={view.options.categories} unfilled={view.unfilled.categories} />
+              <Choice label="Données utilisées" value={filters.data} onChange={(data) => apply({ data })} all="Toutes les données" options={view.options.data} unfilled={view.unfilled.data} />
               {view.threshold != null && (
                 <label className="flex items-center gap-1.5 text-xs text-text-secondary">
                   <input type="checkbox" checked={filters.strict} onChange={(e) => apply({ strict: e.target.checked })} />
@@ -133,7 +134,7 @@ export default function ResearchSignalsSection() {
 const INPUT = 'bg-bg border border-border rounded-btn px-3 py-2 text-sm';
 const BUTTON = 'border border-border rounded-btn px-3 py-1.5 text-sm hover:bg-bg-hover disabled:opacity-40';
 
-function Choice({ label, value, onChange, all, options, table = {} }) {
+function Choice({ label, value, onChange, all, options, table = {}, unfilled = null }) {
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className="bg-bg border border-border rounded-btn px-2 py-1.5 text-xs max-w-full">
       <option value="">{all}</option>
@@ -142,6 +143,12 @@ function Choice({ label, value, onChange, all, options, table = {} }) {
           {table[code] ?? code}
         </option>
       ))}
+      {unfilled != null && (
+        // Compté par le back, refusé par son filtre : montré, jamais choisi (Z2-12).
+        <option value={RS_UNFILLED} disabled>
+          {rsUnfilledOption(unfilled)}
+        </option>
+      )}
     </select>
   );
 }

@@ -41,6 +41,23 @@ function word(table, code) {
 
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 
+/**
+ * La clé sous laquelle le back COMPTE les champs vides (`summarise`,
+ * `app/services/research_signals.py`). Son filtre, lui, exige un champ non vide
+ * (`filter_entries`, `same`) : la choisir rendrait toujours zéro signal alors
+ * que le décompte en annonce N (F171-5, Z2-12). Elle n'est donc pas un choix du
+ * filtre ; son décompte est montré à part, non filtrable.
+ */
+export const RS_UNFILLED = '(non renseigné)';
+
+function filterOptions(counts) {
+  const entries = counts ?? {};
+  return {
+    codes: Object.keys(entries).filter((code) => code !== RS_UNFILLED),
+    unfilled: isNumber(entries[RS_UNFILLED]) ? entries[RS_UNFILLED] : null,
+  };
+}
+
 function row(s) {
   const years =
     s.sample_start_year != null && s.sample_end_year != null ? `${s.sample_start_year}–${s.sample_end_year}` : null;
@@ -93,6 +110,10 @@ export function listView(body) {
   const data = body?.data;
   if (!data || !Array.isArray(data.signals) || !data.summary || !data.filtered) return { state: 'malformed' };
   const { summary, filtered } = data;
+  const kinds = filterOptions(summary.by_kind);
+  const evidence = filterOptions(summary.by_replication_in_op);
+  const categories = filterOptions(summary.by_economic_category);
+  const dataCategories = filterOptions(summary.by_data_category);
   return {
     state: 'ready',
     ...header(data),
@@ -103,10 +124,17 @@ export function listView(body) {
     atLeast196: summary.t_stat_at_least_1_96 ?? null,
     atLeastThreshold: summary.t_stat_at_least_3 ?? null,
     options: {
-      kinds: Object.keys(summary.by_kind ?? {}),
-      evidence: Object.keys(summary.by_replication_in_op ?? {}),
-      categories: Object.keys(summary.by_economic_category ?? {}),
-      data: Object.keys(summary.by_data_category ?? {}),
+      kinds: kinds.codes,
+      evidence: evidence.codes,
+      categories: categories.codes,
+      data: dataCategories.codes,
+    },
+    // Signaux comptés sans valeur pour ce champ ; `null` : aucun.
+    unfilled: {
+      kinds: kinds.unfilled,
+      evidence: evidence.unfilled,
+      categories: categories.unfilled,
+      data: dataCategories.unfilled,
     },
     matches: filtered.signals,
     offset: filtered.offset,

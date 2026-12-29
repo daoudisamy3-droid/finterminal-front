@@ -20,6 +20,22 @@ export function unvaluedLine(row) {
   };
 }
 
+/**
+ * L'infobulle d'une position du rail Univers (F171-5, Z6-10). Une ligne non
+ * valorisée y dit sa raison servie, comme la Synthèse et la carte de l'accueil,
+ * au lieu d'un « cours — » muet.
+ */
+export function railPositionTitle(row, priceText) {
+  const line = unvaluedLine(row);
+  return [
+    row?.company,
+    `cours ${priceText}`,
+    line ? `non valorisée : ${line.short}` : 'plus-value latente sur le prix de revient',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 /** Une phrase par ligne dont la raison est servie. */
 export function unvaluedNotes(positions) {
   return (positions ?? []).flatMap((row) => {

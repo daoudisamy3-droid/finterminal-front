@@ -203,7 +203,11 @@ export const WATCHLIST_COLUMNS = [
   // d'identité, pas une mesure. Non triable — c'est le décompte au-dessus qui
   // regroupe, et `sortRows` compare des nombres.
   { key: 'sector', label: 'Secteur', align: 'left' },
-  { key: 'lastClose', label: 'Clôture', align: 'right', sortKey: 'lastClose' },
+  // Non triable (F171-5, Z3-7) : les clôtures sont dans la devise de chaque
+  // cotation (6525.T en yens, un titre US en dollars), et `/watchlist` n'en
+  // sert aucune. Trier 2 000 ¥ au-dessus de 150 $ classerait des devises, pas
+  // des cours ; la Synthèse refuse le même tri sur ses colonnes natives.
+  { key: 'lastClose', label: 'Clôture', align: 'right' },
   { key: 'change1d', label: 'Jour', align: 'right', sortKey: 'change1d' },
   { key: 'change1mo', label: '1 mois', align: 'right', sortKey: 'change1mo' },
   { key: 'change1y', label: '1 an', align: 'right', sortKey: 'change1y' },

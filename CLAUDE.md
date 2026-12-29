@@ -2378,6 +2378,15 @@ Audit d'affichage du 2026-12-25, constats Z1-7 à Z1-11 (F171 se livre par lots 
 - **Exclusions** : « sur N liste(s) » compte `sources_hit` (dédoublonné par le back), jamais les entrées `memberships` ; le nombre d'entrées est dit à part s'il est plus grand. Aucun doublon réel trouvé sur vingt symboles : le cas est construit sur la ligne BA servie.
 - **Fonds islamiques** : `netAssetsShareText` garde le premier chiffre significatif sous 0,01 % (« 0,004 % », jamais « 0,00 % » sur une ligne détenue) ; au-dessus, deux décimales (EOG : « 0,20 % »).
 
+### Petits libellés de l'audit, lot 5 (F171-5)
+
+Constats Z2-7, Z2-11, Z2-12, Z3-7, Z6-10. `tests/affichageF171Lot5.test.jsx` (12 tests, 11 rouges avant). Règles :
+- **TTM** : `last_annual_end` s'écrit par `frenchDate` (« 28 février 2026 »), jamais en ISO brut ; sans date, la phrase « identique » reste sans parenthèse, « Dernier exercice clos » n'est pas écrite. Le second défaut de Z2-7 (détachement du jour) était déjà réglé par F165. `check:ttm` réépinglé sur la date française.
+- **Liste suivie, raisons** : `METRIC_UNAVAILABLE_REASONS` porte aussi `quote_and_financial_currency_differ` (back D264 : NVO, cours USD et comptes DKK, PER retiré, vraie route le 29/12) et les trois échecs de `fit_garch` (`fit_not_converged`, `degenerate_fit`, `fit_failed`). `metricWhy` : un code servi hors table se dit « raison servie, non traduite ici », jamais « raison non servie » ni le code brut ; `metricReasonLabel` rend toujours `null` sur un inconnu (`check:watchlist-metrics`). Fixture `watchlist_metrics_raisons_2026_12_29.json` : vraie route (NVO, EOG) + lignes du vrai `build_row` sur le vrai `fit_garch` de rendements construits (`gen_…_2026_12_29.py`).
+- **Liste suivie, tri** : la colonne Clôture n'est plus triable (devises différentes, aucune servie par `/watchlist`), comme la Bande 52 sem.
+- **Signaux publiés** : `RS_UNFILLED` (« (non renseigné) », la clé du décompte du back) sort des choix des quatre filtres, que le back refuse sur un champ vide ; son compte est une option grisée « Non renseigné : N signaux (non filtrable) ». Absente du jeu servi le 29/12 : le test l'ajoute à un corps réel.
+- **Rail Univers** : `railPositionTitle` (`unvaluedLine.js`) met « non valorisée : … » (court de `UNVALUED_REASONS`) dans l'infobulle d'une position sans valorisation ; le « — » reste.
+
 ### Macro › Taux — taux directeurs et crédit de la BRI (back #1450)
 
 Deux sections après « Crédit », une route chacune, émise à l'affichage : `taux-directeurs` (`BisPolicyRatesSection.jsx`, `/macro/bis/policy-rates`) et `credit-pib` (`BisCreditSection.jsx`, `/macro/bis/credit`). Logique pure dans `utils/macroBis.js`, pièces communes dans `BisParts.jsx`, hooks `useMacroBis.js` (6 h : le back relit le fichier BRI une fois par jour). Fixture `macro_bis_2026_12_28.json` : sortie de la VRAIE route de la PR back sur les extraits réels des fichiers BRI de ses tests (`gen_macro_bis_2026_12_28.py`) — la route n'était pas en production. `tests/tauxBri.test.jsx`. Règles :
