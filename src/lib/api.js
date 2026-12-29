@@ -891,6 +891,15 @@ export async function fetchTaxSheet() {
   return data;
 }
 
+// Cours vérifiés (F176, back 20-2) : les clôtures de chaque ligne ouverte
+// recoupées par une seconde source. 200 toujours, portefeuille vide compris.
+// 60 s : à froid la route lit les deux sources ligne par ligne, EN SÉRIE (le
+// second fournisseur est borné à quelques appels par minute côté back).
+export async function fetchCloseCheck() {
+  const { data } = await apiClient.get('/api/v1/portfolio/close-check', { timeout: 60000 });
+  return data;
+}
+
 // Plus-values au format 2074 (F52). 200 toujours, aucune vente comprise.
 export async function fetchCapitalGains() {
   const { data } = await apiClient.get('/api/v1/portfolio/capital-gains');

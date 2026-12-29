@@ -16,6 +16,7 @@ vi.mock('../src/hooks/usePortfolioSummary', () => ({ usePortfolioSummary: () => 
 vi.mock('../src/components/portfolio/PerformanceHeader', none);
 vi.mock('../src/components/portfolio/PortfolioValueChart', none);
 vi.mock('../src/components/portfolio/UnrecordedDividends', none);
+vi.mock('../src/components/portfolio/CloseCheckCard', none);
 vi.mock('../src/components/portfolio/SectorExposureCard', none);
 
 import DashboardHome from '../src/pages/DashboardHome';

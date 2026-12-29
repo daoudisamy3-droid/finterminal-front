@@ -224,7 +224,9 @@ describe('couverture des routes (F2-k)', () => {
     // de F172 (0 → 1). Eurostat par pays (back #1448) : 156 → 157. BRI (back #1450) : les deux routes `/macro/bis/*`, lues sous Macro › Taux : 157 → 159. Trésor américain (#1449) et OFR (#1452) : 159 → 161. Banque mondiale (#1451), Macro › Pays : 161 → 163.
     // F172 (2026-12-29) : `/fund/attribution` affichée sous les lignes du livre
     // (163 → 164, attente 1 → 0).
-    expect(out).toContain('affichees : 164 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F176 (2026-12-29) : `/portfolio/close-check` (back #1443) entre au gel ET
+    // à l'écran dans le même lot, lue par Portefeuille › Synthèse (164 → 165).
+    expect(out).toContain('affichees : 165 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
