@@ -969,9 +969,19 @@ export async function fetchScreenerOptions() {
 // `detail` arrive sous DEUX formes mesurées — une chaîne quand c'est la route
 // qui refuse, une liste d'erreurs pydantic quand c'est la validation de
 // FastAPI (`limit=251`) — et `refusalView` lit les deux.
+//
+// F175 : avec `exclude_activities`, le back lit la fiche de CHAQUE ligne de la
+// page après la recherche. Mesuré le 2026-12-29 : 10 lignes en 17 s par le
+// relais MCP de production, 25 lignes en 25 s sur le poste à froid — au-delà
+// du délai de 20 s du client. D'où 60 s pour ce cas seulement.
+const GLOBAL_SCREENER_EXCLUSION_TIMEOUT_MS = 60000;
+
 export async function fetchGlobalScreener(params = {}) {
   try {
-    const { data } = await apiClient.get('/api/v1/screener/global', { params });
+    const { data } = await apiClient.get('/api/v1/screener/global', {
+      params,
+      ...(params.exclude_activities ? { timeout: GLOBAL_SCREENER_EXCLUSION_TIMEOUT_MS } : {}),
+    });
     return data;
   } catch (error) {
     if (error.response?.status === 422) {
