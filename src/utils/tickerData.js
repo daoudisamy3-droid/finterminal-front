@@ -983,6 +983,22 @@ export function extractDividendsList(response) {
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
+// Z6-6 : le chemin yfinance sert un facteur flottant ; un regroupement 1 pour 10
+// arrive en `0.1` et s'écrivait « 0.1:1 » (point anglais, et le sens se perd).
+// Un facteur sous 1 se lit « 1:N », comme un regroupement ; décimales à la
+// française, sans zéros inutiles (« 2:1 », « 1,5:1 »).
+const frNumber = (n) =>
+  new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(n);
+export function splitRatioLabel(rawNumerator, rawDenominator) {
+  const [numerator, denominator] = [rawNumerator, rawDenominator].map((v) =>
+    v === null || v === undefined || v === '' ? NaN : Number(v),
+  );
+  if (![numerator, denominator].every((v) => Number.isFinite(v) && v > 0)) return '—';
+  return numerator < denominator
+    ? `1:${frNumber(denominator / numerator)}`
+    : `${frNumber(numerator)}:${frNumber(denominator)}`;
+}
+
 export function extractSplitsList(response) {
   const d = response?.data;
   if (!d) return null;
@@ -991,7 +1007,7 @@ export function extractSplitsList(response) {
     return d.splits
       .map((s) => ({
         date: s.date,
-        ratio: `${s.numerator}:${s.denominator}`,
+        ratio: splitRatioLabel(s.numerator, s.denominator),
         numerator: s.numerator,
         denominator: s.denominator,
       }))
@@ -1002,7 +1018,7 @@ export function extractSplitsList(response) {
     return Object.entries(d.splits)
       .map(([date, ratio]) => ({
         date: date.slice(0, 10),
-        ratio: `${ratio}:1`,
+        ratio: splitRatioLabel(ratio, 1),
         numerator: ratio,
         denominator: 1,
       }))
