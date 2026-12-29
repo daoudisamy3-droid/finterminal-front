@@ -10,10 +10,11 @@
       "GET /api/v1/macro/ofr/series (PR back #1452, R128, non fusionnée au 28/12/2026)",
       "GET /api/v1/macro/us/treasury/{dataset} (PR back #1449, P25/R127, non fusionnée au 28/12/2026)"
     ],
-    "ajout_manuel_banque_mondiale": "R131 front (2026-12-28) : les deux routes GET /api/v1/macro/world-bank/* lues sur l'application de la PR back #1451 (commit 46c803e, meme generateur), ajoutees seules. Le reste du gel est celui de 2c09252 : le back du 28/12 porte sept autres routes neuves, laissees aux lots qui les brancheront."
+    "ajout_manuel_cours_verifies": "F176 front (2026-12-29) : GET /api/v1/portfolio/close-check (PR back #1443, lot 20-2, get_close_check dans app.routes.portfolio sur main 4d022ae) ajoutee seule, lue par Portefeuille > Synthese.",
+    "ajout_manuel_banque_mondiale":"R131 front (2026-12-28) : les deux routes GET /api/v1/macro/world-bank/* lues sur l'application de la PR back #1451 (commit 46c803e, meme generateur), ajoutees seules. Le reste du gel est celui de 2c09252 : le back du 28/12 porte sept autres routes neuves, laissees aux lots qui les brancheront."
   },
-  "api_route_count": 172,
-  "api_path_count": 167,
+  "api_route_count": 173,
+  "api_path_count": 168,
   "mcp_tool_count": 146,
   "routes": [
     {
@@ -517,6 +518,13 @@
       "method": "GET",
       "path": "/api/v1/portfolio/capital-gains",
       "name": "get_capital_gains",
+      "module": "app.routes.portfolio",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/close-check",
+      "name": "get_close_check",
       "module": "app.routes.portfolio",
       "include_in_schema": true
     },

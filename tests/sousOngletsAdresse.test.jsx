@@ -46,6 +46,7 @@ vi.mock('../src/components/portfolio/UnrecordedDividends', () => pane('dividende
 vi.mock('../src/components/portfolio/CapitalGainsCard', () => pane('plus-values'));
 vi.mock('../src/components/portfolio/DividendsByCountryCard', () => pane('dividendes-pays'));
 vi.mock('../src/components/portfolio/TaxSheetCard', () => pane('fiche-fiscale'));
+vi.mock('../src/components/portfolio/CloseCheckCard', () => pane('cours-verifies'));
 
 // `/summary` : chargé par défaut ; un test peut le passer en chargement.
 const { summary } = vi.hoisted(() => ({
@@ -174,7 +175,8 @@ describe('Screener : la vue vient de l’adresse, et elle seule lance ses requê
 describe('Portefeuille : neuf sous-onglets dans l’adresse, un panneau chacun', () => {
   const expected = {
     // F51 : les non saisis sous « Dividendes perçus », en Synthèse et en DCA.
-    synthese: ['entete-performance', 'courbe-valeur', 'liquidites', 'dividendes-non-saisis', 'exposition-sectorielle'],
+    // F176 : les cours vérifiés, sous les positions et hors de la garde de /summary.
+    synthese: ['entete-performance', 'courbe-valeur', 'liquidites', 'dividendes-non-saisis', 'exposition-sectorielle', 'cours-verifies'],
     performance: ['carte-performance', 'benchmark'],
     risque: ['risque', 'stress'],
     transactions: ['transactions'],
@@ -233,6 +235,12 @@ describe('Portefeuille : neuf sous-onglets dans l’adresse, un panneau chacun',
     render(wrap(<PortfolioPage panel="transactions" />));
     expect(screen.getByText('Ajouter une transaction')).toBeTruthy();
     expect(panes()).toEqual(['transactions']);
+  });
+
+  it('Synthèse : une panne de /summary n’emporte pas les cours vérifiés (F176)', () => {
+    summary.state = { isLoading: false, isError: true, data: undefined };
+    render(wrap(<PortfolioPage panel="synthese" />));
+    expect(panes()).toEqual(['cours-verifies']);
   });
 
   it('DCA : les dividendes perçus, au total et par ligne qui en a perçu', () => {

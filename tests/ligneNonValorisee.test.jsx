@@ -15,6 +15,7 @@ vi.mock('../src/hooks/usePortfolioSummary', () => ({ usePortfolioSummary: () => 
 vi.mock('../src/hooks/usePortfolioBenchmark', () => ({ usePortfolioBenchmark: () => state.benchmark }));
 vi.mock('../src/components/portfolio/PortfolioValueChart', none);
 vi.mock('../src/components/portfolio/UnrecordedDividends', none);
+vi.mock('../src/components/portfolio/CloseCheckCard', none);
 vi.mock('../src/components/portfolio/SectorExposureCard', none);
 vi.mock('../src/components/portfolio/TransactionsTable', none);
 vi.mock('../src/components/portfolio/TransactionImport', none);

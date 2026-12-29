@@ -287,7 +287,14 @@ export const NAV = [
         // attendant (F1-c), il est monté par 1 ACTIONS › Recherche.
         screens: [{ path: '/portfolio', panel: 'synthese' }],
         // F51 : les dividendes versés mais pas saisis, sous « Dividendes perçus ».
-        backRoutes: [get(`${P}/summary`), get(`${P}/history`), get(`${P}/benchmark`), get(`${P}/dividends/unrecorded`)],
+        // F176 : les clôtures recoupées par une seconde source, sous les positions.
+        backRoutes: [
+          get(`${P}/summary`),
+          get(`${P}/history`),
+          get(`${P}/benchmark`),
+          get(`${P}/dividends/unrecorded`),
+          get(`${P}/close-check`),
+        ],
       },
       {
         key: 'performance',

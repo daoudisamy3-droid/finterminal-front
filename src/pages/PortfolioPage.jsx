@@ -31,6 +31,7 @@ import RealizedNotes from '../components/portfolio/RealizedNotes';
 import UnrecordedDividends from '../components/portfolio/UnrecordedDividends';
 import TransactionImport from '../components/portfolio/TransactionImport';
 import MacroContextCard from '../components/portfolio/MacroContextCard';
+import CloseCheckCard from '../components/portfolio/CloseCheckCard';
 import DataTable from '../components/table/DataTable';
 import Panel from '../components/panel/Panel';
 import BlockGroup from '../components/panel/BlockGroup';
@@ -161,7 +162,18 @@ function SummaryGate({ children, skeleton = <PortfolioSkeleton />, reason = 'Imp
 }
 
 function SynthesePanel() {
-  return <SummaryGate>{(data) => <SyntheseContent data={data} />}</SummaryGate>;
+  return (
+    <div className="space-y-6">
+      <SummaryGate>{(data) => <SyntheseContent data={data} />}</SummaryGate>
+      {/* COURS VÉRIFIÉS (F176) — les clôtures qui valorisent ces lignes,
+          recoupées par une seconde source. HORS de la garde de /summary :
+          son propre hook, ses propres états. Au défilement : à froid la route
+          lit deux sources ligne par ligne, en série. */}
+      <LazySection id="synthese-cours-verifies">
+        {(visible) => <CloseCheckCard enabled={visible} />}
+      </LazySection>
+    </div>
+  );
 }
 
 // La carte de performance, puis le fonds contre lequel on la lit. Deux blocs
