@@ -68,6 +68,7 @@ vi.mock('../src/hooks/useMarketNews', () => ({ useMarketNews: counted('news', PE
 vi.mock('../src/hooks/useFundBook', () => ({
   useFundBook: counted('book', PENDING),
   useFundScorecard: counted('scorecard', PENDING),
+  useFundAttribution: counted('attribution', PENDING),
   useFundProposals: counted('proposals', PENDING),
   useFundCommittee: counted('committee', PENDING),
   useFundCommitteeScores: counted('scores', PENDING),
@@ -174,7 +175,7 @@ describe('Actualités : le fil et les réunions, deux sous-onglets séparés', (
 
 describe('Fonds : trois sous-onglets, chacun ses routes', () => {
   const expected = {
-    livre: ['book', 'scorecard'],
+    livre: ['attribution', 'book', 'scorecard'],
     propositions: ['proposals'],
     comite: ['committee', 'ranking', 'scores'],
   };

@@ -154,7 +154,8 @@ describe('couverture des routes (F2-k)', () => {
     // D244 étape 2 (2026-12-25) : régénérer le gel pour les deux routes
     // `/auth/*` a fait apparaître `/fund/attribution`, servie par le back et
     // lue par aucun écran. En attente de la ligne F172, pas exclue.
-    expect(Object.keys(PENDING_ROUTES)).toEqual(['GET /api/v1/fund/attribution']);
+    // F172 (2026-12-29) : Fonds › Livre fictif la lit, plus rien n'attend.
+    expect(Object.keys(PENDING_ROUTES)).toEqual([]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
       // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
@@ -221,7 +222,9 @@ describe('couverture des routes (F2-k)', () => {
     // routes. `POST /auth/login` et `/auth/logout` sont lues par la coquille
     // dans le même lot (154 → 156) et `/fund/attribution` passe en attente
     // de F172 (0 → 1). Eurostat par pays (back #1448) : 156 → 157. BRI (back #1450) : les deux routes `/macro/bis/*`, lues sous Macro › Taux : 157 → 159. Trésor américain (#1449) et OFR (#1452) : 159 → 161. Banque mondiale (#1451), Macro › Pays : 161 → 163.
-    expect(out).toContain('affichees : 163 / exclues : 8 / en attente : 1 / orphelines : 0');
+    // F172 (2026-12-29) : `/fund/attribution` affichée sous les lignes du livre
+    // (163 → 164, attente 1 → 0).
+    expect(out).toContain('affichees : 164 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

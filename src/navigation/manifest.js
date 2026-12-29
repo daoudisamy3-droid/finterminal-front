@@ -649,7 +649,13 @@ export const NAV = [
         key: 'livre',
         label: 'Livre fictif',
         screens: [{ path: '/fonds', panel: 'livre' }],
-        backRoutes: [get('/api/v1/fund/book'), get('/api/v1/fund/scorecard')],
+        // F172 : `/fund/attribution` se lit sous les lignes du livre, qu'elle
+        // décompose ligne par ligne.
+        backRoutes: [
+          get('/api/v1/fund/book'),
+          get('/api/v1/fund/scorecard'),
+          get('/api/v1/fund/attribution'),
+        ],
       },
       {
         key: 'propositions',
@@ -777,15 +783,9 @@ export const EXCLUDED_ROUTES = {
 // refuse un motif sans ligne nommée et une route en attente déjà affichée (le
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
-export const PENDING_ROUTES = {
-  // D244 étape 2 (2026-12-25) : régénérer le gel pour les deux routes
-  // `/auth/*` a fait apparaître `/fund/attribution`, servie par le back et lue
-  // par aucun des trois sous-onglets de 7 FONDS. Elle attend sa ligne de file,
-  // elle n'est PAS exclue : la décision de l'afficher n'est pas prise contre,
-  // elle n'est pas prise du tout.
-  [get('/api/v1/fund/attribution')]:
-    "Attribution de performance du fonds fictif, servie par le back et lue par aucun des trois sous-onglets de 7 FONDS — F172.",
-};
+// Vide depuis F172 (2026-12-29) : `/fund/attribution`, dernière en attente,
+// se lit sous les lignes de 7 FONDS › Livre fictif.
+export const PENDING_ROUTES = {};
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
 

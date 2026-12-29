@@ -142,6 +142,30 @@ export const COMMITTEE_EMPTY = {
 export const COMMITTEE_INTRO =
   'Chaque agent écrit une affirmation vérifiable (un seuil de rendement total à une échéance). Le passage du soir la tranche une fois l’échéance passée, et le verdict ne se réécrit plus. Ce n’est jamais une idée à suivre.';
 
+/**
+ * D'où vient la variation de valeur (`/fund/attribution`, F172). Deux effets
+ * qui s'additionnent : le COURS du titre, et le CHANGE de sa devise contre
+ * l'euro. Aucun mot de jugement : la décomposition dit d'où, jamais si c'est bien.
+ */
+export const FUND_ATTRIBUTION_TITLE = 'D’où vient la variation de valeur';
+
+export const FUND_ATTRIBUTION_INTRO =
+  'Séance par séance, la variation de valeur en euros de chaque ligne fictive est séparée en deux : ce qu’a fait le cours du titre dans sa devise, et ce qu’a fait le change de cette devise contre l’euro. Une ligne en euros n’a pas d’effet de change.';
+
+/** Les quatre raisons d'une séance non décomposée (`pnl_attribution`). */
+export const FUND_ATTRIBUTION_REASONS = {
+  no_previous_session: 'première séance de la ligne, rien à quoi la comparer',
+  missing_price: 'clôture absente',
+  missing_fx: 'taux de change absent',
+  missing_quantity: 'quantité absente',
+};
+
+export const FUND_ATTRIBUTION_EMPTY = {
+  title: 'Aucune ligne valorisée',
+  detail:
+    'La base a répondu : aucune ligne du livre n’a encore de valorisation, donc rien à décomposer.',
+};
+
 export const FUND_STATES = {
   unreachable: {
     title: 'Base du livre injoignable',

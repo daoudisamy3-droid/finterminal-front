@@ -301,6 +301,13 @@ export async function fetchFundScorecard() {
   return data;
 }
 
+// D'où vient la variation de valeur du livre (F172) : effet du cours et effet
+// du change, ligne par ligne. Même enveloppe de refus, toujours 200.
+export async function fetchFundAttribution() {
+  const { data } = await apiClient.get('/api/v1/fund/attribution');
+  return data;
+}
+
 // Le journal des propositions, du plus récent au plus ancien. Aucun paramètre :
 // le `limit` par défaut du back (100) est celui qu'on veut, et `window.truncated`
 // dit la coupe s'il y en a une.

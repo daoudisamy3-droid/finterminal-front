@@ -1,0 +1,298 @@
+{
+  "_provenance": "route reelle du back sur base SQLite d'exemple, fixing BCE simule qui bouge, voir gen_fund_attribution_2026_12_29.py",
+  "lignes": {
+    "source": "fund_attribution",
+    "data": {
+      "as_of": "2026-12-28",
+      "lines": [
+        {
+          "position_id": 1,
+          "symbol": "EXA",
+          "currency": "USD",
+          "summary": {
+            "sessions": 5,
+            "attributed": 4,
+            "unavailable": [
+              {
+                "session_date": "2026-11-09",
+                "reason": "no_previous_session"
+              }
+            ],
+            "price_effect_eur": 109.48569305091044,
+            "fx_effect_eur": 19.98799115961588,
+            "change_eur": 129.47368421052613,
+            "max_abs_residual_eur": 2.078337502098293e-13,
+            "residual_tolerance_eur": 1e-09,
+            "all_close": true
+          },
+          "sessions": [
+            {
+              "session_date": "2026-11-09",
+              "previous_session_date": null,
+              "quantity": null,
+              "close_native": null,
+              "previous_close_native": null,
+              "fx_rate_to_eur": null,
+              "previous_fx_rate_to_eur": null,
+              "value_eur": null,
+              "previous_value_eur": null,
+              "change_eur": null,
+              "price_effect_eur": null,
+              "fx_effect_eur": null,
+              "cross_term_eur": null,
+              "residual_eur": null,
+              "closes": null,
+              "unavailable_reason": "no_previous_session"
+            },
+            {
+              "session_date": "2026-11-10",
+              "previous_session_date": "2026-11-09",
+              "quantity": 11.6,
+              "close_native": 104.0,
+              "previous_close_native": 100.0,
+              "fx_rate_to_eur": 0.8695652173913044,
+              "previous_fx_rate_to_eur": 0.8620689655172414,
+              "value_eur": 1049.0434782608695,
+              "previous_value_eur": 1000.0000000000001,
+              "change_eur": 49.04347826086939,
+              "price_effect_eur": 40.0,
+              "fx_effect_eur": 9.0434782608696,
+              "cross_term_eur": 0.3478260869565231,
+              "residual_eur": -2.078337502098293e-13,
+              "closes": true,
+              "unavailable_reason": null
+            },
+            {
+              "session_date": "2026-11-11",
+              "previous_session_date": "2026-11-10",
+              "quantity": 11.6,
+              "close_native": 103.0,
+              "previous_close_native": 104.0,
+              "fx_rate_to_eur": 0.8547008547008548,
+              "previous_fx_rate_to_eur": 0.8695652173913044,
+              "value_eur": 1021.1965811965813,
+              "previous_value_eur": 1049.0434782608695,
+              "change_eur": -27.846897064288214,
+              "price_effect_eur": -10.08695652173913,
+              "fx_effect_eur": -17.759940542549256,
+              "cross_term_eur": 0.17242660720921607,
+              "residual_eur": 1.7408297026122455e-13,
+              "closes": true,
+              "unavailable_reason": null
+            },
+            {
+              "session_date": "2026-11-12",
+              "previous_session_date": "2026-11-11",
+              "quantity": 11.6,
+              "close_native": 108.0,
+              "previous_close_native": 103.0,
+              "fx_rate_to_eur": 0.8620689655172414,
+              "previous_fx_rate_to_eur": 0.8547008547008548,
+              "value_eur": 1080.0,
+              "previous_value_eur": 1021.1965811965813,
+              "change_eur": 58.80341880341871,
+              "price_effect_eur": 49.572649572649574,
+              "fx_effect_eur": 9.230769230769212,
+              "cross_term_eur": 0.4273504273504265,
+              "residual_eur": -7.815970093361102e-14,
+              "closes": true,
+              "unavailable_reason": null
+            },
+            {
+              "session_date": "2026-11-13",
+              "previous_session_date": "2026-11-12",
+              "quantity": 11.6,
+              "close_native": 111.0,
+              "previous_close_native": 108.0,
+              "fx_rate_to_eur": 0.8771929824561404,
+              "previous_fx_rate_to_eur": 0.8620689655172414,
+              "value_eur": 1129.4736842105262,
+              "previous_value_eur": 1080.0,
+              "change_eur": 49.473684210526244,
+              "price_effect_eur": 30.0,
+              "fx_effect_eur": 19.473684210526322,
+              "cross_term_eur": 0.5263157894736843,
+              "residual_eur": -7.815970093361102e-14,
+              "closes": true,
+              "unavailable_reason": null
+            }
+          ]
+        },
+        {
+          "position_id": 2,
+          "symbol": "EXE.PA",
+          "currency": "EUR",
+          "summary": {
+            "sessions": 5,
+            "attributed": 4,
+            "unavailable": [
+              {
+                "session_date": "2026-11-09",
+                "reason": "no_previous_session"
+              }
+            ],
+            "price_effect_eur": 30.00000000000007,
+            "fx_effect_eur": 0.0,
+            "change_eur": 30.0,
+            "max_abs_residual_eur": 7.105427357601002e-14,
+            "residual_tolerance_eur": 1e-09,
+            "all_close": true
+          },
+          "sessions": [
+            {
+              "session_date": "2026-11-09",
+              "previous_session_date": null,
+              "quantity": null,
+              "close_native": null,
+              "previous_close_native": null,
+              "fx_rate_to_eur": null,
+              "previous_fx_rate_to_eur": null,
+              "value_eur": null,
+              "previous_value_eur": null,
+              "change_eur": null,
+              "price_effect_eur": null,
+              "fx_effect_eur": null,
+              "cross_term_eur": null,
+              "residual_eur": null,
+              "closes": null,
+              "unavailable_reason": "no_previous_session"
+            },
+            {
+              "session_date": "2026-11-10",
+              "previous_session_date": "2026-11-09",
+              "quantity": 25.0,
+              "close_native": 40.5,
+              "previous_close_native": 40.0,
+              "fx_rate_to_eur": 1.0,
+              "previous_fx_rate_to_eur": 1.0,
+              "value_eur": 1012.5,
+              "previous_value_eur": 1000.0,
+              "change_eur": 12.5,
+              "price_effect_eur": 12.5,
+              "fx_effect_eur": 0.0,
+              "cross_term_eur": 0.0,
+              "residual_eur": 0.0,
+              "closes": true,
+              "unavailable_reason": null
+            },
+            {
+              "session_date": "2026-11-11",
+              "previous_session_date": "2026-11-10",
+              "quantity": 25.0,
+              "close_native": 39.8,
+              "previous_close_native": 40.5,
+              "fx_rate_to_eur": 1.0,
+              "previous_fx_rate_to_eur": 1.0,
+              "value_eur": 994.9999999999999,
+              "previous_value_eur": 1012.5,
+              "change_eur": -17.500000000000114,
+              "price_effect_eur": -17.50000000000007,
+              "fx_effect_eur": 0.0,
+              "cross_term_eur": -0.0,
+              "residual_eur": -4.263256414560601e-14,
+              "closes": true,
+              "unavailable_reason": null
+            },
+            {
+              "session_date": "2026-11-12",
+              "previous_session_date": "2026-11-11",
+              "quantity": 25.0,
+              "close_native": 41.0,
+              "previous_close_native": 39.8,
+              "fx_rate_to_eur": 1.0,
+              "previous_fx_rate_to_eur": 1.0,
+              "value_eur": 1025.0,
+              "previous_value_eur": 994.9999999999999,
+              "change_eur": 30.000000000000114,
+              "price_effect_eur": 30.00000000000007,
+              "fx_effect_eur": 0.0,
+              "cross_term_eur": 0.0,
+              "residual_eur": 4.263256414560601e-14,
+              "closes": true,
+              "unavailable_reason": null
+            },
+            {
+              "session_date": "2026-11-13",
+              "previous_session_date": "2026-11-12",
+              "quantity": 25.0,
+              "close_native": 41.2,
+              "previous_close_native": 41.0,
+              "fx_rate_to_eur": 1.0,
+              "previous_fx_rate_to_eur": 1.0,
+              "value_eur": 1030.0,
+              "previous_value_eur": 1025.0,
+              "change_eur": 5.0,
+              "price_effect_eur": 5.000000000000071,
+              "fx_effect_eur": 0.0,
+              "cross_term_eur": 0.0,
+              "residual_eur": -7.105427357601002e-14,
+              "closes": true,
+              "unavailable_reason": null
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "sessions": 10,
+        "attributed": 8,
+        "unavailable": [
+          {
+            "session_date": "2026-11-09",
+            "reason": "no_previous_session"
+          },
+          {
+            "session_date": "2026-11-09",
+            "reason": "no_previous_session"
+          }
+        ],
+        "price_effect_eur": 139.48569305091053,
+        "fx_effect_eur": 19.98799115961588,
+        "change_eur": 159.47368421052613,
+        "max_abs_residual_eur": 2.078337502098293e-13,
+        "residual_tolerance_eur": 1e-09,
+        "all_close": true
+      },
+      "convention": {
+        "price_effect": "quantite x (P(t) - P(t-1)) x R(t-1)",
+        "fx_effect": "quantite x P(t) x (R(t) - R(t-1))",
+        "fx_rate_meaning": "euros par unite de devise (il MULTIPLIE)",
+        "cross_term_belongs_to": "fx_effect",
+        "residual_is_zero_by_construction": true
+      }
+    },
+    "family": "fund"
+  },
+  "vide": {
+    "source": "fund_attribution",
+    "data": {
+      "as_of": "2026-12-28",
+      "lines": [],
+      "totals": {
+        "sessions": 0,
+        "attributed": 0,
+        "unavailable": [],
+        "price_effect_eur": null,
+        "fx_effect_eur": null,
+        "change_eur": null,
+        "max_abs_residual_eur": null,
+        "residual_tolerance_eur": 1e-09,
+        "all_close": null
+      },
+      "convention": {
+        "price_effect": "quantite x (P(t) - P(t-1)) x R(t-1)",
+        "fx_effect": "quantite x P(t) x (R(t) - R(t-1))",
+        "fx_rate_meaning": "euros par unite de devise (il MULTIPLIE)",
+        "cross_term_belongs_to": "fx_effect",
+        "residual_is_zero_by_construction": true
+      }
+    },
+    "family": "fund"
+  },
+  "unreachable": {
+    "source": "none",
+    "data": {
+      "unavailable_reason": "store_unreachable"
+    },
+    "family": "fund"
+  }
+}

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import {
+  fetchFundAttribution,
   fetchFundBook,
   fetchFundCommittee,
   fetchFundCommitteeRanking,
@@ -63,6 +64,19 @@ export function useFundCommitteeRanking() {
   return useQuery({
     queryKey: ['fund', 'committee', 'ranking'],
     queryFn: fetchFundCommitteeRanking,
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
+/**
+ * La décomposition prix / change (F172). Son propre hook : elle ne relit que
+ * la base, et une panne du tableau de bord (qui relit la référence) ne doit
+ * pas la faire tomber. Elle ne bouge qu'avec le job du soir : 30 min.
+ */
+export function useFundAttribution() {
+  return useQuery({
+    queryKey: ['fund', 'attribution'],
+    queryFn: fetchFundAttribution,
     staleTime: 30 * 60 * 1000,
   });
 }
