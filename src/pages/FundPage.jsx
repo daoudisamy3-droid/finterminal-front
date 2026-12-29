@@ -4,6 +4,9 @@ import { LoadingSkeleton } from '../components/ui';
 import {
   COMMITTEE_EMPTY,
   COMMITTEE_INTRO,
+  FUND_ATTRIBUTION_EMPTY,
+  FUND_ATTRIBUTION_INTRO,
+  FUND_ATTRIBUTION_TITLE,
   FUND_JOURNAL_EMPTY,
   FUND_NOT_A_PORTFOLIO,
   FUND_PAGE_TITLE,
@@ -13,6 +16,7 @@ import {
   FUND_STATES,
 } from '../components/fund/fundLabels';
 import {
+  useFundAttribution,
   useFundBook,
   useFundCommittee,
   useFundCommitteeRanking,
@@ -22,6 +26,7 @@ import {
 } from '../hooks/useFundBook';
 import { proposalsView, refusalsView } from '../utils/fundProposals';
 import { committeeView, rankingView, scoresView } from '../utils/fundCommittee';
+import { attributionView } from '../utils/fundAttribution';
 import {
   FUND_EMPTY,
   FUND_FAILED,
@@ -36,8 +41,8 @@ import {
 /**
  * Page « Fonds » — le livre FICTIF de l'équipe et son tableau de bord.
  *
- * Six routes du back : le livre (`/fund/book`, `/fund/scorecard`,
- * `/fund/proposals`) et le comité noté (`/fund/committee`,
+ * Sept routes du back : le livre (`/fund/book`, `/fund/scorecard`,
+ * `/fund/attribution`, `/fund/proposals`) et le comité noté (`/fund/committee`,
  * `/fund/committee/scores`, `/fund/committee/ranking`). Seule une affirmation
  * à l'état `frozen` affiche un verdict (`utils/fundCommittee.js`).
  *
@@ -86,12 +91,14 @@ export default function FundPage({ panel = 'livre' }) {
   );
 }
 
-/** Livre fictif : `/fund/scorecard` et `/fund/book`, et elles seules. */
+/** Livre fictif : `/fund/scorecard`, `/fund/book` et `/fund/attribution`, et elles seules. */
 function BookPanel() {
   const book = useFundBook();
   const score = useFundScorecard();
+  const attribution = useFundAttribution();
   const bookV = bookView(book.data, book);
   const scoreV = scorecardView(score.data, score);
+  const attributionV = attributionView(attribution.data, attribution);
   return (
     <>
       <section>
@@ -103,6 +110,78 @@ function BookPanel() {
         <h2 className="text-base font-semibold mb-3">Lignes du livre</h2>
         <Book view={bookV} />
       </section>
+
+      <section aria-labelledby="fonds-attribution">
+        <h2 id="fonds-attribution" className="text-base font-semibold">{FUND_ATTRIBUTION_TITLE}</h2>
+        <p className="text-xs text-text-secondary mt-1 mb-3">{FUND_ATTRIBUTION_INTRO}</p>
+        <Attribution view={attributionV} />
+      </section>
+    </>
+  );
+}
+
+/** Effet du cours et effet du change, ligne par ligne, dans l'ordre servi. Aucune teinte. */
+function Attribution({ view }) {
+  if (view.state !== FUND_READY) {
+    return <NonContent view={view} emptyState={FUND_ATTRIBUTION_EMPTY} />;
+  }
+  const { totals } = view;
+  return (
+    <div className="space-y-3">
+      <div className="bg-bg-card border border-border rounded-card p-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <Figure label="Variation de valeur" value={totals.change}
+          sub={view.asOf ? `calculée au ${view.asOf}` : null} />
+        <Figure label="dont effet du cours" value={totals.price} />
+        <Figure label="dont effet du change" value={totals.fx} />
+        <Figure label="Séances décomposées" value={totals.sessions} />
+      </div>
+      {view.closure && <p className="text-xs text-text-secondary">{view.closure}</p>}
+      <div className="overflow-x-auto border border-border rounded-card">
+        <table className="w-full text-sm">
+          <thead className="bg-bg-card text-text-secondary text-xs">
+            <tr>
+              {['Titre', 'Devise', 'Séances', 'Effet du cours', 'Effet du change', 'Variation'].map((h) => (
+                <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {view.lines.map((line) => (
+              <AttributionRow key={line.key} line={line} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xxs text-text-tertiary">
+        Montants en euros. « Séances » : décomposées sur valorisées.
+        {view.convention ? ` ${view.convention}` : ''}
+      </p>
+    </div>
+  );
+}
+
+function AttributionRow({ line }) {
+  return (
+    <>
+      <tr className="border-t border-border align-top">
+        <td className="px-3 py-2 font-mono">{line.symbol}</td>
+        <td className="px-3 py-2 font-mono">{line.currency}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">
+          {line.sessions}
+          {line.window && <span className="block text-xxs text-text-tertiary font-sans">{line.window}</span>}
+        </td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{line.price}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{line.fx}</td>
+        <td className="px-3 py-2 font-mono font-tabular whitespace-nowrap">{line.change}</td>
+      </tr>
+      {(line.unavailable || line.closure) && (
+        <tr>
+          <td colSpan={6} className="px-3 pb-2 text-xs text-text-secondary">
+            {line.unavailable && <span className="block">{line.unavailable}</span>}
+            {line.closure && <span className="block text-text-primary">{line.closure}</span>}
+          </td>
+        </tr>
+      )}
     </>
   );
 }

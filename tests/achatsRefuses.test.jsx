@@ -13,6 +13,7 @@ vi.mock('../src/hooks/useFundBook', () => ({
   useFundProposals: () => query,
   useFundBook: () => ({ isLoading: true }),
   useFundScorecard: () => ({ isLoading: true }),
+  useFundAttribution: () => ({ isLoading: true }),
   useFundCommittee: () => ({ isLoading: true }),
   useFundCommitteeScores: () => ({ isLoading: true }),
   useFundCommitteeRanking: () => ({ isLoading: true }),
