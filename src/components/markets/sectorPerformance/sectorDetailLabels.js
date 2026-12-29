@@ -18,7 +18,8 @@ export const FREQUENCY_LABELS = {
 };
 
 // `ecb` : une devise en détail se lit sur les taux de référence de la BCE (F179).
-export const SOURCE_LABELS = { yfinance: 'Yahoo Finance', ecb: 'BCE' };
+// `world_bank` : la référence mensuelle d'une matière première (F180).
+export const SOURCE_LABELS = { yfinance: 'Yahoo Finance', ecb: 'BCE', world_bank: 'Banque mondiale' };
 
 // Toute la réponse sans chiffre (`source: "none"`).
 export const DETAIL_REASON_LABELS = {

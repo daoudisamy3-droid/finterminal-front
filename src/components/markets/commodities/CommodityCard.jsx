@@ -7,7 +7,9 @@ import { commodityQuote } from '../../../utils/commodityUnits';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
-export default function CommodityCard({ commodityKey, item }) {
+// `onOpen(code)` : le nom ouvre le détail du contrat (F180). Sans lui, le nom
+// reste un texte.
+export default function CommodityCard({ commodityKey, item, onOpen = null, open = false }) {
   const C = useMarketColors();
   // Z4-8 / Z4-9 : unité mesurée par symbole servi, division par 100 sur la
   // seule devise USX (jamais sur le nom de la matière).
@@ -35,7 +37,19 @@ export default function CommodityCard({ commodityKey, item }) {
             className="text-[14px] font-medium"
             style={{ color: C.textPrimary }}
           >
-            {label}
+            {onOpen ? (
+              <button
+                type="button"
+                aria-pressed={open}
+                onClick={() => onOpen(commodityKey)}
+                className="underline decoration-dotted underline-offset-2 text-left"
+                title="Ouvrir le détail du contrat et la référence mensuelle de la Banque mondiale"
+              >
+                {label}
+              </button>
+            ) : (
+              label
+            )}
           </div>
           <div
             className="text-[10px] font-mono mt-0.5"
