@@ -367,6 +367,8 @@ function Variables({ list }) {
   );
 }
 
+const capitalizeFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export function AltmanBlock({ detail, source = SEC_SOURCE_LINE }) {
   const { z, z2 } = detail.altman;
   return (
@@ -375,6 +377,7 @@ export function AltmanBlock({ detail, source = SEC_SOURCE_LINE }) {
         <div className="space-y-2 min-w-0">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary">Z d’origine (1968)</div>
           <ScoreValue score={z} />
+          {z.reconstructed && <p className="text-xs text-text-secondary">{capitalizeFirst(z.reconstructed)}</p>}
           {z.position && <p className="text-xs text-text-secondary">{z.position}</p>}
           <Variables list={z.variables} />
           {z.price && (
@@ -392,6 +395,7 @@ export function AltmanBlock({ detail, source = SEC_SOURCE_LINE }) {
         <div className="space-y-2 min-w-0">
           <div className="text-xxs uppercase tracking-wider text-text-tertiary">Z″ (1995)</div>
           <ScoreValue score={z2} />
+          {z2.reconstructed && <p className="text-xs text-text-secondary">{capitalizeFirst(z2.reconstructed)}</p>}
           {z2.position && <p className="text-xs text-text-secondary">{z2.position}</p>}
           <Variables list={z2.variables} />
           {z2.population && (
@@ -400,6 +404,9 @@ export function AltmanBlock({ detail, source = SEC_SOURCE_LINE }) {
           <Reference thresholds={z2.thresholds} reference={z2.reference} />
         </div>
       </div>
+      {detail.altman.reconstructionRule && (
+        <p className="text-xxs text-text-tertiary leading-relaxed mt-3">{detail.altman.reconstructionRule}</p>
+      )}
     </RiskCard>
   );
 }

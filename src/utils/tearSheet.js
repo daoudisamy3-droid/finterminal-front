@@ -48,6 +48,7 @@ import {
 import { qualityReasonLabel, statusLabel } from '../components/quality/labels.js';
 import { marketStateText } from './marketState.js';
 import { missingInputsText } from './missingInputs.js';
+import { reconstructedNote } from './reconstructedInputs.js';
 import { HISTORY_TRUNCATED } from './truncatedHistory.js';
 import { yearRangeNote } from './yearRange.js';
 
@@ -129,6 +130,12 @@ function notesFor(concept, e) {
   }
   if (concept === 'piotroski' && !isMissing(e.value)) {
     const n = PIOTROSKI_EVALUATED(e.criteria_evaluated, e.criteria_total);
+    if (n) notes.push(n);
+  }
+  if (concept === 'altman_z' && !isMissing(e.value)) {
+    // F178 (back D33) : EOG ne publie pas son total des dettes, le Z″ le lit
+    // reconstruit. Liste vide ou absente (avant D33) : rien.
+    const n = reconstructedNote(e.reconstructed_inputs);
     if (n) notes.push(n);
   }
   if (concept === 'net_debt_to_ebitda' && typeof e.value === 'number' && e.value < 0) {
