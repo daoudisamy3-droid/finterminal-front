@@ -30,6 +30,17 @@ import {
   sortLabel,
 } from './globalScreenerLabels';
 import { formatNumber } from '../../utils/format';
+import ActivityExclusionBlock from './ActivityExclusionBlock';
+import {
+  activityExclusionView,
+  exclusionPaginationLine,
+} from '../../utils/activityExclusion';
+import {
+  EXCLUSION_CONTROL_HINT,
+  EXCLUSION_CONTROL_LABEL,
+  METHODOLOGY_CHOICES,
+  methodologyLabel,
+} from './activityExclusionLabels';
 
 /**
  * PRÉSÉLECTION MONDIALE — l'écran de `/api/v1/screener/global`.
@@ -140,6 +151,10 @@ export default function GlobalScreenerPanel() {
   const [sorting, setSorting] = useState({ sort: 'market_cap', order: 'desc' });
   const [offset, setOffset] = useState(0);
   const [limit, setLimit] = useState(50);
+  // F175 : '' = case décochée ; sinon la méthodologie envoyée en
+  // `exclude_activities`. Le plafond de page avec la case (100) n'est PAS
+  // recopié ici : le back le refuse en 422 avec sa raison, que l'écran rend.
+  const [excludeActivities, setExcludeActivities] = useState('');
 
   const { data: rawOptions } = useGlobalScreenerOptions();
   const options = useMemo(() => optionsView(rawOptions), [rawOptions]);
@@ -161,8 +176,9 @@ export default function GlobalScreenerPanel() {
     next.order = sorting.order;
     next.limit = limit;
     if (offset > 0) next.offset = offset;
+    if (excludeActivities) next.exclude_activities = excludeActivities;
     return next;
-  }, [scope, bounds, sorting, limit, offset]);
+  }, [scope, bounds, sorting, limit, offset, excludeActivities]);
 
   const { data, isLoading, isError, isFetching } = useGlobalScreener(params);
 
@@ -182,6 +198,8 @@ export default function GlobalScreenerPanel() {
   const items = useMemo(() => itemsView(payload), [payload]);
   const zero = useMemo(() => zeroView(payload), [payload]);
   const pagination = useMemo(() => paginationView(payload), [payload]);
+  const exclusion = useMemo(() => activityExclusionView(payload), [payload]);
+  const exclusionLine = useMemo(() => exclusionPaginationLine(payload), [payload]);
   const deadLine = useMemo(() => deadValuesLine(options), [options]);
   const refused = useMemo(() => refusedGroups(options), [options]);
 
@@ -201,6 +219,39 @@ export default function GlobalScreenerPanel() {
     setBounds({});
     setOffset(0);
   };
+
+  // Le pied de page : la ligne de pagination (celle des lignes de la SOURCE
+  // quand la case est cochée) et les deux boutons. Il reste là quand la case a
+  // retiré toute la page, sinon on ne pourrait plus passer à la suivante.
+  const pageFooter = (
+    <div className="flex items-center justify-between gap-3 flex-wrap">
+      <p className="text-xxs text-text-tertiary">
+        {exclusionLine ?? pagination.line}
+        {items.subUnitQuotes > 0 &&
+          ` · ${formatNumber(items.subUnitQuotes, 0)} ligne(s) cotée(s) en sous-unité, dont la capitalisation porte l’unité majeure mesurée`}
+        {items.unmeasuredCapUnits > 0 &&
+          ` · ${formatNumber(items.unmeasuredCapUnits, 0)} ligne(s) dont l’unité de capitalisation est reprise de la devise de cotation, non mesurée`}
+      </p>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          disabled={!pagination.hasPrevious}
+          onClick={() => setOffset((current) => Math.max(0, current - limit))}
+          className="px-2 py-1 rounded-badge text-xxs text-text-secondary border border-border disabled:opacity-40"
+        >
+          Précédent
+        </button>
+        <button
+          type="button"
+          disabled={!pagination.hasNext}
+          onClick={() => setOffset((current) => current + limit)}
+          className="px-2 py-1 rounded-badge text-xxs text-text-secondary border border-border disabled:opacity-40"
+        >
+          Suivant
+        </button>
+      </div>
+    </div>
+  );
 
   const handleSort = (field) => {
     setSorting((current) =>
@@ -339,6 +390,43 @@ export default function GlobalScreenerPanel() {
               className={SELECT_CLASS}
             />
           </label>
+        </div>
+
+        {/* F175 — LA CASE DES ACTIVITÉS EXCLUES. Une méthodologie à la fois,
+            jamais les deux mêlées : la route n'en accepte qu'une. */}
+        <div className="space-y-1">
+          <div className="flex items-center gap-3 flex-wrap">
+            <label className="inline-flex items-center gap-2 text-xs text-text-primary">
+              <input
+                type="checkbox"
+                checked={Boolean(excludeActivities)}
+                onChange={(event) => {
+                  setExcludeActivities(event.target.checked ? METHODOLOGY_CHOICES[0] : '');
+                  setOffset(0);
+                }}
+              />
+              {EXCLUSION_CONTROL_LABEL}
+            </label>
+            <select
+              aria-label="Méthodologie des activités exclues"
+              value={excludeActivities || METHODOLOGY_CHOICES[0]}
+              disabled={!excludeActivities}
+              onChange={(event) => {
+                setExcludeActivities(event.target.value);
+                setOffset(0);
+              }}
+              className="h-8 bg-bg border border-border rounded-badge px-2 text-xs text-text-primary disabled:opacity-40"
+            >
+              {METHODOLOGY_CHOICES.map((code) => (
+                <option key={code} value={code}>
+                  {methodologyLabel(code)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="text-xxs text-text-tertiary leading-relaxed">
+            {EXCLUSION_CONTROL_HINT}
+          </p>
         </div>
 
         {/* LE TRI PEUT PORTER SUR UN CRITÈRE DONT LA VALEUR N'EST PAS SERVIE.
@@ -572,8 +660,26 @@ export default function GlobalScreenerPanel() {
             </section>
           )}
 
+          {/* F175 — CE QUE LA CASE A RETIRÉ, NOMMÉ LIGNE À LIGNE. */}
+          <ActivityExclusionBlock view={exclusion} />
+
           {/* LA LISTE, OU LA RAISON DE SON VIDE. */}
-          {items.count === 0 ? (
+          {exclusion && exclusion.allRemoved ? (
+            // La source a rendu des lignes et la case les a TOUTES retirées :
+            // ni un zéro de la source, ni une page vide sans raison.
+            <div className="space-y-3">
+              <div className="bg-bg-card border border-border rounded-card p-6 text-center space-y-2">
+                <SearchX size={22} className="text-text-tertiary mx-auto" />
+                <p className="text-sm text-text-secondary">
+                  Toutes les lignes de cette page ont été retirées par la case
+                </p>
+                <p className="text-xxs text-text-tertiary">
+                  Elles sont nommées ci-dessus ; la page suivante reprend après elles.
+                </p>
+              </div>
+              {pageFooter}
+            </div>
+          ) : items.count === 0 ? (
             <div className="bg-bg-card border border-border rounded-card p-6 text-center space-y-2">
               <SearchX size={22} className="text-text-tertiary mx-auto" />
               <p className="text-sm text-text-secondary">
@@ -614,35 +720,7 @@ export default function GlobalScreenerPanel() {
               {/* LES UNITÉS DE LA PAGE, COMPTÉES. Une capitalisation dont
                   l'unité majeure n'a pas été mesurée n'est pas une erreur :
                   c'est l'état de la mesure, et il se dit. */}
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <p className="text-xxs text-text-tertiary">
-                  {pagination.line}
-                  {items.subUnitQuotes > 0 &&
-                    ` · ${formatNumber(items.subUnitQuotes, 0)} ligne(s) cotée(s) en sous-unité, dont la capitalisation porte l’unité majeure mesurée`}
-                  {items.unmeasuredCapUnits > 0 &&
-                    ` · ${formatNumber(items.unmeasuredCapUnits, 0)} ligne(s) dont l’unité de capitalisation est reprise de la devise de cotation, non mesurée`}
-                </p>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={!pagination.hasPrevious}
-                    onClick={() =>
-                      setOffset((current) => Math.max(0, current - limit))
-                    }
-                    className="px-2 py-1 rounded-badge text-xxs text-text-secondary border border-border disabled:opacity-40"
-                  >
-                    Précédent
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!pagination.hasNext}
-                    onClick={() => setOffset((current) => current + limit)}
-                    className="px-2 py-1 rounded-badge text-xxs text-text-secondary border border-border disabled:opacity-40"
-                  >
-                    Suivant
-                  </button>
-                </div>
-              </div>
+              {pageFooter}
             </>
           )}
 
