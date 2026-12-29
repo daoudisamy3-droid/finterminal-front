@@ -383,6 +383,13 @@ export async function fetchMarketsCommodities() {
   return data;
 }
 
+// Une matière première en détail (F180, back R89-3b) : `code` en « BRENT ».
+// Hors des neuf, la route répond 422 : ce n'est pas un état vide.
+export async function fetchMarketsCommodityDetail(code) {
+  const { data } = await apiClient.get(`/api/v1/markets/commodities/${encodeURIComponent(code)}`);
+  return data;
+}
+
 // Cours mensuels de la Banque mondiale (« Pink Sheet »). Les trois routes
 // répondent toujours 200 : `source: "none"` porte la raison. Le catalogue est
 // sans les points ; les notes ne sont rattachées à aucune série.

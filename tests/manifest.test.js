@@ -228,7 +228,9 @@ describe('couverture des routes (F2-k)', () => {
     // à l'écran dans le même lot, lue par Portefeuille › Synthèse (164 → 165).
     // F179 (2026-12-29) : `/markets/forex/{pair}` (back #1498) entre au gel ET à
     // l'écran dans le même lot, lue par Marchés › Devises au clic (165 → 166).
-    expect(out).toContain('affichees : 166 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F180 (2026-12-29) : `/markets/commodities/{symbol}` (back #1501) entre au
+    // gel ET à l'écran dans le même lot, lue par Matières premières au clic (166 → 167).
+    expect(out).toContain('affichees : 167 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

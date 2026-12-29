@@ -444,8 +444,10 @@ export const NAV = [
         key: 'matieres',
         label: 'Matières premières',
         screens: [{ path: '/markets', panel: 'commodities' }],
+        // /commodities/{symbol} : un contrat en détail, au clic (F180).
         backRoutes: [
           get(`${M}/commodities`),
+          get(`${M}/commodities/{symbol}`),
           get(`${P}/macro-context`),
           get(`${MA}/commodities/pink-sheet`),
           get(`${MA}/commodities/pink-sheet/series`),

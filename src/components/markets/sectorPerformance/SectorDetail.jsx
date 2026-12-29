@@ -24,7 +24,9 @@ export function Block({ title, line, children }) {
 
 // `formatLabel` : l'axe abrège la date en mois, l'infobulle la dit en entier
 // (F171-3, Z4-12) ; sans lui, la courbe mensuelle garde le libellé de l'axe.
-function Curve({ data, xKey, label, formatX, formatLabel = formatX, formatY }) {
+// Exportée pour la référence mensuelle d'une matière première (F180), tracée
+// dans son unité sur son propre graphique.
+export function Curve({ data, xKey, label, formatX, formatLabel = formatX, formatY }) {
   const C = useMarketColors();
   const tick = { fill: C.textTertiary, fontSize: 10 };
   return (
