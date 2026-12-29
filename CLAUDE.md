@@ -2387,6 +2387,12 @@ Constats Z2-7, Z2-11, Z2-12, Z3-7, Z6-10. `tests/affichageF171Lot5.test.jsx` (12
 - **Signaux publiés** : `RS_UNFILLED` (« (non renseigné) », la clé du décompte du back) sort des choix des quatre filtres, que le back refuse sur un champ vide ; son compte est une option grisée « Non renseigné : N signaux (non filtrable) ». Absente du jeu servi le 29/12 : le test l'ajoute à un corps réel.
 - **Rail Univers** : `railPositionTitle` (`unvaluedLine.js`) met « non valorisée : … » (court de `UNVALUED_REASONS`) dans l'infobulle d'une position sans valorisation ; le « — » reste.
 
+### Petits libellés de l'audit, lot 6 (F171-6)
+
+Constat Z6-6. `tests/affichageF171Lot6.test.js` (4 tests). Règles :
+- **Rapport de division** : `splitRatioLabel` (`tickerData.js`) écrit « 3:2 », « 1,5:1 », jamais « 0.1:1 » ; un facteur sous 1 (chemin yfinance, regroupement servi `0.1`) se lit « 1:10 ». Valeur absente ou nulle = « — ». Corps FMP de NVDA gelé dans `scripts/fixtures/splits_nvda_2026_12_29.json` ; le chemin yfinance n'a aucun titre du panel servi ce jour-là, ses valeurs sont celles du test.
+- **EPS estimé de la frise** : `formatNumber(…, 2)`, plus de `toFixed`. Le troisième point du constat (prix d'introduction de l'agenda) était déjà réglé par F171-2 (Z1-17). Z6-9 (« Bn ») reste laissé : notation du dépôt entier, une décision de convention.
+
 ### Macro › Taux — taux directeurs et crédit de la BRI (back #1450)
 
 Deux sections après « Crédit », une route chacune, émise à l'affichage : `taux-directeurs` (`BisPolicyRatesSection.jsx`, `/macro/bis/policy-rates`) et `credit-pib` (`BisCreditSection.jsx`, `/macro/bis/credit`). Logique pure dans `utils/macroBis.js`, pièces communes dans `BisParts.jsx`, hooks `useMacroBis.js` (6 h : le back relit le fichier BRI une fois par jour). Fixture `macro_bis_2026_12_28.json` : sortie de la VRAIE route de la PR back sur les extraits réels des fichiers BRI de ses tests (`gen_macro_bis_2026_12_28.py`) — la route n'était pas en production. `tests/tauxBri.test.jsx`. Règles :

@@ -3,7 +3,7 @@ import { Calendar as CalendarIcon, Coins } from 'lucide-react';
 import { useTickerNextEarnings } from '../../hooks/useTickerNextEarnings';
 import { useTickerDividendsList } from '../../hooks/useTickerDividendsList';
 import { formatDateShort } from '../../utils/date';
-import { formatCurrency } from '../../utils/format';
+import { formatCurrency, formatNumber } from '../../utils/format';
 import {
   dayOf,
   daysFrom,
@@ -51,7 +51,7 @@ export default function EventsTimeline({ symbol, currency = null }) {
         label: 'Résultats trimestriels',
         sublabel: [
           nextEarnings.epsEstimated
-            ? `EPS estimé : ${nextEarnings.epsEstimated.toFixed(2)}`
+            ? `EPS estimé : ${formatNumber(nextEarnings.epsEstimated, 2)}`
             : null,
           nextEarnings.sourceNote,
         ]
