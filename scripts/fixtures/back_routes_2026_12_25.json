@@ -11,6 +11,7 @@
       "GET /api/v1/macro/us/treasury/{dataset} (PR back #1449, P25/R127, non fusionnée au 28/12/2026)"
     ],
     "ajout_manuel_cours_verifies": "F176 front (2026-12-29) : GET /api/v1/portfolio/close-check (PR back #1443, lot 20-2, get_close_check dans app.routes.portfolio sur main 4d022ae) ajoutee seule, lue par Portefeuille > Synthese.",
+    "ajout_manuel_devise_detail": "F179 front (2026-12-29) : GET /api/v1/markets/forex/{pair} (PR back #1498, R89-2d, fx_detail_route dans app.routes.discovery sur main f6282d5) ajoutee seule, lue par Marches > Devises. Regenere le 29/12, le gel entier passait de 173 a 180 routes : les autres restent aux lots qui les brancheront.",
     "ajout_manuel_banque_mondiale":"R131 front (2026-12-28) : les deux routes GET /api/v1/macro/world-bank/* lues sur l'application de la PR back #1451 (commit 46c803e, meme generateur), ajoutees seules. Le reste du gel est celui de 2c09252 : le back du 28/12 porte sept autres routes neuves, laissees aux lots qui les brancheront."
   },
   "api_route_count": 173,
@@ -379,6 +380,13 @@
       "path": "/api/v1/markets/forex",
       "name": "forex",
       "module": "app.routes.markets",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/forex/{pair}",
+      "name": "fx_detail_route",
+      "module": "app.routes.discovery",
       "include_in_schema": true
     },
     {

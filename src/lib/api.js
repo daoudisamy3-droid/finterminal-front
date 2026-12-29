@@ -371,6 +371,13 @@ export async function fetchMarketsForex() {
   return data;
 }
 
+// Une paire en détail sur les fixings BCE (F179, back R89-2d) : `pair` en
+// « EURUSD ». Une paire hors des dix répond 422 : ce n'est pas un état vide.
+export async function fetchMarketsForexDetail(pair) {
+  const { data } = await apiClient.get(`/api/v1/markets/forex/${encodeURIComponent(pair)}`);
+  return data;
+}
+
 export async function fetchMarketsCommodities() {
   const { data } = await apiClient.get('/api/v1/markets/commodities');
   return data;

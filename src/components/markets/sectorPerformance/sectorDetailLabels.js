@@ -12,9 +12,13 @@ export const MONTH_NAMES = [
 export const FREQUENCY_LABELS = {
   monthly: 'une valeur par mois',
   weekly: 'une valeur par semaine',
+  // Rendements glissants depuis R89-1c : la courbe garde une fin d'année civile
+  // par point, plus le mois le plus récent (`sampling` servi).
+  annual_last: 'une valeur par fin d’année, plus le dernier mois',
 };
 
-export const SOURCE_LABELS = { yfinance: 'Yahoo Finance' };
+// `ecb` : une devise en détail se lit sur les taux de référence de la BCE (F179).
+export const SOURCE_LABELS = { yfinance: 'Yahoo Finance', ecb: 'BCE' };
 
 // Toute la réponse sans chiffre (`source: "none"`).
 export const DETAIL_REASON_LABELS = {

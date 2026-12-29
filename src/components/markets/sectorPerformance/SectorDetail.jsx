@@ -8,7 +8,9 @@ import { monthDisplay, pct, sectorDetailView } from '../../../utils/sectorDetail
 import { formatNumber } from '../../../utils/format';
 import { useMarketColors } from '../colors';
 
-function Block({ title, line, children }) {
+// Les blocs sont exportés : une paire de devises en détail (F179) les reprend,
+// servie par le même moteur. Les titres par défaut sont ceux du secteur.
+export function Block({ title, line, children }) {
   return (
     <div className="rounded-card border border-border bg-bg-card p-3 space-y-2 min-w-0">
       <div>
@@ -47,9 +49,9 @@ function Curve({ data, xKey, label, formatX, formatLabel = formatX, formatY }) {
 const cell = 'py-1 pl-2 text-right font-mono font-tabular text-text-primary whitespace-nowrap';
 const head = 'py-1 pl-2 text-right font-normal text-text-tertiary';
 
-function Level({ view }) {
+export function Level({ view, title = 'Courbe (100 à la première séance)' }) {
   return (
-    <Block title="Courbe (100 à la première séance)" line={view.level.line}>
+    <Block title={title} line={view.level.line}>
       <p className="text-xs text-text-secondary">
         <span className="font-mono font-tabular text-base text-text-primary">{view.level.latest}</span> au {view.level.latestDate ?? '—'}
       </p>
@@ -65,9 +67,9 @@ function Level({ view }) {
   );
 }
 
-function Drawdown({ d }) {
+export function Drawdown({ d, title = 'Baisses depuis le plus haut' }) {
   return (
-    <Block title="Baisses depuis le plus haut" line={d.line}>
+    <Block title={title} line={d.line}>
       <p className="text-xs text-text-secondary">
         Pire baisse <span className="font-mono font-tabular text-text-primary">{d.max}</span>
         {d.peak && d.trough ? ` : du ${d.peak} au ${d.trough}` : ''}
@@ -89,7 +91,7 @@ function Drawdown({ d }) {
   );
 }
 
-function Rolling({ rows }) {
+export function Rolling({ rows, note = null }) {
   const [chosen, setChosen] = useState(null);
   const served = rows.filter((r) => r.points.length > 0);
   const current = served.find((r) => r.key === chosen) ?? served[0] ?? null;
@@ -127,6 +129,7 @@ function Rolling({ rows }) {
           </tbody>
         </table>
       </div>
+      {note && <p className="text-xxs text-text-tertiary">{note}</p>}
       {current && (
         <>
           <div className="flex flex-wrap gap-1" role="group" aria-label="Durée de la courbe">
@@ -161,7 +164,7 @@ function Rolling({ rows }) {
   );
 }
 
-function Months({ view }) {
+export function Months({ view }) {
   return (
     <Block title="Mois par mois du calendrier" line={view.returnsLine}>
       {view.seasonalityNote && <p className="text-xs text-text-secondary">{view.seasonalityNote}</p>}
@@ -197,7 +200,7 @@ function Months({ view }) {
   );
 }
 
-function Distribution({ d, line }) {
+export function Distribution({ d, line }) {
   if (!d) return null;
   const rows = [
     ['Mois mesurés', d.n ?? '—'],
