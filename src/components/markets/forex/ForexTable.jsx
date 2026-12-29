@@ -45,7 +45,9 @@ const COLUMNS = [
 
 const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' };
 
-export default function ForexTable({ data }) {
+// `onOpen(code)` : la paire ouvre son détail (F179). `codeOf(row)` rend le code
+// que la route du détail attend, ou `null` : le nom reste alors un texte.
+export default function ForexTable({ data, onOpen = null, openCode = null, codeOf = null }) {
   const C = useMarketColors();
   const [sortBy, setSortBy] = useState('percent_change');
   const [sortDir, setSortDir] = useState('desc');
@@ -136,7 +138,19 @@ export default function ForexTable({ data }) {
                 className="py-2 px-3 text-left text-[13px] font-medium"
                 style={{ color: C.textPrimary }}
               >
-                {row.name}
+                {onOpen && codeOf?.(row) ? (
+                  <button
+                    type="button"
+                    aria-pressed={openCode === codeOf(row)}
+                    onClick={() => onOpen(codeOf(row))}
+                    className="underline decoration-dotted underline-offset-2 hover:text-text-primary"
+                    title="Ouvrir le détail de la paire sur les fixings de la BCE depuis 1999"
+                  >
+                    {row.name}
+                  </button>
+                ) : (
+                  row.name
+                )}
               </td>
               <td className="py-2 px-3 text-right font-mono font-tabular text-[12px]" style={{ color: C.textPrimary }}>
                 {row.price !== null && row.price !== undefined

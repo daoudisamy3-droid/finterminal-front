@@ -41,7 +41,7 @@ export function seriesLine(block) {
   ].join(' · ');
 }
 
-const pairs = (block, keyName) =>
+export const pairs = (block, keyName) =>
   Array.isArray(block?.points)
     ? block.points.map(([when, value]) => ({ [keyName]: when, value: isNum(value) ? value : null }))
     : [];
@@ -51,7 +51,11 @@ function extreme(e) {
   return { value: pct(e.value_pct), month: monthDisplay(e.month) };
 }
 
-function rollingView(key, block) {
+// Depuis que la courbe ne garde qu'une fin d'année par point (`annual_last`),
+// le `n` servi compte les POINTS de la courbe (27 sur EUR/USD à 1 an), quand
+// `negative` compte TOUS les mois (154 sur 323, `months_computed`) : « 154 sur
+// 27 ». Le compte des mois prime ; sans lui (séries d'avant), `n` est ce compte.
+export function rollingView(key, block) {
   const reason = block?.unavailable_reason ?? null;
   return {
     key,
@@ -63,12 +67,12 @@ function rollingView(key, block) {
     max: extreme(block?.max),
     median: pct(block?.median_pct),
     negative: isNum(block?.negative) ? block.negative : null,
-    n: isNum(block?.n) ? block.n : null,
+    n: isNum(block?.months_computed) ? block.months_computed : isNum(block?.n) ? block.n : null,
     points: pairs(block, 'month'),
   };
 }
 
-function drawdownView(d) {
+export function drawdownView(d) {
   if (!d) return null;
   let recovery = null;
   if (d.recovered === true) recovery = `niveau d’avant la baisse retrouvé le ${dayDisplay(d.recovery_date)}`;
@@ -85,7 +89,7 @@ function drawdownView(d) {
   };
 }
 
-function monthRow(row) {
+export function monthRow(row) {
   const n = isNum(row?.n) ? row.n : null;
   return {
     month: row?.month ?? null,
@@ -99,7 +103,7 @@ function monthRow(row) {
   };
 }
 
-function distributionView(d) {
+export function distributionView(d) {
   if (!d) return null;
   const reason = d.unavailable_reason ?? null;
   return {

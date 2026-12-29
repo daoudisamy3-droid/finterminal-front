@@ -436,8 +436,9 @@ export const NAV = [
         key: 'devises',
         label: 'Devises',
         // /summary : l'exposition du portefeuille aux devises.
+        // /forex/{pair} : une paire en détail sur les fixings BCE, au clic (F179).
         screens: [{ path: '/markets', panel: 'forex' }],
-        backRoutes: [get(`${M}/forex`), get(`${P}/summary`)],
+        backRoutes: [get(`${M}/forex`), get(`${M}/forex/{pair}`), get(`${P}/summary`)],
       },
       {
         key: 'matieres',
