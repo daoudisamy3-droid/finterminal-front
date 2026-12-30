@@ -7,8 +7,10 @@ import { useMacroExtendedGroup, useMacroNetLiquidity } from '../../hooks/useMacr
 import { formatNumber } from '../../utils/format';
 import { formatDateShort } from '../../utils/date';
 import { groupView, netLiquidityHeadline, netLiquidityView } from '../../utils/macroExtended';
+import { detailKeyOf } from '../../utils/macroSeriesDetail';
 import { SECTION_INDICATORS } from './extendedLabels';
 import IndicatorTile from './IndicatorTile';
+import MacroSeriesDetail, { useOpenSeries } from './seriesDetail/MacroSeriesDetail';
 import SectionShell, { Card, SectionFooter, SectionSkeleton } from './SectionShell';
 import { useThemeColors } from '../../theme/useThemeColors';
 
@@ -86,6 +88,11 @@ export default function LiquiditySection({ id, title, visible }) {
     [query.data]
   );
   const longSeries = useMemo(() => (longQuery.data ? netLiquidityView(longQuery.data) : null), [longQuery.data]);
+
+  // F184 : une tuile ouvre sa série en détail (back R89-5b), sous la grille.
+  const openable = (view?.indicators ?? []).map((i) => detailKeyOf(i.key, 'liquidity')).filter(Boolean);
+  const [openKey, openSeries] = useOpenSeries(openable);
+  const openLabel = view?.indicators.find((i) => detailKeyOf(i.key, 'liquidity') === openKey)?.label ?? null;
 
   return (
     <SectionShell id={id} title={title} visible={visible} query={query} view={view} skeletonHeight={340}>
@@ -230,10 +237,29 @@ export default function LiquiditySection({ id, title, visible }) {
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
-            {view.indicators.map((indicator) => (
-              <IndicatorTile key={indicator.key} indicator={indicator} dense />
-            ))}
+            {view.indicators.map((indicator) => {
+              const detailKey = detailKeyOf(indicator.key, 'liquidity');
+              return (
+                <IndicatorTile
+                  key={indicator.key}
+                  indicator={indicator}
+                  dense
+                  onOpen={detailKey ? () => openSeries(detailKey) : null}
+                  open={detailKey !== null && detailKey === openKey}
+                />
+              );
+            })}
           </div>
+
+          {openable.length > 0 && (
+            <div className="text-xxs text-text-tertiary">
+              Un clic sur le nom d’une série ouvre son détail sur tout son historique FRED, ici même.
+            </div>
+          )}
+
+          {openKey && (
+            <MacroSeriesDetail key={openKey} seriesKey={openKey} label={openLabel} onClose={() => openSeries(null)} />
+          )}
 
           <SectionFooter
             source={view.source}

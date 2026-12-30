@@ -529,6 +529,8 @@ export const NAV = [
           get(`${MA}/us/extended`),
           get(`${MA}/us/gdpnow`),
           get(`${MA}/us/revisions/{series_key}`),
+          // Une série du cycle en détail, au clic sur son nom (F184, back R89-5b).
+          get(`${MA}/us/series/{series_key}/detail`),
           get(`${MA}/eurostat/{indicator}`),
         ],
       },
@@ -540,6 +542,8 @@ export const NAV = [
         backRoutes: [
           get(`${MA}/us/net-liquidity`),
           get(`${MA}/us/extended`),
+          // Une série de liquidité ou de stress en détail, au clic (F184, back R89-5b).
+          get(`${MA}/us/series/{series_key}/detail`),
           get(`${MA}/soma/holdings`),
           get(`${MA}/us/treasury/{dataset}`),
           get(`${MA}/us/regime/stress`),
