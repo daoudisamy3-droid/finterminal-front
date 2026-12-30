@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { useTickerFundamentalsAsOf } from '../../hooks/useTickerFundamentalsAsOf';
+import AsOfSection from '../../components/fundamentals/AsOfSection';
 import { useAccountsCurrency } from '../../hooks/useAccountsCurrency';
 import { useTickerFundamentals } from '../../hooks/useTickerFundamentals';
 import { useTickerFundamentalsLong } from '../../hooks/useTickerFundamentalsLong';
@@ -47,7 +49,36 @@ export default function FundamentalsTab({ view }) {
   if (view === 'trimestres') return <QuartersView symbol={upperSymbol} />;
   if (view === 'publies') return <PresentedView symbol={upperSymbol} />;
   if (view === 'segments') return <SegmentsView key={upperSymbol} symbol={upperSymbol} />;
+  if (view === 'a-une-date') return <AsOfView key={upperSymbol} symbol={upperSymbol} />;
   return <StatementsView symbol={upperSymbol} />;
+}
+
+// F188 : les comptes tels que connus à une date (/fundamentals/as-of). La date
+// vit dans l'adresse (`?date=2022-03-15`) : un lien copié rouvre la même
+// lecture. Montée par titre (`key`) : une réponse n'est jamais celle d'un autre.
+function AsOfView({ symbol }) {
+  const [params, setParams] = useSearchParams();
+  const date = params.get('date');
+  const result = useTickerFundamentalsAsOf(symbol, date);
+  const onDate = (value) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set('date', value);
+    else next.delete('date');
+    setParams(next, { replace: true });
+  };
+  return (
+    <div className="p-6 space-y-6">
+      <AsOfSection date={date} onDate={onDate} result={result} today={localToday()} />
+    </div>
+  );
+}
+
+// La date du jour du poste, en AAAA-MM-JJ : borne du sélecteur seulement, le
+// serveur reste juge (422 sur une date future).
+function localToday() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 // R35-2 : le chiffre d'affaires par segment et par zone (/revenue-segments).

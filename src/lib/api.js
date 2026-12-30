@@ -1238,6 +1238,10 @@ export const TICKER_FAMILIES = {
   // cotation non US sort en 404 `out_of_coverage`, intercepté par
   // `fetchTickerData` comme les autres familles SEC.
   FUNDAMENTALS_QUARTERS: 'fundamentals/quarters',
+  // Back `#1525` (R121-1). Comptes annuels tels que connus à `date` (passée),
+  // lus dans les companyfacts de la SEC. Hors US : 404 `out_of_coverage`
+  // intercepté ; date future ou illisible : 422, qui remonte en erreur.
+  FUNDAMENTALS_AS_OF: 'fundamentals/as-of',
   // Back `#517` (R34-1b). États tels que l'émetteur les présente. Hors SEC :
   // 404 `out_of_coverage` ; titre hors du jeu ou base injoignable : 200 nommé.
   PRESENTED_STATEMENTS: 'presented-statements',

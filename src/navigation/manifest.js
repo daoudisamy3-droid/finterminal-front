@@ -102,6 +102,8 @@ export const NAV = [
           { key: 'publies', label: 'Tels que publiés', screen: tick('fundamentals').path },
           // R35-2 : d'où vient le chiffre d'affaires, tel que publié.
           { key: 'segments', label: 'Segments et zones', screen: tick('fundamentals').path },
+          // F188 : les comptes tels que connus à une date passée.
+          { key: 'a-une-date', label: 'À une date', screen: tick('fundamentals').path },
           { key: 'qualite', label: 'Qualité', screen: tick('quality').path },
         ],
         screens: [tick('fundamentals'), tick('quality')],
@@ -112,6 +114,7 @@ export const NAV = [
           get(`${T}/fundamentals/quarters`),
           get(`${T}/presented-statements`),
           get(`${T}/revenue-segments`),
+          get(`${T}/fundamentals/as-of`),
           get(`${T}/quality`),
           // R39-2 : lettres de commentaires de la SEC, dernier bloc de Qualité.
           get(`${T}/comment-letters`),
