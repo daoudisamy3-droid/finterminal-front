@@ -26,7 +26,7 @@ function EurLine({ eur }) {
 }
 
 // Une case : performance, période, séance, sociétés, première société, méthode, classification, devise.
-function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpen, dual }) {
+function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpen, dual, eurServed }) {
   const bg = t.tone ? divergingFill(t.tone.side, t.tone.intensity) : 'transparent';
   return (
     <button
@@ -61,7 +61,8 @@ function CountryTile({ t, horizonLabel, classification, sessionDate, open, onOpe
       </span>
       <span className="text-xxs text-text-primary opacity-80">
         {COUNTRY_METHOD_LABEL} · {classification ?? 'classification non servie'} · {t.currency ?? 'devise non servie'}
-        {dual && ' et EUR'}
+        {/* Tadawul : aucun taux BCE du riyal, la case ne se dit pas « et EUR ». */}
+        {eurServed && ' et EUR'}
       </span>
     </button>
   );
@@ -167,7 +168,12 @@ export default function CountrySectorMap({ market, marketLabel }) {
         {view.classificationNote && <> : {view.classificationNote}</>}
         {view.currencyNote && <> · {view.currencyNote}</>}
       </p>
-      {view.fxConvention && (
+      {view.fxConvention?.unavailableReason ? (
+        <p className="text-xxs text-text-secondary">
+          Performance servie en {view.fxConvention.currency ?? 'devise locale'} seulement, aucune valeur en euros :{' '}
+          {view.fxConvention.unavailableLabel}.
+        </p>
+      ) : view.fxConvention && (
         <p className="text-xxs text-text-secondary">
           Performance servie en {view.fxConvention.currency ?? 'devise locale'} et en euros, convertie par le{' '}
           {view.fxConvention.source ?? 'taux servi'}
@@ -186,6 +192,7 @@ export default function CountrySectorMap({ market, marketLabel }) {
             open={selected != null && t.sectorKey === selected}
             onOpen={select}
             dual={view.fxConvention != null}
+            eurServed={view.fxConvention != null && !view.fxConvention.unavailableReason}
           />
         ))}
       </div>

@@ -1,0 +1,1268 @@
+{
+  "_provenance": "Corps de la VRAIE route (GET /api/v1/markets/sector-performance?market=sa et le détail Énergie), copiés sans modification de la fixture du back tests/fixtures/p30_sectors/saudi_arabia/route_sa_2026-12-30.json (#1528). La production répondait encore unknown_market le 30/12 (déploiement en cours) : aucun corps de production n'a pu être lu. Une seule capture (30/12) : chaque horizon est capture_too_recent, aucune valeur.",
+  "sa": {
+    "list": {
+      "source": "database",
+      "market": "sa",
+      "market_label": "Arabie saoudite",
+      "classification": "GICS",
+      "classification_note": "secteur de l'écran Yahoo ramené au GICS par une table testée (six noms diffèrent) ; industrie lue dans FinanceDatabase (`universe.industry`, GICS approché par la communauté) : une industrie peut ne pas relever du secteur Yahoo de la société",
+      "calendar_mic": "XSAU",
+      "venue": "SAU",
+      "method": "calcul",
+      "capture_started_on": "2026-12-30",
+      "captures_count": 1,
+      "survivorship_note": null,
+      "absent": [],
+      "attachment": {
+        "rule": "une société par ISIN, cotée à Tadawul (écran Yahoo, place SAU, marché principal ET marché parallèle Nomu, que ni Yahoo ni `universe` ne distinguent), comptée pour l'Arabie saoudite si son domicile (`universe.country`) est l'Arabie saoudite ; émetteurs étrangers, lignes sans devise ou dans une autre devise que le riyal, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés ; domicile absent mais ISIN SA : comptée (`attached_by_isin`) ; une exception nommée par ISIN (Takween, domicile faux dans la source)",
+        "exceptions": [
+          {
+            "isin": "SA130G50IOH8",
+            "reason": "Takween Advanced Industries (1201.SR) : domicile « Taiwan » dans FinanceDatabase, ISIN saoudien, cotée à Tadawul seulement"
+          }
+        ],
+        "as_of": "2026-12-30",
+        "listed": 373,
+        "retained": 366,
+        "excluded": {
+          "foreign_domicile": 1,
+          "domicile_missing": 0,
+          "unknown_in_universe": 4,
+          "duplicate_isin": 0,
+          "share_class_duplicate": 0,
+          "group_market_cap": 0,
+          "currency_not_local": 2
+        },
+        "retained_without_price": 0,
+        "retained_without_market_cap": 0,
+        "market_cap_basis": {
+          "source_market_cap": 365,
+          "source_market_cap_above_line_shares": 1
+        },
+        "market_cap_basis_note": "`market_cap_basis` de chaque société : `source_market_cap` = capitalisation de Yahoo, égale à 2 % près au cours × actions de la ligne ; `source_market_cap_above_line_shares` = capitalisation de Yahoo gardée, au-dessus du cours × actions de la ligne (plusieurs catégories d'actions d'un même émetteur : la société entière) ; `price_x_entity_shares` = cours × actions de l'entité cotée elle-même, pour une entité de double cotation (`dual_listed_entities`) à qui Yahoo sert la capitalisation du groupe ; `source_market_cap_unchecked` = capitalisation de Yahoo, nombre d'actions non servi ou capture antérieure au contrôle. Une entité de double cotation sans son propre nombre d'actions est écartée et comptée (`group_market_cap`)",
+        "dual_listed_entities": [
+          {
+            "isin": "GB0007188757",
+            "reason": "Rio Tinto plc (Londres), double cotation avec Rio Tinto Limited"
+          },
+          {
+            "isin": "AU000000RIO1",
+            "reason": "Rio Tinto Limited (ASX), double cotation avec Rio Tinto plc"
+          }
+        ],
+        "attached": {
+          "attached_by_isin": 0,
+          "named_exception": 1
+        }
+      },
+      "data": {
+        "as_of": "2026-12-30",
+        "unit": "ratio (0,0185 = +1,85 %)",
+        "basis": "variation de cours entre deux captures, hors dividendes, pondérée par la capitalisation de début de période",
+        "weighting": "capitalisation boursière de chaque société à la capture de référence",
+        "composition": "les sociétés retenues du groupe à la capture de référence ; une société absente à D, sans cours ou sans capitalisation est écartée et comptée (`excluded`)",
+        "horizons_definition": {
+          "day": "capture qui précède D",
+          "week": "dernière capture au plus tard à D - 7 jours",
+          "month": "dernière capture au plus tard à D - 1 mois calendaire",
+          "year": "dernière capture au plus tard à D - 1 an calendaire"
+        },
+        "d_definition": "séance de la dernière capture, prise une heure au moins après la cloche du calendrier XSAU",
+        "currency": "SAR",
+        "currency_note": "cours et capitalisations en riyals saoudiens (SAR) à Tadawul, aucune sous-unité. Valeur en riyals (`value`) seulement : la BCE ne publie pas le riyal, `value_eur` est absente avec sa raison (`fx_not_published`, `fx_convention`) ; une ligne sans devise ou dans une autre devise est écartée et comptée (`currency_not_local`)",
+        "price_unit_note": "`price`, `market_cap` et `market_cap_total` en SAR (riyal, aucune sous-unité)",
+        "fx_convention": {
+          "currency": "SAR",
+          "source": null,
+          "series": null,
+          "unavailable_reason": "fx_not_published",
+          "convention": "aucune valeur en euros : la BCE ne publie pas de fixing de référence du riyal saoudien (série EXR.D.SAR.EUR.SP00.A absente, vérifié le 30/12/2026). Le riyal est arrimé au dollar, mais aucun taux n'est déduit ni fabriqué : `value_eur` est absente, avec `value_eur_unavailable_reason` = `fx_not_published`"
+        },
+        "min_companies": 5,
+        "source": "yahoo_screener",
+        "source_note": "écran de Yahoo Finance, API interne sans contrat : liste, cours et capitalisations capturés chaque séance par le job `sector_markets`",
+        "sectors": [
+          {
+            "sector_key": "materials",
+            "sector_label": "Matériaux",
+            "gics_sector": "Matériaux",
+            "yahoo_sector_name": "Basic Materials",
+            "method": "calcul",
+            "companies_count": 53,
+            "market_cap_total": 508561428200.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "1211.SR",
+              "name": "Saudi Arabian Mining Company (Maaden)",
+              "weight": 0.41065,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "communication-services",
+            "sector_label": "Services de communication",
+            "gics_sector": "Services de communication",
+            "yahoo_sector_name": "Communication Services",
+            "method": "calcul",
+            "companies_count": 10,
+            "market_cap_total": 291613736896.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "7010.SR",
+              "name": "Saudi Telecom Company",
+              "weight": 0.695676,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "energy",
+            "sector_label": "Énergie",
+            "gics_sector": "Énergie",
+            "yahoo_sector_name": "Energy",
+            "method": "calcul",
+            "companies_count": 8,
+            "market_cap_total": 6434664870304.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "2222.SR",
+              "name": "Saudi Arabian Oil Company",
+              "weight": 0.987981,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "financials",
+            "sector_label": "Finance",
+            "gics_sector": "Finance",
+            "yahoo_sector_name": "Financial Services",
+            "method": "calcul",
+            "companies_count": 47,
+            "market_cap_total": 1017570000656.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "1120.SR",
+              "name": "Al Rajhi Banking and Investment Corporation",
+              "weight": 0.345234,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "industrials",
+            "sector_label": "Industrie",
+            "gics_sector": "Industrie",
+            "yahoo_sector_name": "Industrials",
+            "method": "calcul",
+            "companies_count": 60,
+            "market_cap_total": 175798244596.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "4280.SR",
+              "name": "Kingdom Holding Company",
+              "weight": 0.259718,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "information-technology",
+            "sector_label": "Technologies de l'information",
+            "gics_sector": "Technologies de l'information",
+            "yahoo_sector_name": "Technology",
+            "method": "calcul",
+            "companies_count": 16,
+            "market_cap_total": 63134217932.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "7203.SR",
+              "name": "Elm Company",
+              "weight": 0.747352,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "consumer-staples",
+            "sector_label": "Consommation de base",
+            "gics_sector": "Consommation de base",
+            "yahoo_sector_name": "Consumer Defensive",
+            "method": "calcul",
+            "companies_count": 47,
+            "market_cap_total": 98392823072.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "2280.SR",
+              "name": "Almarai Company",
+              "weight": 0.405303,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "real-estate",
+            "sector_label": "Immobilier",
+            "gics_sector": "Immobilier",
+            "yahoo_sector_name": "Real Estate",
+            "method": "calcul",
+            "companies_count": 40,
+            "market_cap_total": 95151088832.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "4325.SR",
+              "name": "Umm Al Qura for Development and Construction Company",
+              "weight": 0.228609,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "utilities",
+            "sector_label": "Services aux collectivités",
+            "gics_sector": "Services aux collectivités",
+            "yahoo_sector_name": "Utilities",
+            "method": "calcul",
+            "companies_count": 5,
+            "market_cap_total": 208600969344.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "2082.SR",
+              "name": "ACWA Power Company",
+              "weight": 0.611849,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "health-care",
+            "sector_label": "Santé",
+            "gics_sector": "Santé",
+            "yahoo_sector_name": "Healthcare",
+            "method": "calcul",
+            "companies_count": 32,
+            "market_cap_total": 144582081300.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "4013.SR",
+              "name": "Dr. Sulaiman Al Habib Medical Services Group Company",
+              "weight": 0.479313,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "sector_key": "consumer-discretionary",
+            "sector_label": "Consommation discrétionnaire",
+            "gics_sector": "Consommation discrétionnaire",
+            "yahoo_sector_name": "Consumer Cyclical",
+            "method": "calcul",
+            "companies_count": 48,
+            "market_cap_total": 108245452592.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "4250.SR",
+              "name": "Jabal Omar Development Company",
+              "weight": 0.189902,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": false,
+            "sample_too_small": false,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail_energy": {
+      "source": "database",
+      "market": "sa",
+      "market_label": "Arabie saoudite",
+      "classification": "GICS",
+      "classification_note": "secteur de l'écran Yahoo ramené au GICS par une table testée (six noms diffèrent) ; industrie lue dans FinanceDatabase (`universe.industry`, GICS approché par la communauté) : une industrie peut ne pas relever du secteur Yahoo de la société",
+      "calendar_mic": "XSAU",
+      "venue": "SAU",
+      "method": "calcul",
+      "capture_started_on": "2026-12-30",
+      "captures_count": 1,
+      "survivorship_note": null,
+      "absent": [],
+      "attachment": {
+        "rule": "une société par ISIN, cotée à Tadawul (écran Yahoo, place SAU, marché principal ET marché parallèle Nomu, que ni Yahoo ni `universe` ne distinguent), comptée pour l'Arabie saoudite si son domicile (`universe.country`) est l'Arabie saoudite ; émetteurs étrangers, lignes sans devise ou dans une autre devise que le riyal, domicile inconnu, lignes absentes de `universe` et doublons : exclus et comptés ; domicile absent mais ISIN SA : comptée (`attached_by_isin`) ; une exception nommée par ISIN (Takween, domicile faux dans la source)",
+        "exceptions": [
+          {
+            "isin": "SA130G50IOH8",
+            "reason": "Takween Advanced Industries (1201.SR) : domicile « Taiwan » dans FinanceDatabase, ISIN saoudien, cotée à Tadawul seulement"
+          }
+        ],
+        "as_of": "2026-12-30",
+        "listed": 373,
+        "retained": 366,
+        "excluded": {
+          "foreign_domicile": 1,
+          "domicile_missing": 0,
+          "unknown_in_universe": 4,
+          "duplicate_isin": 0,
+          "share_class_duplicate": 0,
+          "group_market_cap": 0,
+          "currency_not_local": 2
+        },
+        "retained_without_price": 0,
+        "retained_without_market_cap": 0,
+        "market_cap_basis": {
+          "source_market_cap": 365,
+          "source_market_cap_above_line_shares": 1
+        },
+        "market_cap_basis_note": "`market_cap_basis` de chaque société : `source_market_cap` = capitalisation de Yahoo, égale à 2 % près au cours × actions de la ligne ; `source_market_cap_above_line_shares` = capitalisation de Yahoo gardée, au-dessus du cours × actions de la ligne (plusieurs catégories d'actions d'un même émetteur : la société entière) ; `price_x_entity_shares` = cours × actions de l'entité cotée elle-même, pour une entité de double cotation (`dual_listed_entities`) à qui Yahoo sert la capitalisation du groupe ; `source_market_cap_unchecked` = capitalisation de Yahoo, nombre d'actions non servi ou capture antérieure au contrôle. Une entité de double cotation sans son propre nombre d'actions est écartée et comptée (`group_market_cap`)",
+        "dual_listed_entities": [
+          {
+            "isin": "GB0007188757",
+            "reason": "Rio Tinto plc (Londres), double cotation avec Rio Tinto Limited"
+          },
+          {
+            "isin": "AU000000RIO1",
+            "reason": "Rio Tinto Limited (ASX), double cotation avec Rio Tinto plc"
+          }
+        ],
+        "attached": {
+          "attached_by_isin": 0,
+          "named_exception": 1
+        }
+      },
+      "sector_key": "energy",
+      "data": {
+        "as_of": "2026-12-30",
+        "unit": "ratio (0,0185 = +1,85 %)",
+        "basis": "variation de cours entre deux captures, hors dividendes, pondérée par la capitalisation de début de période",
+        "weighting": "capitalisation boursière de chaque société à la capture de référence",
+        "composition": "les sociétés retenues du groupe à la capture de référence ; une société absente à D, sans cours ou sans capitalisation est écartée et comptée (`excluded`)",
+        "horizons_definition": {
+          "day": "capture qui précède D",
+          "week": "dernière capture au plus tard à D - 7 jours",
+          "month": "dernière capture au plus tard à D - 1 mois calendaire",
+          "year": "dernière capture au plus tard à D - 1 an calendaire"
+        },
+        "d_definition": "séance de la dernière capture, prise une heure au moins après la cloche du calendrier XSAU",
+        "currency": "SAR",
+        "currency_note": "cours et capitalisations en riyals saoudiens (SAR) à Tadawul, aucune sous-unité. Valeur en riyals (`value`) seulement : la BCE ne publie pas le riyal, `value_eur` est absente avec sa raison (`fx_not_published`, `fx_convention`) ; une ligne sans devise ou dans une autre devise est écartée et comptée (`currency_not_local`)",
+        "price_unit_note": "`price`, `market_cap` et `market_cap_total` en SAR (riyal, aucune sous-unité)",
+        "fx_convention": {
+          "currency": "SAR",
+          "source": null,
+          "series": null,
+          "unavailable_reason": "fx_not_published",
+          "convention": "aucune valeur en euros : la BCE ne publie pas de fixing de référence du riyal saoudien (série EXR.D.SAR.EUR.SP00.A absente, vérifié le 30/12/2026). Le riyal est arrimé au dollar, mais aucun taux n'est déduit ni fabriqué : `value_eur` est absente, avec `value_eur_unavailable_reason` = `fx_not_published`"
+        },
+        "min_companies": 5,
+        "source": "yahoo_screener",
+        "source_note": "écran de Yahoo Finance, API interne sans contrat : liste, cours et capitalisations capturés chaque séance par le job `sector_markets`",
+        "sector": {
+          "sector_key": "energy",
+          "sector_label": "Énergie",
+          "gics_sector": "Énergie",
+          "yahoo_sector_name": "Energy",
+          "method": "calcul",
+          "companies_count": 8,
+          "market_cap_total": 6434664870304.0,
+          "market_cap_unit": "SAR",
+          "top_company": {
+            "symbol": "2222.SR",
+            "name": "Saudi Arabian Oil Company",
+            "weight": 0.987981,
+            "market_cap_basis": "source_market_cap"
+          },
+          "top_over_half": true,
+          "sample_too_small": false,
+          "currency": "SAR",
+          "horizons": {
+            "day": {
+              "value": null,
+              "value_eur": null,
+              "ref_date": null,
+              "companies_used": 0,
+              "excluded": {},
+              "unavailable_reason": "capture_too_recent",
+              "unavailable_detail": "capture commencée le 2026-12-30",
+              "value_eur_unavailable_reason": null,
+              "fx": null
+            },
+            "week": {
+              "value": null,
+              "value_eur": null,
+              "ref_date": null,
+              "companies_used": 0,
+              "excluded": {},
+              "unavailable_reason": "capture_too_recent",
+              "unavailable_detail": "capture commencée le 2026-12-30",
+              "value_eur_unavailable_reason": null,
+              "fx": null
+            },
+            "month": {
+              "value": null,
+              "value_eur": null,
+              "ref_date": null,
+              "companies_used": 0,
+              "excluded": {},
+              "unavailable_reason": "capture_too_recent",
+              "unavailable_detail": "capture commencée le 2026-12-30",
+              "value_eur_unavailable_reason": null,
+              "fx": null
+            },
+            "year": {
+              "value": null,
+              "value_eur": null,
+              "ref_date": null,
+              "companies_used": 0,
+              "excluded": {},
+              "unavailable_reason": "capture_too_recent",
+              "unavailable_detail": "capture commencée le 2026-12-30",
+              "value_eur_unavailable_reason": null,
+              "fx": null
+            }
+          }
+        },
+        "industry_source": "universe.industry (FinanceDatabase)",
+        "industries": [
+          {
+            "industry": "Oil, Gas & Fuels",
+            "industry_unavailable_reason": null,
+            "method": "calcul",
+            "companies_count": 4,
+            "market_cap_total": 6402275567648.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "2222.SR",
+              "name": "Saudi Arabian Oil Company",
+              "weight": 0.992979,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": true,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "industry": "Oilfield Services & Equipment",
+            "industry_unavailable_reason": null,
+            "method": "calcul",
+            "companies_count": 3,
+            "market_cap_total": 27836802432.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "2382.SR",
+              "name": "ADES Holding Company",
+              "weight": 0.636793,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": true,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          },
+          {
+            "industry": "Gas Utilities",
+            "industry_unavailable_reason": null,
+            "method": "calcul",
+            "companies_count": 1,
+            "market_cap_total": 4552500224.0,
+            "market_cap_unit": "SAR",
+            "top_company": {
+              "symbol": "2080.SR",
+              "name": "National Gas and Industrialization Company",
+              "weight": 1.0,
+              "market_cap_basis": "source_market_cap"
+            },
+            "top_over_half": true,
+            "sample_too_small": true,
+            "currency": "SAR",
+            "horizons": {
+              "day": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "week": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "month": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              },
+              "year": {
+                "value": null,
+                "value_eur": null,
+                "ref_date": null,
+                "companies_used": 0,
+                "excluded": {},
+                "unavailable_reason": "capture_too_recent",
+                "unavailable_detail": "capture commencée le 2026-12-30",
+                "value_eur_unavailable_reason": null,
+                "fx": null
+              }
+            }
+          }
+        ],
+        "companies": [
+          {
+            "symbol": "2222.SR",
+            "name": "Saudi Arabian Oil Company",
+            "isin": "SA14TG012N13",
+            "industry": "Oil, Gas & Fuels",
+            "domicile": "Saudi Arabia",
+            "market_cap": 6357326495744.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 0.987981,
+            "price": 26.28,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:18:28+00:00",
+            "ticker_route": "/api/v1/ticker/2222.SR/profile"
+          },
+          {
+            "symbol": "2380.SR",
+            "name": "Rabigh Refining and Petrochemical Company",
+            "isin": "SA120GAH5617",
+            "industry": "Oil, Gas & Fuels",
+            "domicile": "Saudi Arabia",
+            "market_cap": 27423113216.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap_above_line_shares",
+            "weight": 0.004262,
+            "price": 12.48,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:17:51+00:00",
+            "ticker_route": "/api/v1/ticker/2380.SR/profile"
+          },
+          {
+            "symbol": "2382.SR",
+            "name": "ADES Holding Company",
+            "isin": "SA55SG6H5716",
+            "industry": "Oilfield Services & Equipment",
+            "domicile": "Saudi Arabia",
+            "market_cap": 17726281728.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 0.002755,
+            "price": 7.85,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:19:33+00:00",
+            "ticker_route": "/api/v1/ticker/2382.SR/profile"
+          },
+          {
+            "symbol": "2223.SR",
+            "name": "Saudi Aramco Base Oil Company - Luberef",
+            "isin": "SA15M1HH2NH5",
+            "industry": "Oil, Gas & Fuels",
+            "domicile": "Saudi Arabia",
+            "market_cap": 17465458688.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 0.002714,
+            "price": 103.8,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:17:25+00:00",
+            "ticker_route": "/api/v1/ticker/2223.SR/profile"
+          },
+          {
+            "symbol": "2381.SR",
+            "name": "Arabian Drilling Company",
+            "isin": "SA15L1I156H7",
+            "industry": "Oilfield Services & Equipment",
+            "domicile": "Saudi Arabia",
+            "market_cap": 8036700160.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 0.001249,
+            "price": 90.3,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:19:55+00:00",
+            "ticker_route": "/api/v1/ticker/2381.SR/profile"
+          },
+          {
+            "symbol": "2080.SR",
+            "name": "National Gas and Industrialization Company",
+            "isin": "SA0007879196",
+            "industry": "Gas Utilities",
+            "domicile": "Saudi Arabia",
+            "market_cap": 4552500224.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 0.000707,
+            "price": 60.7,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:18:51+00:00",
+            "ticker_route": "/api/v1/ticker/2080.SR/profile"
+          },
+          {
+            "symbol": "4146.SR",
+            "name": "Gas Arabian Services Company",
+            "isin": "SA16D0820P10",
+            "industry": "Oilfield Services & Equipment",
+            "domicile": "Saudi Arabia",
+            "market_cap": 2073820544.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 0.000322,
+            "price": 13.16,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-30T12:16:12+00:00",
+            "ticker_route": "/api/v1/ticker/4146.SR/profile"
+          },
+          {
+            "symbol": "9539.SR",
+            "name": "Aqaseem Factory for Chemicals and Plastics Co.",
+            "isin": "SA15IGO4L1H9",
+            "industry": "Oil, Gas & Fuels",
+            "domicile": "Saudi Arabia",
+            "market_cap": 60500000.0,
+            "market_cap_unit": "SAR",
+            "market_cap_basis": "source_market_cap",
+            "weight": 9e-06,
+            "price": 2.42,
+            "price_unit": "SAR",
+            "quote_time": "2026-12-24T07:54:06+00:00",
+            "ticker_route": "/api/v1/ticker/9539.SR/profile"
+          }
+        ]
+      }
+    }
+  }
+}

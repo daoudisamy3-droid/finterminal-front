@@ -1,8 +1,8 @@
 /**
  * Marchés › Secteurs — le marché lu (P30 étape 1), libellés.
  *
- * L'adresse porte le mot français (`?marche=us|monde|europe|france|allemagne|royaume-uni|japon|australie`), la route le mot
- * du back (`?market=us|world|europe|fr|de|uk|jp|au`). États-Unis est le défaut : il n'écrit
+ * L'adresse porte le mot français (`?marche=us|monde|europe|france|allemagne|royaume-uni|japon|australie|arabie-saoudite`), la route le mot
+ * du back (`?market=us|world|europe|fr|de|uk|jp|au|sa`). États-Unis est le défaut : il n'écrit
  * rien dans l'adresse et n'envoie aucun paramètre, la vue US reste celle d'avant.
  */
 
@@ -25,6 +25,10 @@ export const SECTOR_MARKETS = [
   // Même calcul, sociétés cotées à l'ASX (calendrier XASX), servi en dollars australiens ET
   // en euros. Lu par pages comme le Japon : le secteur Matériaux compte ~700 sociétés (back #1523).
   { address: 'australie', api: 'au', label: 'Australie', kind: 'calcul', domicile: 'Australia', companiesPageSize: 100 },
+  // Même calcul, sociétés cotées à Tadawul (calendrier XSAU, séance du dimanche au jeudi),
+  // servi en riyals SEULEMENT : la BCE ne publie pas le riyal, `value_eur` est absente avec
+  // sa raison (`fx_not_published`). 366 sociétés, 60 au plus par secteur : lu entier (back #1528).
+  { address: 'arabie-saoudite', api: 'sa', label: 'Arabie saoudite', kind: 'calcul', domicile: 'Saudi Arabia' },
 ];
 
 export const DEFAULT_SECTOR_MARKET = SECTOR_MARKETS[0];
@@ -93,6 +97,7 @@ export const ATTACHMENT_EXCLUDED_LABELS = {
   share_class_duplicate: 'autre catégorie d’actions du même émetteur',
   international_order_book: 'lignes du carnet d’ordres international (IOB)',
   currency_not_local: 'sociétés du pays cotées dans une autre devise que la sienne',
+  group_market_cap: 'entités d’une double cotation sans nombre d’actions propre (seule la capitalisation du groupe est servie)',
 };
 
 // Une société comptée pour le pays hors de la règle du domicile, par motif servi (`attachment.attached`).
@@ -118,6 +123,7 @@ export const ATTACHED_BY_LABELS = {
 // La performance en euros d'un pays hors zone euro, quand elle manque (`value_eur_unavailable_reason`).
 export const EUR_VALUE_REASON_LABELS = {
   fx_unavailable: 'fixing BCE de début ou de fin de période manquant ou trop ancien',
+  fx_not_published: 'la BCE ne publie aucun taux de référence pour cette devise',
 };
 
 // La source d'un taux de change servi (`fx.source`).
