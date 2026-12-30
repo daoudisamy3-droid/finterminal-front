@@ -447,6 +447,13 @@ export async function fetchMarketsVolatility() {
   return data;
 }
 
+// Part du volume hors bourse déclarée vendue à découvert, S&P 500, une entrée
+// par séance (back R72-2b #1507, F182). Lue dans le jeu du soir : toujours 200.
+export async function fetchMarketsOffExchangeShortShare() {
+  const { data } = await apiClient.get('/api/v1/markets/offexchange-short-share');
+  return data;
+}
+
 // Séances des places : ouverte, en pause ou fermée (back #399, F13).
 //
 // Aucune interception : sans `at`, la route rend toujours 200 (calcul local,

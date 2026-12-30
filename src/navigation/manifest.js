@@ -410,7 +410,9 @@ export const NAV = [
         key: 'indices',
         label: 'Indices',
         screens: [{ path: '/markets', panel: 'indices' }],
-        backRoutes: [get(`${M}/indices`), get(`${P}/macro-context`)],
+        // /offexchange-short-share : la part hors bourse déclarée vendue à
+        // découvert du S&P 500, sous les indices (F182) — pas dans l'Aperçu.
+        backRoutes: [get(`${M}/indices`), get(`${P}/macro-context`), get(`${M}/offexchange-short-share`)],
       },
       {
         key: 'secteurs',

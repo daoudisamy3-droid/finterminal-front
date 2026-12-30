@@ -230,7 +230,9 @@ describe('couverture des routes (F2-k)', () => {
     // l'écran dans le même lot, lue par Marchés › Devises au clic (165 → 166).
     // F180 (2026-12-29) : `/markets/commodities/{symbol}` (back #1501) entre au
     // gel ET à l'écran dans le même lot, lue par Matières premières au clic (166 → 167).
-    expect(out).toContain('affichees : 167 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F182 (2026-12-30) : `/markets/offexchange-short-share` (back #1507) entre au
+    // gel ET à l'écran dans le même lot, lue par Marchés › Indices (167 → 168).
+    expect(out).toContain('affichees : 168 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
