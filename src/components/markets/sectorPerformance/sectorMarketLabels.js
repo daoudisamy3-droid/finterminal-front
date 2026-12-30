@@ -1,8 +1,8 @@
 /**
  * Marchés › Secteurs — le marché lu (P30 étape 1), libellés.
  *
- * L'adresse porte le mot français (`?marche=us|monde|europe|france|allemagne|royaume-uni|japon`), la route le mot
- * du back (`?market=us|world|europe|fr|de|uk|jp`). États-Unis est le défaut : il n'écrit
+ * L'adresse porte le mot français (`?marche=us|monde|europe|france|allemagne|royaume-uni|japon|australie`), la route le mot
+ * du back (`?market=us|world|europe|fr|de|uk|jp|au`). États-Unis est le défaut : il n'écrit
  * rien dans l'adresse et n'envoie aucun paramètre, la vue US reste celle d'avant.
  */
 
@@ -22,6 +22,9 @@ export const SECTOR_MARKETS = [
   // `companiesPageSize` : un secteur de Tokyo compte des centaines de sociétés (l'industrie :
   // 975 le 28/12) ; le détail les lit par pages (`companies_limit`, back #1473).
   { address: 'japon', api: 'jp', label: 'Japon', kind: 'calcul', domicile: 'Japan', companiesPageSize: 100 },
+  // Même calcul, sociétés cotées à l'ASX (calendrier XASX), servi en dollars australiens ET
+  // en euros. Lu par pages comme le Japon : le secteur Matériaux compte ~700 sociétés (back #1523).
+  { address: 'australie', api: 'au', label: 'Australie', kind: 'calcul', domicile: 'Australia', companiesPageSize: 100 },
 ];
 
 export const DEFAULT_SECTOR_MARKET = SECTOR_MARKETS[0];
