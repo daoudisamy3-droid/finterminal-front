@@ -48,8 +48,11 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 const PANELS = [
   { key: 'situation', banner: true, sections: ['politique'] },
   { key: 'taux', sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'] },
-  { key: 'inflation-activite', sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'] },
-  { key: 'liquidite-stress', sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'] },
+  { key: 'inflation-activite', sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions', 'profits'] },
+  {
+    key: 'liquidite-stress',
+    sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr', 'incertitude', 'incertitude-sujets'],
+  },
   { key: 'energie-matieres', sections: ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'] },
   { key: 'positionnement', sections: ['positionnement', 'primary-dealers', 'vendeuses-europe'] },
   { key: 'agenda', sections: ['publications'] },
@@ -227,6 +230,22 @@ const SECTIONS = {
       )}
     </LazySection>
   ),
+  // F185 : les deux profits du BEA, trimestriels, révisés ; chaque tuile ouvre
+  // sa série en détail (aucun rang : série de tendance, note servie).
+  profits: () => (
+    <LazySection id="profits">
+      {(visible) => (
+        <ExtendedGroupSection
+          id="profits"
+          group="profits"
+          title="Profits des entreprises (BEA)"
+          hint="Profits après impôt de toutes les sociétés américaines, trimestriels"
+          visible={visible}
+          columns={3}
+        />
+      )}
+    </LazySection>
+  ),
   stress: () => (
     <LazySection id="stress">
       {(visible) => (
@@ -267,6 +286,38 @@ const SECTIONS = {
     <LazySection id="ofr">
       {(visible) => (
         <OfrSection id="ofr" title="Stress financier et financement de court terme (OFR)" visible={visible} />
+      )}
+    </LazySection>
+  ),
+  // F185 : la famille Baker-Bloom-Davis, deux groupes servis à part par le back
+  // (« monte-t-elle ? », puis « de quoi ? »), une requête chacun. Chaque tuile
+  // ouvre sa série en détail ; aucun rang pour presse seule et mondiale
+  // (séries de tendance, note servie).
+  incertitude: () => (
+    <LazySection id="incertitude">
+      {(visible) => (
+        <ExtendedGroupSection
+          id="incertitude"
+          group="uncertainty"
+          title="Incertitude de politique économique"
+          hint="Comptage d’articles de presse (Baker, Bloom, Davis) — un niveau, aucun signal"
+          visible={visible}
+          columns={3}
+        />
+      )}
+    </LazySection>
+  ),
+  'incertitude-sujets': () => (
+    <LazySection id="incertitude-sujets">
+      {(visible) => (
+        <ExtendedGroupSection
+          id="incertitude-sujets"
+          group="uncertainty_topics"
+          title="Incertitude par sujet"
+          hint="Onze indices qui ne s’additionnent pas : aucun n’est une part du total"
+          visible={visible}
+          columns={4}
+        />
       )}
     </LazySection>
   ),

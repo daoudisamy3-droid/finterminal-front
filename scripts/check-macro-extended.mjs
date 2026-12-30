@@ -74,6 +74,7 @@ import {
 import {
   FORBIDDEN_POSITIONING_WORDS,
   GROUP_IDS,
+  LATER_GROUP_IDS,
   MACRO_SECTIONS,
   SECTION_INDICATORS,
   UNIT_SUFFIXES,
@@ -91,6 +92,13 @@ const NETLIQ = load('macro_net_liquidity');
 const CALENDAR = load('macro_calendar');
 const COT = load('cftc_positioning');
 const DASHBOARDS = load('macro_dashboards');
+// F185 : les trois groupes servis après le gel de septembre, corps réel des
+// vraies routes (`gen_macro_profits_incertitude_2026_12_30.py`).
+const LATER = JSON.parse(
+  readFileSync(join(HERE, 'fixtures', 'macro_profits_incertitude_2026_12_30.json'), 'utf-8')
+).EXTENDED;
+const servedIndicators = (group) =>
+  LATER_GROUP_IDS.includes(group) ? LATER.data[group].indicators : EXTENDED[group].data[group].indicators;
 
 let failures = 0;
 let checks = 0;
@@ -788,8 +796,10 @@ console.log('\nStructure de la page — une requête par section, jamais plus');
 // `/macro/bis/credit` (notre base, pas FRED), deux sections d'une requête,
 // aucun groupe étendu. Puis 27 → 29 avec le Trésor américain (P25/R127) et
 // l'OFR (R128) : deux routes hors FRED, aucun groupe étendu, vérifiés par
-// `tests/liquiditeTresorOfr.test.jsx`.
-check('vingt-neuf sections', MACRO_SECTIONS.length, 29);
+// `tests/liquiditeTresorOfr.test.jsx`. Puis 29 → 32 avec F185 : profits,
+// incertitude et incertitude par sujet, UN groupe étendu chacune (les trois
+// groupes servis après le gel de septembre, `LATER_GROUP_IDS`).
+check('trente-deux sections', MACRO_SECTIONS.length, 32);
 check(
   'vingt-deux sections ne demandent AUCUN groupe étendu (tableaux de bord et panneaux propres)',
   MACRO_SECTIONS.filter((s) => s.group === null).map((s) => s.id),
@@ -819,9 +829,9 @@ check(
   ]
 );
 check(
-  'les sept groupes sont demandés par sept sections distinctes',
+  'les dix groupes sont demandés par dix sections distinctes',
   MACRO_SECTIONS.filter((s) => s.group).map((s) => s.group).sort(),
-  [...GROUP_IDS].sort()
+  [...GROUP_IDS, ...LATER_GROUP_IDS].sort()
 );
 // LA GARDE DU BUDGET : aucune section ne demande deux groupes, donc aucune ne
 // peut coûter les 63 appels du « tout d'un coup ».
@@ -845,7 +855,7 @@ check(
 const phantom = [];
 for (const section of MACRO_SECTIONS) {
   if (!section.group) continue;
-  const served = EXTENDED[section.group].data[section.group].indicators;
+  const served = servedIndicators(section.group);
   for (const key of SECTION_INDICATORS[section.id] ?? []) {
     if (!(key in served)) phantom.push(`${section.id}/${key}`);
   }
@@ -857,7 +867,7 @@ check('aucune clé tuilée absente du groupe servi', phantom, []);
 const unrendered = [];
 for (const section of MACRO_SECTIONS) {
   if (!section.group) continue;
-  const served = Object.keys(EXTENDED[section.group].data[section.group].indicators);
+  const served = Object.keys(servedIndicators(section.group));
   const shown = new Set(SECTION_INDICATORS[section.id] ?? []);
   for (const key of served) if (!shown.has(key)) unrendered.push(key);
 }

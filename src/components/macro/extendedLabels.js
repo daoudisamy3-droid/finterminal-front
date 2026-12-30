@@ -19,6 +19,14 @@
 export const GROUP_IDS = ['rates', 'real_rates', 'credit', 'liquidity', 'cycle', 'stress', 'commodities'];
 
 /**
+ * Les trois groupes servis APRÈS le gel du 2026-09-17 (profits du BEA, puis la
+ * famille d'incertitude Baker-Bloom-Davis), tuilés depuis F185 : leur corps
+ * réel est `macro_profits_incertitude_2026_12_30.json`, pas le gel de
+ * septembre que `check:macro-extended` parcourt par `GROUP_IDS`.
+ */
+export const LATER_GROUP_IDS = ['profits', 'uncertainty', 'uncertainty_topics'];
+
+/**
  * Navigation interne de la page. L'ordre est celui du rendu, et `groups` dit
  * quel groupe étendu chaque section demande — UN SEUL, jamais plus.
  *
@@ -63,6 +71,9 @@ export const MACRO_SECTIONS = [
   // valent les PREMIERS chiffres publiés (PIB, emplois…) une fois révisés.
   // Une autre route (`/macro/us/revisions/{clé}`), une série à la fois.
   { id: 'revisions', label: 'Chiffres publiés et révisions (ALFRED)', short: 'Révisions', group: null },
+  // Les profits des entreprises (F185) ferment le sous-onglet : deux séries
+  // trimestrielles du BEA, un groupe étendu à elles seules (`profits`).
+  { id: 'profits', label: 'Profits des entreprises (BEA)', short: 'Profits', group: 'profits' },
   { id: 'stress', label: 'Stress financier', short: 'Stress', group: 'stress' },
   // Les deux axes du RÉGIME (back lots 10a et 10c) suivent les indices de
   // stress dont le premier est tiré : deux routes, donc deux sections d'une
@@ -73,6 +84,12 @@ export const MACRO_SECTIONS = [
   // son propre indice de stress, le repo par segment, les fonds monétaires et
   // le levier des hedge funds — une section d'une requête, sans groupe étendu.
   { id: 'ofr', label: 'Stress et financement court terme (OFR)', short: 'OFR', group: null },
+  // L'incertitude de politique économique (F185) suit l'OFR : DEUX sections et
+  // pas une, parce que le back sert deux groupes exprès (« l'incertitude
+  // monte-t-elle ? » puis « de quoi ? ») pour que la seconde question ne se
+  // paie que si on la pose — une section, une requête.
+  { id: 'incertitude', label: 'Incertitude de politique économique', short: 'Incertitude', group: 'uncertainty' },
+  { id: 'incertitude-sujets', label: 'Incertitude par sujet', short: 'Sujets', group: 'uncertainty_topics' },
   { id: 'matieres', label: 'Matières premières', short: 'Matières', group: 'commodities' },
   // L'énergie EIA suit les matières premières : le groupe `commodities` sert
   // les PRIX spot (WTI, Brent, Henry Hub), ces deux sections servent la donnée
@@ -147,6 +164,42 @@ export const SECTION_INDICATORS = {
   ],
   stress: ['nfci', 'anfci', 'stlfsi', 'vix'],
   matieres: ['wti_spot', 'brent_spot', 'henry_hub_spot', 'copper_price', 'iron_ore_price'],
+  // F185 : dans l'ordre servi par le back.
+  profits: ['corporate_profits_after_tax', 'corporate_profits_adjusted'],
+  incertitude: [
+    'policy_uncertainty_daily',
+    'policy_uncertainty',
+    'policy_uncertainty_news',
+    'policy_uncertainty_categorical',
+    'global_uncertainty_gdp',
+    'global_uncertainty_ppp',
+  ],
+  'incertitude-sujets': [
+    'epu_trade',
+    'epu_monetary',
+    'epu_fiscal',
+    'epu_sovereign_debt',
+    'epu_finreg',
+    'epu_regulation',
+    'epu_healthcare',
+    'epu_govt_spending',
+    'epu_national_security',
+    'epu_taxes',
+    'epu_entitlements',
+  ],
+};
+
+/**
+ * Ce que dit la marque d'une tuile qui porte une `note` servie. Par défaut
+ * « historique limité » : c'est la note ICE du crédit (trois ans de licence).
+ * Les notes des profits et de l'incertitude ne parlent PAS d'historique (des
+ * sujets qui ne s'additionnent pas, deux « ensemble », des zéros réels) : leur
+ * marque renvoie au texte rendu sous la grille.
+ */
+export const TILE_NOTE_MARKS = {
+  profits: 'note sous la grille',
+  uncertainty: 'note sous la grille',
+  uncertainty_topics: 'note sous la grille',
 };
 
 /** Libellés courts de tuile. Le libellé servi par le back reste en `title`. */
@@ -222,6 +275,28 @@ export const INDICATOR_SHORT_LABELS = {
   henry_hub_spot: 'Gaz naturel (Henry Hub)',
   copper_price: 'Cuivre',
   iron_ore_price: 'Minerai de fer',
+  // profits (F185)
+  corporate_profits_after_tax: 'Profits après impôt',
+  corporate_profits_adjusted: 'Profits après impôt, ajustés (IVA, CCAdj)',
+  // uncertainty (F185) — deux « ensemble » qui ne mesurent pas la même chose
+  policy_uncertainty_daily: 'Incertitude US, quotidienne (7 j/7)',
+  policy_uncertainty: 'Incertitude US, indice d’ensemble',
+  policy_uncertainty_news: 'Incertitude US, presse seule (depuis 1900)',
+  policy_uncertainty_categorical: 'Incertitude US, ensemble catégoriel',
+  global_uncertainty_gdp: 'Incertitude mondiale (pondérée PIB)',
+  global_uncertainty_ppp: 'Incertitude mondiale (pondérée PPA)',
+  // uncertainty_topics (F185)
+  epu_trade: 'Commerce',
+  epu_monetary: 'Politique monétaire',
+  epu_fiscal: 'Budget (impôts ou dépenses)',
+  epu_sovereign_debt: 'Dette souveraine et change',
+  epu_finreg: 'Réglementation financière',
+  epu_regulation: 'Réglementation',
+  epu_healthcare: 'Santé',
+  epu_govt_spending: 'Dépenses publiques',
+  epu_national_security: 'Sécurité nationale',
+  epu_taxes: 'Fiscalité',
+  epu_entitlements: 'Prestations sociales',
 };
 
 /**

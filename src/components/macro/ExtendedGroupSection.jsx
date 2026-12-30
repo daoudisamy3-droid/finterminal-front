@@ -5,7 +5,7 @@ import { useMacroExtendedGroup } from '../../hooks/useMacroExtended';
 import { groupView } from '../../utils/macroExtended';
 import { detailKeyOf } from '../../utils/macroSeriesDetail';
 import MacroSeriesDetail, { useOpenSeries } from './seriesDetail/MacroSeriesDetail';
-import { SECTION_INDICATORS } from './extendedLabels';
+import { SECTION_INDICATORS, TILE_NOTE_MARKS } from './extendedLabels';
 import IndicatorTile from './IndicatorTile';
 import SectionShell, { BackNote, SectionFooter } from './SectionShell';
 
@@ -60,6 +60,7 @@ export default function ExtendedGroupSection({ id, group, title, hint, visible, 
                   indicator={indicator}
                   onOpen={detailKey ? () => openSeries(detailKey) : null}
                   open={detailKey !== null && detailKey === openKey}
+                  noteMark={TILE_NOTE_MARKS[group]}
                 />
               );
             })}

@@ -521,7 +521,9 @@ export const NAV = [
       {
         key: 'inflation-activite',
         label: 'Inflation et activité',
-        sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'],
+        // `profits` (F185) : les deux profits du BEA, même route étendue, et leur
+        // détail au clic par la route de détail déjà déclarée ci-dessous.
+        sections: ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions', 'profits'],
         screens: [{ path: '/macro', panel: 'inflation-activite' }],
         backRoutes: [
           get(`${MA}/us/dashboard`),
@@ -537,7 +539,19 @@ export const NAV = [
       {
         key: 'liquidite-stress',
         label: 'Liquidité et stress',
-        sections: ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'],
+        // `incertitude` et `incertitude-sujets` (F185) : deux groupes de la même
+        // route étendue, leur détail au clic par la route de détail ci-dessous.
+        sections: [
+          'liquidite',
+          'titres-fed',
+          'tresor-us',
+          'stress',
+          'regime-stress',
+          'regime-inflation',
+          'ofr',
+          'incertitude',
+          'incertitude-sujets',
+        ],
         screens: [{ path: '/macro', panel: 'liquidite-stress' }],
         backRoutes: [
           get(`${MA}/us/net-liquidity`),

@@ -27,7 +27,13 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * c'est le seul identifiant machine qu'on assume à l'écran — il DÉSIGNE la
  * série plutôt que de se substituer à son nom.
  */
-export default function IndicatorTile({ indicator, dense = false, onOpen = null, open = false }) {
+export default function IndicatorTile({
+  indicator,
+  dense = false,
+  onOpen = null,
+  open = false,
+  noteMark = 'historique limité',
+}) {
   const C = useMarketColors();
   if (!indicator) return null;
   const { label, fullLabel, valueText, dateText, changes, historyLegend, history, seriesId, note } = indicator;
@@ -118,7 +124,7 @@ export default function IndicatorTile({ indicator, dense = false, onOpen = null,
       {(seriesId || note) && (
         <div className="mt-1.5 text-[9px]" style={{ color: C.textMuted }}>
           {seriesId && <span className="font-mono">FRED {seriesId}</span>}
-          {note && <span title={note}> · historique limité</span>}
+          {note && <span title={note}> · {noteMark}</span>}
         </div>
       )}
     </div>
