@@ -1,0 +1,40 @@
+{
+  "_provenance": "Corps servis par la production le 30/12/2026 (GET /api/v1/markets/sector-performance?market=au, back #1523), copiés sans modification. Australie : aucune capture à ce jour (première le 30/12 à 18:15 UTC) ; la liste, le détail Matériaux lu en page (companies_offset=0, companies_limit=100) et le détail Communication répondent no_capture_yet.",
+  "au": {
+    "list": {
+      "source": "none",
+      "unavailable_reason": "no_capture_yet",
+      "market": "au",
+      "market_label": "Australie",
+      "classification": "GICS",
+      "calendar_mic": "XASX",
+      "venue": "ASX",
+      "method": "calcul",
+      "data": null
+    },
+    "detail_materials_page0": {
+      "source": "none",
+      "unavailable_reason": "no_capture_yet",
+      "market": "au",
+      "market_label": "Australie",
+      "classification": "GICS",
+      "calendar_mic": "XASX",
+      "venue": "ASX",
+      "method": "calcul",
+      "sector_key": "materials",
+      "data": null
+    },
+    "detail_communication": {
+      "source": "none",
+      "unavailable_reason": "no_capture_yet",
+      "market": "au",
+      "market_label": "Australie",
+      "classification": "GICS",
+      "calendar_mic": "XASX",
+      "venue": "ASX",
+      "method": "calcul",
+      "sector_key": "communication-services",
+      "data": null
+    }
+  }
+}

@@ -1,11 +1,11 @@
 /**
- * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne, Royaume-Uni, Japon).
+ * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne, Royaume-Uni, Japon, Australie).
  *
- * Lit `GET /api/v1/markets/sector-performance?market=fr|de|uk|jp` et son détail
- * `…/sector-performance/{clé GICS}?market=fr|de|uk|jp` (back #1465, #1466, #1469, #1473). Pas d'ETF : le
+ * Lit `GET /api/v1/markets/sector-performance?market=fr|de|uk|jp|au` et son détail
+ * `…/sector-performance/{clé GICS}?market=fr|de|uk|jp|au` (back #1465, #1466, #1469, #1473, #1523). Pas d'ETF : le
  * serveur CALCULE la performance de chaque secteur sur ses captures des
- * sociétés cotées sur la place du pays (Paris, Xetra, Londres, Tokyo), pondérée par la capitalisation de début de période.
- * Hors zone euro (Londres, Tokyo), la réponse sert `fx_convention` : chaque horizon
+ * sociétés cotées sur la place du pays (Paris, Xetra, Londres, Tokyo, ASX), pondérée par la capitalisation de début de période.
+ * Hors zone euro (Londres, Tokyo, ASX), la réponse sert `fx_convention` : chaque horizon
  * porte alors la valeur en devise locale (`value`) ET en euros (`value_eur`),
  * avec les deux fixings BCE (`fx`) ou la raison de leur absence.
  *
