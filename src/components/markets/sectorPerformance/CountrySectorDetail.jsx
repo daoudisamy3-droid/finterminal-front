@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { LoadingSkeleton } from '../../ui';
 import { useMarketsSectorDetail } from '../../../hooks/useMarketsSectorDetail';
+import { mergeSectorDetailPages, useMarketsSectorDetailPages } from '../../../hooks/useMarketsSectorDetailPages';
 import { countrySectorDetailView, fxSentence, topOverHalfSentence } from '../../../utils/countrySectors';
 import { formatNumber } from '../../../utils/format';
 import { ATTACHED_BY_LABELS, SECTOR_MARKETS } from './sectorMarketLabels';
@@ -42,10 +43,17 @@ function Perf({ g, horizonLabel }) {
  * Détail d'un secteur d'un pays (P30 étape 2) : ses industries, puis ses
  * sociétés (une ligne par société, ordre servi), chacune ouvrant sa fiche.
  * Une requête, au clic seulement ; le marché part avec la clé du secteur.
+ * Un marché à `companiesPageSize` (Japon) lit ses sociétés par pages : la
+ * première au clic, les suivantes à la demande.
  */
 export default function CountrySectorDetail({ sectorKey, market, horizon, onClose }) {
-  const query = useMarketsSectorDetail(sectorKey, market);
-  const homeDomicile = SECTOR_MARKETS.find((m) => m.api === market)?.domicile ?? null;
+  const entry = SECTOR_MARKETS.find((m) => m.api === market);
+  const pageSize = entry?.companiesPageSize ?? null;
+  const single = useMarketsSectorDetail(pageSize ? null : sectorKey, market);
+  const paged = useMarketsSectorDetailPages(pageSize ? sectorKey : null, market, pageSize);
+  const pagedData = useMemo(() => mergeSectorDetailPages(paged.data?.pages), [paged.data]);
+  const query = pageSize ? { data: pagedData, isLoading: paged.isLoading, isError: paged.isError } : single;
+  const homeDomicile = entry?.domicile ?? null;
   const view = useMemo(
     () =>
       countrySectorDetailView(query.data, { isLoading: query.isLoading, isError: query.isError }, horizon, {
@@ -65,6 +73,8 @@ export default function CountrySectorDetail({ sectorKey, market, horizon, onClos
       })
     : [];
   const chosen = ready && industry != null ? view.industries.find((i) => i.id === industry) : null;
+  const page = ready ? view.companiesPage : null;
+  const partial = page != null && page.complete !== true;
 
   return (
     <section className="space-y-3" aria-label={`Détail du secteur ${title}`}>
@@ -135,6 +145,11 @@ export default function CountrySectorDetail({ sectorKey, market, horizon, onClos
               <h4 className="text-xs font-semibold text-text-primary">
                 Sociétés{chosen ? ` · ${chosen.label}` : ''} ({formatNumber(shown.length, 0)})
               </h4>
+              {partial && (
+                <span className="text-xxs text-text-secondary">
+                  {formatNumber(page.loaded, 0)} chargées sur {formatNumber(page.total, 0)} dans le secteur
+                </span>
+              )}
               {chosen && (
                 <button type="button" onClick={() => setIndustry(null)} className="px-2 py-0.5 text-xxs rounded-card border border-border text-text-secondary">
                   Toutes les industries
@@ -182,6 +197,26 @@ export default function CountrySectorDetail({ sectorKey, market, horizon, onClos
                 </tbody>
               </table>
             </div>
+            {partial && chosen && (
+              <p className="text-xxs text-text-secondary">
+                Filtre appliqué aux sociétés chargées seulement : l’industrie en compte {chosen.companiesCountDisplay}.
+              </p>
+            )}
+            {partial && paged.hasNextPage && (
+              <button
+                type="button"
+                onClick={() => paged.fetchNextPage()}
+                disabled={paged.isFetchingNextPage}
+                className="px-2 py-0.5 text-xxs rounded-card border border-border text-text-secondary disabled:opacity-60"
+              >
+                {paged.isFetchingNextPage
+                  ? 'Chargement…'
+                  : `Afficher les ${formatNumber(Math.min(pageSize, page.total - page.loaded), 0)} suivantes`}
+              </button>
+            )}
+            {paged.isFetchNextPageError && (
+              <p className="text-xxs text-text-secondary">La page suivante n’a pas pu être chargée ; les sociétés déjà affichées restent valables.</p>
+            )}
             {view.sector && topOverHalfSentence(view.sector, 'du secteur') && (
               <p className="text-xxs text-text-secondary">{topOverHalfSentence(view.sector, 'du secteur')}</p>
             )}
