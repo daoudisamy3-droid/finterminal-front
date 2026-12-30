@@ -101,8 +101,20 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
   const expected = {
     situation: ['bandeau', 'politique'],
     taux: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'],
-    'inflation-activite': ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions'],
-    'liquidite-stress': ['liquidite', 'titres-fed', 'tresor-us', 'stress', 'regime-stress', 'regime-inflation', 'ofr'],
+    // F185 : profits, puis les deux sections d'incertitude, chacune un groupe
+    // étendu de plus — ajoutées, aucune autre déplacée.
+    'inflation-activite': ['inflation', 'activite', 'eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions', 'profits'],
+    'liquidite-stress': [
+      'liquidite',
+      'titres-fed',
+      'tresor-us',
+      'stress',
+      'regime-stress',
+      'regime-inflation',
+      'ofr',
+      'incertitude',
+      'incertitude-sujets',
+    ],
     'energie-matieres': ['matieres', 'petrole', 'gaz', 'detroits', 'geopolitique'],
     positionnement: ['positionnement', 'primary-dealers', 'vendeuses-europe'],
     agenda: ['publications'],
@@ -142,7 +154,7 @@ describe('Macro : sept sous-onglets, chacun ses sections', () => {
   it('une panne des tableaux de bord ne retire que les blocs qui en dépendent', () => {
     dashboards.failed = true;
     render(wrap(<MacroPage panel="inflation-activite" />));
-    expect(panes()).toEqual(['eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions']);
+    expect(panes()).toEqual(['eurostat-pays', 'cycle', 'pib-temps-reel', 'revisions', 'profits']);
     expect(screen.getAllByText('Impossible de charger les indicateurs macro')).toHaveLength(2);
   });
 
