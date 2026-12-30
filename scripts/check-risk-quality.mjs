@@ -119,6 +119,8 @@ check('Qualité est la vue qui suit les comptes publiés, dans Financiers', FINA
   'publies',
   // R35-2 : le chiffre d'affaires par segment et par zone.
   'segments',
+  // F188 : les comptes tels que connus à une date, encore des comptes publiés.
+  'a-une-date',
   'qualite',
 ]);
 // Les douze écrans de fiche d'avant ont chacun une place : aucun n'est perdu.

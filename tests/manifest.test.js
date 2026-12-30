@@ -236,7 +236,9 @@ describe('couverture des routes (F2-k)', () => {
     // entre au gel ET à l'écran dans le même lot, lue par Macro › Taux au clic (168 → 169).
     // F186 (2026-12-30) : `/macro/eu/curve/{variant}/{key}/detail` (back #1515)
     // entre au gel ET à l'écran dans le même lot, lue par Macro › Taux au clic (169 → 170).
-    expect(out).toContain('affichees : 170 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F188 (2026-12-30) : `/ticker/{symbol}/fundamentals/as-of` (back #1525) entre au
+    // gel ET à l'écran dans le même lot, lue par Financiers › À une date (170 → 171).
+    expect(out).toContain('affichees : 171 / exclues : 8 / en attente : 0 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

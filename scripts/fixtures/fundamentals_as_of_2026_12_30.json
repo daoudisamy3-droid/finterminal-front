@@ -1,0 +1,4129 @@
+{
+ "_provenance": "vraie route /api/v1/ticker/{s}/fundamentals/as-of du back (main apres #1525), application montee dans le processus, vrai EDGARService, reseau reel (SEC), lu le 2026-12-30 ; corps entiers ; voir gen_fundamentals_as_of_2026_12_30.py",
+ "RIO@2022-03-15": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "RIO TINTO PLC",
+    "cik": "0000863064",
+    "as_of": "2022-03-15",
+    "rule": "filed <= as_of",
+    "taxonomy": "ifrs-full",
+    "currency": "USD",
+    "annual_reports_known": 5,
+    "last_annual_report_known": {
+     "accn": "0001628280-22-003937",
+     "form": "20-F",
+     "filed": "2022-02-25"
+    },
+    "next_annual_report": {
+     "accn": "0001628280-23-004989",
+     "form": "20-F",
+     "filed": "2023-02-24"
+    },
+    "reason": null,
+    "concepts": {
+     "revenues": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 63495000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Revenue",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 44611000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Revenue",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 43165000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Revenue",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "net_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 21094000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "revised",
+        "today": {
+         "value": 21115000000.0,
+         "filed": "2024-02-23",
+         "accn": "0001628280-24-006512",
+         "form": "20-F",
+         "tag_used": "ProfitLossAttributableToOwnersOfParent"
+        }
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 9769000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 8010000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "assets": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 102896000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Assets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 97390000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Assets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 87802000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "Assets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "liabilities": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 46306000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Liabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 45487000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Liabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 42560000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "Liabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "stockholders_equity": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 51432000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "EquityAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 47054000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "EquityAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "revised",
+        "today": {
+         "value": 47570000000.0,
+         "filed": "2024-02-23",
+         "accn": "0001628280-24-006512",
+         "form": "20-F",
+         "tag_used": "EquityAttributableToOwnersOfParent"
+        }
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 40532000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "EquityAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "cash_and_equivalents": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 12807000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CashAndCashEquivalents",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 10381000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CashAndCashEquivalents",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 8027000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "CashAndCashEquivalents",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_basic": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 1618400000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "WeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 1617400000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "WeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 1630100000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "WeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "operating_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 29817000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossFromOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 16829000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossFromOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 11466000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossFromOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "gross_profit": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "operating_cash_flow": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 25345000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CashFlowsFromUsedInOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 15875000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CashFlowsFromUsedInOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 14912000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CashFlowsFromUsedInOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "capex": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 7384000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 6189000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 5488000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 12395000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 13247000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 13093000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "assets_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 24432000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 20855000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 17303000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "CurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "liabilities_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 11225000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentLiabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 9362000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentLiabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "interest_expense": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "income_tax": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 8258000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "IncomeTaxExpenseContinuingOperations",
+        "taxonomy": "ifrs-full",
+        "today_status": "revised",
+        "today": {
+         "value": 8236000000.0,
+         "filed": "2024-02-23",
+         "accn": "0001628280-24-006512",
+         "form": "20-F",
+         "tag_used": "IncomeTaxExpenseContinuingOperations"
+        }
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 4991000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "IncomeTaxExpenseContinuingOperations",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 4147000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "IncomeTaxExpenseContinuingOperations",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "pretax_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 30833000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossBeforeTax",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 15391000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossBeforeTax",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 11119000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ProfitLossBeforeTax",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "depreciation_amortization": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 4697000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DepreciationAndAmortisationExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 4279000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DepreciationAndAmortisationExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 4384000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DepreciationAndAmortisationExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_based_compensation": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "debt_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 1381000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 607000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 1372000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "long_term_debt_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "short_term_borrowings": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 1136000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ShorttermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 584000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ShorttermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 1022000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "ShorttermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_diluted": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 1628900000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "AdjustedWeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 1628600000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "AdjustedWeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 1642100000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "AdjustedWeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "eps_diluted": {
+      "unit": "USD/shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 12.95,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DilutedEarningsLossPerShare",
+        "taxonomy": "ifrs-full",
+        "today_status": "revised",
+        "today": {
+         "value": 12.963,
+         "filed": "2024-02-23",
+         "accn": "0001628280-24-006512",
+         "form": "20-F",
+         "tag_used": "DilutedEarningsLossPerShare"
+        }
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 5.998,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DilutedEarningsLossPerShare",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 4.878,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DilutedEarningsLossPerShare",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "dividends_paid": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 16475000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DividendsPaid",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 6821000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DividendsPaid",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 10710000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "DividendsPaid",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_repurchases": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 0.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PaymentsToAcquireOrRedeemEntitysShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 208000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PaymentsToAcquireOrRedeemEntitysShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 1552000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PaymentsToAcquireOrRedeemEntitysShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_issuance_proceeds": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "research_and_development": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 65000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ResearchAndDevelopmentExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 45000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ResearchAndDevelopmentExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 45000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "ResearchAndDevelopmentExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "goodwill": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 879000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Goodwill",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 946000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Goodwill",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 922000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Goodwill",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "inventory": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 5436000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Inventories",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 3917000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "Inventories",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 3463000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "Inventories",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "accounts_receivable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 2241000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentTradeReceivables",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 2543000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentTradeReceivables",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 2097000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "CurrentTradeReceivables",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "accounts_payable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 3410000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "TradeAndOtherCurrentPayablesToTradeSuppliers",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 3124000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "TradeAndOtherCurrentPayablesToTradeSuppliers",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 2855000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "TradeAndOtherCurrentPayablesToTradeSuppliers",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "retained_earnings": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 33337000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "RetainedEarnings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 26792000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "RetainedEarnings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 23387000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "RetainedEarnings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "ppe_net": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 63793000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PropertyPlantAndEquipment",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 62007000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PropertyPlantAndEquipment",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 56307000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "PropertyPlantAndEquipment",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "sga": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "income_taxes_payable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 1407000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentTaxLiabilitiesCurrent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2020,
+        "end": "2020-12-31",
+        "value": 1850000000.0,
+        "filed": "2022-02-25",
+        "accn": "0001628280-22-003937",
+        "form": "20-F",
+        "tag_used": "CurrentTaxLiabilitiesCurrent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2019,
+        "end": "2019-12-31",
+        "value": 1874000000.0,
+        "filed": "2021-03-02",
+        "accn": "0001628280-21-003713",
+        "form": "20-F",
+        "tag_used": "CurrentTaxLiabilitiesCurrent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_end": {
+      "unit": "shares",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     }
+    },
+    "coverage": {
+     "concepts_requested": 37,
+     "concepts_with_data": 30,
+     "years_requested": 3
+    },
+    "cik_source": {
+     "cik": "0000863064",
+     "entity_name": "RIO TINTO PLC",
+     "origin": "company_tickers_json",
+     "substituted": false
+    }
+   },
+   "symbol": "RIO",
+   "family": "fundamentals_as_of"
+  }
+ },
+ "EOG@2024-03-15": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "EOG RESOURCES, INC.",
+    "cik": "0000821189",
+    "as_of": "2024-03-15",
+    "rule": "filed <= as_of",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "annual_reports_known": 15,
+    "last_annual_report_known": {
+     "accn": "0000821189-24-000011",
+     "form": "10-K",
+     "filed": "2024-02-22"
+    },
+    "next_annual_report": {
+     "accn": "0000821189-25-000011",
+     "form": "10-K",
+     "filed": "2025-02-27"
+    },
+    "reason": null,
+    "concepts": {
+     "revenues": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 24186000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "Revenues",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 25702000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "Revenues",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 18642000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "Revenues",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "net_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 7594000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "NetIncomeLoss",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 7759000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "NetIncomeLoss",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 4664000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "NetIncomeLoss",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "assets": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 43857000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "Assets",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 41371000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "Assets",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 38236000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "Assets",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "liabilities": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "stockholders_equity": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 28090000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "StockholdersEquity",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 24779000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "StockholdersEquity",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 22180000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "StockholdersEquity",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "cash_and_equivalents": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 5278000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "CashAndCashEquivalentsAtCarryingValue",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 5972000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "CashAndCashEquivalentsAtCarryingValue",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 5209000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "CashAndCashEquivalentsAtCarryingValue",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_basic": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 581000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "WeightedAverageNumberOfSharesOutstandingBasic",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 583000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "WeightedAverageNumberOfSharesOutstandingBasic",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 581000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "WeightedAverageNumberOfSharesOutstandingBasic",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "operating_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 9603000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "OperatingIncomeLoss",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 9966000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "OperatingIncomeLoss",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 6102000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "OperatingIncomeLoss",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "gross_profit": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "operating_cash_flow": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 11340000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 11093000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 8791000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "NetCashProvidedByUsedInOperatingActivities",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "capex": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 5385000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsToAcquireOilAndGasPropertyAndEquipment",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 4619000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsToAcquireOilAndGasPropertyAndEquipment",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 3638000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsToAcquireOilAndGasPropertyAndEquipment",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 3765000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 3795000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 5072000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "LongTermDebtNoncurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "assets_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 9935000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "AssetsCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 10475000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "AssetsCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 8584000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "AssetsCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "liabilities_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 4074000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "LiabilitiesCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 5513000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "LiabilitiesCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 4042000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "LiabilitiesCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "interest_expense": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 148000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "InterestExpense",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 179000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "InterestExpense",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 178000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "InterestExpense",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "income_tax": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 2095000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "IncomeTaxExpenseBenefit",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 2142000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "IncomeTaxExpenseBenefit",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 1269000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "IncomeTaxExpenseBenefit",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "pretax_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 9689000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 9901000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 5933000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "depreciation_amortization": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 3492000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "DepreciationDepletionAndAmortization",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 3542000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "DepreciationDepletionAndAmortization",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 3651000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "DepreciationDepletionAndAmortization",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_based_compensation": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 177000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "ShareBasedCompensation",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 133000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "ShareBasedCompensation",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 152000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "ShareBasedCompensation",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "debt_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "long_term_debt_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 34000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "LongTermDebtCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 1283000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "LongTermDebtCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 37000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "LongTermDebtCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "short_term_borrowings": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "shares_outstanding_diluted": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 584000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 587000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 584000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "eps_diluted": {
+      "unit": "USD/shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 13.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "EarningsPerShareDiluted",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 13.22,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "EarningsPerShareDiluted",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 7.99,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "EarningsPerShareDiluted",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "dividends_paid": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 3386000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsOfOrdinaryDividends",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 5148000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsOfOrdinaryDividends",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 2684000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsOfOrdinaryDividends",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_repurchases": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 1038000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsForRepurchaseOfCommonStock",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 118000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsForRepurchaseOfCommonStock",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 41000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PaymentsForRepurchaseOfCommonStock",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_issuance_proceeds": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "research_and_development": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "goodwill": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "inventory": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 1275000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "InventoryNet",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 1058000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "InventoryNet",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 584000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "InventoryNet",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "accounts_receivable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 2716000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "AccountsReceivableNetCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 2774000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "AccountsReceivableNetCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 2335000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "AccountsReceivableNetCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "accounts_payable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 2437000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "AccountsPayableCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 2532000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "AccountsPayableCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 2242000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "AccountsPayableCurrent",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "retained_earnings": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 22634000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "RetainedEarningsAccumulatedDeficit",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 18472000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "RetainedEarningsAccumulatedDeficit",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 15919000000.0,
+        "filed": "2023-02-23",
+        "accn": "0000821189-23-000015",
+        "form": "10-K",
+        "tag_used": "RetainedEarningsAccumulatedDeficit",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "ppe_net": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 32297000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PropertyPlantAndEquipmentNet",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 29429000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PropertyPlantAndEquipmentNet",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 28426000000.0,
+        "filed": "2024-02-22",
+        "accn": "0000821189-24-000011",
+        "form": "10-K",
+        "tag_used": "PropertyPlantAndEquipmentNet",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "sga": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "income_taxes_payable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "shares_outstanding_end": {
+      "unit": "shares",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2012,
+        "end": "2012-12-31",
+        "value": 271632000.0,
+        "filed": "2013-02-22",
+        "accn": "0000821189-13-000014",
+        "form": "10-K",
+        "tag_used": "CommonStockSharesOutstanding",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2011,
+        "end": "2011-12-31",
+        "value": 269019000.0,
+        "filed": "2013-02-22",
+        "accn": "0000821189-13-000014",
+        "form": "10-K",
+        "tag_used": "CommonStockSharesOutstanding",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2010,
+        "end": "2010-12-31",
+        "value": 254077000.0,
+        "filed": "2013-02-22",
+        "accn": "0000821189-13-000014",
+        "form": "10-K",
+        "tag_used": "CommonStockSharesOutstanding",
+        "taxonomy": "us-gaap",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     }
+    },
+    "coverage": {
+     "concepts_requested": 37,
+     "concepts_with_data": 28,
+     "years_requested": 3
+    },
+    "cik_source": {
+     "cik": "0000821189",
+     "entity_name": "EOG RESOURCES, INC.",
+     "origin": "company_tickers_json",
+     "substituted": false
+    }
+   },
+   "symbol": "EOG",
+   "family": "fundamentals_as_of"
+  }
+ },
+ "TTAN@2024-03-15": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "ServiceTitan, Inc.",
+    "cik": "0001638826",
+    "as_of": "2024-03-15",
+    "rule": "filed <= as_of",
+    "taxonomy": null,
+    "currency": null,
+    "annual_reports_known": 0,
+    "last_annual_report_known": null,
+    "next_annual_report": {
+     "accn": "0000950170-25-048834",
+     "form": "10-K",
+     "filed": "2025-04-02"
+    },
+    "reason": "not_yet_public",
+    "concepts": {
+     "revenues": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "net_income": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "assets": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "liabilities": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "stockholders_equity": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "cash_and_equivalents": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "shares_outstanding_basic": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "operating_income": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "gross_profit": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "operating_cash_flow": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "capex": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "long_term_debt": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "assets_current": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "liabilities_current": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "interest_expense": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "income_tax": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "pretax_income": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "depreciation_amortization": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "share_based_compensation": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "debt_current": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "long_term_debt_current": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "short_term_borrowings": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "shares_outstanding_diluted": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "eps_diluted": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "dividends_paid": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "share_repurchases": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "share_issuance_proceeds": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "research_and_development": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "goodwill": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "inventory": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "accounts_receivable": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "accounts_payable": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "retained_earnings": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "ppe_net": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "sga": {
+      "unit": null,
+      "period_type": "duration",
+      "points": [],
+      "reason": null
+     },
+     "income_taxes_payable": {
+      "unit": null,
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     },
+     "shares_outstanding_end": {
+      "unit": "shares",
+      "period_type": "instant",
+      "points": [],
+      "reason": null
+     }
+    },
+    "coverage": {
+     "concepts_requested": 37,
+     "concepts_with_data": 0,
+     "years_requested": 3
+    },
+    "cik_source": {
+     "cik": "0001638826",
+     "entity_name": "ServiceTitan, Inc.",
+     "origin": "company_tickers_json",
+     "substituted": false
+    }
+   },
+   "symbol": "TTAN",
+   "family": "fundamentals_as_of"
+  }
+ },
+ "RIO@2018-06-01": {
+  "http_status": 200,
+  "body": {
+   "source": "edgar",
+   "data": {
+    "entity_name": "RIO TINTO PLC",
+    "cik": "0000863064",
+    "as_of": "2018-06-01",
+    "rule": "filed <= as_of",
+    "taxonomy": "ifrs-full",
+    "currency": "USD",
+    "annual_reports_known": 1,
+    "last_annual_report_known": {
+     "accn": "0001564590-18-007060",
+     "form": "20-F/A",
+     "filed": "2018-03-29"
+    },
+    "next_annual_report": {
+     "accn": "0001193125-19-062147",
+     "form": "20-F",
+     "filed": "2019-03-04"
+    },
+    "reason": null,
+    "concepts": {
+     "revenues": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 40030000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Revenue",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 33781000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Revenue",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 34829000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Revenue",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "net_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 8762000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 4617000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": -866000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "assets": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 95726000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Assets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 89263000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Assets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "liabilities": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 44611000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Liabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 43533000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Liabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "stockholders_equity": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 44711000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "EquityAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 39290000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "EquityAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 37349000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "EquityAttributableToOwnersOfParent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "cash_and_equivalents": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 10550000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CashAndCashEquivalents",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 8201000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CashAndCashEquivalents",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_basic": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 1786700000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "WeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 1797300000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "WeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 1824700000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "WeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "operating_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 14135000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossFromOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 6795000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossFromOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 3615000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossFromOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "gross_profit": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "operating_cash_flow": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 13884000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CashFlowsFromUsedInOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 8465000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CashFlowsFromUsedInOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 9383000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CashFlowsFromUsedInOperatingActivities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "capex": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 4482000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 3012000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 4685000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "long_term_debt": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 14624000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 16913000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "LongtermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "assets_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 18678000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 15055000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentAssets",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "liabilities_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 11225000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentLiabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 9362000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentLiabilities",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "interest_expense": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "income_tax": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 3965000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "IncomeTaxExpenseContinuingOperations",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 1567000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "IncomeTaxExpenseContinuingOperations",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 993000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "IncomeTaxExpenseContinuingOperations",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "pretax_income": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 12816000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossBeforeTax",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 6343000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossBeforeTax",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": -726000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ProfitLossBeforeTax",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "depreciation_amortization": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 4375000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "DepreciationAndAmortisationExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 4794000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "DepreciationAndAmortisationExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 4645000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "DepreciationAndAmortisationExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_based_compensation": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "debt_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 904000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 922000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "long_term_debt_current": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "short_term_borrowings": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 552000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ShorttermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 717000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ShorttermBorrowings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_diluted": {
+      "unit": "shares",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 1799500000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "AdjustedWeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 1808600000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "AdjustedWeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 1824700000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "AdjustedWeightedAverageShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "eps_diluted": {
+      "unit": "USD/shares",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "dividends_paid": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 4653000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "DividendsPaid",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 3077000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "DividendsPaid",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 4391000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "DividendsPaid",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_repurchases": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 2083000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PaymentsToAcquireOrRedeemEntitysShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 2028000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PaymentsToAcquireOrRedeemEntitysShares",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "share_issuance_proceeds": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "research_and_development": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 58000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ResearchAndDevelopmentExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 60000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ResearchAndDevelopmentExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 104000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "ResearchAndDevelopmentExpense",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "goodwill": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 1037000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Goodwill",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 951000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Goodwill",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 892000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Goodwill",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "inventory": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 3472000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Inventories",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 2937000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "Inventories",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "accounts_receivable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 2314000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentTradeReceivables",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 2283000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentTradeReceivables",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "accounts_payable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 3255000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "TradeAndOtherCurrentPayablesToTradeSuppliers",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 2787000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "TradeAndOtherCurrentPayablesToTradeSuppliers",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "retained_earnings": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 23761000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "RetainedEarnings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 21631000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "RetainedEarnings",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "ppe_net": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 62093000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PropertyPlantAndEquipment",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 58855000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PropertyPlantAndEquipment",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2015,
+        "end": "2015-12-31",
+        "value": 61057000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "PropertyPlantAndEquipment",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "sga": {
+      "unit": "USD",
+      "period_type": "duration",
+      "points": [],
+      "reason": "not_reported_by_date"
+     },
+     "income_taxes_payable": {
+      "unit": "USD",
+      "period_type": "instant",
+      "points": [
+       {
+        "fiscal_year": 2017,
+        "end": "2017-12-31",
+        "value": 1985000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentTaxLiabilitiesCurrent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       },
+       {
+        "fiscal_year": 2016,
+        "end": "2016-12-31",
+        "value": 764000000.0,
+        "filed": "2018-03-29",
+        "accn": "0001564590-18-007060",
+        "form": "20-F/A",
+        "tag_used": "CurrentTaxLiabilitiesCurrent",
+        "taxonomy": "ifrs-full",
+        "today_status": "same",
+        "today": null
+       }
+      ],
+      "reason": null
+     },
+     "shares_outstanding_end": {
+      "unit": "shares",
+      "period_type": "instant",
+      "points": [],
+      "reason": "not_reported_by_date"
+     }
+    },
+    "coverage": {
+     "concepts_requested": 37,
+     "concepts_with_data": 29,
+     "years_requested": 3
+    },
+    "cik_source": {
+     "cik": "0000863064",
+     "entity_name": "RIO TINTO PLC",
+     "origin": "company_tickers_json",
+     "substituted": false
+    }
+   },
+   "symbol": "RIO",
+   "family": "fundamentals_as_of"
+  }
+ },
+ "RIO.L@2022-03-15": {
+  "http_status": 404,
+  "body": {
+   "error": "out_of_coverage",
+   "detail": "Fondamentaux à une date — couverture SEC limitée aux émetteurs US. RIO.L n'est pas un ticker US.",
+   "symbol": "RIO.L"
+  }
+ },
+ "RIO@future": {
+  "http_status": 422,
+  "body": {
+   "detail": "`date` doit être passée : la règle point-in-time ne voit pas l'avenir"
+  },
+  "date": "2026-12-31"
+ }
+}

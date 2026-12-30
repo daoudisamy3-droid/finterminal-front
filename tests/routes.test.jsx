@@ -71,7 +71,8 @@ describe('table déduite du manifeste', () => {
     // F120 : + Actualités › Agenda (une place de plus, aucune retirée).
     // F129 : + Événements › Réactions (une place de plus, aucune retirée).
     // R131 : + Macro › Pays (une place de plus, aucune retirée).
-    expect(addresses.length).toBe(74);
+    // F188 : + Financiers › À une date (une place de plus, aucune retirée).
+    expect(addresses.length).toBe(75);
     for (const [path] of addresses) {
       const m = matchRoutes(routes, path);
       expect(m, path).not.toBeNull();
