@@ -545,6 +545,14 @@ export async function fetchMacroExtendedGroup(group) {
   return data;
 }
 
+// Un taux, un taux réel ou un écart de crédit en détail (F183, back R89-4b) :
+// `key` en « TREASURY_10Y », une des 37 clés des groupes `rates`, `real_rates`
+// et `credit`. Une autre clé répond 422 : ce n'est pas un état vide.
+export async function fetchMacroSeriesDetail(key) {
+  const { data } = await apiClient.get(`/api/v1/macro/us/series/${encodeURIComponent(key)}/detail`);
+  return data;
+}
+
 // Courbe nominale et réelle à une séance, plus les comparaisons à un mois et à
 // un an. 14 appels à froid, ZÉRO quand le groupe `rates` est déjà chaud — les
 // deux partagent leurs entrées d'observations. Sans `date`, la séance est lue
