@@ -21,6 +21,7 @@ vi.mock('../src/components/markets/volatility/VolatilityTab', () => pane('volati
 vi.mock('../src/components/markets/movers/MoversTab', () => pane('mouvements'));
 vi.mock('../src/components/markets/movers/MoversStrip', () => pane('bande-mouvements'));
 vi.mock('../src/components/markets/sessions/SessionsTab', () => pane('seances'));
+vi.mock('../src/components/markets/offExchangeShortShare/OffExchangeShortShareBlock', () => pane('hors-bourse-sp500'));
 vi.mock('../src/components/discovery/SectorsPane', () => pane('secteurs'));
 vi.mock('../src/components/markets/sectorPerformance/SectorPerformanceMap', () => pane('carte-secteurs'));
 vi.mock('../src/components/discovery/SectorFundamentalsPane', () => pane('cadres-sec'));
@@ -104,7 +105,9 @@ describe('Marchés : l’adresse choisit le panneau, la page n’a plus de barre
   // F2-b : l'Aperçu monte les indices puis la bande des mouvements du jour.
   const expected = {
     apercu: ['indices', 'bande-mouvements'],
-    indices: ['indices'],
+    // F182 : sous les indices, la part hors bourse vendue à découvert du S&P 500
+    // (montée au défilement) ; l'Aperçu ne la monte pas.
+    indices: ['indices', 'hors-bourse-sp500'],
     sectors: ['carte-secteurs', 'secteurs', 'cadres-sec'],
     valuation: ['valorisation'],
     forex: ['devises'],
@@ -133,7 +136,7 @@ describe('Marchés : l’adresse choisit le panneau, la page n’a plus de barre
 
   it('le panneau suit l’adresse sans remonter la page', () => {
     const { rerender } = render(wrap(<MarketsPage panel="indices" />));
-    expect(panes()).toEqual(['indices']);
+    expect(panes()).toEqual(['indices', 'hors-bourse-sp500']);
     rerender(wrap(<MarketsPage panel="forex" />));
     expect(panes()).toEqual(['devises']);
   });

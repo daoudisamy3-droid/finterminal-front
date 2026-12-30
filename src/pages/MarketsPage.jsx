@@ -9,6 +9,7 @@ import MoversTab from '../components/markets/movers/MoversTab';
 import MoversStrip from '../components/markets/movers/MoversStrip';
 import LazySection from '../components/macro/LazySection';
 import SessionsTab from '../components/markets/sessions/SessionsTab';
+import OffExchangeShortShareBlock from '../components/markets/offExchangeShortShare/OffExchangeShortShareBlock';
 import SectorsPane from '../components/discovery/SectorsPane';
 import SectorPerformanceMap from '../components/markets/sectorPerformance/SectorPerformanceMap';
 import SectorFundamentalsPane from '../components/discovery/SectorFundamentalsPane';
@@ -117,6 +118,21 @@ function OverviewPanel() {
   );
 }
 
+function IndicesPanel() {
+  // Les indices, puis la part hors bourse déclarée vendue à découvert du
+  // S&P 500 (F182) derrière un `LazySection` : sa requête ne part qu'à
+  // l'arrivée du bloc à l'écran, et sa panne ne retire pas les indices.
+  // L'Aperçu monte `IndicesTab` seul et ne la lit pas.
+  return (
+    <div className="space-y-6">
+      <IndicesTab />
+      <LazySection id="indices-hors-bourse">
+        {(visible) => <OffExchangeShortShareBlock enabled={visible} />}
+      </LazySection>
+    </div>
+  );
+}
+
 function CommoditiesPanel() {
   // Les cotations à terme, puis les moyennes mensuelles de la Banque mondiale
   // (F113), derrière un `LazySection` : une panne de l'une ne retire pas l'autre.
@@ -148,7 +164,7 @@ function IpoPanel() {
 // ci-dessous pour vérifier que chaque `panel` du manifeste existe ici.
 const PANELS = [
   { key: 'apercu', Panel: OverviewPanel },
-  { key: 'indices', Panel: IndicesTab },
+  { key: 'indices', Panel: IndicesPanel },
   { key: 'sectors', Panel: SectorsPanel },
   { key: 'valuation', Panel: MarketValuationPane },
   { key: 'forex', Panel: ForexTab },
@@ -174,7 +190,8 @@ export default function MarketsPage({ panel = 'apercu' }) {
             Marchés Globaux
           </h1>
           <p className="text-[12px] mt-1" style={{ color: C.textSecondary }}>
-            Indices, devises et matières premières — données yfinance, cache 5 min · Cours mensuels des matières —
+            Indices, devises et matières premières — données yfinance, cache 5 min · Part hors bourse vendue à
+            découvert du S&amp;P 500 — fichiers FINRA, calculée chaque soir de semaine · Cours mensuels des matières —
             Banque mondiale, cache 24 h · IPO — Finnhub, cache 1 h ·
             Splits à venir — calendrier interne de Yahoo, non officiel ·
             Secteurs — source non officielle, univers US, cache 24 h ; performances sur les fonds SPDR,

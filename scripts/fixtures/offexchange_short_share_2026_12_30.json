@@ -1,0 +1,622 @@
+{
+  "_provenance": "route reelle du back (main 9e9eefc, #1507) sur base SQLite remplie par le vrai passage du soir et ses vraies sources (FINRA, Wikipedia, Yahoo) le 2026-12-30 ; lue au 2026-12-30 ; seance_nulle : clotures de 12 titres retirees le 2026-12-29 ; perime : lue 6 jours apres ; voir gen_offexchange_short_share_2026_12_30.py",
+  "job_report": {
+    "jours": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "ecrit": true,
+    "deja_tenues": 0,
+    "sans_fichier": [
+      "2026-12-25"
+    ],
+    "seances": {
+      "2026-12-16": {
+        "part": 0.413132,
+        "couverture": 1.0
+      },
+      "2026-12-17": {
+        "part": 0.436855,
+        "couverture": 1.0
+      },
+      "2026-12-18": {
+        "part": 0.471127,
+        "couverture": 1.0
+      },
+      "2026-12-21": {
+        "part": 0.430937,
+        "couverture": 1.0
+      },
+      "2026-12-22": {
+        "part": 0.444188,
+        "couverture": 1.0
+      },
+      "2026-12-23": {
+        "part": 0.448478,
+        "couverture": 1.0
+      },
+      "2026-12-24": {
+        "part": 0.451867,
+        "couverture": 1.0
+      },
+      "2026-12-28": {
+        "part": 0.445222,
+        "couverture": 1.0
+      },
+      "2026-12-29": {
+        "part": 0.434417,
+        "couverture": 1.0
+      }
+    }
+  },
+  "reel": {
+    "source": "offexchange_short_share_store",
+    "data": {
+      "label": "Part du volume hors bourse déclarée vendue à découvert, S&P 500, pondérée en dollars",
+      "unit": "fraction",
+      "formula": "part = Σ (ShortVolume × clôture) / Σ (TotalVolume × clôture), sur la composition du S&P 500 le jour de la séance ; volume exempté ignoré ; clôture du jour non ajustée, comme le volume FINRA",
+      "coverage_threshold": 0.98,
+      "first_session": "2026-12-16",
+      "last_session": "2026-12-29",
+      "sessions_count": 9,
+      "sessions_null": 0,
+      "age_days": 1,
+      "stale": false,
+      "stale_after_days": 4,
+      "not_a_purchase": "FINRA publie un volume DÉCLARÉ vendu à découvert hors bourse. Ce chiffre n'est ni un volume d'achat ni un signal : aucun seuil, aucun verdict.",
+      "sources": {
+        "volumes": {
+          "publisher": "FINRA",
+          "dataset": "Reg SHO Daily Short Sale Volume, fichier consolidé CNMSshvol",
+          "url_pattern": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{day}.txt"
+        },
+        "composition": {
+          "publisher": "Wikipédia",
+          "urls": [
+            "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+            "https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500"
+          ]
+        },
+        "closes": {
+          "publisher": "Yahoo Finance",
+          "adjusted": false
+        },
+        "formula": {
+          "document": "Short is Long (SqueezeMetrics, mars 2018)",
+          "pages": [
+            5,
+            7
+          ],
+          "quoted": [
+            "p. 5 : « in dollar-weighted terms [...] volume is multiplied by share value »",
+            "p. 7 : « We ignore \"short-exempt\" volume for our analysis. »"
+          ]
+        }
+      },
+      "validation": {
+        "sessions": 250,
+        "window": {
+          "from": "2025-12-15",
+          "to": "2026-12-11"
+        },
+        "median_abs_gap_points": 0.04,
+        "max_abs_gap_points": 0.86,
+        "level_correlation": 0.9989,
+        "change_correlation": 0.9982,
+        "measured_on": "2026-12-12",
+        "document": "docs/phase0/indice-achats-hors-bourse.md"
+      },
+      "sessions": [
+        {
+          "session_date": "2026-12-16",
+          "value": 0.41313197274171914,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 78223273139.3221,
+          "total_dollar_volume": 189342094779.54285,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-17",
+          "value": 0.43685534599477394,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 87503398982.61136,
+          "total_dollar_volume": 200302914419.7726,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-18",
+          "value": 0.47112704358002344,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 95434722591.78954,
+          "total_dollar_volume": 202566853022.47873,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-21",
+          "value": 0.430937223897213,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 68558829412.46353,
+          "total_dollar_volume": 159092381930.82193,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-22",
+          "value": 0.4441884074811284,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 61667775839.00693,
+          "total_dollar_volume": 138832474689.5312,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-23",
+          "value": 0.4484782733904692,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 52018126839.015335,
+          "total_dollar_volume": 115988064362.0958,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-24",
+          "value": 0.4518671011731124,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 37759161289.73609,
+          "total_dollar_volume": 83562536842.59784,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-28",
+          "value": 0.4452215827764685,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 48609587410.85504,
+          "total_dollar_volume": 109180662598.87576,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-29",
+          "value": 0.4344166600988971,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 46997824022.211624,
+          "total_dollar_volume": 108186053480.34381,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        }
+      ]
+    },
+    "family": "offexchange_short_share"
+  },
+  "seance_nulle": {
+    "source": "offexchange_short_share_store",
+    "data": {
+      "label": "Part du volume hors bourse déclarée vendue à découvert, S&P 500, pondérée en dollars",
+      "unit": "fraction",
+      "formula": "part = Σ (ShortVolume × clôture) / Σ (TotalVolume × clôture), sur la composition du S&P 500 le jour de la séance ; volume exempté ignoré ; clôture du jour non ajustée, comme le volume FINRA",
+      "coverage_threshold": 0.98,
+      "first_session": "2026-12-16",
+      "last_session": "2026-12-29",
+      "sessions_count": 9,
+      "sessions_null": 1,
+      "age_days": 1,
+      "stale": false,
+      "stale_after_days": 4,
+      "not_a_purchase": "FINRA publie un volume DÉCLARÉ vendu à découvert hors bourse. Ce chiffre n'est ni un volume d'achat ni un signal : aucun seuil, aucun verdict.",
+      "sources": {
+        "volumes": {
+          "publisher": "FINRA",
+          "dataset": "Reg SHO Daily Short Sale Volume, fichier consolidé CNMSshvol",
+          "url_pattern": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{day}.txt"
+        },
+        "composition": {
+          "publisher": "Wikipédia",
+          "urls": [
+            "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+            "https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500"
+          ]
+        },
+        "closes": {
+          "publisher": "Yahoo Finance",
+          "adjusted": false
+        },
+        "formula": {
+          "document": "Short is Long (SqueezeMetrics, mars 2018)",
+          "pages": [
+            5,
+            7
+          ],
+          "quoted": [
+            "p. 5 : « in dollar-weighted terms [...] volume is multiplied by share value »",
+            "p. 7 : « We ignore \"short-exempt\" volume for our analysis. »"
+          ]
+        }
+      },
+      "validation": {
+        "sessions": 250,
+        "window": {
+          "from": "2025-12-15",
+          "to": "2026-12-11"
+        },
+        "median_abs_gap_points": 0.04,
+        "max_abs_gap_points": 0.86,
+        "level_correlation": 0.9989,
+        "change_correlation": 0.9982,
+        "measured_on": "2026-12-12",
+        "document": "docs/phase0/indice-achats-hors-bourse.md"
+      },
+      "sessions": [
+        {
+          "session_date": "2026-12-16",
+          "value": 0.41313197274171914,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 78223273139.3221,
+          "total_dollar_volume": 189342094779.54285,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-17",
+          "value": 0.43685534599477394,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 87503398982.61136,
+          "total_dollar_volume": 200302914419.7726,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-18",
+          "value": 0.47112704358002344,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 95434722591.78954,
+          "total_dollar_volume": 202566853022.47873,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-21",
+          "value": 0.430937223897213,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 68558829412.46353,
+          "total_dollar_volume": 159092381930.82193,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-22",
+          "value": 0.4441884074811284,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 61667775839.00693,
+          "total_dollar_volume": 138832474689.5312,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-23",
+          "value": 0.4484782733904692,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 52018126839.015335,
+          "total_dollar_volume": 115988064362.0958,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-24",
+          "value": 0.4518671011731124,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 37759161289.73609,
+          "total_dollar_volume": 83562536842.59784,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-28",
+          "value": 0.4452215827764685,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 48609587410.85504,
+          "total_dollar_volume": 109180662598.87576,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        },
+        {
+          "session_date": "2026-12-29",
+          "value": null,
+          "null_reason": "coverage_below_98_percent",
+          "members": 503,
+          "covered": 491,
+          "coverage": 0.9761431411530815,
+          "missing_finra": [],
+          "missing_close": [
+            "A",
+            "AAPL",
+            "ABBV",
+            "ABNB",
+            "ABT",
+            "ACGL",
+            "ACN",
+            "ADBE",
+            "ADI",
+            "ADM",
+            "ADP",
+            "ADSK"
+          ],
+          "short_dollar_volume": 45292556599.08084,
+          "total_dollar_volume": 104323768755.32724,
+          "computed_at": "2026-12-30T00:58:58.429257"
+        }
+      ]
+    },
+    "family": "offexchange_short_share"
+  },
+  "perime": {
+    "source": "offexchange_short_share_store",
+    "data": {
+      "label": "Part du volume hors bourse déclarée vendue à découvert, S&P 500, pondérée en dollars",
+      "unit": "fraction",
+      "formula": "part = Σ (ShortVolume × clôture) / Σ (TotalVolume × clôture), sur la composition du S&P 500 le jour de la séance ; volume exempté ignoré ; clôture du jour non ajustée, comme le volume FINRA",
+      "coverage_threshold": 0.98,
+      "first_session": "2026-12-16",
+      "last_session": "2026-12-29",
+      "sessions_count": 9,
+      "sessions_null": 0,
+      "age_days": 6,
+      "stale": true,
+      "stale_after_days": 4,
+      "not_a_purchase": "FINRA publie un volume DÉCLARÉ vendu à découvert hors bourse. Ce chiffre n'est ni un volume d'achat ni un signal : aucun seuil, aucun verdict.",
+      "sources": {
+        "volumes": {
+          "publisher": "FINRA",
+          "dataset": "Reg SHO Daily Short Sale Volume, fichier consolidé CNMSshvol",
+          "url_pattern": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{day}.txt"
+        },
+        "composition": {
+          "publisher": "Wikipédia",
+          "urls": [
+            "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+            "https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500"
+          ]
+        },
+        "closes": {
+          "publisher": "Yahoo Finance",
+          "adjusted": false
+        },
+        "formula": {
+          "document": "Short is Long (SqueezeMetrics, mars 2018)",
+          "pages": [
+            5,
+            7
+          ],
+          "quoted": [
+            "p. 5 : « in dollar-weighted terms [...] volume is multiplied by share value »",
+            "p. 7 : « We ignore \"short-exempt\" volume for our analysis. »"
+          ]
+        }
+      },
+      "validation": {
+        "sessions": 250,
+        "window": {
+          "from": "2025-12-15",
+          "to": "2026-12-11"
+        },
+        "median_abs_gap_points": 0.04,
+        "max_abs_gap_points": 0.86,
+        "level_correlation": 0.9989,
+        "change_correlation": 0.9982,
+        "measured_on": "2026-12-12",
+        "document": "docs/phase0/indice-achats-hors-bourse.md"
+      },
+      "sessions": [
+        {
+          "session_date": "2026-12-16",
+          "value": 0.41313197274171914,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 78223273139.3221,
+          "total_dollar_volume": 189342094779.54285,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-17",
+          "value": 0.43685534599477394,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 87503398982.61136,
+          "total_dollar_volume": 200302914419.7726,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-18",
+          "value": 0.47112704358002344,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 95434722591.78954,
+          "total_dollar_volume": 202566853022.47873,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-21",
+          "value": 0.430937223897213,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 68558829412.46353,
+          "total_dollar_volume": 159092381930.82193,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-22",
+          "value": 0.4441884074811284,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 61667775839.00693,
+          "total_dollar_volume": 138832474689.5312,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-23",
+          "value": 0.4484782733904692,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 52018126839.015335,
+          "total_dollar_volume": 115988064362.0958,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-24",
+          "value": 0.4518671011731124,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 37759161289.73609,
+          "total_dollar_volume": 83562536842.59784,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-28",
+          "value": 0.4452215827764685,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 48609587410.85504,
+          "total_dollar_volume": 109180662598.87576,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        },
+        {
+          "session_date": "2026-12-29",
+          "value": 0.4344166600988971,
+          "null_reason": null,
+          "members": 503,
+          "covered": 503,
+          "coverage": 1.0,
+          "missing_finra": [],
+          "missing_close": [],
+          "short_dollar_volume": 46997824022.211624,
+          "total_dollar_volume": 108186053480.34381,
+          "computed_at": "2026-12-30T00:58:58.379646"
+        }
+      ]
+    },
+    "family": "offexchange_short_share"
+  },
+  "vide": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "no_rows",
+    "family": "offexchange_short_share"
+  },
+  "injoignable": {
+    "source": "none",
+    "data": null,
+    "unavailable_reason": "store_unreachable",
+    "family": "offexchange_short_share"
+  }
+}
