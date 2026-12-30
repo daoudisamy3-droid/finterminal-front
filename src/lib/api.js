@@ -483,8 +483,16 @@ export async function fetchMarketsSectorPerformance(market) {
 // Un secteur depuis la cotation de son ETF (back #1082, F128). Toujours 200 pour
 // les onze fonds (`source: "none"` sans série) ; le front n'en demande pas d'autre.
 // Hors États-Unis, `market` dit au back dans quel panneau chercher le fonds.
-export async function fetchMarketsSectorDetail(symbol, market) {
-  const { data } = await apiClient.get(`/api/v1/markets/sector-performance/${symbol}`, sectorMarketParams(market));
+//
+// `page` ({ offset, limit }) : une page de sociétés (`companies_offset`,
+// `companies_limit`, back #1473), pour un pays dont un secteur compte des
+// centaines de sociétés (Japon). Sans `page`, la requête est celle d'avant.
+export async function fetchMarketsSectorDetail(symbol, market, page) {
+  const base = sectorMarketParams(market);
+  const config = page && base
+    ? { params: { ...base.params, companies_offset: page.offset, companies_limit: page.limit } }
+    : base;
+  const { data } = await apiClient.get(`/api/v1/markets/sector-performance/${symbol}`, config);
   return data;
 }
 
