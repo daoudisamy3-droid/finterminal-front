@@ -44,6 +44,27 @@ export const BUND_UNAVAILABLE = {
 export const EU_CURVE_METHOD_SENTENCE =
   'Courbe AJUSTÉE par la BCE, pas une suite de points cotés : chaque maturité est lue sur un modèle, en taux zéro-coupon à capitalisation continue.';
 
+/** Les onze maturités que la route de détail sert (F186), dans l'ordre. */
+export const EU_CURVE_DETAIL_KEYS = ['3M', '6M', '1Y', '2Y', '3Y', '5Y', '7Y', '10Y', '15Y', '20Y', '30Y'];
+
+/** Les deux écarts servis, recalculés par le back aux séances communes : longue, courte. */
+export const EU_CURVE_DETAIL_SPREADS = { '10Y_2Y': ['10Y', '2Y'], '10Y_3M': ['10Y', '3M'] };
+
+/** Horizons de `changes`, dans l'ordre d'affichage. */
+export const EU_CURVE_DETAIL_HORIZONS = [
+  { key: '1m', label: '1 mois' },
+  { key: '3m', label: '3 mois' },
+  { key: '1y', label: '1 an' },
+  { key: '5y', label: '5 ans' },
+  { key: '10y', label: '10 ans' },
+];
+
+/** `unavailable_reason` d'une réponse de détail sans `data`. */
+export const EU_CURVE_DETAIL_REASONS = {
+  ecb_unavailable: 'Le client BCE n’est pas disponible côté back : aucune série n’a été demandée.',
+  source_unavailable: 'La BCE n’a pas répondu pour cette maturité à cet appel. Les courbes ci-dessus ne sont pas concernées.',
+};
+
 /**
  * Mots interdits sur cette section : une courbe et un écart sont des mesures,
  * pas des consignes. `check:macro-eu-curve` les cherche par frontière de mot.

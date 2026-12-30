@@ -53,7 +53,9 @@ for (const chunk of chunks) {
   chunkOf.set(name, chunk);
   for (const m of chunk.matchAll(/apiClient\.(get|post|put|delete)\(\s*([`'])([^`']*)\2/g)) {
     const path = m[3].replace(/\$\{[^}]*\}/g, '{}');
-    if (path.includes('{}/{}')) continue; // générique `fetchTickerData`, traité par famille
+    // Générique `fetchTickerData`, traité par famille. Restreint à `/ticker/` depuis
+    // F186 : la courbe zone euro a deux paramètres de suite (`/curve/{variant}/{key}/detail`).
+    if (path.includes('/ticker/{}/{}')) continue;
     const key = norm(`${m[1].toUpperCase()} ${path}`);
     if (!byRoute.has(key)) byRoute.set(key, new Set());
     byRoute.get(key).add(name);

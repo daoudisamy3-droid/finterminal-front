@@ -15,10 +15,11 @@
     "ajout_manuel_matiere_detail": "F180 front (2026-12-29) : GET /api/v1/markets/commodities/{symbol} (PR back #1501, R89-3b, commodity_detail_route dans app.routes.discovery sur main 5d8cab0) ajoutee seule, lue par Marches > Matieres premieres.",
     "ajout_manuel_hors_bourse_sp500": "F182 front (2026-12-30) : GET /api/v1/markets/offexchange-short-share (PR back #1507, R72-2b, get_offexchange_short_share dans app.routes.offexchange_short_share sur main 9e9eefc) ajoutee seule, lue par Marches > Indices.",
     "ajout_manuel_serie_taux_detail": "F183 front (2026-12-30) : GET /api/v1/macro/us/series/{series_key}/detail (PR back #1510, R89-4b, macro_series_detail dans app.routes.macro sur main 377e611) ajoutee seule, lue par Macro > Taux au clic.",
+    "ajout_manuel_courbe_euro_detail": "F186 front (2026-12-30) : GET /api/v1/macro/eu/curve/{variant}/{key}/detail (PR back #1515, R89-5c, macro_eu_curve_detail dans app.routes.macro sur main c7fa6014) ajoutee seule, lue par Macro > Courbe zone euro au clic.",
     "ajout_manuel_banque_mondiale":"R131 front (2026-12-28) : les deux routes GET /api/v1/macro/world-bank/* lues sur l'application de la PR back #1451 (commit 46c803e, meme generateur), ajoutees seules. Le reste du gel est celui de 2c09252 : le back du 28/12 porte sept autres routes neuves, laissees aux lots qui les brancheront."
   },
-  "api_route_count": 175,
-  "api_path_count": 170,
+  "api_route_count": 176,
+  "api_path_count": 171,
   "mcp_tool_count": 146,
   "routes": [
     {
@@ -193,6 +194,13 @@
       "method": "GET",
       "path": "/api/v1/macro/eu/curve",
       "name": "macro_eu_curve",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/eu/curve/{variant}/{key}/detail",
+      "name": "macro_eu_curve_detail",
       "module": "app.routes.macro",
       "include_in_schema": true
     },

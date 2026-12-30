@@ -1,9 +1,13 @@
 import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { useMarketColors } from '../markets/colors';
 import { useMacroEuCurve } from '../../hooks/useMacroEuCurve';
 import { euCurveView } from '../../utils/macroEuCurve';
+import { detailKeyLabel, detailKeysFor, parseOpenCurve } from '../../utils/macroEuCurveDetail';
 import CurveChart from './CurveChart';
+import EuCurveDetail from './seriesDetail/EuCurveDetail';
+import { SeriesPicker } from './seriesDetail/MacroSeriesDetail';
 import SectionShell, { Card, SectionFooter } from './SectionShell';
 
 /**
@@ -27,6 +31,18 @@ export default function EuCurveSection({ id, title, visible }) {
   const query = useMacroEuCurve({ enabled: visible });
   const view = useMemo(() => (query.data ? euCurveView(query.data) : null), [query.data]);
   const shellView = view?.state === 'malformed' ? { state: 'empty' } : view;
+
+  // F186 : la maturité ouverte vit dans l'adresse (`?courbe=aaa:10Y`), variante
+  // comprise ; seule une paire servie part au back.
+  const [params, setParams] = useSearchParams();
+  const keys = useMemo(() => detailKeysFor(query.data?.data?.tenors), [query.data]);
+  const open = parseOpenCurve(params.get('courbe'), keys);
+  const setOpen = (variant, key) => {
+    const next = new URLSearchParams(params);
+    if (variant && key && !(open && open.variant === variant && open.key === key)) next.set('courbe', `${variant}:${key}`);
+    else next.delete('courbe');
+    setParams(next, { replace: true });
+  };
 
   return (
     <SectionShell
@@ -76,9 +92,18 @@ export default function EuCurveSection({ id, title, visible }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
             {view.variants.map((variant) => (
-              <VariantCard key={variant.key} variant={variant} showValues={view.unitIsPercent} />
+              <VariantCard
+                key={variant.key}
+                variant={variant}
+                showValues={view.unitIsPercent}
+                keys={keys}
+                openKey={open?.variant === variant.key ? open.key : null}
+                onOpen={(key) => setOpen(variant.key, key)}
+              />
             ))}
           </div>
+
+          {open && <EuCurveDetail variant={open.variant} keyName={open.key} onClose={() => setOpen(null, null)} />}
 
           {view.bund && <BundCard bund={view.bund} showValue={view.unitIsPercent} />}
 
@@ -100,7 +125,7 @@ export default function EuCurveSection({ id, title, visible }) {
   );
 }
 
-function VariantCard({ variant, showValues }) {
+function VariantCard({ variant, showValues, keys, openKey, onOpen }) {
   const C = useMarketColors();
   return (
     <Card padding="14px 16px">
@@ -145,6 +170,18 @@ function VariantCard({ variant, showValues }) {
           <CurveChart rows={variant.rows} curves={variant.sessions} hasReal={false} height={260} />
         </div>
       )}
+      <div className="mt-2">
+        <SeriesPicker
+          items={keys.map((k) => ({
+            key: k,
+            label: detailKeyLabel(k),
+            title: `${detailKeyLabel(k)}, ${variant.short} : tout l’historique depuis 2004`,
+          }))}
+          openKey={openKey}
+          onOpen={onOpen}
+          label={`En détail (${variant.short})`}
+        />
+      </div>
       {variant.notes.map((note) => (
         <div key={note} className="mt-2 text-[11px]" style={{ color: C.amber }}>
           {note}

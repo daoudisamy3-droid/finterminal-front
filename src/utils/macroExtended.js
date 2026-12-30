@@ -64,6 +64,9 @@ export function formatUnitValue(value, unit) {
       return `${formatNumber(value, 2)} %`;
     case 'percentage_points':
       return `${formatNumber(value, 2)} pt`;
+    case 'percent_per_annum':
+      // Une maturité de la courbe zone euro (F186) : un taux par an.
+      return `${formatNumber(value, 2)} %`;
     case 'binary':
       // USREC vaut 1 ou 0. « 1,00 » ne dirait rien à un lecteur.
       return value >= 0.5 ? 'Oui' : 'Non';
