@@ -25,7 +25,7 @@ import HEALTH_FRESHNESS from '../scripts/fixtures/health_freshness_2026_12_01.js
 import TAPE from '../scripts/fixtures/markets_tape_2026_11_23.json';
 import AppShell, { shortcutFor } from '../src/components/shell/AppShell';
 import { commandTarget, promptFor } from '../src/components/shell/CommandLine';
-import { PAGE_SHORTCUTS, findCommand, matchEntries, navEntries, normalizeCommand, paletteKey, subEntries } from '../src/components/shell/navCommands';
+import { PAGE_SHORTCUTS, findCommand, pageShortcut, matchEntries, navEntries, normalizeCommand, paletteKey, subEntries } from '../src/components/shell/navCommands';
 import { NAV } from '../src/navigation/manifest';
 import {
   RAIL_MAX_PX, RAIL_MIN_PX, RAIL_STORAGE_KEY, clampRailWidth, defaultRailWidth, railKeyAction, readRailPrefs, writeRailPrefs,
@@ -339,6 +339,16 @@ describe('les raccourcis de la palette (Ctrl+K puis Ctrl+S / P / M, puis un chif
     expect(within(dialog).getByText(/CTRL P/)).toBeInTheDocument();
   });
 
+  it('Ctrl+P aussitôt après Ctrl+K, avant que la palette soit chargée : pas d’impression, Portefeuille s’ouvre', async () => {
+    at('/macro/taux');
+    fireEvent.keyDown(document.body, { key: 'k', code: 'KeyK', ctrlKey: true });
+    // Aucune attente : le module de la palette n'est peut-être pas encore monté.
+    expect(fireEvent.keyDown(document.body, { key: 'p', code: 'KeyP', ctrlKey: true })).toBe(false);
+    await waitFor(() => expect(address()).toBe('/portefeuille/synthese'));
+    const dialog = await screen.findByRole('dialog', { name: 'Palette de commandes' }, { timeout: 5000 });
+    await waitFor(() => expect(within(dialog).getAllByRole('option')).toHaveLength(9));
+  });
+
   it('palette fermée : Ctrl+S et Ctrl+P gardent leur comportement normal', async () => {
     at('/macro/taux');
     expect(fireEvent.keyDown(document.body, { key: 's', code: 'KeyS', ctrlKey: true })).toBe(true);
@@ -350,13 +360,14 @@ describe('les raccourcis de la palette (Ctrl+K puis Ctrl+S / P / M, puis un chif
 describe('les touches de la palette, en fonction pure', () => {
   const ev = (o) => ({ getModifierState: () => false, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, ...o });
   it('Ctrl ou Cmd + S / P / M, à tout niveau ; ni AltGr, ni Maj, ni sans Ctrl', () => {
-    expect(paletteKey(ev({ key: 's', ctrlKey: true }), null, '')).toEqual({ type: 'page', tab: 'screener', path: '/screener/us' });
-    expect(paletteKey(ev({ key: 'P', metaKey: true }), null, '')).toEqual({ type: 'page', tab: 'portefeuille', path: '/portefeuille/synthese' });
-    expect(paletteKey(ev({ key: 'm', ctrlKey: true }), 'screener', 'x')).toEqual({ type: 'page', tab: 'marches', path: '/marches/apercu' });
-    expect(paletteKey(ev({ key: 's' }), null, '')).toBeNull();
-    expect(paletteKey(ev({ key: 's', ctrlKey: true, altKey: true }), null, '')).toBeNull();
-    expect(paletteKey(ev({ key: 'P', ctrlKey: true, shiftKey: true }), null, '')).toBeNull();
-    expect(paletteKey(ev({ key: 'a', ctrlKey: true }), null, '')).toBeNull();
+    expect(pageShortcut(ev({ key: 's', ctrlKey: true }))).toEqual({ tab: 'screener', path: '/screener/us' });
+    expect(pageShortcut(ev({ key: 'P', metaKey: true }))).toEqual({ tab: 'portefeuille', path: '/portefeuille/synthese' });
+    expect(pageShortcut(ev({ key: 'm', code: 'Semicolon', ctrlKey: true }))).toEqual({ tab: 'marches', path: '/marches/apercu' });
+    expect(pageShortcut(ev({ key: 's' }))).toBeNull();
+    expect(pageShortcut(ev({ key: 's', ctrlKey: true, altKey: true }))).toBeNull();
+    expect(pageShortcut(ev({ key: 's', ctrlKey: true, getModifierState: (k) => k === 'AltGraph' }))).toBeNull();
+    expect(pageShortcut(ev({ key: 'P', ctrlKey: true, shiftKey: true }))).toBeNull();
+    expect(pageShortcut(ev({ key: 'a', ctrlKey: true }))).toBeNull();
     expect(Object.values(PAGE_SHORTCUTS).every((k) => NAV.some((t) => t.key === k))).toBe(true);
   });
   it('les chiffres ne valent qu’au second niveau, sans Ctrl, lus sur la touche physique', () => {

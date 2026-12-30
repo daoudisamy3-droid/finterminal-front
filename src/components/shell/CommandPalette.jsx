@@ -27,14 +27,13 @@ const groupClass =
  * palette passe au SECOND NIVEAU : les sous-onglets de la page, numérotés depuis
  * le manifeste ; un chiffre sans Ctrl en ouvre un et ferme, Entrée ouvre le
  * surligné, Retour arrière sur un champ vide remonte, Échap ferme sur la page.
- * Le détail des touches est dans `paletteKey` (navCommands.js).
+ * Ctrl+lettre est traité par la coquille (`AppShell`), le second niveau ici ;
+ * le détail des touches est dans `pageShortcut` et `paletteKey` (navCommands.js).
  */
-export default function CommandPalette({ open, onOpenChange }) {
+export default function CommandPalette({ open, onOpenChange, level = null, onLevelChange }) {
   const navigate = useNavigate();
   const { symbol } = useShellLocation();
   const [query, setQuery] = useState('');
-  // Second niveau : la clé de l'onglet dont les sous-onglets sont listés, ou null.
-  const [level, setLevel] = useState(null);
   const { view, active, searching } = useNameSearch(query, { enabled: open && !level });
 
   const shown = useMemo(() => (level ? [] : matchEntries(navEntries(symbol), query)), [symbol, query, level]);
@@ -47,13 +46,15 @@ export default function CommandPalette({ open, onOpenChange }) {
   const groups = !level && active && view.status === 'ok' ? view.groups ?? [] : [];
   const unavailable = !level && active && !searching && view.status === 'unavailable';
 
-  // Toute fermeture (Échap, clic dehors, choix, Ctrl+K à nouveau) repart d'une saisie vide, au premier niveau.
+  // Toute fermeture (Échap, clic dehors, choix, Ctrl+K à nouveau) repart d'une
+  // saisie vide ; changer de niveau aussi. Le niveau, lui, est remis à zéro par
+  // la coquille, qui le tient.
   useEffect(() => {
-    if (!open) {
-      setQuery('');
-      setLevel(null);
-    }
+    if (!open) setQuery('');
   }, [open]);
+  useEffect(() => {
+    setQuery('');
+  }, [level]);
 
   const go = (path) => {
     onOpenChange(false);
@@ -63,13 +64,9 @@ export default function CommandPalette({ open, onOpenChange }) {
   const onKeyDown = (event) => {
     const action = paletteKey(event, level, query);
     if (!action) return;
-    event.preventDefault(); // Ctrl+S / Ctrl+P : ni enregistrement ni impression, palette ouverte
-    if (action.type === 'page') {
-      navigate(action.path);
-      setLevel(action.tab);
-      setQuery('');
-    } else if (action.type === 'sub') go(action.path);
-    else setLevel(null);
+    event.preventDefault();
+    if (action.type === 'sub') go(action.path);
+    else onLevelChange?.(null);
   };
 
   return (

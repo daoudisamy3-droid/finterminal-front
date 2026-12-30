@@ -80,24 +80,32 @@ export function subEntries(tabKey) {
   }));
 }
 
+const isAltGr = (event) => event.getModifierState?.('AltGraph') === true || (event.ctrlKey && event.altKey);
+
 /**
- * Ce qu'une frappe fait dans la palette ouverte, en fonction pure (`null` : la
- * frappe suit son cours, vers le champ de recherche). `level` est l'onglet du
- * second niveau (ses sous-onglets sont listés) ou `null` ; `query` la saisie.
- *  - Ctrl/Cmd + S, P, M (sans Alt, AltGr ni Maj), à tout niveau : la page.
- *    Lu sur le caractère (`key`) : sur AZERTY, M n'est pas sur la touche KeyM.
- *  - Au second niveau, un chiffre SANS modificateur (Ctrl+1…9 change d'onglet
- *    dans le navigateur) : le sous-onglet de ce numéro. Lu sur la touche
- *    physique (`code`) : sur AZERTY, le 1 non majuscule est « & ».
- *  - Au second niveau, Retour arrière sur un champ vide : retour au premier.
+ * Ctrl/Cmd + S, P, M (sans Alt, AltGr ni Maj) : `{ tab, path }` de la page, ou
+ * `null`. Lu sur le caractère (`key`) : sur AZERTY, M n'est pas sur la touche
+ * KeyM. Ne vaut que palette ouverte : c'est la coquille qui en décide, parce
+ * qu'elle sait la palette ouverte dès Ctrl+K, avant que son module soit chargé.
+ */
+export function pageShortcut(event) {
+  const key = String(event.key ?? '').toLowerCase();
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || isAltGr(event) || event.shiftKey) return null;
+  const tab = PAGE_SHORTCUTS[key];
+  return tab ? { tab, path: defaultPath(tab) } : null;
+}
+
+/**
+ * Ce qu'une frappe fait au SECOND NIVEAU de la palette (`level` : l'onglet dont
+ * les sous-onglets sont listés), en fonction pure (`null` : la frappe suit son
+ * cours, vers le champ de recherche ; `query` est la saisie).
+ *  - Un chiffre SANS modificateur (Ctrl+1…9 change d'onglet dans le
+ *    navigateur) : le sous-onglet de ce numéro. Lu sur la touche physique
+ *    (`code`) : sur AZERTY, le 1 non majuscule est « & ».
+ *  - Retour arrière sur un champ vide : retour au premier niveau.
  */
 export function paletteKey(event, level, query) {
-  const altGr = event.getModifierState?.('AltGraph') === true || (event.ctrlKey && event.altKey);
-  const key = String(event.key ?? '').toLowerCase();
-  if ((event.ctrlKey || event.metaKey) && !event.altKey && !altGr && !event.shiftKey && PAGE_SHORTCUTS[key]) {
-    const tab = PAGE_SHORTCUTS[key];
-    return { type: 'page', tab, path: defaultPath(tab) };
-  }
+  const altGr = isAltGr(event);
   if (!level) return null;
   if (!event.ctrlKey && !event.metaKey && !event.altKey && !altGr) {
     const m = /^(?:Digit|Numpad)([0-9])$/.exec(event.code ?? '');

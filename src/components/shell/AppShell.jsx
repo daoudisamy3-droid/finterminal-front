@@ -12,6 +12,7 @@ import TickerTape from './TickerTape';
 import { useShellLocation } from './useShellLocation';
 import { readRailPrefs, writeRailPrefs } from './railWidth';
 import { useUiStore } from '../../stores/uiStore';
+import { pageShortcut } from './navCommands';
 
 // La palette (cmdk + Radix Dialog) se charge à la première ouverture : le
 // fichier d'entrée ne porte ni l'une ni l'autre.
@@ -94,6 +95,8 @@ export default function AppShell() {
   const wide = useMediaQuery(WIDE_QUERY);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteLoaded, setPaletteLoaded] = useState(false);
+  // Second niveau de la palette : l'onglet ouvert par Ctrl+S / P / M, dont elle liste les sous-onglets.
+  const [paletteLevel, setPaletteLevel] = useState(null);
   const [rail, setRail] = useState(() => readRailPrefs(railStorage(), typeof window !== 'undefined' ? window.innerWidth : null));
   const theme = useUiStore((s) => s.theme);
 
@@ -113,7 +116,21 @@ export default function AppShell() {
   }, [rail]);
 
   useEffect(() => {
+    if (!paletteOpen) setPaletteLevel(null);
+  }, [paletteOpen]);
+
+  useEffect(() => {
     const onKeyDown = (event) => {
+      // Palette ouverte (dès Ctrl+K, même avant que son module soit chargé) :
+      // Ctrl+S / P / M ouvrent la page, sans enregistrer ni imprimer. Fermée,
+      // ces touches restent celles du navigateur.
+      const page = paletteOpen ? pageShortcut(event) : null;
+      if (page) {
+        event.preventDefault();
+        navigate(page.path);
+        setPaletteLevel(page.tab);
+        return;
+      }
       const action = shortcutFor(event);
       if (!action) return;
       if (action.type === 'rail' && !wide) return; // rail masqué : la touche suit son cours
@@ -130,7 +147,7 @@ export default function AppShell() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [navigate, wide]);
+  }, [navigate, wide, paletteOpen]);
 
   return (
     <div data-testid="app-shell" className="flex h-screen flex-col overflow-hidden bg-bg text-text-primary">
@@ -173,7 +190,12 @@ export default function AppShell() {
 
       {paletteLoaded && (
         <Suspense fallback={null}>
-          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+          <CommandPalette
+            open={paletteOpen}
+            onOpenChange={setPaletteOpen}
+            level={paletteLevel}
+            onLevelChange={setPaletteLevel}
+          />
         </Suspense>
       )}
     </div>
