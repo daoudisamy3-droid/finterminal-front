@@ -1,13 +1,15 @@
 /**
- * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne, Royaume-Uni, Japon, Australie).
+ * Marchés › Secteurs d'un pays (P30 étape 2 : France, Allemagne, Royaume-Uni, Japon, Australie, Arabie saoudite).
  *
- * Lit `GET /api/v1/markets/sector-performance?market=fr|de|uk|jp|au` et son détail
- * `…/sector-performance/{clé GICS}?market=fr|de|uk|jp|au` (back #1465, #1466, #1469, #1473, #1523). Pas d'ETF : le
+ * Lit `GET /api/v1/markets/sector-performance?market=fr|de|uk|jp|au|sa` et son détail
+ * `…/sector-performance/{clé GICS}?market=fr|de|uk|jp|au|sa` (back #1465, #1466, #1469, #1473, #1523, #1528). Pas d'ETF : le
  * serveur CALCULE la performance de chaque secteur sur ses captures des
- * sociétés cotées sur la place du pays (Paris, Xetra, Londres, Tokyo, ASX), pondérée par la capitalisation de début de période.
+ * sociétés cotées sur la place du pays (Paris, Xetra, Londres, Tokyo, ASX, Tadawul), pondérée par la capitalisation de début de période.
  * Hors zone euro (Londres, Tokyo, ASX), la réponse sert `fx_convention` : chaque horizon
  * porte alors la valeur en devise locale (`value`) ET en euros (`value_eur`),
- * avec les deux fixings BCE (`fx`) ou la raison de leur absence.
+ * avec les deux fixings BCE (`fx`) ou la raison de leur absence. Tadawul sert
+ * `fx_convention` SANS taux (`unavailable_reason: fx_not_published`) : la valeur en
+ * euros y est absente avec sa raison, jamais 0.
  *
  * Rien n'est recalculé ici : valeurs, dates, comptes, poids et drapeaux sont
  * SERVIS. Le seul calcul est l'intensité de la teinte d'une case (la même règle
@@ -208,6 +210,11 @@ function rootView(body) {
           source: FX_SOURCE_LABELS[data.fx_convention.source] ?? str(data.fx_convention.source),
           series: str(data.fx_convention.series),
           convention: str(data.fx_convention.convention),
+          // Tadawul : aucun taux servi (`fx_not_published`) ; chaque horizon porte la même raison.
+          unavailableReason: str(data.fx_convention.unavailable_reason),
+          unavailableLabel: data.fx_convention.unavailable_reason
+            ? (EUR_VALUE_REASON_LABELS[data.fx_convention.unavailable_reason] ?? str(data.fx_convention.unavailable_reason))
+            : null,
         }
       : null,
     minCompanies: isNum(data.min_companies) ? data.min_companies : null,
