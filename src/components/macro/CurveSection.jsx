@@ -10,7 +10,9 @@ import {
   missingTenorsText,
   spreadRows,
 } from '../../utils/macroExtended';
-import { SECTION_INDICATORS } from './extendedLabels';
+import { detailKeyOf } from '../../utils/macroSeriesDetail';
+import { SECTION_INDICATORS, indicatorShortLabel } from './extendedLabels';
+import MacroSeriesDetail, { SeriesPicker, useOpenSeries } from './seriesDetail/MacroSeriesDetail';
 import CurveChart from './CurveChart';
 import IndicatorTile from './IndicatorTile';
 import SectionShell, { Card, SectionFooter, SectionSkeleton } from './SectionShell';
@@ -83,6 +85,24 @@ export default function CurveSection({ id, title, visible }) {
     () => fedTargetRange(ratesQuery.data?.data?.rates?.indicators),
     [ratesQuery.data]
   );
+
+  // F183 : toute série du groupe `rates` s'ouvre en détail. Celles qui ont une
+  // tuile par leur nom ; les maturités (sur la courbe), les bornes de la cible
+  // (dans la fourchette) et la prime de terme (bloc dessous) par une ligne de
+  // boutons, dans l'ordre servi.
+  const served = Object.keys(ratesQuery.data?.data?.rates?.indicators ?? {});
+  const tiled = new Set((rates?.indicators ?? []).map((i) => i.key));
+  const openable = served.map((k) => detailKeyOf(k, 'rates')).filter(Boolean);
+  const [openKey, openSeries] = useOpenSeries(openable);
+  const pickerItems = served
+    .filter((k) => !tiled.has(k))
+    .map((k) => ({
+      key: detailKeyOf(k, 'rates'),
+      label: indicatorShortLabel(k) ?? ratesQuery.data.data.rates.indicators[k]?.label ?? null,
+      title: ratesQuery.data.data.rates.indicators[k]?.label ?? null,
+    }))
+    .filter((it) => it.label);
+  const openLabel = openKey ? indicatorShortLabel(openKey.toLowerCase()) : null;
 
   return (
     <SectionShell
@@ -167,10 +187,25 @@ export default function CurveSection({ id, title, visible }) {
                     }`}
                   />
                 )}
-                {rates.indicators.map((indicator) => (
-                  <IndicatorTile key={indicator.key} indicator={indicator} />
-                ))}
+                {rates.indicators.map((indicator) => {
+                  const detailKey = detailKeyOf(indicator.key, 'rates');
+                  return (
+                    <IndicatorTile
+                      key={indicator.key}
+                      indicator={indicator}
+                      onOpen={() => openSeries(detailKey)}
+                      open={detailKey === openKey}
+                    />
+                  );
+                })}
               </div>
+              <SeriesPicker items={pickerItems} openKey={openKey} onOpen={openSeries} label="Autres séries en détail" />
+              <div className="text-xxs text-text-tertiary">
+                Un clic sur le nom d’une série ouvre son détail sur tout son historique FRED, ici même.
+              </div>
+              {openKey && (
+                <MacroSeriesDetail key={openKey} seriesKey={openKey} label={openLabel} onClose={() => openSeries(null)} />
+              )}
               <SectionFooter
                 source={rates.source}
                 cached={rates.cached}

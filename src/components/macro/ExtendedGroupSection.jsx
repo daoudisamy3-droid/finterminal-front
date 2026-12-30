@@ -3,6 +3,8 @@ import { useMemo } from 'react';
 import { useMarketColors } from '../markets/colors';
 import { useMacroExtendedGroup } from '../../hooks/useMacroExtended';
 import { groupView } from '../../utils/macroExtended';
+import { detailKeyOf } from '../../utils/macroSeriesDetail';
+import MacroSeriesDetail, { useOpenSeries } from './seriesDetail/MacroSeriesDetail';
 import { SECTION_INDICATORS } from './extendedLabels';
 import IndicatorTile from './IndicatorTile';
 import SectionShell, { BackNote, SectionFooter } from './SectionShell';
@@ -23,6 +25,11 @@ export default function ExtendedGroupSection({ id, group, title, hint, visible, 
   const query = useMacroExtendedGroup(group, { enabled: visible });
   const keys = SECTION_INDICATORS[id];
   const view = useMemo(() => (query.data ? groupView(query.data, group, keys) : null), [query.data, group, keys]);
+
+  // F183 : sur `real_rates` et `credit`, une tuile ouvre sa série en détail.
+  const openable = (view?.indicators ?? []).map((i) => detailKeyOf(i.key, group)).filter(Boolean);
+  const [openKey, openSeries] = useOpenSeries(openable);
+  const openLabel = view?.indicators.find((i) => detailKeyOf(i.key, group) === openKey)?.label ?? null;
 
   const gridClass =
     columns === 3
@@ -45,10 +52,30 @@ export default function ExtendedGroupSection({ id, group, title, hint, visible, 
           )}
 
           <div className={gridClass}>
-            {view.indicators.map((indicator) => (
-              <IndicatorTile key={indicator.key} indicator={indicator} />
-            ))}
+            {view.indicators.map((indicator) => {
+              const detailKey = detailKeyOf(indicator.key, group);
+              return (
+                <IndicatorTile
+                  key={indicator.key}
+                  indicator={indicator}
+                  onOpen={detailKey ? () => openSeries(detailKey) : null}
+                  open={detailKey !== null && detailKey === openKey}
+                />
+              );
+            })}
           </div>
+
+          {openable.length > 0 && (
+            <div className="mt-2 text-xxs text-text-tertiary">
+              Un clic sur le nom d’une série ouvre son détail sur tout son historique FRED, ici même.
+            </div>
+          )}
+
+          {openKey && (
+            <div className="mt-3">
+              <MacroSeriesDetail key={openKey} seriesKey={openKey} label={openLabel} onClose={() => openSeries(null)} />
+            </div>
+          )}
 
           {view.notes.map((note) => (
             <BackNote key={note.text} note={note} />

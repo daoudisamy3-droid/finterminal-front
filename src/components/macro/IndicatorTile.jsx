@@ -27,11 +27,26 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
  * c'est le seul identifiant machine qu'on assume à l'écran — il DÉSIGNE la
  * série plutôt que de se substituer à son nom.
  */
-export default function IndicatorTile({ indicator, dense = false }) {
+export default function IndicatorTile({ indicator, dense = false, onOpen = null, open = false }) {
   const C = useMarketColors();
   if (!indicator) return null;
   const { label, fullLabel, valueText, dateText, changes, historyLegend, history, seriesId, note } = indicator;
   const missing = indicator.value === null;
+  // F183 : sur les groupes que la route de détail sert, le nom ouvre la série
+  // sur tout son historique, sous la grille.
+  const name = onOpen ? (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-pressed={open}
+      className="text-left uppercase underline decoration-dotted underline-offset-2"
+      title={`Ouvrir le détail${fullLabel ? ` — ${fullLabel}` : ''}, sur tout l’historique FRED`}
+    >
+      {label}
+    </button>
+  ) : (
+    label
+  );
 
   return (
     <div
@@ -47,9 +62,9 @@ export default function IndicatorTile({ indicator, dense = false }) {
       <div
         className="text-[10px] uppercase tracking-[0.06em] font-medium"
         style={{ color: C.textSecondary }}
-        title={fullLabel ?? undefined}
+        title={onOpen ? undefined : fullLabel ?? undefined}
       >
-        {label}
+        {name}
       </div>
 
       <div

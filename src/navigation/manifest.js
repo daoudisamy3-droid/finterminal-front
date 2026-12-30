@@ -507,9 +507,12 @@ export const NAV = [
         label: 'Taux',
         sections: ['courbe', 'courbe-euro', 'taux-reels', 'credit', 'taux-directeurs', 'credit-pib'],
         screens: [{ path: '/macro', panel: 'taux' }],
+        // /us/series/{series_key}/detail : un taux, un taux réel ou un écart de
+        // crédit en détail, au clic sur son nom (F183, back R89-4b).
         backRoutes: [
           get(`${MA}/us/curve`),
           get(`${MA}/us/extended`),
+          get(`${MA}/us/series/{series_key}/detail`),
           get(`${MA}/eu/curve`),
           get(`${MA}/bis/policy-rates`),
           get(`${MA}/bis/credit`),
