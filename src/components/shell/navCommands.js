@@ -49,3 +49,63 @@ export function findCommand(query, symbol = null) {
   if (!needle) return null;
   return navEntries(symbol).find((e) => e.command === needle)?.path ?? null;
 }
+
+/**
+ * Raccourcis de page DANS la palette ouverte (Ctrl+K puis Ctrl+lettre, Ctrl
+ * resté enfoncé ou rappuyé). Trois seulement, demandés le 30/12/2026 : Ctrl+A,
+ * Ctrl+F, Ctrl+C… sont trop ancrés pour être pris, même palette ouverte.
+ */
+export const PAGE_SHORTCUTS = { s: 'screener', p: 'portefeuille', m: 'marches' };
+
+/** La lettre du raccourci d'un onglet (« S » pour screener), ou `null`. */
+export const shortcutLetter = (tabKey) =>
+  Object.entries(PAGE_SHORTCUTS).find(([, key]) => key === tabKey)?.[0].toUpperCase() ?? null;
+
+// 1 à 9 puis 0 : l'ordre des touches de la rangée du haut. Un onglet de plus de
+// dix sous-onglets garde les suivants sans chiffre (filtre ou flèches).
+const SUB_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+/**
+ * Les sous-onglets d'un onglet, numérotés, lus dans le manifeste comme la barre
+ * de sous-onglets : `{ id, num, label, path }`. Onglet inconnu → [].
+ */
+export function subEntries(tabKey) {
+  const tab = NAV.find((t) => t.key === tabKey);
+  if (!tab) return [];
+  return tab.subs.map((sub, i) => ({
+    id: `${tab.key}/${sub.key}`,
+    num: SUB_DIGITS[i] ?? null,
+    label: sub.label,
+    path: `${tab.path}/${sub.key}`,
+  }));
+}
+
+/**
+ * Ce qu'une frappe fait dans la palette ouverte, en fonction pure (`null` : la
+ * frappe suit son cours, vers le champ de recherche). `level` est l'onglet du
+ * second niveau (ses sous-onglets sont listés) ou `null` ; `query` la saisie.
+ *  - Ctrl/Cmd + S, P, M (sans Alt, AltGr ni Maj), à tout niveau : la page.
+ *    Lu sur le caractère (`key`) : sur AZERTY, M n'est pas sur la touche KeyM.
+ *  - Au second niveau, un chiffre SANS modificateur (Ctrl+1…9 change d'onglet
+ *    dans le navigateur) : le sous-onglet de ce numéro. Lu sur la touche
+ *    physique (`code`) : sur AZERTY, le 1 non majuscule est « & ».
+ *  - Au second niveau, Retour arrière sur un champ vide : retour au premier.
+ */
+export function paletteKey(event, level, query) {
+  const altGr = event.getModifierState?.('AltGraph') === true || (event.ctrlKey && event.altKey);
+  const key = String(event.key ?? '').toLowerCase();
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !altGr && !event.shiftKey && PAGE_SHORTCUTS[key]) {
+    const tab = PAGE_SHORTCUTS[key];
+    return { type: 'page', tab, path: defaultPath(tab) };
+  }
+  if (!level) return null;
+  if (!event.ctrlKey && !event.metaKey && !event.altKey && !altGr) {
+    const m = /^(?:Digit|Numpad)([0-9])$/.exec(event.code ?? '');
+    if (m) {
+      const sub = subEntries(level).find((s) => s.num === m[1]);
+      return sub ? { type: 'sub', path: sub.path } : null;
+    }
+    if (event.key === 'Backspace' && !query) return { type: 'back' };
+  }
+  return null;
+}

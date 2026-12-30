@@ -25,7 +25,8 @@ import HEALTH_FRESHNESS from '../scripts/fixtures/health_freshness_2026_12_01.js
 import TAPE from '../scripts/fixtures/markets_tape_2026_11_23.json';
 import AppShell, { shortcutFor } from '../src/components/shell/AppShell';
 import { commandTarget, promptFor } from '../src/components/shell/CommandLine';
-import { findCommand, matchEntries, navEntries, normalizeCommand } from '../src/components/shell/navCommands';
+import { PAGE_SHORTCUTS, findCommand, matchEntries, navEntries, normalizeCommand, paletteKey, subEntries } from '../src/components/shell/navCommands';
+import { NAV } from '../src/navigation/manifest';
 import {
   RAIL_MAX_PX, RAIL_MIN_PX, RAIL_STORAGE_KEY, clampRailWidth, defaultRailWidth, railKeyAction, readRailPrefs, writeRailPrefs,
 } from '../src/components/shell/railWidth';
@@ -249,6 +250,135 @@ describe('la palette Ctrl+K (F1-d2)', () => {
     fireEvent.keyDown(within(dialog).getByPlaceholderText(/Aller à/), { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(address()).toBe('/macro/taux');
+  });
+});
+
+describe('les raccourcis de la palette (Ctrl+K puis Ctrl+S / P / M, puis un chiffre)', () => {
+  const open = async () => {
+    fireEvent.keyDown(document.body, { key: 'Control', code: 'ControlLeft', ctrlKey: true });
+    fireEvent.keyDown(document.body, { key: 'k', code: 'KeyK', ctrlKey: true });
+    return screen.findByRole('dialog', { name: 'Palette de commandes' }, { timeout: 5000 });
+  };
+  const field = (dialog) => within(dialog).getByRole('combobox');
+
+  it('Ctrl resté enfoncé : Ctrl+K puis Ctrl+P ouvre Portefeuille et liste ses sous-onglets numérotés', async () => {
+    at('/macro/taux');
+    const dialog = await open();
+    const ev = fireEvent.keyDown(field(dialog), { key: 'p', code: 'KeyP', ctrlKey: true });
+    expect(ev).toBe(false); // preventDefault : pas de boîte d’impression
+    await waitFor(() => expect(address()).toBe('/portefeuille/synthese'));
+    const options = within(dialog).getAllByRole('option');
+    expect(options.map((o) => o.textContent)).toEqual(
+      NAV.find((t) => t.key === 'portefeuille').subs.map((s, i) => `${i + 1}${s.label}`),
+    );
+    expect(within(dialog).getByRole('status')).toHaveTextContent(/PORTEFEUILLE ouvert/);
+  });
+
+  it('Ctrl relâché puis rappuyé : Ctrl+S ouvre Screener ; puis 3 ouvre son troisième sous-onglet et ferme', async () => {
+    at('/macro/taux');
+    const dialog = await open();
+    fireEvent.keyUp(field(dialog), { key: 'Control', code: 'ControlLeft' });
+    fireEvent.keyDown(field(dialog), { key: 'Control', code: 'ControlLeft', ctrlKey: true });
+    expect(fireEvent.keyDown(field(dialog), { key: 's', code: 'KeyS', ctrlKey: true })).toBe(false);
+    await waitFor(() => expect(address()).toBe('/screener/us'));
+    // Sans Ctrl (Ctrl+3 change d’onglet dans le navigateur). AZERTY : la touche « " » porte le 3.
+    const digit = fireEvent.keyDown(field(dialog), { key: '"', code: 'Digit3' });
+    expect(digit).toBe(false);
+    await waitFor(() => expect(address()).toBe('/screener/inities'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('Ctrl+M ouvre Marchés ; le dixième sous-onglet est sur 0 ; Échap ferme sans bouger', async () => {
+    at('/macro/taux');
+    let dialog = await open();
+    fireEvent.keyDown(field(dialog), { key: 'm', code: 'Semicolon', ctrlKey: true }); // AZERTY : M est à droite de L
+    await waitFor(() => expect(address()).toBe('/marches/apercu'));
+    const subs = NAV.find((t) => t.key === 'marches').subs;
+    expect(within(dialog).getAllByRole('option')).toHaveLength(subs.length);
+    fireEvent.keyDown(field(dialog), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(address()).toBe('/marches/apercu');
+    dialog = await open();
+    fireEvent.keyDown(field(dialog), { key: 'm', code: 'KeyM', ctrlKey: true });
+    fireEvent.keyDown(field(dialog), { key: 'à', code: 'Digit0' });
+    await waitFor(() => expect(address()).toBe(`/marches/${subs[9].key}`));
+  });
+
+  it('une lettre SANS Ctrl va dans la recherche, et Entrée au second niveau ouvre le sous-onglet surligné', async () => {
+    at('/macro/taux');
+    const dialog = await open();
+    const typed = fireEvent.keyDown(field(dialog), { key: 's', code: 'KeyS' });
+    expect(typed).toBe(true);
+    fireEvent.change(field(dialog), { target: { value: 's' } });
+    expect(address()).toBe('/macro/taux');
+    expect(field(dialog)).toHaveValue('s');
+    fireEvent.keyDown(field(dialog), { key: 'p', code: 'KeyP', ctrlKey: true });
+    await waitFor(() => expect(address()).toBe('/portefeuille/synthese'));
+    expect(field(dialog)).toHaveValue('');
+    fireEvent.change(field(dialog), { target: { value: 'fisc' } });
+    expect(within(dialog).getAllByRole('option')).toHaveLength(1);
+    await act(async () => {
+      fireEvent.keyDown(field(dialog), { key: 'Enter' });
+    });
+    expect(address()).toBe('/portefeuille/fiscalite');
+  });
+
+  it('Retour arrière sur un champ vide revient au premier niveau', async () => {
+    at('/macro/taux');
+    const dialog = await open();
+    fireEvent.keyDown(field(dialog), { key: 'p', code: 'KeyP', ctrlKey: true });
+    await waitFor(() => expect(within(dialog).getAllByRole('option')).toHaveLength(9));
+    fireEvent.keyDown(field(dialog), { key: 'Backspace' });
+    await waitFor(() => expect(within(dialog).getByRole('option', { name: /MACRO › Taux/ })).toBeInTheDocument());
+  });
+
+  it('les indices des raccourcis sont affichés dans la palette', async () => {
+    at('/macro/taux');
+    const dialog = await open();
+    expect(within(dialog).getByRole('option', { name: /2 SCREENER/ })).toHaveAttribute('aria-keyshortcuts', 'Control+S');
+    expect(within(dialog).getByText(/CTRL P/)).toBeInTheDocument();
+  });
+
+  it('palette fermée : Ctrl+S et Ctrl+P gardent leur comportement normal', async () => {
+    at('/macro/taux');
+    expect(fireEvent.keyDown(document.body, { key: 's', code: 'KeyS', ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(document.body, { key: 'p', code: 'KeyP', ctrlKey: true })).toBe(true);
+    expect(address()).toBe('/macro/taux');
+  });
+});
+
+describe('les touches de la palette, en fonction pure', () => {
+  const ev = (o) => ({ getModifierState: () => false, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, ...o });
+  it('Ctrl ou Cmd + S / P / M, à tout niveau ; ni AltGr, ni Maj, ni sans Ctrl', () => {
+    expect(paletteKey(ev({ key: 's', ctrlKey: true }), null, '')).toEqual({ type: 'page', tab: 'screener', path: '/screener/us' });
+    expect(paletteKey(ev({ key: 'P', metaKey: true }), null, '')).toEqual({ type: 'page', tab: 'portefeuille', path: '/portefeuille/synthese' });
+    expect(paletteKey(ev({ key: 'm', ctrlKey: true }), 'screener', 'x')).toEqual({ type: 'page', tab: 'marches', path: '/marches/apercu' });
+    expect(paletteKey(ev({ key: 's' }), null, '')).toBeNull();
+    expect(paletteKey(ev({ key: 's', ctrlKey: true, altKey: true }), null, '')).toBeNull();
+    expect(paletteKey(ev({ key: 'P', ctrlKey: true, shiftKey: true }), null, '')).toBeNull();
+    expect(paletteKey(ev({ key: 'a', ctrlKey: true }), null, '')).toBeNull();
+    expect(Object.values(PAGE_SHORTCUTS).every((k) => NAV.some((t) => t.key === k))).toBe(true);
+  });
+  it('les chiffres ne valent qu’au second niveau, sans Ctrl, lus sur la touche physique', () => {
+    expect(paletteKey(ev({ key: '&', code: 'Digit1' }), 'portefeuille', '')).toEqual({ type: 'sub', path: '/portefeuille/synthese' });
+    expect(paletteKey(ev({ key: '1', code: 'Numpad1' }), 'screener', '')).toEqual({ type: 'sub', path: '/screener/us' });
+    expect(paletteKey(ev({ key: '&', code: 'Digit1' }), null, '')).toBeNull();
+    expect(paletteKey(ev({ key: '&', code: 'Digit1', ctrlKey: true }), 'portefeuille', '')).toBeNull();
+    expect(paletteKey(ev({ key: '(', code: 'Digit5' }), 'screener', '')).toBeNull(); // Screener n’a que 3 sous-onglets
+  });
+  it('Retour arrière ne remonte que sur un champ vide', () => {
+    expect(paletteKey(ev({ key: 'Backspace' }), 'portefeuille', '')).toEqual({ type: 'back' });
+    expect(paletteKey(ev({ key: 'Backspace' }), 'portefeuille', 'fi')).toBeNull();
+    expect(paletteKey(ev({ key: 'Backspace' }), null, '')).toBeNull();
+  });
+  it('les sous-onglets numérotés viennent du manifeste, 1 à 9 puis 0', () => {
+    const subs = subEntries('marches');
+    expect(subs.map((s) => s.path)).toEqual(NAV.find((t) => t.key === 'marches').subs.map((s) => `/marches/${s.key}`));
+    expect(subs.map((s) => s.num)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].slice(0, subs.length));
+    expect(subEntries('inconnu')).toEqual([]);
+  });
+  it('Ctrl+S n’est pas un raccourci de la coquille', () => {
+    expect(shortcutFor(ev({ key: 's', code: 'KeyS', ctrlKey: true, target: document.body }))).toBeNull();
   });
 });
 
