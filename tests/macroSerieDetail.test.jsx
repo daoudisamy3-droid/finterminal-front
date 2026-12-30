@@ -50,7 +50,7 @@ function open(ui, address = '/macro/taux') {
 
 const credit = <ExtendedGroupSection id="credit" group="credit" title="Crédit" visible columns={4} />;
 const reels = <ExtendedGroupSection id="taux-reels" group="real_rates" title="Taux réels" visible columns={3} />;
-const stress = <ExtendedGroupSection id="stress" group="stress" title="Stress" visible columns={4} />;
+const matieres = <ExtendedGroupSection id="matieres" group="commodities" title="Matières premières" visible columns={3} />;
 const courbe = <CurveSection id="courbe" title="Courbe des taux" visible />;
 
 beforeEach(() => {
@@ -178,9 +178,11 @@ describe('F183 — la vue, sur la réponse de la vraie route', () => {
     expect(seriesDetailView(undefined, { isLoading: true }).state).toBe('pending');
   });
 
-  it('seules les clés des trois groupes servis partent au back', () => {
+  it('seules les clés des groupes servis partent au back', () => {
     expect(detailKeyOf('tips_10y', 'real_rates')).toBe('TIPS_10Y');
-    expect(detailKeyOf('vix', 'stress')).toBeNull();
+    // F184 (back R89-5b) ouvre le stress ; les matières premières restent
+    // hors de la route (des prix, servis par la vue d'un contrat).
+    expect(detailKeyOf('wti_spot', 'commodities')).toBeNull();
     // Les 37 clés valides de la route sont exactement celles des trois groupes.
     const valid = detail.HORS_PANNEAU.detail.valid_keys;
     const fromGroups = ['rates', 'real_rates', 'credit'].flatMap((g) => Object.keys(ext[g].data[g].indicators));
@@ -224,9 +226,10 @@ describe('F183 — dans Macro › Taux', () => {
     await screen.findByRole('button', { name: 'Taux réel 10 ans' });
     expect(fetchMacroSeriesDetail).not.toHaveBeenCalled();
     cleanup();
-    open(stress, '/macro/taux?serie=VIX');
-    await screen.findByText('VIX');
-    expect(screen.queryByRole('button', { name: 'VIX' })).toBeNull();
+    // F184 : les matières premières n'ont pas de détail ici, leur nom n'est pas un bouton.
+    open(matieres, '/macro/energie-matieres?serie=WTI_SPOT');
+    await screen.findByText('Pétrole WTI');
+    expect(screen.queryByRole('button', { name: 'Pétrole WTI' })).toBeNull();
     expect(fetchMacroSeriesDetail).not.toHaveBeenCalled();
   });
 

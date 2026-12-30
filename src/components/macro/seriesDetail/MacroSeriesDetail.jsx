@@ -95,6 +95,41 @@ function Episodes({ e }) {
   );
 }
 
+// Au-delà, la liste des trous se replie : la confiance du Michigan en a 91
+// (publiée par trimestre avant 1978, mesuré le 2026-12-30).
+const GAPS_SHOWN = 5;
+
+function Gaps({ gaps }) {
+  return (
+    <ul className="text-xs text-text-secondary space-y-0.5" aria-label="Trous de l’historique">
+      {gaps.map((g) => (
+        <li key={g.key}>{g.text}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** Révisions (F184) : la publication de la dernière valeur, puis la mesure, sans rien corriger. */
+function Revisions({ r }) {
+  return (
+    <Block title="Une valeur récente peut encore changer" line={r.note}>
+      <p className="text-xs text-text-secondary">
+        {r.firstPublished ? (
+          <>
+            Dernière valeur publiée pour la première fois le{' '}
+            <span className="font-mono font-tabular text-text-primary">{r.firstPublished}</span>
+            {r.publishedValues ? ` · ${r.publishedValues}` : ''}.
+          </>
+        ) : (
+          r.lastMissing
+        )}
+      </p>
+      {r.measured && <p className="text-xs text-text-secondary">{r.measured}</p>}
+      {r.largest && <p className="text-xxs text-text-tertiary">{r.largest}</p>}
+    </Block>
+  );
+}
+
 function MonthlyBlock({ b, title, emptyTitle }) {
   if (!b) return null;
   if (b.state === 'none') {
@@ -130,8 +165,9 @@ function MonthlyBlock({ b, title, emptyTitle }) {
 }
 
 /**
- * Un taux, un taux réel ou un écart de crédit en détail (F183) : une requête,
- * au clic seulement, sur tout l'historique FRED de la série (back R89-4b).
+ * Une série macro en détail (F183 pour les taux, F184 pour l'emploi, la
+ * liquidité et le stress) : une requête,
+ * au clic seulement, sur tout l'historique FRED de la série (back R89-4b, R89-5b).
  * Variations en points datées, plus haut et plus bas datés, les deux rangs du
  * jour côte à côte, trous nommés ; pour les deux écarts de courbe, les
  * épisodes sous zéro datés ; moyenne mensuelle longue et calcul approché en
@@ -195,18 +231,25 @@ export default function MacroSeriesDetail({ seriesKey, label, onClose }) {
               formatLabel={dayLabel}
               formatY={(v) => formatUnitValue(v, view.unit)}
             />
-            {view.gaps.length > 0 && (
-              <ul className="text-xs text-text-secondary space-y-0.5" aria-label="Trous de l’historique">
-                {view.gaps.map((g) => (
-                  <li key={g.key}>{g.text}</li>
-                ))}
-              </ul>
+            {view.gaps.length > 0 && view.gaps.length <= GAPS_SHOWN && <Gaps gaps={view.gaps} />}
+            {view.gaps.length > GAPS_SHOWN && (
+              <details className="text-xs text-text-secondary">
+                <summary className="cursor-pointer">
+                  {view.gaps.length} trous dans l’historique, aucun relié sur la courbe
+                </summary>
+                <Gaps gaps={view.gaps} />
+              </details>
+            )}
+            {view.missingValues && (
+              <p className="text-xxs text-text-tertiary" title={view.missingNote ?? undefined}>
+                {view.missingValues}
+              </p>
             )}
           </Block>
 
           <div className="grid gap-3 lg:grid-cols-2">
             <Block
-              title={view.changeInPoints ? 'Variations, en points' : 'Variations'}
+              title={view.changeTitle}
               line="Écart entre la dernière valeur et celle de la date de départ, toutes deux publiées."
             >
               <dl className="text-xxs space-y-1" aria-label="Variations">
@@ -214,28 +257,52 @@ export default function MacroSeriesDetail({ seriesKey, label, onClose }) {
                   <div key={c.key} className="flex flex-wrap justify-between gap-x-3 border-t border-border pt-1">
                     <dt className="text-text-secondary">{c.label}</dt>
                     <dd className="text-text-tertiary">
-                      <span className="font-mono font-tabular text-text-primary">{c.text}</span> {c.since}
+                      <span className="font-mono font-tabular text-text-primary">{c.text}</span>
+                      {c.pct && <span className="font-mono font-tabular text-text-secondary"> ({c.pct})</span>} {c.since}
                     </dd>
                   </div>
                 ))}
               </dl>
+              {view.pctReason && (
+                <p className="text-xxs text-text-tertiary">
+                  <span title={view.pctReason} className="underline decoration-dotted underline-offset-2">
+                    Pourquoi pas de variation en % ?
+                  </span>
+                </p>
+              )}
             </Block>
 
-            <Block title="Où se situe la dernière valeur" line="Part des valeurs publiées inférieures ou égales, deux bases.">
-              <div className="grid grid-cols-2 gap-3" aria-label="Rangs du jour">
-                {[view.percentile.full, view.percentile.recent].map((r, i) =>
-                  r ? (
-                    <div key={i}>
-                      <div className="font-mono font-tabular text-base text-text-primary">{r.rank}</div>
-                      <div className="text-xxs text-text-tertiary">{r.base}</div>
-                    </div>
-                  ) : (
-                    <div key={i} className="text-xxs text-text-tertiary">
-                      {i === 1 ? view.percentile.recentMissing ?? '—' : '—'}
-                    </div>
-                  )
-                )}
-              </div>
+            <Block
+              title="Où se situe la dernière valeur"
+              line={
+                view.percentile.count === 2
+                  ? 'Part des valeurs publiées inférieures ou égales, deux bases.'
+                  : view.percentile.count === 1
+                    ? 'Part des valeurs publiées inférieures ou égales, sur tout l’historique.'
+                    : null
+              }
+            >
+              {view.percentile.count === 0 ? (
+                <p className="text-xs text-text-secondary">{view.percentile.note ?? 'Aucun rang servi pour cette série.'}</p>
+              ) : (
+                <div className={`grid gap-3 ${view.percentile.count === 2 ? 'grid-cols-2' : 'grid-cols-1'}`} aria-label="Rangs du jour">
+                  {(view.percentile.count === 2 ? [view.percentile.full, view.percentile.recent] : [view.percentile.full]).map((r, i) =>
+                    r ? (
+                      <div key={i}>
+                        <div className="font-mono font-tabular text-base text-text-primary">{r.rank}</div>
+                        <div className="text-xxs text-text-tertiary">{r.base}</div>
+                      </div>
+                    ) : (
+                      <div key={i} className="text-xxs text-text-tertiary">
+                        {i === 1 ? view.percentile.recentMissing ?? '—' : '—'}
+                      </div>
+                    )
+                  )}
+                </div>
+              )}
+              {view.percentile.count === 1 && view.percentile.note && (
+                <p className="text-xxs text-text-tertiary">{view.percentile.note}</p>
+              )}
               <dl className="text-xxs space-y-1">
                 {[
                   ['Plus haut', view.extremes.max],
@@ -252,6 +319,8 @@ export default function MacroSeriesDetail({ seriesKey, label, onClose }) {
               </dl>
             </Block>
           </div>
+
+          {view.revisions && <Revisions r={view.revisions} />}
 
           {view.episodes && <Episodes e={view.episodes} />}
 

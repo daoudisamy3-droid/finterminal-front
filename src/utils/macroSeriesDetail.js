@@ -16,6 +16,14 @@
  *   suivante et son délai tels que servis, AUCUNE moyenne des délais ;
  * - la moyenne mensuelle longue et le « 10 ans moins inflation » sont des
  *   blocs à part, jamais recousus à la série quotidienne.
+ *
+ * F184 étend la vue aux autres séries (back R89-5b, `#1513`, Phase 0
+ * `docs/phase0/detail-serie-niveau-autres.md`) : la variation dans l'unité
+ * servie (`change_unit`), le % à côté seulement quand il est servi ; un seul
+ * rang, ou aucun pour une série de tendance (sa note à la place) ; pour sept
+ * séries révisées, la date de première publication de la dernière valeur et
+ * la révision mesurée (emplois : 4,41 fois un mois) ; les dates sans valeur
+ * comptées.
  */
 
 import { formatNumber } from './format.js';
@@ -25,9 +33,14 @@ import { formatUnitValue, frequencyText, observationDateText } from './macroExte
 import { displayUnit, indicatorShortLabel } from '../components/macro/extendedLabels.js';
 import {
   BLOCK_REASONS,
+  CHANGE_UNIT_LABELS,
   DETAIL_GROUPS,
   DETAIL_HORIZONS,
   DETAIL_REASONS,
+  NOT_DETAILED,
+  PCT_REASONS,
+  RANK_RULES,
+  REVISION_REASONS,
   SAMPLING_LABELS,
 } from '../components/macro/seriesDetail/seriesDetailLabels.js';
 
@@ -35,13 +48,14 @@ const DASH = '—';
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
 /**
- * La clé de route d'un indicateur de groupe, ou `null` hors des trois groupes
- * servis : une clé d'un autre groupe ne part jamais au back (il la refuserait
- * en 422).
+ * La clé de route d'un indicateur de groupe, ou `null` hors des groupes servis
+ * et pour l'indicateur NBER : une clé que le back refuserait en 422 ne part
+ * jamais.
  */
 export function detailKeyOf(indicatorKey, group) {
   if (!indicatorKey || !DETAIL_GROUPS.includes(group)) return null;
-  return String(indicatorKey).toUpperCase();
+  const key = String(indicatorKey).toUpperCase();
+  return NOT_DETAILED.includes(key) ? null : key;
 }
 
 /** Signé sur la valeur ARRONDIE : « 0,00 pt », jamais « +0,00 » ni « -0,00 ». */
@@ -51,6 +65,36 @@ export function signedPoints(value, unit = 'percentage_points') {
   const v = rounded === 0 ? 0 : rounded;
   const text = unit === 'percentage_points' ? `${formatNumber(v, 2)} pt` : formatUnitValue(v, unit);
   return v > 0 ? `+${text}` : text;
+}
+
+// Décimales d'une variation par unité : des comptes de personnes et des
+// millions de dollars se lisent entiers ; l'ON RRP (milliards) vaut 0,725 au
+// 2026-12-29, une variation à une décimale l'effacerait.
+const CHANGE_DECIMALS = { thousands_persons: 0, thousands: 0, persons: 0, millions_usd: 0, index: 2 };
+
+/**
+ * Une variation dans l'unité SERVIE (`change_unit`, R89-5b) : « -6 milliers de
+ * personnes » pour les emplois, jamais « -0,0 M » (le format du niveau, en
+ * millions, effacerait la variation). Signée sur la valeur arrondie. Une unité
+ * inconnue sort en nombre nu, jamais avec un suffixe deviné.
+ */
+export function signedChange(value, changeUnit) {
+  if (!isNum(value)) return DASH;
+  if (changeUnit === 'percentage_points' || changeUnit === 'percent') return signedPoints(value);
+  const decimals = CHANGE_DECIMALS[changeUnit] ?? (Math.abs(value) < 10 ? 3 : 1);
+  const factor = 10 ** decimals;
+  const rounded = Math.round(value * factor) / factor;
+  const v = rounded === 0 ? 0 : rounded;
+  const unit = CHANGE_UNIT_LABELS[changeUnit];
+  const text = `${formatNumber(v, decimals)}${unit ? ` ${unit}` : ''}`;
+  return v > 0 ? `+${text}` : text;
+}
+
+/** La variation en %, servie seulement quand toute l'histoire est strictement positive. */
+export function signedPct(value) {
+  if (!isNum(value)) return null;
+  const v = Math.round(value * 100) / 100 || 0;
+  return `${v > 0 ? '+' : ''}${formatNumber(v, 2)} %`;
 }
 
 /** « le 27/11/2026 », « octobre 2026 », « T3 2026 » : la date à la précision de la série. */
@@ -63,10 +107,21 @@ export function sinceText(iso, frequency) {
 const rankText = (rank) => (isNum(rank) ? `${formatNumber(rank, 1)}ᵉ centile` : DASH);
 const count = (n) => (isNum(n) ? n.toLocaleString('fr-FR') : DASH);
 
-function percentileRows(percentile) {
-  const full = percentile?.full ?? null;
-  const recent = percentile?.last_10y ?? null;
+/**
+ * Les rangs du jour selon `percentile_rule` : deux pour un taux, UN pour les
+ * autres séries (4 sur 41 seulement changent de plus de 25 points selon la
+ * fenêtre), AUCUN pour une série de tendance — sa note servie à la place,
+ * jamais un rang recalculé ici. Une réponse sans règle (avant R89-5b) est
+ * celle d'un taux.
+ */
+function percentileRows(percentile, rule, note) {
+  const r = rule ?? RANK_RULES.two;
+  const full = r === RANK_RULES.none ? null : percentile?.full ?? null;
+  const recent = r === RANK_RULES.two ? percentile?.last_10y ?? null : null;
   return {
+    rule: r,
+    count: r === RANK_RULES.two ? 2 : r === RANK_RULES.full ? 1 : 0,
+    note: r === RANK_RULES.two ? null : note ?? null,
     full: full
       ? {
           rank: rankText(full.rank),
@@ -79,8 +134,53 @@ function percentileRows(percentile) {
           base: `sur dix ans, depuis le ${formatDateShort(recent.since)} (${count(recent.values)} valeurs)`,
         }
       : null,
-    recentMissing: full && !recent ? 'Moins de dix ans d’historique servi : pas de second rang.' : null,
+    recentMissing:
+      r === RANK_RULES.two && full && !recent ? 'Moins de dix ans d’historique servi : pas de second rang.' : null,
   };
+}
+
+/**
+ * Les révisions (R89-5b, sept séries) : quand la dernière valeur a paru, combien
+ * de valeurs ont été publiées pour sa date, et la révision mesurée, en une
+ * phrase. Rien n'est corrigé : la série reste celle que FRED publie.
+ */
+export function revisionsView(block, changeUnit, frequency) {
+  if (!block) return null;
+  const last = block.last_value ?? {};
+  const m = block.measured ?? null;
+  const period = { monthly: 'd’un mois au suivant', quarterly: 'd’un trimestre au suivant', weekly: 'd’une semaine à la suivante' }[frequency] ?? 'd’une période à la suivante';
+  const vintages = (m?.vintages ?? []).map((v) => formatDateShort(v));
+  return {
+    firstPublished: last.first_published ? formatDateShort(last.first_published) : null,
+    publishedValues:
+      isNum(last.published_values)
+        ? last.published_values === 1
+          ? '1 valeur publiée pour cette date (pas révisée depuis)'
+          : `${count(last.published_values)} valeurs publiées pour cette date (révisée ${count(last.published_values - 1)} fois)`
+        : null,
+    lastMissing: last.unavailable_reason
+      ? REVISION_REASONS[last.unavailable_reason] ?? `Date de première publication non lue (${last.unavailable_reason}).`
+      : null,
+    measured: m
+      ? `Sur les valeurs datées de ${m.year}, la révision médiane vaut ${formatNumber(m.ratio, 2)} fois la variation médiane ${period} ` +
+        `(${signedChange(m.median_abs_revision, changeUnit).replace(/^\+/, '')} contre ${signedChange(m.median_abs_step, changeUnit).replace(/^\+/, '')}), ` +
+        `${count(m.changed)} valeurs révisées sur ${count(m.compared)}` +
+        (vintages.length === 2 ? `, entre la version du ${vintages[0]} et celle du ${vintages[1]}.` : '.')
+      : null,
+    largest:
+      m?.max_abs_revision && isNum(m.max_abs_revision.value)
+        ? `Plus forte révision : ${signedChange(m.max_abs_revision.value, changeUnit).replace(/^\+/, '')} sur ${observationDateText(m.max_abs_revision.date, frequency)}.`
+        : null,
+    note: block.note ?? null,
+  };
+}
+
+/** Les dates que FRED liste sans valeur : un compte, jamais comblé, rien si zéro. */
+export function missingValuesText(block) {
+  if (!block || !isNum(block.count) || block.count === 0) return null;
+  return block.count === 1
+    ? '1 date listée par FRED sans valeur, jamais comblée.'
+    : `${count(block.count)} dates listées par FRED sans valeur, jamais comblées.`;
 }
 
 /**
@@ -199,22 +299,35 @@ export function seriesDetailView(response, { isLoading = false, isError = false 
     sampling: SAMPLING_LABELS[d.sampling] ?? (d.sampling ? `courbe : échantillon « ${d.sampling} »` : null),
     cached: response.cached ?? null,
     changeInPoints: changeUnit === 'percentage_points',
+    changeTitle:
+      changeUnit === 'percentage_points'
+        ? 'Variations, en points'
+        : CHANGE_UNIT_LABELS[changeUnit]
+          ? `Variations, en ${CHANGE_UNIT_LABELS[changeUnit]}`
+          : 'Variations',
+    pctReason: d.change_pct_unavailable_reason
+      ? PCT_REASONS[d.change_pct_unavailable_reason] ?? `Pas de variation en % (${d.change_pct_unavailable_reason}).`
+      : null,
     changes: DETAIL_HORIZONS.map(({ key: h, label }) => {
       const c = d.changes?.[h] ?? null;
       return c
         ? {
             key: h,
             label,
-            text: signedPoints(c.change, changeUnit ?? unit),
+            text: signedChange(c.change, changeUnit ?? unit),
+            pct: signedPct(c.change_pct),
             since: `depuis ${sinceText(c.from_date, freq)} (${formatUnitValue(c.from_value, unit)})`,
           }
-        : { key: h, label, text: DASH, since: 'historique trop court pour cet horizon' };
+        : { key: h, label, text: DASH, pct: null, since: 'historique trop court pour cet horizon' };
     }),
     extremes: {
       max: ext.max ? { value: formatUnitValue(ext.max.value, unit), date: sinceText(ext.max.date, freq) } : null,
       min: ext.min ? { value: formatUnitValue(ext.min.value, unit), date: sinceText(ext.min.date, freq) } : null,
     },
-    percentile: percentileRows(d.percentile),
+    percentile: percentileRows(d.percentile, d.percentile_rule, d.percentile_note),
+    revisions: revisionsView(d.revisions, changeUnit ?? unit, freq),
+    missingValues: missingValuesText(d.missing_values),
+    missingNote: d.missing_values?.count ? d.missing_values.note ?? null : null,
     gaps: (d.gaps ?? []).map((g) => ({
       key: g.from,
       text: `Du ${formatDateShort(g.from)} au ${formatDateShort(g.to)} (${count(g.days)} jours) : aucune valeur publiée, la courbe s’interrompt.`,
