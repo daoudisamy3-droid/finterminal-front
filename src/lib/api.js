@@ -553,6 +553,16 @@ export async function fetchMacroSeriesDetail(key) {
   return data;
 }
 
+// Une maturité (ou un écart) de la courbe zone euro en détail (F186, back
+// R89-5c) : `variant` `aaa` ou `all_ratings`, jamais l'une pour l'autre ;
+// `key` `3M` à `30Y`, `10Y_2Y` ou `10Y_3M`. Une autre valeur répond 422.
+export async function fetchMacroEuCurveDetail(variant, key) {
+  const { data } = await apiClient.get(
+    `/api/v1/macro/eu/curve/${encodeURIComponent(variant)}/${encodeURIComponent(key)}/detail`
+  );
+  return data;
+}
+
 // Courbe nominale et réelle à une séance, plus les comparaisons à un mois et à
 // un an. 14 appels à froid, ZÉRO quand le groupe `rates` est déjà chaud — les
 // deux partagent leurs entrées d'observations. Sans `date`, la séance est lue

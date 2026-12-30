@@ -514,6 +514,9 @@ export const NAV = [
           get(`${MA}/us/extended`),
           get(`${MA}/us/series/{series_key}/detail`),
           get(`${MA}/eu/curve`),
+          // /eu/curve/{variant}/{key}/detail : une maturité de la courbe zone
+          // euro, dans une variante, au clic (F186, back R89-5c).
+          get(`${MA}/eu/curve/{variant}/{key}/detail`),
           get(`${MA}/bis/policy-rates`),
           get(`${MA}/bis/credit`),
         ],
