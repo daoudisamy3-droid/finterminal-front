@@ -813,6 +813,17 @@ export const EXCLUDED_ROUTES = {
   [get(`${P}/transactions/{tx_id}`)]:
     "Lecture unitaire : le formulaire de correction part de la ligne déjà chargée par la liste, une seconde lecture n'apporterait rien.",
   [`POST ${P}/transactions/bulk`]: "Restauration complète, qui peut écraser l'historique.",
+  // Les quatre routes qui suivent sont « Claude seul » : décision de Daoudi,
+  // ticket #1557 du 2026-12-31 (option B de R144). Elles restent servies et
+  // lisibles par le MCP ; aucune n'est supprimée, aucune n'a d'écran.
+  [get(`${M}/esef-coverage`)]:
+    "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. La couverture ESEF dit quels émetteurs publient des rapports lisibles par machine : aucune décision d'investissement ne se prend à l'écran avec ce décompte.",
+  [get(`${M}/esef-filings/{lei}`)]:
+    "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Cette lecture se fait par code LEI, et un LEI ne se connaît pas de tête ; la lecture par ticker (`ticker/{symbol}/esef-filings`) couvre le besoin.",
+  [get(`${T}/esef-filings`)]:
+    "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les rapports ESEF d'une société se demandent à l'outil MCP quand une question l'exige ; aucun écran de fiche n'en a besoin pour décider.",
+  [get(`${M}/french-industries/{division}`)]:
+    "Claude seul : décision de Daoudi, ticket #1557 du 2026-12-31. Les industries de Kenneth French sont une référence de classement pour l'analyse ; aucune décision ne s'y prend à l'écran.",
 };
 
 // Routes du back qui AURONT un écran, mais dont la ligne de file est bloquée
@@ -823,8 +834,17 @@ export const EXCLUDED_ROUTES = {
 // lot qui la branche la retire d'ici). Sans cette table, `--strict` aurait
 // exigé de les exclure, ce qui aurait été faux.
 // Vide depuis F172 (2026-12-29) : `/fund/attribution`, dernière en attente,
-// se lit sous les lignes de 7 FONDS › Livre fictif.
-export const PENDING_ROUTES = {};
+// se lit sous les lignes de 7 FONDS › Livre fictif. Trois routes y reviennent
+// le 2026-12-31 (F190) : Daoudi a répondu A, ticket #1557 ; chaque lot qui
+// branche l'écran retire sa route d'ici.
+export const PENDING_ROUTES = {
+  [get(`${T}/shariah-ratios`)]:
+    "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F191 : les ratios MSCI et S&P sous la carte halal de Fiche ticker › Synthèse, sans verdict.",
+  [get(`${M}/indices/{symbol}`)]:
+    "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F192 : la fiche d'un indice sur tout son historique, depuis Marchés › Indices.",
+  [get(`${M}/universe/returns`)]:
+    "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F193, priorité basse : attend l'opération Railway R119-3 (entrepôt de cours), biais du survivant affiché à l'écran.",
+};
 
 const byKey = (key) => NAV.find((t) => t.key === key) ?? null;
 
