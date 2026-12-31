@@ -51,6 +51,28 @@ import {
 } from '../components/coverage/labels.js';
 import { formatNumber } from './format.js';
 
+/** Back #1567 (D309) : le CIK existe, la SEC ne publie aucun fait XBRL sous lui. */
+export const NO_XBRL_FACTS_CODE = 'no_xbrl_facts_for_cik';
+
+/**
+ * Le 404 que `fetchTickerData` transforme en valeur : `out_of_coverage` (émetteur
+ * hors couverture) ou `no_xbrl_facts_for_cik` (la SEC ne publie aucun fait sous
+ * ce CIK). Tout autre statut, et tout 404 sans l'un de ces deux marqueurs
+ * (« Ticker introuvable »), rend `null` et remonte comme erreur.
+ */
+export function coverageRefusalFromError(status, body, symbol) {
+  if (status !== 404) return null;
+  if (body?.error !== 'out_of_coverage' && body?.error !== NO_XBRL_FACTS_CODE) return null;
+  return {
+    unavailable: true,
+    // `code` ne sert qu'à dire POURQUOI : le second n'est ni un émetteur hors US
+    // ni un symbole inconnu.
+    code: body.error,
+    detail: body.detail ?? null,
+    symbol: body.symbol ?? symbol,
+  };
+}
+
 const isMissing = (value) =>
   value === null || value === undefined || (typeof value === 'number' && Number.isNaN(value));
 
@@ -94,10 +116,13 @@ export function detailSegments(detail) {
 export function refusalView(payload) {
   if (!payload?.unavailable) return null;
   const detail = payload.detail ?? null;
+  const noXbrl = payload.code === NO_XBRL_FACTS_CODE;
   return {
     state: 'unavailable',
-    frame:
-      'Ce bloc n’est pas servi sur cette cotation, et il ne le sera pas : la ressource n’existe pas. Ce n’est pas un incident, rien à réessayer. Le serveur en donne la raison :',
+    code: payload.code ?? null,
+    frame: noXbrl
+      ? 'Ce titre existe bien, mais la SEC ne publie aucun compte lisible par machine sous son numéro : il n’y a donc aucune série à tracer. Ce n’est ni un symbole inconnu, ni une panne, rien à réessayer. Le serveur le détaille :'
+      : 'Ce bloc n’est pas servi sur cette cotation, et il ne le sera pas : la ressource n’existe pas. Ce n’est pas un incident, rien à réessayer. Le serveur en donne la raison :',
     detail,
     segments: detailSegments(detail),
     // Quand le serveur n'a rien dit, on ne parle pas à sa place.

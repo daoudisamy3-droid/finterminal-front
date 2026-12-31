@@ -1,0 +1,31 @@
+{
+  "_origine": "Corps 404 relevés le 2026-12-31 sur la production par les outils MCP du back (ticker_fundamentals_long, ticker_quality), déployée avec back #1567 (D309). Le connecteur réécrit le JSON à la manière de JavaScript : on compare des valeurs, jamais des octets.",
+  "OZK_fundamentals_long": {
+    "http_status": 404,
+    "body": {
+      "error": "no_xbrl_facts_for_cik",
+      "detail": "OZK est dans la table des tickers de la SEC (CIK 0001569650 « Bank OZK »), mais la SEC ne publie AUCUN fait XBRL sous ce CIK : son API companyfacts répond 404. Ce n'est ni un symbole inconnu, ni une panne, et aucune série ne peut être bâtie ; les dépôts restent lisibles par /filings. Formes déposées sous ce CIK, la plus récente d'abord : 13F-HR, N-PX, SCHEDULE 13G/A, SC 13G/A, SC 13G. Et aucun rapport annuel (10-K, 20-F, 40-F) dans les 88 dépôts de l'index.",
+      "symbol": "OZK"
+    }
+  },
+  "OZK_quality": {
+    "http_status": 404,
+    "body": {
+      "error": "no_xbrl_facts_for_cik",
+      "detail": "OZK est dans la table des tickers de la SEC (CIK 0001569650 « Bank OZK »), mais la SEC ne publie AUCUN fait XBRL sous ce CIK : son API companyfacts répond 404. Ce n'est ni un symbole inconnu, ni une panne, et aucune série ne peut être bâtie ; les dépôts restent lisibles par /filings. Formes déposées sous ce CIK, la plus récente d'abord : 13F-HR, N-PX, SCHEDULE 13G/A, SC 13G/A, SC 13G. Et aucun rapport annuel (10-K, 20-F, 40-F) dans les 88 dépôts de l'index.",
+      "symbol": "OZK"
+    }
+  },
+  "SJT_fundamentals_long": {
+    "http_status": 404,
+    "body": {
+      "error": "no_xbrl_facts_for_cik",
+      "detail": "SJT est dans la table des tickers de la SEC (CIK 0000319655 « SAN JUAN BASIN ROYALTY TRUST »), mais la SEC ne publie AUCUN fait XBRL sous ce CIK : son API companyfacts répond 404. Ce n'est ni un symbole inconnu, ni une panne, et aucune série ne peut être bâtie ; les dépôts restent lisibles par /filings. Formes déposées sous ce CIK, la plus récente d'abord : 4, 8-K, 10-Q, SCHEDULE 13G, 3, SCHEDULE 13G/A, 10-K, SC 13G/A (et 20 autres). Dernier rapport annuel : 10-K du 2026-03-27, sans XBRL.",
+      "symbol": "SJT"
+    }
+  },
+  "ZZZZQ_fundamentals_long": {
+    "http_status": 404,
+    "body": { "detail": "Ticker ZZZZQ introuvable" }
+  }
+}

@@ -5,6 +5,7 @@ import {
   lireJeton,
   poserJeton,
 } from './ownerSession';
+import { coverageRefusalFromError } from '../utils/nonUsCoverage';
 
 const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
@@ -156,13 +157,8 @@ export async function fetchTickerData(symbol, family, params) {
     return data;
   } catch (error) {
     const body = error.response?.data;
-    if (error.response?.status === 404 && body?.error === 'out_of_coverage') {
-      return {
-        unavailable: true,
-        detail: body.detail ?? null,
-        symbol: body.symbol ?? symbol,
-      };
-    }
+    const refusal = coverageRefusalFromError(error.response?.status, body, symbol);
+    if (refusal) return refusal;
     throw error;
   }
 }

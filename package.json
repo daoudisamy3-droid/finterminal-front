@@ -38,6 +38,7 @@
     "check:valuation": "node scripts/check-valuation.mjs",
     "check:discovery": "node scripts/check-discovery.mjs",
     "check:non-us": "node scripts/check-non-us.mjs",
+    "check:no-xbrl-facts": "node scripts/check-no-xbrl-facts.mjs",
     "check:peers": "node scripts/check-peers-selection.mjs",
     "check:benchmark": "node scripts/check-benchmark.mjs",
     "check:news": "node scripts/check-news.mjs",
