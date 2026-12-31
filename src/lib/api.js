@@ -1259,6 +1259,9 @@ export const TICKER_FAMILIES = {
   // lue sur leurs N-PORT. Toujours 200 pour un symbole (aucune gate US, un ISIN
   // absent est une raison servie) ; SEC muette → 503, qui remonte en erreur.
   ISLAMIC_FUNDS: 'islamic-funds',
+  // Back lot 3-1b (F191). Ratios des filtres MSCI et S&P, sans statut
+  // d'ensemble. 200 pour un symbole connu ; inconnu → 404 nu ; Yahoo muet → 503.
+  SHARIAH_RATIOS: 'shariah-ratios',
   // Familles analystes du back `feat/analysts-yfinance`. Aucune ne lève sur une
   // absence : 200 dans tous les cas, `source: "none"` quand personne n'a servi
   // (`analyst-actions`, `growth-estimates`), `unavailable_reason` dans le

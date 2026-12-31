@@ -7,6 +7,7 @@ import BlockGroup from '../../components/panel/BlockGroup';
 import ValuationBlock from '../../components/overview/ValuationBlock';
 import ProfitabilityBlock from '../../components/overview/ProfitabilityBlock';
 import HalalStatusCard from '../../components/halal/HalalStatusCard';
+import ShariahRatiosCard from '../../components/halal/ShariahRatiosCard';
 import AnalystTargetCard from '../../components/overview/AnalystTargetCard';
 import KeyDatesCard from '../../components/calendar/KeyDatesCard';
 import UpcomingEventsCard from '../../components/overview/UpcomingEventsCard';
@@ -74,7 +75,8 @@ export default function OverviewTab() {
           {
             id: 'halal',
             label: 'Statut halal',
-            // Ratios AAOIFI non servis par le back : rien n'est ajouté ici, aucun seuil écrit.
+            // Aucun seuil écrit dans ce bloc : les ratios MSCI et S&P vivent
+            // dans leur propre carte juste dessous (F191).
             render: () => (
               <Panel title="Statut halal" expandable={false}>
                 <HalalStatusCard symbol={upperSymbol} framed />
@@ -83,6 +85,11 @@ export default function OverviewTab() {
           },
         ]}
       />
+
+      {/* Ratios des filtres charia MSCI et S&P (F191), SOUS la carte halal :
+          décision de Daoudi, ticket #1557, sans aucun verdict. Sa propre
+          requête, sa panne isolée ; aucun seuil n'entre dans le bloc halal. */}
+      <ShariahRatiosCard symbol={upperSymbol} />
 
       {/* Fiche synthèse (R31-2) : sa propre requête, sa propre devise (lue
           dans la fiche), et une panne qui ne retire que ce bloc. */}

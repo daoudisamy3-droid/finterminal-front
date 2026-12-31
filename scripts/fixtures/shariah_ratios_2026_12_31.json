@@ -1,0 +1,579 @@
+{
+  "_provenance": "vraie route /api/v1/ticker/{s}/shariah-ratios du back (main apres #1576), application montee dans le processus, vrai YFinanceService ; lu le 2026-12-31 vers 23:30 UTC. YAHOO_MUET est simule (SourceUnavailableError sur le bilan, double du test back)",
+  "EOG": {
+    "http_status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": 1,
+        "fiscal_period": "2025-12-31",
+        "financial_currency": "USD",
+        "inputs": {
+          "total_debt": {
+            "line": "Total Debt",
+            "value": 8408000000.0
+          },
+          "cash_and_interest_bearing_securities": {
+            "line": "Cash Cash Equivalents And Short Term Investments",
+            "value": 3396000000.0
+          },
+          "receivables": {
+            "line": "Accounts Receivable",
+            "value": 2681000000.0
+          },
+          "total_assets": {
+            "line": "Total Assets",
+            "value": 51799000000.0
+          },
+          "debt_line_note": "`Total Debt` de Yahoo compte les loyers capitalisés (EOG : 589 M sur 8 408 M) ; ni MSCI (p. 6) ni S&P (p. 7) ne disent s'ils entrent dans la dette"
+        },
+        "msci": {
+          "source": {
+            "document": "docs/sources/msci-islamic-index-series-methodology-2025-12.md",
+            "title": "MSCI Islamic Index Series Methodology",
+            "version": "December 2025",
+            "sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+          },
+          "series": "MSCI Islamic Index Series",
+          "denominator": "total_assets",
+          "ratios": {
+            "total_debt": {
+              "value_pct": 16.232,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "cash_and_interest_bearing_securities": {
+              "value_pct": 6.5561,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "receivables_and_cash": {
+              "value_pct": 11.7319,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 46.0,
+              "threshold_pct": 70.0,
+              "exit_buffer_pct": null,
+              "page": 7
+            }
+          },
+          "missing_inputs": [],
+          "missing_data_rule": "MSCI (p. 4 §2) compte une information financière manquante comme une exclusion ; elle est servie ici `null`, inconnue, avec la ligne nommée"
+        },
+        "sp": {
+          "source": {
+            "document": "docs/sources/sp-shariah-indices-methodology-2026-12.md",
+            "title": "S&P Shariah Indices Methodology",
+            "version": "December 2026",
+            "sha256": "7526913493c74e19a158f871da3f8815e1391b3ac7c0688a760038a232f74b1a"
+          },
+          "denominator": {
+            "value": 69891965584.99725,
+            "reason": null,
+            "window_start": "2023-12",
+            "window_end": "2026-11",
+            "months_with_value": 36,
+            "first_monthly_close": "2022-01",
+            "spikes_removed": [],
+            "method": "clôture de fin de mois non ajustée des dividendes × dernier nombre d'actions connu, à l'échelle des divisions ; moyenne simple des 36 mois",
+            "currency": "USD"
+          },
+          "ratios": {
+            "leverage": {
+              "value_pct": 12.03,
+              "reason": null,
+              "reading": "below_maximum",
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            },
+            "cash": {
+              "value_pct": 4.8589,
+              "reason": null,
+              "reading": "below_maximum",
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            }
+          },
+          "receivables_note": "S&P n'a plus de ratio sur les créances dans le texte en vigueur (p. 7) ; ses versions antérieures en avaient un (historique des changements, p. 32-35)",
+          "young_listing_note": "le texte S&P ne dit pas comment il traite moins de 36 mois de cotation : le dénominateur est alors `null`, jamais la capitalisation du jour"
+        },
+        "interest_income_share": {
+          "value_pct": 0.9214,
+          "reason": null,
+          "interest_line": "Interest Income",
+          "revenue_line": "Operating Revenue",
+          "income_period": "2025-12-31",
+          "definition": "produits d'intérêts / (chiffre d'affaires + produits d'intérêts)",
+          "note": "minorant de la part non permise du revenu (MSCI p. 4 note 4, S&P p. 7 note 1), pas la tolérance de 5 % elle-même"
+        },
+        "readings": {
+          "at_or_below_entry_buffer": "MSCI : sous la marge d'entrée, ou égal",
+          "between_entry_buffer_and_threshold": "MSCI : au-dessus de la marge d'entrée, sous le seuil ou égal",
+          "between_threshold_and_exit_buffer": "MSCI : au-dessus du seuil, dans la zone de sortie",
+          "above_exit_buffer": "MSCI : au-delà de la zone de sortie",
+          "above_threshold": "MSCI : au-dessus du seuil, ratio sans zone de sortie",
+          "below_maximum": "S&P : sous le maximum",
+          "within_two_point_buffer": "S&P : au maximum ou au-dessus, à deux points au plus",
+          "above_two_point_buffer": "S&P : plus de deux points au-dessus du maximum"
+        },
+        "not_served": [
+          "statut d'ensemble : il exige l'état à la revue précédente et trois revues consécutives (MSCI p. 7, S&P p. 7), plus le filtre d'activité (lot 3-2)",
+          "moyenne des quatre derniers rapports (MSCI p. 7) : seul le dernier exercice annuel est lu",
+          "tolérance de 5 % du revenu (MSCI p. 4, S&P p. 7) : le revenu des activités interdites n'est servi par aucune source",
+          "série MSCI M-Series (capitalisation moyenne, MSCI p. 6 et 8)"
+        ]
+      },
+      "symbol": "EOG",
+      "family": "shariah_ratios"
+    }
+  },
+  "TMDX": {
+    "http_status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": 1,
+        "fiscal_period": "2025-12-31",
+        "financial_currency": "USD",
+        "inputs": {
+          "total_debt": {
+            "line": "Total Debt",
+            "value": 519278000.0
+          },
+          "cash_and_interest_bearing_securities": {
+            "line": "Cash Cash Equivalents And Short Term Investments",
+            "value": 488366000.0
+          },
+          "receivables": {
+            "line": "Accounts Receivable",
+            "value": 84282000.0
+          },
+          "total_assets": {
+            "line": "Total Assets",
+            "value": 1068373000.0
+          },
+          "debt_line_note": "`Total Debt` de Yahoo compte les loyers capitalisés (EOG : 589 M sur 8 408 M) ; ni MSCI (p. 6) ni S&P (p. 7) ne disent s'ils entrent dans la dette"
+        },
+        "msci": {
+          "source": {
+            "document": "docs/sources/msci-islamic-index-series-methodology-2025-12.md",
+            "title": "MSCI Islamic Index Series Methodology",
+            "version": "December 2025",
+            "sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+          },
+          "series": "MSCI Islamic Index Series",
+          "denominator": "total_assets",
+          "ratios": {
+            "total_debt": {
+              "value_pct": 48.6046,
+              "reason": null,
+              "reading": "above_exit_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "cash_and_interest_bearing_securities": {
+              "value_pct": 45.7112,
+              "reason": null,
+              "reading": "above_exit_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "receivables_and_cash": {
+              "value_pct": 53.6,
+              "reason": null,
+              "reading": "between_entry_buffer_and_threshold",
+              "entry_buffer_pct": 46.0,
+              "threshold_pct": 70.0,
+              "exit_buffer_pct": null,
+              "page": 7
+            }
+          },
+          "missing_inputs": [],
+          "missing_data_rule": "MSCI (p. 4 §2) compte une information financière manquante comme une exclusion ; elle est servie ici `null`, inconnue, avec la ligne nommée"
+        },
+        "sp": {
+          "source": {
+            "document": "docs/sources/sp-shariah-indices-methodology-2026-12.md",
+            "title": "S&P Shariah Indices Methodology",
+            "version": "December 2026",
+            "sha256": "7526913493c74e19a158f871da3f8815e1391b3ac7c0688a760038a232f74b1a"
+          },
+          "denominator": {
+            "value": 3499183051.5802383,
+            "reason": null,
+            "window_start": "2023-12",
+            "window_end": "2026-11",
+            "months_with_value": 36,
+            "first_monthly_close": "2022-01",
+            "spikes_removed": [
+              "2024-10-29",
+              "2024-12-04",
+              "2025-07-12"
+            ],
+            "method": "clôture de fin de mois non ajustée des dividendes × dernier nombre d'actions connu, à l'échelle des divisions ; moyenne simple des 36 mois",
+            "currency": "USD"
+          },
+          "ratios": {
+            "leverage": {
+              "value_pct": 14.84,
+              "reason": null,
+              "reading": "below_maximum",
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            },
+            "cash": {
+              "value_pct": 13.9566,
+              "reason": null,
+              "reading": "below_maximum",
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            }
+          },
+          "receivables_note": "S&P n'a plus de ratio sur les créances dans le texte en vigueur (p. 7) ; ses versions antérieures en avaient un (historique des changements, p. 32-35)",
+          "young_listing_note": "le texte S&P ne dit pas comment il traite moins de 36 mois de cotation : le dénominateur est alors `null`, jamais la capitalisation du jour"
+        },
+        "interest_income_share": {
+          "value_pct": null,
+          "reason": "interest_income_not_served",
+          "interest_line": null,
+          "revenue_line": "Operating Revenue",
+          "income_period": "2025-12-31",
+          "definition": "produits d'intérêts / (chiffre d'affaires + produits d'intérêts)",
+          "note": "minorant de la part non permise du revenu (MSCI p. 4 note 4, S&P p. 7 note 1), pas la tolérance de 5 % elle-même"
+        },
+        "readings": {
+          "at_or_below_entry_buffer": "MSCI : sous la marge d'entrée, ou égal",
+          "between_entry_buffer_and_threshold": "MSCI : au-dessus de la marge d'entrée, sous le seuil ou égal",
+          "between_threshold_and_exit_buffer": "MSCI : au-dessus du seuil, dans la zone de sortie",
+          "above_exit_buffer": "MSCI : au-delà de la zone de sortie",
+          "above_threshold": "MSCI : au-dessus du seuil, ratio sans zone de sortie",
+          "below_maximum": "S&P : sous le maximum",
+          "within_two_point_buffer": "S&P : au maximum ou au-dessus, à deux points au plus",
+          "above_two_point_buffer": "S&P : plus de deux points au-dessus du maximum"
+        },
+        "not_served": [
+          "statut d'ensemble : il exige l'état à la revue précédente et trois revues consécutives (MSCI p. 7, S&P p. 7), plus le filtre d'activité (lot 3-2)",
+          "moyenne des quatre derniers rapports (MSCI p. 7) : seul le dernier exercice annuel est lu",
+          "tolérance de 5 % du revenu (MSCI p. 4, S&P p. 7) : le revenu des activités interdites n'est servi par aucune source",
+          "série MSCI M-Series (capitalisation moyenne, MSCI p. 6 et 8)"
+        ]
+      },
+      "symbol": "TMDX",
+      "family": "shariah_ratios"
+    }
+  },
+  "NVO": {
+    "http_status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": 1,
+        "fiscal_period": "2025-12-31",
+        "financial_currency": "DKK",
+        "inputs": {
+          "total_debt": {
+            "line": "Total Debt",
+            "value": 130958000000.0
+          },
+          "cash_and_interest_bearing_securities": {
+            "line": "Cash Cash Equivalents And Short Term Investments",
+            "value": 26962000000.0
+          },
+          "receivables": {
+            "line": "Accounts Receivable",
+            "value": 70856000000.0
+          },
+          "total_assets": {
+            "line": "Total Assets",
+            "value": 542902000000.0
+          },
+          "debt_line_note": "`Total Debt` de Yahoo compte les loyers capitalisés (EOG : 589 M sur 8 408 M) ; ni MSCI (p. 6) ni S&P (p. 7) ne disent s'ils entrent dans la dette"
+        },
+        "msci": {
+          "source": {
+            "document": "docs/sources/msci-islamic-index-series-methodology-2025-12.md",
+            "title": "MSCI Islamic Index Series Methodology",
+            "version": "December 2025",
+            "sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+          },
+          "series": "MSCI Islamic Index Series",
+          "denominator": "total_assets",
+          "ratios": {
+            "total_debt": {
+              "value_pct": 24.1218,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "cash_and_interest_bearing_securities": {
+              "value_pct": 4.9663,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "receivables_and_cash": {
+              "value_pct": 18.0176,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 46.0,
+              "threshold_pct": 70.0,
+              "exit_buffer_pct": null,
+              "page": 7
+            }
+          },
+          "missing_inputs": [],
+          "missing_data_rule": "MSCI (p. 4 §2) compte une information financière manquante comme une exclusion ; elle est servie ici `null`, inconnue, avec la ligne nommée"
+        },
+        "sp": {
+          "source": {
+            "document": "docs/sources/sp-shariah-indices-methodology-2026-12.md",
+            "title": "S&P Shariah Indices Methodology",
+            "version": "December 2026",
+            "sha256": "7526913493c74e19a158f871da3f8815e1391b3ac7c0688a760038a232f74b1a"
+          },
+          "denominator": {
+            "value": 347101284189.4541,
+            "reason": null,
+            "window_start": "2023-12",
+            "window_end": "2026-11",
+            "months_with_value": 36,
+            "first_monthly_close": "2022-01",
+            "spikes_removed": [
+              "2024-12-25",
+              "2025-01-01",
+              "2025-03-11",
+              "2026-02-05",
+              "2026-02-06"
+            ],
+            "method": "clôture de fin de mois non ajustée des dividendes × dernier nombre d'actions connu, à l'échelle des divisions ; moyenne simple des 36 mois",
+            "currency": "USD"
+          },
+          "ratios": {
+            "leverage": {
+              "value_pct": null,
+              "reason": "statement_and_quote_currency_differ",
+              "reading": null,
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            },
+            "cash": {
+              "value_pct": null,
+              "reason": "statement_and_quote_currency_differ",
+              "reading": null,
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            }
+          },
+          "receivables_note": "S&P n'a plus de ratio sur les créances dans le texte en vigueur (p. 7) ; ses versions antérieures en avaient un (historique des changements, p. 32-35)",
+          "young_listing_note": "le texte S&P ne dit pas comment il traite moins de 36 mois de cotation : le dénominateur est alors `null`, jamais la capitalisation du jour"
+        },
+        "interest_income_share": {
+          "value_pct": 0.1737,
+          "reason": null,
+          "interest_line": "Interest Income",
+          "revenue_line": "Operating Revenue",
+          "income_period": "2025-12-31",
+          "definition": "produits d'intérêts / (chiffre d'affaires + produits d'intérêts)",
+          "note": "minorant de la part non permise du revenu (MSCI p. 4 note 4, S&P p. 7 note 1), pas la tolérance de 5 % elle-même"
+        },
+        "readings": {
+          "at_or_below_entry_buffer": "MSCI : sous la marge d'entrée, ou égal",
+          "between_entry_buffer_and_threshold": "MSCI : au-dessus de la marge d'entrée, sous le seuil ou égal",
+          "between_threshold_and_exit_buffer": "MSCI : au-dessus du seuil, dans la zone de sortie",
+          "above_exit_buffer": "MSCI : au-delà de la zone de sortie",
+          "above_threshold": "MSCI : au-dessus du seuil, ratio sans zone de sortie",
+          "below_maximum": "S&P : sous le maximum",
+          "within_two_point_buffer": "S&P : au maximum ou au-dessus, à deux points au plus",
+          "above_two_point_buffer": "S&P : plus de deux points au-dessus du maximum"
+        },
+        "not_served": [
+          "statut d'ensemble : il exige l'état à la revue précédente et trois revues consécutives (MSCI p. 7, S&P p. 7), plus le filtre d'activité (lot 3-2)",
+          "moyenne des quatre derniers rapports (MSCI p. 7) : seul le dernier exercice annuel est lu",
+          "tolérance de 5 % du revenu (MSCI p. 4, S&P p. 7) : le revenu des activités interdites n'est servi par aucune source",
+          "série MSCI M-Series (capitalisation moyenne, MSCI p. 6 et 8)"
+        ]
+      },
+      "symbol": "NVO",
+      "family": "shariah_ratios"
+    }
+  },
+  "CRWV": {
+    "http_status": 200,
+    "body": {
+      "source": "yfinance",
+      "data": {
+        "shape_version": 1,
+        "fiscal_period": "2025-12-31",
+        "financial_currency": "USD",
+        "inputs": {
+          "total_debt": {
+            "line": "Total Debt",
+            "value": 29822000000.0
+          },
+          "cash_and_interest_bearing_securities": {
+            "line": "Cash Cash Equivalents And Short Term Investments",
+            "value": 3161000000.0
+          },
+          "receivables": {
+            "line": "Accounts Receivable",
+            "value": 3169000000.0
+          },
+          "total_assets": {
+            "line": "Total Assets",
+            "value": 49302000000.0
+          },
+          "debt_line_note": "`Total Debt` de Yahoo compte les loyers capitalisés (EOG : 589 M sur 8 408 M) ; ni MSCI (p. 6) ni S&P (p. 7) ne disent s'ils entrent dans la dette"
+        },
+        "msci": {
+          "source": {
+            "document": "docs/sources/msci-islamic-index-series-methodology-2025-12.md",
+            "title": "MSCI Islamic Index Series Methodology",
+            "version": "December 2025",
+            "sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+          },
+          "series": "MSCI Islamic Index Series",
+          "denominator": "total_assets",
+          "ratios": {
+            "total_debt": {
+              "value_pct": 60.4884,
+              "reason": null,
+              "reading": "above_exit_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "cash_and_interest_bearing_securities": {
+              "value_pct": 6.4115,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 30.0,
+              "threshold_pct": 33.33,
+              "exit_buffer_pct": 35.0,
+              "page": 7
+            },
+            "receivables_and_cash": {
+              "value_pct": 12.8392,
+              "reason": null,
+              "reading": "at_or_below_entry_buffer",
+              "entry_buffer_pct": 46.0,
+              "threshold_pct": 70.0,
+              "exit_buffer_pct": null,
+              "page": 7
+            }
+          },
+          "missing_inputs": [],
+          "missing_data_rule": "MSCI (p. 4 §2) compte une information financière manquante comme une exclusion ; elle est servie ici `null`, inconnue, avec la ligne nommée"
+        },
+        "sp": {
+          "source": {
+            "document": "docs/sources/sp-shariah-indices-methodology-2026-12.md",
+            "title": "S&P Shariah Indices Methodology",
+            "version": "December 2026",
+            "sha256": "7526913493c74e19a158f871da3f8815e1391b3ac7c0688a760038a232f74b1a"
+          },
+          "denominator": {
+            "value": null,
+            "reason": "fewer_than_36_months_listed",
+            "window_start": "2023-12",
+            "window_end": "2026-11",
+            "months_with_value": 20,
+            "first_monthly_close": "2025-04",
+            "spikes_removed": [
+              "2025-04-09",
+              "2025-04-10",
+              "2025-04-11",
+              "2025-04-22",
+              "2025-06-06"
+            ],
+            "method": "clôture de fin de mois non ajustée des dividendes × dernier nombre d'actions connu, à l'échelle des divisions ; moyenne simple des 36 mois",
+            "currency": "USD"
+          },
+          "ratios": {
+            "leverage": {
+              "value_pct": null,
+              "reason": "fewer_than_36_months_listed",
+              "reading": null,
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            },
+            "cash": {
+              "value_pct": null,
+              "reason": "fewer_than_36_months_listed",
+              "reading": null,
+              "maximum_pct": 30.0,
+              "buffer_points": 2.0,
+              "page": 7
+            }
+          },
+          "receivables_note": "S&P n'a plus de ratio sur les créances dans le texte en vigueur (p. 7) ; ses versions antérieures en avaient un (historique des changements, p. 32-35)",
+          "young_listing_note": "le texte S&P ne dit pas comment il traite moins de 36 mois de cotation : le dénominateur est alors `null`, jamais la capitalisation du jour"
+        },
+        "interest_income_share": {
+          "value_pct": null,
+          "reason": "interest_income_not_served",
+          "interest_line": null,
+          "revenue_line": "Operating Revenue",
+          "income_period": "2025-12-31",
+          "definition": "produits d'intérêts / (chiffre d'affaires + produits d'intérêts)",
+          "note": "minorant de la part non permise du revenu (MSCI p. 4 note 4, S&P p. 7 note 1), pas la tolérance de 5 % elle-même"
+        },
+        "readings": {
+          "at_or_below_entry_buffer": "MSCI : sous la marge d'entrée, ou égal",
+          "between_entry_buffer_and_threshold": "MSCI : au-dessus de la marge d'entrée, sous le seuil ou égal",
+          "between_threshold_and_exit_buffer": "MSCI : au-dessus du seuil, dans la zone de sortie",
+          "above_exit_buffer": "MSCI : au-delà de la zone de sortie",
+          "above_threshold": "MSCI : au-dessus du seuil, ratio sans zone de sortie",
+          "below_maximum": "S&P : sous le maximum",
+          "within_two_point_buffer": "S&P : au maximum ou au-dessus, à deux points au plus",
+          "above_two_point_buffer": "S&P : plus de deux points au-dessus du maximum"
+        },
+        "not_served": [
+          "statut d'ensemble : il exige l'état à la revue précédente et trois revues consécutives (MSCI p. 7, S&P p. 7), plus le filtre d'activité (lot 3-2)",
+          "moyenne des quatre derniers rapports (MSCI p. 7) : seul le dernier exercice annuel est lu",
+          "tolérance de 5 % du revenu (MSCI p. 4, S&P p. 7) : le revenu des activités interdites n'est servi par aucune source",
+          "série MSCI M-Series (capitalisation moyenne, MSCI p. 6 et 8)"
+        ]
+      },
+      "symbol": "CRWV",
+      "family": "shariah_ratios"
+    }
+  },
+  "ZZZZQ": {
+    "http_status": 404,
+    "body": {
+      "detail": "Ticker ZZZZQ introuvable"
+    }
+  },
+  "YAHOO_MUET": {
+    "http_status": 503,
+    "body": {
+      "detail": "Données temporairement indisponibles pour ce ticker (toutes les sources ont échoué)"
+    }
+  }
+}

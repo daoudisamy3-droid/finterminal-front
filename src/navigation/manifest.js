@@ -78,6 +78,8 @@ export const NAV = [
           get(`${T}/peers`),
           get(`${T}/filing-alerts`),
           get(`${T}/halal`),
+          // F191 : ratios MSCI et S&P sous la carte halal, sans verdict (ticket #1557).
+          get(`${T}/shariah-ratios`),
           get(`${T}/islamic-funds`),
         ],
       },
@@ -837,9 +839,8 @@ export const EXCLUDED_ROUTES = {
 // se lit sous les lignes de 7 FONDS › Livre fictif. Trois routes y reviennent
 // le 2026-12-31 (F190) : Daoudi a répondu A, ticket #1557 ; chaque lot qui
 // branche l'écran retire sa route d'ici.
+// F191 (2026-12-31) : `/shariah-ratios` en sort, la Synthèse la lit.
 export const PENDING_ROUTES = {
-  [get(`${T}/shariah-ratios`)]:
-    "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F191 : les ratios MSCI et S&P sous la carte halal de Fiche ticker › Synthèse, sans verdict.",
   [get(`${M}/indices/{symbol}`)]:
     "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F192 : la fiche d'un indice sur tout son historique, depuis Marchés › Indices.",
   [get(`${M}/universe/returns`)]:
