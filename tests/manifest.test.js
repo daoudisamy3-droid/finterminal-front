@@ -155,7 +155,13 @@ describe('couverture des routes (F2-k)', () => {
     // `/auth/*` a fait apparaître `/fund/attribution`, servie par le back et
     // lue par aucun écran. En attente de la ligne F172, pas exclue.
     // F172 (2026-12-29) : Fonds › Livre fictif la lit, plus rien n'attend.
-    expect(Object.keys(PENDING_ROUTES)).toEqual([]);
+    // F190 (2026-12-31) : Daoudi a répondu A pour trois routes (ticket #1557),
+    // elles reviennent en attente de F191, F192, F193 ; chaque lot retire la sienne.
+    expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
+      'GET /api/v1/markets/indices/{symbol}',
+      'GET /api/v1/markets/universe/returns',
+      'GET /api/v1/ticker/{symbol}/shariah-ratios',
+    ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
       // file du back se nomme R…-… ou F… ; ce test n'admettait que la première
@@ -238,7 +244,11 @@ describe('couverture des routes (F2-k)', () => {
     // entre au gel ET à l'écran dans le même lot, lue par Macro › Taux au clic (169 → 170).
     // F188 (2026-12-30) : `/ticker/{symbol}/fundamentals/as-of` (back #1525) entre au
     // gel ET à l'écran dans le même lot, lue par Financiers › À une date (170 → 171).
-    expect(out).toContain('affichees : 171 / exclues : 8 / en attente : 0 / orphelines : 0');
+    // F190 (2026-12-31) : gel régénéré au back 9cdd607 (177 → 186 routes), les
+    // sept routes écartées depuis le 28/12 y entrent : quatre « Claude seul »
+    // exclues (8 → 12), trois dont l'écran est décidé en attente de F191 à F193
+    // (0 → 3). Affichées inchangées : aucun écran ajouté.
+    expect(out).toContain('affichees : 171 / exclues : 12 / en attente : 3 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
