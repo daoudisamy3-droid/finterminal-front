@@ -113,6 +113,7 @@
     "check:proxy-peos": "node scripts/check-proxy-peos.mjs",
     "check:filings-filtree": "node scripts/check-filings-filtree.mjs",
     "check:islamic-funds": "node scripts/check-islamic-funds.mjs",
+    "check:shariah-ratios": "node scripts/check-shariah-ratios.mjs",
     "check:halal-etf-costs": "node scripts/check-halal-etf-costs.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",

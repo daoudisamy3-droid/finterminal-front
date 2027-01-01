@@ -41,6 +41,8 @@ vi.mock('../src/components/overview/PeersCard', () => stub('bouchon pairs'));
 vi.mock('../src/components/overview/FilingAlertsBanner', () => stub('bouchon alertes'));
 vi.mock('../src/components/overview/SecEntityCard', () => stub('bouchon identité SEC'));
 vi.mock('../src/components/halal/IslamicFundsCard', () => stub('bouchon fonds islamiques'));
+// F191 : les ratios MSCI et S&P ont leur propre test (`ratiosCharia.test.jsx`).
+vi.mock('../src/components/halal/ShariahRatiosCard', () => stub('bouchon ratios charia'));
 
 import OverviewTab from '../src/pages/ticker-tabs/OverviewTab';
 import HalalTab from '../src/pages/ticker-tabs/HalalTab';

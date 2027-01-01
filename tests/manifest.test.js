@@ -157,10 +157,10 @@ describe('couverture des routes (F2-k)', () => {
     // F172 (2026-12-29) : Fonds › Livre fictif la lit, plus rien n'attend.
     // F190 (2026-12-31) : Daoudi a répondu A pour trois routes (ticket #1557),
     // elles reviennent en attente de F191, F192, F193 ; chaque lot retire la sienne.
+    // F191 (2026-12-31) : la Synthèse lit les ratios charia, la route quitte l'attente.
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
       'GET /api/v1/markets/indices/{symbol}',
       'GET /api/v1/markets/universe/returns',
-      'GET /api/v1/ticker/{symbol}/shariah-ratios',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
       // Même règle que `check-route-coverage.mjs` (`QUEUE_LINE`) : une ligne de
@@ -248,7 +248,9 @@ describe('couverture des routes (F2-k)', () => {
     // sept routes écartées depuis le 28/12 y entrent : quatre « Claude seul »
     // exclues (8 → 12), trois dont l'écran est décidé en attente de F191 à F193
     // (0 → 3). Affichées inchangées : aucun écran ajouté.
-    expect(out).toContain('affichees : 171 / exclues : 12 / en attente : 3 / orphelines : 0');
+    // F191 (2026-12-31) : `/ticker/{symbol}/shariah-ratios` quitte l'attente,
+    // lue par la Synthèse sous la carte halal (affichées 171 → 172, en attente 3 → 2).
+    expect(out).toContain('affichees : 172 / exclues : 12 / en attente : 2 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
