@@ -17,7 +17,7 @@ vi.mock('../src/lib/api', async (importOriginal) => ({
 import * as api from '../src/lib/api';
 import TAPE from '../scripts/fixtures/markets_tape_2026_11_23.json';
 import TickerTape, { TickerTapeView } from '../src/components/shell/TickerTape';
-import { priceDecimals, tapeItems, toneOf } from '../src/utils/tickerTape';
+import { priceDecimals, priceMoment, tapeItems, tapeTitle, toneOf } from '../src/utils/tickerTape';
 import { SHELL } from '../src/navigation/manifest';
 
 const body = (k) => TAPE[k].body;
@@ -121,7 +121,8 @@ describe('TickerTapeView', () => {
     expect(first.textContent).toContain('6 910,39');
     expect(first.querySelector('[data-tone]').getAttribute('data-tone')).toBe('down');
     expect(first.querySelector('[data-tone]').textContent).toBe('-3,70 %');
-    expect(first.getAttribute('title')).toBe('S&P 500 · cours en USD · variation depuis la clôture précédente');
+    expect(first.getAttribute('title')).toBe(['S&P 500', 'cours en USD', priceMoment(items[0]) ?? 'date du cours non servie', 'variation depuis la clôture précédente'].join(' · '));
+    expect(first.getAttribute('data-stale')).toBeNull();
     const eur = [...container.querySelectorAll('ul.ft-tape-list')[0].querySelectorAll('li')].find((li) => li.textContent.startsWith('EUR/USD'));
     expect(eur.textContent).toContain('1,0982');
     expect(eur.querySelector('[data-tone]').getAttribute('data-tone')).toBe('up');
@@ -198,5 +199,27 @@ describe('déclarations', () => {
     expect(idx).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.ft-tape-track\s*\{\s*animation: none;/);
     expect(idx).toMatch(/\.ft-tape\[data-paused="true"\] \.ft-tape-track/);
     expect(idx).toMatch(/\.ft-tape:focus-within \.ft-tape-track/);
+  });
+});
+
+describe('copie ancienne servie pendant la mise à jour (PERF, route `stale: true`)', () => {
+  it('la date du cours se lit dans l’info-bulle, heure UTC si servie', () => {
+    expect(priceMoment({ priceTime: '2026-12-31T21:00:05Z', priceDate: '2026-12-31' })).toBe('cours du 31/12/2026 à 21:00 UTC');
+    expect(priceMoment({ priceTime: null, priceDate: '2026-12-31' })).toBe('cours du 31/12/2026');
+    expect(priceMoment({ priceTime: null, priceDate: null })).toBeNull();
+  });
+
+  it('seule la route marquée `stale` est atténuée et nommée', () => {
+    const items = tapeItems({
+      indices: body('indices').data, forex: body('forex').data, commodities: body('commodities').data,
+      stale: { forex: true },
+    });
+    expect(items.filter((i) => i.stale).map((i) => i.group)).toEqual(Array(10).fill('forex'));
+    const eur = items.find((i) => i.key === 'forex:EUR/USD');
+    expect(tapeTitle(eur)).toContain('dernière copie affichée, mise à jour en cours');
+    const { container } = render(<TickerTapeView items={items} />);
+    const lis = [...container.querySelectorAll('ul.ft-tape-list')[0].querySelectorAll('li')];
+    expect(lis.filter((li) => li.getAttribute('data-stale') === 'true')).toHaveLength(10);
+    expect(lis.find((li) => li.textContent.startsWith('EUR/USD')).className).toContain('opacity-60');
   });
 });
