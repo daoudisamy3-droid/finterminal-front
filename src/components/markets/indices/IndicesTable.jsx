@@ -38,7 +38,10 @@ const COLUMNS = [
 
 const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' };
 
-export default function IndicesTable({ data }) {
+// `onOpen(code)` : l'indice ouvre son détail sur tout son historique (F192).
+// `codeOf(row)` rend le code que la route du détail attend, ou `null` (le VIX,
+// qui n'est pas un indice de cours) : le nom reste alors un texte.
+export default function IndicesTable({ data, onOpen = null, openCode = null, codeOf = null }) {
   const C = useMarketColors();
   const [sortBy, setSortBy] = useState('percent_change');
   const [sortDir, setSortDir] = useState('desc');
@@ -127,7 +130,19 @@ export default function IndicesTable({ data }) {
               <td className="py-2 px-3 text-left">
                 <div className="flex flex-col">
                   <span style={{ color: C.textPrimary, fontWeight: 500 }}>
-                    {row.name}
+                    {onOpen && codeOf?.(row) ? (
+                      <button
+                        type="button"
+                        aria-pressed={openCode === codeOf(row)}
+                        onClick={() => onOpen(codeOf(row))}
+                        className="underline decoration-dotted underline-offset-2 hover:text-text-primary"
+                        title="Ouvrir la fiche de l’indice sur tout son historique"
+                      >
+                        {row.name}
+                      </button>
+                    ) : (
+                      row.name
+                    )}
                   </span>
                   <span
                     className="text-[10px] font-mono"
