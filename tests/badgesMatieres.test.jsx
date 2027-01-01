@@ -16,6 +16,8 @@ import {
   fetchCftcHistory,
   fetchMarketsCommodities,
   fetchMarketsCommoditiesPerformance,
+  fetchPinkSheetCatalogue,
+  fetchPinkSheetSeries,
   fetchPortfolioMacroContext,
   fetchTickerData,
 } from '../src/lib/api';
@@ -37,6 +39,8 @@ vi.mock('../src/lib/api', async (importOriginal) => ({
   fetchCftcHistory: vi.fn(),
   fetchTickerData: vi.fn(),
   fetchPortfolioMacroContext: vi.fn(),
+  fetchPinkSheetCatalogue: vi.fn(),
+  fetchPinkSheetSeries: vi.fn(),
 }));
 
 globalThis.ResizeObserver ??= class {
@@ -61,6 +65,10 @@ beforeEach(() => {
   fetchCftcHistory.mockImplementation(async (c) => badges[`cftc_${c}`]);
   fetchTickerData.mockResolvedValue({ source: 'none', data: [] });
   fetchPortfolioMacroContext.mockRejectedValue(new Error('hors sujet'));
+  // Ce fichier teste les contrats cotés ; les séries mensuelles ont le leur
+  // (badgesPinkSheet.test.jsx). Ici la Banque mondiale est muette.
+  fetchPinkSheetCatalogue.mockResolvedValue({ source: 'none', data: null, unavailable_reason: 'network_error' });
+  fetchPinkSheetSeries.mockResolvedValue({ source: 'none', data: null, unavailable_reason: 'network_error' });
 });
 
 describe('lectures pures', () => {
@@ -194,7 +202,7 @@ describe('l’onglet Matières premières', () => {
   it('horizons muets : les badges de catégorie restent, la raison est dite', async () => {
     fetchMarketsCommoditiesPerformance.mockResolvedValue(badges.performance_none);
     wrap(<CommoditiesTab />);
-    expect(await screen.findByText(/Horizons indisponibles/)).toBeTruthy();
+    expect(await screen.findByText(/Horizons des contrats cotés indisponibles/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Énergie/ })).toBeTruthy();
   });
 });

@@ -25,13 +25,28 @@ import CommodityDetail from './CommodityDetail';
 import GasStorageSection from '../../macro/GasStorageSection';
 import PetroleumSection from '../../macro/PetroleumSection';
 
+// Cotées : Jour → Un an sur Yahoo ; 5 ans, 10 ans et Max sur la moyenne
+// mensuelle de la Banque mondiale (une autre série, étiquetée).
 const RANGES = [
   { key: 'day', label: 'Jour' },
   { key: 'week', label: 'Semaine' },
   { key: 'month', label: 'Mois' },
   { key: 'year', label: 'Un an' },
-  { key: 'max', label: 'Max (1960 →)' },
+  { key: 'ps60', label: '5 ans (mensuel)', months: 60 },
+  { key: 'ps120', label: '10 ans (mensuel)', months: 120 },
+  { key: 'max', label: 'Max (mensuel, 1960 →)', months: 1200 },
 ];
+
+// Banque mondiale seule : la série est mensuelle, les zooms aussi.
+const PINK_RANGES = [
+  { key: 'ps12', label: '1 an', months: 12 },
+  { key: 'ps60', label: '5 ans', months: 60 },
+  { key: 'ps120', label: '10 ans', months: 120 },
+  { key: 'max', label: 'Max (1960 →)', months: 1200 },
+];
+
+/** Stocks hebdomadaires de l'EIA rattachés à une série du Pink Sheet seule (pétrole brut). */
+const PINK_STOCKS = { crude_oil_average: 'petroleum', crude_oil_dubai: 'petroleum' };
 
 const YAHOO_BASIS =
   'Contrat à terme le plus proche (série continue Yahoo), changements d’échéance sans raccord : ni le prix comptant, ni le contrat coté de la carte.';
@@ -109,8 +124,9 @@ function YahooRange({ symbol, range }) {
   );
 }
 
-function PinkRange({ pinkKey }) {
-  const query = usePinkSheetSeries(pinkKey, 1200);
+function PinkRange({ pinkKey, months = 1200 }) {
+  const C = useMarketColors();
+  const query = usePinkSheetSeries(pinkKey, months);
   const view = useMemo(() => (query.data ? seriesView(query.data, pinkKey) : null), [query.data, pinkKey]);
   if (query.isLoading) return <LoadingSkeleton className="h-[340px]" />;
   if (query.isError) return <Note>La série de la Banque mondiale n’a pas pu être chargée.</Note>;
@@ -128,31 +144,69 @@ function PinkRange({ pinkKey }) {
       </Note>
       <PriceCurve points={view.points} xKey="month" label={`Moyenne du mois (${view.unit})`} formatX={(m) => m} formatLabel={(m) => m} />
       <Note>{PINK_BASIS}</Note>
+      <div className="overflow-x-auto">
+        <table className="w-full text-[11px]">
+          <thead>
+            <tr style={{ color: C.textTertiary }}>
+              <th className="text-left font-normal py-1 pr-3">Mois</th>
+              <th className="text-right font-normal py-1">{view.unit}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {view.recent.map((r) => (
+              <tr key={r.period} style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
+                <td className="py-1 pr-3" style={{ color: C.textSecondary }}>{r.month}</td>
+                <td className="py-1 text-right font-mono font-tabular" style={{ color: C.textPrimary }}>{r.text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Note>Source : Banque mondiale, Pink Sheet{view.updatedText ? ` · classeur du ${view.updatedText}` : ''}.</Note>
+    </div>
+  );
+}
+
+function RangePicker({ ranges, range, onRange }) {
+  return (
+    <div className="flex flex-wrap gap-1" role="group" aria-label="Période de la courbe">
+      {ranges.map((r) => (
+        <button
+          key={r.key}
+          type="button"
+          aria-pressed={range === r.key}
+          onClick={() => onRange(r.key)}
+          className={`px-3 py-1 text-xs rounded-card border ${
+            range === r.key ? 'border-text-secondary text-text-primary bg-bg-card' : 'border-border text-text-secondary'
+          }`}
+        >
+          {r.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function PinkCurveTab({ pinkKey }) {
+  const [range, setRange] = useState('max');
+  const months = PINK_RANGES.find((r) => r.key === range)?.months ?? 1200;
+  return (
+    <div className="space-y-3">
+      <RangePicker ranges={PINK_RANGES} range={range} onRange={setRange} />
+      <Note>Série mensuelle : ni jour ni semaine (la Banque mondiale publie une moyenne par mois).</Note>
+      <PinkRange pinkKey={pinkKey} months={months} />
     </div>
   );
 }
 
 function CurveTab({ commodityKey }) {
   const [range, setRange] = useState('month');
+  const monthly = RANGES.find((r) => r.key === range)?.months ?? null;
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-1" role="group" aria-label="Période de la courbe">
-        {RANGES.map((r) => (
-          <button
-            key={r.key}
-            type="button"
-            aria-pressed={range === r.key}
-            onClick={() => setRange(r.key)}
-            className={`px-3 py-1 text-xs rounded-card border ${
-              range === r.key ? 'border-text-secondary text-text-primary bg-bg-card' : 'border-border text-text-secondary'
-            }`}
-          >
-            {r.label}
-          </button>
-        ))}
-      </div>
-      {range === 'max' ? (
-        <PinkRange pinkKey={PINK_KEY[commodityKey]} />
+      <RangePicker ranges={RANGES} range={range} onRange={setRange} />
+      {monthly ? (
+        <PinkRange pinkKey={PINK_KEY[commodityKey]} months={monthly} />
       ) : (
         <YahooRange symbol={YAHOO_SYMBOL[commodityKey]} range={range} />
       )}
@@ -243,5 +297,19 @@ export function commodityTabs(commodityKey, label) {
     label: 'Fiche détaillée',
     render: ({ close }) => <CommodityDetail code={commodityKey} label={label} onClose={close} />,
   });
+  return tabs;
+}
+
+/**
+ * Sous-onglets d'une série du Pink Sheet sans contrat coté : la courbe
+ * mensuelle (1 an, 5 ans, 10 ans, depuis 1960), et les stocks de l'EIA pour le
+ * pétrole brut. Pas d'onglet de positionnement : aucun contrat CFTC n'est lu
+ * pour ces séries ; pas de fiche : elle lit un contrat coté.
+ */
+export function pinkTabs(pinkKey) {
+  const tabs = [{ key: 'courbe', label: 'Courbe (mensuelle)', render: () => <PinkCurveTab pinkKey={pinkKey} /> }];
+  if (PINK_STOCKS[pinkKey]) {
+    tabs.push({ key: 'stocks', label: 'Stocks (EIA)', render: () => <StocksTab kind={PINK_STOCKS[pinkKey]} /> });
+  }
   return tabs;
 }
