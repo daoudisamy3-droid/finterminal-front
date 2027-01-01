@@ -628,7 +628,8 @@ export const NAV = [
         label: 'Pays',
         sections: [],
         screens: [{ path: '/macro', panel: 'pays' }],
-        backRoutes: [get(`${MA}/world-bank/country/{code}`), get(`${MA}/world-bank/compare`)],
+        // F200 : les réserves de pétrole et de gaz du pays choisi (photo 2021, back R149-5d).
+        backRoutes: [get(`${MA}/world-bank/country/{code}`), get(`${MA}/world-bank/compare`), get(`${MA}/states/petroleum-gas/{country}`)],
       },
       {
         // F2-e (lot 2 du labo, tâche 6) : l'explorateur, une série à la fois,
