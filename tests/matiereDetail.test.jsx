@@ -13,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import CommoditiesTab from '../src/components/markets/commodities/CommoditiesTab';
 import {
   fetchMarketsCommodities,
+  fetchMarketsCommoditiesPerformance,
   fetchMarketsCommodityDetail,
   fetchPortfolioMacroContext,
 } from '../src/lib/api';
@@ -25,10 +26,12 @@ import {
 } from '../src/utils/commodityDetail';
 import detail from '../scripts/fixtures/commodity_detail_2026_12_30.json';
 import liste from '../scripts/fixtures/commodities_contrat_2026_12_06.json';
+import badges from '../scripts/fixtures/commodity_badges_2027_01_01.json';
 
 vi.mock('../src/lib/api', async (importOriginal) => ({
   ...(await importOriginal()),
   fetchMarketsCommodities: vi.fn(),
+  fetchMarketsCommoditiesPerformance: vi.fn(),
   fetchMarketsCommodityDetail: vi.fn(),
   fetchPortfolioMacroContext: vi.fn(),
 }));
@@ -70,6 +73,7 @@ function open(address = '/marches/matieres') {
 
 beforeEach(() => {
   fetchMarketsCommodities.mockResolvedValue(liste.commodities.body);
+  fetchMarketsCommoditiesPerformance.mockResolvedValue(badges.performance);
   fetchMarketsCommodityDetail.mockImplementation(async (code) => detail[CAS[code]]);
   fetchPortfolioMacroContext.mockRejectedValue(new Error('hors sujet'));
 });
@@ -225,6 +229,7 @@ describe('F180 — la vue, sur la réponse de la vraie route', () => {
 describe('F180 — l’onglet Matières premières', () => {
   it('rien n’est lu avant le clic ; un clic ouvre le détail et écrit l’adresse', async () => {
     open();
+    fireEvent.click(await screen.findByRole('button', { name: /^Énergie/ }));
     const brent = await screen.findByRole('button', { name: 'Pétrole Brent' });
     expect(fetchMarketsCommodityDetail).not.toHaveBeenCalled();
     fireEvent.click(brent);
@@ -245,7 +250,7 @@ describe('F180 — l’onglet Matières premières', () => {
     cleanup();
     fetchMarketsCommodityDetail.mockClear();
     open('/marches/matieres?matiere=COCOA');
-    await screen.findByRole('button', { name: 'Pétrole Brent' });
+    await screen.findByRole('button', { name: /^Énergie/ });
     expect(fetchMarketsCommodityDetail).not.toHaveBeenCalled();
   });
 

@@ -8,8 +8,9 @@ import { commodityQuote } from '../../../utils/commodityUnits';
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 // `onOpen(code)` : le nom ouvre le détail du contrat (F180). Sans lui, le nom
-// reste un texte.
-export default function CommodityCard({ commodityKey, item, onOpen = null, open = false }) {
+// reste un texte. `reserveCorner` : laisse le coin haut droit au bouton
+// « Agrandir » d'un `ExpandableCard`.
+export default function CommodityCard({ commodityKey, item, onOpen = null, open = false, reserveCorner = false }) {
   const C = useMarketColors();
   // Z4-8 / Z4-9 : unité mesurée par symbole servi, division par 100 sur la
   // seule devise USX (jamais sur le nom de la matière).
@@ -31,7 +32,7 @@ export default function CommodityCard({ commodityKey, item, onOpen = null, open 
         fontFamily: SANS,
       }}
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex items-start justify-between gap-2" style={reserveCorner ? { paddingRight: '24px' } : undefined}>
         <div className="min-w-0">
           <div
             className="text-[14px] font-medium"

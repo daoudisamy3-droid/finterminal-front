@@ -387,6 +387,14 @@ export async function fetchMarketsCommodities() {
   return data;
 }
 
+// Les neuf matières premières par catégorie : séance, semaine, mois, un an
+// (badges de catégorie). Série du DÉTAIL (contrat le plus proche, changements
+// d'échéance sans raccord), pas le contrat coté des cartes. Toujours 200.
+export async function fetchMarketsCommoditiesPerformance() {
+  const { data } = await apiClient.get('/api/v1/markets/commodities-performance');
+  return data;
+}
+
 // Une matière première en détail (F180, back R89-3b) : `code` en « BRENT ».
 // Hors des neuf, la route répond 422 : ce n'est pas un état vide.
 export async function fetchMarketsCommodityDetail(code) {
@@ -805,6 +813,16 @@ export async function fetchCftcPositioning(contracts) {
   const { data } = await apiClient.get(
     '/api/v1/macro/cftc/positioning',
     contracts ? { params: { contracts } } : undefined
+  );
+  return data;
+}
+
+// Les rapports COT d'UN contrat, ~3 ans, du plus récent au plus ancien. Même
+// requête et même cache que le positionnement côté back. Toujours 200 ; hors
+// des neuf contrats, 422.
+export async function fetchCftcHistory(contract) {
+  const { data } = await apiClient.get(
+    `/api/v1/macro/cftc/positioning/${encodeURIComponent(contract)}/history`
   );
   return data;
 }

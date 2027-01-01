@@ -1,0 +1,3758 @@
+{
+ "_provenance": "Produit `scripts/fixtures/commodity_badges_2027_01_01.json` du front (badges matières premières).\n\nCopie ici pour la tracabilite ; il ne tourne PAS depuis le front. Lance depuis\nla racine de `finterminal-back` (branche `feat/badges-matieres-premieres`, qui\najoute les deux routes) :\n\n    .venv/Scripts/python <ce fichier> <chemin du json>\n\nLes VRAIES routes sont montees avec les VRAIS routeurs et les VRAIS clients\n(reseau reel) :\n  performance          GET /api/v1/markets/commodities-performance (vrai `YFinanceService`) ;\n  cftc_GC              GET /api/v1/macro/cftc/positioning/GC/history (vrai `CftcClient`) ;\n  cftc_CL              idem sur le WTI.\nCas SIMULES, nommes dans `_provenance` :\n  performance_none     route sans client Yahoo : source none ;\n  cftc_none            route sans client CFTC : source none ;\n  cftc_422             contrat hors liste : la route reelle repond 422.\n",
+ "performance": {
+  "source": "yfinance",
+  "data": {
+   "horizons": [
+    "day",
+    "week",
+    "month",
+    "year"
+   ],
+   "value_unit": "ratio",
+   "horizon_rule": "séance = clôture précédente ; semaine, mois, un an = dernière séance au plus tard à D − 7 jours, D − 1 mois, D − 1 an",
+   "category_note": "regroupement d'affichage, sans chiffre propre : aucune pondération publiée n'en fait un indice",
+   "served": 9,
+   "total": 9,
+   "categories": [
+    {
+     "key": "precious",
+     "label": "Métaux précieux",
+     "members": [
+      {
+       "symbol": "GC=F",
+       "key": "GOLD",
+       "name": "Or",
+       "contract": "or, COMEX",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": 0.017857,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": -0.013711,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": -0.01885,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": -0.171477,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      },
+      {
+       "symbol": "SI=F",
+       "key": "SILVER",
+       "name": "Argent",
+       "contract": "argent, COMEX",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": 0.053831,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": 0.000424,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": -0.011091,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": -0.394844,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      },
+      {
+       "symbol": "PL=F",
+       "key": "PLATINUM",
+       "name": "Platine",
+       "contract": "platine, NYMEX",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": 0.0625,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": 0.062731,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": 0.127144,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": -0.279725,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "energy",
+     "label": "Énergie",
+     "members": [
+      {
+       "symbol": "CL=F",
+       "key": "WTI",
+       "name": "Pétrole WTI",
+       "contract": "pétrole brut léger WTI, NYMEX",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": 0.059062,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": -0.000741,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": -0.018568,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": 0.408394,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      },
+      {
+       "symbol": "BZ=F",
+       "key": "BRENT",
+       "name": "Pétrole Brent",
+       "contract": "Brent, ICE",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": 0.037918,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": -0.005176,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": -0.055718,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": 0.48447,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      },
+      {
+       "symbol": "NG=F",
+       "key": "NATGAS",
+       "name": "Gaz naturel (États-Unis)",
+       "contract": "gaz naturel Henry Hub, NYMEX",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats. Mesuré le 2026-12-29 : 20 des 35 sauts au-delà de 15 % (57,1 %) tombent le jour d'une fin de cotation ou à la séance de changement de contrat, qui ne font que 9,5 % des séances — l'écart entre le contrat qui expire et le suivant, enregistré comme une variation de prix",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": -0.02147,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": -0.219222,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": -0.205143,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": -0.270483,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "industrial",
+     "label": "Métaux industriels",
+     "members": [
+      {
+       "symbol": "HG=F",
+       "key": "COPPER",
+       "name": "Cuivre",
+       "contract": "cuivre, COMEX",
+       "basis": "contrat à terme le plus proche, changements d'échéance sans raccord : ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": 0.101058,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": 0.096517,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": 0.095112,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": 0.062433,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "agriculture",
+     "label": "Agriculture",
+     "members": [
+      {
+       "symbol": "ZW=F",
+       "key": "WHEAT",
+       "name": "Blé",
+       "contract": "blé tendre rouge d'hiver, CBOT (Chicago)",
+       "basis": "contrat à terme de Chicago le plus proche, changements d'échéance sans raccord : ni le prix à l'export, ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": -0.005898,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": -0.004543,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": -0.022748,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": 0.080375,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      },
+      {
+       "symbol": "ZC=F",
+       "key": "CORN",
+       "name": "Maïs",
+       "contract": "maïs, CBOT (Chicago)",
+       "basis": "contrat à terme de Chicago le plus proche, changements d'échéance sans raccord : ni le prix à l'export, ni le prix comptant, ni le rendement d'un placement qui roule ses contrats",
+       "served": true,
+       "unavailable_reason": null,
+       "first_session": "2025-01-02",
+       "dropped_rows": 0,
+       "d": "2026-12-31",
+       "excluded_partial": null,
+       "horizons": {
+        "day": {
+         "value": -0.004505,
+         "ref_date": "2026-12-30",
+         "unavailable_reason": null
+        },
+        "week": {
+         "value": -0.008413,
+         "ref_date": "2026-12-24",
+         "unavailable_reason": null
+        },
+        "month": {
+         "value": 0.003405,
+         "ref_date": "2026-11-30",
+         "unavailable_reason": null
+        },
+        "year": {
+         "value": 0.003975,
+         "ref_date": "2025-12-31",
+         "unavailable_reason": null
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cftc_GC": {
+  "source": "cftc",
+  "data": {
+   "as_of": "2027-01-01",
+   "dataset": "72hh-3qpy",
+   "dataset_last_modified": "Wed, 30 Dec 2026 20:30:07 GMT",
+   "truncated": false,
+   "key": "GC",
+   "label": "Or (COMEX)",
+   "cftc_contract_market_code": "088691",
+   "yahoo_symbol": "GC=F",
+   "report": "disaggregated_futures_only",
+   "category": "managed_money",
+   "status": "ok",
+   "cftc_market_name": "GOLD - COMMODITY EXCHANGE INC.",
+   "contract_units": "(CONTRACTS OF 100 TROY OUNCES)",
+   "last_report_date": "2026-12-28",
+   "data_age_days": 4,
+   "first_report_date": "2023-11-07",
+   "count": 166,
+   "reports": [
+    {
+     "report_date": "2026-12-28",
+     "long": 127759,
+     "short": 23286,
+     "net": 104473,
+     "net_change_1w": -1178,
+     "net_change_unavailable_reason": null,
+     "open_interest": 370175,
+     "net_pct_open_interest": 28.22
+    },
+    {
+     "report_date": "2026-12-21",
+     "long": 129294,
+     "short": 23643,
+     "net": 105651,
+     "net_change_1w": -1259,
+     "net_change_unavailable_reason": null,
+     "open_interest": 370718,
+     "net_pct_open_interest": 28.5
+    },
+    {
+     "report_date": "2026-12-16",
+     "long": 131231,
+     "short": 24321,
+     "net": 106910,
+     "net_change_1w": null,
+     "net_change_unavailable_reason": "previous_report_missing",
+     "open_interest": 365321,
+     "net_pct_open_interest": 29.26
+    },
+    {
+     "report_date": "2026-12-14",
+     "long": 132002,
+     "short": 24373,
+     "net": 107629,
+     "net_change_1w": 8778,
+     "net_change_unavailable_reason": null,
+     "open_interest": 364820,
+     "net_pct_open_interest": 29.5
+    },
+    {
+     "report_date": "2026-12-08",
+     "long": 124338,
+     "short": 25487,
+     "net": 98851,
+     "net_change_1w": 6557,
+     "net_change_unavailable_reason": null,
+     "open_interest": 352525,
+     "net_pct_open_interest": 28.04
+    },
+    {
+     "report_date": "2026-12-01",
+     "long": 120824,
+     "short": 28530,
+     "net": 92294,
+     "net_change_1w": -9117,
+     "net_change_unavailable_reason": null,
+     "open_interest": 349733,
+     "net_pct_open_interest": 26.39
+    },
+    {
+     "report_date": "2026-11-24",
+     "long": 122882,
+     "short": 21471,
+     "net": 101411,
+     "net_change_1w": -1531,
+     "net_change_unavailable_reason": null,
+     "open_interest": 373563,
+     "net_pct_open_interest": 27.15
+    },
+    {
+     "report_date": "2026-11-17",
+     "long": 121994,
+     "short": 19052,
+     "net": 102942,
+     "net_change_1w": -9399,
+     "net_change_unavailable_reason": null,
+     "open_interest": 407834,
+     "net_pct_open_interest": 25.24
+    },
+    {
+     "report_date": "2026-11-10",
+     "long": 127406,
+     "short": 15065,
+     "net": 112341,
+     "net_change_1w": 8727,
+     "net_change_unavailable_reason": null,
+     "open_interest": 404725,
+     "net_pct_open_interest": 27.76
+    },
+    {
+     "report_date": "2026-11-03",
+     "long": 122283,
+     "short": 18669,
+     "net": 103614,
+     "net_change_1w": -1948,
+     "net_change_unavailable_reason": null,
+     "open_interest": 399169,
+     "net_pct_open_interest": 25.96
+    },
+    {
+     "report_date": "2026-10-27",
+     "long": 122508,
+     "short": 16946,
+     "net": 105562,
+     "net_change_1w": 1356,
+     "net_change_unavailable_reason": null,
+     "open_interest": 396810,
+     "net_pct_open_interest": 26.6
+    },
+    {
+     "report_date": "2026-10-20",
+     "long": 120970,
+     "short": 16764,
+     "net": 104206,
+     "net_change_1w": -2883,
+     "net_change_unavailable_reason": null,
+     "open_interest": 402279,
+     "net_pct_open_interest": 25.9
+    },
+    {
+     "report_date": "2026-10-13",
+     "long": 124747,
+     "short": 17658,
+     "net": 107089,
+     "net_change_1w": -3898,
+     "net_change_unavailable_reason": null,
+     "open_interest": 396345,
+     "net_pct_open_interest": 27.02
+    },
+    {
+     "report_date": "2026-10-06",
+     "long": 127101,
+     "short": 16114,
+     "net": 110987,
+     "net_change_1w": -9331,
+     "net_change_unavailable_reason": null,
+     "open_interest": 396109,
+     "net_pct_open_interest": 28.02
+    },
+    {
+     "report_date": "2026-09-29",
+     "long": 131711,
+     "short": 11393,
+     "net": 120318,
+     "net_change_1w": -7071,
+     "net_change_unavailable_reason": null,
+     "open_interest": 406456,
+     "net_pct_open_interest": 29.6
+    },
+    {
+     "report_date": "2026-09-22",
+     "long": 135699,
+     "short": 8310,
+     "net": 127389,
+     "net_change_1w": -5727,
+     "net_change_unavailable_reason": null,
+     "open_interest": 412800,
+     "net_pct_open_interest": 30.86
+    },
+    {
+     "report_date": "2026-09-15",
+     "long": 142394,
+     "short": 9278,
+     "net": 133116,
+     "net_change_1w": -1856,
+     "net_change_unavailable_reason": null,
+     "open_interest": 409899,
+     "net_pct_open_interest": 32.48
+    },
+    {
+     "report_date": "2026-09-08",
+     "long": 145804,
+     "short": 10832,
+     "net": 134972,
+     "net_change_1w": -1799,
+     "net_change_unavailable_reason": null,
+     "open_interest": 411227,
+     "net_pct_open_interest": 32.82
+    },
+    {
+     "report_date": "2026-09-01",
+     "long": 149721,
+     "short": 12950,
+     "net": 136771,
+     "net_change_1w": -7976,
+     "net_change_unavailable_reason": null,
+     "open_interest": 415196,
+     "net_pct_open_interest": 32.94
+    },
+    {
+     "report_date": "2026-08-25",
+     "long": 159819,
+     "short": 15072,
+     "net": 144747,
+     "net_change_1w": 3099,
+     "net_change_unavailable_reason": null,
+     "open_interest": 427957,
+     "net_pct_open_interest": 33.82
+    },
+    {
+     "report_date": "2026-08-18",
+     "long": 154595,
+     "short": 12947,
+     "net": 141648,
+     "net_change_1w": 3986,
+     "net_change_unavailable_reason": null,
+     "open_interest": 406260,
+     "net_pct_open_interest": 34.87
+    },
+    {
+     "report_date": "2026-08-11",
+     "long": 148634,
+     "short": 10972,
+     "net": 137662,
+     "net_change_1w": 6896,
+     "net_change_unavailable_reason": null,
+     "open_interest": 400309,
+     "net_pct_open_interest": 34.39
+    },
+    {
+     "report_date": "2026-08-04",
+     "long": 139809,
+     "short": 9043,
+     "net": 130766,
+     "net_change_1w": 10971,
+     "net_change_unavailable_reason": null,
+     "open_interest": 371551,
+     "net_pct_open_interest": 35.19
+    },
+    {
+     "report_date": "2026-07-28",
+     "long": 135093,
+     "short": 15298,
+     "net": 119795,
+     "net_change_1w": -5036,
+     "net_change_unavailable_reason": null,
+     "open_interest": 384603,
+     "net_pct_open_interest": 31.15
+    },
+    {
+     "report_date": "2026-07-21",
+     "long": 141487,
+     "short": 16656,
+     "net": 124831,
+     "net_change_1w": 4052,
+     "net_change_unavailable_reason": null,
+     "open_interest": 383368,
+     "net_pct_open_interest": 32.56
+    },
+    {
+     "report_date": "2026-07-14",
+     "long": 136905,
+     "short": 16126,
+     "net": 120779,
+     "net_change_1w": 4618,
+     "net_change_unavailable_reason": null,
+     "open_interest": 383689,
+     "net_pct_open_interest": 31.48
+    },
+    {
+     "report_date": "2026-07-07",
+     "long": 134941,
+     "short": 18780,
+     "net": 116161,
+     "net_change_1w": -3930,
+     "net_change_unavailable_reason": null,
+     "open_interest": 371776,
+     "net_pct_open_interest": 31.24
+    },
+    {
+     "report_date": "2026-06-30",
+     "long": 134577,
+     "short": 14486,
+     "net": 120091,
+     "net_change_1w": 4696,
+     "net_change_unavailable_reason": null,
+     "open_interest": 369541,
+     "net_pct_open_interest": 32.5
+    },
+    {
+     "report_date": "2026-06-23",
+     "long": 131102,
+     "short": 15707,
+     "net": 115395,
+     "net_change_1w": 1674,
+     "net_change_unavailable_reason": null,
+     "open_interest": 352167,
+     "net_pct_open_interest": 32.77
+    },
+    {
+     "report_date": "2026-06-16",
+     "long": 128043,
+     "short": 14322,
+     "net": 113721,
+     "net_change_1w": 7858,
+     "net_change_unavailable_reason": null,
+     "open_interest": 339330,
+     "net_pct_open_interest": 33.51
+    },
+    {
+     "report_date": "2026-06-09",
+     "long": 126280,
+     "short": 20417,
+     "net": 105863,
+     "net_change_1w": -6316,
+     "net_change_unavailable_reason": null,
+     "open_interest": 332709,
+     "net_pct_open_interest": 31.82
+    },
+    {
+     "report_date": "2026-06-02",
+     "long": 129367,
+     "short": 17188,
+     "net": 112179,
+     "net_change_1w": 14733,
+     "net_change_unavailable_reason": null,
+     "open_interest": 326052,
+     "net_pct_open_interest": 34.41
+    },
+    {
+     "report_date": "2026-05-26",
+     "long": 124277,
+     "short": 26831,
+     "net": 97446,
+     "net_change_1w": 3906,
+     "net_change_unavailable_reason": null,
+     "open_interest": 353489,
+     "net_pct_open_interest": 27.57
+    },
+    {
+     "report_date": "2026-05-19",
+     "long": 122894,
+     "short": 29354,
+     "net": 93540,
+     "net_change_1w": -4475,
+     "net_change_unavailable_reason": null,
+     "open_interest": 379325,
+     "net_pct_open_interest": 24.66
+    },
+    {
+     "report_date": "2026-05-12",
+     "long": 127242,
+     "short": 29227,
+     "net": 98015,
+     "net_change_1w": 3761,
+     "net_change_unavailable_reason": null,
+     "open_interest": 376496,
+     "net_pct_open_interest": 26.03
+    },
+    {
+     "report_date": "2026-05-05",
+     "long": 123353,
+     "short": 29099,
+     "net": 94254,
+     "net_change_1w": 4502,
+     "net_change_unavailable_reason": null,
+     "open_interest": 367932,
+     "net_pct_open_interest": 25.62
+    },
+    {
+     "report_date": "2026-04-28",
+     "long": 122257,
+     "short": 32505,
+     "net": 89752,
+     "net_change_1w": -3224,
+     "net_change_unavailable_reason": null,
+     "open_interest": 369530,
+     "net_pct_open_interest": 24.29
+    },
+    {
+     "report_date": "2026-04-21",
+     "long": 123681,
+     "short": 30705,
+     "net": 92976,
+     "net_change_1w": -2165,
+     "net_change_unavailable_reason": null,
+     "open_interest": 365842,
+     "net_pct_open_interest": 25.41
+    },
+    {
+     "report_date": "2026-04-14",
+     "long": 125422,
+     "short": 30281,
+     "net": 95141,
+     "net_change_1w": 5109,
+     "net_change_unavailable_reason": null,
+     "open_interest": 362274,
+     "net_pct_open_interest": 26.26
+    },
+    {
+     "report_date": "2026-04-07",
+     "long": 120726,
+     "short": 30694,
+     "net": 90032,
+     "net_change_1w": -2782,
+     "net_change_unavailable_reason": null,
+     "open_interest": 354877,
+     "net_pct_open_interest": 25.37
+    },
+    {
+     "report_date": "2026-03-31",
+     "long": 120092,
+     "short": 27278,
+     "net": 92814,
+     "net_change_1w": 1193,
+     "net_change_unavailable_reason": null,
+     "open_interest": 361409,
+     "net_pct_open_interest": 25.68
+    },
+    {
+     "report_date": "2026-03-24",
+     "long": 119562,
+     "short": 27941,
+     "net": 91621,
+     "net_change_1w": -10422,
+     "net_change_unavailable_reason": null,
+     "open_interest": 403925,
+     "net_pct_open_interest": 22.68
+    },
+    {
+     "report_date": "2026-03-17",
+     "long": 130147,
+     "short": 28104,
+     "net": 102043,
+     "net_change_1w": 3644,
+     "net_change_unavailable_reason": null,
+     "open_interest": 411388,
+     "net_pct_open_interest": 24.8
+    },
+    {
+     "report_date": "2026-03-10",
+     "long": 125077,
+     "short": 26678,
+     "net": 98399,
+     "net_change_1w": 482,
+     "net_change_unavailable_reason": null,
+     "open_interest": 413956,
+     "net_pct_open_interest": 23.77
+    },
+    {
+     "report_date": "2026-03-03",
+     "long": 123456,
+     "short": 25539,
+     "net": 97917,
+     "net_change_1w": 1943,
+     "net_change_unavailable_reason": null,
+     "open_interest": 409789,
+     "net_pct_open_interest": 23.89
+    },
+    {
+     "report_date": "2026-02-24",
+     "long": 121233,
+     "short": 25259,
+     "net": 95974,
+     "net_change_1w": 81,
+     "net_change_unavailable_reason": null,
+     "open_interest": 420182,
+     "net_pct_open_interest": 22.84
+    },
+    {
+     "report_date": "2026-02-17",
+     "long": 123011,
+     "short": 27118,
+     "net": 95893,
+     "net_change_1w": 3871,
+     "net_change_unavailable_reason": null,
+     "open_interest": 407078,
+     "net_pct_open_interest": 23.56
+    },
+    {
+     "report_date": "2026-02-10",
+     "long": 119232,
+     "short": 27210,
+     "net": 92022,
+     "net_change_1w": -50,
+     "net_change_unavailable_reason": null,
+     "open_interest": 404391,
+     "net_pct_open_interest": 22.76
+    },
+    {
+     "report_date": "2026-02-03",
+     "long": 118936,
+     "short": 26864,
+     "net": 92072,
+     "net_change_1w": -26087,
+     "net_change_unavailable_reason": null,
+     "open_interest": 409694,
+     "net_pct_open_interest": 22.47
+    },
+    {
+     "report_date": "2026-01-27",
+     "long": 143321,
+     "short": 25162,
+     "net": 118159,
+     "net_change_1w": -19285,
+     "net_change_unavailable_reason": null,
+     "open_interest": 488463,
+     "net_pct_open_interest": 24.19
+    },
+    {
+     "report_date": "2026-01-20",
+     "long": 163668,
+     "short": 26224,
+     "net": 137444,
+     "net_change_1w": 2699,
+     "net_change_unavailable_reason": null,
+     "open_interest": 528004,
+     "net_pct_open_interest": 26.03
+    },
+    {
+     "report_date": "2026-01-13",
+     "long": 158825,
+     "short": 24080,
+     "net": 134745,
+     "net_change_1w": 11532,
+     "net_change_unavailable_reason": null,
+     "open_interest": 527455,
+     "net_pct_open_interest": 25.55
+    },
+    {
+     "report_date": "2026-01-06",
+     "long": 146445,
+     "short": 23232,
+     "net": 123213,
+     "net_change_1w": -2827,
+     "net_change_unavailable_reason": null,
+     "open_interest": 488116,
+     "net_pct_open_interest": 25.24
+    },
+    {
+     "report_date": "2025-12-30",
+     "long": 148642,
+     "short": 22602,
+     "net": 126040,
+     "net_change_1w": -10230,
+     "net_change_unavailable_reason": null,
+     "open_interest": 481866,
+     "net_pct_open_interest": 26.16
+    },
+    {
+     "report_date": "2025-12-23",
+     "long": 160581,
+     "short": 24311,
+     "net": 136270,
+     "net_change_1w": 3674,
+     "net_change_unavailable_reason": null,
+     "open_interest": 492103,
+     "net_pct_open_interest": 27.69
+    },
+    {
+     "report_date": "2025-12-16",
+     "long": 152873,
+     "short": 20277,
+     "net": 132596,
+     "net_change_1w": 9048,
+     "net_change_unavailable_reason": null,
+     "open_interest": 471093,
+     "net_pct_open_interest": 28.15
+    },
+    {
+     "report_date": "2025-12-09",
+     "long": 143383,
+     "short": 19835,
+     "net": 123548,
+     "net_change_1w": 3224,
+     "net_change_unavailable_reason": null,
+     "open_interest": 432569,
+     "net_pct_open_interest": 28.56
+    },
+    {
+     "report_date": "2025-12-02",
+     "long": 140143,
+     "short": 19819,
+     "net": 120324,
+     "net_change_1w": 11015,
+     "net_change_unavailable_reason": null,
+     "open_interest": 418490,
+     "net_pct_open_interest": 28.75
+    },
+    {
+     "report_date": "2025-11-25",
+     "long": 136979,
+     "short": 27670,
+     "net": 109309,
+     "net_change_1w": 11104,
+     "net_change_unavailable_reason": null,
+     "open_interest": 432946,
+     "net_pct_open_interest": 25.25
+    },
+    {
+     "report_date": "2025-11-18",
+     "long": 130222,
+     "short": 32017,
+     "net": 98205,
+     "net_change_1w": -5882,
+     "net_change_unavailable_reason": null,
+     "open_interest": 471953,
+     "net_pct_open_interest": 20.81
+    },
+    {
+     "report_date": "2025-11-10",
+     "long": 134155,
+     "short": 30068,
+     "net": 104087,
+     "net_change_1w": 3542,
+     "net_change_unavailable_reason": null,
+     "open_interest": 459997,
+     "net_pct_open_interest": 22.63
+    },
+    {
+     "report_date": "2025-11-04",
+     "long": 130688,
+     "short": 30143,
+     "net": 100545,
+     "net_change_1w": -3614,
+     "net_change_unavailable_reason": null,
+     "open_interest": 450399,
+     "net_pct_open_interest": 22.32
+    },
+    {
+     "report_date": "2025-10-28",
+     "long": 138605,
+     "short": 34446,
+     "net": 104159,
+     "net_change_1w": 11932,
+     "net_change_unavailable_reason": null,
+     "open_interest": 457122,
+     "net_pct_open_interest": 22.79
+    },
+    {
+     "report_date": "2025-10-21",
+     "long": 135503,
+     "short": 43276,
+     "net": 92227,
+     "net_change_1w": -16083,
+     "net_change_unavailable_reason": null,
+     "open_interest": 472421,
+     "net_pct_open_interest": 19.52
+    },
+    {
+     "report_date": "2025-10-14",
+     "long": 152187,
+     "short": 43877,
+     "net": 108310,
+     "net_change_1w": -21449,
+     "net_change_unavailable_reason": null,
+     "open_interest": 485788,
+     "net_pct_open_interest": 22.3
+    },
+    {
+     "report_date": "2025-10-07",
+     "long": 170587,
+     "short": 40828,
+     "net": 129759,
+     "net_change_1w": -15468,
+     "net_change_unavailable_reason": null,
+     "open_interest": 485559,
+     "net_pct_open_interest": 26.72
+    },
+    {
+     "report_date": "2025-09-30",
+     "long": 184199,
+     "short": 38972,
+     "net": 145227,
+     "net_change_1w": -15322,
+     "net_change_unavailable_reason": null,
+     "open_interest": 493748,
+     "net_pct_open_interest": 29.41
+    },
+    {
+     "report_date": "2025-09-23",
+     "long": 198826,
+     "short": 38277,
+     "net": 160549,
+     "net_change_1w": 1578,
+     "net_change_unavailable_reason": null,
+     "open_interest": 528789,
+     "net_pct_open_interest": 30.36
+    },
+    {
+     "report_date": "2025-09-16",
+     "long": 195347,
+     "short": 36376,
+     "net": 158971,
+     "net_change_1w": -4548,
+     "net_change_unavailable_reason": null,
+     "open_interest": 516221,
+     "net_pct_open_interest": 30.8
+    },
+    {
+     "report_date": "2025-09-09",
+     "long": 198907,
+     "short": 35388,
+     "net": 163519,
+     "net_change_1w": 2017,
+     "net_change_unavailable_reason": null,
+     "open_interest": 509625,
+     "net_pct_open_interest": 32.09
+    },
+    {
+     "report_date": "2025-09-02",
+     "long": 196127,
+     "short": 34625,
+     "net": 161502,
+     "net_change_1w": 19585,
+     "net_change_unavailable_reason": null,
+     "open_interest": 492908,
+     "net_pct_open_interest": 32.77
+    },
+    {
+     "report_date": "2025-08-26",
+     "long": 175494,
+     "short": 33577,
+     "net": 141917,
+     "net_change_1w": 4532,
+     "net_change_unavailable_reason": null,
+     "open_interest": 443760,
+     "net_pct_open_interest": 31.98
+    },
+    {
+     "report_date": "2025-08-19",
+     "long": 173388,
+     "short": 36003,
+     "net": 137385,
+     "net_change_1w": -10902,
+     "net_change_unavailable_reason": null,
+     "open_interest": 438541,
+     "net_pct_open_interest": 31.33
+    },
+    {
+     "report_date": "2025-08-12",
+     "long": 182337,
+     "short": 34050,
+     "net": 148287,
+     "net_change_1w": -5700,
+     "net_change_unavailable_reason": null,
+     "open_interest": 446152,
+     "net_pct_open_interest": 33.24
+    },
+    {
+     "report_date": "2025-08-05",
+     "long": 186304,
+     "short": 32317,
+     "net": 153987,
+     "net_change_1w": 19731,
+     "net_change_unavailable_reason": null,
+     "open_interest": 449647,
+     "net_pct_open_interest": 34.25
+    },
+    {
+     "report_date": "2025-07-29",
+     "long": 170918,
+     "short": 36662,
+     "net": 134256,
+     "net_change_1w": -25678,
+     "net_change_unavailable_reason": null,
+     "open_interest": 445259,
+     "net_pct_open_interest": 30.15
+    },
+    {
+     "report_date": "2025-07-22",
+     "long": 194753,
+     "short": 34819,
+     "net": 159934,
+     "net_change_1w": 23207,
+     "net_change_unavailable_reason": null,
+     "open_interest": 489423,
+     "net_pct_open_interest": 32.68
+    },
+    {
+     "report_date": "2025-07-15",
+     "long": 172657,
+     "short": 35930,
+     "net": 136727,
+     "net_change_1w": 7785,
+     "net_change_unavailable_reason": null,
+     "open_interest": 448531,
+     "net_pct_open_interest": 30.48
+    },
+    {
+     "report_date": "2025-07-08",
+     "long": 164685,
+     "short": 35743,
+     "net": 128942,
+     "net_change_1w": -1418,
+     "net_change_unavailable_reason": null,
+     "open_interest": 443144,
+     "net_pct_open_interest": 29.1
+    },
+    {
+     "report_date": "2025-07-01",
+     "long": 165086,
+     "short": 34726,
+     "net": 130360,
+     "net_change_1w": 5232,
+     "net_change_unavailable_reason": null,
+     "open_interest": 437662,
+     "net_pct_open_interest": 29.79
+    },
+    {
+     "report_date": "2025-06-24",
+     "long": 163829,
+     "short": 38701,
+     "net": 125128,
+     "net_change_1w": -5383,
+     "net_change_unavailable_reason": null,
+     "open_interest": 434958,
+     "net_pct_open_interest": 28.77
+    },
+    {
+     "report_date": "2025-06-17",
+     "long": 167646,
+     "short": 37135,
+     "net": 130511,
+     "net_change_1w": 6420,
+     "net_change_unavailable_reason": null,
+     "open_interest": 441214,
+     "net_pct_open_interest": 29.58
+    },
+    {
+     "report_date": "2025-06-10",
+     "long": 160680,
+     "short": 36589,
+     "net": 124091,
+     "net_change_1w": 509,
+     "net_change_unavailable_reason": null,
+     "open_interest": 417143,
+     "net_pct_open_interest": 29.75
+    },
+    {
+     "report_date": "2025-06-03",
+     "long": 159966,
+     "short": 36384,
+     "net": 123582,
+     "net_change_1w": 12766,
+     "net_change_unavailable_reason": null,
+     "open_interest": 415941,
+     "net_pct_open_interest": 29.71
+    },
+    {
+     "report_date": "2025-05-27",
+     "long": 147502,
+     "short": 36686,
+     "net": 110816,
+     "net_change_1w": 3187,
+     "net_change_unavailable_reason": null,
+     "open_interest": 437538,
+     "net_pct_open_interest": 25.33
+    },
+    {
+     "report_date": "2025-05-20",
+     "long": 149149,
+     "short": 41520,
+     "net": 107629,
+     "net_change_1w": 6402,
+     "net_change_unavailable_reason": null,
+     "open_interest": 448000,
+     "net_pct_open_interest": 24.02
+    },
+    {
+     "report_date": "2025-05-13",
+     "long": 144410,
+     "short": 43183,
+     "net": 101227,
+     "net_change_1w": -864,
+     "net_change_unavailable_reason": null,
+     "open_interest": 440842,
+     "net_pct_open_interest": 22.96
+    },
+    {
+     "report_date": "2025-05-06",
+     "long": 144383,
+     "short": 42292,
+     "net": 102091,
+     "net_change_1w": -3804,
+     "net_change_unavailable_reason": null,
+     "open_interest": 452414,
+     "net_pct_open_interest": 22.57
+    },
+    {
+     "report_date": "2025-04-29",
+     "long": 150715,
+     "short": 44820,
+     "net": 105895,
+     "net_change_1w": -15007,
+     "net_change_unavailable_reason": null,
+     "open_interest": 451868,
+     "net_pct_open_interest": 23.43
+    },
+    {
+     "report_date": "2025-04-22",
+     "long": 166360,
+     "short": 45458,
+     "net": 120902,
+     "net_change_1w": -3952,
+     "net_change_unavailable_reason": null,
+     "open_interest": 465351,
+     "net_pct_open_interest": 25.98
+    },
+    {
+     "report_date": "2025-04-15",
+     "long": 168400,
+     "short": 43546,
+     "net": 124854,
+     "net_change_1w": -6132,
+     "net_change_unavailable_reason": null,
+     "open_interest": 456628,
+     "net_pct_open_interest": 27.34
+    },
+    {
+     "report_date": "2025-04-08",
+     "long": 175393,
+     "short": 44407,
+     "net": 130986,
+     "net_change_1w": -11013,
+     "net_change_unavailable_reason": null,
+     "open_interest": 445468,
+     "net_pct_open_interest": 29.4
+    },
+    {
+     "report_date": "2025-04-01",
+     "long": 204833,
+     "short": 62834,
+     "net": 141999,
+     "net_change_1w": -32733,
+     "net_change_unavailable_reason": null,
+     "open_interest": 498746,
+     "net_pct_open_interest": 28.47
+    },
+    {
+     "report_date": "2025-03-25",
+     "long": 213505,
+     "short": 38773,
+     "net": 174732,
+     "net_change_1w": -9102,
+     "net_change_unavailable_reason": null,
+     "open_interest": 511482,
+     "net_pct_open_interest": 34.16
+    },
+    {
+     "report_date": "2025-03-18",
+     "long": 220879,
+     "short": 37045,
+     "net": 183834,
+     "net_change_1w": 16258,
+     "net_change_unavailable_reason": null,
+     "open_interest": 533566,
+     "net_pct_open_interest": 34.45
+    },
+    {
+     "report_date": "2025-03-11",
+     "long": 204907,
+     "short": 37331,
+     "net": 167576,
+     "net_change_1w": 918,
+     "net_change_unavailable_reason": null,
+     "open_interest": 511276,
+     "net_pct_open_interest": 32.78
+    },
+    {
+     "report_date": "2025-03-04",
+     "long": 204965,
+     "short": 38307,
+     "net": 166658,
+     "net_change_1w": -13154,
+     "net_change_unavailable_reason": null,
+     "open_interest": 489270,
+     "net_pct_open_interest": 34.06
+    },
+    {
+     "report_date": "2025-02-25",
+     "long": 212694,
+     "short": 32882,
+     "net": 179812,
+     "net_change_1w": -5517,
+     "net_change_unavailable_reason": null,
+     "open_interest": 512179,
+     "net_pct_open_interest": 35.11
+    },
+    {
+     "report_date": "2025-02-18",
+     "long": 222538,
+     "short": 37209,
+     "net": 185329,
+     "net_change_1w": -9474,
+     "net_change_unavailable_reason": null,
+     "open_interest": 522330,
+     "net_pct_open_interest": 35.48
+    },
+    {
+     "report_date": "2025-02-11",
+     "long": 229071,
+     "short": 34268,
+     "net": 194803,
+     "net_change_1w": -14730,
+     "net_change_unavailable_reason": null,
+     "open_interest": 528719,
+     "net_pct_open_interest": 36.84
+    },
+    {
+     "report_date": "2025-02-04",
+     "long": 240485,
+     "short": 30952,
+     "net": 209533,
+     "net_change_1w": -1007,
+     "net_change_unavailable_reason": null,
+     "open_interest": 542004,
+     "net_pct_open_interest": 38.66
+    },
+    {
+     "report_date": "2025-01-28",
+     "long": 227871,
+     "short": 17331,
+     "net": 210540,
+     "net_change_1w": -5329,
+     "net_change_unavailable_reason": null,
+     "open_interest": 577505,
+     "net_pct_open_interest": 36.46
+    },
+    {
+     "report_date": "2025-01-21",
+     "long": 226964,
+     "short": 11095,
+     "net": 215869,
+     "net_change_1w": 20247,
+     "net_change_unavailable_reason": null,
+     "open_interest": 571387,
+     "net_pct_open_interest": 37.78
+    },
+    {
+     "report_date": "2025-01-14",
+     "long": 206968,
+     "short": 11346,
+     "net": 195622,
+     "net_change_1w": 17981,
+     "net_change_unavailable_reason": null,
+     "open_interest": 526467,
+     "net_pct_open_interest": 37.16
+    },
+    {
+     "report_date": "2025-01-07",
+     "long": 191873,
+     "short": 14232,
+     "net": 177641,
+     "net_change_1w": 11472,
+     "net_change_unavailable_reason": null,
+     "open_interest": 477043,
+     "net_pct_open_interest": 37.24
+    },
+    {
+     "report_date": "2024-12-31",
+     "long": 182128,
+     "short": 15959,
+     "net": 166169,
+     "net_change_1w": 672,
+     "net_change_unavailable_reason": null,
+     "open_interest": 458584,
+     "net_pct_open_interest": 36.24
+    },
+    {
+     "report_date": "2024-12-24",
+     "long": 186099,
+     "short": 20602,
+     "net": 165497,
+     "net_change_1w": -18005,
+     "net_change_unavailable_reason": null,
+     "open_interest": 454646,
+     "net_pct_open_interest": 36.4
+    },
+    {
+     "report_date": "2024-12-17",
+     "long": 201880,
+     "short": 18378,
+     "net": 183502,
+     "net_change_1w": -12576,
+     "net_change_unavailable_reason": null,
+     "open_interest": 466571,
+     "net_pct_open_interest": 39.33
+    },
+    {
+     "report_date": "2024-12-10",
+     "long": 218482,
+     "short": 22404,
+     "net": 196078,
+     "net_change_1w": 15343,
+     "net_change_unavailable_reason": null,
+     "open_interest": 483346,
+     "net_pct_open_interest": 40.57
+    },
+    {
+     "report_date": "2024-12-03",
+     "long": 203580,
+     "short": 22845,
+     "net": 180735,
+     "net_change_1w": 1445,
+     "net_change_unavailable_reason": null,
+     "open_interest": 462040,
+     "net_pct_open_interest": 39.12
+    },
+    {
+     "report_date": "2024-11-26",
+     "long": 203596,
+     "short": 24306,
+     "net": 179290,
+     "net_change_1w": 24116,
+     "net_change_unavailable_reason": null,
+     "open_interest": 472660,
+     "net_pct_open_interest": 37.93
+    },
+    {
+     "report_date": "2024-11-19",
+     "long": 193355,
+     "short": 38181,
+     "net": 155174,
+     "net_change_1w": -10122,
+     "net_change_unavailable_reason": null,
+     "open_interest": 502952,
+     "net_pct_open_interest": 30.85
+    },
+    {
+     "report_date": "2024-11-12",
+     "long": 203661,
+     "short": 38365,
+     "net": 165296,
+     "net_change_1w": -17707,
+     "net_change_unavailable_reason": null,
+     "open_interest": 535981,
+     "net_pct_open_interest": 30.84
+    },
+    {
+     "report_date": "2024-11-05",
+     "long": 219687,
+     "short": 36684,
+     "net": 183003,
+     "net_change_1w": -12170,
+     "net_change_unavailable_reason": null,
+     "open_interest": 558034,
+     "net_pct_open_interest": 32.79
+    },
+    {
+     "report_date": "2024-10-29",
+     "long": 234856,
+     "short": 39683,
+     "net": 195173,
+     "net_change_1w": -9987,
+     "net_change_unavailable_reason": null,
+     "open_interest": 579468,
+     "net_pct_open_interest": 33.68
+    },
+    {
+     "report_date": "2024-10-22",
+     "long": 242427,
+     "short": 37267,
+     "net": 205160,
+     "net_change_1w": 5739,
+     "net_change_unavailable_reason": null,
+     "open_interest": 573760,
+     "net_pct_open_interest": 35.76
+    },
+    {
+     "report_date": "2024-10-15",
+     "long": 233871,
+     "short": 34450,
+     "net": 199421,
+     "net_change_1w": 5362,
+     "net_change_unavailable_reason": null,
+     "open_interest": 541232,
+     "net_pct_open_interest": 36.85
+    },
+    {
+     "report_date": "2024-10-08",
+     "long": 227596,
+     "short": 33537,
+     "net": 194059,
+     "net_change_1w": -20403,
+     "net_change_unavailable_reason": null,
+     "open_interest": 520316,
+     "net_pct_open_interest": 37.3
+    },
+    {
+     "report_date": "2024-10-01",
+     "long": 247867,
+     "short": 33405,
+     "net": 214462,
+     "net_change_1w": -4567,
+     "net_change_unavailable_reason": null,
+     "open_interest": 533107,
+     "net_pct_open_interest": 40.23
+    },
+    {
+     "report_date": "2024-09-24",
+     "long": 256435,
+     "short": 37406,
+     "net": 219029,
+     "net_change_1w": 2674,
+     "net_change_unavailable_reason": null,
+     "open_interest": 564640,
+     "net_pct_open_interest": 38.79
+    },
+    {
+     "report_date": "2024-09-17",
+     "long": 241844,
+     "short": 25489,
+     "net": 216355,
+     "net_change_1w": 25900,
+     "net_change_unavailable_reason": null,
+     "open_interest": 537627,
+     "net_pct_open_interest": 40.24
+    },
+    {
+     "report_date": "2024-09-10",
+     "long": 213645,
+     "short": 23190,
+     "net": 190455,
+     "net_change_1w": -1635,
+     "net_change_unavailable_reason": null,
+     "open_interest": 511501,
+     "net_pct_open_interest": 37.23
+    },
+    {
+     "report_date": "2024-09-03",
+     "long": 212086,
+     "short": 19996,
+     "net": 192090,
+     "net_change_1w": -8201,
+     "net_change_unavailable_reason": null,
+     "open_interest": 511136,
+     "net_pct_open_interest": 37.58
+    },
+    {
+     "report_date": "2024-08-27",
+     "long": 217976,
+     "short": 17685,
+     "net": 200291,
+     "net_change_1w": 6986,
+     "net_change_unavailable_reason": null,
+     "open_interest": 521759,
+     "net_pct_open_interest": 38.39
+    },
+    {
+     "report_date": "2024-08-20",
+     "long": 222142,
+     "short": 28837,
+     "net": 193305,
+     "net_change_1w": 15390,
+     "net_change_unavailable_reason": null,
+     "open_interest": 532867,
+     "net_pct_open_interest": 36.28
+    },
+    {
+     "report_date": "2024-08-13",
+     "long": 203844,
+     "short": 25929,
+     "net": 177915,
+     "net_change_1w": 27129,
+     "net_change_unavailable_reason": null,
+     "open_interest": 505872,
+     "net_pct_open_interest": 35.17
+    },
+    {
+     "report_date": "2024-08-06",
+     "long": 180303,
+     "short": 29517,
+     "net": 150786,
+     "net_change_1w": -1578,
+     "net_change_unavailable_reason": null,
+     "open_interest": 480645,
+     "net_pct_open_interest": 31.37
+    },
+    {
+     "report_date": "2024-07-30",
+     "long": 185586,
+     "short": 33222,
+     "net": 152364,
+     "net_change_1w": -10496,
+     "net_change_unavailable_reason": null,
+     "open_interest": 510914,
+     "net_pct_open_interest": 29.82
+    },
+    {
+     "report_date": "2024-07-23",
+     "long": 197802,
+     "short": 34942,
+     "net": 162860,
+     "net_change_1w": -21672,
+     "net_change_unavailable_reason": null,
+     "open_interest": 572306,
+     "net_pct_open_interest": 28.46
+    },
+    {
+     "report_date": "2024-07-16",
+     "long": 216502,
+     "short": 31970,
+     "net": 184532,
+     "net_change_1w": 27065,
+     "net_change_unavailable_reason": null,
+     "open_interest": 579862,
+     "net_pct_open_interest": 31.82
+    },
+    {
+     "report_date": "2024-07-09",
+     "long": 181982,
+     "short": 24515,
+     "net": 157467,
+     "net_change_1w": 6652,
+     "net_change_unavailable_reason": null,
+     "open_interest": 516324,
+     "net_pct_open_interest": 30.5
+    },
+    {
+     "report_date": "2024-07-02",
+     "long": 167688,
+     "short": 16873,
+     "net": 150815,
+     "net_change_1w": -7387,
+     "net_change_unavailable_reason": null,
+     "open_interest": 454730,
+     "net_pct_open_interest": 33.17
+    },
+    {
+     "report_date": "2024-06-25",
+     "long": 174756,
+     "short": 16554,
+     "net": 158202,
+     "net_change_1w": -2419,
+     "net_change_unavailable_reason": null,
+     "open_interest": 452190,
+     "net_pct_open_interest": 34.99
+    },
+    {
+     "report_date": "2024-06-18",
+     "long": 177639,
+     "short": 17018,
+     "net": 160621,
+     "net_change_1w": 7656,
+     "net_change_unavailable_reason": null,
+     "open_interest": 444345,
+     "net_pct_open_interest": 36.15
+    },
+    {
+     "report_date": "2024-06-11",
+     "long": 168424,
+     "short": 15459,
+     "net": 152965,
+     "net_change_1w": 666,
+     "net_change_unavailable_reason": null,
+     "open_interest": 436857,
+     "net_pct_open_interest": 35.01
+    },
+    {
+     "report_date": "2024-06-04",
+     "long": 172560,
+     "short": 20261,
+     "net": 152299,
+     "net_change_1w": 3471,
+     "net_change_unavailable_reason": null,
+     "open_interest": 447488,
+     "net_pct_open_interest": 34.03
+    },
+    {
+     "report_date": "2024-05-28",
+     "long": 174444,
+     "short": 25616,
+     "net": 148828,
+     "net_change_1w": 305,
+     "net_change_unavailable_reason": null,
+     "open_interest": 485430,
+     "net_pct_open_interest": 30.66
+    },
+    {
+     "report_date": "2024-05-21",
+     "long": 190605,
+     "short": 42082,
+     "net": 148523,
+     "net_change_1w": 18088,
+     "net_change_unavailable_reason": null,
+     "open_interest": 530591,
+     "net_pct_open_interest": 27.99
+    },
+    {
+     "report_date": "2024-05-14",
+     "long": 171868,
+     "short": 41433,
+     "net": 130435,
+     "net_change_1w": 4336,
+     "net_change_unavailable_reason": null,
+     "open_interest": 522952,
+     "net_pct_open_interest": 24.94
+    },
+    {
+     "report_date": "2024-05-07",
+     "long": 164780,
+     "short": 38681,
+     "net": 126099,
+     "net_change_1w": -8928,
+     "net_change_unavailable_reason": null,
+     "open_interest": 529835,
+     "net_pct_open_interest": 23.8
+    },
+    {
+     "report_date": "2024-04-30",
+     "long": 171853,
+     "short": 36826,
+     "net": 135027,
+     "net_change_1w": -7112,
+     "net_change_unavailable_reason": null,
+     "open_interest": 519791,
+     "net_pct_open_interest": 25.98
+    },
+    {
+     "report_date": "2024-04-23",
+     "long": 176400,
+     "short": 34261,
+     "net": 142139,
+     "net_change_1w": 7403,
+     "net_change_unavailable_reason": null,
+     "open_interest": 516249,
+     "net_pct_open_interest": 27.53
+    },
+    {
+     "report_date": "2024-04-16",
+     "long": 169910,
+     "short": 35174,
+     "net": 134736,
+     "net_change_1w": -6996,
+     "net_change_unavailable_reason": null,
+     "open_interest": 517193,
+     "net_pct_open_interest": 26.05
+    },
+    {
+     "report_date": "2024-04-09",
+     "long": 174617,
+     "short": 32885,
+     "net": 141732,
+     "net_change_1w": -5348,
+     "net_change_unavailable_reason": null,
+     "open_interest": 505214,
+     "net_pct_open_interest": 28.05
+    },
+    {
+     "report_date": "2024-04-02",
+     "long": 173073,
+     "short": 25993,
+     "net": 147080,
+     "net_change_1w": 11285,
+     "net_change_unavailable_reason": null,
+     "open_interest": 500045,
+     "net_pct_open_interest": 29.41
+    },
+    {
+     "report_date": "2024-03-26",
+     "long": 163006,
+     "short": 27211,
+     "net": 135795,
+     "net_change_1w": -7101,
+     "net_change_unavailable_reason": null,
+     "open_interest": 503642,
+     "net_pct_open_interest": 26.96
+    },
+    {
+     "report_date": "2024-03-19",
+     "long": 172588,
+     "short": 29692,
+     "net": 142896,
+     "net_change_1w": 1813,
+     "net_change_unavailable_reason": null,
+     "open_interest": 535047,
+     "net_pct_open_interest": 26.71
+    },
+    {
+     "report_date": "2024-03-12",
+     "long": 173994,
+     "short": 32911,
+     "net": 141083,
+     "net_change_1w": 31320,
+     "net_change_unavailable_reason": null,
+     "open_interest": 516057,
+     "net_pct_open_interest": 27.34
+    },
+    {
+     "report_date": "2024-03-05",
+     "long": 145106,
+     "short": 35343,
+     "net": 109763,
+     "net_change_1w": 53610,
+     "net_change_unavailable_reason": null,
+     "open_interest": 471616,
+     "net_pct_open_interest": 23.27
+    },
+    {
+     "report_date": "2024-02-27",
+     "long": 103885,
+     "short": 47732,
+     "net": 56153,
+     "net_change_1w": 6230,
+     "net_change_unavailable_reason": null,
+     "open_interest": 411195,
+     "net_pct_open_interest": 13.66
+    },
+    {
+     "report_date": "2024-02-20",
+     "long": 98840,
+     "short": 48917,
+     "net": 49923,
+     "net_change_1w": 15747,
+     "net_change_unavailable_reason": null,
+     "open_interest": 407063,
+     "net_pct_open_interest": 12.26
+    },
+    {
+     "report_date": "2024-02-13",
+     "long": 100642,
+     "short": 66466,
+     "net": 34176,
+     "net_change_1w": -33893,
+     "net_change_unavailable_reason": null,
+     "open_interest": 420812,
+     "net_pct_open_interest": 8.12
+    },
+    {
+     "report_date": "2024-02-06",
+     "long": 114316,
+     "short": 46247,
+     "net": 68069,
+     "net_change_1w": 12045,
+     "net_change_unavailable_reason": null,
+     "open_interest": 419121,
+     "net_pct_open_interest": 16.24
+    },
+    {
+     "report_date": "2024-01-30",
+     "long": 108093,
+     "short": 52069,
+     "net": 56024,
+     "net_change_1w": -5009,
+     "net_change_unavailable_reason": null,
+     "open_interest": 430328,
+     "net_pct_open_interest": 13.02
+    },
+    {
+     "report_date": "2024-01-23",
+     "long": 111298,
+     "short": 50265,
+     "net": 61033,
+     "net_change_1w": -22196,
+     "net_change_unavailable_reason": null,
+     "open_interest": 465872,
+     "net_pct_open_interest": 13.1
+    },
+    {
+     "report_date": "2024-01-16",
+     "long": 130931,
+     "short": 47702,
+     "net": 83229,
+     "net_change_1w": -5230,
+     "net_change_unavailable_reason": null,
+     "open_interest": 489334,
+     "net_pct_open_interest": 17.01
+    },
+    {
+     "report_date": "2024-01-09",
+     "long": 134333,
+     "short": 45874,
+     "net": 88459,
+     "net_change_1w": -20690,
+     "net_change_unavailable_reason": null,
+     "open_interest": 489849,
+     "net_pct_open_interest": 18.06
+    },
+    {
+     "report_date": "2024-01-02",
+     "long": 154384,
+     "short": 45235,
+     "net": 109149,
+     "net_change_1w": 2695,
+     "net_change_unavailable_reason": null,
+     "open_interest": 500364,
+     "net_pct_open_interest": 21.81
+    },
+    {
+     "report_date": "2023-12-26",
+     "long": 152801,
+     "short": 46347,
+     "net": 106454,
+     "net_change_1w": -1822,
+     "net_change_unavailable_reason": null,
+     "open_interest": 491343,
+     "net_pct_open_interest": 21.67
+    },
+    {
+     "report_date": "2023-12-19",
+     "long": 155697,
+     "short": 47421,
+     "net": 108276,
+     "net_change_1w": 12748,
+     "net_change_unavailable_reason": null,
+     "open_interest": 481203,
+     "net_pct_open_interest": 22.5
+    },
+    {
+     "report_date": "2023-12-12",
+     "long": 149634,
+     "short": 54106,
+     "net": 95528,
+     "net_change_1w": -13859,
+     "net_change_unavailable_reason": null,
+     "open_interest": 469939,
+     "net_pct_open_interest": 20.33
+    },
+    {
+     "report_date": "2023-12-05",
+     "long": 159907,
+     "short": 50520,
+     "net": 109387,
+     "net_change_1w": -5506,
+     "net_change_unavailable_reason": null,
+     "open_interest": 487469,
+     "net_pct_open_interest": 22.44
+    },
+    {
+     "report_date": "2023-11-28",
+     "long": 169695,
+     "short": 54802,
+     "net": 114893,
+     "net_change_1w": 35758,
+     "net_change_unavailable_reason": null,
+     "open_interest": 505658,
+     "net_pct_open_interest": 22.72
+    },
+    {
+     "report_date": "2023-11-21",
+     "long": 144381,
+     "short": 65246,
+     "net": 79135,
+     "net_change_1w": 14820,
+     "net_change_unavailable_reason": null,
+     "open_interest": 508429,
+     "net_pct_open_interest": 15.56
+    },
+    {
+     "report_date": "2023-11-14",
+     "long": 132924,
+     "short": 68609,
+     "net": 64315,
+     "net_change_1w": -13920,
+     "net_change_unavailable_reason": null,
+     "open_interest": 486634,
+     "net_pct_open_interest": 13.22
+    },
+    {
+     "report_date": "2023-11-07",
+     "long": 140609,
+     "short": 62374,
+     "net": 78235,
+     "net_change_1w": null,
+     "net_change_unavailable_reason": "previous_report_missing",
+     "open_interest": 484347,
+     "net_pct_open_interest": 16.15
+    }
+   ]
+  }
+ },
+ "cftc_CL": {
+  "source": "cftc",
+  "data": {
+   "as_of": "2027-01-01",
+   "dataset": "72hh-3qpy",
+   "dataset_last_modified": "Wed, 30 Dec 2026 20:30:07 GMT",
+   "truncated": false,
+   "key": "CL",
+   "label": "Pétrole WTI (NYMEX)",
+   "cftc_contract_market_code": "067651",
+   "yahoo_symbol": "CL=F",
+   "report": "disaggregated_futures_only",
+   "category": "managed_money",
+   "status": "ok",
+   "cftc_market_name": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+   "contract_units": "(CONTRACTS OF 1,000 BARRELS)",
+   "last_report_date": "2026-12-28",
+   "data_age_days": 4,
+   "first_report_date": "2023-11-07",
+   "count": 166,
+   "reports": [
+    {
+     "report_date": "2026-12-28",
+     "long": 144387,
+     "short": 145240,
+     "net": -853,
+     "net_change_1w": -10533,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1840127,
+     "net_pct_open_interest": -0.05
+    },
+    {
+     "report_date": "2026-12-21",
+     "long": 150200,
+     "short": 140520,
+     "net": 9680,
+     "net_change_1w": 10325,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1826935,
+     "net_pct_open_interest": 0.53
+    },
+    {
+     "report_date": "2026-12-16",
+     "long": 142987,
+     "short": 143632,
+     "net": -645,
+     "net_change_1w": null,
+     "net_change_unavailable_reason": "previous_report_missing",
+     "open_interest": 1832155,
+     "net_pct_open_interest": -0.04
+    },
+    {
+     "report_date": "2026-12-14",
+     "long": 140312,
+     "short": 147987,
+     "net": -7675,
+     "net_change_1w": -1755,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1846367,
+     "net_pct_open_interest": -0.42
+    },
+    {
+     "report_date": "2026-12-08",
+     "long": 140388,
+     "short": 146308,
+     "net": -5920,
+     "net_change_1w": -17882,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1859819,
+     "net_pct_open_interest": -0.32
+    },
+    {
+     "report_date": "2026-12-01",
+     "long": 143915,
+     "short": 131953,
+     "net": 11962,
+     "net_change_1w": 48,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1850112,
+     "net_pct_open_interest": 0.65
+    },
+    {
+     "report_date": "2026-11-24",
+     "long": 147143,
+     "short": 135229,
+     "net": 11914,
+     "net_change_1w": -3900,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1823549,
+     "net_pct_open_interest": 0.65
+    },
+    {
+     "report_date": "2026-11-17",
+     "long": 153611,
+     "short": 137797,
+     "net": 15814,
+     "net_change_1w": -9900,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1869789,
+     "net_pct_open_interest": 0.85
+    },
+    {
+     "report_date": "2026-11-10",
+     "long": 148092,
+     "short": 122378,
+     "net": 25714,
+     "net_change_1w": 3986,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1917473,
+     "net_pct_open_interest": 1.34
+    },
+    {
+     "report_date": "2026-11-03",
+     "long": 147382,
+     "short": 125654,
+     "net": 21728,
+     "net_change_1w": -9400,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1908732,
+     "net_pct_open_interest": 1.14
+    },
+    {
+     "report_date": "2026-10-27",
+     "long": 157433,
+     "short": 126305,
+     "net": 31128,
+     "net_change_1w": -5059,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1886280,
+     "net_pct_open_interest": 1.65
+    },
+    {
+     "report_date": "2026-10-20",
+     "long": 163413,
+     "short": 127226,
+     "net": 36187,
+     "net_change_1w": -4387,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1835144,
+     "net_pct_open_interest": 1.97
+    },
+    {
+     "report_date": "2026-10-13",
+     "long": 171973,
+     "short": 131399,
+     "net": 40574,
+     "net_change_1w": -13024,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1900179,
+     "net_pct_open_interest": 2.14
+    },
+    {
+     "report_date": "2026-10-06",
+     "long": 178353,
+     "short": 124755,
+     "net": 53598,
+     "net_change_1w": -25994,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1889422,
+     "net_pct_open_interest": 2.84
+    },
+    {
+     "report_date": "2026-09-29",
+     "long": 209028,
+     "short": 129436,
+     "net": 79592,
+     "net_change_1w": -22236,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1878576,
+     "net_pct_open_interest": 4.24
+    },
+    {
+     "report_date": "2026-09-22",
+     "long": 223190,
+     "short": 121362,
+     "net": 101828,
+     "net_change_1w": -4451,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1841811,
+     "net_pct_open_interest": 5.53
+    },
+    {
+     "report_date": "2026-09-15",
+     "long": 221896,
+     "short": 115617,
+     "net": 106279,
+     "net_change_1w": -5452,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1955764,
+     "net_pct_open_interest": 5.43
+    },
+    {
+     "report_date": "2026-09-08",
+     "long": 218960,
+     "short": 107229,
+     "net": 111731,
+     "net_change_1w": 17450,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1939911,
+     "net_pct_open_interest": 5.76
+    },
+    {
+     "report_date": "2026-09-01",
+     "long": 205300,
+     "short": 111019,
+     "net": 94281,
+     "net_change_1w": 10261,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1921085,
+     "net_pct_open_interest": 4.91
+    },
+    {
+     "report_date": "2026-08-25",
+     "long": 196882,
+     "short": 112862,
+     "net": 84020,
+     "net_change_1w": -3459,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1906740,
+     "net_pct_open_interest": 4.41
+    },
+    {
+     "report_date": "2026-08-18",
+     "long": 195538,
+     "short": 108059,
+     "net": 87479,
+     "net_change_1w": 7563,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1888960,
+     "net_pct_open_interest": 4.63
+    },
+    {
+     "report_date": "2026-08-11",
+     "long": 190554,
+     "short": 110638,
+     "net": 79916,
+     "net_change_1w": -7042,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1892429,
+     "net_pct_open_interest": 4.22
+    },
+    {
+     "report_date": "2026-08-04",
+     "long": 189518,
+     "short": 102560,
+     "net": 86958,
+     "net_change_1w": -5985,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1886816,
+     "net_pct_open_interest": 4.61
+    },
+    {
+     "report_date": "2026-07-28",
+     "long": 193959,
+     "short": 101016,
+     "net": 92943,
+     "net_change_1w": 28964,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1859795,
+     "net_pct_open_interest": 5.0
+    },
+    {
+     "report_date": "2026-07-21",
+     "long": 187469,
+     "short": 123490,
+     "net": 63979,
+     "net_change_1w": 2005,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1864487,
+     "net_pct_open_interest": 3.43
+    },
+    {
+     "report_date": "2026-07-14",
+     "long": 181161,
+     "short": 119187,
+     "net": 61974,
+     "net_change_1w": -2067,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1875496,
+     "net_pct_open_interest": 3.3
+    },
+    {
+     "report_date": "2026-07-07",
+     "long": 193113,
+     "short": 129072,
+     "net": 64041,
+     "net_change_1w": -17241,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1905761,
+     "net_pct_open_interest": 3.36
+    },
+    {
+     "report_date": "2026-06-30",
+     "long": 203601,
+     "short": 122319,
+     "net": 81282,
+     "net_change_1w": -1590,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1914443,
+     "net_pct_open_interest": 4.25
+    },
+    {
+     "report_date": "2026-06-23",
+     "long": 209683,
+     "short": 126811,
+     "net": 82872,
+     "net_change_1w": -13356,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1911877,
+     "net_pct_open_interest": 4.33
+    },
+    {
+     "report_date": "2026-06-16",
+     "long": 220173,
+     "short": 123945,
+     "net": 96228,
+     "net_change_1w": 1503,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2007709,
+     "net_pct_open_interest": 4.79
+    },
+    {
+     "report_date": "2026-06-09",
+     "long": 213483,
+     "short": 118758,
+     "net": 94725,
+     "net_change_1w": 3960,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2006635,
+     "net_pct_open_interest": 4.72
+    },
+    {
+     "report_date": "2026-06-02",
+     "long": 218787,
+     "short": 128022,
+     "net": 90765,
+     "net_change_1w": 10841,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2025180,
+     "net_pct_open_interest": 4.48
+    },
+    {
+     "report_date": "2026-05-26",
+     "long": 200581,
+     "short": 120657,
+     "net": 79924,
+     "net_change_1w": -18295,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2003795,
+     "net_pct_open_interest": 3.99
+    },
+    {
+     "report_date": "2026-05-19",
+     "long": 207565,
+     "short": 109346,
+     "net": 98219,
+     "net_change_1w": 25418,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2002950,
+     "net_pct_open_interest": 4.9
+    },
+    {
+     "report_date": "2026-05-12",
+     "long": 187332,
+     "short": 114531,
+     "net": 72801,
+     "net_change_1w": 2010,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2081927,
+     "net_pct_open_interest": 3.5
+    },
+    {
+     "report_date": "2026-05-05",
+     "long": 185755,
+     "short": 114964,
+     "net": 70791,
+     "net_change_1w": -9540,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2067827,
+     "net_pct_open_interest": 3.42
+    },
+    {
+     "report_date": "2026-04-28",
+     "long": 193329,
+     "short": 112998,
+     "net": 80331,
+     "net_change_1w": -19556,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2017038,
+     "net_pct_open_interest": 3.98
+    },
+    {
+     "report_date": "2026-04-21",
+     "long": 200831,
+     "short": 100944,
+     "net": 99887,
+     "net_change_1w": 1519,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1984747,
+     "net_pct_open_interest": 5.03
+    },
+    {
+     "report_date": "2026-04-14",
+     "long": 200130,
+     "short": 101762,
+     "net": 98368,
+     "net_change_1w": 19668,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2094492,
+     "net_pct_open_interest": 4.7
+    },
+    {
+     "report_date": "2026-04-07",
+     "long": 186768,
+     "short": 108068,
+     "net": 78700,
+     "net_change_1w": 5353,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2037857,
+     "net_pct_open_interest": 3.86
+    },
+    {
+     "report_date": "2026-03-31",
+     "long": 177780,
+     "short": 104433,
+     "net": 73347,
+     "net_change_1w": -20989,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2030970,
+     "net_pct_open_interest": 3.61
+    },
+    {
+     "report_date": "2026-03-24",
+     "long": 181139,
+     "short": 86803,
+     "net": 94336,
+     "net_change_1w": -2035,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2002065,
+     "net_pct_open_interest": 4.71
+    },
+    {
+     "report_date": "2026-03-17",
+     "long": 189353,
+     "short": 92982,
+     "net": 96371,
+     "net_change_1w": 4249,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2081576,
+     "net_pct_open_interest": 4.63
+    },
+    {
+     "report_date": "2026-03-10",
+     "long": 189998,
+     "short": 97876,
+     "net": 92122,
+     "net_change_1w": 23737,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2051321,
+     "net_pct_open_interest": 4.49
+    },
+    {
+     "report_date": "2026-03-03",
+     "long": 187335,
+     "short": 118950,
+     "net": 68385,
+     "net_change_1w": 685,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2073033,
+     "net_pct_open_interest": 3.3
+    },
+    {
+     "report_date": "2026-02-24",
+     "long": 193433,
+     "short": 125733,
+     "net": 67700,
+     "net_change_1w": 3915,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2102705,
+     "net_pct_open_interest": 3.22
+    },
+    {
+     "report_date": "2026-02-17",
+     "long": 183954,
+     "short": 120169,
+     "net": 63785,
+     "net_change_1w": -15361,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2087493,
+     "net_pct_open_interest": 3.06
+    },
+    {
+     "report_date": "2026-02-10",
+     "long": 191747,
+     "short": 112601,
+     "net": 79146,
+     "net_change_1w": 2386,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2070538,
+     "net_pct_open_interest": 3.82
+    },
+    {
+     "report_date": "2026-02-03",
+     "long": 189550,
+     "short": 112790,
+     "net": 76760,
+     "net_change_1w": 17713,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2091314,
+     "net_pct_open_interest": 3.67
+    },
+    {
+     "report_date": "2026-01-27",
+     "long": 176380,
+     "short": 117333,
+     "net": 59047,
+     "net_change_1w": 11547,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2035649,
+     "net_pct_open_interest": 2.9
+    },
+    {
+     "report_date": "2026-01-20",
+     "long": 169655,
+     "short": 122155,
+     "net": 47500,
+     "net_change_1w": -70,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1964359,
+     "net_pct_open_interest": 2.42
+    },
+    {
+     "report_date": "2026-01-13",
+     "long": 174209,
+     "short": 126639,
+     "net": 47570,
+     "net_change_1w": 23042,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2018789,
+     "net_pct_open_interest": 2.36
+    },
+    {
+     "report_date": "2026-01-06",
+     "long": 148771,
+     "short": 124243,
+     "net": 24528,
+     "net_change_1w": 8785,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1968879,
+     "net_pct_open_interest": 1.25
+    },
+    {
+     "report_date": "2025-12-30",
+     "long": 146234,
+     "short": 130491,
+     "net": 15743,
+     "net_change_1w": 4383,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1898257,
+     "net_pct_open_interest": 0.83
+    },
+    {
+     "report_date": "2025-12-23",
+     "long": 146806,
+     "short": 135446,
+     "net": 11360,
+     "net_change_1w": 11286,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1863543,
+     "net_pct_open_interest": 0.61
+    },
+    {
+     "report_date": "2025-12-16",
+     "long": 144673,
+     "short": 144599,
+     "net": 74,
+     "net_change_1w": -6804,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1916438,
+     "net_pct_open_interest": 0.0
+    },
+    {
+     "report_date": "2025-12-09",
+     "long": 136194,
+     "short": 129316,
+     "net": 6878,
+     "net_change_1w": 41646,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1867966,
+     "net_pct_open_interest": 0.37
+    },
+    {
+     "report_date": "2025-12-02",
+     "long": 130467,
+     "short": 165235,
+     "net": -34768,
+     "net_change_1w": 2242,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1914667,
+     "net_pct_open_interest": -1.82
+    },
+    {
+     "report_date": "2025-11-25",
+     "long": 130042,
+     "short": 167052,
+     "net": -37010,
+     "net_change_1w": -24339,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1890503,
+     "net_pct_open_interest": -1.96
+    },
+    {
+     "report_date": "2025-11-18",
+     "long": 133720,
+     "short": 146391,
+     "net": -12671,
+     "net_change_1w": -1025,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1868023,
+     "net_pct_open_interest": -0.68
+    },
+    {
+     "report_date": "2025-11-10",
+     "long": 132353,
+     "short": 143999,
+     "net": -11646,
+     "net_change_1w": -19383,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1913442,
+     "net_pct_open_interest": -0.61
+    },
+    {
+     "report_date": "2025-11-04",
+     "long": 139453,
+     "short": 131716,
+     "net": 7737,
+     "net_change_1w": 16337,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1924327,
+     "net_pct_open_interest": 0.4
+    },
+    {
+     "report_date": "2025-10-28",
+     "long": 139241,
+     "short": 147841,
+     "net": -8600,
+     "net_change_1w": 29554,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1891657,
+     "net_pct_open_interest": -0.45
+    },
+    {
+     "report_date": "2025-10-21",
+     "long": 128075,
+     "short": 166229,
+     "net": -38154,
+     "net_change_1w": -19388,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1997649,
+     "net_pct_open_interest": -1.91
+    },
+    {
+     "report_date": "2025-10-14",
+     "long": 130907,
+     "short": 149673,
+     "net": -18766,
+     "net_change_1w": -1285,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2066590,
+     "net_pct_open_interest": -0.91
+    },
+    {
+     "report_date": "2025-10-07",
+     "long": 118017,
+     "short": 135498,
+     "net": -17481,
+     "net_change_1w": -31534,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2036074,
+     "net_pct_open_interest": -0.86
+    },
+    {
+     "report_date": "2025-09-30",
+     "long": 118270,
+     "short": 104217,
+     "net": 14053,
+     "net_change_1w": -12430,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2006358,
+     "net_pct_open_interest": 0.7
+    },
+    {
+     "report_date": "2025-09-23",
+     "long": 124884,
+     "short": 98401,
+     "net": 26483,
+     "net_change_1w": -10316,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1936690,
+     "net_pct_open_interest": 1.37
+    },
+    {
+     "report_date": "2025-09-16",
+     "long": 138586,
+     "short": 101787,
+     "net": 36799,
+     "net_change_1w": 26797,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1962620,
+     "net_pct_open_interest": 1.87
+    },
+    {
+     "report_date": "2025-09-09",
+     "long": 130574,
+     "short": 120572,
+     "net": 10002,
+     "net_change_1w": -17321,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1957115,
+     "net_pct_open_interest": 0.51
+    },
+    {
+     "report_date": "2025-09-02",
+     "long": 143970,
+     "short": 116647,
+     "net": 27323,
+     "net_change_1w": 2702,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1987861,
+     "net_pct_open_interest": 1.37
+    },
+    {
+     "report_date": "2025-08-26",
+     "long": 145935,
+     "short": 121314,
+     "net": 24621,
+     "net_change_1w": -2824,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1912554,
+     "net_pct_open_interest": 1.29
+    },
+    {
+     "report_date": "2025-08-19",
+     "long": 143330,
+     "short": 115885,
+     "net": 27445,
+     "net_change_1w": -21420,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1922821,
+     "net_pct_open_interest": 1.43
+    },
+    {
+     "report_date": "2025-08-12",
+     "long": 144004,
+     "short": 95139,
+     "net": 48865,
+     "net_change_1w": -32472,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2010959,
+     "net_pct_open_interest": 2.43
+    },
+    {
+     "report_date": "2025-08-05",
+     "long": 164194,
+     "short": 82857,
+     "net": 81337,
+     "net_change_1w": -16050,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2036424,
+     "net_pct_open_interest": 3.99
+    },
+    {
+     "report_date": "2025-07-29",
+     "long": 177357,
+     "short": 79970,
+     "net": 97387,
+     "net_change_1w": -850,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2028873,
+     "net_pct_open_interest": 4.8
+    },
+    {
+     "report_date": "2025-07-22",
+     "long": 174213,
+     "short": 75976,
+     "net": 98237,
+     "net_change_1w": 6468,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2013304,
+     "net_pct_open_interest": 4.88
+    },
+    {
+     "report_date": "2025-07-15",
+     "long": 163283,
+     "short": 71514,
+     "net": 91769,
+     "net_change_1w": -53928,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2069099,
+     "net_pct_open_interest": 4.44
+    },
+    {
+     "report_date": "2025-07-08",
+     "long": 196448,
+     "short": 50751,
+     "net": 145697,
+     "net_change_1w": -28936,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1991225,
+     "net_pct_open_interest": 7.32
+    },
+    {
+     "report_date": "2025-07-01",
+     "long": 219361,
+     "short": 44728,
+     "net": 174633,
+     "net_change_1w": 13146,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1989440,
+     "net_pct_open_interest": 8.78
+    },
+    {
+     "report_date": "2025-06-24",
+     "long": 208829,
+     "short": 47342,
+     "net": 161487,
+     "net_change_1w": -9118,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1961998,
+     "net_pct_open_interest": 8.23
+    },
+    {
+     "report_date": "2025-06-17",
+     "long": 212225,
+     "short": 41620,
+     "net": 170605,
+     "net_change_1w": 9028,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1938664,
+     "net_pct_open_interest": 8.8
+    },
+    {
+     "report_date": "2025-06-10",
+     "long": 213624,
+     "short": 52047,
+     "net": 161577,
+     "net_change_1w": 16946,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2017212,
+     "net_pct_open_interest": 8.01
+    },
+    {
+     "report_date": "2025-06-03",
+     "long": 207243,
+     "short": 62612,
+     "net": 144631,
+     "net_change_1w": 40684,
+     "net_change_unavailable_reason": null,
+     "open_interest": 2010313,
+     "net_pct_open_interest": 7.19
+    },
+    {
+     "report_date": "2025-05-27",
+     "long": 181394,
+     "short": 77447,
+     "net": 103947,
+     "net_change_1w": -7932,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1943708,
+     "net_pct_open_interest": 5.35
+    },
+    {
+     "report_date": "2025-05-20",
+     "long": 187115,
+     "short": 75236,
+     "net": 111879,
+     "net_change_1w": -6217,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1873273,
+     "net_pct_open_interest": 5.97
+    },
+    {
+     "report_date": "2025-05-13",
+     "long": 191026,
+     "short": 72930,
+     "net": 118096,
+     "net_change_1w": -10479,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1948099,
+     "net_pct_open_interest": 6.06
+    },
+    {
+     "report_date": "2025-05-06",
+     "long": 208513,
+     "short": 79938,
+     "net": 128575,
+     "net_change_1w": -11456,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1982266,
+     "net_pct_open_interest": 6.49
+    },
+    {
+     "report_date": "2025-04-29",
+     "long": 200874,
+     "short": 60843,
+     "net": 140031,
+     "net_change_1w": 8296,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1896516,
+     "net_pct_open_interest": 7.38
+    },
+    {
+     "report_date": "2025-04-22",
+     "long": 195213,
+     "short": 63478,
+     "net": 131735,
+     "net_change_1w": 51822,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1860519,
+     "net_pct_open_interest": 7.08
+    },
+    {
+     "report_date": "2025-04-15",
+     "long": 179562,
+     "short": 99649,
+     "net": 79913,
+     "net_change_1w": 31374,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1918217,
+     "net_pct_open_interest": 4.17
+    },
+    {
+     "report_date": "2025-04-08",
+     "long": 155667,
+     "short": 107128,
+     "net": 48539,
+     "net_change_1w": -52878,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1991545,
+     "net_pct_open_interest": 2.44
+    },
+    {
+     "report_date": "2025-04-01",
+     "long": 188212,
+     "short": 86795,
+     "net": 101417,
+     "net_change_1w": 8174,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1836468,
+     "net_pct_open_interest": 5.52
+    },
+    {
+     "report_date": "2025-03-25",
+     "long": 181704,
+     "short": 88461,
+     "net": 93243,
+     "net_change_1w": 980,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1783978,
+     "net_pct_open_interest": 5.23
+    },
+    {
+     "report_date": "2025-03-18",
+     "long": 175659,
+     "short": 83396,
+     "net": 92263,
+     "net_change_1w": -15481,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1768386,
+     "net_pct_open_interest": 5.22
+    },
+    {
+     "report_date": "2025-03-11",
+     "long": 171354,
+     "short": 63610,
+     "net": 107744,
+     "net_change_1w": 9095,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1793310,
+     "net_pct_open_interest": 6.01
+    },
+    {
+     "report_date": "2025-03-04",
+     "long": 171447,
+     "short": 72798,
+     "net": 98649,
+     "net_change_1w": 29876,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1816244,
+     "net_pct_open_interest": 5.43
+    },
+    {
+     "report_date": "2025-02-25",
+     "long": 177427,
+     "short": 108654,
+     "net": 68773,
+     "net_change_1w": -37119,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1768799,
+     "net_pct_open_interest": 3.89
+    },
+    {
+     "report_date": "2025-02-18",
+     "long": 189761,
+     "short": 83869,
+     "net": 105892,
+     "net_change_1w": -24412,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1752594,
+     "net_pct_open_interest": 6.04
+    },
+    {
+     "report_date": "2025-02-11",
+     "long": 210539,
+     "short": 80235,
+     "net": 130304,
+     "net_change_1w": -13832,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1788275,
+     "net_pct_open_interest": 7.29
+    },
+    {
+     "report_date": "2025-02-04",
+     "long": 204272,
+     "short": 60136,
+     "net": 144136,
+     "net_change_1w": -47395,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1765342,
+     "net_pct_open_interest": 8.16
+    },
+    {
+     "report_date": "2025-01-28",
+     "long": 240582,
+     "short": 49051,
+     "net": 191531,
+     "net_change_1w": -55914,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1782462,
+     "net_pct_open_interest": 10.75
+    },
+    {
+     "report_date": "2025-01-21",
+     "long": 285606,
+     "short": 38161,
+     "net": 247445,
+     "net_change_1w": 11203,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1867000,
+     "net_pct_open_interest": 13.25
+    },
+    {
+     "report_date": "2025-01-14",
+     "long": 290600,
+     "short": 54358,
+     "net": 236242,
+     "net_change_1w": -17637,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1896350,
+     "net_pct_open_interest": 12.46
+    },
+    {
+     "report_date": "2025-01-07",
+     "long": 295756,
+     "short": 41877,
+     "net": 253879,
+     "net_change_1w": 50831,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1958411,
+     "net_pct_open_interest": 12.96
+    },
+    {
+     "report_date": "2024-12-31",
+     "long": 255707,
+     "short": 52659,
+     "net": 203048,
+     "net_change_1w": 16134,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1872970,
+     "net_pct_open_interest": 10.84
+    },
+    {
+     "report_date": "2024-12-24",
+     "long": 247311,
+     "short": 60397,
+     "net": 186914,
+     "net_change_1w": 22527,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1829252,
+     "net_pct_open_interest": 10.22
+    },
+    {
+     "report_date": "2024-12-17",
+     "long": 226042,
+     "short": 61655,
+     "net": 164387,
+     "net_change_1w": 59419,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1827905,
+     "net_pct_open_interest": 8.99
+    },
+    {
+     "report_date": "2024-12-10",
+     "long": 185282,
+     "short": 80314,
+     "net": 104968,
+     "net_change_1w": -9853,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1808227,
+     "net_pct_open_interest": 5.81
+    },
+    {
+     "report_date": "2024-12-03",
+     "long": 192032,
+     "short": 77211,
+     "net": 114821,
+     "net_change_1w": 8412,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1780843,
+     "net_pct_open_interest": 6.45
+    },
+    {
+     "report_date": "2024-11-26",
+     "long": 185017,
+     "short": 78608,
+     "net": 106409,
+     "net_change_1w": 1468,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1740661,
+     "net_pct_open_interest": 6.11
+    },
+    {
+     "report_date": "2024-11-19",
+     "long": 188283,
+     "short": 83342,
+     "net": 104941,
+     "net_change_1w": -28722,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1768651,
+     "net_pct_open_interest": 5.93
+    },
+    {
+     "report_date": "2024-11-12",
+     "long": 200728,
+     "short": 67065,
+     "net": 133663,
+     "net_change_1w": -12988,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1792299,
+     "net_pct_open_interest": 7.46
+    },
+    {
+     "report_date": "2024-11-05",
+     "long": 203273,
+     "short": 56622,
+     "net": 146651,
+     "net_change_1w": 55018,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1746717,
+     "net_pct_open_interest": 8.4
+    },
+    {
+     "report_date": "2024-10-29",
+     "long": 168343,
+     "short": 76710,
+     "net": 91633,
+     "net_change_1w": -10313,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1751736,
+     "net_pct_open_interest": 5.23
+    },
+    {
+     "report_date": "2024-10-22",
+     "long": 161903,
+     "short": 59957,
+     "net": 101946,
+     "net_change_1w": -16600,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1648928,
+     "net_pct_open_interest": 6.18
+    },
+    {
+     "report_date": "2024-10-15",
+     "long": 170958,
+     "short": 52412,
+     "net": 118546,
+     "net_change_1w": -12517,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1689760,
+     "net_pct_open_interest": 7.02
+    },
+    {
+     "report_date": "2024-10-08",
+     "long": 191953,
+     "short": 60890,
+     "net": 131063,
+     "net_change_1w": -5866,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1707072,
+     "net_pct_open_interest": 7.68
+    },
+    {
+     "report_date": "2024-10-01",
+     "long": 205645,
+     "short": 68716,
+     "net": 136929,
+     "net_change_1w": -22153,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1771336,
+     "net_pct_open_interest": 7.73
+    },
+    {
+     "report_date": "2024-09-24",
+     "long": 211573,
+     "short": 52491,
+     "net": 159082,
+     "net_change_1w": 28309,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1780393,
+     "net_pct_open_interest": 8.94
+    },
+    {
+     "report_date": "2024-09-17",
+     "long": 187270,
+     "short": 56497,
+     "net": 130773,
+     "net_change_1w": 34940,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1812275,
+     "net_pct_open_interest": 7.22
+    },
+    {
+     "report_date": "2024-09-10",
+     "long": 188368,
+     "short": 92535,
+     "net": 95833,
+     "net_change_1w": -19435,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1802465,
+     "net_pct_open_interest": 5.32
+    },
+    {
+     "report_date": "2024-09-03",
+     "long": 184324,
+     "short": 69056,
+     "net": 115268,
+     "net_change_1w": -64701,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1727524,
+     "net_pct_open_interest": 6.67
+    },
+    {
+     "report_date": "2024-08-27",
+     "long": 210977,
+     "short": 31008,
+     "net": 179969,
+     "net_change_1w": 10056,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1742613,
+     "net_pct_open_interest": 10.33
+    },
+    {
+     "report_date": "2024-08-20",
+     "long": 204954,
+     "short": 35041,
+     "net": 169913,
+     "net_change_1w": -21852,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1742632,
+     "net_pct_open_interest": 9.75
+    },
+    {
+     "report_date": "2024-08-13",
+     "long": 216524,
+     "short": 24759,
+     "net": 191765,
+     "net_change_1w": 19131,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1790876,
+     "net_pct_open_interest": 10.71
+    },
+    {
+     "report_date": "2024-08-06",
+     "long": 216359,
+     "short": 43725,
+     "net": 172634,
+     "net_change_1w": -26616,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1828846,
+     "net_pct_open_interest": 9.44
+    },
+    {
+     "report_date": "2024-07-30",
+     "long": 226272,
+     "short": 27022,
+     "net": 199250,
+     "net_change_1w": -25791,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1787630,
+     "net_pct_open_interest": 11.15
+    },
+    {
+     "report_date": "2024-07-23",
+     "long": 258257,
+     "short": 33216,
+     "net": 225041,
+     "net_change_1w": -23460,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1809094,
+     "net_pct_open_interest": 12.44
+    },
+    {
+     "report_date": "2024-07-16",
+     "long": 276160,
+     "short": 27659,
+     "net": 248501,
+     "net_change_1w": 8489,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1831212,
+     "net_pct_open_interest": 13.57
+    },
+    {
+     "report_date": "2024-07-09",
+     "long": 271012,
+     "short": 31000,
+     "net": 240012,
+     "net_change_1w": 6809,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1767729,
+     "net_pct_open_interest": 13.58
+    },
+    {
+     "report_date": "2024-07-02",
+     "long": 267529,
+     "short": 34326,
+     "net": 233203,
+     "net_change_1w": 8565,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1721585,
+     "net_pct_open_interest": 13.55
+    },
+    {
+     "report_date": "2024-06-25",
+     "long": 261959,
+     "short": 37321,
+     "net": 224638,
+     "net_change_1w": 44004,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1680601,
+     "net_pct_open_interest": 13.37
+    },
+    {
+     "report_date": "2024-06-18",
+     "long": 227938,
+     "short": 47304,
+     "net": 180634,
+     "net_change_1w": -6048,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1677538,
+     "net_pct_open_interest": 10.77
+    },
+    {
+     "report_date": "2024-06-11",
+     "long": 215373,
+     "short": 28691,
+     "net": 186682,
+     "net_change_1w": 41370,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1755642,
+     "net_pct_open_interest": 10.63
+    },
+    {
+     "report_date": "2024-06-04",
+     "long": 209744,
+     "short": 64432,
+     "net": 145312,
+     "net_change_1w": -50873,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1814253,
+     "net_pct_open_interest": 8.01
+    },
+    {
+     "report_date": "2024-05-28",
+     "long": 233415,
+     "short": 37230,
+     "net": 196185,
+     "net_change_1w": 34638,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1833461,
+     "net_pct_open_interest": 10.7
+    },
+    {
+     "report_date": "2024-05-21",
+     "long": 215685,
+     "short": 54138,
+     "net": 161547,
+     "net_change_1w": 42315,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1784152,
+     "net_pct_open_interest": 9.05
+    },
+    {
+     "report_date": "2024-05-14",
+     "long": 201164,
+     "short": 81932,
+     "net": 119232,
+     "net_change_1w": 14713,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1787763,
+     "net_pct_open_interest": 6.67
+    },
+    {
+     "report_date": "2024-05-07",
+     "long": 207621,
+     "short": 103102,
+     "net": 104519,
+     "net_change_1w": -54186,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1836765,
+     "net_pct_open_interest": 5.69
+    },
+    {
+     "report_date": "2024-04-30",
+     "long": 245431,
+     "short": 86726,
+     "net": 158705,
+     "net_change_1w": -2697,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1794542,
+     "net_pct_open_interest": 8.84
+    },
+    {
+     "report_date": "2024-04-23",
+     "long": 238825,
+     "short": 77423,
+     "net": 161402,
+     "net_change_1w": -24384,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1765266,
+     "net_pct_open_interest": 9.14
+    },
+    {
+     "report_date": "2024-04-16",
+     "long": 267691,
+     "short": 81905,
+     "net": 185786,
+     "net_change_1w": -36346,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1799606,
+     "net_pct_open_interest": 10.32
+    },
+    {
+     "report_date": "2024-04-09",
+     "long": 271319,
+     "short": 49187,
+     "net": 222132,
+     "net_change_1w": 6289,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1762094,
+     "net_pct_open_interest": 12.61
+    },
+    {
+     "report_date": "2024-04-02",
+     "long": 261334,
+     "short": 45491,
+     "net": 215843,
+     "net_change_1w": 10049,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1757685,
+     "net_pct_open_interest": 12.28
+    },
+    {
+     "report_date": "2024-03-26",
+     "long": 251670,
+     "short": 45876,
+     "net": 205794,
+     "net_change_1w": 110,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1775565,
+     "net_pct_open_interest": 11.59
+    },
+    {
+     "report_date": "2024-03-19",
+     "long": 236945,
+     "short": 31261,
+     "net": 205684,
+     "net_change_1w": 45091,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1713716,
+     "net_pct_open_interest": 12.0
+    },
+    {
+     "report_date": "2024-03-12",
+     "long": 199527,
+     "short": 38934,
+     "net": 160593,
+     "net_change_1w": -13992,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1718985,
+     "net_pct_open_interest": 9.34
+    },
+    {
+     "report_date": "2024-03-05",
+     "long": 210194,
+     "short": 35609,
+     "net": 174585,
+     "net_change_1w": 8047,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1642519,
+     "net_pct_open_interest": 10.63
+    },
+    {
+     "report_date": "2024-02-27",
+     "long": 217215,
+     "short": 50677,
+     "net": 166538,
+     "net_change_1w": 43142,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1658921,
+     "net_pct_open_interest": 10.04
+    },
+    {
+     "report_date": "2024-02-20",
+     "long": 193300,
+     "short": 69904,
+     "net": 123396,
+     "net_change_1w": 23208,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1662234,
+     "net_pct_open_interest": 7.42
+    },
+    {
+     "report_date": "2024-02-13",
+     "long": 180235,
+     "short": 80047,
+     "net": 100188,
+     "net_change_1w": 23115,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1715857,
+     "net_pct_open_interest": 5.84
+    },
+    {
+     "report_date": "2024-02-06",
+     "long": 167934,
+     "short": 90861,
+     "net": 77073,
+     "net_change_1w": -60442,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1808220,
+     "net_pct_open_interest": 4.26
+    },
+    {
+     "report_date": "2024-01-30",
+     "long": 213400,
+     "short": 75885,
+     "net": 137515,
+     "net_change_1w": 15765,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1747660,
+     "net_pct_open_interest": 7.87
+    },
+    {
+     "report_date": "2024-01-23",
+     "long": 211002,
+     "short": 89252,
+     "net": 121750,
+     "net_change_1w": 49277,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1649542,
+     "net_pct_open_interest": 7.38
+    },
+    {
+     "report_date": "2024-01-16",
+     "long": 196664,
+     "short": 124191,
+     "net": 72473,
+     "net_change_1w": -18483,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1610493,
+     "net_pct_open_interest": 4.5
+    },
+    {
+     "report_date": "2024-01-09",
+     "long": 201782,
+     "short": 110826,
+     "net": 90956,
+     "net_change_1w": 24393,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1598167,
+     "net_pct_open_interest": 5.69
+    },
+    {
+     "report_date": "2024-01-02",
+     "long": 199139,
+     "short": 132576,
+     "net": 66563,
+     "net_change_1w": -40840,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1586914,
+     "net_pct_open_interest": 4.19
+    },
+    {
+     "report_date": "2023-12-26",
+     "long": 204638,
+     "short": 97235,
+     "net": 107403,
+     "net_change_1w": 20075,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1554682,
+     "net_pct_open_interest": 6.91
+    },
+    {
+     "report_date": "2023-12-19",
+     "long": 193729,
+     "short": 106401,
+     "net": 87328,
+     "net_change_1w": 41416,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1579670,
+     "net_pct_open_interest": 5.53
+    },
+    {
+     "report_date": "2023-12-12",
+     "long": 189511,
+     "short": 143599,
+     "net": 45912,
+     "net_change_1w": -16865,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1650245,
+     "net_pct_open_interest": 2.78
+    },
+    {
+     "report_date": "2023-12-05",
+     "long": 201196,
+     "short": 138419,
+     "net": 62777,
+     "net_change_1w": -15539,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1650437,
+     "net_pct_open_interest": 3.8
+    },
+    {
+     "report_date": "2023-11-28",
+     "long": 203808,
+     "short": 125492,
+     "net": 78316,
+     "net_change_1w": -6613,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1563737,
+     "net_pct_open_interest": 5.01
+    },
+    {
+     "report_date": "2023-11-21",
+     "long": 200481,
+     "short": 115552,
+     "net": 84929,
+     "net_change_1w": -14634,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1553677,
+     "net_pct_open_interest": 5.47
+    },
+    {
+     "report_date": "2023-11-14",
+     "long": 213109,
+     "short": 113546,
+     "net": 99563,
+     "net_change_1w": -11746,
+     "net_change_unavailable_reason": null,
+     "open_interest": 1639133,
+     "net_pct_open_interest": 6.07
+    },
+    {
+     "report_date": "2023-11-07",
+     "long": 218063,
+     "short": 106754,
+     "net": 111309,
+     "net_change_1w": null,
+     "net_change_unavailable_reason": "previous_report_missing",
+     "open_interest": 1688562,
+     "net_pct_open_interest": 6.59
+    }
+   ]
+  }
+ },
+ "cftc_422": {
+  "status": 422,
+  "body": {
+   "detail": {
+    "error": "unknown_contract",
+    "detail": "Contrat inconnu : BTC",
+    "valid_contracts": [
+     "ES",
+     "NQ",
+     "ZN",
+     "6E",
+     "CL",
+     "NG",
+     "GC",
+     "SI",
+     "HG"
+    ]
+   }
+  }
+ },
+ "performance_none": {
+  "source": "none",
+  "data": null,
+  "unavailable_reason": "yfinance_not_configured"
+ },
+ "cftc_none": {
+  "source": "none",
+  "data": null,
+  "unavailable_reason": "client_missing"
+ }
+}

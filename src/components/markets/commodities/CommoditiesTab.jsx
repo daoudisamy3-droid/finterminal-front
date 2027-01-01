@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { LoadingSkeleton, DataUnavailable } from '../../ui';
@@ -13,6 +14,11 @@ import { usePortfolioMacroContext } from '../../../hooks/usePortfolioMacroContex
 import { COMMODITY_CATEGORIES, COMMODITY_LABELS } from '../labels';
 import { useMarketColors } from '../colors';
 import { commodityCode } from '../../../utils/commodityDetail';
+import { useMarketsCommoditiesPerformance } from '../../../hooks/useCommodityBadges';
+import { commoditiesPerformanceView } from '../../../utils/commodityBadges';
+import ExpandableCard from '../../expandable/ExpandableCard';
+import CommodityCategoryCard from './CommodityCategoryCard';
+import { commodityTabs } from './CommodityExpanded';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -25,6 +31,85 @@ function SectionLabel({ children }) {
     >
       {children}
     </h2>
+  );
+}
+
+// Libellés de repli quand la route des horizons n'a rien servi : les badges
+// de catégorie restent, avec « — ».
+const CATEGORY_FALLBACK = {
+  precious: 'Métaux précieux',
+  energy: 'Énergie',
+  industrial: 'Métaux industriels',
+  agriculture: 'Agriculture',
+};
+
+/**
+ * Les badges de catégorie (comme Marchés › Secteurs) : quatre horizons par
+ * matière, servis par `/markets/commodities-performance`. Un clic déplie les
+ * badges des matières de la catégorie, sous la grille.
+ */
+function CategoryBadges({ card, selected }) {
+  const perf = useMarketsCommoditiesPerformance();
+  const view = useMemo(() => (perf.data ? commoditiesPerformanceView(perf.data) : null), [perf.data]);
+  // Un lien `?matiere=BRENT` ouvre la catégorie de la matière, pour que son
+  // badge soit visible au-dessus de son détail.
+  const [openKey, setOpenKey] = useState(
+    () => Object.keys(COMMODITY_CATEGORIES).find((k) => COMMODITY_CATEGORIES[k].includes(selected)) ?? null
+  );
+  const served = view?.state === 'ready' ? Object.fromEntries(view.categories.map((c) => [c.key, c])) : {};
+  const keys = Object.keys(COMMODITY_CATEGORIES);
+  const names = COMMODITY_LABELS;
+
+  return (
+    <div style={{ marginBottom: '28px' }}>
+      <SectionLabel>Par catégorie</SectionLabel>
+      {perf.isLoading ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+          {keys.map((k) => <LoadingSkeleton key={k} className="h-[120px]" />)}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+          {keys.map((k) => (
+            <CommodityCategoryCard
+              key={k}
+              label={served[k]?.label ?? CATEGORY_FALLBACK[k] ?? k}
+              keys={COMMODITY_CATEGORIES[k]}
+              names={names}
+              members={served[k]?.members ?? null}
+              open={openKey === k}
+              onToggle={() => setOpenKey(openKey === k ? null : k)}
+              panelId={`categorie-${k}`}
+            />
+          ))}
+        </div>
+      )}
+      {!perf.isLoading && view?.state !== 'ready' && (
+        <p className="text-xxs text-text-tertiary mt-2">
+          Horizons indisponibles :{' '}
+          {perf.isError
+            ? 'la requête n’a pas abouti.'
+            : (view?.reasonLabel ?? 'la forme servie n’est pas celle attendue.')}{' '}
+          Les badges des matières restent accessibles.
+        </p>
+      )}
+      {view?.state === 'ready' && (
+        <p className="text-xxs text-text-tertiary mt-2">
+          Contrat à terme le plus proche (série continue Yahoo), changements d’échéance sans raccord : ce ne sont pas les
+          chiffres du contrat coté des badges ci-dessous. {view.horizonRule ? `Horizons : ${view.horizonRule}.` : ''}{' '}
+          {view.categoryNote ? `Catégorie : ${view.categoryNote}.` : ''}
+        </p>
+      )}
+      <p className="text-xxs text-text-tertiary mt-1">
+        Un clic sur une catégorie affiche les badges de ses matières ; l’icône en haut à droite d’un badge l’agrandit
+        (courbe du jour à 1960, positionnement, stocks, fiche). Un clic sur le nom d’une matière ouvre son détail sous la grille.
+      </p>
+      {openKey && (
+        <div id={`categorie-${openKey}`} className="mt-4">
+          <SectionLabel>{served[openKey]?.label ?? CATEGORY_FALLBACK[openKey]}</SectionLabel>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">{COMMODITY_CATEGORIES[openKey].map(card)}</div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -60,13 +145,20 @@ export default function CommoditiesTab() {
     setParams(next, { replace: true });
   };
   const card = (k) => (
-    <CommodityCard
+    <ExpandableCard
       key={k}
-      commodityKey={k}
-      item={data?.[k]}
-      onOpen={data?.[k] && commodityCode(k) ? select : null}
-      open={selected === k}
-    />
+      title={COMMODITY_LABELS[k] ?? k}
+      subtitle={`Matières premières · ${data?.[k]?.symbol ?? '—'}`}
+      tabs={commodityTabs(k, COMMODITY_LABELS[k])}
+    >
+      <CommodityCard
+        commodityKey={k}
+        item={data?.[k]}
+        onOpen={data?.[k] && commodityCode(k) ? select : null}
+        open={selected === k}
+        reserveCorner
+      />
+    </ExpandableCard>
   );
 
   return (
@@ -75,30 +167,7 @@ export default function CommoditiesTab() {
         <CommoditiesKpiBanner data={data} />
       </div>
 
-      <div style={{ marginBottom: '24px' }}>
-        <SectionLabel>Métaux précieux</SectionLabel>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {COMMODITY_CATEGORIES.precious.map(card)}
-        </div>
-      </div>
-
-      <div style={{ marginBottom: '24px' }}>
-        <SectionLabel>Énergie</SectionLabel>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {COMMODITY_CATEGORIES.energy.map(card)}
-        </div>
-      </div>
-
-      <div style={{ marginBottom: '28px' }}>
-        <SectionLabel>Métaux industriels &amp; agriculture</SectionLabel>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {['COPPER', 'WHEAT', 'CORN'].map(card)}
-        </div>
-        <p className="text-xxs text-text-tertiary mt-2">
-          Un clic sur le nom d’une matière première ouvre son détail : le contrat à terme le plus proche depuis sa première séance
-          quand la mesure l’a retenu, et la moyenne mensuelle de la Banque mondiale.
-        </p>
-      </div>
+      <CategoryBadges card={card} selected={selected} />
 
       {selected && (
         <div style={{ marginBottom: '28px' }}>
