@@ -115,6 +115,7 @@
     "check:islamic-funds": "node scripts/check-islamic-funds.mjs",
     "check:shariah-ratios": "node scripts/check-shariah-ratios.mjs",
     "check:index-detail": "node scripts/check-index-detail.mjs",
+    "check:petroleum-gas": "node scripts/check-petroleum-gas.mjs",
     "check:halal-etf-costs": "node scripts/check-halal-etf-costs.mjs",
     "check:block-changes": "node scripts/check-block-changes.mjs",
     "check:technicals": "node scripts/check-technicals.mjs",

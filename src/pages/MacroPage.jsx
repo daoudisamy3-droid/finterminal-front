@@ -31,6 +31,7 @@ import LazySection from '../components/macro/LazySection';
 import SeriesExplorer from '../components/macro/series/SeriesExplorer';
 import CountrySection from '../components/macro/CountrySection';
 import CountryCompareSection from '../components/macro/CountryCompareSection';
+import PetroleumGasSection from '../components/macro/PetroleumGasSection';
 import { LoadingSkeleton, DataUnavailable } from '../components/ui';
 import { useMacroEu } from '../hooks/useMacroEu';
 import { useMacroUs } from '../hooks/useMacroUs';
@@ -490,6 +491,7 @@ export default function MacroPage({ panel = 'situation' }) {
           {current.countries && (
             <>
               <CountrySection />
+              <PetroleumGasSection />
               <CountryCompareSection />
             </>
           )}

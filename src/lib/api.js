@@ -764,6 +764,24 @@ export async function fetchWorldBankCountry(code) {
   return data;
 }
 
+// Réserves de pétrole et de gaz d'un pays (back R149-5d `#1600`) : une photo
+// de 2021 du Factbook de la CIA, servie depuis un fichier statique. La route
+// n'a qu'une cause de 404 — un pays hors de son panel de 40 — et la dit dans
+// `detail` : c'est une limite de couverture, pas une panne. Un 404 « Not Found »
+// (un back d'avant la route) reste une erreur.
+export async function fetchStatePetroleumGas(code) {
+  try {
+    const { data } = await apiClient.get(`/api/v1/macro/states/petroleum-gas/${encodeURIComponent(code)}`);
+    return data;
+  } catch (err) {
+    const detail = err?.response?.data?.detail;
+    if (err?.response?.status === 404 && typeof detail === 'string' && detail !== 'Not Found') {
+      return { outOfPanel: true, detail };
+    }
+    throw err;
+  }
+}
+
 export async function fetchWorldBankCompare(indicator, countries) {
   const { data } = await apiClient.get('/api/v1/macro/world-bank/compare', {
     params: { indicator, countries: countries.join(',') },

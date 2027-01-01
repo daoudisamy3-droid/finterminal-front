@@ -255,7 +255,9 @@ describe('couverture des routes (F2-k)', () => {
     // Badges matières premières (2027-01-01) : `/markets/commodities-performance`
     // et `/macro/cftc/positioning/{contract}/history`, ajoutées au gel et lues
     // par Marchés › Matières premières (affichées 173 → 175).
-    expect(out).toContain('affichees : 175 / exclues : 12 / en attente : 1 / orphelines : 0');
+    // F200 (2027-01-01) : `/macro/states/petroleum-gas/{country}`, ajoutée au gel
+    // à la main et lue par Macro › Pays (affichées 175 → 176).
+    expect(out).toContain('affichees : 176 / exclues : 12 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);

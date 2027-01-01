@@ -5,10 +5,11 @@
     "back_commit_date": "2026-12-31T20:41:31+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement",
     "regenere_2026_12_31": "F190 (2026-12-31) : gel régénéré en entier depuis le main du back, sans ajout à la main. Les ajouts manuels des 28 au 30/12 y sont tous (écart avec le gel précédent : exactement les sept routes que la note added_by_hand écartait : esef-coverage, esef-filings/{lei}, french-industries/{division}, indices/{symbol}, universe/returns, ticker/{symbol}/esef-filings, ticker/{symbol}/shariah-ratios). Historique des ajouts à la main conservé dans le commit précédent.",
-    "added_by_hand_2027_01_01": "badges matières premières : deux routes ajoutées à la main, celles de la PR back feat/badges-matieres-premieres (GET /markets/commodities-performance, GET /macro/cftc/positioning/{contract}/history, + deux outils MCP). Un gel régénéré depuis cette branche apportait aussi six routes du main du back que ce lot ne lit pas : écartées."
+    "added_by_hand_2027_01_01": "badges matières premières : deux routes ajoutées à la main, celles de la PR back feat/badges-matieres-premieres (GET /markets/commodities-performance, GET /macro/cftc/positioning/{contract}/history, + deux outils MCP). Un gel régénéré depuis cette branche apportait aussi six routes du main du back que ce lot ne lit pas : écartées.",
+    "added_by_hand_2027_01_01_f200": "F200 : une route ajoutée à la main, celle que ce lot lit (GET /macro/states/petroleum-gas/{country}, back R149-5d #1600, main 0ccc7471). Le main du back en porte d'autres depuis le 31/12 (dont /macro/states/petroleum-gas sans pays) : laissées à leurs lots, comme les ajouts précédents."
   },
-  "api_route_count": 188,
-  "api_path_count": 183,
+  "api_route_count": 189,
+  "api_path_count": 184,
   "mcp_tool_count": 165,
   "routes": [
     {
@@ -275,6 +276,13 @@
       "path": "/api/v1/macro/soma/holdings",
       "name": "soma_holdings",
       "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/states/petroleum-gas/{country}",
+      "name": "state_petroleum_gas_country",
+      "module": "app.routes.etats_petrole_gaz",
       "include_in_schema": true
     },
     {

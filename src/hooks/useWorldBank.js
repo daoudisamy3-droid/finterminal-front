@@ -6,7 +6,7 @@
  */
 import { useQuery } from '@tanstack/react-query';
 
-import { fetchWorldBankCompare, fetchWorldBankCountry } from '../lib/api';
+import { fetchStatePetroleumGas, fetchWorldBankCompare, fetchWorldBankCountry } from '../lib/api';
 
 const ONE_HOUR = 60 * 60 * 1000;
 
@@ -14,6 +14,17 @@ export function useWorldBankCountry(code, { enabled = true } = {}) {
   return useQuery({
     queryKey: ['macro', 'world-bank', 'country', code],
     queryFn: () => fetchWorldBankCountry(code),
+    enabled: enabled && !!code,
+    staleTime: 24 * ONE_HOUR,
+    gcTime: 48 * ONE_HOUR,
+  });
+}
+
+// Une photo de 2021 qui ne bougera plus (source fermée) : 24 h suffit largement.
+export function useStatePetroleumGas(code, { enabled = true } = {}) {
+  return useQuery({
+    queryKey: ['macro', 'states', 'petroleum-gas', code],
+    queryFn: () => fetchStatePetroleumGas(code),
     enabled: enabled && !!code,
     staleTime: 24 * ONE_HOUR,
     gcTime: 48 * ONE_HOUR,

@@ -9,13 +9,14 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import FX from '../scripts/fixtures/world_bank_2026_12_28.json';
+import PG from '../scripts/fixtures/petrole_gaz_2027_01_01.json';
 import { countryView, compareView, detailView, parseCodes } from '../src/utils/worldBank.js';
 import { NAV } from '../src/navigation/manifest.js';
 import { MACRO_PANELS } from '../src/pages/MacroPage';
 
 globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
 
-const { state, calls } = vi.hoisted(() => ({ state: { country: null, compare: null }, calls: [] }));
+const { state, calls } = vi.hoisted(() => ({ state: { country: null, compare: null, petrole: null }, calls: [] }));
 
 vi.mock('../src/hooks/useWorldBank', () => ({
   useWorldBankCountry: (...args) => {
@@ -25,6 +26,10 @@ vi.mock('../src/hooks/useWorldBank', () => ({
   useWorldBankCompare: (...args) => {
     calls.push(['compare', ...args]);
     return state.compare;
+  },
+  useStatePetroleumGas: (...args) => {
+    calls.push(['petrole', ...args]);
+    return state.petrole;
   },
 }));
 vi.mock('../src/hooks/useMacroEu', () => ({ useMacroEu: () => { calls.push(['dashboard-eu']); return {}; } }));
@@ -57,6 +62,7 @@ beforeEach(() => {
   calls.length = 0;
   state.country = ok(FX.country_fra);
   state.compare = ok(FX.compare_inflation);
+  state.petrole = ok(PG.FRA.body);
 });
 
 describe('Macro › Pays : place et requêtes', () => {
@@ -67,6 +73,8 @@ describe('Macro › Pays : place et requêtes', () => {
     expect(pays.backRoutes).toEqual([
       'GET /api/v1/macro/world-bank/country/{code}',
       'GET /api/v1/macro/world-bank/compare',
+      // F200 : les réserves de pétrole et de gaz du pays de la fiche.
+      'GET /api/v1/macro/states/petroleum-gas/{country}',
     ]);
     expect(NAV.some((t) => t.key === 'pays')).toBe(false);
     expect(MACRO_PANELS.at(-2)).toEqual({ key: 'pays', sections: [], countries: true });
@@ -215,5 +223,46 @@ describe('Macro › Pays : aucun verdict', () => {
     for (const word of ['acheter', 'vendre', 'achat', 'vente', 'surpond', 'sous-pond', 'recommand', 'favorable', 'défavorable']) {
       expect(text.includes(word), word).toBe(false);
     }
+  });
+});
+
+// F200 : réserves de pétrole et de gaz, corps de la vraie route (back R149-5d).
+describe('Macro › Pays : réserves de pétrole et de gaz', () => {
+  const bloc = () => screen.getByRole('region', { name: 'Réserves de pétrole et de gaz (CIA, 2021)' });
+
+  it('lit le pays de la fiche, et écrit l’année et la fermeture sous chaque chiffre', () => {
+    state.petrole = ok(PG.USA.body);
+    open('/macro/pays?pays=USA');
+    expect(calls.filter((c) => c[0] === 'petrole').at(-1)[1]).toBe('USA');
+    const b = within(bloc());
+    expect(b.getByText(/38,21\smilliards de barils/)).toBeTruthy();
+    expect(b.getByText(/13\s402\smilliards de m³/)).toBeTruthy();
+    expect(b.getAllByText('Estimation 2021 · source fermée depuis février 2026')).toHaveLength(2);
+  });
+
+  it('un champ absent de la fiche est « — » avec sa raison, jamais 0', () => {
+    state.petrole = ok(PG.CHE.body);
+    open('/macro/pays?pays=CHE');
+    const b = within(bloc());
+    expect(b.getAllByText('—')).toHaveLength(2);
+    expect(b.getAllByText('non publié dans la fiche — ce n’est pas une réserve nulle')).toHaveLength(2);
+    expect(b.queryByText(/^0/)).toBeNull();
+  });
+
+  it('hors du panel de 40 : la phrase du serveur, pas une panne', () => {
+    state.petrole = ok({ outOfPanel: true, detail: PG.WLD.body.detail });
+    open('/macro/pays?pays=WLD');
+    expect(within(bloc()).getByText(/WLD : pays hors du panel de 40/)).toBeTruthy();
+    expect(within(bloc()).queryByText(/Réessayez/)).toBeNull();
+  });
+
+  it('chargement puis panne', () => {
+    state.petrole = { isLoading: true, isError: false, data: undefined };
+    open();
+    expect(within(bloc()).queryByText(/barils/)).toBeNull();
+    cleanup();
+    state.petrole = { isLoading: false, isError: true, data: undefined };
+    open();
+    expect(within(bloc()).getByText(/Réessayez/)).toBeTruthy();
   });
 });
