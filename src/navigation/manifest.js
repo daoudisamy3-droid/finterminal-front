@@ -459,9 +459,17 @@ export const NAV = [
         label: 'Matières premières',
         screens: [{ path: '/markets', panel: 'commodities' }],
         // /commodities/{symbol} : un contrat en détail, au clic (F180).
+        // Badges : /commodities-performance (catégories) ; la vue agrandie
+        // d'une matière lit, onglet ouvert seulement, la courbe Yahoo
+        // (/ohlcv), l'historique CFTC et les stocks EIA (énergie).
         backRoutes: [
           get(`${M}/commodities`),
+          get(`${M}/commodities-performance`),
           get(`${M}/commodities/{symbol}`),
+          get(`${T}/ohlcv`),
+          get(`${MA}/cftc/positioning/{contract}/history`),
+          get(`${MA}/energy/petroleum`),
+          get(`${MA}/energy/gas-storage`),
           get(`${P}/macro-context`),
           get(`${MA}/commodities/pink-sheet`),
           get(`${MA}/commodities/pink-sheet/series`),

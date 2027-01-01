@@ -4,11 +4,12 @@
     "back_commit": "9cdd6078a3f0ca304837ec247af6e5964c6de6b0",
     "back_commit_date": "2026-12-31T20:41:31+01:00",
     "read_from": "app.main.app.routes (APIRoute), sans variables d'environnement",
-    "regenere_2026_12_31": "F190 (2026-12-31) : gel régénéré en entier depuis le main du back, sans ajout à la main. Les ajouts manuels des 28 au 30/12 y sont tous (écart avec le gel précédent : exactement les sept routes que la note added_by_hand écartait : esef-coverage, esef-filings/{lei}, french-industries/{division}, indices/{symbol}, universe/returns, ticker/{symbol}/esef-filings, ticker/{symbol}/shariah-ratios). Historique des ajouts à la main conservé dans le commit précédent."
+    "regenere_2026_12_31": "F190 (2026-12-31) : gel régénéré en entier depuis le main du back, sans ajout à la main. Les ajouts manuels des 28 au 30/12 y sont tous (écart avec le gel précédent : exactement les sept routes que la note added_by_hand écartait : esef-coverage, esef-filings/{lei}, french-industries/{division}, indices/{symbol}, universe/returns, ticker/{symbol}/esef-filings, ticker/{symbol}/shariah-ratios). Historique des ajouts à la main conservé dans le commit précédent.",
+    "added_by_hand_2027_01_01": "badges matières premières : deux routes ajoutées à la main, celles de la PR back feat/badges-matieres-premieres (GET /markets/commodities-performance, GET /macro/cftc/positioning/{contract}/history, + deux outils MCP). Un gel régénéré depuis cette branche apportait aussi six routes du main du back que ce lot ne lit pas : écartées."
   },
-  "api_route_count": 186,
-  "api_path_count": 181,
-  "mcp_tool_count": 163,
+  "api_route_count": 188,
+  "api_path_count": 183,
+  "mcp_tool_count": 165,
   "routes": [
     {
       "method": "GET",
@@ -140,6 +141,13 @@
       "method": "GET",
       "path": "/api/v1/macro/cftc/positioning",
       "name": "cftc_positioning",
+      "module": "app.routes.macro",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/macro/cftc/positioning/{contract}/history",
+      "name": "cftc_positioning_history",
       "module": "app.routes.macro",
       "include_in_schema": true
     },
@@ -379,6 +387,13 @@
       "path": "/api/v1/markets/commodities",
       "name": "commodities",
       "module": "app.routes.markets",
+      "include_in_schema": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/markets/commodities-performance",
+      "name": "commodities_performance_route",
+      "module": "app.routes.discovery",
       "include_in_schema": true
     },
     {

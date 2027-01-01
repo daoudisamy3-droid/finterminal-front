@@ -252,7 +252,10 @@ describe('couverture des routes (F2-k)', () => {
     // lue par la Synthèse sous la carte halal (affichées 171 → 172, en attente 3 → 2).
     // F192 (2027-01-01) : `/markets/indices/{symbol}` quitte l'attente, lue par
     // Marchés › Indices au clic sur un indice (affichées 172 → 173, en attente 2 → 1).
-    expect(out).toContain('affichees : 173 / exclues : 12 / en attente : 1 / orphelines : 0');
+    // Badges matières premières (2027-01-01) : `/markets/commodities-performance`
+    // et `/macro/cftc/positioning/{contract}/history`, ajoutées au gel et lues
+    // par Marchés › Matières premières (affichées 173 → 175).
+    expect(out).toContain('affichees : 175 / exclues : 12 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
