@@ -6,17 +6,17 @@ import { HORIZONS, HORIZON_LABELS } from '../../../utils/commodityBadges';
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 /**
- * Badge d'une catégorie (Métaux précieux, Énergie…) : une ligne par matière,
- * quatre horizons servis (jour, semaine, mois, un an). AUCUN chiffre de
+ * Badge d'une catégorie (Énergie, Céréales… — catégories de la Banque
+ * mondiale) : une ligne par matière, quatre horizons. AUCUN chiffre de
  * catégorie : aucune pondération publiée n'en fait un indice. Un clic sur
- * l'en-tête déplie les badges des matières, inchangés.
+ * l'en-tête déplie les badges des matières.
  *
- * `members` : lignes de `commoditiesPerformanceView`, ou `null` quand la
- * route n'a rien servi (les noms restent, les cases disent « — »).
+ * `rows` : `{ key, name, tag, note, served, reasonLabel, cells }`. Une ligne
+ * cotée lit les horizons de `/markets/commodities-performance` ; une ligne
+ * mensuelle (Banque mondiale) n'a ni jour ni semaine (« — », raison au survol).
  */
-export default function CommodityCategoryCard({ label, keys, names, members, open, onToggle, panelId }) {
+export default function CommodityCategoryCard({ label, rows, open, onToggle, panelId }) {
   const C = useMarketColors();
-  const byKey = Object.fromEntries((members ?? []).map((m) => [m.key, m]));
   const Chevron = open ? ChevronDown : ChevronRight;
   return (
     <div
@@ -40,7 +40,7 @@ export default function CommodityCategoryCard({ label, keys, names, members, ope
           {label}
         </span>
         <span className="flex items-center gap-1 text-[11px]" style={{ color: C.textSecondary }}>
-          {keys.length} {keys.length > 1 ? 'matières' : 'matière'}
+          {rows.length} {rows.length > 1 ? 'matières' : 'matière'}
           <Chevron className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       </button>
@@ -58,21 +58,25 @@ export default function CommodityCategoryCard({ label, keys, names, members, ope
           </tr>
         </thead>
         <tbody>
-          {keys.map((k) => {
-            const m = byKey[k];
+          {rows.map((m) => {
             return (
-              <tr key={k} style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
+              <tr key={m.key} style={{ borderTop: `0.5px solid ${C.cardBorder}` }}>
                 <th scope="row" className="text-left font-normal py-1 pr-2" style={{ color: C.textSecondary }}>
-                  {names[k] ?? m?.name ?? k}
+                  {m.name}
+                  {m.tag ? (
+                    <span className="ml-1 text-[10px]" style={{ color: C.textTertiary }} title={m.tagTitle ?? undefined}>
+                      {m.tag}
+                    </span>
+                  ) : null}
                 </th>
-                {m && !m.served ? (
+                {m.served === false ? (
                   <td colSpan={HORIZONS.length} className="text-right py-1" style={{ color: C.textTertiary }}>
                     {m.reasonLabel}
                   </td>
                 ) : (
                   HORIZONS.map((h, i) => {
                     const c = m?.cells?.[i];
-                    const tip = c ? (c.value === null ? c.reason : c.refDate ? `depuis la séance du ${c.refDate}` : null) : null;
+                    const tip = c ? (c.tip ?? (c.value === null ? c.reason : c.refDate ? `depuis la séance du ${c.refDate}` : null)) : null;
                     return (
                       <td
                         key={h}

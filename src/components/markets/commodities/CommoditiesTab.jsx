@@ -11,14 +11,25 @@ import ChangeBasisNote from '../shared/ChangeBasisNote';
 import YearRangeNote from '../shared/YearRangeNote';
 import { useMarketsCommodities } from '../../../hooks/useMarketsCommodities';
 import { usePortfolioMacroContext } from '../../../hooks/usePortfolioMacroContext';
-import { COMMODITY_CATEGORIES, COMMODITY_LABELS } from '../labels';
+import { COMMODITY_LABELS } from '../labels';
 import { useMarketColors } from '../colors';
 import { commodityCode } from '../../../utils/commodityDetail';
 import { useMarketsCommoditiesPerformance } from '../../../hooks/useCommodityBadges';
 import { commoditiesPerformanceView } from '../../../utils/commodityBadges';
 import ExpandableCard from '../../expandable/ExpandableCard';
 import CommodityCategoryCard from './CommodityCategoryCard';
-import { commodityTabs } from './CommodityExpanded';
+import { commodityTabs, pinkTabs } from './CommodityExpanded';
+import PinkSheetCommodityCard, { PinkMonthlyStrip, PS_SOURCE_LINE } from './PinkSheetCommodityCard';
+import { usePinkSheetBadges, usePinkSheetCatalogue } from '../../../hooks/usePinkSheet';
+import { catalogueView, monthText, updatedText } from '../../../utils/pinkSheet';
+import {
+  YAHOO_BY_PINK,
+  groupCatalogue,
+  pinkBadgeView,
+  pinkCategoryCells,
+  yahooCategoryOf,
+  yahooOnlyCategories,
+} from '../../../utils/pinkSheetBadges';
 
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
@@ -34,79 +45,134 @@ function SectionLabel({ children }) {
   );
 }
 
-// Libellés de repli quand la route des horizons n'a rien servi : les badges
-// de catégorie restent, avec « — ».
-const CATEGORY_FALLBACK = {
-  precious: 'Métaux précieux',
-  energy: 'Énergie',
-  industrial: 'Métaux industriels',
-  agriculture: 'Agriculture',
-};
-
 /**
- * Les badges de catégorie (comme Marchés › Secteurs) : quatre horizons par
- * matière, servis par `/markets/commodities-performance`. Un clic déplie les
- * badges des matières de la catégorie, sous la grille.
+ * Les badges de catégorie : TOUTES les séries du Pink Sheet de la Banque
+ * mondiale (catalogue servi), rangées par catégorie de la Banque mondiale ;
+ * les neuf contrats cotés prennent la place de leur série appariée (une ligne,
+ * un badge, deux séries étiquetées). Un clic déplie les badges des matières.
  */
-function CategoryBadges({ card, selected }) {
+function CategoryBadges({ card, pinkCard, selected }) {
   const perf = useMarketsCommoditiesPerformance();
   const view = useMemo(() => (perf.data ? commoditiesPerformanceView(perf.data) : null), [perf.data]);
-  // Un lien `?matiere=BRENT` ouvre la catégorie de la matière, pour que son
-  // badge soit visible au-dessus de son détail.
-  const [openKey, setOpenKey] = useState(
-    () => Object.keys(COMMODITY_CATEGORIES).find((k) => COMMODITY_CATEGORIES[k].includes(selected)) ?? null
-  );
-  const served = view?.state === 'ready' ? Object.fromEntries(view.categories.map((c) => [c.key, c])) : {};
-  const keys = Object.keys(COMMODITY_CATEGORIES);
-  const names = COMMODITY_LABELS;
+  const catalogueQuery = usePinkSheetCatalogue();
+  const catalogue = useMemo(() => (catalogueQuery.data ? catalogueView(catalogueQuery.data) : null), [catalogueQuery.data]);
+  const psReady = catalogue?.state === 'ready';
+  const rawCatalogue = psReady ? catalogueQuery.data.data.catalogue : null;
+  const grouping = useMemo(() => (rawCatalogue ? groupCatalogue(rawCatalogue) : null), [rawCatalogue]);
+  const categories = grouping?.categories ?? yahooOnlyCategories();
+  // Dans l'ordre du catalogue servi : chaque série y est rangée une fois (cf. `groupCatalogue`).
+  const psKeys = useMemo(() => (rawCatalogue ? rawCatalogue.map((s) => s.key) : []), [rawCatalogue]);
+  const ps = usePinkSheetBadges(psKeys, { enabled: psReady });
+  const globalLast = catalogueQuery.data?.data?.coverage?.last_period ?? null;
+
+  // Un lien `?matiere=BRENT` ouvre la catégorie de la matière.
+  const [openKey, setOpenKey] = useState(() => (selected ? yahooCategoryOf(selected) : null));
+  const yahooRows =
+    view?.state === 'ready' ? Object.fromEntries(view.categories.flatMap((c) => c.members).map((m) => [m.key, m])) : {};
+
+  const badgeOf = (pinkKey) => pinkBadgeView(ps.series[pinkKey], { globalLast, updatedOn: ps.updatedOn });
+  const rowOf = (pinkKey) => {
+    const yahoo = YAHOO_BY_PINK[pinkKey];
+    if (yahoo) {
+      const m = yahooRows[yahoo];
+      return {
+        key: pinkKey,
+        name: COMMODITY_LABELS[yahoo] ?? yahoo,
+        tag: ps.series[pinkKey] ? '+ mensuel' : null,
+        tagTitle: 'Contrat à terme coté (Yahoo) sur la ligne ; la moyenne mensuelle de la Banque mondiale est sur le badge de la matière.',
+        served: m ? m.served : undefined,
+        reasonLabel: m?.reasonLabel ?? null,
+        cells: m?.cells ?? null,
+      };
+    }
+    const s = ps.series[pinkKey];
+    const label = s?.label ?? rawCatalogue?.find((c) => c.key === pinkKey)?.label ?? pinkKey;
+    const lagging = s?.latest?.period && globalLast && s.latest.period !== globalLast;
+    return {
+      key: pinkKey,
+      name: label,
+      tag: lagging ? `mensuel · dernier ${monthText(s.latest.period)}` : 'mensuel',
+      tagTitle: 'Moyenne mensuelle de la Banque mondiale (Pink Sheet) : mois contre mois précédent, et contre le même mois un an plus tôt.',
+      served: s ? true : undefined,
+      reasonLabel: null,
+      cells: s ? pinkCategoryCells(s) : null,
+    };
+  };
+
+  const loading = perf.isLoading || catalogueQuery.isLoading;
+  const openCat = categories.find((c) => c.key === openKey) ?? null;
 
   return (
     <div style={{ marginBottom: '28px' }}>
-      <SectionLabel>Par catégorie</SectionLabel>
-      {perf.isLoading ? (
+      <SectionLabel>Par catégorie (Banque mondiale)</SectionLabel>
+      {loading ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
-          {keys.map((k) => <LoadingSkeleton key={k} className="h-[120px]" />)}
+          {[0, 1, 2, 3].map((k) => <LoadingSkeleton key={k} className="h-[120px]" />)}
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
-          {keys.map((k) => (
+          {categories.map((c) => (
             <CommodityCategoryCard
-              key={k}
-              label={served[k]?.label ?? CATEGORY_FALLBACK[k] ?? k}
-              keys={COMMODITY_CATEGORIES[k]}
-              names={names}
-              members={served[k]?.members ?? null}
-              open={openKey === k}
-              onToggle={() => setOpenKey(openKey === k ? null : k)}
-              panelId={`categorie-${k}`}
+              key={c.key}
+              label={c.label}
+              rows={c.members.map(rowOf)}
+              open={openKey === c.key}
+              onToggle={() => setOpenKey(openKey === c.key ? null : c.key)}
+              panelId={`categorie-${c.key}`}
             />
           ))}
         </div>
       )}
-      {!perf.isLoading && view?.state !== 'ready' && (
+      {!loading && view?.state !== 'ready' && (
         <p className="text-xxs text-text-tertiary mt-2">
-          Horizons indisponibles :{' '}
+          Horizons des contrats cotés indisponibles :{' '}
           {perf.isError
             ? 'la requête n’a pas abouti.'
             : (view?.reasonLabel ?? 'la forme servie n’est pas celle attendue.')}{' '}
           Les badges des matières restent accessibles.
         </p>
       )}
-      {view?.state === 'ready' && (
+      {!loading && !psReady && (
         <p className="text-xxs text-text-tertiary mt-2">
-          Contrat à terme le plus proche (série continue Yahoo), changements d’échéance sans raccord : ce ne sont pas les
-          chiffres du contrat coté des badges ci-dessous. {view.horizonRule ? `Horizons : ${view.horizonRule}.` : ''}{' '}
-          {view.categoryNote ? `Catégorie : ${view.categoryNote}.` : ''}
+          Cours mensuels de la Banque mondiale indisponibles :{' '}
+          {catalogueQuery.isError
+            ? 'la requête n’a pas abouti.'
+            : (catalogue?.unavailableReasonLabel ?? 'la forme servie n’est pas celle attendue.')}{' '}
+          Seuls les neuf contrats cotés sont rangés ci-dessus.
         </p>
       )}
+      {psReady && ps.failed > 0 && (
+        <p className="text-xxs text-text-tertiary mt-2">
+          {ps.failed} lecture{ps.failed > 1 ? 's' : ''} sur {ps.calls} des séries mensuelles n’
+          {ps.failed > 1 ? 'ont' : 'a'} pas abouti : les lignes concernées restent à « — ».
+        </p>
+      )}
+      {grouping?.missing?.length > 0 && (
+        <p className="text-xxs text-text-tertiary mt-2">
+          {grouping.missing.length} série{grouping.missing.length > 1 ? 's' : ''} de la liste absente
+          {grouping.missing.length > 1 ? 's' : ''} du classeur servi : {grouping.missing.join(', ')}.
+        </p>
+      )}
+      <p className="text-xxs text-text-tertiary mt-2">
+        Lignes cotées : contrat à terme le plus proche (série continue Yahoo), changements d’échéance sans raccord.
+        {view?.horizonRule ? ` Horizons : ${view.horizonRule}.` : ''} Lignes « mensuel » : moyenne du mois publiée par
+        la Banque mondiale (Pink Sheet{ps.updatedOn ? `, classeur du ${updatedText(ps.updatedOn)}` : ''}) — « Mois » compare
+        le dernier mois publié au précédent, « Un an » au même mois un an plus tôt ; ni jour ni semaine. Catégories et
+        noms de séries de la Banque mondiale (noms en anglais, tels que servis).
+      </p>
       <p className="text-xxs text-text-tertiary mt-1">
         Un clic sur une catégorie affiche les badges de ses matières ; l’icône en haut à droite d’un badge l’agrandit
-        (courbe du jour à 1960, positionnement, stocks, fiche). Un clic sur le nom d’une matière ouvre son détail sous la grille.
+        (courbe jusqu’à 1960, et selon la matière positionnement, stocks, fiche). Un clic sur le nom d’une matière cotée
+        ouvre son détail sous la grille.
       </p>
-      {openKey && (
-        <div id={`categorie-${openKey}`} className="mt-4">
-          <SectionLabel>{served[openKey]?.label ?? CATEGORY_FALLBACK[openKey]}</SectionLabel>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">{COMMODITY_CATEGORIES[openKey].map(card)}</div>
+      {openCat && (
+        <div id={`categorie-${openCat.key}`} className="mt-4">
+          <SectionLabel>{openCat.label}</SectionLabel>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {openCat.members.map((pk) =>
+              YAHOO_BY_PINK[pk] ? card(YAHOO_BY_PINK[pk], badgeOf(pk)) : pinkCard(pk, badgeOf(pk), ps.isLoading, rowOf(pk).name)
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -144,7 +210,7 @@ export default function CommoditiesTab() {
     else next.delete('matiere');
     setParams(next, { replace: true });
   };
-  const card = (k) => (
+  const card = (k, pinkView = null) => (
     <ExpandableCard
       key={k}
       title={COMMODITY_LABELS[k] ?? k}
@@ -157,9 +223,20 @@ export default function CommoditiesTab() {
         onOpen={data?.[k] && commodityCode(k) ? select : null}
         open={selected === k}
         reserveCorner
+        footer={pinkView ? <PinkMonthlyStrip view={pinkView} /> : null}
       />
     </ExpandableCard>
   );
+  const pinkCard = (pk, pinkView, loading, name) =>
+    pinkView ? (
+      <ExpandableCard key={pk} title={pinkView.label} subtitle={`Matières premières · ${PS_SOURCE_LINE} · ${pinkView.unit}`} tabs={pinkTabs(pk)}>
+        <PinkSheetCommodityCard view={pinkView} />
+      </ExpandableCard>
+    ) : loading ? (
+      <LoadingSkeleton key={pk} className="h-[180px]" />
+    ) : (
+      <DataUnavailable key={pk} reason={`${name} : la Banque mondiale n’a rien servi à la lecture.`} />
+    );
 
   return (
     <div>
@@ -167,7 +244,7 @@ export default function CommoditiesTab() {
         <CommoditiesKpiBanner data={data} />
       </div>
 
-      <CategoryBadges card={card} selected={selected} />
+      <CategoryBadges card={card} pinkCard={pinkCard} selected={selected} />
 
       {selected && (
         <div style={{ marginBottom: '28px' }}>

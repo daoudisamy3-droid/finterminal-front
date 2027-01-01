@@ -9,8 +9,9 @@ const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, Inter, sans-serif';
 
 // `onOpen(code)` : le nom ouvre le détail du contrat (F180). Sans lui, le nom
 // reste un texte. `reserveCorner` : laisse le coin haut droit au bouton
-// « Agrandir » d'un `ExpandableCard`.
-export default function CommodityCard({ commodityKey, item, onOpen = null, open = false, reserveCorner = false }) {
+// « Agrandir » d'un `ExpandableCard`. `footer` : une seconde série de la même
+// matière (moyenne mensuelle de la Banque mondiale), étiquetée à part.
+export default function CommodityCard({ commodityKey, item, onOpen = null, open = false, reserveCorner = false, footer = null }) {
   const C = useMarketColors();
   // Z4-8 / Z4-9 : unité mesurée par symbole servi, division par 100 sur la
   // seule devise USX (jamais sur le nom de la matière).
@@ -146,6 +147,7 @@ export default function CommodityCard({ commodityKey, item, onOpen = null, open 
           </span>
         </div>
       </div>
+      {footer}
     </div>
   );
 }
