@@ -417,7 +417,14 @@ export const NAV = [
         screens: [{ path: '/markets', panel: 'indices' }],
         // /offexchange-short-share : la part hors bourse déclarée vendue à
         // découvert du S&P 500, sous les indices (F182) — pas dans l'Aperçu.
-        backRoutes: [get(`${M}/indices`), get(`${P}/macro-context`), get(`${M}/offexchange-short-share`)],
+        // /indices/{symbol} : la fiche d'un indice sur tout son historique, au
+        // clic sur son nom (F192) — pas dans l'Aperçu non plus.
+        backRoutes: [
+          get(`${M}/indices`),
+          get(`${M}/indices/{symbol}`),
+          get(`${P}/macro-context`),
+          get(`${M}/offexchange-short-share`),
+        ],
       },
       {
         key: 'secteurs',
@@ -840,9 +847,8 @@ export const EXCLUDED_ROUTES = {
 // le 2026-12-31 (F190) : Daoudi a répondu A, ticket #1557 ; chaque lot qui
 // branche l'écran retire sa route d'ici.
 // F191 (2026-12-31) : `/shariah-ratios` en sort, la Synthèse la lit.
+// F192 (2027-01-01) : `/markets/indices/{symbol}` en sort, Marchés › Indices la lit.
 export const PENDING_ROUTES = {
-  [get(`${M}/indices/{symbol}`)]:
-    "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F192 : la fiche d'un indice sur tout son historique, depuis Marchés › Indices.",
   [get(`${M}/universe/returns`)]:
     "Écran décidé par Daoudi (ticket #1557, 2026-12-31), ligne de file F193, priorité basse : attend l'opération Railway R119-3 (entrepôt de cours), biais du survivant affiché à l'écran.",
 };

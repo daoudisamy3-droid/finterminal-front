@@ -362,6 +362,14 @@ export async function fetchMarketsIndices() {
   return data;
 }
 
+// Un indice de cours en détail (F192, back R89-1c) : `code` sans accent
+// circonflexe (« GSPC »), la route l'accepte ainsi. Un indice hors des douze —
+// le VIX compris — répond 422 : ce n'est pas un état vide.
+export async function fetchMarketsIndexDetail(code) {
+  const { data } = await apiClient.get(`/api/v1/markets/indices/${encodeURIComponent(code)}`);
+  return data;
+}
+
 export async function fetchMarketsForex() {
   const { data } = await apiClient.get('/api/v1/markets/forex');
   return data;

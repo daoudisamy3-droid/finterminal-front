@@ -122,10 +122,11 @@ function IndicesPanel() {
   // Les indices, puis la part hors bourse déclarée vendue à découvert du
   // S&P 500 (F182) derrière un `LazySection` : sa requête ne part qu'à
   // l'arrivée du bloc à l'écran, et sa panne ne retire pas les indices.
-  // L'Aperçu monte `IndicesTab` seul et ne la lit pas.
+  // L'Aperçu monte `IndicesTab` seul et ne la lit pas. Ici seulement, le nom
+  // d'un indice ouvre sa fiche sur tout son historique (F192, `?indice=`).
   return (
     <div className="space-y-6">
-      <IndicesTab />
+      <IndicesTab detail />
       <LazySection id="indices-hors-bourse">
         {(visible) => <OffExchangeShortShareBlock enabled={visible} />}
       </LazySection>

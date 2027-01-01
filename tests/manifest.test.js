@@ -158,8 +158,8 @@ describe('couverture des routes (F2-k)', () => {
     // F190 (2026-12-31) : Daoudi a répondu A pour trois routes (ticket #1557),
     // elles reviennent en attente de F191, F192, F193 ; chaque lot retire la sienne.
     // F191 (2026-12-31) : la Synthèse lit les ratios charia, la route quitte l'attente.
+    // F192 (2027-01-01) : Marchés › Indices lit la fiche d'un indice, la route quitte l'attente.
     expect(Object.keys(PENDING_ROUTES).sort()).toEqual([
-      'GET /api/v1/markets/indices/{symbol}',
       'GET /api/v1/markets/universe/returns',
     ]);
     for (const [r, m] of Object.entries(PENDING_ROUTES)) {
@@ -250,7 +250,9 @@ describe('couverture des routes (F2-k)', () => {
     // (0 → 3). Affichées inchangées : aucun écran ajouté.
     // F191 (2026-12-31) : `/ticker/{symbol}/shariah-ratios` quitte l'attente,
     // lue par la Synthèse sous la carte halal (affichées 171 → 172, en attente 3 → 2).
-    expect(out).toContain('affichees : 172 / exclues : 12 / en attente : 2 / orphelines : 0');
+    // F192 (2027-01-01) : `/markets/indices/{symbol}` quitte l'attente, lue par
+    // Marchés › Indices au clic sur un indice (affichées 172 → 173, en attente 2 → 1).
+    expect(out).toContain('affichees : 173 / exclues : 12 / en attente : 1 / orphelines : 0');
     expect(out).toContain('non placees : 0');
     expect(out).toContain('OK (strict)');
   }, 60000);
