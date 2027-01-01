@@ -4,7 +4,7 @@ import { useAfterFirstPaint } from '../../hooks/useAfterFirstPaint';
 import { useMarketsIndices } from '../../hooks/useMarketsIndices';
 import { useMarketsForex } from '../../hooks/useMarketsForex';
 import { useMarketsCommodities } from '../../hooks/useMarketsCommodities';
-import { priceDecimals, tapeItems, toneOf } from '../../utils/tickerTape';
+import { priceDecimals, tapeItems, tapeTitle, toneOf } from '../../utils/tickerTape';
 import { formatNumber, formatPercent } from '../../utils/format';
 
 function TapeList({ items, hidden }) {
@@ -13,8 +13,9 @@ function TapeList({ items, hidden }) {
       {items.map((item) => (
         <li
           key={item.key}
-          title={[item.label, item.currency ? `cours en ${item.currency}` : 'devise non servie', 'variation depuis la clôture précédente'].join(' · ')}
-          className="flex items-baseline gap-2 whitespace-nowrap font-mono text-xxs"
+          title={tapeTitle(item)}
+          data-stale={item.stale ? 'true' : undefined}
+          className={`flex items-baseline gap-2 whitespace-nowrap font-mono text-xxs${item.stale ? ' opacity-60' : ''}`}
         >
           <span className="text-tape-muted">{item.label}</span>
           <span className="font-tabular text-tape-text">{formatNumber(item.price, priceDecimals(item))}</span>
@@ -80,6 +81,11 @@ export default function TickerTape() {
         indices: indices.data?.data,
         forex: forex.data?.data,
         commodities: commodities.data?.data,
+        stale: {
+          indices: indices.data?.stale,
+          forex: forex.data?.stale,
+          commodities: commodities.data?.stale,
+        },
       }),
     [indices.data, forex.data, commodities.data]
   );
