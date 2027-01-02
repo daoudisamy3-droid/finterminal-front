@@ -12,6 +12,7 @@ import { dayDisplay } from '../../../utils/marketsSectorPerformance';
 import {
   CFTC_ABSENT,
   CFTC_CONTRACT,
+  CFTC_SEPARATE,
   PINK_KEY,
   STOCKS,
   YAHOO_SYMBOL,
@@ -215,17 +216,36 @@ function CurveTab({ commodityKey }) {
 }
 
 function PositioningTab({ commodityKey }) {
-  const C = useMarketColors();
   const contract = CFTC_CONTRACT[commodityKey] ?? null;
+  if (!contract) return <Note>Positionnement indisponible. {CFTC_ABSENT[commodityKey] ?? ''}</Note>;
+  const separate = CFTC_SEPARATE[commodityKey] ?? [];
+  return (
+    <div className="space-y-6">
+      <PositioningPane contract={contract} />
+      {separate.length > 0 && (
+        <Note>
+          Contrats voisins, lus à part et jamais additionnés au précédent (autre contrat, autre population de
+          positions) :
+        </Note>
+      )}
+      {separate.map((c) => (
+        <PositioningPane key={c} contract={c} />
+      ))}
+    </div>
+  );
+}
+
+function PositioningPane({ contract }) {
+  const C = useMarketColors();
   const query = useCftcHistory(contract);
   const view = useMemo(() => (query.data ? cftcHistoryView(query.data) : null), [query.data]);
-  if (!contract) return <Note>Positionnement indisponible. {CFTC_ABSENT[commodityKey] ?? ''}</Note>;
   if (query.isLoading) return <LoadingSkeleton className="h-[340px]" />;
   if (query.isError) return <Note>Le positionnement n’a pas pu être chargé. Réessayez dans un instant.</Note>;
   if (view?.state === 'unavailable') return <Note>{view.reasonLabel ?? 'Positionnement indisponible.'}</Note>;
   if (view?.state !== 'ready') return <Note>Réponse illisible : la forme servie n’est pas celle attendue.</Note>;
   return (
     <div className="space-y-2">
+      <p className="text-xs" style={{ color: C.textPrimary }}>{view.label}</p>
       <Note>
         CFTC, rapport « Commitments of Traders » désagrégé, contrats à terme seuls · {view.marketName ?? view.label}
         {view.units ? ` · ${view.units.toLowerCase()}` : ''} · population : {view.category ?? '—'}.
