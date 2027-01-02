@@ -235,7 +235,8 @@ function PositioningTab({ commodityKey }) {
   );
 }
 
-function PositioningPane({ contract }) {
+// Exporté pour F207 : les treize contrats sans carte le montrent sous leur fiche.
+export function PositioningPane({ contract }) {
   const C = useMarketColors();
   const query = useCftcHistory(contract);
   const view = useMemo(() => (query.data ? cftcHistoryView(query.data) : null), [query.data]);

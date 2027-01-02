@@ -46,11 +46,42 @@ import { psReason } from '../components/markets/commodities/pinkSheetLabels.js';
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
 /**
- * Code d'une carte de `/markets/commodities` (« BRENT ») tel que la route du
- * détail l'accepte : les neuf noms de la liste, et rien d'autre.
+ * F207 — les treize contrats que la route du détail sert en plus des neuf
+ * cartes (back R164, `#1621`), sans carte ni ligne dans `/markets/commodities` :
+ * une liste sous les cartes ouvre la même vue. `code` est ce que la route
+ * accepte (`normalise` du back : `CC` → `CC=F`, `TTF` → `TTF=F`), `label` le nom
+ * servi (`PANEL`), `cftc` le contrat lu par `cot_positioning.CONTRACTS` — huit
+ * des treize y sont, `null` = non lu par le terminal (rien n'en est déduit).
+ * Ordre : celui du `PANEL` du back.
+ */
+export const EXTRA_COMMODITIES = [
+  { code: 'TTF', label: 'Gaz naturel (Europe, TTF)', cftc: null },
+  { code: 'PA', label: 'Palladium', cftc: 'PA' },
+  { code: 'ALI', label: 'Aluminium', cftc: null },
+  { code: 'ZS', label: 'Soja', cftc: 'ZS' },
+  { code: 'ZR', label: 'Riz', cftc: null },
+  { code: 'SB', label: 'Sucre', cftc: 'SB' },
+  { code: 'KC', label: 'Café arabica', cftc: 'KC' },
+  { code: 'CC', label: 'Cacao', cftc: 'CC' },
+  { code: 'CT', label: 'Coton', cftc: 'CT' },
+  { code: 'ZL', label: 'Huile de soja', cftc: null },
+  { code: 'LE', label: 'Bovins vivants', cftc: 'LE' },
+  { code: 'GF', label: 'Bovins d’engraissement', cftc: 'GF' },
+  { code: 'HE', label: 'Porcs maigres', cftc: null },
+];
+
+/** Un des treize, par son code exact ; sinon `null`. */
+export function extraCommodity(code) {
+  return typeof code === 'string' ? (EXTRA_COMMODITIES.find((c) => c.code === code) ?? null) : null;
+}
+
+/**
+ * Code tel que la route du détail l'accepte : les neuf noms de la liste
+ * (« BRENT ») et les treize codes de F207 (« CC »), et rien d'autre.
  */
 export function commodityCode(key) {
-  return typeof key === 'string' && Object.hasOwn(COMMODITY_LABELS, key) ? key : null;
+  if (typeof key !== 'string') return null;
+  return Object.hasOwn(COMMODITY_LABELS, key) || extraCommodity(key) ? key : null;
 }
 
 /** Un niveau de la référence : deux décimales sous 100 (Brent 1960 : 1,6 $/bbl), aucune au-delà. */
@@ -65,6 +96,8 @@ export function referenceView(block) {
     label: block.label ?? null,
     definition: block.definition ?? null,
     price: block.price ?? null,
+    // F207 : palladium, riz, bovins et porcs — la raison servie, telle quelle.
+    notPaired: block.not_paired ?? null,
   };
   const reason = block.unavailable_reason ?? null;
   if (reason) {
@@ -182,7 +215,16 @@ export function commodityDetailView(body, { isLoading = false, isError = false }
   };
   const dailyReason = data.detail_unavailable_reason ?? null;
   if (dailyReason) {
-    return { state: 'reference', ...head, reason: dailyReason, reasonLabel: COMMODITY_DAILY_REASON_LABELS[dailyReason] ?? null };
+    return {
+      state: 'reference',
+      ...head,
+      // F207 : cacao et coton (`no_continuous_series`) nomment leur contrat et
+      // ce que la mesure a lu des échéances datées.
+      contract: data.contract ?? null,
+      datedContracts: data.dated_contracts?.measured ?? null,
+      reason: dailyReason,
+      reasonLabel: COMMODITY_DAILY_REASON_LABELS[dailyReason] ?? null,
+    };
   }
   if (!data.level || !data.drawdown) return { state: 'failed' };
   const level = data.level;

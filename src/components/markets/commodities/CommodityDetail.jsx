@@ -28,8 +28,9 @@ function Reference({ r }) {
       {r.price && <p className="text-xs text-text-secondary">{sentence(r.price)}</p>}
       {!r.available ? (
         <p className="text-xs text-text-secondary">
-          {r.reasonLabel ?? 'Référence non lue.'}
-          {!r.reasonLabel && r.reason && <span className="font-mono"> ({r.reason})</span>}
+          {/* F207 : la définition servie dit déjà « aucune série appariée » ; la raison servie suffit. */}
+          {r.notPaired ? sentence(r.notPaired) : (r.reasonLabel ?? 'Référence non lue.')}
+          {!r.notPaired && !r.reasonLabel && r.reason && <span className="font-mono"> ({r.reason})</span>}
         </p>
       ) : (
         <>
@@ -168,7 +169,9 @@ function NamedSessions({ view }) {
  * clic seulement (back R89-3b, R89-3d). Les neuf contrats ont la vue
  * quotidienne, sur le même moteur que le détail d'un secteur (F128), et les
  * séances que la mesure a nommées s'écrivent sous la courbe. Les neuf ont la
- * référence mensuelle de la Banque mondiale, en niveau seul, à part. Aucun
+ * référence mensuelle de la Banque mondiale, en niveau seul, à part. F207 : les
+ * treize contrats de R164 passent par la même vue — cacao et coton en
+ * référence seule, cinq sans référence appariée (raison servie). Aucun
  * verdict, aucune teinte.
  */
 export default function CommodityDetail({ code, label, onClose }) {
@@ -185,7 +188,7 @@ export default function CommodityDetail({ code, label, onClose }) {
         <h3 className="text-sm font-semibold text-text-primary">
           {name} en détail
           {view.symbol && <span className="font-mono font-normal text-text-secondary"> · {view.symbol}</span>}
-          {view.state === 'ready' && view.contract && (
+          {(view.state === 'ready' || view.state === 'reference') && view.contract && (
             <span className="font-normal text-text-secondary"> · {view.contract}</span>
           )}
         </h3>
@@ -216,6 +219,9 @@ export default function CommodityDetail({ code, label, onClose }) {
             {view.reasonLabel ?? 'La vue quotidienne n’a pas été servie.'}
             {!view.reasonLabel && view.reason && <span className="font-mono"> ({view.reason})</span>}
           </p>
+          {view.datedContracts && (
+            <p className="text-xxs text-text-tertiary">Échéances datées : {view.datedContracts}.</p>
+          )}
           <Reference r={view.reference} />
         </>
       )}

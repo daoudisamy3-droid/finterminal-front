@@ -13,6 +13,9 @@ export const COMMODITY_DAILY_REASON_LABELS = {
   yfinance_rate_limited: 'La source de cours est saturée. À relire plus tard.',
   ticker_not_found: 'Contrat inconnu de la source de cours.',
   empty_series: 'La source de cours n’a rendu aucune séance complète.',
+  // F207 (back R164) : cacao et coton.
+  no_continuous_series:
+    'Pas de courbe quotidienne : la source de cours ne sert aucune série continue pour ce contrat, seulement des échéances datées, et le terminal n’en raccorde aucune. Seule la référence mensuelle est montrée.',
 };
 
 // La référence mensuelle absente : les raisons du classeur sont celles du bloc
@@ -20,6 +23,8 @@ export const COMMODITY_DAILY_REASON_LABELS = {
 export const COMMODITY_REFERENCE_REASON_LABELS = {
   series_missing: 'Le classeur de la Banque mondiale ne contient pas cette série.',
   world_bank_unreachable: 'La Banque mondiale n’a pas répondu.',
+  // F207 (back R164) : palladium, riz, bovins et porcs ; la raison servie suit.
+  not_paired: 'Aucune série de la Banque mondiale n’est appariée à ce contrat.',
 };
 
 // Les séances sans échange (or, argent, platine, back R89-3d) non comptées.
