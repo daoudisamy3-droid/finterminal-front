@@ -13,12 +13,12 @@ import { useMarketsCommodities } from '../../../hooks/useMarketsCommodities';
 import { usePortfolioMacroContext } from '../../../hooks/usePortfolioMacroContext';
 import { COMMODITY_LABELS } from '../labels';
 import { useMarketColors } from '../colors';
-import { commodityCode } from '../../../utils/commodityDetail';
+import { EXTRA_COMMODITIES, commodityCode, extraCommodity } from '../../../utils/commodityDetail';
 import { useMarketsCommoditiesPerformance } from '../../../hooks/useCommodityBadges';
 import { commoditiesPerformanceView } from '../../../utils/commodityBadges';
 import ExpandableCard from '../../expandable/ExpandableCard';
 import CommodityCategoryCard from './CommodityCategoryCard';
-import { commodityTabs, pinkTabs } from './CommodityExpanded';
+import { PositioningPane, commodityTabs, pinkTabs } from './CommodityExpanded';
 import PinkSheetCommodityCard, { PinkMonthlyStrip, PS_SOURCE_LINE } from './PinkSheetCommodityCard';
 import { usePinkSheetBadges, usePinkSheetCatalogue } from '../../../hooks/usePinkSheet';
 import { catalogueView, monthText, updatedText } from '../../../utils/pinkSheet';
@@ -179,6 +179,60 @@ function CategoryBadges({ card, pinkCard, selected }) {
   );
 }
 
+/**
+ * F207 — les treize contrats que la route du détail sert sans carte ni ligne
+ * dans la liste (back R164) : une entrée chacun, qui ouvre la même fiche sous
+ * cette liste. Rien n'est lu avant le clic.
+ */
+function ExtraContracts({ selected, onSelect }) {
+  const C = useMarketColors();
+  return (
+    <div style={{ marginBottom: '28px' }}>
+      <SectionLabel>Autres contrats à terme — fiche détaillée</SectionLabel>
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Autres contrats à terme">
+        {EXTRA_COMMODITIES.map((c) => (
+          <button
+            key={c.code}
+            type="button"
+            aria-pressed={selected === c.code}
+            onClick={() => onSelect(c.code)}
+            className="px-2 py-0.5 text-xs rounded-card border"
+            style={{
+              borderColor: selected === c.code ? C.textPrimary : C.cardBorder,
+              color: selected === c.code ? C.textPrimary : C.textSecondary,
+            }}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+      <p className="text-xxs text-text-tertiary mt-2">
+        Treize contrats sans carte ci-dessus : un clic ouvre leur fiche (contrat le plus proche sur tout son
+        historique, référence mensuelle de la Banque mondiale quand une série est appariée, positionnement des fonds
+        quand la CFTC le publie et que le terminal le lit). Cacao et coton n’ont pas de courbe quotidienne.
+      </p>
+    </div>
+  );
+}
+
+/** Le positionnement CFTC d'un des treize, ou la phrase qui dit qu'il n'est pas lu. */
+function ExtraPositioning({ extra }) {
+  return (
+    <div className="mt-4 space-y-2">
+      <SectionLabel>Positionnement des fonds (CFTC)</SectionLabel>
+      {extra.cftc ? (
+        <div className="max-h-[420px] overflow-y-auto">
+          <PositioningPane contract={extra.cftc} />
+        </div>
+      ) : (
+        <p className="text-xs text-text-secondary">
+          Non lu par le terminal pour ce contrat : il ne figure pas dans la liste des contrats CFTC lus.
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function CommoditiesTab() {
   const commodities = useMarketsCommodities();
   const macroCtx = usePortfolioMacroContext();
@@ -201,9 +255,11 @@ export default function CommoditiesTab() {
   }
 
   const data = commodities.data.data;
-  // Seule une carte servie s'ouvre : une adresse inventée ne part pas au back.
+  // Seule une carte servie, ou un des treize de F207, s'ouvre : une adresse
+  // inventée ne part pas au back.
   const asked = commodityCode(params.get('matiere'));
-  const selected = asked && data?.[asked] ? asked : null;
+  const extra = extraCommodity(asked);
+  const selected = asked && (data?.[asked] || extra) ? asked : null;
   const select = (code) => {
     const next = new URLSearchParams(params);
     if (code && code !== selected) next.set('matiere', code);
@@ -246,9 +302,17 @@ export default function CommoditiesTab() {
 
       <CategoryBadges card={card} pinkCard={pinkCard} selected={selected} />
 
+      <ExtraContracts selected={selected} onSelect={select} />
+
       {selected && (
         <div style={{ marginBottom: '28px' }}>
-          <CommodityDetail key={selected} code={selected} label={COMMODITY_LABELS[selected]} onClose={() => select(null)} />
+          <CommodityDetail
+            key={selected}
+            code={selected}
+            label={COMMODITY_LABELS[selected] ?? extra?.label}
+            onClose={() => select(null)}
+          />
+          {extra && <ExtraPositioning key={`cftc-${selected}`} extra={extra} />}
         </div>
       )}
 
