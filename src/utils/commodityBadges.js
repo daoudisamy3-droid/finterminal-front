@@ -34,15 +34,22 @@ export const PINK_KEY = {
 };
 
 /** Contrat CFTC lu par le back (`cot_positioning.CONTRACTS`). */
-export const CFTC_CONTRACT = { GOLD: 'GC', SILVER: 'SI', WTI: 'CL', NATGAS: 'NG', COPPER: 'HG' };
+export const CFTC_CONTRACT = {
+  GOLD: 'GC', SILVER: 'SI', PLATINUM: 'PL', WTI: 'CL', NATGAS: 'NG', COPPER: 'HG', WHEAT: 'ZW', CORN: 'ZC',
+};
+
+/**
+ * Contrats CFTC voisins lus À PART sur la même carte, jamais additionnés au
+ * principal : le blé tendre de Chicago (`ZW`, celui de la carte) et le blé dur
+ * d'hiver de Kansas City (`KE`) sont deux contrats, deux populations, deux
+ * tableaux.
+ */
+export const CFTC_SEPARATE = { WHEAT: ['KE'] };
 
 /** Pourquoi une matière n'a pas d'onglet de positionnement : dit, jamais deviné. */
 export const CFTC_ABSENT = {
   BRENT:
     'Le Brent se négocie à l’ICE Futures Europe : la CFTC américaine ne publie pas son positionnement (l’ICE publie le sien, non lu par le terminal).',
-  PLATINUM: 'La CFTC publie ce contrat (NYMEX), mais il n’est pas dans la liste des contrats lus par le terminal.',
-  WHEAT: 'La CFTC publie ce contrat (CBOT), mais il n’est pas dans la liste des contrats lus par le terminal.',
-  CORN: 'La CFTC publie ce contrat (CBOT), mais il n’est pas dans la liste des contrats lus par le terminal.',
 };
 
 /** Stocks hebdomadaires de l'EIA rattachés à une matière (énergie seule). */
